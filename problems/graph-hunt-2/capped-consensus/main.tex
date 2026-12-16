@@ -1,0 +1,615 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Minimum consensus times under a degree cap},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Consensus under a degree cap}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\bd}{\mathrm{bd}}
+\newcommand{\db}{\mathrm{db}}
+\newcommand{\En}{\mathcal{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Minimum consensus times\\[3pt] under a degree cap\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+For two neutral copying rules on undirected graphs we determine the
+smallest expected time to consensus under a maximum degree constraint.
+If $a=n/D$ and $L=\log n$, the death--birth minimum in units of $n$
+updates is of order $a+L$. For birth--death it is of order
+$a+L^3/\log^2(2+L^3/a)$. Both estimates hold uniformly for degree caps
+$3\le D\le n-1$. A coalescence bound uses a set of targets of positive
+stationary mass. This allows the construction to contain individual
+vertices that take much longer to hit than the time to consensus.
+\end{abstract}
+
+\section{The two minima}
+
+On a connected simple undirected graph of order $n$, start with
+distinct labels. At each step select a uniform vertex $u$ and a uniform
+neighbor $v$ of $u$, independently of earlier steps. Under birth--death
+updating ($\bd$) copy $u$ to $v$. Under death--birth updating
+($\db$) copy $v$ to $u$. Count even the steps at which the labels
+do not change. Let $F_r(n,D)$ be the minimum expected number of steps
+until all labels agree, over graphs with maximum degree at most $D$.
+
+Brewster et al.\ \cite{Br} study both rules, including the question of
+how much faster a graph can be than a complete graph. We study the
+degree-constrained version of this question. Our companion paper
+\cite{OC} treats the unrestricted minimum for $\bd$ and the maximum
+for each rule under a degree cap. The result here includes the
+unrestricted minima at $D=n-1$. Write $f\asymp g$ for two-sided
+bounds up to absolute constant factors for all sufficiently large $n$.
+
+\begin{theorem}\label{th:main}
+Let $a=n/D$, $L=\log n$ and $w=\log(2+L^3/a)$, using natural
+logarithms. Uniformly in integers $3\le D\le n-1$,
+\[
+ \frac{F_\db(n,D)}n\asymp a+L,\qquad
+ \frac{F_\bd(n,D)}n\asymp B:=a+\frac{L^3}{w^2}.
+\]
+For $D=2$ the minimum for either rule is of order $n^3$ updates.
+\end{theorem}
+
+For example, if $D$ is of order $n/(\log n)^2$, the rule $\db$ takes
+order $n(\log n)^2$ updates on an optimal graph.
+For $\bd$ the minimum remains of order $n(\log n)^3/(\log\log n)^2$.
+When $3\le D\le n/(\log n)^3$ the two answers are both of order
+$n^2/D$.
+
+\section{The clock and the lower bounds}
+
+Run the updates in continuous time at total rate $n$. This divides
+the expected number of steps by $n$, by independence of the holding
+times and the sampled arrows. The incoming copying arrows at different
+vertices are independent Poisson processes. Read the arrows backwards
+from a fixed time. Each path goes from the recipient to the source,
+and two paths agree forever after their first meeting. By time reversal
+of the Poisson processes these paths have the law of coalescing walks,
+independent up to contact \cite{O,OC}. With distinct initial labels,
+nonconsensus is equivalent to at least two distinct ancestors.
+Thus we work throughout with the continuous coalescence time $C$ from
+all vertices.
+
+For degrees $d_x$ the jump rates $Q$, reversible masses $\mu$ and
+conductances $c_{xy}=\mu_x Q(x,y)$ on edges are
+\begin{equation}\label{eq:rates}
+ \begin{array}{c|ccc}
+  &Q(x,y)&\mu_x&c_{xy}\\ \hline
+ \bd&1/d_y&1/d_x&1/(d_xd_y)\\
+ \db&1/d_x&d_x&1.
+ \end{array}
+\end{equation}
+Put $M=\sum_x\mu_x$, $\pi=\mu/M$, and count each edge once in
+$\En_\mu(f)=\sum_{xy}c_{xy}(f(x)-f(y))^2$. This is
+$-\langle f,Qf\rangle_\mu$, with diagonal entries of $Q$ fixed by
+zero row sums. Write $\En_\pi=\En_\mu/M$.
+
+\subsection*{Collisions and the coupon bound}
+
+Start two independent walks at independent samples from $\pi$.
+In any set $H$, the probability they meet by time $t$ before either
+leaves $H$, counting initial points outside as already killed, is
+at most
+\begin{equation}\label{eq:coll}
+ \sum_{y\in H}\pi_y^2\left(1+
+              2t\sum_{x\in H\setminus\{y\}} Q(y,x)\right).
+\end{equation}
+Indeed count initial coincidences and all jumps onto the other path
+with both ends in $H$, allowing earlier exits in this count.
+Stationarity, independence and detailed balance give the expression.
+
+For $\db$, taking the whole space gives a bound $(1+2t)/a$ since
+$\pi_y\le D/n$. Hence $\Exp C\gtrsim a$ when $a\ge4$ by taking
+$t=a/8$ and using these two paths among all the ancestors.
+Also all but at most one vertex must have been chosen for replacement,
+so the expected number of updates is at least
+$n\sum_{j=2}^n1/j$. This coupon bound \cite{Br} gives
+$\Exp C\gtrsim L$. Here $\gtrsim$ denotes a lower bound up to a
+positive absolute factor and $\lesssim$ an upper bound.
+
+For $\bd$ put $H_m=\{x:d_x\ge m\}$. The inner sum of rates in
+\eqref{eq:coll} is at most $d_y/m$, giving the bound
+$(1+2t)/(mM)$. Thus $\Exp C\gtrsim M$ for $M\ge4$ by taking $m=1$
+and $t=M/8$. Since $M\ge a$, it suffices to consider $M<L^3$,
+where $a\le M$ and $D\ge n/L^3$.
+
+\subsection*{Staying at large degrees}
+
+We adapt the survival test in \cite[Section~3]{OC}. Set
+$s=10w/L$, $H=H_{\sqrt n}$, $f(x)=d_x^s$ and
+$h(x)=(f(x)-n^{s/2})_+$. For large $n$, $s\le1/4$. The degree cap gives
+\[
+ \|f\|_\mu^2\ge nD^{2s-1}=aD^{2s},\qquad
+ \frac{\|f-h\|_\mu^2}{\|f\|_\mu^2}
+ \le\frac{M}{a}(n/D^2)^s
+ \le\frac{L^3/a}{(2+L^3/a)^5}<\frac14 ,
+\]
+since $D^2\ge n^{3/2}$. On an edge with degrees $b,rb$ and $r\ge1$
+the energy contribution of $h$ is at most
+\[
+ \frac{(b^s(r^s-1))^2}{rb^2}
+ \le s^2 b^{2s-2}r^{2s-1}(\log r)^2
+ \le C_1 s^2 b^{2s-2}.
+\]
+Charging each edge to the smaller end gives
+$\En_\mu(h)\le C_1s^2\|f\|_\mu^2\le 4C_1s^2\|h\|_\mu^2$.
+Let $P_t^H$ be the transition kernel killed on leaving $H$, obtained
+by restricting the generator to $H$ with diagonal unchanged.
+Its quadratic form acts on functions extended by zero. By
+$0\le h\le D^s\mathbf{1}_H$, positivity of the kernel and Jensen's
+inequality in an orthonormal eigenbasis,
+\[
+ \Prb_\pi(\text{stay in }H\text{ through }t)
+ \ge \frac{\langle h,P_t^H h\rangle_\mu}{MD^{2s}}
+ \ge \frac{a}{4M}\exp(-4C_1s^2t).
+\]
+Take $t=\gamma L^3/w^2$ for a small absolute $\gamma$ such that
+$400C_1\gamma\le1/16$. Among $\lfloor n^{1/8}\rfloor$ independent
+stationary paths the expected number of survivors tends to infinity,
+as each survives with probability at least $n^{-1/16}/(4L^3)$.
+The binomial variance bound gives at least two survivors with
+probability tending to one. By \eqref{eq:coll}, the probability of
+a meeting before either path exits, for any pair, is at most
+$n^{1/4}(1+2t)/(\sqrt n M)=o(1)$ in total. Until such a meeting the
+killed paths have the same law in the coalescing system. Deleting
+paths on exit does not change the arrows followed by any survivor.
+Hence $\Exp C\gtrsim L^3/w^2$, completing the lower bound for $\bd$.
+
+\section{A coalescence estimate using only a set of targets}
+
+The largest hitting time can be large at a vertex of very small
+mass. We use a variant of the restricted killings and decreasing
+groups of Oliveira \cite[Sections~3--4]{O}. The extra ingredient is
+a bound for the probability that a single walk avoids $k$ others,
+obtained by using the coordinate energies in different ways.
+
+\begin{theorem}\label{th:coal}
+For a finite irreducible reversible continuous-time chain let $\pi$
+be stationary and $\pi_*=\min_x\pi_x$. Suppose for every real $f$,
+\[
+ \Var_\pi f\le R\En_\pi(f)
+\]
+and, for some set $A$ of mass at least $\delta>0$,
+\begin{equation}\label{eq:pin}
+ \|f\|_\pi^2\le H\En_\pi(f)
+ \qquad\text{whenever }f(y)=0\text{ for some }y\in A .
+\end{equation}
+Then the mean coalescence time from all states is at most
+$C_\delta(H+R\log(1/\pi_*))$.
+\end{theorem}
+
+\begin{proof}
+We can assume at least two states. First start $k+1$ independent
+walks from $\pi$, with positions denoted by $(y,x_1,\ldots,x_k)$.
+Kill the system as soon as $y=x_i$ for some $i$. For $F$ vanishing
+at all such configurations write $\En_i(F)$ for the energy in
+coordinate $i$ averaged over all other coordinates under the product
+law, with $i=0$ indicating $y$. The full energy is their sum.
+For $y\in A$ each slice in $x_i$ vanishes at $y$, so \eqref{eq:pin}
+implies
+\[
+ k\|\mathbf 1_{\{y\in A\}}F\|^2\le H\sum_{i=1}^k\En_i(F).
+\]
+For the coordinate $y$ use
+$\|f\|_\pi^2\le(1+2/\delta)\Var_\pi f+
+(2/\delta)\|\mathbf 1_A f\|_\pi^2$, obtained by bounding the
+squared mean on $A$ via $|\pi f|^2\le2|f-\pi f|^2+2|f|^2$.
+Consequently
+\[
+ \|F\|^2\le C_\delta\left(R\En_0(F)+
+                          \frac{H}{k}\sum_{i=1}^k\En_i(F)\right).
+\]
+The killed semigroup therefore has operator norm bounded by
+$\exp(-c_\delta t/\max(R,H/k))$. Taking its inner product between
+the indicators of allowed configurations bounds the probability of
+survival to time $t$ by the same expression.
+
+
+Now take independent paths, one from each of the $n$ states, and
+permit only designated contacts to remove a path. At such a contact
+keep the designated survivor. The ordinary coalescent has at most
+as many occupied states under a coupling \cite[Proposition~3.2]{O}.
+Indeed mark one path at each initially occupied state. A marked path
+jumping to another marked state loses its mark there, leaving just one
+mark. If a marked path is removed, transfer its mark to a surviving
+path at the same state. The marked states evolve as coalescing walks
+because the marks always follow distinct paths at distinct states,
+and transfers leave their positions unchanged. The independent
+future increments after each event give the required jump rates.
+
+Allow no removals up to $t_0=K R\log(1/\pi_*)$. By the spectral
+bound, a path's density relative to $\pi$ differs from one in
+$L^2(\pi)$ by at most $\pi_*^{-1/2}e^{-t_0/R}$. Thus, choosing $K$
+large and using $n\le1/\pi_*$, the product law at $t_0$ differs
+in total variation from independent stationary starts by less than
+$1/8$. For the rest of the estimate use the latter law.
+
+Set $b=\min(n,\lceil H/R\rceil)$, taking $R,H>0$. In a first
+interval of length $K_\delta R\log n$ allow the first $b$ paths
+to remove all later paths on contact. If $b<n$ we have $H/b\le R$,
+so the bound just proved and a union bound give failure probability
+at most $1/8$ for a large enough $K_\delta$. If $b=n$ skip this step.
+
+With $s=b$, while $s\ge2$ put $k=\lfloor s/2\rfloor$. For an interval
+of length
+\[
+ K_\delta (H/k)\log(s+1)
+\]
+allow paths $1,\ldots,k$ to remove paths $k+1,\ldots,s$, and then
+replace $s$ by $k$. Here $k\le H/R$. None of the first $s$ paths
+has been subject to removal at an earlier stage of this schedule.
+Their unconditional laws are still independent stationary walks.
+We never condition on earlier successes. The failure probability in
+this stage is at most $s(s+1)^{-5}$ for suitable $K_\delta$.
+Summing over all integers $s\ge2$ gives less than $1/8$.
+The intervals take $O_\delta(H)$ in total since there is at most one
+$s$ in each range $[2^j,2^{j+1})$, and
+$\sum_{j\ge1}(j+1)2^{-j}<\infty$.
+
+This gives coalescence by the stated time with probability at least
+one half. The same holds from any subset of states by adding paths
+at the others in the full graphical construction. Repetition by the
+Markov property gives the expectation bound.
+\end{proof}
+
+\begin{corollary}\label{cor:quantile}
+Let $T_y$ denote the time to hit $y$ for a single walk and let
+$h_\delta$ be the smallest $h$ for which
+$\pi\{y:\Exp_\pi T_y\le h\}\ge\delta$. With $R$ the reciprocal
+spectral gap, the same coalescence bound holds with $H$ replaced by
+$h_\delta$.
+\end{corollary}
+\begin{proof}
+Put $u_y(x)=\Exp_x T_y$. By the first-jump equations $-Qu_y=1$
+away from $y$ and $u_y(y)=0$. For $f(y)=0$, Cauchy--Schwarz in the
+energy form gives
+\[
+ |\pi f|^2=|\langle f,-Qu_y\rangle_\pi|^2
+ \le\En_\pi(f)\En_\pi(u_y)
+ =\En_\pi(f)\Exp_\pi T_y .
+\]
+Adding the variance bound proves \eqref{eq:pin} with $H=R+h_\delta$
+on the stated set. For at least two states the term $R$ is absorbed
+by $R\log(1/\pi_*)$ up to a constant.
+\end{proof}
+
+
+\section{Expanders, small caps and death--birth updating}
+
+For each even $m\ge4$ choose a connected simple cubic graph $S_m$
+satisfying
+\begin{equation}\label{eq:exp}
+ \sum_{x\in S_m}(f(x)-\bar f)^2
+ \lesssim\sum_{xy\in E(S_m)}(f(x)-f(y))^2 ,
+\end{equation}
+where $\bar f$ is the arithmetic mean. Such graphs exist for all
+large even $m$ by Friedman's theorem in the form of
+\cite[Theorem~1]{Bo}, since $2\sqrt2<3$. For the finitely many
+smaller orders take a cycle with the opposite matching and enlarge
+the absolute constant. In both rules $\pi_*\ge n^{-2}$, so the second
+term in Theorem~\ref{th:coal} costs at most a multiple of $R L$.
+
+\subsection*{Bounded degree}
+
+For any bounded range $3\le D\le D_0$ the desired continuous times
+are of order $n$. Take $S_n$ at even orders and subdivide one edge
+of $S_{n-1}$ once at odd orders. Inequality \eqref{eq:exp} persists
+up to a constant. Use the old mean, bound the difference along the
+replaced edge by the two new differences using Cauchy--Schwarz,
+and compare the new vertex to one endpoint. Recentring at the new
+mean only decreases the left side. All masses and conductances in
+\eqref{eq:rates} are bounded above and below by positive constants.
+Thus $R=O(1)$ suffices. If $f(y)=0$, its squared arithmetic mean
+is at most the left side of \eqref{eq:exp}, so $H=O(n)$ works on
+the entire space. Apply Theorem~\ref{th:coal}.
+
+At $D=2$ every connected graph is a cycle or a path. The reciprocal
+of the spectral gap is at least of order $n^2$. Indeed test with
+$\cos(2\pi j/n)$ along the natural ordering, whose unnormalized
+variance is of order $n$ and energy $O(1/n)$. This reciprocal is a
+lower bound for $\Exp C$. Start paths at the extremes of a real
+eigenfunction of $-Q$ of gap eigenvalue $\lambda$. Their expected
+difference in eigenfunction values at time $t$ is
+$e^{-\lambda t}$ times the initial range. On meeting they agree,
+so the nonmeeting probability is at least $e^{-\lambda t}$.
+For the upper bound, if $h$ is the expected hitting time of a fixed
+state, $-Qh=1$ off that state and $h=0$ there. Then
+$\En_\mu(h)\le M\max h$ and $(\max h)^2\lesssim n\En_\mu(h)$ by
+Cauchy--Schwarz along a path. Therefore $\max h=O(n^2)$ and
+Oliveira's reversible coalescence bound \cite[Theorem~1.1]{O}
+gives $\Exp C=O(n^2)$.
+
+\subsection*{Many short paths between hubs}
+
+Now take $D$ larger than a sufficiently large absolute $D_0$.
+For $\db$ set $m=2\lceil4a\rceil$, so $8a\le m\le10a$.
+Use the $m$ vertices of $S_m$ as hubs. Replace each edge $xy$ by
+$q_{xy}$ internally disjoint paths of length two, each with a
+distinct new vertex. Divide the $n-m$ new vertices as equally
+as possible over the $3m/2$ edges. Since
+\[
+ D/15-2/3\le\frac{2(n-m)}{3m}\le D/12 ,
+\]
+all $q_{xy}\asymp D$ and the hub degrees are at most $D$.
+The resulting graph is simple and connected.
+
+
+Let $c$ denote the mean of $f$ on the hubs. Summing the two-edge
+path inequalities and applying \eqref{eq:exp} gives
+\[
+ D\sum_{x\text{ hub}}(f(x)-c)^2\lesssim\En_\mu(f).
+\]
+For each new vertex compare its value to one incident hub. Each hub
+is used at most $D$ times, so $\sum_v\mu_v(f(v)-c)^2\lesssim\En_\mu(f)$
+and we can take $R=O(1)$. If $f(y)=0$ at a hub, $c^2\lesssim
+\En_\mu(f)/D$. Since $M\asymp n$, \eqref{eq:pin} follows with
+$H=O(a)$. Exactly half the stationary mass lies on the hubs by
+bipartiteness. Theorem~\ref{th:coal} gives the desired $O(a+L)$.
+
+\section{The birth--death construction}
+
+At small degrees we use a cubic graph carrying a fixed fraction of
+the reversible mass. At the other end we need space for order $n$
+vertices of degree comparable to $D$. Between these two sets we put
+layers of increasing degree. Their reversible mass decreases
+geometrically, with the last layer allowed to have much less mass
+than the final set of large-degree vertices. The rate of decrease
+will depend on the cap.
+
+\subsection*{Parameters}
+
+For all sufficiently large $D$ define
+\[
+ J=\lfloor\log_2(D/128)\rfloor,\qquad
+ \epsilon=\frac{w}{8J},\qquad W=\max(4,a\epsilon,n/4^J),
+ \qquad w_i=W e^{\epsilon(J-i)}\quad(0\le i\le J).
+\]
+The term $n/4^J$ guarantees coverage in the last join even before the
+asymptotic regime. It is at most $256^2a/D$, hence smaller than
+$a\epsilon$ for all sufficiently large $D$, as $\epsilon\gtrsim1/J$.
+We have uniformly
+\begin{equation}\label{eq:params}
+ 0<\epsilon\le1/8,\qquad
+ \epsilon^{-2}L\lesssim B,\qquad
+ w_0/\epsilon\lesssim B,\qquad W\le4a .
+\end{equation}
+Indeed $J\asymp\log D$ and $J\lesssim L$. As
+$(\log n)^3/n$ decreases for $n>e^3$ we have
+$w\le\log(2+(\log D)^3)$, which gives the first two estimates.
+For the third, put $u=2+L^3/a$. Then
+$w_0/\epsilon\le(4/\epsilon+a)u^{1/8}$.
+If $a\ge L^3$, this is $O(a)$. Otherwise
+$a u^{1/8}=O(L^3/w^2)$ because
+$(2+x)^{1/8}\log^2(2+x)/x$ is bounded for $x\ge1$.
+Also $u\le2+L^3$, so
+$u^{1/8}/\epsilon=O(L^{11/8}/w)=O(L^3/w^2)$. The last estimate
+in \eqref{eq:params} uses $a\ge1$.
+
+
+\subsection*{Realizing the graph}
+
+Make layers $V_i$ of sizes $N_i=\lceil 2^i w_i\rceil$.
+Put a copy of $S_m$ on a set $A$ of
+$m=2\lceil B\rceil+2N_0$ vertices. Attach the vertices of $V_0$
+by a matching to distinct vertices of $A$. The remaining vertices
+form a set $U$. We have $m\asymp B$ by \eqref{eq:params} and
+$m\le n/4$ after increasing $D_0$, since $B/n\le 1/D+
+L^3/(n\log^2 2)$. Also
+\[
+ \sum_{i=0}^J N_i\le J+1+
+ 2^J W\sum_{j\ge0}(e^{1/8}/2)^j
+ \le J+1+3\cdot 2^J W\le n/4 .
+\]
+Thus $|U|\ge n/2$.
+
+Use consecutive blocks of edges as follows. To join a set $X$ to a
+set $Y$ with $r\le |Y|$ neighbors per vertex of $X$, index both
+from zero. Vertex $j$ of $X$ is joined to positions $jr$ through
+$jr+r-1$ modulo $|Y|$. The loads in $Y$ are the floor or ceiling
+of the common average $r|X|/|Y|$. Make the following joins:
+\[
+ (X,Y,r)=(V_{i+1},V_i,2^i)\quad(0\le i<J),
+ \qquad (V_J,U,2^J).
+\]
+Finally join every vertex of $U$ to its $2^J$ nearest successors
+and $2^J$ nearest predecessors in cyclic order, counting each
+undirected edge just once. There are no other edges.
+
+
+This graph is simple and connected. Since
+$1<N_{i+1}/N_i\le3$, the degrees on $V_i$ lie between constant
+multiples of $2^i$ and are at most $5\cdot2^i$. The upper bound
+includes the extra matching edge on $V_0$. The average load from
+$V_J$ into $U$ satisfies
+\[
+ 2^J N_J/|U|\ge 4^J W/|U|\ge n/|U|\ge1.
+\]
+It is at most $2^J$ since $N_J\le|U|$. Thus every degree
+on $U$ is between $2\cdot 2^J$ and $3\cdot 2^J$. Degrees on $A$
+are three or four. All degrees respect the cap. Consequently
+\begin{equation}\label{eq:mass}
+ \mu(V_i)\asymp w_i,\qquad \mu(U)\asymp a,\qquad
+ \mu(A)\asymp B\asymp M,
+\end{equation}
+where the last comparison uses
+$\sum_i w_i\lesssim w_0/\epsilon\lesssim B$.
+
+\subsection*{Controlling the energies}
+
+Let $c$ be the arithmetic mean of $f$ on $A$, put $h=f-c$ and write
+$E=\En_\mu(f)$. The conductances inside $A$ and on the matching
+are bounded below by a positive constant. Thus \eqref{eq:exp} and the
+matching imply
+\begin{equation}\label{eq:base}
+ \sum_{x\in A}h(x)^2+\sum_{x\in V_0}h(x)^2\lesssim E.
+\end{equation}
+Let $b_i$ be the root mean square of $h$ on $V_i$, and $b_U$ its
+root mean square on $U$. Denote by $E_i$ the energy of the edges
+between $V_{i+1}$ and $V_i$.
+
+A uniformly chosen edge between these layers has uniform endpoint on
+$V_{i+1}$. At the other end the load is at most $1+2^{-i}$ times
+its mean, because the average is $2^i N_{i+1}/N_i\ge2^i$.
+Each edge has conductance comparable to $2^{-2i}$, and there are
+$2^i N_{i+1}$ edges. The triangle inequality in $L^2$ on this edge
+space gives
+\[
+ b_{i+1}\le (1+2^{-i})^{1/2}b_i+C_2\sqrt{E_i/w_i}.
+\]
+The product of all these distortion factors is bounded by
+$\exp(\sum_{i\ge0}2^{-i}/2)=e$. Iterating yields
+\begin{equation}\label{eq:iter}
+ b_j\lesssim b_0+\sum_{i<j}\sqrt{E_i/w_i}.
+\end{equation}
+
+
+Multiply by $\sqrt{w_j}$ and take the Euclidean norm over $j$.
+The sum term becomes a sum of shifts by $k\ge1$ of the vector
+$(\sqrt{E_i})_{i<J}$ with multipliers $e^{-\epsilon k/2}$.
+Padding by zero and using the triangle inequality gives
+\[
+ \sum_j w_j b_j^2
+ \lesssim b_0^2 \sum_j w_j+
+       \left(\sum_{k\ge1}e^{-\epsilon k/2}\right)^2\sum_i E_i
+ \lesssim \epsilon^{-2}E,
+\]
+where $w_0 b_0^2\lesssim E$ by \eqref{eq:base}.
+For the last layer we also use Cauchy--Schwarz in \eqref{eq:iter},
+obtaining
+\[
+ b_J^2\lesssim E\left(\frac1{w_0}+\sum_{i<J}\frac1{w_i}\right)
+             \lesssim \frac{E}{\epsilon W}.
+\]
+A uniform edge from $V_J$ to $U$ is uniform at the first end, and
+the distribution at the other end dominates half the uniform law
+by the load bound. Its mean squared difference is $O(E/W)$ since
+$2^JN_J$ edges each have conductance comparable to $2^{-2J}$.
+Hence $b_U^2\lesssim b_J^2+E/W$. In particular
+$a b_U^2\lesssim\epsilon^{-2} E$ because $W\ge a\epsilon$.
+This last estimate permits the mass of $U$ to exceed the mass of
+$V_J$ by as much as a factor of order $1/\epsilon$.
+
+Combining the estimates with the degree bounds gives
+\[
+ \sum_x\mu_x(f(x)-c)^2
+ \lesssim E+\sum_i w_i b_i^2+a b_U^2
+ \lesssim\epsilon^{-2}E .
+\]
+Thus $R=O(\epsilon^{-2})$ works in Theorem~\ref{th:coal}. If $f(y)=0$
+at any $y\in A$, then $c^2=h(y)^2\lesssim E$ by \eqref{eq:base}.
+Using \eqref{eq:mass} gives $H=O(B)$ for the same theorem.
+Since $\pi(A)$ is bounded below, we obtain
+$\Exp C=O(B+\epsilon^{-2}L)=O(B)$ by \eqref{eq:params}. Multiplying
+by $n$ completes the proof of Theorem~\ref{th:main}.
+
+\section{Other initial label counts}
+
+\begin{corollary}
+If the initial labels have fixed multiplicities $m_1,\ldots,m_q$,
+are assigned uniformly at random and satisfy
+$\max_i m_i\le(1-\eta)n$ for a fixed $\eta>0$, all the orders in
+Theorem~\ref{th:main} persist, with constants allowed to depend on
+$\eta$. The same holds for the worst placement of those labels on
+each graph.
+\end{corollary}
+\begin{proof}
+Condition on the arrows. If there are two or more distinct ancestors,
+choose two using only these arrows. Their labels differ with probability
+\[
+ 1-\frac{\sum_i m_i(m_i-1)}{n(n-1)}\ge\eta .
+\]
+When only one ancestor remains, consensus holds for every assignment.
+Integrating the conditional bounds puts the mean under a uniform
+placement between $\eta$ times the all-distinct mean and that mean
+itself. The worst placement lies between these bounds as well.
+\end{proof}
+
+
+\section*{Scope and provenance}
+
+This is a candidate proof pending independent review. The underlying
+process and unrestricted question come from \cite{Br}. The stationary
+collision argument, survival test and geometric layer estimate extend
+\cite{OC}. The restricted contacts and groups in Theorem~\ref{th:coal}
+follow Oliveira \cite{O}. For related bounds using mixing and meeting
+times for discrete walks see Kanade et al.\ \cite{K}. The product
+estimate with $k$ paths, the use of a positive-mass set of targets
+and the two constructions for the cap were developed in this project.
+No claim of historical priority is made. The checks in \texttt{check.py}
+test rounding and small product generators. They are separate from the
+asymptotic proof.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:12 UTC (10:12 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/capped-consensus}{\texttt{problems/graph-hunt-2/capped-consensus}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{Bo}
+C.~Bordenave, A new proof of Friedman's second eigenvalue theorem and
+its extension to random lifts, Theorem~1.
+\href{https://arxiv.org/abs/1502.04482v4}{arXiv:1502.04482v4}.
+
+\bibitem{Br}
+D.~A.~Brewster, J.~Svoboda, D.~Roscow, K.~Chatterjee, J.~Tkadlec
+and M.~A.~Nowak, Maintaining diversity in structured populations,
+\emph{PNAS Nexus} \textbf{4} (2025), pgaf252.
+\href{https://doi.org/10.1093/pnasnexus/pgaf252}{Article and discussion}.
+
+\bibitem{K}
+V.~Kanade, F.~Mallmann-Trenn and T.~Sauerwald, On coalescence time
+in graphs: When is coalescing as fast as meeting?
+\href{https://arxiv.org/abs/1611.02460}{arXiv:1611.02460}.
+
+\bibitem{O}
+R.~I.~Oliveira, On the coalescence time of reversible random walks,
+\href{https://arxiv.org/abs/1009.0664v3}{arXiv:1009.0664v3} (2010).
+
+\bibitem{OC}
+Z.~J.~Lewis, \emph{Fastest and slowest consensus on undirected
+graphs}, preprint, December 2026.
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/graph-hunt-2/consensus/main.tex}{Companion preprint}.
+\end{thebibliography}
+\end{document}

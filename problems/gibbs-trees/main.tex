@@ -1,0 +1,81 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,longtable,booktabs}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Two agreement thresholds for random spanning trees},
+ pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Two agreement thresholds for random spanning trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\usepackage{tikz}
+\definecolor{warm}{RGB}{167,73,30}
+\newcommand{\profiles}{
+\begin{center}
+\begin{tikzpicture}[x=1.41cm,y=3.28cm,font=\footnotesize]
+\foreach \j/\p in {0/0,.25/0.25,.5/0.50,.75/0.75,1/1}{
+\draw[ink!17] (-6,\j)--(3,\j);
+\node[left] at (-6.05,\j) {\p};}
+\draw[ink!60] (-6,1.0)--(-6,0)--(3,0);
+\foreach \j/\p in {-6/{1/64},-5/{1/32},-4/{1/16},-3/{1/8},-2/{1/4},-1/{1/2},0/1,1/2,2/4,3/8}{
+\draw[ink!60] (\j,0)--(\j,-.02);
+\node[below] at (\j,-.02) {$\p$};}
+\draw[densely dotted,ink!70] (-6,.5)--(3,.5);
+\draw[thick,ink] plot[domain=-6:3,samples=121] (\x,{exp(-0.34657359028*exp(-0.69314718056*\x))});
+\draw[thick,warm] plot[domain=-6:3,samples=121] (\x,{exp(-0.0385081767*exp(-0.69314718056*\x))});
+\draw[ink,dashed] (-1,0)--(-1,.5);
+\draw[warm,dashed] (-4.169925,0)--(-4.169925,.5);
+\fill[ink] (-1,.5) circle (1.7pt);
+\fill[warm] (-4.169925,.5) circle (1.7pt);
+\node[anchor=west,warm,align=left] at (-5.94,.86) {Same discovery order\\$\beta=c\,n^3$};
+\node[anchor=west,ink,align=left] at (.02,.33) {Same tree\\$\beta=c\,n^2$};
+\node at (-1.5,-.285) {Coefficient $c$ on each transition's own scale};
+\end{tikzpicture}
+\par\small\textit{Limiting agreement probabilities.} The halfway points occur at
+$c=1/18$ for the discovery order and $c=1/2$ for the final tree.
+\end{center}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Two agreement thresholds for\\[3pt]random spanning trees\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+Give each edge of the complete graph an independent uniform label and use
+the exponential of its negative label times $\beta$ as conductance. At
+$\beta\sim a n^2$ the probability that the weighted spanning tree equals the
+minimum spanning tree tends to $2^{-1/(2a)}$. At $\beta\sim b n^3$ the
+probability that the Aldous--Broder walk follows Prim's entire discovery
+order tends to $2^{-1/(18b)}$. These laws determine both transitions in
+K\'usz's Problem 2. The conditional probabilities have random limits. We
+also identify the low costs as subset sums of Poisson points and determine
+the ranks carrying any prescribed fraction of Gibbs mass, on a logarithmic
+scale when the required number grows exponentially.
+\end{abstract}
+\input{proof.tex}
+\end{document}

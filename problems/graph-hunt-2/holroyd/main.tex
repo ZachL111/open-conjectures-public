@@ -1,0 +1,713 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp hitting windows in reversible Markov chains},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp hitting windows}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp hitting windows\\[3pt] in reversible Markov chains\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+For the first visit to a state of an irreducible reversible Markov
+chain on $n$ states, we determine the largest probability of a hit
+in $w$ consecutive steps starting at $t$, as $n\to\infty$ and
+$t/n\to\infty$. At width one the sharp equivalent is
+$\sqrt{n/\pi}/t$. For every width at least two the answer is
+asymptotic to the standard Gaussian mass of a centered interval
+of length $w\sqrt n/t$. In particular the sharp correction factor
+in Holroyd's interval question is asymptotic to $\sqrt{n/(2\pi)}$
+in the reversible class. The proof separates the two ends of the
+spectrum after loop erasure. A mixture of negative binomial laws
+gives a simpler argument for long windows and an exact finite
+formula when the killed spectrum is nonnegative.
+\end{abstract}
+
+\section{The point and interval questions}
+
+For a discrete-time Markov chain started at $x\ne y$, let
+$\tau=\inf\{j\ge0:X_j=y\}$. Let $M_n(t,w)$ be the supremum of
+$\PP_x(t\le\tau<t+w)$ over all irreducible reversible chains on
+$n$ states and distinct $x,y$. Both $t$ and $w$ are positive integers.
+The transitions, including the holding probabilities, may be arbitrary
+subject to these hypotheses.
+
+Norris, Peres and Zhai \cite[Theorem~1.3]{NPZ} proved the sharp order
+of the point probability for large $t$. In the same paper they
+recorded Holroyd's conjecture that $\PP_x(t\le\tau\le t+n)$ is
+$O(n/t)$ on all $n$-state chains for $t>n$. Chiclana
+\cite[Appendix~B]{C} disproved this even on bounded-degree trees.
+We consider the optimal constants and the dependence on the width
+for reversible chains. The order $\sqrt n$ of the correction in the reversible class also
+follows by summing the point bound of \cite{NPZ} and considering slowly
+advancing paths. The sharp factor requires controlling parity.
+
+
+\begin{theorem}\label{th:window}
+Write $\Psi(z)=2\Phi(z/2)-1$, with $\Phi$ the standard normal
+distribution function. As $n\to\infty$ and $t/n\to\infty$,
+\[
+          M_n(t,1)\sim\frac{\sqrt{n/\pi}}{t},\qquad
+          M_n(t,w)\sim\Psi\left(\frac{w\sqrt n}{t}\right)
+              \quad (w\ge2).
+\]
+The latter equivalent holds along every sequence of widths $w\ge2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:holroyd}
+The sharp factor multiplying $n/t$ in Holroyd's window satisfies
+\[
+     \sup_{t>n}\frac{t}{n} M_n(t,n+1)\sim\sqrt{\frac{n}{2\pi}} .
+\]
+\end{corollary}
+\begin{proof}
+If $t/n$ stays bounded, the ratio on the left is bounded. If
+$t/n\to\infty$, use Theorem~\ref{th:window} and
+$\Psi(z)\le z/\sqrt{2\pi}$. These alternatives suffice by passage
+to subsequences. Taking $t=n^2$ attains the equivalent because
+$\Psi(z)\sim z/\sqrt{2\pi}$ at zero.
+\end{proof}
+
+Put $m=n-1$ and write $Q$ for the transient matrix obtained by
+deleting the row and column of $y$. The notation $M_n^+(t,w)$
+restricts the same supremum to chains in which $Q$ has only
+nonnegative eigenvalues. For $0<p<1$ let $T_{j,p}$ be the number of
+independent Bernoulli trials needed for $j$ successes with probability
+$p$ per trial. Include $p=1$ by continuity.
+
+\begin{theorem}\label{th:exact}
+For all $n,t,w$ with $t\ge m$,
+\[
+ M_n^+(t,w)=U_m(t,t+w-1),\qquad
+ U_j(a,b):=\max_{0<p\le1}\PP(a\le T_{j,p}\le b).
+\]
+For $a>j$ the maximum occurs at
+\[
+ p=1-\left(\binom{a-1}{j}\bigg/\binom{b}{j}\right)^{1/(b-a+1)}.
+\]
+For $a=j$ it occurs at $p=1$.
+\end{theorem}
+
+Theorem~\ref{th:exact} gives a useful upper bound for general
+reversible chains by pairing consecutive steps. For odd widths the
+pairing leaves a possible excess of one step. The difference matters
+at fixed width. Sections~\ref{sec:fourier}--\ref{sec:odd} give the
+Fourier argument that determines the excess.
+
+
+\section{The conditional generating function}
+
+We use the last-exit decomposition of Norris, Peres and Zhai
+\cite[Section~4]{NPZ}, related to the spectral representation of
+Miclo \cite{M}. We give the necessary argument. In a trajectory
+terminated on first hitting $y$, begin at $v_1=x$ and after the
+last visit to $v_j$ take the next vertex as $v_{j+1}$. Stop at
+$v_{\ell+1}=y$. The resulting path is simple and $\ell\le m$.
+Let $Q_j$ be the restriction of $Q$ to the vertices left after deleting
+$v_1,\ldots,v_{j-1}$.
+
+All these matrices are similar to real symmetric matrices by diagonal
+conjugation with the square roots of the reversible masses. Their
+spectral radii are strictly less than one. From every state there
+is a positive chance of hitting $y$ within $n$ steps, bounded below
+uniformly on the finite state space. Killing on further states only
+decreases survival probabilities.
+
+Condition on the last-exit path, of positive probability. The
+conditional generating function of $\tau$ is
+\begin{equation}\label{eq:pgf}
+ G(z)=z^\ell\prod_{j=1}^{\ell}
+ \frac{[(I-zQ_j)^{-1}]_{v_jv_j}}{[(I-Q_j)^{-1}]_{v_jv_j}}
+   =c z^\ell\frac{\det(I-zQ_{\ell+1})}{\det(I-zQ)},
+ \qquad G(1)=1.
+\end{equation}
+Indeed at $v_j$ one may insert any returning path avoiding $y$ and
+the earlier vertices, before taking the fixed step to $v_{j+1}$.
+These choices uniquely reconstruct a trajectory with the given
+last exits. Their weights multiply. Summing over returning lengths
+gives the diagonal resolvents, and normalization cancels the fixed
+transition factors. The cofactor formula telescopes the determinants.
+An empty determinant equals one. This proof also works for a
+substochastic $Q$ reversible on its transient states with eventual
+absorption, regardless of how the absorbing state would be left.
+
+
+\section{An exact envelope and the long windows}
+
+\subsection*{The nonnegative case}
+
+Suppose $Q$ has nonnegative eigenvalues. Each $Q_j$ does too, by
+restriction of the symmetric form. Thus every normalized diagonal
+resolvent in \eqref{eq:pgf} is a mixture of
+$(1-\lambda)/(1-\lambda z)$ for $0\le\lambda<1$, by the spectral
+theorem with nonnegative squared eigenvector coefficients. Including
+the $\ell$ factors $z$, we have a mixture of sums of $\ell$ independent
+geometric waits on the positive integers.
+
+We use the negative binomial mixture in Yu \cite[proof of Theorem~5]{Y}.
+For clarity, let the success parameters be $p_1,\ldots,p_\ell$.
+The failures before success in trial sequence $i$ have the mixed
+Poisson law of mean $(1-p_i)E_i/p_i$ given independent rate-one
+exponentials $E_i$. Integrating the Poisson mass proves this identity.
+The sum $Z=\sum E_i$ has gamma law with shape $\ell$ and rate one,
+independent of $(E_i/Z)_i$, as follows by changing variables in the
+joint density. Conditional on these proportions the total Poisson
+mean is $Z$ times a fixed number $b\ge0$. Integrating over $Z$ gives
+the law of $T_{\ell,1/(1+b)}-\ell$. Therefore the full waiting time
+is a mixture of $T_{\ell,p}$ with a single common parameter $p$
+inside each component. The point maximization by equal parameters
+is already in \cite[Remark~3.4, following Nazarov's bound]{NPZ}.
+Here we keep an entire window under one mixture.
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+The derivative with respect to $p$ of
+$\PP(T_{j,p}\le b)=\PP(\mathrm{Bin}(b,p)\ge j)$ is
+$j\binom bj p^{j-1}(1-p)^{b-j}$, by telescoping the binomial sum.
+Subtract the derivative for $a-1$. For $a>j$ this gives the unique
+interior maximum stated in the theorem. At the maximizer,
+\[
+ b\,\PP(T_{j,p}=b)=(a-1)\PP(T_{j,p}=a-1).
+\]
+
+
+The left shift to $[a-1,b-1]$ thus increases the probability at the
+same parameter. Adding one deterministic trial to the wait returns
+to the original interval and gives a sum of $j+1$ positive geometric
+waits. The mixture just proved shows $U_{j+1}(a,b)\ge U_j(a,b)$.
+The case $a=j$ is immediate. Since $\ell\le m\le t$, this proves
+the upper bound.
+
+For the lower bound take a chain on $0,\ldots,m$ moving one step
+to the right with probability $p$ and otherwise holding, up to the
+target $m$. Its hitting time from zero is $T_{m,p}$. For $0<p<1$
+take a small positive probability from the holding probabilities at
+$1,\ldots,m-1$ and use it for a step left. Make the target step left
+as well. This gives an irreducible reversible chain by detailed
+balance along the path. The transient eigenvalues tend to $1-p>0$
+by continuity of the roots, so are positive for a sufficiently small
+perturbation. Finite window probabilities converge to the desired
+ones. The value at $p=1$ follows by a further limit.
+\end{proof}
+
+\subsection*{Pairing the killed steps}
+
+Put $a=t$, $b=t+w-1$. The transient matrix $Q^2$ with missing row
+mass sent to a cemetery state realizes the hitting time
+$\lceil\tau/2\rceil$. A hit on either step is retained. The transient
+part remains reversible with nonnegative spectrum. Hence if $t\ge2m$,
+\begin{equation}\label{eq:squeeze}
+ U_m(a,b)\le M_n(t,w)\le
+ U_m(\lceil a/2\rceil,\lceil b/2\rceil).
+\end{equation}
+Here we use only the upper-bound argument of Theorem~\ref{th:exact}
+for the cemetery chain. If $w$ is even and $a$ is even, the upper
+bound can instead be taken after conditioning on the first step,
+using the two endpoints $a-1,b-1$ in the ceilings. Since $a>1$,
+a first-step hit contributes nothing. This gives exactly $w/2$
+paired times regardless of the parity of $a$.
+
+
+\begin{lemma}\label{lem:normal}
+If $m\to\infty$ and $a/m\to\infty$, then uniformly over $w\ge1$,
+\[
+              U_m(a,a+w-1)\sim\Psi(w\sqrt m/a).
+\]
+\end{lemma}
+\begin{proof}
+Pass to subsequences along which $z=w\sqrt m/a$ converges in
+$[0,\infty]$. Let $b=a+w-1$. The mass at $s\ge a$ is
+\[
+ \PP(T_{m,p}=s)=\frac ms\binom sm p^m(1-p)^{s-m}.
+\]
+It increases to $p=m/s$ and decreases thereafter. Thus the maximizing
+parameter for the window lies in $[m/b,m/a]$.
+
+If $z\to0$, Stirling's formula at the maximizing parameter for each
+$s\in[a,b]$ gives a uniform upper bound
+$(1+o(1))\sqrt{m/(2\pi)}/a$. Taking $p=m/a$ gives the same equivalent
+at every one of these $s$. Indeed the logarithm of the ratio to the
+point maximum has magnitude $O(m(w/a)^2)=o(1)$ by Taylor's theorem
+in $p$ about $m/s$, using $p\asymp m/a$ throughout. Summing proves
+the assertion in this case.
+
+If $z$ has finite positive limit, then $p\sim m/a$ at the optimum.
+The mean and standard deviation are $m/p$ and $\sqrt{m(1-p)}/p$.
+The normalized sum converges to the standard normal. For instance
+the third absolute centered moment of each positive geometric wait
+is $O(p^{-3})$ by its geometric tail, so the Lyapunov ratio is
+$O(m^{-1/2})$. The distribution functions converge uniformly because
+the limit is continuous. The scaled window has limiting length
+$\lim z$, and its normal probability is maximal when centered.
+Taking $p=2m/(a+b)$ centers it. If $z\to\infty$, the same choice
+and Chebyshev's inequality give probability tending to one, since
+$w\sqrt m/(a+b)\to\infty$. This proves all three cases.
+\end{proof}
+
+Together with \eqref{eq:squeeze}, Lemma~\ref{lem:normal} proves the
+window equivalent for all $w\to\infty$ and for every fixed even $w$.
+Indeed the relative error in the scaled width tends to zero, and
+$\Psi$ is increasing and concave on the positive half-line with
+$\Psi(0)=0$. Only fixed odd widths remain.
+
+
+\section{Two ends of the spectrum}\label{sec:fourier}
+
+We now analyze \eqref{eq:pgf} for a fixed last-exit path. The estimates
+are uniform in this choice. All asymptotics in this and the next two
+sections are for $m\to\infty$ and $t/m\to\infty$ with fixed $w$.
+By eigenvalue interlacing for a symmetric matrix and a principal
+submatrix, we can pair each positive eigenvalue $b$ of $Q_{\ell+1}$
+with a distinct positive eigenvalue $a\ge b$ of $Q$, counting
+multiplicity. Pair negative eigenvalues in the same way using absolute
+values. To see the comparison, apply the maximum-minimum principle
+to subspaces supported on the retained coordinates, once for the matrix
+and once for its negative. Complete the lists with $b=0$ for each
+unpaired nonzero eigenvalue of $Q$. The two lists, denoted by $+$ and
+$-$, have sizes $m_+,m_-$ with $m_++m_-\le m$. Define
+\[
+ L_\pm(z)=\sum_{(a,b)\in\pm}\log\frac{1-bz}{1-az}.
+\]
+The logarithms are given by their power series at zero, convergent on
+a neighborhood of the closed unit disk. Thus
+\[
+          G(z)=c z^\ell\exp\{L_+(z)+L_-(-z)\}.
+\]
+In particular $G$ has no zero on the unit circle and
+$|G(e^{\ii\theta})|\le1$ there.
+
+\subsection*{Phase and amplitude}
+
+Put $D_a=1-2a\cos\theta+a^2$ and write
+\[
+ v_\theta(a)=\frac a{D_a},\qquad
+ f_\theta(a)=\frac{a\cos\theta-a^2}{D_a}.
+\]
+For each list let $V_\pm(\theta)$ and $F_\pm(\theta)$ be the sums
+of $v_\theta(a)-v_\theta(b)$ and $f_\theta(a)-f_\theta(b)$,
+respectively. Each $V_\pm$ decreases weakly on $[0,\pi]$ since
+\[
+ \frac{\partial v_\theta(a)}{\partial a}=
+            \frac{1-a^2}{D_a^2}
+\]
+is nonnegative and decreases there as a function of $\theta$.
+
+
+Let $A(\theta)=|G(e^{\ii\theta})|$ and take a continuous argument
+$\phi(\theta)$ for $G(e^{\ii\theta})$ on $[0,\pi]$. Differentiating,
+\begin{align}
+ \phi'(\theta)&=\ell+F_+(\theta)+F_-(\pi-\theta),\label{eq:speed}\\
+ (\log A)'(\theta)&=-\sin\theta\big(V_+(\theta)-V_-(\pi-\theta)\big).
+                                                         \label{eq:amp}
+\end{align}
+The difference in \eqref{eq:amp} is nonincreasing, so $A$ first
+decreases and then increases, allowing either piece to be empty.
+In particular its total variation is at most two.
+
+\begin{lemma}\label{lem:phase}
+For $0\le b\le a<1$ and $0\le\theta\le\pi$,
+\begin{equation}\label{eq:key}
+       |f_\theta(a)-f_\theta(b)|^2
+             \le v_\theta(a)-v_\theta(b).
+\end{equation}
+On $[\theta_0,\pi]$ the absolute value of $F_\pm$ is at most
+$\sqrt{m_\pm V_\pm(\theta_0)}$, and its total variation is at most
+four times this quantity.
+\end{lemma}
+\begin{proof}
+Abbreviate $f_\theta(a),v_\theta(a)$ by $f_a,v_a$.
+We have $f_a+1/2=(1-a^2)/(2D_a)>0$ and
+\[
+ f_a(f_a+1)=v_a\cos\theta-v_a^2\sin^2\theta.
+\]
+Subtracting the corresponding formula at $b$ gives
+\[
+ (f_a-f_b)(f_a+f_b+1)
+ =(v_a-v_b)\big(\cos\theta-(v_a+v_b)\sin^2\theta\big).
+\]
+The last factor has absolute value at most one since
+$2v_a(1-\cos\theta)\le1$ and likewise for $b$. Now
+$f_a+f_b+1\ge |f_a-f_b|$, proving \eqref{eq:key}.
+
+
+In the variable $u=\cos\theta$, the derivative of $f_a-f_b$ is
+$a(1-a^2)/D_a^2-b(1-b^2)/D_b^2$. The equality of these nonnegative
+terms reduces, after positive square roots and clearing denominators,
+to a linear equation in $u$. Unless constant, the difference therefore
+has at most one turning point. Its variation is at most four times its
+supremum in absolute value, bounded in turn by the square root of
+$v_{\theta_0}(a)-v_{\theta_0}(b)$. Sum and use Cauchy--Schwarz.
+\end{proof}
+
+\subsection*{A cutoff for Fourier inversion}
+
+Write $W_w(\theta)=\sum_{j=0}^{w-1}e^{-\ii j\theta}$. The conditional
+window probability is
+\begin{equation}\label{eq:invert}
+ \frac1\pi\operatorname{Re}\int_0^\pi
+     A(\theta) W_w(\theta)e^{\ii(\phi(\theta)-t\theta)}\,d\theta .
+\end{equation}
+The two endpoint moduli of $W_w$ are $w$ and $\one_{\{w\text{ odd}\}}$.
+Treat the half-arc adjoining zero using $V_+$ and the half-arc
+adjoining $\pi$ using $V_-$, in both cases using the angular distance
+$u$ to the corresponding endpoint. Write $\sigma$ for the sign of that
+endpoint, $A_\sigma$ for its modulus ($1$ or $|G(-1)|$), and
+$W_\sigma$ for the endpoint modulus of $W_w$.
+
+\begin{lemma}\label{lem:cut}
+Fix $c_0>0$. On either half-arc the portion satisfying
+$V_\sigma(u)\ge c_0 t^2/m$ contributes in absolute value, including
+the factor $1/\pi$, at most
+\begin{equation}\label{eq:gauss}
+ \left(\frac{A_\sigma W_\sigma}{\sqrt{c_0}}+o(1)\right)
+                        \frac{\sqrt m}{\sqrt{2\pi}\,t}.
+\end{equation}
+On any interval in the remaining portion on which
+$\phi'(\theta)\le(1-\eta)t$ for fixed $\eta>0$, the contribution
+is $O_{w,c_0,\eta}(1/t)$.
+\end{lemma}
+
+\begin{proof}
+On each half-arc the opposite $V$ is at most $m$, since
+$v_{\pi-u}(a)\le1$ for $u\le\pi/2$. Monotonicity and integration of
+\eqref{eq:amp} from the endpoint give on the first portion
+\[
+        A(\theta)\le A_\sigma
+        \exp\bigl(-(c_0t^2/m-m)(1-\cos u)\bigr).
+\]
+Here $m=o(t^2/m)$. On setting $s=ut/\sqrt m$ the exponential tends
+to $e^{-c_0s^2/2}$ and is bounded by $e^{-c_1s^2}$ for some $c_1>0$.
+Use $|W_w|\le w$, its continuity at the endpoint, and integrate the
+bound over the whole half-arc to obtain \eqref{eq:gauss}. In
+particular, the portion with $s>C$ costs at most
+$O_{w,c_0}(\sqrt m/t)\int_C^\infty e^{-c_1s^2}\,ds$.
+
+In the remaining portion Lemma~\ref{lem:phase} bounds the variation of
+$\phi'$ by $O_{c_0}(t)$, including the opposite term of variation
+$O(m)$. Let $\psi=\phi-t\theta$. On the specified interval
+$|\psi'|\ge\eta t$, hence $1/\psi'$ has size and total variation
+$O_{c_0,\eta}(1/t)$. The size and total variation of $A W_w$ are
+$O_w(1)$. Integrating by parts using
+$d(e^{\ii\psi})=\ii\psi'e^{\ii\psi}\,d\theta$ proves the claim.
+\end{proof}
+
+Pass to a subsequence on which $m_\pm/m\to q_\pm$ and
+$|G(-1)|\to\rho$. Use $\sqrt{m/(2\pi)}/t$ as unit.
+By \eqref{eq:speed} and Lemma~\ref{lem:phase}, below the cutoff the
+phase speed is at most $O(m)+\sqrt{m_\sigma c_0 t^2/m}$.
+Thus any fixed $c_0$ with $c_0 q_\sigma<1$ allows both bounds of
+Lemma~\ref{lem:cut} on the respective portions.
+
+
+Letting $c_0$ increase to $1/q_\sigma$, with infinity allowed, gives
+the following upper limit for the normalized window probability.
+\begin{equation}\label{eq:rough}
+                   w\sqrt{q_+}+\one_{\{w\text{ odd}\}}\rho\sqrt{q_-}.
+\end{equation}
+In particular the limit superior for width one is at most $\sqrt2$
+since $q_++q_-\le1$. Bounds along such subsequences bound the
+supremum over conditional paths and chains. Otherwise one could
+choose violating paths and extract the same convergent subsequences.
+
+\section{One step and the alternating example}\label{sec:one}
+
+To attain the width-one constant, use a directed limiting chain
+with $j$ pairs of states $(a_i,b_i)$ in sequence. From $a_i$ always
+move to $b_i$. From $b_i$ return to $a_i$ with probability $1-p$,
+and otherwise enter $a_{i+1}$, or the target after the last pair.
+The hitting time from $a_1$ is $2T_{j,p}$. For odd $t$, start one
+deterministic step earlier at an extra vertex before $a_1$.
+Set $\delta=t\bmod 2$, $j=\lfloor(m-\delta)/2\rfloor$, and
+$p=2j/(t-\delta)$. For large $m$ this belongs to $(0,1)$.
+
+These laws are limits of irreducible reversible chains on $n$
+vertices. Arrange the states in the indicated path order and put
+any unused vertex beyond the target. Give every missing backward
+step before the target a vanishing positive probability, taking it
+from the forward probability. Give the target positive transitions
+along the incident edges, and make the possible extra endpoint return.
+All edges of the path now have positive probabilities in both
+directions, so detailed balance follows recursively. For each fixed
+$n,t$ we can pass to the limit in the atom. By Stirling's formula,
+\[
+ \PP\left(T_{j,p}=(t-\delta)/2\right)
+ \sim\frac{2\sqrt{j/(2\pi)}}{t}
+ \sim\frac{\sqrt{n/\pi}}t .
+\]
+This supplies the matching lower bound for width one.
+
+
+\section{Odd windows of width at least three}\label{sec:odd}
+
+Fix such a width $w$. The desired upper limit in the same units is
+$w$. Equation~\eqref{eq:rough} proves this if $\rho=0$. It remains
+to address $\rho>0$. We will show that both ends then admit the
+smaller of the two spectral proportions in the cutoff calculation.
+
+\subsection*{Radial comparison}
+
+For $k\ge1$ put $B_{\pm,k}=\sum_{(a,b)\in\pm}(a^k-b^k)$. For odd
+$k$ we have
+\[
+ B_{+,k}-B_{-,k}=\tr Q^k-\tr Q_{\ell+1}^k\ge0
+\]
+by counting closed paths with their nonnegative weights. Taking the
+logarithm of the modulus of \eqref{eq:pgf} at $-1$ and using $G(1)=1$
+gives
+\begin{equation}\label{eq:odd}
+   2\sum_{k\ {\rm odd}}\frac{B_{+,k}-B_{-,k}}k=-\log|G(-1)|=O(1).
+\end{equation}
+Set $\epsilon=m^{-1/32}m/t$, $r=1-\epsilon$ and
+\[
+ U_\pm=\sum_{k\ge1}B_{\pm,k}r^k,\qquad
+ J_\pm=\sum_{k\ge1} k B_{\pm,k}r^k .
+\]
+These are the sums of increments from $b$ to $a$ of the functions
+\[
+ F_r^*(a)=\frac{ra}{1-ra},\qquad
+ V_r^*(a)=\frac{ra}{(1-ra)^2}
+\]
+respectively. By \eqref{eq:key} at angle zero for the pair $(ra,rb)$,
+\[
+                   U_\pm^2\le m_\pm J_\pm .
+\]
+The odd terms of $U_+-U_-$ and $J_+-J_-$ are bounded in absolute
+value by $O(\epsilon^{-1})$ and $O(\epsilon^{-2})$ respectively by
+\eqref{eq:odd} and $\sup_k k^d r^k=O_d(\epsilon^{-d})$ for $d=1,2$.
+
+
+The alternating versions of all four sums are $O(m)$ since replacing
+$r$ by $-r$ keeps the two rational functions bounded. Each full sum
+equals twice its odd part plus its alternating version. It follows
+that
+\begin{equation}\label{eq:tie}
+ |U_+-U_-|=o(t),\qquad |J_+-J_-|=o(t^2/m).
+\end{equation}
+
+\begin{lemma}\label{lem:radial}
+For fixed $C>0$ and $0\le u\le C\sqrt m/t$, each list satisfies
+\[
+ F_\pm(u)\le U_\pm+3\epsilon V_\pm(u),
+ \qquad J_\pm\le(1+o(1))V_\pm(u)+o(t^2/m).
+\]
+The estimates are uniform in the pairs and angles.
+\end{lemma}
+\begin{proof}
+For the first inequality fix a pair $a>b$ and abbreviate
+$A=1-a$, $B=1-b$, $D_a=1-2a\cos u+a^2$. We have
+\[
+ f_u(a)-f_u(b)=
+ \frac{(a-b)((1+ab)\cos u-a-b)}{D_aD_b},
+ \qquad
+ v_u(a)-v_u(b)=\frac{(a-b)(1-ab)}{D_aD_b}.
+\]
+Subtract $F_r^*(a)-F_r^*(b)$ from the first expression and divide
+by the second. Since $D_a\ge A^2$ and $D_b\ge B^2$, the result is
+at most
+\[
+ \frac{AB}{1-ab}\left(
+      1-r\frac A{1-ra}\frac B{1-rb}\right)
+ \le \frac{AB}{1-ab}\left(\epsilon+
+       \frac{\epsilon}A+\frac{\epsilon}B\right)\le3\epsilon.
+\]
+The middle inequality uses $1-xyz\le(1-x)+(1-y)+(1-z)$ on the
+unit cube. Summing proves the first bound.
+
+
+For the second, compare derivatives with respect to $a$. Set
+$u_0=C\sqrt m/t$ and $d=\sqrt{\epsilon u_0}$. Where $1-a\ge d$,
+\[
+ (V_r^*)'(a)=\frac{r(1+ra)}{(1-ra)^3}
+ \le\frac{1+a}{(1-a)^3}
+ = \frac{\partial v_u(a)}{\partial a}
+         \left(\frac{D_a}{(1-a)^2}\right)^2
+ \le (1+u_0/\epsilon)^2\frac{\partial v_u(a)}{\partial a}.
+\]
+Here $u_0/\epsilon=C m^{-15/32}\to0$. On the remaining interval the
+radial derivative is at most $2/\epsilon^3$. Integrate on each
+pair interval and sum. The error is at most
+$2md/\epsilon^3=o(t^2/m)$, since the ratio to $t^2/m$ is at most
+$2m^{1/16}\sqrt{u_0/\epsilon}$. This proves the second estimate.
+\end{proof}
+
+\subsection*{Finishing the cutoff}
+
+Write $q_*=\min(q_+,q_-)$. Fix $c_0>0$ with $c_0 q_*<1$. On the
+part of the half-arc with $u\le C\sqrt m/t$ and
+$V_\sigma(u)<c_0t^2/m$, Lemma~\ref{lem:radial} and \eqref{eq:tie}
+give, for the sign $\nu$ with $q_\nu=q_*$,
+\[
+ \phi'(\theta)\le U_\nu+o(t)
+ \le\sqrt{m_\nu J_\nu}+o(t)
+ \le\bigl(\sqrt{c_0q_*}+o(1)\bigr)t.
+\]
+Indeed the opposite angular term is $O(m)$ and
+$\epsilon t^2/m=o(t)$. Thus the second part of Lemma~\ref{lem:cut}
+still applies to this interval. The part above the cutoff satisfies
+\eqref{eq:gauss} as before.
+
+
+On $u>C\sqrt m/t$ use Lemma~\ref{lem:cut} with the coarse cutoff
+$c_0=1/2$. The normalized bound there tends to zero as $C\to\infty$
+after the limit superior, by the Gaussian tail estimate and the
+strict phase-speed bound below this cutoff. Now let the original
+$c_0$ increase to $1/q_*$, allowing infinity. The total normalized
+upper limit for an odd width $w\ge3$ is at most
+\[
+       (w+\rho)\sqrt{q_*}\le(w+1)/\sqrt2 < w .
+\]
+This strict inequality applies in the case $\rho>0$.
+Together with the case $\rho=0$ and the lower bound
+in \eqref{eq:squeeze} it proves the desired equivalent. Every sequence
+of widths has a subsequence on which the widths are fixed or tend
+to infinity. This completes Theorem~\ref{th:window}.
+
+\clearpage
+\section{A continuous-time consequence}
+
+For arbitrary rates the same mixture gives a finite formula. The
+representation by sums of exponentials is classical \cite{M}.
+We include the consequence for intervals to clarify the effect of
+parity in discrete time.
+
+\begin{corollary}
+For continuous-time irreducible reversible chains on $n=m+1$ states
+with unrestricted rates, write $b_x(t)$ for the density of the first
+hit of $y\ne x$. At every $t>0$,
+\[
+       \sup t\,b_x(t)=\frac{m^m e^{-m}}{(m-1)!}
+                          \sim\sqrt{\frac{m}{2\pi}} .
+\]
+For a fixed interval $[a,b]$ with $0<a<b$, the supremum of its
+hitting probability is the probability of that interval under a
+gamma law with shape $m$ and rate $m\log(b/a)/(b-a)$.
+\end{corollary}
+\begin{proof}
+For a generator $L$ choose $\lambda$ so large that $I+L/\lambda$
+is stochastic with nonnegative eigenvalues. Running this discrete
+chain at the times of an independent Poisson process of rate $\lambda$
+gives the continuous chain by the matrix exponential series.
+The discrete hitting count is a mixture of $T_{j,p}$ with $j\le m$
+as above. Conditional on a component, the time for that many Poisson
+arrivals has a gamma law with shape $j$ and rate $\lambda p$,
+by independent thinning.
+
+Such a gamma variable is a sum of $j$ scaled independent standard
+exponentials. Append $m-j$ more with zero multipliers and condition
+on the vector of proportions, independent of the sum of the $m$
+standard exponentials. This gives a mixture of gamma laws with
+shape $m$ and variable rate. At any positive time their densities
+are uniformly bounded on a neighborhood of that time by direct
+maximization over rates, so the mixture gives the continuous density
+pointwise.
+
+For rate $s$ maximize $s^m t^{m-1}e^{-st}/(m-1)!$ at $s=m/t$.
+For the interval, differentiating the integral between $sa$ and $sb$
+of the unit-rate density gives the unique maximum at
+$b^me^{-sb}=a^me^{-sa}$. Both optima are approached by a path with
+constant forward rate $s$ and positive backward rates tending to zero.
+Each such path is reversible, and the hitting probabilities and
+positive-time densities converge by continuity of the killed matrix
+exponential and its derivative. Stirling's formula gives the equivalent.
+\end{proof}
+
+
+\clearpage
+\section*{Scope and provenance}
+
+This candidate proof awaits independent review. The initial question,
+the sharp order for one time, the last-exit method and the point
+maximization over geometric waits are from \cite{NPZ}. We use the
+negative binomial mixture from \cite{Y}. The optimization for whole
+windows, the separation of positive and negative spectral contributions
+and the radial comparison for odd widths were derived in this project.
+The numerical and rational checks in \texttt{check.py} play no role
+in the proofs. The leading constants proved here concern reversible
+chains. A separate project note studies general chains.
+
+For a finite check of \eqref{eq:pgf} the program sums the weighted
+determinant numerators over simple paths and compares the resulting
+coefficients with direct multiplication by $Q$, through time sixteen.
+It also compares absorption in $Q^2$ with the even-time distribution
+of $\tau$. Both tests use exact fractions on all connected labelled
+graphs of orders two to five, taking the target to be the last vertex,
+both with ordinary transitions and with added holding weights.
+There are $6\,070$ start and matrix choices. Separate rational tests
+cover the phase, radial and derivative identities. The final examples
+of convergence to the limiting constants are numerical illustrations.
+
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:41 UTC (10:41 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/holroyd}{\texttt{problems/graph-hunt-2/holroyd}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+R.~Chiclana, Nonconcentration of hitting times for random walks on
+graphs, \href{https://arxiv.org/abs/2605.17513v1}{arXiv:2605.17513v1},
+Appendix~B (2026).
+
+\bibitem{M}
+L.~Miclo, On absorption times and Dirichlet eigenvalues,
+\emph{ESAIM Probab. Statist.} \textbf{14} (2010), 117--150.
+\href{https://www.numdam.org/item/PS_2010__14__117_0/}{Journal article}.
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai, Surprise probabilities in Markov
+chains, \emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{Journal article}.
+We cite the numbering of
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1},
+Theorem~1.3, Remark~3.4, Section~4 and Conjecture~7.2.
+
+\bibitem{Y}
+Y.~Yu, Stochastic ordering of exponential family distributions and
+their mixtures, \emph{J. Appl. Probab.} \textbf{46} (2009), 244--254.
+\href{https://arxiv.org/pdf/0909.4570#page=10}{Theorem~5 and proof}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,402 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp word bounds for three and four classical states},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp word bounds}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp word bounds\\[3pt] for three and four classical states\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{abstract}
+For $d=3,4$ we show that the probability of any binary word whose
+deterministic complexity exceeds $d$ is at most
+$(d/(d+1))^{d+1}$ on a classical clock with $d$ states.
+We classify all words attaining equality. This proves the
+corresponding cases of Observation~3 of Vieira and Budroni.
+A bound for one-tick words reduces the arbitrary-length question
+to a finite test involving words of length at most $d^2$.
+We give an integer certificate procedure for the remaining
+17 and 117 words, respectively.
+\end{abstract}
+
+\section{The uniform bound}
+
+A classical clock has $d$ states, an initial distribution and
+nonnegative matrices $T_0,T_1$ with stochastic sum. At each step
+it emits $a$ and moves from $i$ to $j$ with probability
+$(T_a)_{ij}$. The rule is fixed. For a word $w$ write $T_w$
+for the product of its letter matrices in order. The maximum
+row sum $\norm{T_w}$ is its largest probability over initial
+distributions. In particular, the norm of a word is at most
+the norm of any contiguous subword by submultiplicativity.
+
+The deterministic complexity $D(w)$ in \cite[Sec.~3]{VB} is
+the smallest number of states on which a clock can produce $w$
+with certainty. Under certainty we may choose any supported
+starting state and one positive transition per state, since the
+path through the length of $w$ still has positive probability.
+Thus $D(w)\le d$ exactly when $w$ begins a deterministic output
+with a path of length $h\ge0$ followed by a repeating block of
+length $p\ge1$, with $h+p\le d$.
+
+\begin{theorem}\label{th:main}
+For $d\in\{3,4\}$ put $B_d=(d/(d+1))^{d+1}$.
+Every binary word $w$ with $D(w)>d$ satisfies
+\[
+                              \norm{T_w}\le B_d .
+\]
+The words attaining equality for some clock are exactly
+$0^d1\,0^j$ with $0\le j\le d-1$, and their bit exchanges.
+\end{theorem}
+
+Since $B_d<1/e$, this gives the indicated dimensions of the
+uniform probability bound in \cite[Observation~3]{VB}. It also
+proves their Conjecture~1 at $D(w)=d+1$, where the one-way
+clock in \cite{BVW,VB} attains $B_d$ for the comparison word.
+A companion preprint \cite{T} gives the stronger dependence on
+$D(w)$ for two states. The present result leaves that dependence
+open at higher complexities for $d=3,4$.
+
+\section{A one-tick estimate}
+
+We recall the following estimate from \cite{O} for use in the
+finite reduction and its equality case. Here $\one$ denotes
+the column of ones.
+
+\begin{lemma}\label{lem:one}
+Let $Q$ be a nonnegative $d$ by $d$ matrix with row sums at most
+one, and $\alpha$ a probability row. For $L>d$,
+\[
+                \alpha Q^{L-1}(I-Q)\one\le B_d .
+\]
+Equality requires $L=d+1$. In this case it holds precisely when,
+up to relabeling, $\alpha$ starts at state one and
+\[
+          Q=rI+(1-r)S,\qquad r=1/(d+1),\qquad
+          S_{ij}=\one_{\{j=i+1\}}.
+\]
+\end{lemma}
+\begin{proof}
+Send missing row probabilities to an absorbing target. On a path
+hitting this target, retain the initial vertex, then the vertex
+after its last visit, and iterate until termination. Conditional on
+a fixed retained path with $s$ internal vertices, the additional
+length has the following description, by the last-exit argument of
+Norris, Peres and Zhai \cite[Sec.~4]{NPZ}. At each retained vertex
+one inserts an arbitrary list of first returns avoiding earlier
+retained vertices and the target. Such choices reconstruct the
+path uniquely. Their weights multiply, so the lists are independent.
+At list $i$ the count has mass $(1-x_i)x_i^n$, $n\ge0$, where
+$x_i<1$ is the probability of an allowed return. Given the count,
+the lengths are independent with the conditional return law.
+
+For completeness we use the negative binomial mixture of
+Yu \cite[proof of Theorem~5]{Y} with marks as in \cite{O}.
+Given independent unit-rate exponential variables $E_i$, draw
+independent Poisson counts of means $a_iE_i$ with $a_i=x_i/(1-x_i)$.
+Integration gives the required geometric counts. The sum $S_0$
+of the exponentials is independent of their uniform simplex
+proportions $U_i=E_i/S_0$ and has density
+$t^{s-1}e^{-t}/(s-1)!$, by change of variables.
+Write $a=\sum_i a_i U_i$. If all $a_i$ are zero the target
+excess $L-s>0$ is impossible. Otherwise $a>0$ almost surely.
+Given the exponentials the total count is Poisson of mean $aS_0$.
+In random order its types are independent draws of probabilities
+$a_i U_i/a$ conditional on that count. Thus given the proportions
+we can sample an infinite sequence of positive return lengths by
+these type probabilities, independently of a total count with mass
+\[
+         \binom{s+n-1}n p^s(1-p)^n,\qquad p=(1+a)^{-1},
+\]
+obtained by integrating out $S_0$. At most one positive count
+yields the desired excess. For $n\ge1$ the mass is maximized at
+$p=s/(s+n)$. These maxima decrease strictly, since their consecutive
+ratio is $(1+1/n)^n/(1+1/(s+n))^{s+n}<1$.
+The maximum at one is $B_s\le B_d$, with strict inequality for
+$s<d$. Averaging and allowing for paths that never hit proves
+the estimate.
+
+At equality all positive-weight retained paths have $s=d$,
+the hit occurs almost surely, and $a=1/d$ almost surely. Full
+support of the proportions forces $a_i=1/d$ for each $i$, so
+$x_i=r$. The first return length in every list must equal $L-d$
+almost surely. The final list can use only a self-loop, forcing
+$L-d=1$. Along a chosen retained path all vertices therefore have
+self-loops of weight $r$. A backward step would give a longer
+allowed return at its destination by following the retained steps
+and then that edge. A step skipping a vertex or an early hit would
+give a shorter retained path. Starting at any later vertex also
+gives a shorter path. This proves the required form. Conversely
+exactly one self-loop along the route gives probability $B_d$.
+\end{proof}
+
+\section{Reducing to finitely many words}
+
+Let $w$ have $D(w)>d$ and take its shortest prefix $H$ of
+complexity greater than $d$. The prefix without its last bit
+follows some path of length $h$ and cycle of length $p$ as
+above. The last bit must break this output.
+
+\begin{lemma}\label{lem:period}
+If $H$ ends in $V^d c$, where $V$ is a nonempty word and $c$
+differs from its first bit, then $\norm{T_w}\le B_d$.
+For $d\ge2$, equality requires the form of word in
+Theorem~\ref{th:main}.
+\end{lemma}
+\begin{proof}
+Set $Q=T_V$. Since $T_c\one\le(I-Q)\one$, the claim follows by
+Lemma~\ref{lem:one} with $L=d+1$ applied after any preceding
+prefix. At equality $Q$ has the displayed form in that lemma,
+the preceding prefix must be certain, and the state entering
+$V^d c$ must be state one. This state reaches every state with
+positive probability in $d$ steps of $Q$. Hence
+$T_c\one=(I-Q)\one$, which vanishes except at the last state.
+Thus $T_c$ has rank one. Since $Q$ is invertible, $V$ cannot
+contain $c$ and consists solely of the opposite bit, say zero.
+
+Put $A=T_0$. If $V$ has length $p$, we have $A^p\one=A\one$.
+Invertibility gives $A^{p-1}\one=\one$. For $p>1$ this would
+imply $A\one=\one$, contradicting the positive exit. Thus $p=1$
+and $A=Q$. No nonempty prefix can precede $0^d1$, because the
+last step of such a prefix would have to emit a prescribed bit
+and reach state one with certainty. No entry in the first column
+of either matrix equals one.
+
+After the tick the remaining word must be certain. Each state
+has a positive self-loop emitting zero, so this word must consist
+of zeros. From every state the tick has positive probability
+within $d$ steps, proving the bound on its length.
+Conversely, with $Q$ as in Lemma~\ref{lem:one}, sending the tick
+back to state one allows $d-1$ certain zeros. The word $0^d1$
+has complexity $d+1$ since a state repetition before the tick
+would continue producing zeros. Thus all the stated examples
+are admissible and attain equality.
+\end{proof}
+
+
+If $|H|-1\ge h+dp$, the final $dp$ bits before the break consist of
+$d$ copies of a cyclic shift of the period. Lemma~\ref{lem:period}
+applies. Thus it remains to check $|H|\le h+dp\le d^2$.
+One word in this range admits a useful separate estimate.
+
+\begin{lemma}\label{lem:extra}
+For $d\ge2$ the word $0^{d-1}1\,0^d$ has norm at most
+$B_{d-1}<B_d$.
+\end{lemma}
+\begin{proof}
+Put $s=\norm{T_0^d}$ and take a state $y$ attaining this row sum.
+Run the clock to its first one, counting the emitting state as
+visited. Split according to whether $y$ is reached before that one.
+Given that $y$ is reached, the probability of a first one exactly
+at $d$ is at most $1-s$. Indeed if $y$ is reached after $j<d$
+zeros this requires a one within the next $d$ steps, and later
+arrivals cannot contribute.
+
+On paths producing a one before reaching $y$, condition on that
+event if it has positive probability. This gives a clock on at
+most $d-1$ states. For clarity, write $h_i$ for the chance of that
+event from $i$. Retain states with $h_i>0$, reweight the initial
+distribution proportionally to $h_i$, multiply zero transitions
+from $i$ to $j$ by $h_j/h_i$, and divide the tick probability at
+$i$ by $h_i$. The first-step identity makes the rows stochastic
+and the factors telescope. Lemma~\ref{lem:one} bounds the chance
+of a tick at $d$ under this conditioning by $B_{d-1}$.
+Paths in neither class cannot contribute. The last $d$ zeros
+have conditional probability at most $s$, so the desired
+probability is at most
+\[
+             s\max\{1-s,B_{d-1}\}\le B_{d-1},
+\]
+using $B_{d-1}\ge B_1=1/4$.
+\end{proof}
+
+\section{Certificate for the remaining prefixes}
+
+By bit exchange take $H$ to start with zero. Enumerate the words
+of lengths $d+1,\ldots,d^2$ satisfying the following tests.
+\begin{enumerate}
+\item The word has complexity above $d$. Its prefix without the
+last bit has complexity at most $d$.
+\item There is no suffix $V^d c$ from Lemma~\ref{lem:period}
+with $1\le |V|\le d$.
+\item It is different from the word of Lemma~\ref{lem:extra}.
+\end{enumerate}
+For the complexity test one may use exactly $d$ path and cycle
+positions by extending a shorter path along its cycle. Thus one
+need only test the $d$ possible initial path lengths $0$ through
+$d-1$, with period equal to the remaining number of positions.
+
+\begin{lemma}\label{lem:finite}
+All the words passing these tests have norm strictly below $B_d$
+for $d=3,4$.
+\end{lemma}
+\begin{proof}[Proof by finite computation]
+Parameterize the model by $p_i$, the probability of emitting zero
+at state $i$, and $u_{cij}$, the conditional probability of moving
+to $j$ given bit $c$ from state $i$. When the bit has probability
+zero choose any conditional law. By relabeling take
+$p_1\ge\cdots\ge p_d$. Every row $u_{ci\cdot}$ sums to one.
+
+For each possible starting state recursively subdivide the
+parameter cube, retaining intervals for the coordinates. A cut
+at the midpoint of one interval gives two closed halves. For $p_i$
+propagate the order constraints. For a conditional row with
+intervals $[l_j,h_j]$ intersect each interval with
+\[
+            \left[1-\sum_{k\ne j}h_k,\
+                  1-\sum_{k\ne j}l_k\right].
+\]
+No feasible point is lost.
+
+At a terminal box begin with a suffix probability bound $v_j=1$
+in every state. Traverse the word backwards. At bit $c$ replace
+each bound simultaneously by
+\[
+           v_i'=\max_{p_i}|c-p_i|\
+                      \max_{u_{ci\cdot}}\sum_j u_{cij} v_j.
+\]
+The first maximum is at an interval endpoint. For the second
+sort the indices so that $v_{j_1}\ge\cdots\ge v_{j_d}$. Put
+$C_k=\min(\sum_{r\le k}h_{j_r},1-\sum_{r>k}l_{j_r})$.
+Summation by parts gives the upper bound
+\[
+          v_{j_d}+\sum_{k=1}^{d-1}(v_{j_k}-v_{j_{k+1}})C_k,
+\]
+since each initial segment has probability at most $C_k$.
+These bounds hold even when distinct steps use different maximizing
+rows, so induction proves the bound for each fixed clock.
+Use a grid with denominator $2^{24}$, rounding the second maximum
+upwards on that grid and rounding the product upwards again.
+Every split is at a grid point strictly inside its interval,
+using the lower grid point when the exact midpoint is between
+grid points. The checker compares the final bound at the specified
+start to $B_d$ by strict integer cross multiplication.
+
+The accompanying \texttt{cases.py} enumerates candidate breaks on
+deterministic routes, and \texttt{generate.cpp} writes a stream of
+binary trees of cuts. It uses floating-point scores only to choose
+coordinates. The separate \texttt{verify.cpp} enumerates all binary
+words under the tests above, independently of the generator. For
+each required word and initial state it reads a tree in preorder,
+where a period denotes a terminal box and a byte with value
+$65+j$ splits coordinate $j$, numbering from zero. The coordinates
+are the $p_i$ followed by the $u_{cij}$ in lexicographic order.
+The lower half is visited first. The checker verifies every leaf
+using only integer operations, checks completeness, and rejects
+extra tree data. The quantities before scaling down require fewer
+than 63 bits, since each product has at most two factors of
+$2^{24}$ and at most four destinations occur in a row.
+
+The command \texttt{bash check.sh} in this folder generates and
+checks both streams. The run recorded in
+\texttt{check.txt} covers 17 words and 90,903 terminal boxes at
+$d=3$, and 117 words and 141,862,134 terminal boxes at $d=4$.
+All terminal comparisons are strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The first prefix of complexity greater than $d$ falls under
+Lemma~\ref{lem:period}, Lemma~\ref{lem:extra} after any bit
+exchange, or Lemma~\ref{lem:finite}. Only the first permits
+equality, with the words classified there.
+\end{proof}
+
+\section*{Provenance and scope}
+
+The model, conjecture and one-way example are from \cite{VB,BVW}.
+The single-tick argument from \cite{O} uses \cite{NPZ,Y}.
+The proposed new steps are to use periodic blocks to reduce the
+uniform bound to finitely many words at each dimension, analyze
+the equality case after this reduction, and check the remaining
+prefixes for dimensions three and four. The interval method
+extends the approach in \cite{T} to conditional probability rows
+on higher-dimensional simplices. Both implementations belong to
+this project. The finite computations check the indicated inequalities
+only. The complete argument awaits independent review.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:50 UTC (12:50 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/small-state-words}{\texttt{problems/graph-hunt-2/small-state-words}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+Ticking-clock performance enhanced by nonclassical temporal
+correlations, \emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\href{https://doi.org/10.1103/PhysRevResearch.3.033051}{Journal article}.
+\href{https://arxiv.org/abs/2005.04241v2}{arXiv:2005.04241v2}.
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{Journal article}.
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}.
+
+\bibitem{O}
+Z.~J.~Lewis, A sharp finite-memory bound for the first tick,
+preprint, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/one-tick}{\texttt{problems/graph-hunt-2/one-tick}}.
+
+\bibitem{T}
+Z.~J.~Lewis, Word probabilities with two classical states,
+preprint, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/two-state-words}{\texttt{problems/graph-hunt-2/two-state-words}}.
+
+\bibitem{VB}
+L.~B.~Vieira and C.~Budroni,
+Temporal correlations in the simplest measurement sequences,
+\emph{Quantum} \textbf{6} (2022), 623.
+\href{https://doi.org/10.22331/q-2022-01-18-623}{Journal article}.
+\href{https://arxiv.org/abs/2104.02467v2}{arXiv:2104.02467v2}.
+
+\bibitem{Y}
+Y.~Yu, Stochastic ordering of exponential family distributions and
+their mixtures, \emph{J. Appl. Probab.} \textbf{46} (2009), 244--254.
+\href{https://arxiv.org/abs/0909.4570}{arXiv:0909.4570}.
+\end{thebibliography}
+\end{document}

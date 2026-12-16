@@ -1,0 +1,668 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The signless Laplacian radius and degree-ratio Sombor index of trees},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The degree-ratio Sombor index of trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The signless Laplacian radius and\\[3pt] degree-ratio Sombor index of trees\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+Wang and Jahanbani conjectured that a path or balanced spider maximizes
+the ratio of the signless Laplacian spectral radius to the degree-ratio Sombor
+index among trees of every order. We find the first exception at order
+$15$ and give counterexamples at every larger order. For the unrestricted
+maximum we obtain a sharp equivalent of the form $c n^{1/\phi-1}$, where
+$\phi=(1+\sqrt5)/2$. The best spider achieves only order $n^{-1/2}$.
+A recurrence for the least possible excess cost of a branch gives both the
+leading constant and the asymptotic maximum degree of the extremizers.
+We also give an exact two-degree rule for the best spider at every
+order. The threshold and degree rule use finite integer checks. The asymptotic
+results and the counterexamples from order $101$ onward are analytic.
+\end{abstract}
+
+\section{Statement of the problem}
+
+Let $T$ be a finite simple tree on $n\ge3$ vertices, with degrees $d_v$.
+Write $q(T)$ for the largest eigenvalue of its signless Laplacian
+$Q=\operatorname{diag}(d_v)+A(T)$, where $A(T)$ is the adjacency matrix.
+Use the degree-ratio Sombor index of Nyauli and Buragohain \cite{NB},
+\[
+  f(x,y)=\sqrt{(x/y)^2+(y/x)^2},\qquad
+  I(T)=\sum_{uv\in E(T)} f(d_u,d_v).
+\]
+Let $R(n)$ be the maximum of $q(T)/I(T)$ over these trees. A spider has
+one hub, with $k\ge3$ internally disjoint paths from it to the leaves.
+It is balanced when the lengths differ by at most one. Include paths as
+the case $k=2$ when maximizing over spiders, and call the resulting
+maximum $R_{\rm sp}(n)$.
+
+Wang and Jahanbani \cite[pp.~394--396, Conjecture~1]{WJ} found a path
+maximizing the quotient through order $6$, then balanced spiders through
+order $10$. They proposed this description for all orders, with the
+optimal hub degree tending to infinity. We get the following answers.
+
+\begin{theorem}\label{th:threshold}
+Up to isomorphism the unique maximizing tree for $3\le n\le14$ is the
+balanced spider whose degree is given by
+\[
+\begin{array}{c|cccc}
+ n&3\text{--}6&7\text{--}8&9\text{--}12&13\text{--}14\\ \hline
+ k&2&3&4&5
+\end{array}
+\]
+At $n=15$ the unique maximizer has a vertex of degree five with four
+ordinary legs of lengths $2,2,2,3$. Its fifth neighbor supports two
+legs of length two. For every $n\ge15$, $R(n)>R_{\rm sp}(n)$.
+\end{theorem}
+
+\begin{theorem}\label{th:asym}
+Put $\phi=(1+\sqrt5)/2$, $\alpha=1/\phi$, and
+\[
+ A=\phi^{1+2/\phi},\qquad
+ x_*=\left(\frac{\sqrt2}{(\phi-1)A}\right)^{1/\phi}.
+\]
+Then
+\[
+ R(n)\sim \frac{x_*}{\sqrt2+A x_*^\phi}\,n^{\alpha-1},
+ \qquad R_{\rm sp}(n)\sim \frac{n^{-1/2}}{\sqrt{2\sqrt2}}.
+\]
+Every sequence of maximizing trees has maximum degree asymptotic to
+$x_*n^\alpha$. For the restricted problem on spiders the optimal degree
+is asymptotic to $\sqrt{2\sqrt2\,n}$.
+\end{theorem}
+
+The distinction between the two scales comes from the edges at the
+hub. For a spider of degree $k$ their contribution alone is at least
+$k^2/2$. In the unrestricted problem we can lower the cost by giving
+the neighbors of a high-degree vertex room to branch. They in turn
+benefit from neighbors of intermediate degree. Section~\ref{sec:cost}
+quantifies the tradeoff recursively.
+
+\section{Estimates and balancing}
+
+For a tree of maximum degree $D$ one has
+\begin{equation}\label{eq:spec}
+ D+1\le q(T)\le D+2\sqrt D.
+\end{equation}
+Indeed $x^\top Q x=\sum_{uv\in E(T)}(x_u+x_v)^2$. Setting $x$ equal to
+$D$ at a vertex of degree $D$, one on its neighbors and zero elsewhere
+gives the lower bound. For the upper bound root the tree and use
+$2x_ux_v\le x_u^2/\sqrt D+\sqrt D\,x_v^2$ on each edge directed from
+parent $u$ to child $v$. Each vertex occurs at most $D$ times as a parent
+and once as a child. This proves \eqref{eq:spec} by the Rayleigh quotient.
+
+\begin{lemma}\label{lem:balance}
+Among spiders of fixed order and hub degree $k\ge3$, the balanced one
+uniquely maximizes $q/I$ up to isomorphism. For every spider, including
+paths, $q\le k^2/(k-1)\le k+2$.
+\end{lemma}
+\begin{proof}
+For the upper bound give each vertex at distance $j$ from the hub the
+positive weight $(k-1)^{-j}$. The ratio $(Qx)_v/x_v$ is $k^2/(k-1)$
+at the hub and internal vertices, and $k$ at leaves. Diagonal scaling
+by these weights bounds the largest eigenvalue by the largest row sum.
+
+For balancing we give the short path recurrence argument, related to
+Feng and Yu \cite[Lemmas~2.9--2.10]{FY}. At $z\ge4$ set
+\[
+ a_1(z)=\frac1{z-1},\qquad a_{m+1}(z)=\frac1{z-2-a_m(z)}.
+\]
+At $z=q\ge k+1$ these are ratios of the first coordinate on a leg of
+length $m$ to the hub coordinate, by eliminating from its leaf in the
+positive eigenvector of $Q$. Such an eigenvector exists by taking
+absolute values in a maximizing Rayleigh vector and using connectedness.
+For each $z\ge4$ the sequence increases strictly in $(0,1)$, by induction
+starting with $a_2>a_1$. The increments decrease strictly since
+$a_{m+1}-a_m=a_{m+1}a_m(a_m-a_{m-1})$ for $m\ge2$. Moving one unit of
+length from a longest leg to a shortest when they differ by at least two
+therefore increases $\sum_i a_{m_i}(z)$ strictly at fixed $z$. The root
+of $z=k+\sum_i a_{m_i}(z)$ increases, since all terms on the right
+decrease with $z$.
+
+An ordinary leg of length $m\ge2$ costs
+$f(k,2)+f(2,1)+(m-2)\sqrt2$. At $m=1$ the actual cost exceeds this
+affine formula by
+\[
+ f(k,1)-f(k,2)-f(2,1)+\sqrt2>0,
+\]
+as $f(k,1)-f(k,2)\ge k/2-2/k\ge5/6>f(2,1)-\sqrt2$.
+Balancing never increases the number of legs of length one. It thus
+increases the quotient until the lengths are balanced.
+\end{proof}
+
+For each spider $I\ge k^2/2+(n-1-k)\sqrt2$, since all $k$ neighbors
+of its hub have degree at most two and $f\ge\sqrt2$ on every edge
+\cite[Lemma~5]{WJ}. Consequently
+\begin{equation}\label{eq:sp}
+ \frac{I}{q}\ge \frac{k+2}{2}+
+ \frac{2+(n+1)\sqrt2}{k+2}-2-\sqrt2
+ \ \ge\ b_n:=\sqrt{4+2\sqrt2(n+1)}-2-\sqrt2 .
+\end{equation}
+Here and below one may designate an internal vertex of a path as its
+hub. With $k$ nearest $\sqrt{2\sqrt2\,n}$ and balanced legs, each
+length is at least two for large $n$. The affine formula gives
+$I=k^2/2+n\sqrt2+O(k)$ and $q=k+O(1)$.
+This attains \eqref{eq:sp} asymptotically. The sum $y/2+c/y$ divided
+by its minimum $\sqrt{2c}$ is $(t+t^{-1})/2$ for $t=y/\sqrt{2c}$.
+Thus optimality forces $(k+2)/\sqrt{2(2+(n+1)\sqrt2)}\to1$, proving
+both assertions of Theorem~\ref{th:asym} for spiders.
+
+\section{The first exception and all later orders}
+
+Call a branch from a hub a fork if its first vertex has degree three
+and supports two pendant paths of length two. It uses five vertices
+apart from the hub. We first give a hand-checkable comparison at
+order $15$. Write $W$ for the tree in Theorem~\ref{th:threshold} and
+$B$ for the balanced degree-five spider of the same order. Summing
+edge costs gives
+\[
+\begin{aligned}
+ I(W)&=4 f(5,2)+f(5,3)+2 f(3,2)+6 f(2,1)+\sqrt2<28.966,\\
+ I(B)&=5 f(5,2)+5 f(2,1)+4\sqrt2>28.623.
+\end{aligned}
+\]
+Throughout the finite comparisons decimals denote exact rationals. Each
+radical estimate here follows, for instance, by rounding the individual
+terms outwards at six decimal places using integer squares.
+For $z\ge6$ define $w(z)=1/(z-3-2a_2(z))$, the contribution of a fork
+to the hub equation. Direct substitution into the rational functions gives
+\[
+\begin{array}{c|c}
+ z & \text{inequality at }z\\ \hline
+ 6.3225 &5+3a_2+a_3+w > z\\
+ 6.247 &5+a_2+4a_3 < z
+\end{array}
+\]
+The right sides of the respective hub equations decrease with $z$,
+and both eigenvalues are at least six. Hence
+\[
+ \frac{q(W)}{I(W)}>\frac{6.3225}{28.966}>0.21826>
+ \frac{6.247}{28.623}>\frac{q(B)}{I(B)} .
+\]
+For $k=2,3,4,6$ the corresponding balanced spider indices exceed
+$21,22.4,24.9,33.3$ respectively by the leg formula.
+Lemma~\ref{lem:balance} gives quotients below $0.21826$ in each case.
+For $k\ge7$ the same formula and its positive correction at length one give
+\[
+ I\ge k^2/2+(f(2,1)-2\sqrt2)k+14\sqrt2
+ >k^2/2-0.767k+19.79.
+\]
+The last quadratic exceeds $(k+1.25)/0.21826$ at $k=7$ and its
+derivative exceeds $1/0.21826$ thereafter. Since $q\le k+1.25$,
+this completes the direct disproof.
+
+\subsection*{An analytic family for all $n\ge101$}
+Set $N=n-1$, $t=2\sqrt N$ and $D=\lfloor t\rfloor$. Use $D$ forks
+at a common hub and lengthen one terminal path by $N-5D$ vertices.
+This is possible since $t\ge20$. The resulting tree has
+\begin{align*}
+ I &=D f(D,3)+2D f(3,2)+2D f(2,1)+(N-5D)\sqrt2\\
+ &\le \frac{\sqrt2}{4}t^2+\frac{D^2}{3}
+   +\left(\frac{\sqrt{97}}3+\sqrt{17}-5\sqrt2\right)D
+   +\frac{27}{2D^2}\\
+ &<0.354t^2+D^2/3+0.34D+0.034.
+\end{align*}
+We used $\sqrt{1+s}\le1+s/2$ for $s\ge0$.
+Squaring gives $b_n>0.84t+4/t-3.415$, since
+\[
+  (0.84t+4/t)^2=0.7056t^2+6.72+16/t^2
+    < (\sqrt2/2)t^2+4+4\sqrt2 .
+\]
+Use $(D+1)/t\ge1$ and minimize $0.84(D+1)t-0.354t^2$
+on $[D,D+1]$ at $D$ by monotonicity. Subtraction now gives
+\[
+  (D+1)b_n-I>0.152D^2-2.915D+0.55>0 \quad(D\ge20).
+\]
+By \eqref{eq:spec} and \eqref{eq:sp} this tree beats every spider.
+Already at $101$ vertices one can use $I<282$ from the unrounded
+bound, $q\ge21$ and $b_{101}>13.5$, with $2/27$ separating the ratios.
+
+\subsection*{Finite verification for the threshold}
+For $n=15,16$ take one fork at a degree-five hub and four ordinary
+legs, $n-14$ of length three and the rest of length two.
+For $17\le n\le100$ choose $D$ from the table,
+\[
+\begin{array}{c|rrrrrrr}
+ n &17\text{--}25 &26\text{--}37 &38\text{--}50 &51\text{--}64
+  &65\text{--}79 &80\text{--}97 &98\text{--}100\\ \hline
+ D & 6 &7&8&9&10&11&12
+\end{array}
+\]
+and take $j=\min(D,\lfloor(n-1-2D)/3\rfloor)$ forks and $D-j$ legs
+of length two. Lengthen one terminal path in a fork by
+$n-1-2D-3j$ vertices. The integer comparisons detailed below give
+a strictly larger quotient than the balanced spider at each
+$2\le k\le n-1$ for every listed order. This covers all spiders by
+Lemma~\ref{lem:balance}.
+
+For $3\le n\le15$ enumerate trees rooted at a vertex whose removal
+leaves no component larger than $n/2$. Such a vertex exists by moving
+towards a component larger than half as long as one exists. The size
+of the offending component strictly decreases at every move. Generate
+each rooted tree by taking an unordered multiset of rooted children
+whose orders sum to $n-1$, recursively starting from the one-vertex
+tree. Impose the half-order cap only at the outermost root.
+This covers every tree and may count more than one root. Isomorphism
+with a proposed champion is tested by comparing sorted child encodings
+at every possible root of the champion. The numbers of rooted cases are
+\[
+\begin{array}{c|rrrrrrr}
+ n&3&4&5&6&7&8&9\\ \hline
+ \#&1&2&3&7&11&29&47\\[2pt]
+ n&10&11&12&13&14&15\\ \hline
+ \#&142&235&741&1301&4287&7741
+\end{array}
+\]
+At each order through $14$ every case outside the proposed isomorphism
+class scores strictly lower. At $15$ exactly one rooted case beats the
+best spider, and it encodes $W$.
+
+Here is the exact comparison procedure in the accompanying
+\texttt{check.py}. Set $S=10^{16}$. For each edge take
+\[
+ \left\lfloor \frac{\lfloor\sqrt{(d^4+k^4)S^2}\rfloor}{dk}\right\rfloor
+\]
+as the lower endpoint for $S f(d,k)$ and add one for the upper.
+To test $q<h/S$ for integer $h$, test positive definiteness of
+$h\,\mathrm{Id}-SQ$ by eliminating children before parents. The pivot
+at $v$ is
+\[
+  h-Sd_v-\sum_{u\text{ child of }v}S^2/p_u
+\]
+where $p_u$ are the earlier pivots. A nonpositive pivot returns false.
+Otherwise the Schur complement test is exact, using integer numerators
+and positive denominators. Bisection between zero and $(2D+1)S$ gives
+a unit bracket for $Sq$, since the largest row sum of $Q$ is $2D$.
+Compute a lower bound $l/S$ for the candidate quotient by dividing
+the lower spectral endpoint by the upper index endpoint and rounding
+down. With $m$ the competitor's lower endpoint for $SI$, one pivot
+test at $h=\lfloor lm/S\rfloor$ certifies strict inferiority if it
+returns true. Remaining comparisons use full brackets in both directions,
+with assertions for strict separation. This completes the finite portion
+of Theorem~\ref{th:threshold}.
+
+\subsection*{A second enumeration and two more maximizers}
+
+\begin{proposition}
+At orders $16$ and $17$ the unique maximizers up to isomorphism
+each have one fork. The lists of ordinary leg lengths at the hub are
+$(2,2,3,3)$ and $(2,2,2,2,3)$ respectively.
+\end{proposition}
+\begin{proof}
+The separate implementation \texttt{polynomials.py} starts at one
+vertex and appends a leaf at each vertex of each tree in turn. Removing
+a leaf proves coverage by induction. To discard copies, repeatedly
+delete all leaves simultaneously until one or two vertices remain,
+then take the least sorted child encoding rooted at any of those
+vertices. These encodings coincide on isomorphic inputs. Equal
+encodings reconstruct the same rooted tree, so no two different
+unrooted trees are identified.
+
+For each tree let $P(z)=\det(z\,\mathrm{Id}-Q)$ and let $B$ be the
+minor obtained by deleting the root row and column. Start with the
+pair $(z-d_v,1)$ at each vertex, retaining its full degree. Incorporating
+a new child with pair $(p,b)$ sends $(P,B)$ to $(Pp-Bb,Bp)$.
+Indeed a nonzero determinant term can only use the connecting edge as
+a transposition, since a longer permutation cycle would be a cycle in
+the tree. All roots of $P$ are real, so $q<h/S$ holds exactly when
+$S^n P((Y+h)/S)$ has strictly positive coefficients. In one direction
+factor into monic linear factors with positive constants. Conversely
+the coefficient test excludes every nonnegative root.
+
+Use this test with $S=10^{12}$ in the interval comparison above.
+The script recovers each unique winner through order $15$ and
+strictly separates the stated trees from every other isomorphism
+class among the $19\,320$ and $48\,629$ cases at the next two orders.
+It also repeats all comparisons with balanced spiders through $101$.
+\end{proof}
+
+
+\section{The least possible cost of a branch}\label{sec:cost}
+
+Subtract the unavoidable $\sqrt2$ on every edge, and let
+$g(d,k)=f(d,k)-\sqrt2$. A branch at an external parent of degree $d$
+consists of one edge to a child and the finite rooted tree at that
+child. Degrees of all vertices in the branch include their edge to
+their parent. Let $C(d)$ be the infimum of the sum of $g$ over such
+a branch, with no size restriction.
+
+\begin{lemma}\label{lem:rec}
+The infimum is attained, $C(1)=0$, and for $d\ge2$
+\begin{equation}\label{eq:rec}
+ C(d)=\min_{1\le k<d}\bigl(g(d,k)+(k-1)C(k)\bigr)>0 .
+\end{equation}
+For $d\ge3$ every optimal branch starts with a minimizing degree
+$2\le k<d$, followed by $k-1$ optimal branches at degree $k$.
+At $d=2$ every optimal branch is a path ending in a leaf.
+\end{lemma}
+\begin{proof}
+An edge between two vertices of degree one gives the initial value.
+Proceed by induction on $d\ge2$. Follow any path down the branch to a
+leaf. At the first vertex with degree $k<d$ its parent has degree
+$p\ge d$. The arrival edge costs $g(p,k)\ge g(d,k)>0$ by strict
+increase of $\sqrt{r^2+r^{-2}}$ for $r\ge1$. The $k-1$ branches
+below that vertex cost at least $(k-1)C(k)$ by induction. All remaining
+costs are nonnegative. Conversely we attain each expression in
+\eqref{eq:rec} by taking the first child of degree $k$ and attaching
+$k-1$ optimal branches. This proves the recursion and positivity.
+
+For equality, all edges outside the arrival edge and its descendant
+branches must have zero cost. Any earlier vertex in the branch of
+degree at least three would have another downward path to a leaf.
+That path necessarily has a positive cost somewhere, since the starting
+and ending degrees differ. This proves that for $d\ge3$ the first
+drop is immediate, while at $d=2$ only an initial string of
+degree-two vertices can precede the leaf. Finally $k=2$ beats $k=1$
+strictly for $d\ge3$ by the inequality used in
+Lemma~\ref{lem:balance}, since $C(2)=f(2,1)-\sqrt2$.
+\end{proof}
+
+Choose one minimizing $k(d)$ in \eqref{eq:rec} for each $d\ge2$.
+Let $S_0(1)=1$ and $S_0(d)=1+(k(d)-1)S_0(k(d))$. This counts the
+vertices in the chosen branch with no extra degree-two vertices.
+Splitting any tree at a vertex of maximum degree $D$ proves
+\begin{equation}\label{eq:min}
+ I(T)\ge(n-1)\sqrt2+D C(D).
+\end{equation}
+If $n\ge1+D S_0(D)$ this is an exact minimum at fixed $D$.
+Use $D$ copies of the chosen branch, then subdivide an edge of type
+$(2,1)$ as often as necessary, adding zero excess each time.
+Lemma~\ref{lem:rec} ensures such an edge occurs and describes all
+equality cases, allowing different optimal choices in different
+branches.
+
+\section{Asymptotic optimization}
+
+\begin{lemma}\label{lem:profile}
+Let $\beta=1-\alpha$ and $u_*=\phi^{-2/\phi}$. For every choice of
+optimizers in \eqref{eq:rec},
+\[
+ C(d)\sim A d^\alpha,\qquad k(d)\sim u_*d^\beta,\qquad
+ S_0(d)=o(d^\alpha).
+\]
+\end{lemma}
+\begin{proof}
+Here $1+\alpha=\phi$ and $\beta\phi=\alpha$. For the trial degree
+$k=\lfloor u_* d^\beta\rfloor$ at large $d$,
+\[
+ \frac{g(d,k)}{d^\alpha}\longrightarrow u_*^{-1},
+ \qquad \frac{(k-1)k^\alpha}{d^\alpha}\longrightarrow
+ u_*^\phi=\phi^{-2}<1 .
+\]
+Thus $c_d=C(d)/d^\alpha$ is bounded above. Indeed for all sufficiently
+large $d$, $c_d\le M+\rho c_k$ for fixed $M$ and $\rho<1$, and induction
+gives the larger of $M/(1-\rho)$ and the finitely many earlier values
+as a bound. Taking upper limits in the trial inequality yields
+\[
+ \limsup c_d\le\frac1{u_*(1-u_*^\phi)}=A.
+\]
+
+There is also a constant $c>0$ such that $C(d)\ge c d^\alpha$ for
+$d\ge2$. For all sufficiently large $d$ and any $k\le2d^\beta$ we have
+$g(d,k)\ge d^\alpha/2-\sqrt2\ge d^\alpha/4$. For larger $k<d$
+induction gives $(k-1)C(k)\ge c k^\phi/2>c d^\alpha$.
+Choose $c\le1/4$ small enough to cover all earlier values, which are
+positive by Lemma~\ref{lem:rec}. Now every minimizing $k$ satisfies
+$k=\Theta(d^\beta)$, using $d/k-\sqrt2\le C(d)$ and
+$c k^\phi/2\le C(d)$ for $k\ge2$.
+
+Pass to a subsequence along which $c_d\to a=\liminf c_d>0$ and
+$k(d)/d^\beta\to u>0$. Since $k(d)\to\infty$, taking lower limits
+in the optimal recurrence gives
+\[
+  a\ge u^{-1}+u^\phi a.
+\]
+Hence $u<1$ and $a\ge1/[u(1-u^\phi)]$. The function $u(1-u^\phi)$
+on $[0,1]$ has its unique maximum at $u_*$
+because $1+\phi=\phi^2$. Thus $a\ge A$, proving convergence.
+Applying the same argument to any subsequential limit of the
+normalized minimizing degrees forces $u=u_*$.
+
+Finally $S_0(d)/d^\alpha$ satisfies the same normalized recurrence
+with first term $d^{-\alpha}$ and coefficient
+$(k(d)-1)k(d)^\alpha/d^\alpha\to u_*^\phi<1$. The induction for
+boundedness applies again, and the nonnegative upper limit is at
+most $u_*^\phi$ times itself. It is therefore zero.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:asym}]
+Write $x=D/n^\alpha$. On a subsequence with $x\to x_0\in(0,\infty)$,
+estimates \eqref{eq:spec}, \eqref{eq:min} and Lemma~\ref{lem:profile}
+give
+\[
+ \limsup n^{1-\alpha}\frac{q(T)}{I(T)}
+ \le F(x_0),\qquad F(x)=\frac{x}{\sqrt2+A x^\phi}.
+\]
+Each $x_0>0$ is achievable by taking $D$ nearest $x_0 n^\alpha$.
+Indeed $D S_0(D)=o(D^\phi)=o(n)$, so the construction attaining
+\eqref{eq:min} fits and has $q\sim D$. If $x\to0$ the scaled ratio
+goes to zero by $q=O(D)$ and $I\ge(n-1)\sqrt2$. If $x\to\infty$
+the bound $I\ge c D^\phi$ gives the same conclusion, since
+$1-\alpha=\alpha(\phi-1)$. Maximizing sequences therefore keep $x$
+in a compact subinterval of $(0,\infty)$. The derivative of $F$ has
+the sign of $\sqrt2-(\phi-1)A x^\phi$, so every limit point must be
+$x_*$. This proves the claimed equivalent and the degree law.
+\end{proof}
+
+\section{The exact optimal degree among spiders}\label{sec:rule}
+
+Although spiders cease to be extremal among trees, the degree
+question in \cite[p.~395]{WJ} has a simple answer within that family.
+Write $N=n-1$, $X=\sqrt{2\sqrt2\,N}$ and $L=\lfloor X\rfloor$. Put
+\[
+ h_k=\frac{k-1}{k^2},\qquad a=\frac{\sqrt{17}}2-2\sqrt2,\qquad
+ H_N(k)=\sqrt2\,N h_k+\frac{k-1}{k}\bigl(f(k,2)+a\bigr).
+\]
+
+\begin{theorem}\label{th:rule}
+For every $n\ge3$ there is exactly one best hub degree among spiders,
+including the path at degree two. It minimizes $H_N(k)$ over the two
+integers $L-1,L$, omitting $L-1$ if it is one. There is no tie.
+\end{theorem}
+
+\begin{proof}
+Write $J_N(k)=I/q$ for the balanced spider. The leg formula and
+Lemma~\ref{lem:balance} give $J_N(k)\ge H_N(k)$ when $k\ge3$.
+For $k=2$ the leg formula is exact even for a short leg, since its
+length-one correction vanishes, so the same bound holds.
+
+\subsection*{The crossings of the lower bound}
+
+Set $c_k=H_0(k)$. Since $h_k-h_{k+1}=(k^2-k-1)/(k^2(k+1)^2)>0$,
+\[
+ H_N(k+1)-H_N(k)=\tfrac12(h_k-h_{k+1})(T_k-X^2),\qquad
+ T_k=\frac{2(c_{k+1}-c_k)}{h_k-h_{k+1}}.
+\]
+We claim $T_2<19$ and
+\begin{equation}\label{eq:cross}
+ (k+1)^2+k/2<T_k<(k+2)^2-k/2\qquad (k\ge3).
+\end{equation}
+For $2\le k\le9$ substitute directly, enclosing each square root of
+an integer between consecutive multiples of $10^{-10}$.
+For $k\ge10$ write
+\[
+ c_k=\frac{k-1}2+a(1-1/k)+E_k,\qquad
+ E_k=\frac{k-1}2\left(\sqrt{1+16/k^4}-1\right)\in[0,4/k^3].
+\]
+The reciprocal of $h_k-h_{k+1}$ is
+\[
+ U=k^2+3k+5+\frac{8k+5}{k^2-k-1}.
+\]
+Here the last term is less than one, $U<2k^2$ and
+$U/(k(k+1))<3/2$. Thus
+\[
+ T_k=U+\frac{2aU}{k(k+1)}+2U(E_{k+1}-E_k).
+\]
+As $-1<a<0$ the middle correction lies in $(-3,0)$, and the last
+has absolute value at most $16/k$. This proves \eqref{eq:cross}.
+
+\subsection*{Reduction to two degrees}
+
+Suppose $L\ge11$. From \eqref{eq:cross}, $H_N$ strictly decreases
+across every step from $k$ to $k+1$ with $k\le L-2$ and increases
+across every step with $k\ge L$. Since $h_k-h_{k+1}\ge1/(4k^2)$
+for $k\ge3$, the two outside gaps satisfy
+\[
+ H_N(L-2)-H_N(L-1)>\frac1{16(L-2)},\qquad
+ H_N(L+1)-H_N(L)>\frac1{16L}.
+\]
+For $k=L-1,L$ the shortest leg has length
+$\ell=\lfloor N/k\rfloor\ge2$. Use the vector of
+Lemma~\ref{lem:balance} in the Rayleigh quotient. Only the leaves
+have a deficit, at most two each in the row ratio. Their squared
+coordinates are at most $(k-1)^{-2\ell}$ and the hub contributes
+one to the squared norm. Hence
+\[
+ 0\le k^2/(k-1)-q\le 2k(k-1)^{-2\ell}.
+\]
+The affine cost is exact. Since $f(k,2)-k/2\le4/k^3<-a$ and
+$X<k+2$, we have $I\le X^2/2+k^2/2\le2k^2$. Now $q\ge k+1$ gives
+\begin{equation}\label{eq:error}
+ 0\le J_N(k)-H_N(k)
+  =\frac{H_N(k)}q\left(\frac{k^2}{k-1}-q\right)
+  \le4k(k-1)^{-2\ell}<\frac1{16k}
+\end{equation}
+for $k\ge10$. Both outside gaps therefore survive for $J_N$, and
+the bound $J_N\ge H_N$ rules out all more distant degrees as well.
+
+\subsection*{Separation at the last crossing}
+
+Set $k=L-1$. By the one-sided errors in \eqref{eq:error}, it suffices
+to show
+\begin{equation}\label{eq:gap}
+ |H_N(k+1)-H_N(k)|>
+ 4(k+1)(k-1)^{-2\lfloor N/(k+1)\rfloor}.
+\end{equation}
+For $k\ge180$ expand
+\[
+ 2k^2(k+1)^2\bigl(H_N(k+1)-H_N(k)\bigr)=p+u-r-s,
+\]
+where
+\[
+\begin{aligned}
+ p&=k^3\sqrt{(k+1)^4+16}, &u&=k(k+1)\sqrt{17},\\
+ r&=(k-1)(k+1)^2\sqrt{k^4+16},
+ &s&=\bigl[4k(k+1)+2N(k^2-k-1)\bigr]\sqrt2 .
+\end{aligned}
+\]
+No choice of signs makes this sum zero. Indeed let $P,U,R,S$ be
+signed versions satisfying $P+U=R+S$. Squaring gives $PU-RS$
+rational. If it is nonzero, dividing $(PU)^2-(RS)^2$ by it also
+makes $PU+RS$ rational. Thus both products are rational, making
+$P+U$ a nonzero rational multiple of $\sqrt{17}$ since $p>u$,
+whereas $R+S$ is a rational multiple of $\sqrt2$. This is impossible.
+If $PU=RS$, equality of sums and products gives the same unordered
+pair on both sides. But $u<r$ and $u\ne s$.
+
+The product of the sixteen signed sums is an integer, since flipping
+any one sign permutes the factors and the four squared quantities are
+integers. Each sum has absolute value at most $16k^5$ by
+$N<(k+2)^2/(2\sqrt2)<k^2$. Bounding the other fifteen factors gives
+\[
+ |H_N(k+1)-H_N(k)|\ge \frac{1}{8\cdot16^{15}k^{79}}.
+\]
+Here $N\ge(k+1)^2/(2\sqrt2)$, so $\lfloor N/(k+1)\rfloor\ge60$.
+The right side of \eqref{eq:gap} is at most $4(k+1)(2/k)^{120}$,
+strictly below this last lower bound since $k^{40}>2^{186}$.
+
+For $11\le L\le180$, the companion \texttt{spider\_rule.py} checks
+\eqref{eq:gap} directly. It computes $L$ as the integer fourth root
+of $8N^2$ and evaluates
+\[
+ H_N(k)=\frac{k-1}{2k^2}
+  \left(\sqrt{k^4+16}+k\sqrt{17}+(2N-4k)\sqrt2\right)
+\]
+by bounding each radical $\sqrt m$ below by
+$\lfloor\sqrt{10^{100}m}\rfloor/10^{50}$ and above by the next
+multiple of $10^{-50}$. The coefficient of each radical determines
+which endpoint to use. The gap exceeds the required error by more
+than $1.78\cdot10^{-7}$ in all $11\,540$ cases, from $n=44$ through
+$11\,583$. The same radical bounds certify the small cases of
+\eqref{eq:cross}. For $3\le n\le43$ the script selects the degree
+by strict interval comparison when $L\ge3$ and uses the pivot test
+of Section~3 to compare its balanced spider with every other degree.
+All $820$ comparisons are strict.
+\end{proof}
+
+\section*{Scope and provenance}
+This candidate solution awaits independent review. The finite part
+of Theorem~\ref{th:threshold} uses the accompanying integer computation,
+reproducible with \texttt{python3 -B check.py}. It also checks the
+bound \eqref{eq:min} on centroid-rooted cases through order $13$.
+These checks give no formal verification of the infinite arguments.
+The unrestricted maximizers above order $17$ remain undetermined here.
+The conjecture and the first ten orders come from \cite{WJ}.
+The branch minimization, its limiting recurrence, the exact
+spider rule and the fork counterexamples were developed in this project. We make no priority
+claim for the spectral estimates or spider balancing argument.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:00 UTC (10:00 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/degree-ratio}{\texttt{problems/graph-hunt-2/degree-ratio}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{FY}
+L.~Feng and G.~Yu,
+No starlike trees are Laplacian cospectral,
+\emph{Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat.}
+\textbf{18}, 46--51.
+\href{https://doi.org/10.2298/PETF0718046F}{Article}
+(\href{https://doiserbia.nb.rs/img/doi/0353-8893/2007/0353-88930718046F.pdf}{journal PDF}).
+
+\bibitem{NB}
+G.~G.~Nyauli and J.~Buragohain,
+Geometric approach to degree-based topological indices: Degree-ratio
+Sombor indices of graphs,
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{97} (2027), 135--164.
+\href{https://doi.org/10.46793/match.97-1.04126}{doi:10.46793/match.97-1.04126}.
+
+\bibitem{WJ}
+W.-l.~Wang and A.~Jahanbani,
+Sharp bounds for the degree-ratio Sombor index via spectral radii,
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{98} (2027), 379--396.
+\href{https://doi.org/10.46793/match.98-1.26326}{doi:10.46793/match.98-1.26326}.
+\end{thebibliography}
+\end{document}

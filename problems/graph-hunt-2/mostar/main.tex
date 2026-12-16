@@ -1,0 +1,636 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The Mostar index, minimum transmission and a sharp bounded-degree asymptotic},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The Mostar index and minimum transmission}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\Mo}{\mathrm{Mo}}
+\newcommand{\dist}{\mathrm{d}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\lev}{\ell}
+\newcommand{\size}[1]{\lvert#1\rvert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The Mostar index, minimum transmission\\[3pt] and a sharp bounded-degree asymptotic\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We prove that the Mostar index of a connected graph with $n$ vertices
+and $m$ edges is at most $nm$ minus twice the minimum transmission.
+Equality holds precisely for trees. This resolves Conjecture~14 of
+Gowda's December 2026 preprint and extends to positive vertex weights.
+The proof finds a single vertex whose distances are bounded by the
+individual contributions to an oriented edge count. For each fixed
+maximum degree bound $\Delta\ge3$ we also determine the coefficient
+of the logarithmic term in the extremal problem. It is $4$ when
+logarithms are taken to base $\Delta-1$. The construction uses two
+copies of a branching tree joined at selected depths.
+\end{abstract}
+
+\section{Two extremal questions}
+
+Let $G=(V,E)$ be a finite simple undirected graph, with $n=|V|$ and
+$m=|E|$. For an edge $uv$, let $n_u(uv)$ count vertices strictly closer
+to $u$ than to $v$. Vertices at equal distances contribute to neither
+side. This includes vertices in other components. The Mostar index of
+Do\v{s}li\'c et al.~\cite{mostar} is
+\[
+ \Mo(G)=\sum_{uv\in E}|n_u(uv)-n_v(uv)|.
+\]
+When $G$ is connected, write $d$ for its distance,
+$\sigma(v)=\sum_{x\in V}d(x,v)$ for the transmission at $v$ and
+$s(G)=\min_v\sigma(v)$.
+
+Gowda~\cite[Theorem 1]{gowda} proved $\Mo(G)\le nm-s(G)$.
+Every tree satisfies $\Mo(G)=nm-2s(G)$, suggesting the best possible
+coefficient. Our first result gives the bound conjectured in
+\cite[Conjecture 14]{gowda} and determines all equality cases.
+
+\begin{theorem}\label{transmission}
+For every connected graph,
+\[
+ \Mo(G)\le nm-2s(G),
+\]
+with equality if and only if $G$ is a tree.
+\end{theorem}
+
+The one-vertex graph is included. The argument will prove a weighted
+version by finding a center for each orientation of the graph.
+
+\clearpage
+Let $M_\Delta(n)$ denote the maximum of $\Mo(G)$ over graphs on $n$
+vertices with maximum degree at most $\Delta$. Henning, Pardey,
+Rautenbach and Werner~\cite{hprw} constructed large examples for
+infinitely many orders and conjectured that the deficit from
+$\Delta n^2/2$ has order $n\log n$. Gowda~\cite{gowda} obtained
+matching orders for all $n$ and left the leading coefficient open.
+We obtain the following refinement.
+
+\begin{theorem}\label{sharp}
+For each fixed integer $\Delta\ge3$, as $n\to\infty$,
+\[
+ M_\Delta(n)=\frac{\Delta}{2}n^2-4n\log_{\Delta-1}n
+             +O_\Delta(n\log\log n).
+\]
+The same estimate holds if one requires connected bipartite graphs.
+\end{theorem}
+
+Two separate factors of two enter the upper bound. Almost all pairs in
+a near-extremal graph are at distance at least twice the usual degree
+growth scale, up to a lower-order loss. Distance differences across
+cuts then count the part of this distance off the bridges twice.
+For the converse, our two copies of a tree pay for two links per
+ancestor level. A four-terminal graph prevents the choice of one copy
+by a source from affecting distant branches.
+
+\section{A center for an arbitrary orientation}
+
+Give every edge one of its two directions. For a source $x\in V$ put
+\[
+ b_x(u\to v)=\frac{1+d(x,v)-d(x,u)}2,\qquad
+ B_x=\sum_{e\in E}b_x(e).
+\]
+These charges are $0,\frac12,1$ according as the edge approaches $x$,
+stays at the same distance, or moves away. The use of an orientation
+to estimate the deficit is related to \cite[Lemma 3]{hprw}.
+We retain the separate contributions of the sources.
+
+For $x,y\in V$, let $h(x,y)$ be the number of bridges separating them
+and $d_0(x,y)=d(x,y)-h(x,y)$. A shortest path crosses each separating
+bridge exactly once and no other bridge. Thus $d_0$ counts its
+nonbridge edges.
+
+\begin{lemma}\label{cuts}
+In a connected graph, every orientation satisfies
+\[
+ B_x+B_y\ge d(x,y)+d_0(x,y),\qquad
+ \lfloor B_x\rfloor+\lfloor B_y\rfloor\ge d(x,y).
+\]
+\end{lemma}
+
+\clearpage
+\begin{proof}
+Set $a=d(x,y)$ and $f(z)=d(x,z)-d(y,z)$. For $-a\le j<a$
+the integer level set $\{z:f(z)\le j\}$ separates $x$ and $y$.
+An edge crosses $|f(u)-f(v)|\le2$ of these cuts, since $-a\le f\le a$.
+Any cut with just one crossing edge uses a separating bridge, so at
+most $2h(x,y)$ cuts have this property. Hence
+\[
+ B_x+B_y\ \ge\ \sum_e |b_x(e)-b_y(e)|
+ =\frac12\sum_{uv\in E}|f(u)-f(v)|
+ \ \ge\ 2a-h(x,y).
+\]
+If $d_0(x,y)\ge1$, rounding the two half integers down loses at most
+one. Otherwise each of the $a$ separating bridges contributes one to
+one of $B_x,B_y$ and zero to the other. These integer contributions
+survive rounding. The case $x=y$ is immediate.
+\end{proof}
+
+\begin{proposition}\label{center}
+For every orientation of a connected graph there exists a vertex $z$
+such that $d(x,z)\le B_x$ for every $x$.
+\end{proposition}
+
+\begin{proof}
+Remove all bridges and contract the resulting connected components
+to nodes of a tree $T$, retaining the bridges as its edges. This is a
+tree since no bridge lies on a cycle. The closed balls of radii
+$\lfloor B_x\rfloor$ about $x$ intersect pairwise by the second
+inequality of Lemma~\ref{cuts}, using a shortest path for each pair.
+Their images in $T$ are pairwise intersecting subtrees.
+
+To see that these images have a common node, root $T$ anywhere.
+Each image has a unique node nearest the root. Choose the deepest
+of these nearest nodes. For any other image, a point shared with the
+chosen image has both nearest nodes on its path to the root. The
+deeper one therefore belongs to the other image as well.
+
+Let $H$ be the component corresponding to this common node.
+Write $p_x=x$ for $x\in H$. For $x$ outside $H$, let $p_x$ be
+the endpoint in $H$ of the last bridge on the route to $H$.
+Every path entering $H$ from $x$ first passes through $p_x$.
+In particular $r_x=B_x-d(x,p_x)\ge0$, since the ball about $x$
+meets $H$.
+
+For $p_x\ne p_y$, a shortest path from $x$ to $y$ goes through
+$p_x$ and $p_y$ in that order. Indeed, two sources in the same branch
+outside $H$ have identical entry points. The part between the two
+entry points uses no bridges. Lemma~\ref{cuts} therefore gives
+\[
+ r_x+r_y\ge2d(p_x,p_y).
+\]
+The inequality is automatic for identical entry points. Choose $y$
+minimizing $r_y$ and put $z=p_y$. Then $d(p_x,z)\le r_x$ for all $x$.
+Adding $d(x,p_x)$ proves the assertion.
+\end{proof}
+
+\clearpage
+\section{The weighted inequality}
+
+Give each vertex $x$ weight $w_x>0$, set $W=\sum_x w_x$ and let
+$\sigma_w(v)=\sum_x w_xd(x,v)$. Use total weight in place of cardinality
+in the two strict sides of every edge to define $\Mo_w$.
+
+\begin{theorem}\label{weighted}
+Every connected graph with positive vertex weights satisfies
+\[
+ \Mo_w(G)\le Wm-2\min_{v\in V}\sigma_w(v).
+\]
+Equality holds precisely for trees.
+\end{theorem}
+
+\begin{proof}
+The contribution of $uv$ to the index is
+$|\sigma_w(u)-\sigma_w(v)|$. Indeed, each distance difference is
+$0$ or $\pm1$ and the sign selects the nearer endpoint. This is the
+weighted form of the identity in \cite[Lemma 5]{gowda}.
+Orient $u\to v$ when $\sigma_w(u)\ge\sigma_w(v)$, breaking ties
+arbitrarily. Then
+\begin{equation}\label{charge}
+ Wm-\Mo_w(G)=2\sum_x w_x B_x\ge2\sigma_w(z)
+ \ge 2\min_v\sigma_w(v),
+\end{equation}
+where $z$ is supplied by Proposition~\ref{center}.
+
+If equality holds, positivity forces $B_x=d(x,z)$ for every $x$.
+In particular $B_z=0$, so every edge points one step closer to $z$.
+Choose one outgoing edge at each vertex other than $z$. They form a
+spanning tree since the distance to $z$ decreases at each step.
+For each $x$, its path to $z$ in this tree has length $d(x,z)$,
+and each of its edges charges one to $x$. Any unused edge also charges
+one to its own tail. This contradicts equality at that tail.
+
+Conversely, let $G$ be a tree and let $z$ minimize $\sigma_w$.
+Every branch at $z$ has weight at most $W/2$, since moving across the
+first edge of a heavier branch would decrease $\sigma_w$. On every
+edge, the side away from $z$ consequently has weight at most $W/2$.
+Orienting all edges toward $z$ is an allowed choice in~\eqref{charge}.
+The edges charging $x$ are precisely those on its path to $z$.
+Thus $B_x=d(x,z)$ for all $x$, proving equality.
+\end{proof}
+
+Taking all weights equal to one proves Theorem~\ref{transmission}.
+In particular the coefficient two cannot be increased.
+
+For comparison, if every nontrivial cut has at least $\lambda\ge2$
+edges, the level argument gives $B_x+B_y\ge\lambda d(x,y)$.
+Choosing $y$ of minimum charge shows that $B_x\ge\lambda d(x,y)/2$.
+Thus the factor two in the weighted bound may be replaced by $\lambda$
+under this additional hypothesis.
+
+\clearpage
+\section{The upper bound at bounded degree}
+
+Return to unit weights. Throughout the remaining sections
+$b=\Delta-1\ge2$ and $L=\log_b n$. All implicit constants may depend
+on $\Delta$. We first consider a connected graph. Orient edges as
+in~\eqref{charge}, and write
+\[
+ \delta(uv)=n-|n_u(uv)-n_v(uv)|,\qquad
+ F=\frac{\Delta n^2}{2}-\Mo(G).
+\]
+Two useful expressions are
+\begin{equation}\label{defect}
+ F=\frac n2\sum_{v\in V}(\Delta-\deg v)+\sum_e\delta(e),
+ \qquad \sum_e\delta(e)=2\sum_x B_x.
+\end{equation}
+We seek $F\ge4nL-O(n\log L)$, so assume $F\le4nL$. Then at most
+$8L$ vertices have degree below $\Delta$.
+
+\subsection{A midpoint count}
+
+Take $R=\lfloor L-7\log_b L\rfloor$, positive for large $n$.
+Any ball of radius $R$ has at most
+$1+\Delta\sum_{i=0}^{R-1}b^i=O(n/L^7)$ vertices, by counting walks
+without immediate reversal. On each edge designate one of the smaller
+strict sides, making a fixed choice in a tie. Its size is at most
+$\delta(e)/2$, since $\delta(e)$ counts twice the smaller side plus
+the equidistant vertices.
+
+For any distinct $x,y$ with $d(x,y)\le2R$, take a shortest path
+and a middle edge $uv$ so that both remaining path segments have
+length at most $R$. Its two ends $x,y$ lie on opposite strict sides of
+$uv$. Specify the edge, the end on its designated smaller side and the
+other end in the radius-$R$ ball about the opposite vertex of the edge.
+This counts every unordered pair in question at least once. Thus
+\begin{equation}\label{short}
+ \#\{\{x,y\}:0<d(x,y)\le2R\}
+ \le O(n/L^7)\sum_e\delta(e)/2=O(n^2/L^6).
+\end{equation}
+
+\subsection{How many bridges matter?}
+
+As in Proposition~\ref{center}, contract the components left after
+removing all bridges. Weight the nodes of the resulting tree by their
+orders in the original graph. If there is just one node, the next
+estimates on bridges are vacuous.
+
+There are $O(L)$ leaves. A leaf component with a deficient vertex
+accounts for one of at most $8L$ such vertices. Any other leaf component
+cannot be bipartite. The sums of its internal degrees on opposite sides
+would have to agree, yet exactly one exiting bridge makes one sum
+congruent to $-1$ and the other to zero modulo $\Delta$.
+
+Consequently each full-degree leaf component contains an odd cycle.
+For every $x\in V$ some edge of that cycle has both endpoints equidistant
+from $x$, since otherwise distance parity alternates around the cycle.
+Those edges contribute at least $n$ to $\sum_e\delta(e)$ in total.
+Cycles in distinct leaf components are disjoint, so at most $4L$ leaves
+can be of this kind.
+
+\clearpage
+Call a bridge heavy if both sides have order at least $n/L^3$.
+Each such bridge contributes at least $2n/L^3$ to the deficit, giving
+at most $2L^4$ heavy bridges. Exclude all vertices within distance $R$
+of either endpoint of any heavy bridge. This removes $O(n/L^3)$ vertices.
+
+Also exclude the smaller side of each remaining bridge. To bound the
+union, root the contracted tree at a node with all branches of weight
+at most $n/2$. Such a node exists by taking a minimum of the weighted
+transmission on the tree. Each excluded side is a descendant subtree.
+Maximal ones are disjoint and each contains a different leaf. The leaf
+bound therefore gives $O(n/L^2)$ excluded vertices in total.
+
+\subsection{Counting nonbridge distances twice}
+
+All but $O(n^2/L^2)$ ordered pairs have $d_0(x,y)\ge2R$.
+Indeed discard the diagonal, the short pairs from~\eqref{short}
+and pairs touching the excluded set. For a remaining pair with no
+separating bridge, $d_0=d>2R$. Otherwise every separating bridge is
+heavy. Both the segment before the first bridge and that after the last
+bridge have length greater than $R$. These two segments use only
+nonbridge edges. In particular, even a long intervening chain of
+bridges causes no loss in the required lower bound.
+
+Lemma~\ref{cuts} now gives $B_x+B_y\ge2d_0(x,y)$. On summing,
+\[
+ \sum_x B_x\ge\frac1n\sum_{x,y}d_0(x,y)
+ \ge2nR\bigl(1-O(L^{-2})\bigr).
+\]
+By~\eqref{defect}, $F\ge4nL-O(n\log L)$, as desired.
+
+This also gives the upper bound without a connectivity assumption.
+If the component orders are $n_i$ and $N=\max_i n_i$, additivity of
+the index and the trivial bounds on the components give
+\[
+ \Mo(G)\le\frac{\Delta}{2}\sum_i n_i^2
+ \le\frac{\Delta}{2}nN.
+\]
+Under $F\le4nL$ this forces $n-N=O(L)$. Apply the connected estimate
+to a component of order $N$ and the trivial bound to the others.
+Since $N\log_b N=nL-O(L^2)$ and $\sum_i n_i^2\le n^2$, the same
+upper bound follows.
+
+\clearpage
+\section{A pair of branching trees}
+
+We construct a connected bipartite graph of every sufficiently large
+order. We assign integer heights differing by one along each edge.
+For a source $x$, a disagreement is an edge whose higher endpoint is
+closer to $x$. No two adjacent vertices are equidistant from $x$ in
+a bipartite graph. Thus in a graph of order $N$, if $a_e$ sources
+disagree on edge $e$, its contribution is
+$|N-2a_e|\ge N-2a_e$. The aim is to have at most
+$2L+O(\log L)$ disagreements per source on average.
+
+\subsection{A four-terminal graph}
+
+A block joining terminals $p,q$ consists of a fresh
+$K_{\Delta,\Delta}$ with an edge deleted. Attach the endpoints of
+the missing edge to $p,q$, respectively, by one edge each.
+Each new vertex now has degree $\Delta$. Each terminal uses one
+additional incidence. This respects any opposite colors at $p,q$.
+
+A separator has ports $A,B$ on the parent side and $C,D$ on the
+child side. Put in $AB,AC,CD$. Join $B,D$ by one block, and join
+each of the pairs $A,B$ and $C,D$ by $\Delta-3$ additional blocks.
+Each port has internal degree $\Delta-1$. The ports $A,D$ have one
+color and $B,C$ the other.
+
+\begin{figure}[h]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(320,114)
+\color{ink}
+\linethickness{.8pt}
+\put(57,86){\line(1,0){206}}
+\put(107,86){\line(0,-1){56}}
+\put(213,86){\line(0,-1){56}}
+\put(57,30){\line(1,0){50}}
+\put(213,30){\line(1,0){50}}
+\put(107,30){\line(1,0){29}}
+\put(184,30){\line(1,0){29}}
+\put(136,20){\framebox(48,20){\small block}}
+\put(107,86){\circle*{5}}\put(213,30){\circle*{5}}
+\put(107,30){\color{white}\circle*{6}}\put(107,30){\circle{6}}
+\put(213,86){\color{white}\circle*{6}}\put(213,86){\circle{6}}
+\put(107,99){\makebox(0,0){$A$}}\put(213,99){\makebox(0,0){$C$}}
+\put(107,16){\makebox(0,0){$B$}}\put(213,16){\makebox(0,0){$D$}}
+\put(48,86){\makebox(0,0)[r]{$p_0$}}\put(48,30){\makebox(0,0)[r]{$p_1$}}
+\put(272,86){\makebox(0,0)[l]{$q_0$}}\put(272,30){\makebox(0,0)[l]{$q_1$}}
+\put(160,59){\makebox(0,0){$\begin{pmatrix}1&2\\2&3\end{pmatrix}$}}
+\end{picture}
+\caption{A separator for $\Delta=3$, with its four external links.
+The matrix gives distances from $A,B$ to $C,D$. Higher degrees add
+blocks parallel to the two vertical edges.}
+\label{separator}
+\end{figure}
+
+The displayed distances persist in the finished graph. The path
+$B,A,C,D$ gives the upper bounds. Bipartiteness, distinctness and
+the absence of an edge $BD$ give the reverse inequalities.
+
+\subsection{Placement of the separators}
+
+Fix the target order $n$ and put
+$H=\lceil\log_b((b-1)n+1)\rceil+1=L+O(1)$.
+In the infinite rooted $b$-ary tree, take the first $t$ nodes in
+breadth-first order as internal nodes and give each its $b$ children.
+The $(b-1)t+1$ remaining nodes are leaves. We take $1\le t\le n$.
+An internal node with zero-based index $i$ has depth
+$\lfloor\log_b((b-1)i+1)\rfloor<H$. Assign to depth $j$ the power
+of two $s$ defined by
+\[
+                  s\le H-j<2s .
+\]
+The depths with one value of $s$ form a band. Bands are narrow near
+the leaves, where most sources lie.
+
+\clearpage
+Replace every internal node by two vertices $p_0,p_1$ without an edge
+between them. For each link to an internal child in the same band,
+join corresponding vertices of the two pairs. For a link across a band
+boundary, insert the separator of Figure~\ref{separator}, attaching
+the parent pair to $A,B$ and the child pair to $C,D$ in order.
+For each leaf, join the two vertices at its parent by a fresh block.
+
+Every subtree eventually links its two copies, so the graph is connected.
+Color the two vertices of the root pair oppositely. Each pair of links,
+separator and leaf block extends this coloring, with opposite colors
+at every pair. All vertices have degree $\Delta$ except the two root
+vertices, of degree $\Delta-1$. If $j(t)$ separators occur, the order is
+\begin{equation}\label{order}
+ N(t)=2t+2\Delta((b-1)t+1)+\bigl(4+2\Delta(2\Delta-5)\bigr)j(t).
+\end{equation}
+The bands were fixed before $t$ was chosen. Increasing $t$ by one turns
+one leaf into an internal node, adding at most one separator and
+changing none of the earlier choices. Thus the gaps in~\eqref{order}
+are positive and bounded in terms of $\Delta$. For large $n$ take the
+largest $t$ with $N=N(t)\le n$. Then $n-N=O(1)$.
+
+\subsection{Heights}
+
+Set the heights $\ell$ at the root pair to $0,1$. Along ordinary links
+increase both heights by one. Given a parent pair at heights $h,h+1$,
+assign each vertex $z$ of a child separator height
+$h+1+d_{\rm sep}(A,z)$, using distances internal to the separator.
+The four port heights are $h+1,h+2,h+2,h+3$, so assign the child
+pair heights $h+3,h+4$.
+
+For each vertex inside a leaf block take the minimum, over the two
+entrances, of the parent height plus the distance through that entrance.
+At either attached vertex this is the height of its parent plus one.
+The two candidate values agree in parity, and the minimum changes by
+at most one across an edge. Thus adjacent heights differ by exactly
+one there, as they do elsewhere by bipartiteness and the definitions.
+
+\clearpage
+\subsection{How the two distances propagate}
+
+Say that a source $x$ sees an ordered pair $P=(p_0,p_1)$ in order if
+$d(x,p_1)=d(x,p_0)+1$. The following two facts keep disagreements
+localized even when the two copies of a node are far apart.
+
+\begin{lemma}\label{branch}
+Suppose $x$ sees $P$ in order and lies outside a given child branch
+of $P$. No edge of that branch, including either attachment, is a
+disagreement for $x$.
+\end{lemma}
+\begin{proof}
+For every vertex $z$ in that branch,
+\[
+                 d(x,z)=d(x,p_0)+\ell(z)-\ell(p_0).
+\]
+Indeed, any path into the branch meets $P$. From either member the
+height difference bounds the remaining distance below. Equality is
+attained from at least one member by a path increasing in height at
+each step. For ordinary links follow the appropriate copy. In a
+separator follow a shortest path from $A$, and in a leaf block choose
+an entrance attaining the minimum. Concatenating these increasing
+paths, working back from $z$, gives the required route from $P$.
+\end{proof}
+
+\begin{lemma}\label{cross}
+For a source beyond one side of a separator, the pair immediately
+outside the opposite side is seen in order. This property propagates
+through any further ordinary links in the direction of passage.
+\end{lemma}
+\begin{proof}
+From the parent side, every path to $C$ or $D$ meets $A$ or $B$.
+Figure~\ref{separator} gives
+\[
+ d(x,C)=\min\{d(x,A)+1,d(x,B)+2\},\qquad d(x,D)=d(x,C)+1.
+\]
+In the reverse direction the transposed distance matrix gives
+$d(x,B)=d(x,A)+1$. For two corresponding links separating the
+source from the next pair, distances $a,a+1$ on the near side
+give $a+1,a+2$ on the far side. Reaching the second vertex through
+the first takes at least one more edge, and the direct links attain
+both bounds. This applies to the external links of the separator
+and to all subsequent ordinary links.
+\end{proof}
+
+\clearpage
+\section{The cost of exceptional branches}
+
+Cut the underlying tree of internal nodes at the links carrying
+separators. Call each remaining component a cell. Charge to a cell its
+ordinary links, all attached leaf blocks and all incident separators
+with their four links. We allow double counting at a separator.
+
+Locate a source $x$ at an internal node if it belongs to its pair
+or to a leaf block attached there. If $x$ lies in a separator, locate
+it on the corresponding link. Mark the cell containing the source,
+or both incident cells when it lies on a link. Allow every edge charged
+to a marked cell to be a disagreement.
+
+Follow the route from the source location to the root in the underlying
+tree. Count both ordinary edges for each ordinary link on the route
+and every edge at each separator on it. This costs at most
+$2H+O(\log H)$ per source, since the route crosses only $O(\log H)$
+band boundaries. We claim these charges and those in marked cells
+cover all disagreements.
+
+\begin{itemize}
+\item At a route node above the marked cells the source has crossed a
+whole separator. It sees the pair in order by Lemma~\ref{cross}, so
+Lemma~\ref{branch} applies to every branch leaving the route there.
+\item A branch leaving the route within a marked cell is covered
+through the first separator encountered on each downward path.
+Beyond that separator the child pair is seen in order, so no
+descendant branch has a disagreement. If $x$ lies inside a separator,
+the adjacent cell below it was marked as well. Thus the argument
+never uses Lemma~\ref{cross} across a separator containing $x$.
+\end{itemize}
+
+It remains to sum the marked-cell costs. In a band for $s$, depths
+run from $p=\max(0,H-2s+1)$ through $q=H-s$. There are at most
+$b^p$ cells, each with $O(b^{q-p})$ internal nodes. The number
+of sources marking a given cell and the number of edges charged
+to it are both $O(b^{q-p})$, since each node meets only a bounded
+number of pieces of bounded size. Thus one band costs in total
+\[
+ O\bigl(b^p b^{2(q-p)}\bigr)=O(b^{2q-p})
+ \le O(b^{H-1})=O(n).
+\]
+The exponent bound uses $p\ge H-2s+1$ and includes a band truncated
+at the root. Summing over bands, the total number of disagreements
+over all $N$ sources is at most
+\[
+                    2NL+O(n\log L).
+\]
+
+The graph has $(\Delta N-2)/2$ edges. Since a disagreement costs
+at most two in the lower estimate on the index, we obtain
+\[
+          \Mo(G)\ge \frac{\Delta}{2}N^2-4NL-O(n\log L).
+\]
+When $N<n$, attach a pendant path on the remaining $n-N$ new vertices
+to the first root vertex. This preserves bipartiteness and the degree
+bound. Distances among the old vertices do not change. Each old edge
+loses at most $n-N$ in its contribution, and the new contributions
+are nonnegative. Since $n-N=O(1)$, this proves the lower bound at
+order $n$ and completes Theorem~\ref{sharp}.
+
+\section{Scope and checks}
+
+The accompanying Lean files prove Theorem~\ref{transmission}, including
+its equality characterization. They allow nonnegative weights in the
+inequality and strictly positive weights for the characterization.
+The formal argument folds along single-edge cuts and allows the average
+of distances to two adjacent vertices in place of a single center.
+The lower and upper estimates of Theorem~\ref{sharp} rely on the
+written proofs. We have also checked the
+center assertion for every orientation of one representative of each
+connected graph on at most six vertices. The separate weighted tests
+compare the two strict sides directly and include ties in transmission.
+
+The construction checks use breadth-first distances from every vertex,
+including the ports and the interiors of the blocks. They verify the
+degree counts, height differences and the asserted locations of all
+disagreements in the tested graphs. Examples with incomplete bottom
+levels and a pendant path exercise the passage to arbitrary orders.
+These tests illustrate the proofs. Neither theorem depends on numerical
+extrapolation.
+
+\paragraph{Attribution and review.}
+The tree constructions and orientation estimates in~\cite{hprw}
+motivated our use of branching and of source-dependent charges.
+Gowda~\cite{gowda} supplied both questions and the transmission
+formulation. The new contributions of this paper are the level-cut and center
+arguments, the midpoint count, the parallel construction, and its
+depth schedule. We make no claim of historical priority.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} verifies Gowda's Conjecture~14 (twice the minimum transmission bound and equality characterization), accompanied by Python construction checks; the bounded-degree asymptotic proof relies on the written argument.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 16:31 UTC (08:31 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/mostar}{\texttt{problems/graph-hunt-2/mostar}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{mostar} T.\ Do\v{s}li\'c, I.\ Martinjak, R.\ \v{S}krekovski,
+S.\ Tipuri\'c Spu\v{z}evi\'c and I.\ Zubac,
+Mostar index, \emph{Journal of Mathematical Chemistry}
+\textbf{56} (2018), 2995--3013.
+
+\bibitem{gowda} N.\ O.\ Gowda,
+\href{https://doi.org/10.5281/zenodo.25114595}{The maximum Mostar
+index of graphs of bounded degree: proof of a conjecture of Henning,
+Pardey, Rautenbach and Werner}, Zenodo, version 2.0, 12 December 2026,
+especially Theorem~1, Lemma~5 and Section~5.
+
+\bibitem{hprw} M.\ A.\ Henning, J.\ Pardey, D.\ Rautenbach and
+F.\ Werner, \href{https://doi.org/10.1016/j.disopt.2024.100861}{Mostar
+index and bounded maximum degree}, \emph{Discrete Optimization}
+(2024), 100861. \href{https://arxiv.org/abs/2306.09089}{arXiv:2306.09089}.
+\end{thebibliography}
+\end{document}

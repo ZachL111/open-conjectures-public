@@ -1,0 +1,416 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Word probabilities for unifilar clocks},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Word probabilities}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Word probabilities\\[3pt] for unifilar clocks\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{abstract}
+In a unifilar clock the current state and emitted symbol determine
+the next state. For a word of deterministic complexity $D>d$,
+we prove that the probability of the word with $d$ such states
+is at most $J(k)=(1-1/k)^{k-1}/k$, where $k=\lceil D/d\rceil$.
+This bound is sharp at every complexity. For an individual word
+either $J(k)$ is attainable or its probability is at most
+$J(k+1)$. We show this gap is sharp by computing the effect of
+a prefix of fresh letters. The criterion for equality leads to an exact
+polynomial-time algorithm for the optimum above any fixed positive
+fraction of $J(k)$. We also bound the probability in a general
+clock contributed by paths that always use the same successor for
+a given state and symbol.
+\end{abstract}
+
+\section{The prediction problem}
+
+A classical clock with states $1,\ldots,d$ emits a letter $a$ of
+a finite alphabet and moves from $i$ to $j$ with probability
+$(T_a)_{ij}$ at each step. The matrices are fixed, nonnegative
+and have stochastic sum. Call the clock \emph{unifilar} when
+each row of each $T_a$ has at most one positive entry, as in
+probabilistic deterministic automata \cite{MC}. The emissions
+can still be random. For a word $w=w_1\cdots w_L$ denote by
+$U_d(w)$ the maximum probability of producing $w$ on such a
+clock, allowing arbitrary initial laws. This is the unifilar
+maximum likelihood of D\k{e}bowski \cite[Eq.~(29)]{D}, who
+discusses the expense of enumerating all transition tables.
+
+The deterministic complexity $D(w)$ is the least number of
+states required to emit $w$ with certainty \cite[Sec.~3]{VB}.
+Equivalently this is the least number of states in a deterministic
+path followed by a cycle that outputs $w$ as a prefix. Indeed,
+under certainty we can fix any supported start and one positive
+transition per state since the resulting finite path has positive
+probability. Conversely such a route gives a deterministic clock.
+
+The comparison proposed in \cite[Conjecture~1]{VB} would bound
+the probability of a binary word with $D(w)>d$ by the best
+enhanced multicyclic model for $0^{D(w)-1}1$. The family contains
+a single cycle with one tick opportunity per lap \cite{BVW,VB}.
+Here we prove the comparison for arbitrary dimensions in the
+unifilar class. In fact this one cycle is sufficient throughout,
+and our bound applies over any finite alphabet.
+
+For integers $n\ge2$ let
+\[
+              J(n)=\frac1n\left(1-\frac1n\right)^{n-1}.
+\]
+This is strictly decreasing, as is seen by differentiating its
+logarithm at real arguments greater than one.
+
+\begin{theorem}\label{th:main}
+Let $D=D(w)>d$ and $k=\lceil D/d\rceil$. Then $U_d(w)\le J(k)$.
+At every $D>d$ this bound is attained for the one-tick word
+$0^{D-1}1$. For an individual word either $U_d(w)=J(k)$ or
+$U_d(w)\le J(k+1)$.
+\end{theorem}
+
+We give an equality test as part of the proof and show how to
+optimize at any fixed positive fraction of this bound.
+
+\section{Following simultaneous suffixes}
+
+A state path producing $w$ consists of the states $s_1,\ldots,
+s_{L+1}$ with the given outputs. Say it is \emph{consistent} if
+\[
+    s_t=s_u,\quad w_t=w_u
+             \quad\Longrightarrow\quad s_{t+1}=s_{u+1}.
+\]
+A unifilar path is always consistent. At a fixed start in a
+unifilar clock there is at most one path producing $w$.
+For a consistent path let $n_{ia}$ be the number of positions
+$t\le L$ where $s_t=i$ and $w_t=a$, and put $n_i=\sum_a n_{ia}$.
+Its largest probability over unifilar clocks starting at $s_1$
+is
+\begin{equation}\label{eq:empirical}
+                  P=\prod_{i,a:\,n_{ia}>0}
+                         \left(\frac{n_{ia}}{n_i}\right)^{n_{ia}} .
+\end{equation}
+Indeed the emission probabilities at each visited state maximize
+their product with the given multiplicities at the empirical
+frequencies, by the weighted arithmetic-geometric mean inequality.
+Each successor is specified consistently, so the choices can all
+be realized. An arbitrary initial law cannot improve the best
+fixed start. Thus $U_d(w)$ is the maximum of~\eqref{eq:empirical}
+over consistent paths on at most $d$ states.
+
+\begin{lemma}\label{lem:diverge}
+On every consistent path there is a state occurring at least
+$k$ times among $s_1,\ldots,s_L$ at which two or more different
+letters are emitted.
+\end{lemma}
+\begin{proof}
+The suffixes of $w$ starting at positions $1,\ldots,D$ are
+pairwise incompatible, meaning neither of two is a prefix of
+the other. Otherwise at some $t<u\le D$ the suffix starting at
+$u$ agrees through its end with the string starting at $t$.
+The path up to position $t-1$ followed by the repeating block
+from $t$ through $u-1$ would generate $w$ with $u-1<D$ states.
+
+Choose $k$ positions among the first $D$ at which the state is
+the same. These exist by the pigeonhole principle. Read the $k$
+suffixes simultaneously up to the first position where their
+letters are not all equal. Such a position occurs before any
+suffix runs out by incompatibility. At each earlier position
+consistency forces the next states still to agree. Thus at the
+first disagreement we have the required state, with the $k$
+shifted positions still distinct.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Call a visited state mixed if at least two letters occur there.
+For a mixed state of count $n$, its factor in~\eqref{eq:empirical}
+is at most $J(n)$, with equality precisely for counts $n-1,1$.
+Indeed the sum of $a\log a$ over positive integer counts $a$ of
+total $n$ is largest with that split by strict convexity. The
+lemma now gives the bound. For sharpness take the cyclic clock
+of \cite{BVW,VB}. Traverse a directed $d$-cycle, emitting zero
+except for a chance $1/k$ of emitting one at a specified state.
+Start so that the $k$th chance occurs at $D$. This is unifilar
+and gives $J(k)$. The first one at $D$ requires $D$ states for
+certainty since any earlier state repetition would continue
+outputting zeros.
+
+For the gap, take the mixed state from Lemma~\ref{lem:diverge}.
+If its count exceeds $k$, the bound is already $J(k+1)$.
+A second mixed state reduces the bound to $J(k)/4<J(k+1)$.
+Here $J(k+1)/J(k)\ge J(3)/J(2)=16/27$ by log-convexity,
+since the logarithmic derivative is $\log(1-1/k)$.
+
+It remains to check other splits of count $k$ at just one mixed
+state. For $k=2$ there are none and for $k=3$ the alternative
+is $1,1,1$ with factor $1/27<J(4)$. For $k\ge4$ any other split
+has largest part at most $k-2$, so the maximum occurs at $k-2,2$
+by convexity. Dividing its factor by $J(k)$ gives
+\[
+        \frac{4}{k-1}\left(1-\frac1{k-1}\right)^{k-2}
+                  \le\frac{16}{27}.
+\]
+Indeed the second factor decreases with $k$ and equality in this
+display is attained at $k=4$. This completes the gap argument.
+\end{proof}
+
+\begin{corollary}\label{cor:eq}
+Equality holds precisely when the word admits a consistent path
+on at most $d$ states with one mixed state, visited exactly $k$
+times before emissions and using two letters with counts $k-1,1$.
+\end{corollary}
+\begin{proof}
+The exclusions above prove necessity. The empirical frequencies
+in~\eqref{eq:empirical} prove sufficiency.
+\end{proof}
+
+\subsection{The gap is sharp}
+
+There is a simple way to reserve states in the unifilar
+model. If $a$ does not occur in $v$ and $d\ge2$, then
+\begin{equation}\label{reserve}
+ U_{d-1}(v)\le U_d(av)\le
+       \max\{U_{d-1}(v),U_d(v)/4\}.
+\end{equation}
+The first inequality uses a new starting state emitting $a$
+and moving to an optimal start for $v$. For the other direction,
+fix a consistent path. If the initial state is not used for
+an emission of $v$, its tail has likelihood at most $U_{d-1}(v)$.
+A final destination in the unused state can be replaced by a
+visited state, since such a transition did not occur earlier
+in the tail. If the initial state is used $t\ge1$ times for
+emissions of $v$, adding the fresh emission changes the
+empirical factor there by
+\[
+             \frac{t^t}{(t+1)^{t+1}}=J(t+1)\le1/4.
+\]
+All other factors are unchanged, proving \eqref{reserve}.
+
+\begin{proposition}\label{prop:fresh}
+Let $a_1,\ldots,a_t$ be distinct letters different from 0 and 1.
+For $0\le t<d$ and $L>d-t$,
+\[
+ U_d(a_1\cdots a_t0^{L-1}1)
+                  =J\left(\left\lceil\frac L{d-t}\right\rceil\right).
+\]
+Thus for every $s\ge k\ge2$ there is a word and a dimension
+with $\lceil D/d\rceil=k$ and optimum exactly $J(s)$.
+In particular the second bound of Theorem~\ref{th:main}
+cannot be decreased as a function of $k$ alone over finite
+alphabets.
+\end{proposition}
+\begin{proof}
+Write $F(1)=1$ and $F(n)=J(n)$ for $n\ge2$. We show the
+formula with $F$ for all $L\ge1$. The base case $t=0$ is
+the cyclic construction or deterministic realization.
+For the induction step put $h=d-t$,
+$u=\lceil L/h\rceil$ and $v=\lceil L/(h+1)\rceil$. By
+\eqref{reserve} it suffices to check $F(v)/4\le F(u)$.
+We have $u\le2v$. For $v=1$ the claim follows from
+$F(2)=1/4$. For $v\ge2$, the factor
+$(1-1/v)^{v-1}$ decreases from $1/2$ to $1/e$, so
+\[
+ \frac{F(v)}4\le\frac1{8v}<
+ \frac1{2ev}<F(2v)\le F(u).
+\]
+For the last statement take $d=s-1$, $t=s-k$ and $L=(k-1)s$.
+The last letter is new, so $D=t+L=k(s-1)$ and $L/(d-t)=s$.
+\end{proof}
+
+\section{Exact optimization above a prescribed fraction}
+
+\begin{theorem}\label{th:algorithm}
+Fix a rational $0<c\le1$. For input $w,d$ with $D(w)>d$,
+there is a polynomial-time algorithm that returns $U_d(w)$
+and an attaining unifilar clock if $U_d(w)\ge cJ(k)$, and
+otherwise reports that the optimum is below $cJ(k)$.
+In particular equality in Theorem~\ref{th:main} can be decided
+in polynomial time.
+\end{theorem}
+\begin{proof}
+For each visited state choose one most frequent letter. Call
+every other occurrence there an exception, writing $r_i$ for the
+number at state $i$ and $R=\sum_i r_i$. We first prove
+\begin{equation}\label{eq:budget}
+                         P/J(k)\le 2e R\,4^{-R}.
+\end{equation}
+At a mixed state set $r=r_i$ and $n=n_i$. For $n\ge2r$ its
+factor $F_i$ in~\eqref{eq:empirical} is at most
+\[
+                   (1-r/n)^{n-r}(r/n)^r ,
+\]
+by combining all exceptional letters. The product of this last
+quantity with $n$ is decreasing in $n\ge2r$, since its
+logarithmic derivative is $1/n+\log(1-r/n)<0$. Thus
+$n F_i\le 2r\,4^{-r}$. For $n<2r$ every frequency is at most
+$1-r/n$, giving $F_i\le (1-r/n)^n\le4^{-r}$ since
+$-\log(1-x)/x$ increases on $[1/2,1)$ from $\log4$.
+Again $nF_i\le2r\,4^{-r}$. Both cases also give $F_i\le4^{-r}$.
+Apply the stronger estimate at the state of
+Lemma~\ref{lem:diverge}, using $n\ge k$, and the ordinary one
+elsewhere. Since $J(k)>1/(ek)$ and $r\le R$, this proves
+\eqref{eq:budget}.
+
+Choose a constant $R_0$ so large that $6R4^{-R}<c$ for all
+$R>R_0$. Then it suffices to search for paths with at most
+$R_0$ exceptions. The following enumeration avoids choosing an
+arbitrary function on $d$ states.
+
+First choose the exception positions. The state after an ordinary
+emission is determined by a single function $f$ of the current
+state, since each state has a chosen ordinary letter and the
+path is consistent. The path consists of at most $R_0+1$ successive
+pieces of forward orbits of $f$, starting at the initial state
+and just after each exception. Include the state before each
+exception at the end of its piece and the final state after the
+word in the last piece.
+
+Extend $f$ arbitrarily at undefined states. Up to relabeling,
+its first chosen orbit is described by two lengths, a path and a
+cycle, totaling at most $d$. When adding another chosen orbit,
+its new vertices either form a path and a cycle disjoint from
+all previous orbits, or a path of new vertices leading to a
+specified old vertex. In the second case allow zero new vertices.
+Thus each orbit has $O(d^2)$ choices. Retain only unions of at
+most $d$ states. This enumerates every possibility, since orbits
+coincide forever after they meet.
+
+For each candidate, read off the states at the prescribed positions.
+Check consistency of successors for every state and emitted letter,
+then compute~\eqref{eq:empirical} and retain the largest value.
+Even a candidate whose chosen cuts are not its true exceptional
+positions is safe to keep if it passes consistency, since it
+then gives an actual unifilar path. Conversely every optimum
+at or above the threshold appears by the orbit description.
+There are $O_c(L^{R_0}d^{2R_0+2})$ candidates. Each test is
+polynomial in the input length, with $O(L\log L)$ bits sufficient
+for the numerator and denominator. Since $d<D(w)\le L$, the
+algorithm is polynomial for fixed $c$. The empirical probabilities
+and specified successors give the promised clock.
+\end{proof}
+
+\section{What survives for general clocks}
+
+\begin{proposition}\label{prop:paths}
+For any classical clock the probability contributed by consistent
+paths producing $w$ is at most $U_d(w)$. In particular, the
+comparison bound $J(k)$ holds whenever every successful path is
+consistent. This includes clocks in which every state having
+several successors for the same emitted letter lies outside every
+directed cycle in the transition support.
+\end{proposition}
+\begin{proof}
+For each pair $(i,a)$ keep the probability of emitting $a$
+from $i$ unchanged. Independently draw one successor for that
+pair from the original conditional distribution of the destination.
+Keep the sampled choice fixed throughout the run. Conditional on
+this table the new clock is unifilar.
+
+For a consistent path, suppose $(i,a)$ is used $n\ge1$ times
+and the common successor has conditional probability $z$. The
+successor choices contribute $z^n$ in the original probability
+and $z$ after averaging the sampled table, with all emission
+factors unchanged. Thus every such path has at least its original
+probability under the averaged procedure. Summing proves the
+claim. Finally a state outside all directed cycles cannot be
+revisited on a positive-probability path.
+\end{proof}
+
+Thus any advantage over $J(k)$ in the unrestricted model requires
+successful paths using two different destinations after the same
+state and emitted letter. Their combined probability must be at
+least the excess over $J(k)$. The two-state one-way example of
+\cite{BVW,VB} at $w=001$ illustrates the distinction. Its
+probability $8/27$ exceeds $J(2)=1/4$, so it cannot be replaced
+by a unifilar clock of the same size.
+
+\section*{Provenance and verification}
+
+The deterministic complexity and conjectured comparison come from
+\cite{VB}, and the cyclic lower example from \cite{BVW,VB}.
+We use standard unifilar terminology \cite{MC} and elementary
+empirical likelihood maximization. The proposed argument follows
+several suffixes in parallel until their first differing letter.
+The gap, the bound on exceptional positions, the orbit enumeration
+and the comparison for consistent paths build on that argument.
+Equation~\eqref{reserve} and the gap examples in Proposition~\ref{prop:fresh}
+complete the classification for fresh-letter transitions.
+The accompanying Python program compares the orbit algorithm
+against an enumeration of successor tables at small dimensions.
+It checks examples only. The general proof awaits independent
+review, and the unrestricted comparison remains open in this work.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:53 UTC (12:53 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/unifilar-words}{\texttt{problems/graph-hunt-2/unifilar-words}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+Ticking-clock performance enhanced by nonclassical temporal
+correlations, \emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\href{https://doi.org/10.1103/PhysRevResearch.3.033051}{Journal article}.
+
+\bibitem{D}
+\L.~D\k{e}bowski,
+A refutation of finite-state language models through Zipf's law
+for factual knowledge, \emph{Entropy} \textbf{23} (2021), 1148.
+\href{https://doi.org/10.3390/e23091148}{Journal article}.
+
+\bibitem{MC}
+S.~E.~Marzen and J.~P.~Crutchfield,
+Probabilistic deterministic finite automata and recurrent networks,
+revisited, \emph{Entropy} \textbf{24} (2022), 90.
+\href{https://doi.org/10.3390/e24010090}{Journal article}.
+
+\bibitem{VB}
+L.~B.~Vieira and C.~Budroni,
+Temporal correlations in the simplest measurement sequences,
+\emph{Quantum} \textbf{6} (2022), 623.
+\href{https://doi.org/10.22331/q-2022-01-18-623}{Journal article}.
+\href{https://arxiv.org/abs/2104.02467v2}{arXiv:2104.02467v2}.
+\end{thebibliography}
+\end{document}

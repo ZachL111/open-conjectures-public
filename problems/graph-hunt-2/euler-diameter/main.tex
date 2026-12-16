@@ -1,0 +1,363 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Maximizing the Euler-Sombor index at fixed diameter},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sombor indices at fixed diameter}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Maximizing the Euler--Sombor index\\[3pt] at fixed diameter\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We determine the unique connected graph of prescribed order and
+diameter maximizing the Euler--Sombor index. When the diameter is
+at least four, start with a diametral path and replace its third
+vertex by a clique, joining the entire clique to both neighbors.
+The same answer holds for the ordinary Sombor index. We prove a more
+general result for edge weights that are convex in four discrete
+directions. For such weights the maximizing graphs are determined by
+one comparison of marginal increments. In particular, the elliptic
+Sombor index moves the clique farther from the ends when the diameter
+is at least six.
+\end{abstract}
+
+\section{The question and the answer}
+
+Write $d_u$ for the degree of a vertex $u$ in a finite simple connected
+graph $G$. For a symmetric weight $f$ on pairs of positive integers,
+put
+\[
+  I_f(G)=\sum_{uv\in E(G)}f(d_u,d_v),\qquad
+  f_\lambda(x,y)=\sqrt{x^2+\lambda xy+y^2}.
+\]
+The Euler--Sombor index is $I_{f_1}$. Khanra and Das
+\cite[open problem 1]{KD} ask for the extrema with diameter given.
+Ali et al.\ \cite[Problem 3.1.6(i)]{survey} make the order constraint
+explicit. We address their maximum. Prior work includes the unicyclic
+case for the Euler--Sombor index \cite{sekar} and the bipartite case
+for $I_{f_0}$ \cite{basic}. The latter also uses distance layers and
+convexity. Here, edges within a layer and between moving layers require
+separate treatment.
+
+For $2\le d\le n-1$, write $s=n-d$. For $1\le i\le d-1$ define
+$P_{n,d}(i)$ by replacing $v_i$ on a path $v_0,\dots,v_d$ by $s$
+pairwise adjacent vertices. Each new vertex has both $v_{i-1}$ and
+$v_{i+1}$ as neighbors. Reversal identifies $i$ and $d-i$.
+
+\begin{theorem}\label{thm:sombor}
+Fix $n\ge2$, $1\le d\le n-1$ and $0\le\lambda<2$. Among connected
+graphs of order $n$ and diameter $d$, the unique maximizer of
+$I_{f_\lambda}$, up to isomorphism, is
+\[
+ \begin{cases}
+ K_n & d=1,\\
+ P_{n,d}(1) & d=2,3,\\
+ P_{n,d}(2) & d\ge4 .
+ \end{cases}
+\]
+\end{theorem}
+
+For $d=1$ the value is $\binom n2 f(n-1,n-1)$, with $f=f_\lambda$.
+For $d\ge2$, set $D=s+1$. The value at the specified position $i$ is
+\begin{equation}\label{eq:value}
+ \binom s2 f(D,D)+H(i-1)+H(d-i-1),
+\end{equation}
+where the function on either side of the clique is
+\begin{equation}\label{eq:tail}
+ H(r)=
+ \begin{cases}
+ s f(D,s) & r=0,\\
+ s f(D,D)+f(D,1) & r=1,\\
+ s f(D,D)+f(D,2)+(r-2)f(2,2)+f(2,1)&r\ge2.
+ \end{cases}
+\end{equation}
+These formulas also apply to an arbitrary symmetric $f$.
+The order-one graph has diameter zero and index zero.
+
+\section{A general concentration theorem}
+
+Let $f$ be symmetric, positive and strictly increasing in each
+coordinate. We assume that
+\begin{equation}\label{eq:conv}
+ f(z+h)+f(z-h)\ge2f(z)
+ \qquad\bigl(h=(1,0),(0,1),(1,1),(1,-1)\bigr)
+\end{equation}
+whenever all three arguments are in the positive integer quadrant.
+The condition amounts to convexity along rows, columns and both
+diagonals of the array of values.
+
+\begin{theorem}\label{thm:general}
+Assume \eqref{eq:conv} and the preceding hypotheses on $f$.
+If $d\ge2$ and $s\ge2$, every maximizer of $I_f$ is a $P_{n,d}(i)$.
+For $d\le5$ the list in Theorem~\ref{thm:sombor} still applies.
+For $d\ge6$ put
+\begin{equation}\label{eq:B}
+ B=f(2,2)-f(2,1)-f(D,2)+f(D,1).
+\end{equation}
+The full set of maximizing positions is
+\[
+\begin{array}{c|c}
+\text{sign of }B & \text{positions } i\\
+\hline
+ B>0 & 2,\ d-2\\
+ B=0 & 2\le i\le d-2\\
+ B<0 & 3\le i\le d-3 .
+\end{array}
+\]
+For $s=1$ all positions describe the path.
+\end{theorem}
+
+\begin{lemma}\label{lem:layers}
+Every maximizing graph with $d\ge2$ admits an ordered partition into
+$d+1$ nonempty cliques, with singleton first and last parts, complete
+adjacency between consecutive parts and no other edges.
+\end{lemma}
+
+\begin{proof}
+Take distances from one endpoint of a diametral pair. All edges lie
+within a layer or join consecutive layers. Completing all such edges
+preserves diameter, since each step advances at most one layer and
+distances cannot increase. Every added edge strictly raises the index.
+If the last layer contains at least two vertices, keep one of them
+there and move the others to the preceding layer. Completing again
+retains all existing edges and adds edges to layer $d-2$. The
+endpoints are still $d$ apart. This contradicts maximality.
+\end{proof}
+
+Conversely every chain of the stated form has diameter $d$.
+Write its sizes as $a_0,\dots,a_d$, and put $a_{-1}=a_{d+1}=0$.
+The degrees and objective are
+\begin{align}
+ q_j&=a_{j-1}+a_j+a_{j+1}-1,\nonumber\\
+ S(a)&=\sum_{j=0}^{d}\binom{a_j}{2}f(q_j,q_j)
+  +\sum_{j=0}^{d-1}a_ja_{j+1}f(q_j,q_{j+1}).
+ \label{eq:objective}
+\end{align}
+
+\begin{lemma}\label{lem:transfer}
+At most one of the $a_j$ exceeds one in a maximizing chain.
+\end{lemma}
+\begin{proof}
+Choose two enlarged parts, fix their total and vary their sizes
+by opposite unit steps. Both steps from the initial configuration
+are feasible. We prove the value at that configuration is strictly
+below the average of the two neighboring values.
+
+First observe that a term of constant multiplicity is convex along
+the transfer. Each degree changes by $0$, $1$ or $-1$ at a step, so
+\eqref{eq:conv} applies. For variable multiplicities we use the
+elementary product rule for two nonnegative, nondecreasing convex
+sequences $u,v$. With $\Delta u_t=u_{t+1}-u_t$, it reads
+\[
+ \Delta(uv)_t=u_{t+1}\Delta v_t+v_t\Delta u_t.
+\]
+Both summands are nondecreasing. In particular, $t v_t$ is strictly
+convex when $v_t$ strictly increases, and $\binom t2 v_t$ is strictly
+convex for $t\ge1$ when $v_t>0$.
+
+Suppose first that the enlarged parts are nonconsecutive. At either
+part of varying size $t$, its own degree has the form $t+c$ for fixed
+$c$. Its internal contribution is strictly convex by the product
+rule. In every link incident to it the neighboring size is fixed, and
+the neighboring degree has slope one or zero in $t$. In particular
+the shared neighbor of parts two steps apart has slope zero, since
+their total is fixed. The link therefore has the form $a t v_t$
+with $a$ constant and $v_t$ positive, increasing and convex.
+This argument applies separately to each varying part, since
+reversing the steps preserves convexity. Summing gives strict convexity.
+
+Hence two enlarged parts must be adjacent, and a third is impossible.
+Both exterior neighbors of such a pair are singletons. The union of
+the two parts is a clique of fixed size $C$, with every degree equal
+to $C$. All its internal edges together contribute a constant.
+Each exterior link has the form $t f(C,t+c)$ with $c$ fixed, strictly
+convex by the product rule. The remaining terms have constant
+multiplicity. Again the average of the two neighboring values is
+strictly larger. This rules out the last possibility.
+\end{proof}
+
+\section{The position of the clique}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+The path is forced when $d=n-1$. Otherwise
+Lemmas~\ref{lem:layers} and \ref{lem:transfer} leave exactly one part
+of size $s\ge2$. Each of its vertices has degree $D=s+1$. Its neighbor
+on either side has degree $s$ if it is an endpoint, and $D$ otherwise.
+Counting along each remaining path gives \eqref{eq:value} and
+\eqref{eq:tail}.
+
+The two arguments of $H$ sum to $d-2$. Subtracting $r f(2,2)$ from
+$H(r)$ preserves the comparison of sums. Write $J_r=H(r)-r f(2,2)$.
+All $J_r$ with $r\ge2$ equal $J_2$, and $J_1-J_2=B$. Put
+$A=f(D,D)-f(D,s)>0$. We also have
+\begin{align*}
+ J_1-J_0 &= sA+f(D,1)-f(2,2)>0,\\
+ J_2-J_0 &= sA+f(D,2)+f(2,1)-2f(2,2)>0.
+\end{align*}
+Indeed $D\ge3$, and symmetry with \eqref{eq:conv} gives both
+$f(3,1)\ge f(2,2)$ and $f(3,2)+f(2,1)\ge 2f(2,2)$.
+For the special comparison at $d=4$ we need
+\[
+ 2J_1-J_0-J_2
+ =sA-\bigl(f(D,2)-f(D,1)\bigr)+f(D,1)-f(2,1)>0 .
+\]
+Convexity in the second argument bounds the increment in parentheses
+by $A$, and the last difference is strictly positive.
+
+For $d=2,3$ there is just one unordered pair of lengths. For $d=4$
+the optimum is $(1,1)$, and for $d=5$ it is $(1,2)$. When $d\ge6$,
+both $(1,d-3)$ and pairs with both entries at least two are feasible.
+A zero entry is strictly inferior, so the sign of $B$ gives precisely
+the stated alternatives.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sombor}]
+Diameter one forces $K_n$. For $0\le\lambda<2$ the quadratic form
+under the square root is positive definite. Its norm is convex, hence
+satisfies \eqref{eq:conv}, and it strictly increases in each positive
+argument. On this quadrant
+\[
+ \frac{\partial^2 f_\lambda}{\partial x\,\partial y}
+ =\frac{(\lambda^2-4)xy}{4 f_\lambda(x,y)^3}<0 .
+\]
+Thus the increment from $y=1$ to $y=2$ is strictly smaller at $x=D$
+than at $x=2$ whenever $D>2$. This is the case $B>0$ of
+Theorem~\ref{thm:general}.
+\end{proof}
+
+\begin{corollary}
+Consider $d\ge6$ and $s\ge2$. For $f_2(x,y)=x+y$ every
+$2\le i\le d-2$ maximizes. For the elliptic Sombor weight
+$e(x,y)=(x+y)\sqrt{x^2+y^2}$ the maximizing positions are exactly
+$3\le i\le d-3$.
+\end{corollary}
+
+\begin{proof}
+The linear case has $B=0$. For $e$, the linear factor is constant
+along lines in direction $(1,-1)$, so convexity of the norm suffices.
+In the other three directions both factors are positive,
+nondecreasing and convex. Finally
+\[
+ e_{xy}(x,y)=\frac{(x+y)(x^2-xy+y^2)}{(x^2+y^2)^{3/2}}>0,
+\]
+which gives $B<0$.
+\end{proof}
+
+\clearpage
+\section{Checks and scope}
+
+For example, with $n=10$ and $d=6$, the Sombor and Euler--Sombor
+maximizers place the four-vertex clique at position two or four.
+The elliptic index requires position three. The linear weight ties
+all three positions. In fact, the values at positions two
+and three differ by precisely $B$, because the two tail pairs are
+$(1,3)$ and $(2,2)$. The following diagram shows the layer sizes.
+Each box labeled four denotes a clique, and every line joins all
+vertices on its two sides.
+\[
+\begin{array}{r@{\quad}l}
+ i=2& 1-1-\boxed{4}-1-1-1-1\\[3pt]
+ i=3& 1-1-1-\boxed{4}-1-1-1\\[3pt]
+ i=4& 1-1-1-1-\boxed{4}-1-1
+\end{array}
+\]
+
+The accompanying \texttt{check.py} constructs the edge sets directly.
+It enumerates all $27\,475$ connected labeled graphs on two through
+six vertices by filtering every edge mask, and all $8\,190$ complete
+layer chains with first layer a singleton on three through fourteen
+vertices by taking all compositions of $n-1$. For all four weights
+$f_0,f_1,f_2,e$, it checks the equality cases by distances and edge
+counts. After extracting square factors, it compares like radicals
+exactly and certifies strict inequalities by integer square-root
+intervals. These tests are independent of the symbolic comparisons
+in the proof and cover only the stated finite ranges.
+
+The two-stage transfer and the four-direction criterion were developed
+for this project. The sources below supply the problems, definitions
+and related results. The general weight theorem awaits independent review. The
+fixed-diameter minimum is a separate question.
+
+\paragraph{Formal verification.}
+Theorem~\ref{thm:sombor}, including the value and uniqueness up to
+isomorphism, has a separate Lean 4.33.1 proof.
+In \texttt{lean/Euler.lean} the theorem
+\texttt{EulerDiameter.maximum} treats the entire quadratic family
+$0\le\lambda<2$ and \texttt{EulerDiameter.eulerSombor} gives the
+survey case. The edge sum uses Mathlib degrees and unordered edges.
+The formal proof compares tail lengths by triangle inequalities.
+It was rebuilt from source on 15 December 2026 with only the standard
+axioms of propositional extensionality, choice and quotient soundness.
+See \texttt{lean/README.md} for the pinned dependency and commands.
+Theorem~\ref{thm:general} and the elliptic case lie outside this check.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} verifies the unique maximizer theorem for the quadratic Euler--Sombor weight family at every order and diameter, accompanied by Python verification scripts; the extension to general edge weights relies on the written proof.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 16:49 UTC (08:49 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/euler-diameter}{\texttt{problems/graph-hunt-2/euler-diameter}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{survey}
+A. Ali, I. Gutman, T. R\'eti, A. M. Albalahi and A. E. Hamza,
+\href{https://doi.org/10.47443/dml.2026.056}{Survey on extremal
+results and bounds for elliptic Sombor and Euler--Sombor indices},
+\emph{Discrete Math. Lett.} \textbf{17} (2026), 101--112. See
+pp.~102 and 109.
+\bibitem{basic}
+M. Ba\v{s}i\'c, I. M. Jovanovi\'c, M. Sepehr and N. Jafari Rad,
+\href{https://doi.org/10.2298/FIL2604513B}{On extremal Sombor index
+of bipartite graphs with given order and diameter}, \emph{Filomat}
+\textbf{40} (2026), 1513--1539.
+\bibitem{KD}
+B. Khanra and S. Das,
+\href{https://doi.org/10.46793/match.94-2.525K}{Euler Sombor index
+of trees, unicyclic and chemical graphs},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{94} (2025),
+525--548. See pp.~546--547.
+\bibitem{sekar}
+S. Sekar, S. Balachandran, S. Elumalai and H. Liu,
+\href{https://doi.org/10.46793/match.95-3.12225}{Maximum Euler
+Sombor index of unicyclic graphs with given diameter},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{95} (2026), 759--776.
+\end{thebibliography}
+\end{document}

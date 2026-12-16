@@ -1,0 +1,502 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Leading constants for first visits on simple graphs},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Leading constants for first visits}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Leading constants for first visits\\[3pt] on simple graphs\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+For simple random walk on a connected simple graph of order $n$,
+consider the largest possible value of $t$ times the probability of a
+first visit at time $t$. The supremum is asymptotic to
+$\tfrac12\log n/\log\log n$ for a single target and to
+$2\log n/\log\log n$ for a target set. We give a common formula with
+caps on the time, maximum degree and number of targets, in a regime
+where the last step determines the leading constant. We bound the
+relative entropy of a successful walk read backwards by comparing
+its steps with the motion of a martingale under the ordinary walk.
+A tree followed by layers of increasing degree gives the lower bounds.
+\end{abstract}
+
+\section{The four constraints}
+
+Let $G$ be a connected simple undirected graph, $X$ the simple random
+walk, $A$ a nonempty set of vertices and $x\notin A$. Put
+\[
+ \tau=\min\{j\ge0:X_j\in A\},\qquad p_t=\PP_x(\tau=t).
+\]
+Take integer caps $1\le K,D\le n-1$, $D\ge2$, and a positive integer
+$T$ or $T=\infty$. Define $M(n,D,K,T)$ as the supremum of $t p_t$
+over all choices with exactly $n$ vertices, maximum degree at most
+$D$, $|A|\le K$ and $1\le t\le T$. All logarithms are natural.
+
+\begin{theorem}\label{th:constants}
+For $DK\to\infty$ set
+\[
+ H=\log(DK),\qquad R=\frac H{\log H},\qquad S=\min(T,R).
+\]
+Along any sequence satisfying
+\[
+ S\longrightarrow\infty,\qquad S=o(D),\qquad
+ \sqrt{\log(2+\min(n,T))}=o(S)
+\]
+one has
+\[
+                M(n,D,K,T)\sim\frac K{K+1}\, S .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:two}
+With no time or degree restrictions,
+\[
+ M(n,n-1,1,\infty)\sim\frac{\log n}{2\log\log n},\qquad
+ M(n,n-1,n-1,\infty)\sim\frac{2\log n}{\log\log n}.
+\]
+More generally, for fixed $K$ the first constant becomes $K/(K+1)$.
+\end{corollary}
+\begin{proof}
+Substitute the parameters in Theorem~\ref{th:constants}.
+\end{proof}
+
+Norris, Peres and Zhai \cite{NPZ} asked about a square-root logarithm
+for a single target. Chiclana \cite{C} disproved the general assertion.
+The estimates in \cite{S,H} give the sharp orders of the two quantities
+in Corollary~\ref{cor:two}. We seek their constants. For $t\ge2$,
+\begin{equation}\label{eq:last}
+                         p_t\le\frac{K}{K+1}.
+\end{equation}
+Indeed, on any surviving prefix through $t-1$ the final vertex has a
+neighbor outside $A$, namely the preceding vertex. At most $K$
+neighbors lie in $A$. The main issue is to rule out an improvement by
+using a larger $t$ with a smaller success probability.
+
+\section{Reading a successful walk backwards}
+
+Write $d_z$ for degree, $P$ for the transition matrix and
+$V_A=\sum_{y\in A}d_y$. In this section $p=p_t>0$ and $t\ge2$.
+Let $\mathbb Q$ be the law of the walk through time $t$ conditioned
+on $\tau=t$. Define the relative entropy
+$\KL(\mu\Vert\nu)=\sum_z\mu(z)\log(\mu(z)/\nu(z))$ with zero
+contributions at zero mass.
+
+\begin{lemma}\label{lem:bridge}
+Suppose $0<\alpha<p$ and put
+\[
+ \gamma=\frac{4}{(t-1)p\alpha^2},\qquad
+ \beta=1-\frac{\alpha}{p}-\gamma .
+\]
+If $\beta>0$ then
+\begin{equation}\label{eq:bridge}
+ \log\frac{V_A}{d_x p}
+    \ge (t-1)\left(\beta\log(1/\gamma)-\log 2\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Compare the path read in reverse order under $\mathbb Q$ with the
+ordinary walk started in $A$ with probabilities $d_y/V_A$.
+On any path in the support of the former, reversibility gives the
+constant likelihood ratio $V_A/(d_x p)$. Thus the left side of
+\eqref{eq:bridge} is the full relative entropy of these two path
+laws.
+
+For $0\le i\le t$ put $r_i(z)=\PP_z(\tau>t-i)$, with $\tau=0$
+for starts inside $A$. In the unconditioned walk the process
+\[
+ M_i=\one_{\{\tau>i\}}r_i(X_i)
+   =\PP_x(\tau>t\mid X_0,\ldots,X_i)
+\]
+is a bounded martingale, so
+\begin{equation}\label{eq:noise}
+          \sum_{i=1}^t\EE_x (M_i-M_{i-1})^2\le1
+\end{equation}
+by orthogonality of the increments. At times $1\le i<t$ and
+vertices $z$ define
+\[
+        E_i(z)=\{v:r_{i+1}(v)-r_i(z)\ge\alpha/2\}.
+\]
+We will test whether a reversed step from $z$ lands in $E_i(z)$.
+
+
+Let $I$ be independent uniform on $\{1,\ldots,t-1\}$. For
+$g_{i-1}(v)=\PP_v(\tau=t-i+1)$, the Markov property gives
+\[
+ \mathbb Q(g_{i-1}(X_{i-1})<\alpha)
+ =\frac1p\EE_x\big[\one_{\{\tau>i-1\}}\,
+   g_{i-1}(X_{i-1})\one_{\{g_{i-1}(X_{i-1})<\alpha\}}\big]
+ \le\frac{\alpha}p.
+\]
+Moreover, $r_{i+1}(v)-r_{i-1}(v)$ is the sum of the two hitting
+probabilities at $t-i$ and $t-i+1$, hence is at least $g_{i-1}(v)$.
+Under $\mathbb Q$, $M_i=r_i(X_i)$ for $i<t$. Except when
+$g_{i-1}(X_{i-1})<\alpha$ or $|M_i-M_{i-1}|>\alpha/2$, we therefore
+have $X_{i-1}\in E_i(X_i)$. Applying \eqref{eq:noise} and bounding
+conditional probabilities by unconditioned ones divided by $p$ gives
+\[
+ a_*:=\mathbb Q\bigl(X_{I-1}\in E_I(X_I)\bigr)\ge\beta.
+\]
+
+For an ordinary step at that same random position, however,
+\begin{align*}
+ b_*&:=\EE_{\mathbb Q} P(X_I,E_I(X_I))\\
+ &\le\frac1{(t-1)p}\sum_{i=1}^{t-1}
+       \EE_x\big[\one_{\{\tau>i\}}P(X_i,E_i(X_i))\big]
+ \le\gamma .
+\end{align*}
+The first inequality enlarges the event $\tau=t$ to $\tau>i$.
+For the second, on $\tau>i$ an ordinary forward step into $E_i(X_i)$
+changes $M$ by at least $\alpha/2$. Use \eqref{eq:noise} again.
+
+
+Factor the path likelihood into the initial law and conditional steps,
+then take the expected logarithm. Discarding the two nonnegative
+terms for the starting vertex and first reversed step leaves
+$t-1$ times the average conditional relative entropy. In this average
+the reversed past $(I,X_t,\ldots,X_I)$ is sampled under $\mathbb Q$
+for both conditional laws. The actual next step has the conditional
+law of $X_{I-1}$, whereas the comparison step uses $P(X_I,\cdot)$.
+Grouping by the binary test just constructed and using the log-sum
+inequality, this average is at least
+\[
+ a_*\log\frac{a_*}{b_*}+
+ (1-a_*)\log\frac{1-a_*}{1-b_*}
+ \ge a_*\log(1/b_*)-\log 2 .
+\]
+Here the binary entropy is at most $\log2$. This proves
+\eqref{eq:bridge}.
+\end{proof}
+
+The lemma also holds on a finite reversible chain if $V_A/d_x$ is
+replaced by $\pi(A)/\pi(x)$, with $\pi$ the stationary law. Only the
+first comparison of path measures uses the graph weights.
+
+\section{Long times}
+
+We record the bounds needed when $p_t$ is too small for
+Lemma~\ref{lem:bridge}. They adapt the split-time covariance and
+discounted change of measure from \cite{S,H}. We include the proof,
+using a single-step variance decomposition that treats both time
+scales.
+
+\begin{lemma}\label{lem:long}
+With $L=\log(e+t V_A)$ and $L_n=\log(e+n)$ we have
+\[
+ t p_t\lesssim\sqrt{L(1+L^2/t)},\qquad
+ t p_t\lesssim\sqrt{L_n(1+L_n^2/t)} .
+\]
+Here and below the implicit constants are absolute.
+\end{lemma}
+\begin{proof}
+First consider a finite reversible chain with transition matrix $P$
+and stationary law $\pi>0$. Put $H_z=1+\log(1/\pi(z))$,
+$\Delta_t g=(P^{t-1}-P^{t+1})g$ and $f_j=P^j(\one_{\{x\}}/\pi(x))$.
+Thus $f_j$ is the density at step $j$ relative to $\pi$. Write
+$\Ent(f)=\sum_z\pi(z)f(z)\log f(z)$, setting $0\log0=0$.
+
+
+For $|g|\le1$ and $0\le j<t$, set $h_j=P^{t-1-j}g$, extending
+this definition to $j=-2,-1$ as well. Sample a pair $(i,k)$ with
+law $\pi(i)f_{j+1}(i)P(i,k)$ and denote expectation by $E_j$.
+Let
+\[
+ z=\frac{f_j(k)}{f_{j+1}(i)},\qquad u=h_j(k)-P h_j(i)
+\]
+on the support. Given $i$ the respective means are one and zero.
+Reversibility shows that the law tilted by $z$ is precisely
+$\pi(k)f_j(k)P(k,i)$. Consequently
+\[
+ E_j((z-1)u)=\Delta_t g(x),\qquad
+ E_j(z\log z-z+1)=\Ent(f_j)-\Ent(f_{j+1}).
+\]
+For the first equality expand the difference as
+$\langle f_j,h_j\rangle_\pi-\langle f_{j+1},Ph_j\rangle_\pi$
+and move powers of $P$ by self-adjointness. The second follows by
+expanding the logarithm under the tilted law.
+The conditional variance and its tilted counterpart give
+\begin{align*}
+ E_j u^2
+ &=\langle f_{j+2},h_j^2\rangle_\pi
+            -\langle f_{j+1},h_{j-1}^2\rangle_\pi,\\
+ E_j(zu^2)
+ &=\langle f_{j+1},h_{j-1}^2\rangle_\pi
+            -\langle f_j,h_{j-2}^2\rangle_\pi
+     +\EE_x[(\Delta_{t-j}g)(X_j)^2].
+\end{align*}
+Indeed in the second identity condition on $k$ in the tilted law.
+The variance of $h_{j-1}(i)$ gives the first difference and the
+squared conditional mean of $u$ gives the remaining term.
+All three differences telescope, with sums over any initial segment
+bounded by $\Ent(f_0)$ for entropy and one for either variance.
+
+
+Since $|u|\le2$, convex duality gives
+$\pm z u\le z\log z-z+\exp(\pm u)$, where the last term is at most
+$1\pm u+C u^2$. Summing for $j<t$ and using $E_j u=0$ gives
+$t|\Delta_t g(x)|\lesssim H_x$.
+For a stronger estimate use $(\sqrt z-1)^2\le z\log z-z+1$, which
+follows from $v\log v-v+1\ge0$ at $v=\sqrt z$. Factor
+$z-1=(\sqrt z-1)(\sqrt z+1)$ and apply Cauchy--Schwarz over all
+samples and all $0\le j<t/2$. As $(\sqrt z+1)^2\le2(z+1)$,
+the preceding identities and the first bound give
+\begin{equation}\label{eq:long}
+ t|\Delta_t g(x)|\lesssim
+ \sqrt{H_x\left(1+\frac{1}{t^2}\sum_{0\le j<t/2}
+                  \EE_x H_{X_j}^2\right)} .
+\end{equation}
+
+To use \eqref{eq:long} for hitting probabilities, split each state
+outside $A$ into two copies of opposite signs. Keep the sign until
+entering $A$ and assign a fresh fair sign on leaving it. The transition
+matrix projects to the original one and is reversible after splitting
+the corresponding stationary masses equally. Each edge flow splits
+symmetrically. For $g$ the sign off $A$ and zero on $A$, starting
+from the positive copy of $x$, $P^j g$ on the new chain equals
+$\PP_x(\tau>j)$ at the start. Hence the difference in
+\eqref{eq:long} is $p_t+p_{t+1}$. Splitting increases each $H_z$ by
+at most $\log2$. For a simple graph $\pi(z)\ge n^{-2}$, giving the
+second claim of the lemma.
+
+
+For the first claim, before splitting signs put
+$\rho=e^{-1/t}$ and $w(z)=\EE_z \rho^\tau$. Thus $w=1$ on $A$
+and $w=\rho P w$ off $A$. The transformed chain
+\[
+ Q(i,k)=\rho P(i,k)w(k)/w(i)
+               +\one_{\{i=k\in A\}}\bigl(1-\rho Pw(i)\bigr)
+\]
+is stochastic and reversible with weights $\nu(i)=d_i w(i)^2$.
+Along each successful path the ratios telescope, giving
+$p_t=e\,w(x)\PP_x^Q(\tau=t)$. We may assume $w(x)\ge1/t$ as
+otherwise $t p_t\le e$. By counting visits instead of first visits,
+\[
+ \sum_i \nu(i)\le\sum_i d_i w(i)
+ \le\sum_{s\ge0}\rho^s\sum_i d_i P^s(i,A)
+ =\frac{V_A}{1-\rho}\le2t V_A.
+\]
+The logarithmic mass of $Q$ at $i$ is thus at most
+$1+\log(2tV_A)+2\log(1/w(i))$. Since
+$Q(1/w)\le1/w+1$ by substitution,
+$\EE_x^Q(1/w(X_j))\le t+j$.
+Concavity of $(1+\log u)^2$ for $u\ge1$ bounds the second moment of
+this logarithmic mass by $O(L^2)$ for $j\le t$. Apply
+\eqref{eq:long} to the signed version of $Q$ and use $w(x)\le1$
+to obtain the first claim.
+\end{proof}
+
+\section{The upper bound}
+
+If $T\le R$ then \eqref{eq:last} proves the result for $t\ge2$,
+and the value at $t=1$ is negligible as $S\to\infty$. Suppose
+$T>R$, so $S=R$. We show that for any fixed $c>0$,
+\begin{equation}\label{eq:threshold}
+             t p_t\ge cR\quad\Longrightarrow\quad
+             t\le(1+o(1))R .
+\end{equation}
+This suffices by \eqref{eq:last}, taking for instance $c=1/4$.
+
+
+For $t\ge n$, the second bound in Lemma~\ref{lem:long} gives
+$t p_t=O(\sqrt{\log n})=o(R)$ since then $T\ge n$.
+If $H(\log H)^3\le t<n$, use the first bound and
+$L\le H+\log(e+t)$ to obtain
+\[
+ t p_t\lesssim
+  \sqrt H+\sqrt{\log(2+\min(n,T))}
+  +\frac{H^{3/2}}{\sqrt t}+\frac{\log^{3/2}(e+t)}{\sqrt t}
+  =o(R).
+\]
+Here the third term is at most $H/(\log H)^{3/2}$, and the fourth
+is bounded. Hence under the premise of \eqref{eq:threshold},
+\[
+       cR\le t\le H(\log H)^3,\qquad
+       p=p_t\ge c/(\log H)^4.
+\]
+Take $\alpha=p/\log H$ in Lemma~\ref{lem:bridge}. Then
+$\gamma=4(\log H)^2/((t-1)p^3)=O_c((\log H)^{15}/H)$,
+$\beta=1-o(1)$ and
+$\log(1/\gamma)\ge\log H-O_c(\log\log H)$. Since $V_A\le DK$,
+\[
+ H+O_c(\log\log H)
+ \ \ge\ \log\frac{V_A}{d_xp}
+ \ \ge\ (1-o(1))t\log H.
+\]
+This proves \eqref{eq:threshold}.
+
+\section{Constructions for the lower bound}
+
+The construction controls two quantities. A regular branching tree
+creates many disjoint copies of the same small graph. Inside each
+copy complete joins between successive layers increase both the
+number of vertices and the available degree. They allow the number
+of edges between layers to grow much faster than the sizes alone.
+
+
+Write $U=\max(K,D)$, $V=\min(K,D)$ and choose
+\[
+ b=\left\lfloor\sqrt{\min(H,D/32)}\right\rfloor,\qquad B=b^2 .
+\]
+Then $b\to\infty$ and $B/S\to\infty$, since both $D/S$ and
+$H/S$ tend to infinity. Let $r$ be the largest integer $i\ge2$
+with $b^i\le V/8$, putting $r=0$ if none exists. Set
+\[
+          l=\left\lfloor\frac{\log(U/(8b^r))}{\log B}\right\rfloor,
+          \qquad W=B^l.
+\]
+We have $l\ge0$, $W b^r\le U/8$, and
+\begin{equation}\label{eq:length}
+       l+r=\frac{\log U+\log V}{\log B}+O(1)
+           =\frac H{\log B}+O(1)\ge R-O(1).
+\end{equation}
+Indeed $r\log b=\log V+O(\log B)$ even when $r=0$, and $B\le H$.
+
+Start with the rooted $B$-ary tree of depth $l$, with $W$ leaves.
+At depth zero the single vertex is itself a leaf. We distinguish
+three cases.
+\begin{enumerate}
+\item If $r=0$, then $K<D$ because $B\le D/32$.
+Add $K$ target vertices and join each to all $W$ leaves.
+Here $K<8B\le D/4$. This is the multiple-target version of the
+tree with a common last vertex in Chiclana \cite[Section~7]{C}.
+\item If $r\ge2$ and $K\ge D$, at each leaf add private layers of
+sizes $b^2,b^3,\ldots,b^r$. Join the leaf to its entire first layer,
+and join consecutive layers in that copy by all possible edges.
+Take the union of the final layers as $A$. Its size is
+$W b^r\le K/8$.
+\item If $r\ge2$ and $K<D$, use the same private layers. Now add a
+common set $A$ of $b^r$ new targets, each joined to every vertex in
+all the last layers. Here $b^r\le K/8$ and each target has degree
+$W b^r\le D/8$.
+\end{enumerate}
+
+
+In every case the graph is connected and simple. The original tree
+has at most $2W$ vertices, all private layers together at most
+$2W b^r$, and any additional targets at most $U/4$. Thus the total
+is at most $3U/4<n$. Tree vertices have degree at most $1+B$
+except for the final leaves when $r=0$, of degree $1+K$.
+In the two cases with private layers all vertices there have degree
+at most $2b^r\le D/4$, and in the first case target degrees are
+$W\le D/8$. We may append a path at one target to reach exactly
+$n$ vertices. There is at least one unit of degree to spare there,
+and no transition before the first hit changes.
+
+Let $d$ be the distance from the original root to $A$.
+In the three cases it is respectively $l+1$, $l+r-1$ and $l+r$.
+Thus $d\ge R-O(1)$. Choose the starting vertex on a shortest path
+from the root at distance $t=\min(T,d)$ from $A$, so $t\ge S-O(1)$.
+We only need the last $t$ steps of a path that always advances.
+Each tree step has forward probability at least $B/(B+1)$.
+The first private layer, if used, is reached with at least the same
+probability. From the layer of size $b^2$ the preceding layer consists
+of just the leaf and the next private layer, when present, has size
+$b^3$. All later steps between private layers have forward-to-backward
+neighbor ratio $b^2=B$. Only the last step to common targets is
+different. It succeeds with probability $K/(K+1)$ in the first case
+and at least $b/(b+1)$ in the third. In the third case $K\to\infty$.
+Consequently
+\[
+        p_t\ge \left(\frac{B}{B+1}\right)^t
+                        \left(\frac{K}{K+1}-o(1)\right).
+\]
+If $T\le R$ then $t\le S$ and $t/B=o(1)$. If $T>R$ then $S=R$,
+so $B\gg H/\log H$ with the ratio tending to infinity. Hence
+$\log B\sim\log H$, and \eqref{eq:length} gives $t\sim S$ and again
+$t/B=o(1)$. This proves the lower bound and Theorem~\ref{th:constants}.
+
+
+\clearpage
+\section*{Scope and provenance}
+
+These are candidate proofs pending independent review. The initial
+question and the tree with a common target are due to \cite{NPZ,C}.
+The long-time argument adapts \cite{S,H}, with a tilted row variance
+calculation and a set of targets. The reverse path test, the sharp
+constants and the construction with private layers were derived for
+this paper. The companion \texttt{check.py} exercises the conditional
+probabilities and examples. In particular it checks each reversed
+likelihood on successful paths of length two through six on all
+connected labelled graphs of orders two through four, over all target
+sets and starts. It constructs finite examples in each of the three
+cases and recomputes the first possible hitting probability from all
+their layers by a separate distance recursion. The asymptotic arguments use no numerical
+tests. We do not determine a leading constant when the square-root
+term is comparable to $S$.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:24 UTC (10:24 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/surprise-constants}{\texttt{problems/graph-hunt-2/surprise-constants}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+
+\bibitem{C}
+R.~Chiclana, Nonconcentration of hitting times for random walks on
+graphs, \href{https://arxiv.org/abs/2605.17513v1}{arXiv:2605.17513v1},
+Section~7 (2026).
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai, Surprise probabilities in Markov
+chains, \emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{Journal article}.
+See \href{https://arxiv.org/pdf/1408.0822#page=21}{preprint,
+Conjecture~7.1}.
+
+\bibitem{S}
+Z.~J.~Lewis, Sharp bounds for hitting-time atoms in reversible
+chains, December 2026, Sections~2--3.
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/graph-hunt-2/surprise/main.tex}{Companion preprint}.
+
+\bibitem{H}
+Z.~J.~Lewis, Local hitting probabilities with a bound on the
+target degree, December 2026, Sections~2--3.
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/graph-hunt-2/surprise-target/main.tex}{Companion preprint}.
+\end{thebibliography}
+\end{document}

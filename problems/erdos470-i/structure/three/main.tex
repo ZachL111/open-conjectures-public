@@ -1,0 +1,354 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three primes above the cutoff},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird multiples}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three primes above the cutoff\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\begin{abstract}
+Let $m\ge315$ be deficient and odd, with positive deficiency
+a multiple of six, proper divisor sum at least $0.96m$, and
+all subset sums of proper divisors between $3$ and three below
+their total available. We prove that no odd weird multiple $mt$ with $(m,t)=1$ has at most three
+distinct primes in $t$. A cutoff failure forces three primes
+within 24 of the current prefix. An expansion in $m-2$ then
+shows that any abundance already yields a representable excess.
+As an application, odd weird multiples of $1365$ with an even
+exponent of $13$ must have at least twelve distinct primes.
+\end{abstract}
+
+\section{The reduction}
+
+Write $\sigma(m)$ for the sum of the positive divisors of $m$,
+$s(m)=\sigma(m)-m$, and $u(m)=m-s(m)$ for its deficiency.
+For $u(m)<0$ we call $m$ abundant with excess $-u(m)$.
+The set $\PP(m)$ consists of the subset sums of the distinct
+proper positive divisors. Write $\DD(m)=\PP(m)\cup(m+\PP(m))$.
+An abundant number is weird when $m\notin\PP(m)$, or
+equivalently when its excess is absent from $\PP(m)$, by
+taking complements. A divisor $d$ with $d\in\PP(d)$ excludes
+weirdness by scaling.
+
+The question whether any odd weird number exists was posed by
+Benkoski and Erd\H{o}s \cite{BE,Bloom}. Call
+$[B,s(m)-B]\subseteq\PP(m)$ the interval at $B$.
+
+\begin{theorem}\label{main}
+Let $m\ge315$ be odd with the interval at $3$,
+$0.96m\le s(m)<m$ and $6\mid u(m)$. If $t$ is odd,
+$\gcd(m,t)=1$ and $mt$ is weird, then $t$ has at least
+four distinct prime factors.
+\end{theorem}
+
+Suppose there are at most three. Since $3$ and $5$ are
+representable, both are divisors of $m$. Introduce the prime
+powers of $t$ in increasing order of the primes, using the
+whole exponent at each step. Every prefix $n$ has
+$6\mid u(n)$ since $6\mid \sigma(m)$ and $3\mid m$.
+Every prefix satisfies $s(n)\ge0.96n$ by monotonicity of
+the divisor ratio. A perfect divisor is impossible. At an
+abundant prefix the interval at $3$ would represent the
+excess as it lies between $6$ and $s(n)-3$.
+
+We use the cutoff of Yu \cite{Yu1,Yu2} as formulated in
+\cite[Lemma 2]{companion}. For a deficient prefix $n$ with
+the interval at $3$, adjoining a prime power preserves
+that interval if the new prime $p$ satisfies $p\le s(n)-5$.
+At the first failure, with $j\le3$ primes remaining including
+$p$, abundance of $mt$ implies
+\begin{equation}\label{bound}
+ u(n)<2n\left(1-\prod_{\ell\ \rm remaining}(1-1/\ell)\right)
+     \le 2n\sum_{\ell\ \rm remaining}\frac1\ell
+     \le\frac{2nj}{s(n)-4}.
+\end{equation}
+The strict bound follows by using the infinite geometric
+ratio for every remaining prime. Since $u(n)$ is a positive
+multiple of six, this forces $j=3$, $n=m$ and $u(m)=6$.
+
+Write the remaining primes as $p<q<r$. Then
+\[
+                m-10\le p<q<r\le m+24,
+\]
+since $2/(m-10)+1/(m+24)<3/m$ for $m\ge315$. All offsets
+are even and relatively prime to $15$, hence lie in
+\begin{equation}\label{offset}
+           \{-8,-4,-2,2,4,8,14,16,22\}.
+\end{equation}
+
+\section{Excess at low exponents}
+
+\begin{lemma}\label{minimum}
+Suppose $mp^a q^b r^c$ is abundant under the conditions
+just obtained. Reducing each exponent above two to two
+gives an abundant divisor with excess at least $48m$.
+\end{lemma}
+\begin{proof}
+For each prime $\ell$ set $\epsilon_\ell=0$ if its exponent
+is one, and $\epsilon_\ell=1$ otherwise. Write
+\[
+ x=m-2,\qquad b_\ell=\ell-m+2-\epsilon_\ell,\qquad
+ F=(x-1)\prod_\ell(x+b_\ell+1)-(x+2)\prod_\ell(x+b_\ell).
+\]
+Abundance requires $F>0$, since the ratios
+$(x+b_\ell+1)/(x+b_\ell)$ are exact at exponent one and
+geometric upper bounds on the marked primes $\epsilon_\ell=1$.
+Let $s,t,u$ be the elementary symmetric sums of the three
+$b_\ell$, in increasing degree. The shift by two gives
+\[
+        F=-s x^2+(-2t-s-2)x-t-s-1-3u .
+\]
+The three $b_\ell$ are distinct, since odd primes differ by at
+least two. By \eqref{offset} their successive lower bounds
+are $-7,-3,-1$, their maximum is at most 24 and every positive
+one is at least three. Denote by $N$ the sum of the absolute
+values of the negative entries. The positive entries sum to
+$N+s$.
+
+If $s\ge1$, then $N\le10$ and $-t\le N(N+s)\le10(10+s)$
+by dropping the products of like signs. Also $-t\le720$
+and $-u\le7\cdot24^2$, since a negative triple product
+requires one negative factor here. As $x\ge313$, this gives
+\[
+        F/x\le -313s+20(10+s)+41<0 .
+\]
+If $s\le-1$, then $N\le11$ and every entry has absolute
+value at most 11. Using $-2t=\sum b_\ell^2-s^2\ge-121$,
+$|t|\le363$ and $|u|\le1331$, we have
+$F/x\ge313-121-2-14=176$.
+
+Finally suppose $s=0$. Both signs occur, so $3\le N\le10$.
+One sign occurs just once. Hence
+\[
+       -2t=\sum b_\ell^2\ge 3N^2/2,\qquad
+       |u|\le N^3/4\le250,\qquad
+       F/x\ge 3N^2/2-2-751/313>9 .
+\]
+If no prime is marked, all entries are even and $N\ge6$.
+Indeed the smallest positive entry is then four, and the
+distinct nonpositive choices $-6,-2,0$ cannot sum to $-4$.
+In this case $F>49x$.
+
+For a marked prime, reducing to exponent two multiplies
+its geometric upper bound by $1-\ell^{-3}$. Thus the loss
+from $F$, with the same denominator, is at most
+\[
+  (m-3)\prod_\ell(x+b_\ell+1)\sum_{\epsilon_\ell=1}\ell^{-3}
+       \le 3m\left(\frac{m+23}{m-8}\right)^3 < 5x .
+\]
+To obtain half the actual excess, multiply the resulting
+difference by $\prod_{\epsilon_\ell=1}\ell^2/(\ell-1)$.
+With a marked prime this gives more than $4x(m-8)>24m$.
+Without one we have $F>49x>24m$.
+\end{proof}
+
+As a separate check, \texttt{polynomials.py} expands the
+geometric and reduced-exponent comparisons in $m-315$ for
+the $672$ choices of offsets and marks. The upper comparison
+is coefficientwise nonpositive in $624$ cases. In every other
+case half the reduced excess minus $24m$ is coefficientwise
+nonnegative.
+
+\section{The represented interval}
+
+\begin{lemma}\label{interval}
+Under the conditions of Lemma~\ref{minimum}, the product
+$mp^a q^b r^c$ has the interval at $B=48m$ for all positive
+$a,b,c$.
+\end{lemma}
+\begin{proof}
+This is the interval argument of \cite[Section 2]{cluster},
+with uniform estimates in $m$. Put $S=2m-6$ and $D=\DD(m)$.
+The interval at $3$ with $s(m)=m-6$ implies that $D$ misses
+only nine elements of $[0,S]$. In particular consecutive
+differences are at most six in $D$ and at most two in $\PP(m)$.
+
+Let $Y=D+pD+qD$ and $U=S(1+p+q)$. For
+$B\le x\le U/2$ take 28 successive values of $j$ beginning
+at $\max(0,\lceil(x-pS)/q\rceil)$ and write
+$x-jq=ip+v$ with $0\le v<p$. The first $j$ is at most $S/2$.
+Both $B$ and $pS$ exceed $28q$, so all three coordinates
+belong to $[0,S]$. The quotients are distinct since $q>p$,
+and so are the remainders since $p,q$ are coprime and
+$p>28$. The nine holes in each coordinate exclude at most
+$27$ choices. Hence $x\in Y$. By symmetry $Y$ contains
+$[B,U-B]$.
+
+Adjoin $rD$, then $pq\PP(m),pr\PP(m),qr\PP(m)$, then
+the single coins $mpq,mpr,mqr$, and finally $pqr\PP(m)$.
+Each step joins translates of the preceding interval, by
+the following inequalities from $m-10\le p<q<r\le m+24$.
+\begin{align*}
+ U-2B&>6r,\\
+ U+rS-2B&>2pq,\\
+ (m-6)pq-2B&>2qr,\\
+ (m-6)(pq+pr+qr)-2B&>mqr,\\
+ S(pq+pr+qr)-2B&>2pqr.
+\end{align*}
+These sums account for all proper divisors of $mpqr$.
+
+To increase an exponent at $\ell\in\{p,q,r\}$, write the
+current number $n=d\ell^e$ with $\ell\nmid d$. For either
+other prime $t$, the set $D+tD$ meets every residue modulo
+$\ell$ with representatives at most $V=S(1+t)$. Indeed
+$\ell\le S$, so $D$ misses at most nine residues, and the
+ten shifts $it$ with $i\in D\cap[0,10]$ are distinct modulo
+$\ell$. Thus
+\[
+           \PP(n\ell)=\DD(d)+\ell\PP(n)
+            \supseteq[\ell B+V,\ell(s(n)-B)].
+\]
+This interval meets the old one, since
+$\ell B+V<s(n)-B$, and meets its reflection since
+$\ell(s(n)-2B)>\sigma(d)$. These follow from
+$n\ge m(m-10)^3$, $s(n)\ge0.96n$, $\ell,t\le m+24$
+and $\sigma(d)<2d$. The latter inequality follows from
+the geometric bound with just two new primes, since
+$2/(m-10)<3/m$. Induction proves the lemma.
+\end{proof}
+
+The reduced divisor of Lemma~\ref{minimum} has excess at least
+$B$, and at most its proper divisor sum minus $B$ since the
+divisor itself exceeds $B$. By Lemma~\ref{interval} the excess
+is represented. This proves Theorem~\ref{main}. \hfill$\square$
+
+\section{An application to 1365}
+
+\begin{corollary}
+An odd weird multiple of $1365$ in which the exponent of $13$
+is even must have at least twelve distinct prime factors.
+\end{corollary}
+\begin{proof}
+Suppose at most eleven primes occur. By
+\cite[Section 2]{companion}, $3,5,7$ cannot be repeated and
+\[
+            m_0=105\cdot13^a,\qquad a\ge2\text{ even}
+\]
+has the interval at $3$, $\sigma(m_0)=16(13^{a+1}-1)$
+and $u(m_0)=2\cdot13^a+16$. The first further prime must be
+at least $101$ since otherwise it produces a nondeficient
+divisor with the interval at $3$. At most seven further
+primes occur, and all prefixes satisfy $u(n)\equiv6\bmod12$
+because $12\mid\sigma(m_0)$.
+
+At the first cutoff failure \eqref{bound} with $j\le7$
+forces $u(n)=6$. With at most three remaining primes
+Theorem~\ref{main} applies to $n$. Hence no more than three
+further primes have yet been introduced. At the base the
+deficiency exceeds six and after one further prime the
+positive deficiency exceeds $100$ by
+\cite[Section 2]{companion}. With exactly two further primes
+the third row of the small-deficiency calculation in
+\cite[Section 1]{ten} excludes deficiency six. With exactly
+three, use the same calculation with depth three, namely
+\[
+        \texttt{certify(105,101,3,6,True)}.
+\]
+The input includes every exponent of $13$ from two upward
+and three increasing primes from $101$ upward with arbitrary
+positive powers. It visits $8324809$ boxes and finds no
+solution. The coverage argument in \cite[Section 1]{ten}
+applies verbatim with the new depth. This excludes every
+cutoff failure. The interval therefore persists to the
+first nondeficient prefix, an impossibility.
+\end{proof}
+
+\section*{Provenance and review}
+The problem and the cutoff come from \cite{BE,Bloom}
+and \cite{Yu1,Yu2}. We use the interval arguments and
+deficiency computation of \cite{companion,ten,cluster}.
+The proposed contribution here is the uniform exclusion for
+three remaining primes by shifting the offsets and comparing the geometric upper
+ratio to the ratio at exponents at most two. Both results
+are candidates awaiting independent review. Neither settles
+the existence of odd weird numbers.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 22:03 UTC (14:03 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/three}{\texttt{problems/erdos470-i/structure/three}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{BE}
+S.~J.~Benkoski and P.~Erd\H{o}s,
+On weird and pseudoperfect numbers,
+\emph{Math. Comp.} \textbf{28} (1974), 617--623.
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{Article}.
+
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/470}{Erd\H{o}s
+problem 470}, part I, accessed 15 December 2026.
+
+\bibitem{Yu1}
+Y.~Yu, Odd weird numbers (Erdos Problem \#470), a prime-power
+block criterion and prescribed multiplicities, Theorem~1
+(1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701743}{Zenodo preprint}.
+
+\bibitem{Yu2}
+Y.~Yu, The odd weird number problem (Erdos Problem 470),
+a prime-power cutoff and constructions with prescribed
+exponents, Theorem~1 (1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701729}{Zenodo preprint}.
+
+\bibitem{companion}
+Z.~J.~Lewis, \emph{Odd weird multiples of 315, 1155 and
+1365}, December 2026, preprint, and calculation
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure}{\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/erdos470-i/structure}{\texttt{problems/erdos470-i/structure}}}.
+
+\bibitem{ten}
+Z.~J.~Lewis, \emph{Ten distinct primes for three classes
+of odd weird numbers}, December 2026, companion preprint
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/nine}{\texttt{problems/erdos470-i/structure/nine}}.
+
+\bibitem{cluster}
+Z.~J.~Lewis, \emph{Odd weird multiples of 815634435
+require five more primes}, December 2026, companion preprint
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/cluster}{\texttt{problems/erdos470-i/structure/cluster}}.
+\end{thebibliography}
+\end{document}

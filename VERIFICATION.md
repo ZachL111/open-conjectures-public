@@ -1,0 +1,111 @@
+# Verification and Reproducibility Guide
+
+Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
+
+This document explains how to check file integrity, rebuild any of the 58 PDFs from LaTeX source, re-verify all 6 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+
+## 1. Cryptographic Integrity and Publication Timestamps
+
+Every published PDF, LaTeX source, Lean file, and verifier script is hashed in [SHA256SUMS](SHA256SUMS) and indexed with exact UTC and PST publication timestamps in [MANIFEST.json](MANIFEST.json).
+
+Verify all checksums from the repository root:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+Each paper PDF also embeds:
+- Author metadata (`Zachary J. Lewis`) and document title.
+- Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
+- An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp (15 December 2026), repository path, and exact scope of formal or computational checks.
+
+## 2. Lean 4.33.1 Formalizations (6 Papers)
+
+All 6 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+
+| Paper | Lean Directory | Dependencies | Verified Scope |
+|---|---|---|---|
+| [Binary rectangles](problems/arithmetic-search/binary-rectangles.pdf) | [problems/arithmetic-search/lean](problems/arithmetic-search/lean/) | Standalone (no Mathlib) | Transfer-matrix recurrences at widths 3, 4, and 5 from the grid definition |
+| [Boolean and regular set families](problems/chen-wang-boolean/chen-wang-boolean.pdf) | [problems/chen-wang-boolean/lean](problems/chen-wang-boolean/lean/) | Mathlib `0df444a360ea` | Chen-Wang (8) Boolean factorial-ratio divisibility and q-analogue |
+| [Euler-Sombor diameter](problems/graph-hunt-2/euler-diameter/euler-diameter.pdf) | [problems/graph-hunt-2/euler-diameter/lean](problems/graph-hunt-2/euler-diameter/lean/) | Mathlib `0df444a360ea` | Unique maximizer for the quadratic weight family at every order and diameter |
+| [Mostar index](problems/graph-hunt-2/mostar/mostar.pdf) | [problems/graph-hunt-2/mostar/lean](problems/graph-hunt-2/mostar/lean/) | Mathlib `0df444a360ea` | Gowda's Conjecture 14 (twice minimum transmission bound and equality) |
+| [Triplet Sombor index](problems/graph-hunt-2/triplet-sombor/triplet-sombor.pdf) | [problems/graph-hunt-2/triplet-sombor/lean](problems/graph-hunt-2/triplet-sombor/lean/) | Mathlib `0df444a360ea` | Triangle-free theorem (Conjecture 2) |
+| [Independent domination](problems/graph-search/independent-domination.pdf) | [problems/graph-search/lean](problems/graph-search/lean/) | Mathlib `0df444a360ea` | Sharp worst ratio by order and minimal failure at 14 vertices |
+
+### Running the standalone Lean project
+
+```sh
+cd problems/arithmetic-search/lean
+lake build
+```
+
+### Running the 5 Mathlib-backed Lean projects
+
+Each Mathlib-backed project pins Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` in `lakefile.toml` and ships a `verify.sh` script that compiles every module from source with `-DwarningAsError=true` against a prebuilt `.lake/packages` tree:
+
+```sh
+# Option A: fetch Mathlib once via Lake inside one project, then reuse its .lake/packages
+cd problems/chen-wang-boolean/lean
+lake exe cache get
+lake build
+
+# Option B: recheck all 5 projects against an existing prebuilt packages directory
+PACKAGES=/path/to/.lake/packages
+for proj in   problems/chen-wang-boolean/lean   problems/graph-search/lean   problems/graph-hunt-2/triplet-sombor/lean   problems/graph-hunt-2/mostar/lean   problems/graph-hunt-2/euler-diameter/lean
+do
+  bash "$proj/verify.sh" "$PACKAGES"
+done
+```
+
+## 3. Fourier Phase Verification
+
+Eight q-series unimodality papers (`wz-b`, `wz-dixon`, `wz-f4`, `wz-g2`, `wz-partitions`, `wz-sporadic`, `super-narayana/unimodality`, and `super-narayana/unimodality/c2`) share exact integer/rational interval routines for local contour domains.
+
+During pre-publication auditing on 15 December 2026, a unit-scaling bug in an earlier internal draft of `problems/super-narayana/unimodality/local.py` (affecting three phase upper bounds in `wz-b`, `wz-dixon`, and `wz-g2`) was caught, repaired, and regression-tested before all affected transcripts and PDFs were regenerated. All published PDFs and verification logs in this repository incorporate the corrected constants.
+
+Run the phase regression check and independent Bernstein-polynomial verification suite from the repository root:
+
+```sh
+# 1. Phase regression check (independent 40/41-term alternating rational series)
+(cd problems/super-narayana/unimodality && python3 -B test_phase.py | diff -u phase-regression.log -)
+
+# 2. Independent Bernstein-polynomial check of all 26 local domains and 4 variance bounds
+(cd problems/contour-audit && python3 -B bernstein.py | diff -u expected.log -)
+
+# 3. Secondary local integral, harmonic, and profile checks
+(cd problems/contour-audit/other && ./verify.sh)
+
+# 4. Full per-paper verification runners for all 8 contour papers
+for dir in wz-g2 wz-dixon wz-b super-narayana/unimodality     super-narayana/unimodality/c2 wz-f4 wz-partitions wz-sporadic
+do
+  (cd "problems/$dir" && ./verify.sh)
+done
+```
+
+## 4. Per-Paper Python and C++ Verification Scripts
+
+Every paper directory under `problems/` includes its own `README.md` (or `audit.md`) and verification programs (`verify.sh`, `check.sh`, `verify.py`, `check.py`, `replay.py`, or C++ checkers). Examples of fast standalone exact checks:
+
+```sh
+(cd problems/wallisch && python3 -B replay.py | diff -u replay.txt -)
+(cd problems/chen-wang-boolean && python3 -B check.py)
+```
+
+## 5. Rebuilding PDFs from LaTeX Source
+
+Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
+
+```sh
+# With Tectonic
+cd problems/<paper-dir>
+tectonic -X compile main.tex
+
+# Or with pdfLaTeX
+cd problems/<paper-dir>
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+```
+
+## 6. Review Status
+
+All 58 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

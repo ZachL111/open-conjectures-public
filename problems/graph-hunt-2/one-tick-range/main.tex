@@ -1,0 +1,900 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={First-tick probabilities of finite-state clocks},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{First-tick probabilities}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries First-tick probabilities\\[3pt] of finite-state clocks\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf{1}}
+\begin{abstract}
+For a classical time-homogeneous clock with $d$ internal states,
+we determine the largest probability of emitting its first tick
+at step $L$ whenever $d<L\le2d$. Writing
+$R=\lfloor d/(L-d)\rfloor$, the answer is $(R/(R+1))^{R+1}$.
+This proves optimality in that range of a block construction of
+Vieira and Budroni. The upper bound combines two representations
+of a closed-walk series. Disjoint cycles account for the integer
+part in the formula. Cutting at repeated vertices and controlling
+returns outside the erased path handle walks with smaller supports.
+A separate occupation argument proves the cyclic model optimal at
+all longer multiples of $d$ and gives the sharp equivalent $d/(eL)$
+as $L/d$ diverges. We classify all optimal first-tick
+laws and their transition graphs in the early range, prove
+uniqueness at exact multiples of $d$, and obtain the exact
+optimum at all lengths for two internal states.
+\end{abstract}
+
+\section{First-tick probabilities}
+
+A classical clock has $d$ internal states, initial distribution
+$\alpha$ and nonnegative matrices $T_0,T_1$ with stochastic sum.
+Starting from $i$, it emits $b$ and moves to $j$ with probability
+$(T_b)_{ij}$ at each step. Let $\tau$ denote the first time it emits
+a one. Thus
+\[
+             \PP(\tau=L)=\alpha T_0^{L-1} T_1\mathbf 1 .
+\]
+We may replace every tick transition by a transition to an additional
+absorbing state $y$. The probability of never reaching $y$ may be
+positive.
+
+The one-tick sequence $0^{L-1}1$ requires $L$ states for deterministic
+production. Budroni, Vitagliano and Woods \cite{BVW} proposed clocks
+with equal-sized cyclic blocks. Vieira and Budroni \cite[Sec.~4.2]{VB}
+added a deterministic final segment and an initial offset. Their
+Conjecture~1 includes the assertion that their enhanced multicyclic
+models attain the largest probability of a one-tick sequence when
+$d<L$. We prove this part of the conjecture for $L\le2d$.
+The numerical formula for this range is given in
+\cite[Eqs.~(2.36)--(2.37)]{V}, since
+$\lceil(d+1)/r\rceil-1=\lfloor d/r\rfloor$.
+
+\begin{theorem}\label{th:main}
+For integers $L>d\ge1$, put
+\[
+       r=L-d,\qquad R=\max\{1,\lfloor d/r\rfloor\},
+       \qquad B_R=\left(\frac R{R+1}\right)^{R+1}.
+\]
+Every classical $d$-state clock satisfies $\PP(\tau=L)\le B_R$.
+For $1\le r\le d$ the maximum equals $B_R$.
+\end{theorem}
+
+The attaining model is exactly the construction in
+\cite[Fig.~4 and Eqs.~(8)--(9)]{VB} with $R$ blocks of $r$ states,
+$d-Rr$ final states and no initial offset. Traverse each block in
+order, repeating it with probability $1/(R+1)$ at its end and
+advancing otherwise. After the blocks traverse the final states in
+order. Emit a tick only upon leaving the last state of the clock by
+an advance. The time is $d+r$ when precisely one block repeats once
+and all others advance immediately. This gives
+$R(1/(R+1))(R/(R+1))^R=B_R$.
+
+The case $r=1$ is treated by a shorter argument in \cite{O}.
+Here the same bound for small excursions helps analyze much longer
+ones. For $L>2d$ Theorem~\ref{th:main} alone gives $1/4$.
+Theorem~\ref{th:late} below gives a smaller bound there.
+We address only the one-tick sequence in the comparison of \cite{VB}.
+
+\section{A series for the excess length}
+
+Delete any internal states from which a tick is impossible, treating
+entries into them as failures. Let $D$ be the remaining set and
+$Q$ the restriction of $T_0$ to $D$. If $D$ is empty there is
+nothing to prove. Otherwise $Q$ has spectral radius below one, since
+from each remaining state there is positive probability of a tick
+within $d$ steps. Every path weight below is the product of its
+transition probabilities.
+
+On a successful finite path, retain the initial state, then the state
+after its last visit, then the state after the last visit to that next
+state, continuing to $y$. Fix a positive-probability erasure with
+ordered list of distinct internal states $v_1,\ldots,v_s$.
+Put
+\[
+ S=\{v_1,\ldots,v_s\},\qquad U=D\setminus S,\qquad
+ q=L-s=r+d-s\ge r+|U|.
+\]
+We will bound the probability of excess length $q$ conditional on
+this erasure. All series used to count walks have nonnegative
+coefficients and converge at $z=1$.
+
+
+Write $Q_V$ for the restriction to a set $V$. The conditional
+probability generating function of $\tau-s$ is $Z(z)/Z(1)$, with
+\begin{equation}\label{eq:ratio}
+ Z(z)=\frac{\det(I-z Q_U)}{\det(I-zQ)}
+      =\frac1{\det(I-C(z))}.
+\end{equation}
+Indeed the loop-erasure factorization in \cite[Sec.~4]{NPZ} gives
+at $v_j$ an arbitrary returning walk avoiding previously retained
+states and $y$, followed by the fixed step of the erasure. All
+such choices concatenate uniquely. With
+$V_j=D\setminus\{v_1,\ldots,v_{j-1}\}$ the generating function for
+the returning walk, including length zero, is the $v_j$ diagonal
+entry of $(I-zQ_{V_j})^{-1}$. By the cofactor formula these entries
+telescope in the product, yielding the first ratio after the fixed
+steps cancel in the conditioning. For the second equality, $C(z)$
+is the matrix on $S$ of positive-length paths from $S$ back to $S$
+with all intermediate states in $U$. Its entries count paths by
+weight and length. In block notation,
+\[
+       C(z)=zQ_S+z^2 Q_{S,U}(I-zQ_U)^{-1}Q_{U,S}.
+\]
+Taking the Schur complement proves the second equality. The spectral
+radius of $C(1)$ is below one since the probabilities of completing
+arbitrarily many returns to $S$ decay geometrically.
+
+Put $\log Z(z)=\sum_{\ell\ge1}a_\ell z^\ell$. The logarithm of the
+determinant, obtained by summing the logarithm series over the
+eigenvalues, gives two descriptions,
+\begin{align}
+ a_\ell
+  &=\frac{\tr Q^\ell-\tr Q_U^\ell}{\ell},\label{eq:full}\\
+ a_\ell
+  &=[z^\ell]\sum_{k\ge1}\frac1k\tr C(z)^k.\label{eq:embedded}
+\end{align}
+Thus $a_\ell$ counts closed walks of length $\ell$ touching $S$,
+with weight divided by $\ell$ when rooted at any vertex.
+Equivalently root at a visit to $S$ and divide by the number $k$
+of visits to $S$. Throughout, the last copy of the starting vertex
+is excluded in counting positions of a closed walk. These conventions
+also agree on any rotation-invariant subclass, by counting all
+positions, including repetitions for periodic walks.
+
+Call a walk \emph{simple on $S$} when its visits to $S$ are distinct
+in this convention. It then projects to a directed simple cycle
+on $S$, possibly a loop. Set
+\[
+ A=\sum_{\ell<q} a_\ell,\qquad
+ E=\text{total weight of walks simple on $S$ of length greater than $q$},
+\]
+using the trace weights throughout. In $a_q$ let $x$ be the weight
+of walks simple on $S$ with at least $r$ visits to $S$, and put
+$\delta=a_q-x$. Two estimates are central to the proof.
+\begin{proposition}\label{prop:cost}
+We have $0\le x<R$ and
+\begin{equation}\label{eq:den}
+            \log Z(1)\ge A+E+\delta-R\log(1-x/R).
+\end{equation}
+\end{proposition}
+\begin{proposition}\label{prop:delta}
+The remaining weight satisfies
+\begin{equation}\label{eq:delta}
+                    \delta\le A^2/2+(A+E)/(e-1).
+\end{equation}
+\end{proposition}
+
+
+\section{The cost of packing cycles}
+
+For directed simple cycles $c$ on $S$, give $c$ an indeterminate
+$w_c$ and let
+\[
+      P_{\mathcal F}(w)=
+        \sum_{\substack{\mathcal A\subseteq\mathcal F\\
+                         \text{pairwise vertex-disjoint}}}
+                 (-1)^{|\mathcal A|}\prod_{c\in\mathcal A}w_c
+\]
+for any family $\mathcal F$ of cycles. This is the independent-set
+polynomial at negative arguments for their intersection graph.
+We give the needed positivity argument explicitly. It is a special
+case of the sign properties discussed in \cite{SS}.
+
+\begin{lemma}\label{lem:packing}
+The formal series $-\log P_{\mathcal F}$ has nonnegative coefficients.
+At nonnegative arguments where this series is finite, suppose every
+pairwise disjoint subfamily has size at most $R$. For
+$x=\sum_{c\in\mathcal F}w_c$ we then have $x<R$ and
+\[
+                         P_{\mathcal F}(w)\le(1-x/R)^R .
+\]
+\end{lemma}
+\begin{proof}
+For $c\in\mathcal F$ let $\mathcal B=\mathcal F\setminus\{c\}$
+and let $\mathcal B_0$ be its cycles disjoint from $c$. Then
+\[
+      P_{\mathcal F}=P_{\mathcal B}
+           \left(1-w_c P_{\mathcal B_0}/P_{\mathcal B}\right).
+\]
+By induction $P_{\mathcal B_0}/P_{\mathcal B}$ has nonnegative
+series coefficients. Indeed its logarithm is obtained by taking
+$-\log P_{\mathcal B}$ and dropping the monomials supported entirely
+on $\mathcal B_0$. Expanding the last factor by the logarithm series
+proves the induction, starting with the empty family.
+
+When $-\log P_{\mathcal F}$ converges at the given arguments, so
+does the corresponding series for each subfamily by setting variables
+to zero. Exponentiating along the ray up to those arguments gives
+$P_{\mathcal B}>0$ for every subfamily $\mathcal B$, by continuity
+also at the endpoint.
+
+We now use a weight transfer as in the clique argument of
+Motzkin and Straus \cite{MS}. If two intersecting cycles both have
+positive weights, no monomial of $P_{\mathcal F}$ uses both. Keep
+their sum fixed and move all weight to one of them along a direction
+where $P_{\mathcal F}$ is nondecreasing. This preserves strict
+positivity of every subfamily polynomial. Indeed, before any first
+zero, adding a cycle to a subfamily can only decrease its polynomial
+by the displayed recursion. At a first zero continuity would force
+$P_{\mathcal F}\le0$, which is impossible. Repeating leaves at most
+$R$ positive weights on mutually disjoint cycles. Each weight is
+less than one by singleton positivity. Thus $x<R$ and the resulting
+polynomial is a product of $R$ factors $1-w_c$, padding by zeros in
+the weights. The arithmetic-geometric mean inequality proves the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cost}]
+Use the family of all directed simple cycles on $S$, counted up to
+rotation. Substitute
+$w_c(z)=\prod_{(i,j)\in c}C_{ij}(z)$.
+The determinant expansion gives $P_{\mathcal F}(w(z))=\det(I-C(z))$.
+The terms of degree one in $-\log P_{\mathcal F}$ are $\sum_c w_c$.
+By \eqref{eq:embedded} they count exactly the walks simple on $S$,
+since the $k$ possible roots cancel the factor $1/k$.
+All terms of higher degree together count the remaining walks.
+
+
+In the higher-degree terms keep only the coefficient of $z^q$ in
+each $w_c(z)$ for cycles with at least $r$ vertices, setting all
+other contributions to zero. This only decreases coefficients by
+Lemma~\ref{lem:packing}. Write $w_c^*$ for the retained coefficient,
+so $\sum w_c^*=x$. Every retained term has length at least $2q$.
+At $z=1$ they contribute $-\log P_{\mathcal F}(w^*)-x$, finite by
+comparison with $\log Z(1)$. Discarding zero weights leaves room for
+at most $\lfloor s/r\rfloor\le R$ disjoint cycles. Their contribution
+is therefore at least $-R\log(1-x/R)-x$. It comes from length
+greater than $q$ outside the walks simple on $S$, so it is disjoint
+from $A$, $a_q$ and $E$. Adding those quantities proves
+\eqref{eq:den}.
+\end{proof}
+
+\section{Cutting and shortening the remaining walks}
+
+\begin{proof}[Proof of Proposition~\ref{prop:delta}]
+There are three classes contributing to $\delta$.
+\begin{enumerate}
+\item The walk visits a vertex of $S$ at least twice.
+\item It is simple on $S$ with fewer than $r$ visits there, and
+within each segment from one visit to the next, all internal
+vertices in $U$ are distinct.
+\item It is simple on $S$ with fewer than $r$ visits there, and
+at least one such segment repeats a vertex in $U$ internally.
+\end{enumerate}
+A walk in the second class must repeat some vertex of $U$ since
+$q\ge r+|U|$. All its repetitions occur in different segments.
+
+For the first two classes cut the walk at an ordered pair of
+distinct positions carrying the same vertex, using vertices in $S$
+for the first class and $U$ for the second. In each case both
+resulting closed walks have positive lengths less than $q$ and
+both touch $S$. In the first class their sets of visited vertices
+in $S$ intersect. In the second class those sets are disjoint.
+
+Here are the multiplicities in this cutting argument. Let $n_v(w)$
+count positions at $v$ in a closed walk $w$. For a walk in either
+class set
+\[
+             J(w)=\sum_{v\in V} n_v(w)(n_v(w)-1),
+\]
+where $V=S$ or $V=U$ respectively. Distribute its contribution
+equally over these $J(w)$ ordered cuts. For fixed cut lengths
+$j,k$ with $j+k=q$, let $u,v$ be the two resulting rooted closed
+walks. In the sum with full trace weights \eqref{eq:full}, rotating
+the first cut to the root cancels the factor $1/q$. We can then
+average over the $j$ and $k$ positions of $u,v$ separately. Thus
+relative to the product of their trace weights the factor is
+\[
+ \frac{\sum_{z\in V} n_z(u)n_z(v)}
+      {\sum_{z\in V}(n_z(u)+n_z(v))(n_z(u)+n_z(v)-1)}
+       \le\frac12 ,
+\]
+or smaller if some choices of equal positions do not glue to the
+specified class. A zero denominator contributes nothing.
+Indeed every choice of a common vertex position in each walk
+gives at most one concatenation, and the denominator is $J(w)$ for
+any allowed choice. Averaging over positions is valid with periodic
+walks as well, since each rotation acts bijectively on the set of
+rooted walks. By the intersection distinction above, no pair can
+contribute to both classes. Their combined weight is at most
+$\tfrac12\sum_{j=1}^{q-1}a_j a_{q-j}\le A^2/2$.
+
+
+For the last class use \eqref{eq:embedded}. Fix the projected
+simple cycle on $S$, choosing a single rotation, and fix the loop
+erasure of the internal part of each segment through $U$. Include
+direct edges as separate fixed segments. The total weights now give
+a probability distribution after normalization within each fixed
+choice. By the same path factorization as in \eqref{eq:ratio}, at
+each retained internal vertex there is an independent list of
+first-return excursions, forbidden to visit $S$ or any earlier
+retained vertex of that segment. Each list has a geometric count
+on $\{0,1,\ldots\}$ and independent positive lengths given the count.
+Indeed the sum of the weights for $j$ excursions is $p^j$ when a
+permitted first return has probability $p<1$.
+
+For clarity we recall why the total extra length has probability at
+most $1/e$ at any fixed positive value. If $g(z)$ generates one
+excursion length, the count contributes the generating function
+\[
+ \frac{1-p}{1-pg(z)}
+      =\exp\left(\sum_{k\ge1}\frac{p^k}{k}(g(z)^k-1)\right).
+\]
+Multiplying these expressions gives the generating function of a
+Poisson number of independent positive integer marks, by using
+the sum of the coefficients $p^k/k$ as the rate and mixing the
+laws with generating functions $g^k$ proportionally to those
+coefficients. With zero rate the assertion is immediate. Otherwise
+draw an infinite sequence of the marks independently of the count.
+Their partial sums can hit the specified value at most once and
+only at a positive index. The largest probability of a positive
+Poisson count over all rates is $1/e$, since the maximum at index
+$k$ is $e^{-k}k^k/k!$, decreasing in $k\ge1$.
+
+In the last class at least one segment has positive extra length.
+For fixed erasures with base length less than $q$, the weight at
+$q$ is therefore at most $1/(e-1)$ times the weight at all other
+lengths. Those alternatives are still simple on $S$ and therefore
+lie in $A$ or $E$. The fixed erasures give disjoint choices. This
+proves \eqref{eq:delta}.
+\end{proof}
+
+\section{The coefficient estimate}
+
+Let
+\[
+ c=[z^q]\exp\left(\sum_{\ell<q}a_\ell z^\ell\right).
+\]
+The conditional probability at excess length $q$ is
+\begin{equation}\label{eq:target}
+          p_q=\frac{x+\delta+c}{Z(1)}.
+\end{equation}
+When $A=0$, $c=0$. For $A>0$ take independent marks $W_i$ of
+law $\PP(W_i=j)=a_j/A$ on $1\le j<q$. Write $P_k$ for the
+probability that their first $k$ values sum to $q$. Then
+\begin{equation}\label{eq:c}
+      c=\sum_{k\ge2}\frac{A^k}{k!}P_k,\qquad
+      \sum_{k\ge2}P_k\le1 ,
+\end{equation}
+since the partial sums are strictly increasing. In particular
+$c\le A^2/2$ for $A\le3$.
+
+\begin{lemma}\label{lem:small}
+If $c\le1$ then $p_q\le B_R$.
+\end{lemma}
+\begin{proof}
+Put $u=c+\delta$. Maximizing $(x+u)(1-x/R)^R$ over $0\le x<R$
+gives $B_R(1+u/R)^{R+1}$ for $u\le1$ and $u$ otherwise.
+Using \eqref{eq:den} in \eqref{eq:target}, for $p_q>0$ we get
+\[
+ \log(p_q/B_R)\le c-A-E+h_R(u),\qquad
+ h_R(u)=
+ \begin{cases}
+ (R+1)\log(1+u/R)-u & (0\le u\le1),\\
+ \log(u/B_R)-u & (u\ge1).
+ \end{cases}
+\]
+
+
+We use
+\begin{equation}\label{eq:h}
+       h_R(u)\le h_1(u)
+              \le\min\{2\log2-1,\ u/(1+u)\}.
+\end{equation}
+For $u\le1$ the expression decreases in $R$, since
+$\log(1+u/R)\le u/R\le u(R+1)/(R(R+u))$.
+For $u\ge1$ use that $B_R$ increases. The maximum of $h_1$ is at
+one. Its second bound follows for $u\le1$ by integrating $1/(1+v)$
+on $[0,u]$ below the chord, and for $u\ge1$ by monotonicity.
+
+If $A\ge8/15$, then $A-c\ge2\log2-1$. Indeed on
+$[8/15,\sqrt2]$ use the smaller endpoint value of $A-A^2/2$,
+and above $\sqrt2$ use $A-1$. This proves the result by
+\eqref{eq:h}. For $0\le A<8/15$, \eqref{eq:delta} gives
+$u\le A^2+2(A+E)/3$. Since $v/(1+v)$ has slope at most one, it
+suffices to check
+\[
+         \frac{A^2+2A/3}{1+A^2+2A/3}\le A-A^2/2 .
+\]
+After clearing the denominator the difference is
+$A(2-5A+4A^2-3A^3)/6$. The cubic decreases and is positive at
+$8/15$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+If $c>1$ then $p_q\le B_R$.
+\end{lemma}
+\begin{proof}
+Clearly $\log Z(1)\ge A+a_q$. The function $(c+v)e^{-v}$ is
+decreasing on $v\ge0$ in this case, so
+\[
+                 p_q\le e^{-A-a_q}(c+a_q)\le e^{-A} c .
+\]
+From \eqref{eq:c} the latter is at most $2e^{-2}<B_2$ by the
+decreasing positive-index Poisson maxima. This suffices when
+$R\ge2$. For $R=1$ we need $1/4$. If $A\ge3$ then even the
+index-two mass is at most $(9/2)e^{-3}$ and all higher masses are
+at most that quantity, which suffices. Suppose $A<3$.
+
+Let $z_0=\PP(W_1=q/2)$, zero for odd $q$. Pairing the remaining
+mark values $j,q-j$ gives
+\[
+               P_2\le z_0^2+(1-z_0)^2/2 .
+\]
+If $z_0\le7/10$ then $P_2\le107/200$ by convexity. Using the
+Poisson maxima again for two jumps and for at least three yields
+\[
+       e^{-A} c\le\frac{107}{200}\,2e^{-2}
+             +\frac{93}{200}\,\frac92 e^{-3}<\frac14 .
+\]
+
+Otherwise $q$ is even. Let $b_i$ be the total weight of closed
+walks of length $q/2$ rooted at $i\in D$ that touch $S$, before
+dividing by their length. Concatenating two such walks at their
+root, and using \eqref{eq:full} and Cauchy--Schwarz, gives
+\[
+ a_q\ge\frac1q\sum_i b_i^2
+   \ge\frac{q}{4d}\,a_{q/2}^2\ge \frac{3A^2}{50}.
+\]
+Indeed $R=1$ implies $q\ge r>d/2$, and $a_{q/2}>7A/10$.
+Using $c\le A^2/2$ and monotonicity in $a_q$,
+\[
+     p_q\le\frac{14}{25}A^2 e^{-A-3A^2/50}
+          \le \frac{14}{9} e^{-11/6}<\frac14 ,
+\]
+where differentiation gives the maximum at $A=5/3$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemmas~\ref{lem:small} and~\ref{lem:large} bound the conditional
+probability by $B_R$ for every successful erasure. Averaging gives
+the same upper bound without conditioning, since a missed tick
+contributes zero. The construction in the introduction supplies
+the matching lower bound through $L=2d$.
+\end{proof}
+
+\section{All optimal laws through twice the memory}
+
+The attaining model need not be unique. We show that the list of
+possible \emph{distributions} is nevertheless particularly short.
+In a directed graph a component below means a strongly connected
+component. It is cyclic if it contains a directed cycle, including
+a loop. The weight of a simple cycle is the product of its transition
+probabilities, counted once up to rotation.
+
+\begin{theorem}\label{th:equality}
+Fix $d<L\le2d$, $r=L-d$ and $R=\lfloor d/r\rfloor$.
+The probability generating functions of the first tick in all
+maximizing clocks are exactly
+\begin{equation}\label{eq:laws}
+      z^{L-q}\left(\frac{R}{R+1-z^q}\right)^R,
+              \qquad r\le q\le\lfloor d/R\rfloor,\quad q\in\mathbb Z .
+\end{equation}
+There is also a graph criterion. Restrict to internal states
+reachable before any tick from a positive-mass starting state.
+The clock is optimal if and only if the tick occurs almost surely
+and the following conditions hold for some such $q$.
+\begin{enumerate}
+\item Every simple path from a possible start to the tick has
+length $L-q$ and meets exactly $R$ cyclic components.
+\item In each cyclic component the simple cycles have length $q$,
+intersect pairwise, and have total weight $1/(R+1)$.
+\item Every simple path as in the first condition meets every
+simple cycle in each component it visits.
+\end{enumerate}
+Only edges of positive probability are used in this criterion.
+\end{theorem}
+
+\begin{proof}
+First note the equality condition in Lemma~\ref{lem:packing} when
+$x>0$. Delete zero activities. The graph joining two cycles that
+intersect must be a union of $R$ disjoint complete graphs, with
+the sum of activities $x/R$ in each.
+
+Indeed the proof of the lemma only needs strict positivity of
+all the subfamily polynomials for the numerical inequality.
+This is an open condition. At equality, $P_{\mathcal F}$ is a
+local maximum on the hyperplane of fixed total weight. If the
+intersection graph has an induced three-vertex path $a,b,c$ in
+that order, increase the weights at $a,c$ by $t$ and decrease the
+one at $b$ by $2t$. The resulting quadratic in $t$ has positive
+quadratic coefficient, the polynomial on the cycles disjoint
+from both $a$ and $c$. This contradicts a local maximum since both
+signs of small $t$ are allowed. Every connected noncomplete graph
+has such a path by taking the start of a shortest path between
+nonadjacent vertices. The polynomial now factors into one minus
+the total activity in each complete graph, multiplied over those
+graphs. Equality in the arithmetic-geometric mean, including any
+zero padding, proves the assertion.
+
+Now fix a maximizing clock. It must tick almost surely, and each
+positive-weight erasure must attain $B_R$ conditionally. Fix one
+such erasure, with the notation of Sections 2--5. The estimates
+of Lemma~\ref{lem:large} are strict. In Lemma~\ref{lem:small} the
+estimate for $A\ge8/15$ is also strict, by the endpoint values.
+For $A<8/15$ the cubic gives strict inequality if $A>0$,
+and the bound on the slope leaves a loss of at least $E/3$.
+Consequently $A=E=0$, hence $\delta=c=0$. Maximization in $x$
+forces $x=R/(R+1)$, and we have equality in the packing lemma.
+
+In particular, \emph{every} closed walk simple on $S$ has length
+$q=L-s$ and at least $r$ visits to $S$. The intersection graph of
+the projected simple cycles on $S$ consists of $R$ complete graphs
+as above. All its nonzero activities are of the form $w_c^*z^q$,
+so \eqref{eq:ratio} yields
+\[
+               Z(z)=(1-z^q/(R+1))^{-R}.
+\]
+This gives \eqref{eq:laws} conditionally. We still need to see why
+the same $q$ works for every erasure and why the criterion can be
+stated on the original graph.
+
+Consider a cyclic component visited by this erasure. Every simple
+cycle in it meets $S$. To see this, suppose a cycle misses $S$.
+There is a path from $S$ to that cycle and a path back to $S$
+within the component. Retain the portion after the last $S$-vertex
+on the way in and up to the first one on the way back. Traversing
+the cycle any number of times in between gives projected edges with
+the same endpoints and arbitrarily large lengths. The projection
+of this component onto its vertices in $S$ is strongly connected,
+by splitting paths at successive visits. Hence such an edge
+belongs to a projected simple cycle. This contradicts the fixed
+length $q$ of all expansions.
+
+Conversely, every expansion of a projected simple cycle is a
+simple cycle in the original graph. A repeated outside vertex
+would allow a cut into two shorter closed walks, at least one of
+which touches $S$, contradicting $A=0$. Therefore the activities
+in each projected component count exactly the physical cycle
+weights, each once. Two physical cycles in the component that
+intersect must also intersect on $S$. Otherwise concatenating
+them at a shared vertex gives a walk simple on $S$ of length $2q$.
+The intersection graph of simple cycles within a cyclic component
+is connected. Every edge in the component belongs to a simple
+cycle, so a path between two cycles yields an intersecting chain
+of cycles. Thus each visited cyclic component corresponds to
+exactly one of the $R$ complete graphs. In each, every cycle has
+length $q$, and the sum of their weights is $1/(R+1)$.
+
+Choosing one cycle per component gives $R$ vertex-disjoint
+cycles of length $q$, whence $Rq\le d$. Also $q\ge r$ and
+$Rr>d/2$ since $d<(R+1)r$. The unions of the chosen cycles
+for any two erasures therefore meet. The erasures visit a common
+cyclic component, where both values of $q$ must equal the same
+cycle length. This proves constancy of $q$. Each reachable
+component occurs on some erasure since every reachable state
+can reach a tick and erasure cannot remove a whole component
+traversed by a path. Indeed, a segment leaving and returning
+to one component stays in it. This gives all three conditions.
+
+Conversely, under the graph criterion the components contributing
+to $\det(I-zQ)$ factor separately by block triangularity.
+A visited cyclic component contributes $1-z^q/(R+1)$ by the
+cycle expansion, since no two of its cycles are disjoint.
+Removing $S$ leaves those components acyclic, and all
+unvisited components cancel in the determinant ratio.
+Equation~\eqref{eq:ratio} thus gives \eqref{eq:laws} on each
+erasure, with the stated first-tick probability.
+
+Finally, every $q$ listed is possible. Use the enhanced
+multicyclic construction of \cite{VB} with $R$ blocks of size
+$q$, $d-Rq$ final states and a starting offset $q-r$ in the
+first block. This offset is in $\{0,\ldots,q-1\}$. The shortest
+traversal takes $d-(q-r)=L-q$ steps, and each repeat adds $q$.
+The repeat counts are independent with probabilities
+$(R/(R+1))(1/(R+1))^j$ at $j\ge0$. Their sum gives exactly
+\eqref{eq:laws}.
+\end{proof}
+
+For example, at $d=5$ and $L=8$ the possible periods are
+$3,4,5$. For period four, start at state 1 and choose between
+states 2 and 3 with equal probabilities. Both lead to 4, then
+to 5. At 5 tick with probability $1/2$ and otherwise return to 1.
+The two four-cycles intersect, each with weight $1/4$, and the
+probability of the first tick at step eight is $1/4$. This example
+exhibits branching inside an optimal component.
+
+\section{Later ticks and exact multiples}
+
+A different argument gives an asymptotically sharp bound for long
+words. Write $P_d(L)$ for the maximum probability and
+\[
+        J(u)=\frac1u(1-1/u)^{u-1}\qquad(u>1).
+\]
+The cyclic model of \cite{BVW,VB} gives $J(\lceil L/d\rceil)$.
+This is the candidate in the long-word range of the formula proposed
+in \cite[Eqs.~(2.36)--(2.37)]{V}. Weilenmann, Budroni and Navascu\'es
+\cite[Eq.~(58)]{W} discuss the asymptotics at $d=2$.
+
+\begin{theorem}\label{th:late}
+For every $L>d$,
+\[
+            J(\lceil L/d\rceil)\le P_d(L)\le J(L/d).
+\]
+In particular the cyclic model is optimal for every integer multiple
+$L$ of $d$ above $d$, and $P_d(L)\sim d/(eL)$ whenever
+$L/d\to\infty$.
+\end{theorem}
+\begin{proof}
+For $k=\lceil L/d\rceil$ run around a directed cycle of $d$ states.
+At one state tick with probability $1/k$ and otherwise continue.
+Choose the starting phase to make step $L$ the $k$th opportunity
+to tick. This gives the lower bound.
+
+For the upper bound suppose $p=\PP(\tau=L)>0$ and let $N_i$
+count visits to state $i$ before the tick, including the state
+from which the tick is emitted. On $\{\tau=L\}$ these counts sum
+to $L$. Choose $i$ with
+\[
+       b:=\EE[N_i\mid\tau=L]\ge L/d>1.
+\]
+Write $p_i=\PP(\tau=L,N_i\ge1)$ and
+$v=\EE[N_i\mid\tau=L,N_i\ge1]=bp/p_i\ge b$.
+Let $a$ be the probability from $i$ of a positive-time return to $i$
+before a tick. We have $0<a<1$ since a successful path with at least
+two visits has positive probability and a tick from $i$ is possible.
+
+Given a finite tick following a visit to $i$, the path consists of
+the initial approach, $N_i-1$ independent permitted returns and a
+final segment ending in the tick without another visit to $i$.
+By the strong Markov property, the probabilities of $N_i=j$ under
+this conditioning are $(1-a)a^{j-1}$, $j\ge1$. In detail, the
+unconditional weights for these counts are the product of the
+probability of reaching $i$, $a^{j-1}$, and the probability of
+ticking from $i$ before a return. The conditional laws of the
+approach and final segment are independent of the count. Draw
+these and an infinite list of independent return lengths before
+choosing the count. Since return lengths are positive, at most
+one count can make the total length $L$. Consequently
+\[
+      \sum_{j\ge1}\frac{\PP(\tau=L,N_i=j)}{(1-a)a^{j-1}}\le1 .
+\]
+By Jensen's inequality applied to the conditional count on
+$\{\tau=L,N_i\ge1\}$ this implies
+$p_i\le(1-a)a^{v-1}\le J(v)$, optimizing in $a$.
+The function $uJ(u)$ decreases on $u>1$, since its logarithmic
+derivative is $\log(1-1/u)+1/u<0$. Hence
+\[
+             b p=v p_i\le vJ(v)\le bJ(b),
+             \qquad p\le J(b)\le J(L/d).
+\]
+This proves the bounds. Their consequences follow by equality at
+integer arguments and $uJ(u)\to1/e$.
+\end{proof}
+
+\subsection{Rigidity at exact multiples}
+\begin{corollary}
+At $L=kd$ with $k\ge2$, the maximizing clock is unique up
+to relabeling and the choice of destination on a tick. It starts
+at the first state, traverses all $d$ states deterministically in
+order, and at the last state ticks with probability $1/k$ or
+returns to the first state.
+\end{corollary}
+\begin{proof}
+For a maximizer, no state can have conditional mean visit count
+above $k$ by the strict decrease of $J$ in Theorem~\ref{th:late}.
+Their sum is $kd$, so every state has mean $k$. The inequalities
+of that theorem must therefore be equalities at every state.
+Strict decrease of $uJ(u)$ forces $p_i=p$, and strict convexity
+of the reciprocal geometric weights forces $N_i=k$ on the event
+$\{\tau=L\}$. Moreover $a=1-1/k$ and the reciprocal-weight sum
+is one. Before dropping the conditioning factor in that sum,
+its upper bound was the probability of a finite tick following
+a visit to $i$. Thus this event holds almost surely for every $i$.
+
+Every simple path to a tick from a possible start must now visit
+all states. Fix one such path and number its states in order.
+This forces starting at 1, forbids forward skips, and allows
+a tick only at $d$. In the construction for state $d$ in
+Theorem~\ref{th:late}, equality of the reciprocal-weight sum and
+$N_d=k$ on success mean that the approach, $k-1$ returns and
+exit have total length $L$ almost surely when sampled independently.
+Indeed only the term $j=k$ has nonzero contribution and the
+probability of a successful length at that count must be one.
+All these lengths are therefore constant. A backward edge or
+self-loop before reaching $d$ would give different approach
+lengths, since it could be followed by the fixed forward steps.
+The approach is deterministic. All returns at $d$ must then go
+to the same state, and that state must be 1 since the return
+probability at 1 is positive. The exit probability is $1/k$ as
+claimed. The reasoning also permits $d=1$.
+\end{proof}
+
+\section{Two internal states}
+
+\begin{corollary}\label{cor:two}
+For $d=2$ the enhanced multicyclic models are optimal at every
+$L>2$. We have $P_2(3)=B_2$ and $P_2(L)=J(\lceil L/2\rceil)$
+for $L\ge4$.
+\end{corollary}
+\begin{proof}
+The preceding theorems leave just $L=2k-1$, $k\ge3$, where
+the lower bound is $J(k)$. Put $p_j=\PP(\tau=j)$.
+The two eigenvalues of $T_0$ are real, say $u,w$ with
+$0\le u\le1$ and $|w|\le u$, by the quadratic formula.
+Direct inversion of $I-zT_0$ gives
+\[
+ \sum_{j\ge1} p_j z^j=
+   \frac{p_1 z+(1-u)(1-w)z^2-p_1 z^2}{(1-uz)(1-wz)} .
+\]
+Indeed $T_1\mathbf 1=(I-T_0)\mathbf 1$, so the numerator at $z=1$
+equals $\det(I-T_0)$ by the adjugate identity. In particular
+each coefficient is affine in $p_1$.
+
+If $w\ge0$, both diagonal entries are at least $w$ and
+$0\le p_1\le1-w$. At the upper endpoint we obtain the generating
+function $(1-w)z/(1-wz)$, giving $p_L\le J(L)\le J(k)$.
+At zero we get the product of the two geometric generating functions.
+For $u=1$ it vanishes. For $u<1$ this is a mixture of products
+with a common parameter, as in \cite[proof of Theorem~5]{Y}.
+Indeed for $w<u$ use
+\[
+       \frac1{(1-uz)(1-wz)}
+               =\frac1{u-w}\int_w^u\frac{da}{(1-az)^2}.
+\]
+After multiplying by $(1-u)(1-w)z^2$, the mixing density is
+$(1-u)(1-w)/((u-w)(1-a)^2)$, integrating to one. For equal
+parameters no mixture is needed. Thus
+\[
+ p_L\le\max_a (L-1)(1-a)^2a^{L-2}
+       =\frac{4(L-1)}{L^2}(1-2/L)^{L-2}\le J(k)
+\]
+where $0\le a\le1$. For the last inequality, the ratio to $J(k)$
+is at most $2(1-1/k)^{k-2}$ since $L=2k-1$. This upper bound is
+below one at $k=6$ and decreases thereafter by differentiation.
+For $k=3,4,5$ substitution in the exact expression gives the
+inequality.
+
+If $w=-v<0$, then $p_2\ge0$ gives
+$0\le p_1\le(1-u)(1+v)/(1-u+v)$.
+At zero we get
+\[
+ p_L=(1-u)(1+v)\frac{u^{L-1}-v^{L-1}}{u+v}
+       \le (1-u)u^{L-2}\le J(L-1)\le J(k).
+\]
+At the other endpoint $p_2=0$, so the second-order recurrence gives
+\[
+          p_L=p_1 uv\,\frac{u^{L-2}+v^{L-2}}{u+v}.
+\]
+Put $b=v/u\in(0,1]$. Since $1+b^{L-2}\le1+b$,
+\[
+ p_L\le(1-u)u^{L-1}\frac{b(1+ub)}{1-u+ub}
+       \le (1-u^2)u^{2k-2}\le J(k).
+\]
+The middle inequality follows because
+$(1+u)(1-u+ub)-b(1+ub)$ is concave in $b$ and nonnegative at
+both endpoints. Affine dependence on $p_1$ proves the result.
+\end{proof}
+
+\section*{Provenance and verification}
+
+This candidate proof awaits independent review. The clock models,
+comparison problem and matching examples are from \cite{BVW,VB,V}.
+The erasure factorization is from \cite{NPZ}. The polynomial sign
+argument and transfer of weights use the principles of \cite{SS,MS}.
+The proposed steps here are to pack cycles on the projected state
+space, to divide the walks of small support between the cutting and
+shortening arguments, and to combine the resulting estimates at
+the specified coefficient. The late-time argument uses the visit
+count under a fixed deadline, and the two-state argument maximizes
+coefficients at the endpoints allowed by the spectrum.
+The equality arguments identify the cycle intersections and the
+possible laws, and give rigidity at exact multiples.
+Run \texttt{check.py}, \texttt{late.py} and \texttt{equality.py}
+with Python 3 and assertions enabled. They check the cutting
+identities, occupation bounds and equality cases on finite
+examples. The last check compares the graph criterion against
+integer propagation on 102,603 clocks, plus a branching example
+and 570 constructions with specified periods.
+The proof is independent of these computations.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 19:08 UTC (11:08 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/one-tick-range}{\texttt{problems/graph-hunt-2/one-tick-range}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+Ticking-clock performance enhanced by nonclassical temporal
+correlations, \emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\href{https://doi.org/10.1103/PhysRevResearch.3.033051}{Journal article}.
+
+\bibitem{MS}
+T.~S.~Motzkin and E.~G.~Straus,
+Maxima for graphs and a new proof of a theorem of Tur\'an,
+\emph{Canad. J. Math.} \textbf{17} (1965), 533--540.
+\href{https://doi.org/10.4153/CJM-1965-053-6}{Journal article}.
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{Journal article}.
+Numbering follows \href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}.
+
+\bibitem{O}
+Z.~J.~Lewis, A sharp finite-memory bound for the first tick,
+preprint, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/one-tick}{\texttt{problems/graph-hunt-2/one-tick}}.
+
+\bibitem{SS}
+A.~D.~Scott and A.~D.~Sokal,
+The repulsive lattice gas, the independent-set polynomial, and
+the Lov\'asz local lemma,
+\emph{J. Stat. Phys.} \textbf{118} (2005), 1151--1261.
+\href{https://doi.org/10.1007/s10955-004-2055-4}{Journal article}.
+\href{https://arxiv.org/abs/cond-mat/0309352}{Preprint}, Sec.~2.
+
+\bibitem{V}
+L.~Vieira Barbosa,
+\emph{Nonclassical Temporal Correlations Under Finite-Memory
+Constraints}, doctoral thesis, University of Vienna (2024).
+\href{https://doi.org/10.25365/thesis.76733}{Thesis},
+Eqs.~(2.36)--(2.37).
+
+\bibitem{W}
+M.~Weilenmann, C.~Budroni and M.~Navascu\'es,
+Optimization of time-ordered processes in the finite and asymptotic
+regimes, \emph{PRX Quantum} \textbf{5} (2024), 020351.
+\href{https://doi.org/10.1103/PRXQuantum.5.020351}{Journal article}.
+Numbering follows \href{https://arxiv.org/abs/2302.02918}{arXiv:2302.02918}.
+
+\bibitem{VB}
+L.~B.~Vieira and C.~Budroni,
+Temporal correlations in the simplest measurement sequences,
+\emph{Quantum} \textbf{6} (2022), 623.
+\href{https://doi.org/10.22331/q-2022-01-18-623}{Journal article}.
+\href{https://arxiv.org/abs/2104.02467v2}{arXiv:2104.02467v2}.
+\bibitem{Y}
+Y.~Yu, Stochastic ordering of exponential family distributions and
+their mixtures, \emph{J. Appl. Probab.} \textbf{46} (2009), 244--254.
+\href{https://arxiv.org/abs/0909.4570}{arXiv:0909.4570}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,520 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={An odd weird number must have at least seven distinct prime factors},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries An odd weird number must have\\[3pt]at least seven distinct prime factors\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted candidate proof that no odd weird
+number has at most six distinct prime factors. There is no
+bound on its prime exponents or its excess. The main step
+extends an interval of subset sums of proper divisors when
+prime powers grow and when new primes appear. A search for
+small deficiencies supplies the margins required for this
+extension. Two integer calculations test the resulting
+finite cases. The existence of an odd weird number remains
+open.
+\end{abstract}
+
+\section{Statement and strategy}
+
+For a positive integer $m$, write $\sigma(m)$ for the sum
+of its positive divisors and $\mathcal P(m)$ for the subset
+sums of its distinct proper positive divisors, including zero.
+We use
+\[
+ H(m)=\frac{\sigma(m)}m,\qquad L(m)=\sigma(m)-m,\qquad
+ D(m)=2m-\sigma(m).
+\]
+An integer is \emph{weird} if $D(m)\le0$ and
+$m\notin\mathcal P(m)$. In particular it is abundant,
+since $D(m)=0$ gives a representation by every proper
+divisor together.
+
+\begin{theorem}\label{main}
+Every odd weird number has at least seven distinct prime factors.
+\end{theorem}
+
+The existence question is part~(i) of Erd\H{o}s
+Problem~470 \cite{ep}. Liddy \cite{liddy} reported the
+lower bound of six. A provisional count of nearly
+$6\cdot10^{13}$ odd primitive abundant numbers with six
+prime bases appears in \cite{oeis}. We use neither the
+count nor the earlier exclusion in the calculation.
+A recent report \cite{sq} addresses up to seven bases
+under squarefreeness. Height searches include Fang
+\cite{fang} and the reported $10^{32}$ computation of
+\cite{grp}. Section~\ref{large} exhibits a six-base case
+above that height.
+
+We argue by contradiction. Let $n$ be the least odd weird
+number with at most six prime bases. All its proper divisors
+are strictly deficient. Indeed, a divisor that equals a
+sum of its own distinct proper divisors gives such a
+representation of $n$ by scaling, and a weird proper divisor
+would contradict minimality. Complementing a subset of the
+proper divisors gives the familiar criterion \cite{amato}
+\[
+ n\in\mathcal P(n)\quad\Longleftrightarrow\quad
+ E:=\sigma(n)-2n\in\mathcal P(n).
+\]
+The key is to find an early divisor $m$ for which an
+interval of subset sums extends to $n$, leaving only a
+short list of possible excesses to consider. The extension
+works without any upper bound on the exponents.
+
+\section{Extending a central interval}
+
+For $m>1$ let $G(m)$ denote the largest difference between
+successive elements of $\mathcal P(m)$. A useful bound
+for the gaps of subset sums starts at zero for the empty
+list. On adding a weight $x$ to a list of total $S$ with
+gap bound $G$, replace the bound by $\max(G,x-S)$.
+This follows by merging the sums with their translate by
+$x$. In particular, if the sums contain every integer in
+$[B,S-B]$ and $x\le S-2B+1$, they now contain every integer
+in $[B,S+x-B]$.
+
+Fix an integer $B\ge1$ and write $T(m)=L(m)-2B+1$.
+We say that $m$ satisfies the interval condition if
+\begin{equation}\label{condition}
+ [B,L(m)-B]\cap\mathbb Z\subseteq\mathcal P(m),
+ \qquad T(m)\ge m/2.
+\end{equation}
+The ratio $T(m)/m=H(m)-1-(2B-1)/m$ increases under passage
+to a proper multiple.
+
+\begin{lemma}\label{transfer}
+Suppose $m$ satisfies \eqref{condition} and write
+$m=p^a A$ with $p$ prime, $a\ge0$, $p\nmid A$ and $A>1$.
+If
+\begin{equation}\label{step}
+ p^{a+1}G(A)\le T(m),\qquad 2pL(A)\ge A,
+\end{equation}
+then $mp$ satisfies \eqref{condition} and $G(mp)\le G(m)$.
+\end{lemma}
+
+\begin{proof}
+The proper divisors of $mp$ comprise those of $m$,
+$p^{a+1}$ times the proper divisors of $A$, and $m$.
+Translate the old interval by the numbers in
+$p^{a+1}\mathcal P(A)$. Consecutive translates meet
+or touch by \eqref{step}. Their union has
+$T(m)+p^{a+1}L(A)\ge m$ integer points, so adding the
+remaining divisor $m$ preserves the interval with the same
+edge loss $B$. For the gap bound, the old sums up to $B$
+remain available, the central interval is full, and
+reflection treats the opposite end.
+\end{proof}
+
+\begin{lemma}\label{persist}
+The inequalities \eqref{step} for a given $p$ persist
+under passage from $m$ to any odd multiple of $m$ if
+$L(A)/A\ge1/3$ for $p\ne3$, or $L(A)/A\ge1/5$ for $p=3$.
+Here $A$ always denotes the part prime to $p$.
+\end{lemma}
+
+\begin{proof}
+The inequalities are $pG(A)/A\le T(m)/m$ and
+$2pL(A)/A\ge1$. The second is monotone. If $A$ is multiplied
+by a prime $t\ne p$, the sums $t\mathcal P(A)$ account
+for the proper divisors of $tA$ divisible by $t$. Their
+span is $tL(A)\ge A$ because $t\ge3$ and, when $p=3$,
+$t\ge5$. Every remaining divisor is at most $A$.
+Adjoining each of them cannot increase the gap bound
+$tG(A)$. Hence $G(tA)/(tA)\le G(A)/A$. Raising the power
+of $p$ itself leaves $A$ unchanged.
+\end{proof}
+
+\begin{proposition}\label{key}
+Suppose $m\mid n$ contains exactly the smallest $k$ prime
+bases of $n$, with $r$ other bases remaining. Suppose
+\eqref{condition} holds with $G(m)\le G$. For each old
+prime whose exponent may increase, require \eqref{step}
+and the hypothesis of Lemma~\ref{persist}. For $0\le i<r$
+let $d_{k+i}$ be a positive lower bound on the deficiency
+of strictly deficient odd multiples of $m$ with $k+i$ bases.
+If
+\begin{equation}\label{new}
+ T(m)d_{k+i}\ge 2(r-i)Gm\qquad (0\le i<r),
+\end{equation}
+then $E$ is a positive integer below $B$ missing from
+$\mathcal P(m)$.
+\end{proposition}
+
+\begin{proof}
+Raise the old powers to their final values using
+Lemmas~\ref{transfer} and~\ref{persist}. Introduce each
+new prime in order and raise it to its final power.
+Immediately before the next new prime $q$, the current
+number $c$ contains the complete powers of the first $k+i$
+bases. There are $j=r-i$ remaining. Thus
+\[
+ 2<H(n)<H(c)(1-1/q)^{-j},
+ \qquad qD(c)<2jc
+\]
+by Bernoulli's inequality. Since $c$ is strictly deficient,
+\[
+ \frac{qG(c)}c\le\frac{qG}c<
+ \frac{2jG}{d_{k+i}}\le\frac{T(m)}m\le\frac{T(c)}c.
+\]
+This gives \eqref{step} at $a=0$ with $A=c$, where
+$L(c)/c\ge1/2$ supplies the other inequality and the
+persistence hypothesis. Induction gives \eqref{condition}
+at $n$. Now $L(n)-E=n\ge B$, so $E\ge B$ would give
+$E\in\mathcal P(n)$. Every sum already made at $m$
+also persists at $n$.
+\end{proof}
+
+\section{The finite calculation}
+
+We use the same arithmetic sieve in two modes. In the
+first, $K>0$ and we seek all odd $n$ on a specified number
+of bases with $1\le D(n)\le K$. The second takes $K=0$
+and seeks the least weird number above. In both modes
+every proper divisor of a target is strictly deficient.
+
+\subsection{Prime and exponent bounds}
+
+A state specifies increasing prime bases and, for each,
+an exact exponent $a\ge1$ or an active range beginning
+at $a$. Let $m$ be the product at the minimum exponents,
+$s=\sigma(m)$ and $d=2m-s$. A state with $d\le0$ cannot
+give a target other than $m$ itself. Check $m$ if all bases
+are present. Otherwise assume $d>0$.
+
+For the selected bases bound their contribution to $H(n)$
+above by $h/g$, multiplying $\sigma(p^a)/p^a$ for fixed
+powers and $p/(p-1)$ for active ones. Set $D=2g-h$.
+With no new bases remaining we must have $Dm\le Kg$,
+strictly so in the weird search. Whenever there are $r>0$
+new bases remaining, their smallest prime $q$ satisfies
+\begin{equation}\label{prime}
+ 2-\frac K{mq}\le H(n)\le\frac hg(1-1/q)^{-r},
+ \qquad qD\le 2gr+Kg/m .
+\end{equation}
+Indeed, multiply the first comparison between endpoints
+by $(1-1/q)^r$ and bound the positive term below by
+$2(1-r/q)$ and the negative term below by $-K/(mq)$.
+The endpoint test becomes no weaker as $q$ increases.
+When $D>0$ this is a finite prime range.
+
+Since $D(mq)=dq-s$, only $q>s/d$ can lead to a larger
+target. For $r=1$ in the weird search, first check $mq$
+itself for primes $q<s/d$. Equality gives a perfect number.
+If a certificate from Proposition~\ref{key} is available,
+it suffices to reconstruct $q=(s-E)/d$ for each remaining
+even excess. Otherwise we check the entire prime interval.
+
+An active range splits into the fixed minimum and the
+range beginning one higher. When $D\le0$ we split before
+choosing a new prime. Such a range must exist since
+$d>0$. For $D>0$ any order of splitting and introducing
+prime bases is valid provided all resulting cases are
+visited. The routines choose different orders.
+
+For clarity, even without the actual termination of the
+runs, an infinite path through prime states would have a
+last new prime and a last fixing of an exponent. The
+minimum and upper ratios would then converge to the same
+limit. The limit cannot be two, since the largest prime
+whose power tends to infinity contributes itself to the
+numerator, divides no $p-1$ from another such prime, and
+divides no fixed prime power. A larger limit would
+eventually give $d\le0$. A smaller limit eventually excludes
+the state when no new bases remain. If any remain, the
+prime bound stabilizes at a finite scale and the splitting
+rule of the first routine below eventually introduces a
+new base. The actual computations also terminate on any
+additional branches used to cover the prime ranges.
+
+\subsection{Deficiency table and interval certificates}
+
+The first mode returns the following complete small lists.
+The searched bound $K$ is one less than the general lower
+bound in the last column.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Bases & $K$ & Pairs $(n,D(n))$ returned & Other deficiencies at least\\
+\midrule
+3 & 17 & $(315,6)$ & 18\\
+4 & 17 & $(1155,6)$ & 18\\
+5 & 29 & none & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the last column concerns strictly deficient integers.
+No interval tests enter this computation. When applying
+\eqref{new}, allow an exception only if $m$ divides it.
+
+In the second mode the first routine, \texttt{six.py},
+processes sorted proper divisors by a bit vector. Start
+with only bit zero set. For weight $x$ take the bitwise
+union with the same vector shifted left $x$ places.
+For a prefix of total $S$ choose $B$ just above the largest
+missing sum below the midpoint when the midpoint is
+covered. Reflection gives the interval $[B,S-B]$. Test
+whether every subsequent weight fits the running interval
+by the inequality at the start of Section~2. If so, retain
+the missing positive sums below $B$ from the prefix, a
+superset of the possible excesses. Bound $G(m)$ and each
+$G(A)$ by the gap recurrence. Failure to find or certify
+an interval simply continues the ordinary search.
+
+Once a certificate is obtained, let $F$ be the product of
+the divisor sums of the fixed powers at a descendant.
+Since $F\mid\sigma(n)$, every surviving $E$ satisfies
+$\gcd(m,F)\mid E$ at the current $m$. If $F$ is even
+then $E$ is even, and $4\mid F$ implies $E\equiv2\pmod4$.
+Odd $E$ requires $n$ to be a square by the parity of
+geometric sums. In this case each odd prime $\ell\mid F$
+must satisfy
+\[
+ -2E\equiv4n\pmod\ell.
+\]
+Thus $-2E$ must be a quadratic residue or zero. The first
+routine applies Euler's criterion at selected small
+prime divisors of $F$. If only odd excesses remain it
+raises any odd active lower exponent to the next even
+value. An empty list rules out the state.
+
+\subsection{Traversal and cross-check}
+
+In \texttt{six.py}, when a split is chosen it uses a
+minimum $p^{a+1}$ among active powers. With no bases
+remaining, split until a stopping test applies or all
+exponents are exact. Otherwise, for $D>0$ split if
+\[
+ 3(dg-mD)>
+ \begin{cases}
+ mD,&r\ge2,\\
+ \lfloor mD^2/g\rfloor,&r=1.
+ \end{cases}
+\]
+All remaining direct checks of $\mathcal P(m)$ merge the
+exact intervals obtained by adding each weight, omitting
+sums above the target. An interval containing the target
+finishes a check.
+
+A second implementation, \texttt{audit.py}, uses full
+interval unions at prospective certificates, taking the
+central run of consecutive sums and the actual maximal
+gaps. It checks direct representations by a descending
+include-or-exclude search. Its excess filters use just
+the greatest common divisor and evenness tests. At
+$r=1$ with a certified list of maximum $e_0$, it visits
+all possible final bases satisfying
+\[
+ \left\lceil (s-e_0)/d\right\rceil\le q
+ \le\left\lfloor (2g+Kg/m)/D\right\rfloor
+\]
+for $D>0$, subject also to prime ordering. This includes
+the case $mq$ itself, since a smaller prime would give
+excess greater than $e_0$ already at $mq$. Without a
+certificate it checks $mq$ separately and uses the lower
+bound $q>s/d$. The second program splits an active
+power when the remaining last-base interval has width
+greater than twelve or when $r>1$ and the smallest
+active $p^{a+1}$ satisfies $p^{a+1}d<18m$.
+
+The prime tables use the sieve of Eratosthenes. In a
+short interval beyond the table the first routine admits
+all odd integers and the second uses the necessary
+Fermat test to base two. An extra composite branch cannot
+remove any prime path. All tables, bounds, powers and
+subset calculations use integer arithmetic.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Here are the numbers of states visited in the two runs.
+The first three rows check the deficiency table. In the
+other rows every excess left for direct checking was
+represented.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Search & Bases & \texttt{six.py} & \texttt{audit.py}\\
+\midrule
+Deficiency & 3 &54&54\\
+ &4&1\,208&1\,135\\
+ &5&126\,243&102\,852\\
+\midrule
+Weird &1&1&1\\
+ &2&2&2\\
+ &3&33&29\\
+ &4&554&508\\
+ &5&34\,259&29\,074\\
+ &6&42\,150\,471&31\,129\,537\\
+\bottomrule
+\end{tabular}
+\end{center}
+At six bases the first program produced 979 certificates
+and made 1\,131 direct checks. The second produced
+1\,113 certificates and made 1\,119 direct checks.
+Both traversals exhausted the cases. The empty support
+gives the deficient integer one. A least odd weird
+number with at most six bases would have survived the
+necessary tests along its path and failed a direct check,
+a contradiction.
+\end{proof}
+
+\section{A large example}\label{large}
+
+Take
+\[
+ n=3^{20}5^{14}17^8\,257^4\,65537^2\cdot2698867637 .
+\]
+This $58$-digit number has excess
+\[
+ 18992416263330045322902519709979454440676 .
+\]
+For every prime $p\mid n$, the divisor $n/p$ is strictly
+deficient. These six checks imply strict deficiency for
+all proper divisors by monotonicity of $H$. Trial division, the product of the
+geometric sums and the six single-prime deletions are
+checked in \texttt{example} in \texttt{audit.py}.
+
+The small prefix $m=3^2 5^2 17=3825$ has a certificate
+with $B=12$ and missing sums $2,7,11$ below $B$.
+Indeed $L(m)=3429$, $G(m)=2$, and the interval and
+transfer inequalities are checked in the same routine.
+The proof of Proposition~\ref{key} gives the interval at
+$n$ using just abundance and strict deficiency of every
+proper divisor. The excess belongs to that interval, so
+$n$ is pseudoperfect. This example explains why a height
+search through $10^{32}$ alone does not cover the six-base
+primitive cases.
+
+\section{Reproduction and provenance}
+
+Run \texttt{./verify.sh} beside this paper with Python
+3.9 or later. It compares both calculations against the
+saved transcripts \texttt{six.txt} and \texttt{audit.txt}.
+Both implementations were developed for this draft and
+share the mathematical reduction. This is an internal
+check. The argument awaits independent review and has
+no formal verification.
+
+The starting points were the complementary-sum criterion
+in \cite{amato}, the last-prime tests of \cite{sq}, the
+small excess examples in \cite{atlas}, and the interval
+growth and exponent splitting used for other bounds
+in \cite{grp}. The companion calculation \cite{offsets}
+also uses active exponent ranges and prime supersets.
+Our proposed contribution is the persistent transfer test
+in Section~2, its combination with a short deficiency
+table, and the resulting unrestricted six-base exclusion.
+A search on December 15, 2026 for odd weird numbers on
+six primes, bounds on the number of distinct factors and
+stronger variants found no earlier proof of this result.
+Priority remains uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 21:39 UTC (13:39 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic}{\texttt{problems/erdos470-i/arithmetic}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep}
+T.\ F.\ Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem \#470},
+accessed December 15, 2026.
+
+\bibitem{liddy}
+J.\ Liddy,
+\href{https://ideaexchange.uakron.edu/honors_research_projects/728/}
+{An algorithm to determine all odd primitive abundant numbers
+with $d$ prime divisors}, Honors Research Projects 728,
+University of Akron, 2018.
+
+\bibitem{oeis}
+OEIS Foundation,
+\href{https://oeis.org/A303933}{A303933},
+comment by J.\ Liddy, October 16, 2018.
+
+\bibitem{sq}
+agy-erdos470,
+\href{https://isitsolved.com/journal/2611.00114/erdos-problem-470-odd-weird-numbers-literature-synthesis}
+{Erd\H{o}s Problem \#470 (odd weird numbers)},
+Is it solved?, iis:2611.00114v4, November 2026.
+
+\bibitem{fang}
+W.\ Fang,
+\href{https://arxiv.org/abs/2207.12906}
+{Searching on the boundary of abundance for odd weird numbers},
+arXiv:2207.12906, 2022.
+
+\bibitem{grp}
+grp06, \href{https://github.com/grp06/erdos-470}
+{Are there infinitely many primitive weird numbers?},
+supplementary material on
+\href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound}
+{abundancy bounds},
+\href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/height32}
+{the height search} and
+\href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/excess630}
+{excess 630}, accessed December 15, 2026.
+
+\bibitem{amato}
+G.\ Amato, M.\ F.\ Hasler, G.\ Melfi and M.\ Parton,
+\href{https://arxiv.org/abs/1802.07178}
+{Primitive abundant and weird numbers with many prime factors},
+arXiv:1802.07178, 2018.
+
+\bibitem{atlas}
+ProofAtlas,
+\href{https://www.proofatlas.ai/collaboration/odd-weird-numbers/}
+{Existence of odd weird numbers}, accessed December 15, 2026.
+
+\bibitem{offsets}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/bridges}
+{Odd integers with divisor sum two units from twice their value},
+preprint, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,621 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Euler-Sombor minima at large diameter and a sharp transition at three eighths},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Diameter minima}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\EU}{\operatorname{EU}}
+\newcommand{\de}{\deg}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Euler--Sombor minima at large diameter\\[3pt] and a sharp transition at three eighths\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We determine all connected graphs minimizing the Euler--Sombor index at
+order $n$ and diameter $d$ in a range covering $n\le c d^2$ for every
+fixed $c<1/2$ and sufficiently large $d$. Apart from the odd cycle at
+$n=2d+1$, the minimizers are trees. For $c<3/8$ they are subcubic.
+The constant $3/8$ is sharp. In a second family exactly two adjacent
+vertices have degree four. This saves less than $0.030$ in the index.
+An exact test separates the two families. The proof compares the
+cost of branching with layer sizes and accounts for cycles by using
+the $2$-core and the depths of its attached trees.
+\end{abstract}
+
+\section{The problem}
+
+All graphs are finite, simple and connected. Write $d_v$ for a vertex
+degree and let
+\[
+ f(x,y)=\sqrt{x^2+xy+y^2},\qquad
+ \EU(G)=\sum_{uv\in E(G)}f(d_u,d_v).
+\]
+Khanra and Das \cite[p.~546]{KD} ask for the two extrema at prescribed
+diameter. The order constraint is explicit in Ali et al.\
+\cite[Problem 3.1.6(i)]{survey}. We study the minimum. Our result
+applies to unrestricted connected graphs in a large-diameter range.
+It leaves the general small-diameter problem open.
+
+The starting point is the order of a subcubic tree with a given number
+of leaves. Feng and Huang \cite{FH} study the extremal leaf counts for
+trees of given order, diameter and maximum degree. We give the elementary
+layer calculation we need. It has a second use here. With a controlled
+loss in the number of leaves, a vertex of larger degree can make the
+first few layers grow faster. To decide whether this pays, we will need
+both the degrees and the adjacencies between high-degree vertices.
+
+For example, at $(n,d)=(11179,176)$ the best subcubic tree has
+$133$ vertices of degree three. A better tree has $127$ of degree three
+and two of degree four. The latter two must be adjacent and all six of
+their remaining neighbors must have degree three. Increasing $n$ by one
+at the same diameter restores subcubic optimality.
+
+\section{Statement and parameters}
+
+Put $d=2R+\ee$ with $\ee\in\{0,1\}$ and $\nu=3+\ee$. For $b\ge0$ set
+\begin{equation}\label{eq:U}
+ U_b=1+\ee+\sum_{j=0}^{R-1}\min\{b+2,\nu 2^j\}.
+\end{equation}
+This is the capacity for $b$ vertices of degree three in a subcubic
+tree whenever the supply of layers is sufficient. In particular
+$U_0=d+1$ and $U_2=2d$.
+
+Take the least $b\ge0$ with $n\le U_b$, when it exists. For $b\ge1$
+write $B=b+1$ and let $h$ be the least nonnegative integer satisfying
+$\nu 2^h\ge B$. Define the second capacity by
+\begin{equation}\label{eq:V}
+ V_b=1+\ee+\sum_{j=0}^{R-1}\min\{b,M_j\},\qquad
+ M_j=\begin{cases}
+  6\cdot2^j&\ee=1,\\
+  4&\ee=0,\ j=0,\\
+  9\cdot2^{j-1}&\ee=0,\ j\ge1 .
+ \end{cases}
+\end{equation}
+A \emph{branch vertex} has degree at least three. In the next theorem
+a tree is called \emph{compact} if the branch vertices induce a
+connected graph and no leaf is adjacent to a branch vertex.
+
+\begin{theorem}\label{thm:main}
+Assume $d\ge8$, $n\ge d+1$ and $b$ exists. If $b\ge4$ assume also
+\begin{equation}\label{eq:range}
+ R\ \ge\ 3h+\lceil B/2\rceil+3 .
+\end{equation}
+Among graphs of order $n$ and diameter $d$, the following list gives
+all minimizers of $\EU$. Apply the first applicable rule.
+\begin{enumerate}
+\item At $n=2d+1$ take the cycle.
+\item At $b=0$ take the path. At $n=d+2$ take the path of length $d$
+and attach a leaf at an internal vertex at distance at least two
+from both ends.
+\item If $b\ge4$ and $n\le V_b$, take all compact trees with two
+adjacent vertices of degree four, each having three other neighbors of
+degree three. There are exactly $b-6$ vertices of degree three in all
+and no larger degrees than four.
+\item In all other cases take all compact subcubic trees with exactly
+$b$ vertices of degree three.
+\end{enumerate}
+Each prescription is restricted to the stated order and diameter, and
+in each case the family is nonempty.
+\end{theorem}
+
+\begin{corollary}\label{cor:asym}
+For any fixed $0<c<1/2$ the theorem applies throughout
+$d+1\le n\le c d^2$ once $d$ is sufficiently large. If $c<3/8$ every
+minimizer has maximum degree at most three. At $c=3/8$ there are
+infinitely many pairs $(n,d)$ in this range for which every minimizer
+has exactly two vertices of degree four.
+\end{corollary}
+
+\noindent
+We prove the corollary in Section~\ref{sec:sharp}. First we find
+the cost of each family and show why larger degrees can be competitive.
+
+\section{A lower bound from the degrees}
+
+Use $c_0=f(2,2)=2\sqrt3$ and set
+\begin{align*}
+ g(x)&=f(x,2)-c_0,&
+ W(x,y)&=g(x)+g(y)+c_0-f(x,y),\\
+ P(x)&=xg(x)+(x-2)g(1),&
+ Q(x)&=-W(x,1).
+\end{align*}
+Let $r=|E(G)|-n+1$ be the cycle rank and let $\ell$ count leaves.
+Write $S$ for the set of branch vertices and define
+\[
+ e_v=d_v-2\quad(v\in S),\qquad
+ E=\sum_{v\in S}e_v,\qquad t=\sum_{v\in S}\binom{e_v}{2}.
+\]
+Then $\ell=E+2-2r$. The following constants will be used throughout.
+\[
+ L=W(3,3),\qquad D=P(3)-L,\qquad F=c_0-2g(1).
+\]
+
+The path value is $nc_0-F$. Denote the excess over this value by $J$.
+Summing the definition of $W$ over the edges and using the leaf count gives
+\begin{equation}\label{eq:decomp}
+ J=rF+\sum_{v\in S}P(d_v)-\sum_{uv\in E(G[S])}W(d_u,d_v)
+       +\sum_{v:\,d_v=1}Q(d_{w(v)}),
+\end{equation}
+where $w(v)$ is the neighbor of $v$. Indeed, $g(2)=W(x,2)=0$ and
+no two leaves are adjacent. The tree version is equivalent to an
+accounting by paths with degree-two interiors as in Allikvere
+\cite[Lemma~1]{All}, and is used in the companion paper \cite{ranks}.
+The mixed derivative $f_{xy}=-3xy/(4f^3)$ is strictly negative, so
+$W(x,y)$ increases in either variable above two, and $Q(x)>0$ for $x>2$.
+
+\begin{lemma}\label{lem:charge}
+If $S$ is nonempty, then
+\begin{equation}\label{eq:charge}
+ J\ge DE+\sqrt3\,t+L+(F-L)r .
+\end{equation}
+For a subcubic tree equality holds precisely when the tree is compact.
+\end{lemma}
+\begin{proof}
+The induced graph on $S$ has at most $|S|-1+r$ edges, since deleting
+$r$ edges of $G$ leaves a tree. By $f(x,y)\ge\sqrt3(x+y)/2$,
+\[
+ W(x,y)-L\le\tfrac12\{W(x,x)-L+W(y,y)-L\}.
+\]
+On branch edges both diagonal differences are nonnegative. Charge
+the constant $L$ to each edge and bound the remaining sum using at
+most $d_v$ incidences at $v$. For $x=e+2$ the resulting contribution is
+\[
+ P(x)-L-\frac{x}{2}\bigl(W(x,x)-L\bigr)
+ =e\left(g(1)+\frac L2+\frac{x\sqrt3}{2}\right)
+ =eD+\sqrt3\binom e2 .
+\]
+Equation~\eqref{eq:charge} follows. In a subcubic tree the diagonal
+differences vanish. Equality requires exactly $|S|-1$ branch edges
+and zero total leaf penalty, precisely the two compactness conditions.
+\end{proof}
+
+The small difference between $D$ and $\sqrt3$ calls for a refinement.
+Put
+\begin{align*}
+ \delta &=P(4)-3D-L-4\bigl(W(4,3)-L\bigr),\\
+ Z&=W(4,4)-2W(4,3)+L=2f(4,3)-f(3,3)-f(4,4),\\
+ \eta&=Z-2\delta .
+\end{align*}
+Here are strict lower endpoints, each accurate to within $10^{-6}$.
+\[
+\begin{array}{rrrrrrr}
+ D&L&F&Q(3)&\delta&Z&\eta\\ \hline
+ 1.808497&0.057543&5.100802&0.065002&0.005891&0.041169&0.029385
+\end{array}
+\]
+They follow by enclosing every $\sqrt a$ between $z/10^{14}$ and
+$(z+1)/10^{14}$ with $z=\lfloor\sqrt{10^{28}a}\rfloor$. In particular
+\begin{equation}\label{eq:ratios}
+ \sqrt3>\tfrac{19}{20}D,\qquad F-L>\tfrac{11}{4}D,\qquad
+ 2D+L<F<3D+L .
+\end{equation}
+
+\begin{lemma}\label{lem:quartic}
+Suppose a tree has $t=1$ or $t=2$, and let $a$ indicate whether two
+vertices of degree four are adjacent. Then
+\begin{equation}\label{eq:quartic}
+ J\ge (E+t)D+L+t\delta-aZ .
+\end{equation}
+Equality requires and suffices that the tree be compact and that
+every neighbor of every vertex of degree four be a branch vertex.
+\end{lemma}
+\begin{proof}
+There are exactly $t$ vertices of degree four, the other $E-2t$
+branch vertices having degree three. Each branch edge contributes
+$L$ to the sum of $W$, plus $W(4,3)-L>0$ for each end of degree
+four, plus $Z$ if both ends have degree four. There are at most
+$E-t-1$ branch edges and at most $4t$ such ends. Substitution in
+\eqref{eq:decomp} gives \eqref{eq:quartic}, with the stated equality
+conditions.
+\end{proof}
+
+Consequently the excesses in Theorem~\ref{thm:main} are $F$ for
+the cycle, zero for the path, $D+L+Q(3)$ for $n=d+2$,
+$bD+L-\eta$ for the two degree-four vertices and $bD+L$ for the
+compact subcubic trees.
+
+\section{Tree capacities and the two constructions}
+
+A tree of diameter $2R+\ee$ is centered at a vertex for $\ee=0$ and
+at an edge for $\ee=1$. This follows by taking the midpoint of a
+diametral path. Every vertex is within $d/2$ of that midpoint, since
+otherwise its distance to one of the ends would exceed $d$. In the
+odd case call both ends of the central edge level zero. Count the
+outward edges from level $j$ to level $j+1$ by $a_j$. We have
+\[
+ n=1+\ee+\sum_{j=0}^{R-1}a_j,\qquad
+ a_j\le E+2,\qquad a_j\le(\nu+t)2^j .
+\]
+The second bound counts a distinct descendant leaf per edge. For the
+third, put $z_j=\sum_{v\ {\rm at\ level}\ j}\max(0,d_v-3)$.
+Then $a_0\le\nu+z_0$, $a_j\le2a_{j-1}+z_j$ for $j\ge1$ and
+$\sum_j z_j\le t$. These bounds hold for any tree with a vertex
+or edge center of the indicated radius, including one obtained by
+deleting edges from a graph. Deletion can only decrease $E$ and $t$.
+
+A subcubic tree with $E=b$ therefore has order at most $U_b$.
+When $t=2$ and $E=b-2$, it has order at most $V_b$. Indeed, for odd
+diameter the two degree-four vertices contribute at most $2\cdot2^j$
+extra places. For even diameter at most one can lie at level zero,
+so the extra places number at most one at the first step and at most
+$2^j+2^{j-1}$ subsequently.
+
+\begin{lemma}\label{lem:build}
+For the parameters of Theorem~\ref{thm:main} with $b\ge2$ there is a
+compact subcubic tree with $b$ branch vertices. When $b\ge4$ and
+$n\le V_b$, there is also a tree as in rule 3.
+\end{lemma}
+
+\begin{proof}
+Start with the center vertex or edge. Make vertices branch vertices
+of degree three in breadth-first order until there are $b$, extending
+all remaining arms by paths to level $R$. At each level either the
+number of outward edges doubles at the next step or there are just
+enough further branch vertices to reach the final $b+2$ rays, after
+which this number stays constant. Starting at $\nu$ gives the counts
+in \eqref{eq:U}. The last branch level is $k$, the least integer
+with $\nu 2^k\ge b+2$. In particular
+\[
+ U_b-U_{b-1}=R-k,\qquad R\ge k+3.
+\]
+The latter follows from $k\le h+1$ in \eqref{eq:range} and directly
+when $b=2,3$. Keep two opposite rays at full length, meaning different
+sides of the central edge or different first edges at the central
+vertex. On the other $b$ arms we may delete up to $R-k-2$ vertices
+per arm, always leaving length at least two from its last branch.
+Since $b(R-k-2)\ge R-k-1$, this realizes every required order and
+keeps the diameter fixed.
+
+For the other construction we first bound the possible excess over
+$U_{b-1}$. Write $x=\nu 2^{h-1}$, so $x\le b$ and $h\ge1$.
+As $M_j\le\tfrac32\nu 2^j$, the gain in the first $h-1$ levels
+is at most $(x-\nu)/2$. The next gain is at most $\min(x/2,b-x)$.
+On all later levels the loss is one each. Hence
+\begin{equation}\label{eq:Vgap}
+ V_b-U_{b-1}
+ \le \min(x,b-x/2)-\nu/2-(R-h)
+ \le 2b/3-\nu/2-(R-h).
+\end{equation}
+By \eqref{eq:range}, positivity forces $b\ge12$ and the right side
+is at most $R-h-1$.
+
+For odd diameter make the central pair have degree four. For even
+diameter make the center and one of its children have degree four.
+Use degree three for the remaining $b-6$ branch vertices, again in
+breadth-first order. In the even case choose the three children of
+the second degree-four vertex first among the vertices at level
+two. Thus both degree-four vertices have all their neighbors among
+the branch vertices. The initial widths are $6$ for odd diameter
+and $4,9$ for even diameter. Thereafter doubling until the supply of
+branches runs out gives $\min(b,M_j)$ at each step, with the last
+branch level at most $h$. Extending all arms gives $V_b$. Off two
+fixed opposite rays, one arm alone can absorb the required decrease
+$V_b-n\le R-h-2$ without becoming a direct leaf.
+\end{proof}
+
+\section{Eliminating larger degree costs}
+
+For $b\ge4$ we have $n>U_{b-1}\ge U_3>2d+1$, so there is at least
+one branch vertex. By Lemma~\ref{lem:build} any contender for the
+minimum satisfies $J\le bD+L$. Define
+\[
+ u=b-E,\qquad m=u-1 .
+\]
+Lemma~\ref{lem:charge} and \eqref{eq:ratios} give
+\begin{equation}\label{eq:budget}
+ u\ge0,\qquad u\ge \tfrac{19}{20}t+\tfrac{11}{4}r,
+\end{equation}
+with the second inequality strict if $t+r>0$.
+
+\begin{lemma}\label{lem:growth}
+Let $m\ge2$ and $0\le A-\nu\le m\nu/2$. Then
+\[
+ \sum_{j<h}\min(B,A2^j)
+ \le \nu(2^h-1)+\frac m2(B-\nu).
+\]
+\end{lemma}
+\begin{proof}
+Write $y_j=\nu 2^j$. The excess in term $j$ above $y_j$ is at most
+$\min(my_j/2,B-y_j)$. This is at most
+$(m/2)(\min(B,2y_j)-y_j)$, since $m/2\ge1$. The latter differences
+telescope.
+\end{proof}
+
+Suppose $m\ge2$ and the graph admits a spanning tree with the
+center and radius used in the layer count. We have
+$t\le20(m+1)/19$. For $m=2$ integrality gives $t\le3$, and for
+$m\ge3$ the bound implies $t\le3m/2$. Thus
+Lemma~\ref{lem:growth} applies with $A=\nu+t$. The number of
+leaves of this tree is at most $E+2=B-m$, so
+\[
+ \begin{split}
+ n&\le1+\ee+\nu(2^h-1)+\tfrac m2(B-\nu)+(B-m)(R-h)\\
+  &\le U_{b-1}
+ \end{split}
+\]
+by \eqref{eq:range}. This contradicts the choice of $b$.
+
+This deals with the trees except for $u=0,1,2$. When $u=0$ the
+budget forces $t=0$ and Lemma~\ref{lem:charge} gives exactly the
+compact subcubic family at equality. If $u=1$ or $2$ and $t=0$, the
+order is at most $U_{b-1}$. At $u=1$, $t=1$ is impossible by
+\eqref{eq:quartic} and $\delta>0$. At $u=2$, $t=1$ requires one
+additional check. Here $m=1$ and the excess of the first $h$ layers
+over $\nu(2^h-1)$ is at most $2^h-1$. The loss at later layers is
+at least $R-h$.
+
+\medskip
+\noindent
+For clarity, this last comparison can be made without any rounding.
+With $x=\nu 2^{h-1}\le b$, the excess in the first $h-1$ layers is
+at most $(x-\nu)/\nu$. In layer $h-1$ it is at most
+$\min(x/\nu,B-x)$. Their sum is bounded by
+\[
+ \min\{2x/\nu,B-(1-1/\nu)x\}-1
+ \le 2B/(\nu+1)-1\le B/2 .
+\]
+Thus the excess cannot pay for $R-h$ and this case also fails.
+The only outstanding tree case is $u=t=2$. It requires $n\le V_b$,
+and Lemma~\ref{lem:quartic} gives the exact gain $\eta$ and its
+equality conditions, as realized in Lemma~\ref{lem:build}.
+
+\section{The cost of positive cycle rank}\label{sec:core}
+
+Suppose now $r\ge1$. Then $m\ge2r$. This follows by integrality
+from $u>11r/4$ when $r=1$, and directly for $r\ge2$. It remains
+to treat graphs for which a spanning tree of the required radius
+is unavailable.
+
+Let $H$ be the $2$-core, obtained by successively deleting leaves.
+It is connected and nonempty, has the same cycle rank, and distances
+inside it agree with those in $G$. Each component outside $H$ attaches
+as a tree by a single edge. For $x\in H$ collect all the attached
+trees there, including their common root $x$, and denote the resulting
+height by $a_x$, zero if there are none. Choose $o$ with
+$a=a_o=\max_x a_x$.
+
+If $a\ge d/2$, choose a deepest leaf at $o$ and mark the point at
+distance $d/2$ from that leaf towards $o$. All vertices have distance
+at most $d/2$ from the marked point, allowing half-edges. Indeed, for
+vertices outside the rooted tree at $o$ the route from the leaf
+passes through the point. For vertices inside, project onto the
+leaf-to-$o$ path. If the projection lies on the leaf side, use the
+height bound $a$ from $o$. If it lies on the $o$ side, use the
+diameter bound from the leaf. Taking shortest paths from the marked
+vertex, or taking the marked edge and a breadth-first forest rooted
+at its two ends, gives the excluded spanning tree.
+
+We may therefore take $a\le R$. Put $s=R-a$. For any vertex $x$ of
+the core, at distance $k$ from $o$, the farthest attached leaf at
+$o$ gives $k\le R+s+\ee$. This bound also holds for $a=0$ by
+diameter alone. The number of core vertices at each positive distance
+is at most $2r$. Indeed,
+$\sum_{v\in H}(\de_H v-2)=2r-2$ and all summands are nonnegative.
+In breadth-first order the first layer has $\de_H o$ vertices and
+successive increases are at most the sum of these excesses in the
+preceding layer. In particular
+\begin{equation}\label{eq:core}
+ |H|\le1+2r(R+s+\ee).
+\end{equation}
+
+\subsection{Many leaves}
+
+Assume $\ell\ge2r$. We place every root $x$ at the auxiliary level
+\[
+ i_x=\max\{s,\operatorname{dist}_H(o,x)-s-\ee\}.
+\]
+The attached height is at most $R-i_x$. This follows from $a_x\le a$
+and, for $x\ne o$, from
+$a+a_x+\operatorname{dist}_H(o,x)\le d$. Count each attached edge by
+the level $j$ of its parent, increasing levels by one towards the
+leaves. Let $p_j$ be these counts, so $p_j\le\ell$ by disjoint
+descendants and $p_j=0$ for $j<s$.
+
+A core vertex $x$ has at most $1+\max(0,d_x-3)$ outgoing tree
+edges. An off-core vertex has at most $2+\max(0,d_v-3)$ children.
+Iterating the doubling bound from each root, charging each excess
+child at its own parent's level, gives
+\[
+ p_j\le 2^j\left(\sum_{x\in H}2^{-i_x}+t\right).
+\]
+Here we used $\sum_v\max(0,d_v-3)\le t$. The core layer count gives
+\[
+ \sum_{x\in H}2^{-i_x}
+ \le 2^{-s}\bigl(1+2r(2s+\ee+1)\bigr)\le \nu r+1 .
+\]
+For the first inequality the distances $1$ through $2s+\ee$ have
+the same weight as $o$ and the remaining weights form a geometric
+series. For the second, check $s=0,1$ and then use decrease in $s$.
+
+Take $A=\nu r+1+t$. The inequality $A-\nu\le m\nu/2$ follows by
+substitution of $m\ge19t/20+11r/4-1$ and $\nu=3,4$. If $s\le h$,
+use Lemma~\ref{lem:growth} for the first $h$ terms, then the leaf
+bound and \eqref{eq:core}. This gives
+\begin{equation}\label{eq:many}
+ n\le1+2r(R+h+\ee)+\nu(2^h-1)+\tfrac m2(B-\nu)+\ell(R-h).
+\end{equation}
+If $s>h$ use $n\le1+2r(R+s+\ee)+\ell(R-s)$. Since $\ell\ge2r$,
+replacing $s$ by $h$ can only increase this last bound, so
+\eqref{eq:many} still holds.
+As $\ell=B-m-2r$ and $m\ge2r$, we conclude
+\[
+ n-U_{b-1}\le 2r(2h+\ee)-\ee+\tfrac m2(B-\nu)-m(R-h)<0
+\]
+by \eqref{eq:range}. This is impossible.
+
+\subsection{Few leaves}
+
+If $\ell<2r$, the same elementary bound increases with $s$, so
+\[
+ n\le1+2r(R+s+\ee)+\ell(R-s)\le1+4r(R+\ee).
+\]
+We used $s\le R$ and weakened $2r\ee$ to $4r\ee$ in the last step.
+Now $E\ge2r-2$ and \eqref{eq:budget} imply $r\le4(B+1)/19$.
+In particular $B-4r\ge r/2$, using $B\ge5$ and integrality for
+$r=1,2,3$ and the displayed rank bound for $r\ge4$.
+
+We verify $1+4r(R+\ee)\le U_{b-1}$. For $h\ge6$,
+$B>\nu 2^{h-1}$ implies $R\ge9h+8$ by \eqref{eq:range}. Thus
+$(B-4r)(R-h)\ge4r(h+\ee)$, as needed. For smaller $h$ the following
+table gives the minimum of
+\[
+ \ee+\nu(2^h-1)+B(R-h)-4r(R+\ee)
+\]
+over integers $B\ge5$ with $\nu 2^{h-1}<B\le\nu 2^h$, taking
+$r=\lfloor4(B+1)/19\rfloor$ and $R=3h+\lceil B/2\rceil+3$.
+These are the worst choices since the expression decreases with $r$
+and increases with $R$. Direct substitution gives
+\[
+\begin{array}{c|rrrrr}
+ h&1&2&3&4&5\\ \hline
+ \ee=0&7&5&9&49&181\\
+ \ee=1&5&1&1&51&249 .
+\end{array}
+\]
+This final contradiction excludes every positive cycle rank when
+$b\ge4$.
+
+\section{Small branch counts and sharpness}\label{sec:sharp}
+
+It remains to prove Theorem~\ref{thm:main} when $b\le3$. A path is
+forced at $n=d+1$. At $n=d+2$ any tree is obtained by attaching one
+leaf to an internal vertex of a path of length $d$. The new degree-three
+vertex has at least one direct leaf neighbor. Exactly one gives the
+minimum. For $d+3\le n\le U_1$ attach a path of length $n-d-1\le R$
+at a middle vertex to obtain a compact tree with one branch vertex.
+For $b=2,3$ use Lemma~\ref{lem:build}.
+
+For trees, smaller subcubic patterns fail by \eqref{eq:U} and the
+equality test follows from Lemma~\ref{lem:charge}. A vertex of degree
+at least four requires $E\ge2$ and $t\ge1$. If $E=2$ then $t=1$
+and \eqref{eq:quartic} strictly exceeds $3D+L$.
+If $E\ge3$ the same strict comparison follows from \eqref{eq:charge}.
+Any graph of positive cycle rank with a branch vertex costs at least
+$D+F>3D+L$. The sole remaining competitor is a cycle, possible at
+$n=2d$ or $2d+1$. Its excess $F$ loses at $2d$ and wins at $2d+1$
+by \eqref{eq:ratios}. This proves the theorem.
+
+\begin{proof}[Proof of Corollary~\ref{cor:asym}]
+Choose $4c<\gamma<2$ and put $b_0=\lceil\gamma R\rceil$.
+Then $U_{b_0}\ge(b_0+2)(R-O(\log R))>cd^2$ eventually. Thus
+$b\le b_0$, the condition \eqref{eq:range} holds when needed, and
+if $c<3/8$ we may choose $\gamma<3/2$. In the latter case
+\eqref{eq:Vgap} rules out the degree-four family.
+
+For sharpness let $h$ grow, put $x=4\cdot2^{h-1}$ and take
+\[
+ \ee=1,\qquad b=3x/2,\qquad R=x+h-3,\qquad n=U_{b-1}+1 .
+\]
+These parameters have exactly the indicated $h$ and satisfy
+\eqref{eq:range} for all sufficiently large $h$. Since $M_j=6\cdot2^j$
+in this parity, the gain up to level $h-1$ inclusive is $x-2$ and
+the subsequent loss is $R-h=x-3$. Thus
+\[
+ n=V_b=\tfrac32x(x-1)-4,\qquad d=2x+2h-5 .
+\]
+In particular $n/d^2$ tends to $3/8$ from below. Theorem~\ref{thm:main}
+forces the two degree-four vertices, as claimed.
+\end{proof}
+
+\clearpage
+\section{Checks and scope}
+
+The accompanying \texttt{bounds.py} certifies the radical bounds
+using integer square roots, checks the small table, and tests the
+capacity comparison through $b=10000$. The program \texttt{witness.py}
+builds adjacency lists and checks order, degree counts, diameter and
+the edge sum directly. Its 8,039 construction tests include the
+transition examples and all parameters of the theorem for
+$4\le R\le25$. At $(11179,176)$ the improving tree has one edge
+of type $(4,4)$, six of type $(3,4)$ and $121$ of type $(3,3)$.
+These computations check examples and constants. The argument
+excluding all competitors is the written proof.
+
+This draft proposes the degree charge, the comparison of the two
+capacities and the reduction via the $2$-core. Related results for
+fixed-diameter unicyclic graphs include K{\i}z{\i}l{\i}rmak
+\cite{Kiz}. The range beyond \eqref{eq:range} may permit further
+changes of degree pattern. The claims remain candidates pending
+independent review, and priority is uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 17:26 UTC (09:26 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/euler-minimum}{\texttt{problems/graph-hunt-2/euler-minimum}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{survey}
+A. Ali, I. Gutman, T. R\'eti, A. M. Albalahi and A. E. Hamza,
+\href{https://doi.org/10.47443/dml.2026.056}{Survey on extremal
+results and bounds for elliptic Sombor and Euler--Sombor indices},
+\emph{Discrete Math. Lett.} \textbf{17} (2026), 101--112.
+\bibitem{All}
+J. Allikvere,
+\href{https://doi.org/10.46793/match.97-3.28526}{Minimal trees for
+the Euler Sombor index revisited, a correction and the first thirteen
+minima}, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{97}
+(2026), 1281--1293.
+\bibitem{FH}
+X. Feng and Z. Huang,
+\href{https://doi.org/10.1016/j.dam.2025.06.005}{Extremal numbers
+of leaves for trees with fixed diameter and maximum degree},
+\emph{Discrete Appl. Math.} \textbf{375} (2025), 290--293.
+\bibitem{KD}
+B. Khanra and S. Das,
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match94/n2/match94n2_525-548.pdf}{Euler
+Sombor index of trees, unicyclic and chemical graphs},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{94} (2025), 525--548.
+\bibitem{Kiz}
+G. \"O. K{\i}z{\i}l{\i}rmak,
+\href{https://doi.org/10.46793/match.94-3.09025}{Extremal Euler
+Sombor index of unicyclic graphs with fixed diameter},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{94} (2025),
+725--738.
+\bibitem{ranks}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/graph-hunt-2/euler-ranks/main.tex}{Ranked
+Euler--Sombor values at fixed diameter}, companion preprint,
+December 2026, \S3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,556 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Nearest threshold graphs for degrees, Laplacian spectra and transmissions},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Nearest threshold graphs}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\dd}{\delta}
+\newcommand{\spec}{\mathrm{spec}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Nearest threshold graphs for degrees,\\[3pt] Laplacian spectra and transmissions\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+For each of three ordered graph vectors we give a nearest threshold
+graph by one rule on pairs of positions. Every Euclidean minimizer
+also minimizes every sum of a common even convex loss over coordinates. For strictly convex
+losses the minimizing sets agree, including ties. The projection takes
+linear arithmetic time from the sorted vector. Two examples show that
+degree and Laplacian distances can each distinguish graphs that the
+other fails to separate. For transmissions, every graph of girth at
+least seven has the star as its unique nearest connected threshold
+graph in Euclidean distance. This girth condition is sharp. The path
+uniquely maximizes the transmission distance among connected graphs
+of each order at least four, simultaneously for all $p$-norms with $1\le p<\infty$.
+\end{abstract}
+
+\section{Three versions of the projection problem}
+
+All graphs are finite and simple. A threshold graph starts with one
+vertex and adds vertices one at a time, each adjacent either to none
+or to all of the earlier vertices. Write $\mathcal H_n$ for the
+threshold graphs of order $n$. For a graph $G$ write $d(G)$ for its
+decreasing degree list and $\lambda(G)$ for the decreasing list of
+eigenvalues of its Laplacian $L=D-A$, including all zeros.
+For a connected graph use the increasing list $s(G)$ of transmissions
+\[
+ s_G(v)=\sum_{u\in V(G)}\operatorname{dist}_G(u,v).
+\]
+Increasing and decreasing allow ties. The three distances examined
+here are
+\begin{align*}
+ \dd_p(G)&=\min_{H\in\mathcal H_n}\|d(G)-d(H)\|_p,\\
+ \dd_{\spec,p}(G)&=\min_{H\in\mathcal H_n}\|\lambda(G)-\lambda(H)\|_p,\\
+ \dd_{\tr,p}(G)&=\min_{\substack{H\in\mathcal H_n\\H\ {\rm connected}}}
+                    \|s(G)-s(H)\|_p .
+\end{align*}
+King \cite[Definition 1 and \S6.3]{King} introduced the first with
+$p=2$ and proposed the other two directions. We require the comparison
+graph to be connected in the last problem so its transmissions are
+finite. Hammer, Ibaraki and Simeone \cite{HIS} studied half the
+degree distance at $p=1$.
+
+The companion paper \cite{trees} finds the exact tree maximum of
+$\dd_2$ and shows that paths lose at all orders from 34 onward.
+The behavior of $\dd_{\tr,p}$ is different. The path is always
+a maximizer. We first find the minimizers inside each definition.
+
+\section{A common rule for convex losses}
+
+Index the vertices $1,\ldots,n$ in decreasing order of the target
+threshold degrees. The edge sets of threshold graphs in this order
+are precisely the order ideals of the pairs $i<j$ under coordinatewise
+order \cite[Theorem~2.1]{BSS}. In particular, a vertex sees an initial
+segment of the list with itself omitted. A nonempty last neighborhood
+forces the first vertex to be universal, and otherwise the last vertex
+is isolated. These observations also give the recursive construction
+from an ideal. Connected threshold graphs are exactly the ideals with
+the entire first row of pairs.
+
+For each problem take the following decreasing vector $x$ and score
+$z_{ij}$, where $i<j$.
+\[
+\begin{array}{l|c|c}
+ & x & z_{ij}\\ \hline
+ \text{degrees}& d(G) & x_i+x_j-i-j+2\\
+ \text{Laplacian}&\lambda(G)&x_i+x_{j-1}-i-j+1\\
+ \text{transmissions}&2(n-1)\one-s(G)&x_i+x_j-i-j+2
+\end{array}
+\]
+Only in the transmission row are the pairs $(1,j)$ mandatory. All
+other pairs are called optional. Let $u_+=\max(0,u)$.
+
+\begin{theorem}\label{th:proj}
+In each row the following graphs are precisely the Euclidean
+minimizers. Include the mandatory pairs. Among optional pairs include
+every positive score, omit every negative score, and decide each
+zero score independently. The minimum squared distance is
+\begin{equation}\label{eq:distance}
+ \sum_{i=1}^n x_i^2
+ -2\sum_{\rm mandatory} z_{ij}
+ -2\sum_{\rm optional}(z_{ij})_+.
+\end{equation}
+The rule also minimizes $\sum_i\varphi(e_i)$ for every even convex
+function $\varphi:\R\to\R$, where $e_i$ are the coordinate errors in
+the corresponding problem. If $\varphi$ is strictly convex these are
+again all minimizers. The assertions hold for arbitrary decreasing real
+inputs to the degree and Laplacian projections.
+\end{theorem}
+
+\begin{proof}
+Set $\Delta(t)=\varphi(t)-\varphi(t-1)$. This is nondecreasing,
+strictly so under strict convexity, and satisfies
+$\Delta(1-t)=-\Delta(t)$. Consequently
+\[
+ \Delta(a)+\Delta(b)=\Delta(a)-\Delta(1-b)
+\]
+is nonpositive for $a+b\le1$ and nonnegative for $a+b\ge1$,
+with strict signs away from equality for strictly convex losses.
+
+For degrees, edge $i<j$ represents neighbor $j-1$ of vertex $i$ and
+neighbor $i$ of vertex $j$ in the ordered neighborhoods. Starting
+at zero degrees, telescope the coordinate costs through these ranks.
+The two increments for the edge are $\Delta(j-1-x_i)$ and
+$\Delta(i-x_j)$. Their arguments sum to $1-z_{ij}$. With the square
+loss the combined change is exactly $-2z_{ij}$.
+
+For transmissions the last added universal vertex of a connected
+threshold graph gives distances at most two. Hence
+$s_i(H)=2(n-1)-d_i(H)$. This explains the transformation to $x$ and
+the mandatory first row. Evenness removes the change of sign.
+
+For spectra we use the theorem of Merris \cite{Merris}, also treated
+by Hammer and Kelmans \cite{HK}. The decreasing Laplacian spectrum
+of a threshold graph is its conjugate degree list, with zeros appended.
+Coordinate $k$ counts vertices of degree at least $k$. Each edge
+$i<j$ therefore contributes one unit to coordinates $i$ and $j-1$,
+counting twice when these coincide. To see exactly which increments
+occur, list the pairs contributing at position $k$ in the order
+\[
+ (1,k+1),\ldots,(k-1,k+1),\
+ (k,k+1),(k,k+1),\
+ (k,k+2),\ldots,(k,n).
+\]
+An ideal selects a prefix and takes both copies of the repeated pair
+or neither. Thus $i<j$ contributes the increments
+$\Delta(j-x_i)$ and $\Delta(i-x_{j-1})$. For $j=i+1$ these are
+the successive ranks $i+1,i$ at the same coordinate. Again the
+sum of the arguments is $1-z_{ij}$.
+
+In all three rows the scores strictly decrease on comparable pairs.
+The choices of the theorem therefore form ideals and minimize the
+individual optional costs simultaneously. Strict signs give necessity.
+The quadratic formula follows by adding the increments to the
+cost at the zero vector.
+\end{proof}
+
+For the spectral row in particular the formula simplifies to
+\begin{equation}\label{eq:lap}
+ \dd_{\spec,2}(G)^2=\sum_i\lambda_i^2-
+ 2\sum_{1\le i\le k\le n-1}(\lambda_i-i+\lambda_k-k)_+ .
+\end{equation}
+All three rules need only $O(n)$ arithmetic operations and comparisons
+on the given sorted vectors. In each successive row the last positive
+column moves weakly to the left. Prefix sums evaluate the selected
+total, and each row has at most one tied column. Storing the last
+positive column and any tie gives a compressed description, even when
+there are exponentially many minimizers. Recovering a degree list
+takes linear time by adding row lengths and accumulating column counts
+with range increments. Computing input eigenvalues or graph distances
+is separate from the projection.
+
+\begin{corollary}\label{cor:weak}
+Write $u\preceq_w v$ for nonnegative vectors when the sum of the
+$k$ largest coordinates of $u$ is at most that for $v$ for every $k$.
+In each problem the absolute error vector of any Euclidean minimizer
+is weakly majorized by the absolute errors of every competitor.
+In particular all Euclidean minimizers have the same multiset of
+absolute errors.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:proj} to $\varphi(z)=(|z|-t)_+$ for every
+$t\ge0$. For nonnegative $u$ the sum of its $k$ largest coordinates
+is $\min_{t\ge0}\{kt+\sum_i(u_i-t)_+\}$, as seen by taking $t$ equal
+to the $k$-th largest coordinate.
+\end{proof}
+
+\section{The two distances contain different information}
+
+King \cite[\S6.3]{King} suggests that using the Laplacian spectrum
+would capture strictly more information than using the degree sequence.
+The corresponding distances can each distinguish graphs that the
+other distance identifies. We give connected examples in both directions.
+
+The triangular prism and $K_{3,3}$ both have constant degree three.
+Their Laplacian spectra are respectively
+\[
+ (5,5,3,3,2,0),\qquad(6,3,3,3,3,0).
+\]
+These follow by diagonalizing the two triangles with a matching between
+them, and the two independent sets with all cross edges. Substitution in
+\eqref{eq:lap} gives squared distances $4$ and $10$.
+
+Conversely, on $\{0,\ldots,6\}$ take the following edge lists, writing
+$ij$ for the edge between $i$ and $j$.
+\[
+ \begin{array}{c|l|c}
+  & \text{edges}&\text{degrees}\\ \hline
+  A&02,03,05,12,13,14,16,26,36,46&(4,4,3,3,3,2,1)\\
+  B&01,04,05,12,13,23,06,16,46,56&(4,4,4,2,2,2,2)
+ \end{array}
+\]
+In each case expansion of $\det(XI-L)$ gives
+\[
+ X^7-20X^6+158X^5-624X^4+1277X^3-1244X^2+420X .
+\]
+The spectral distances thus agree. The degree row of
+\eqref{eq:distance} gives $\dd_2(A)^2=4$ and $\dd_2(B)^2=8$.
+The examples concern the information retained by the two distances.
+Laplacian cospectrality with differing degrees is itself a familiar
+phenomenon.
+
+\section{When the star is nearest in transmission}
+
+Let $s_1\le\cdots\le s_n$ denote the transmissions of a connected graph.
+For $n\ge3$ the greatest optional score is at $(2,3)$ and equals
+$4n-7-s_2-s_3$. Thus the star is a nearest connected threshold graph
+precisely when $s_2+s_3\ge4n-7$. Strict inequality characterizes
+uniqueness for every strictly convex loss.
+
+\begin{theorem}\label{th:girth}
+If $G$ has no cycle of length less than seven, then
+$s_2+s_3\ge4n-6$. The star is therefore the unique Euclidean minimizer
+up to isomorphism. There are infinitely many connected graphs of girth
+six for which the star fails to be a minimizer.
+\end{theorem}
+\begin{proof}
+Of the three vertices of smallest transmission choose two nonadjacent
+vertices $u,v$. If their distance is at least four, each vertex
+contributes at least four to $s_G(u)+s_G(v)$. If it is three, the
+geodesic is unique, and only its four vertices can contribute three.
+If it is two, the unique shortest path has three vertices contributing
+two. No vertex can contribute three, since a walk of length three
+between the endpoints, together with their path of length two, gives
+an odd closed walk of length five. Hence
+$s_2+s_3\ge s_G(u)+s_G(v)\ge4n-6$.
+
+For the examples use three hubs $x,y,z$. A piece centered towards $x$
+has three new vertices $u,v,w$ and edges
+\[
+ xu,\quad uv,\quad uw,\quad vy,\quad wz .
+\]
+For each choice of the distinguished hub use $k\ge4$ disjoint copies
+outside the hubs. Between any two hubs, a route through one piece has
+length at least three. A cycle must visit at least two hubs and uses
+at least two such routes. Two length-three routes between the same
+hubs attain six. At $x$ the other hubs contribute six to transmission.
+The distances to the three new vertices sum to five in a piece
+distinguished at $x$ and six in either other kind of piece. Hence all
+three hub transmissions are $17k+6$. With $n=9k+3$ this gives
+$s_2+s_3\le34k+12<4n-7$.
+\end{proof}
+
+\begin{corollary}\label{cor:second}
+Among nonstar trees of order $n\ge4$ the minimum squared transmission
+distance is $n^2-5n+8$. It is attained uniquely by subdividing a
+single edge of the star on $n-1$ vertices once.
+\end{corollary}
+\begin{proof}
+Choose a vertex $v$ with minimum transmission. Put $H=s_1-(n-1)$,
+the sum over all other vertices of their distances from $v$ minus
+one apiece. Theorem~\ref{th:girth} gives
+\begin{equation}\label{eq:star}
+ \dd_{\tr,2}(T)^2=H^2+\sum_{i=2}^n(s_i-2n+3)^2.
+\end{equation}
+The case $H=0$ is the star. At $H=1$ just one vertex is at distance
+two and all others are neighbors of $v$. Direct substitution gives
+$n^2-5n+8$, with the stated shape. At $n=4$ the path is the only
+nonstar tree, so take $n\ge5$ and $H\ge2$.
+
+Moving from a vertex to a child with subtree size $a$ increases the
+transmission by $n-2a$, by separating the two sides of the edge.
+In particular $v$ cannot be a leaf. For any leaf, subtracting
+$2n-3$ from its transmission gives its parent's transmission minus
+$n-1$, which is at least $H$. There are at least $n-1-H$ leaves,
+since each nonroot nonleaf has a distinct child at depth at least two.
+Choose a leaf at depth at least two. The first subtree on its path
+has size $a\le H+1$. Along that path transmissions are nondecreasing,
+since the first increment is nonnegative and later subtrees only shrink.
+This leaf's error is at least $H+n-2a\ge n-2-H$.
+
+If $H\ge n-2$ the first term alone gives at least $(n-2)^2$.
+Otherwise the center, that leaf and the other leaves give
+\[
+ \dd_{\tr,2}(T)^2\ge(n-1-H)H^2+(n-2-H)^2
+ =(n-2)^2+H(H-2)(n-H-2)\ge(n-2)^2.
+\]
+This strictly exceeds $n^2-5n+8$ for $n\ge5$.
+\end{proof}
+
+\section{The path is the unique transmission maximizer}
+
+For each $G$ let $e(G)$ be the absolute transmission errors at any
+Euclidean minimizer. Their decreasing rearrangement is well defined
+by Corollary~\ref{cor:weak}.
+
+\begin{theorem}\label{th:path}
+For every connected graph $G$ of order $n\ge4$,
+\[
+ e(G)\preceq_w e(P_n).
+\]
+The sum of the coordinates is strictly smaller unless $G$ is a path.
+Consequently the unique maximizer of $\dd_{\tr,p}$ for every
+$1\le p<\infty$ is $P_n$.
+\end{theorem}
+
+We give two elementary distance comparisons for use in the proof.
+Write $p_1\le\cdots\le p_n$ for the path transmissions. They are
+the increasing rearrangement of
+\[
+ \frac{i(i+1)}2+\frac{(n-1-i)(n-i)}2,\qquad 0\le i<n .
+\]
+
+\begin{lemma}\label{lem:path}
+For a connected graph with increasing transmissions $s_i$,
+\[
+ s_1\le p_1=\lfloor n^2/4\rfloor,\qquad
+ \sum_{i=n-k+1}^n s_i\le\sum_{i=n-k+1}^n p_i
+ \qquad (1\le k\le n).
+\]
+At $k=n$ equality requires a path.
+\end{lemma}
+
+\begin{proof}
+Passing to a spanning tree can only increase distances and strictly
+increases their total if an edge is deleted. In a tree take a vertex
+of minimum transmission. By the edge increment used above, each branch
+at it has size $a_i\le n/2$. A branch of size $a_i$ contributes at
+most $a_i(a_i+1)/2$, since the $j$-th smallest distance in it is at
+most $j$. Given $\sum_i a_i=n-1$, the sum of these bounds is greatest
+when one branch has size $\lfloor n/2\rfloor$ and the remaining mass
+forms one branch. Indeed moving a unit from a smaller branch to a
+larger one increases the sum until the larger reaches the cap. This
+gives the first assertion.
+
+For the second, put weight one on $k$ vertices with largest transmission,
+zero on the others. The desired sum is
+\[
+ \sum_{\{u,v\}}(w_u+w_v)\operatorname{dist}(u,v).
+\]
+In a tree with a vertex $v$ of degree at least three, detach a branch
+there and choose a path between leaves in two other branches at $v$.
+Reattach the detached branch at a vertex of this path by its old edge
+with the endpoint $v$ changed. The weighted sum as a function of the
+new attachment position is convex along the path. Each varying term
+is a nonnegative multiple of a constant plus the absolute distance to
+the projection of the outside vertex onto the path. Hence some endpoint
+does at least as well. If all weights are one, the terms involving
+$v$ and a vertex of the detached branch have a strict bend at $v$,
+so some endpoint gives strict increase. The move removes one leaf and
+creates none. Iterating ends at a path, on which the $k$ chosen vertices
+have sum at most that of the $k$ largest transmissions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:path} for $n\ge10$]
+By Corollary~\ref{cor:weak} it suffices to use the star as a comparison
+for $G$. The star is optimal for $P_n$ by Theorem~\ref{th:girth}.
+Write
+\[
+ A=2n-3,\qquad B=n-2,\qquad
+ x_i=s_i-A,\qquad y_i=p_i-A.
+\]
+We have $x_i\ge-B$ and $y_i\ge B$, the latter by
+$\lfloor n^2/4\rfloor\ge3n-5$.
+For $t\ge B$ the comparison of the $k$ largest transmissions, including
+the empty sum, yields
+\begin{equation}\label{eq:hinge}
+ \sum_i(|x_i|-t)_+=\sum_i(x_i-t)_+
+ \le\sum_i(y_i-t)_+ .
+\end{equation}
+Indeed the positive-part sum is the largest over $k$ of the sum of
+the $k$ largest entries minus $kt$. For $0\le t<B$ we have
+\[
+ \sum_i(|x_i|-t)_+
+ \le n(B-t)+\sum_i(|x_i|-B)_+
+ \le n(B-t)+\sum_i(y_i-B)_+=\sum_i(y_i-t)_+ .
+\]
+At $t=0$ the comparison is strict for a nonpath. If a universal
+vertex exists then $|x_i|\le B$ everywhere and $\sum_i y_i>nB$.
+Otherwise $x_i>-B$ for all $i$, giving strictness in the first
+inequality whenever some $x_i<B$. If every $x_i\ge B$, use the
+strict total comparison in Lemma~\ref{lem:path}.
+
+For the star we must replace the first $x_1$ by $x_1+B$ and
+$y_1$ by $y_1+B$. The function
+\[
+ z\longmapsto (|z+B|-t)_+-(|z|-t)_+
+\]
+is nondecreasing by convexity of $(|z|-t)_+$. Since $x_1\le y_1$,
+the correction preserves all inequalities including strictness
+at zero. This proves weak majorization by the argument of
+Corollary~\ref{cor:weak}. For $p>1$ use
+\[
+ u^p=p(p-1)\int_0^\infty (u-t)_+\,t^{p-2}\,dt\qquad (u\ge0).
+\]
+The strict inequality at zero persists on a short interval by
+continuity. For $p=1$ the total comparison itself suffices.
+\end{proof}
+
+\clearpage
+\subsection{The remaining six orders}
+
+For $4\le n\le6$ enumerate all subsets of the $\binom n2$ possible
+edges and retain the connected graphs. For each, compute the
+transmissions by breadth-first search. Enumerate the $2^{n-2}$
+connected threshold targets by all binary creation words ending in
+a universal addition, and select one at minimum squared distance.
+Compare the sums of the largest $k$ absolute errors to those of the
+path. A connected graph with exactly two degrees one and all other
+degrees two is a path, so the nonpath test is exact.
+
+For $7\le n\le9$ we can use much smaller lists. A graph with a
+universal vertex has errors relative to the star bounded by
+$(0,B,\ldots,B)$. Use the actual errors relative to the star for
+a cycle. Any other nonpath graph without a universal vertex has
+a vertex of degree at least three, so it has a nonpath spanning tree
+$T$ by extending the edges incident to that vertex. The tree has
+no universal vertex. Its ordered transmissions $u_i$ satisfy
+$n\le s_i\le u_i$ because passing to a spanning tree does not
+decrease any distance. Thus the errors relative to the star are
+bounded coordinatewise by
+\[
+ u_1-n+1,\ \max(n-3,u_2-A),\ \ldots,\ \max(n-3,u_n-A).
+\]
+List the required trees by enumerating rooted trees recursively as
+multisets of smaller rooted trees whose sizes sum to $n-1$.
+Every unrooted tree occurs since it may be rooted arbitrarily.
+This covers all remaining possibilities.
+
+The table records, at each $k$ in order, the path partial sum minus
+the greatest comparison sum for nonpaths. The counts for orders
+four through six include all connected labeled graphs. For the last
+three orders they count the retained rooted trees, in addition to
+which the universal and cycle bounds are used.
+\[
+\begin{array}{r|r|l}
+ n&\text{count}&\text{gaps for }k=1,\ldots,n\\ \hline
+ 4&38&0,0,1,2\\
+ 5&728&1,3,4,3,2\\
+ 6&26704&1,4,5,4,5,4\\
+ 7&42&1,5,5,5,6,4,2\\
+ 8&109&1,6,5,6,7,7,7,5\\
+ 9&279&1,7,6,7,8,9,10,10,10
+\end{array}
+\]
+These integer computations, reproduced by \texttt{norms.py}, show
+weak majorization and strict inequality of the totals. The integral
+argument above then proves the remaining cases of Theorem~\ref{th:path}.
+\hfill$\square$
+
+\clearpage
+\section{Verification and scope}
+
+The table in the preceding subsection is the only finite enumeration
+needed in the proof of the extremal theorem. For additional checks
+\texttt{transmission.py} tests the girth-six examples, the two tree
+extrema through order fourteen and the exact distance on all connected
+labeled graphs through order six. The program \texttt{laplacian.py}
+uses integer traces of powers to compute the characteristic polynomials
+of the witnesses in Section~3. It compares \eqref{eq:lap} with direct
+enumeration on integer lists through order eight. The program
+\texttt{projections.py} tests all ties and the partial sums in
+Corollary~\ref{cor:weak} on half-integer inputs. In this test $2x_i$ ranges from $-1$ to
+$2n$ for all decreasing lists of orders two through six. Each of the
+three comparison problems was checked on $32\,356$ lists. For each
+list, direct enumeration compared all minimizers and their ordered
+absolute errors to the prediction. The spectral test allows arbitrary
+inputs, including lists which cannot occur as graph spectra.
+
+The spectral and transmission questions come from King. We use the
+order-ideal characterization, the conjugate-spectrum theorem and the
+degree calculation cited above. The common loss rule, spectral increments,
+girth comparison and transmission extrema are proposed here. These are
+candidate results pending independent review. Historical priority
+is uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 17:52 UTC (09:52 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/threshold-spectrum}{\texttt{problems/graph-hunt-2/threshold-spectrum}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{BSS}
+A. Bhattacharya, S. Sivasubramanian and M. K. Srinivasan,
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1r46}
+{The polytope of degree partitions}, \emph{Electron. J. Combin.}
+\textbf{13} (2006), R46.
+\bibitem{HIS}
+P. L. Hammer, T. Ibaraki and B. Simeone,
+\href{https://doi.org/10.1137/0602006}{Threshold sequences},
+\emph{SIAM J. Algebraic Discrete Methods} \textbf{2} (1981), 39--49.
+\bibitem{HK}
+P. L. Hammer and A. K. Kelmans,
+\href{https://www.sciencedirect.com/science/article/pii/0166218X9400049J}
+{Laplacian spectra and spanning trees of threshold graphs},
+\emph{Discrete Appl. Math.} \textbf{65} (1996), 255--273.
+\bibitem{King}
+P. M. King,
+\href{https://doi.org/10.46793/match.98-1.24526}{A geometric
+topological index via threshold partitions},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{98} (2027),
+149--175. See pp.~172--173.
+\bibitem{Merris}
+R. Merris,
+\href{https://doi.org/10.1016/0024-3795(94)90361-1}
+{Degree maximal graphs are Laplacian integral},
+\emph{Linear Algebra Appl.} \textbf{199} (1994), 381--389.
+\bibitem{trees}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/graph-hunt-2/threshold-distance/main.tex}
+{The largest Euclidean threshold distance of a tree},
+preprint, December 2026, \S2.
+\end{thebibliography}
+\end{document}

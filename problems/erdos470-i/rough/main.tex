@@ -1,0 +1,653 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={An exponential bound on the excess of rough weird numbers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Excess of rough weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\I}{I}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries An exponential bound on the excess\\[3pt]of rough weird numbers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+Let $p$ be the least prime factor of a weird number $n$. We give
+a candidate proof that, for every fixed $\eta>0$ and all sufficiently
+large $p$,
+\[
+       0<\frac{\sigma(n)}n-2<\exp\bigl(-(1-\eta)p^2\bigr).
+\]
+An elementary comparison pushes the reciprocal mass of the divisors
+of a rough number out at least as far as that of a product of
+consecutive primes. This rules out shortfalls in the sum of smaller
+divisors over an exponentially long range. We combine the comparison
+with a construction of consecutive sums on a Cartesian product of
+primes and a reduction that removes very large primes at small cost.
+A uniform version allows a prescribed part supported on small
+primes, and all exponents are unrestricted. We leave open whether
+any odd weird number exists.
+\end{abstract}
+
+\section{Statement and scope}
+
+Write $I(n)=\sigma(n)/n=\sum_{d\mid n}1/d$ and let $\SSS(n)$ be the
+set of sums of distinct proper positive divisors of $n$, including the
+empty sum. A number is \emph{semiperfect} if $n\in\SSS(n)$, and
+\emph{weird} if $I(n)>2$ and $n\notin\SSS(n)$. Every multiple of a
+semiperfect number is semiperfect, by scaling its representation.
+A positive integer is $P$-rough here if all its prime factors are
+at least $P$.
+
+\begin{theorem}\label{main}
+Let $0<\eta<1$ be fixed. For all sufficiently large $P$, every
+$P$-rough integer $n$ with
+\[
+             I(n)\ge 2+\exp\bigl(-(1-\eta)P^2\bigr)
+\]
+is semiperfect.
+\end{theorem}
+
+Benkoski and Erd\H{o}s asked about odd weird numbers
+\cite{BE,EP}. Larsen \cite[Theorem~1]{L} showed that for any
+fixed positive $\epsilon$, the condition $I(n)>2+\epsilon$ suffices
+if the least prime factor is large enough in terms of $\epsilon$.
+Hisamoto \cite{H} also studied general bounds. Theorem~\ref{main}
+gives a rate. Equivalently, for $\epsilon\downarrow0$, the roughness
+threshold in Larsen's theorem can be taken at most
+$(1+o(1))\sqrt{\log(1/\epsilon)}$.
+
+Here is a version allowing the small factors to vary. The
+\emph{part below $P$} of $n$ is the product of its full prime powers
+on primes $<P$.
+
+\begin{theorem}\label{base}
+Fix $c>0$ and $0<\eta<1$. For sufficiently large $P$, let $b$ be
+the part below $P$ of a weird number $n$. If
+\[
+             \lambda=\frac{2}{I(b)}\ge 1+\frac{c}{\log P},
+\]
+then
+\[
+            0<I(n)-2<\exp\bigl(-(1-\eta)(P^\lambda-P)\bigr).
+\]
+\end{theorem}
+
+For example, with $b=315$ the scale is $P^{105/104}-P$.
+For $b=1155$ it is $P^{385/384}-P$. These statements require
+every remaining prime to be at least $P$. Theorem~\ref{main}
+follows by taking $b=1$ and applying Theorem~\ref{base} with
+$\eta/2$.
+
+Our proof also gives a statement about the sums themselves. All
+intervals of sums in this paper refer to their integer points.
+
+\begin{theorem}\label{smooth}
+Fix $0<\eta<1$ and take $P$ sufficiently large. Suppose
+\[
+  I(n)\ge2-\frac1{\log^2 P},\qquad
+  P\le p\le\exp\bigl((1-\eta)P^2\bigr)\quad(p\mid n,\ p\text{ prime}).
+\]
+Then for some integer $0\le h\le n\exp(-(1-\eta)P^2)$,
+\[
+               [h,\sigma(n)-n-h]\subseteq\SSS(n).
+\]
+\end{theorem}
+
+The coefficient $1$ in the exponential scale for
+Theorem~\ref{smooth} cannot be increased. Take the product of primes
+starting at $P$ and ending at the first prime giving index at least
+two. Its logarithm is $(1+o(1))P^2$, as follows from the estimates
+below. Its subset sums miss $2$, and the upper endpoint is at least
+$n-h$. This observation concerns coverage of the full interval.
+We have no lower bound of this kind for the excess of weird numbers.
+
+\paragraph{Relation to earlier methods.}
+The cut at the first divisor too large to extend an interval, the
+use of random paths, and a descent through the largest primes
+are inspired by the arguments of grp06 \cite{G}. We give the
+details needed here, including a different Cartesian product
+construction in Section~\ref{block}. The key additions are a
+comparison for \emph{every} reciprocal tail, its application up
+to the scale $\exp((1-o(1))P^2)$, and a way to restore all the
+sparse prime ranges below that scale. In particular, a loss of
+order $1/P$ in the final index would be much too expensive.
+Throughout the proof, $p$ and $q$ used as prime variables range
+over primes, and logarithms without a subscript are natural.
+
+\section{A comparison of all reciprocal tails}
+
+For $s\ge1$ define
+\[
+       T_m(s)=\sum_{\substack{d\mid m\\d>s}}\frac1d .
+\]
+The strict inequality is useful. For $w\mid m$, the sum of all
+divisors of $m$ strictly below $w$ equals $mT_m(m/w)$.
+
+\begin{lemma}[Compression]\label{compress}
+Let $B$ be the product of all primes in $[P,R]$ and $m$ be
+$P$-rough. If
+\[
+              \sum_{p\mid m}\frac1p \ \ge\
+              \sum_{P\le p\le R}\frac1p,
+\]
+then $T_m(s)\ge T_B(s)$ for every $s\ge1$. Moreover $m\ge B$.
+\end{lemma}
+
+\begin{proof}
+Remove the common primes from the two lists. Denote the primes
+missing from $m$ by $a_1,\ldots,a_r$, and the primes in $m$ above
+$R$ by $b_1,\ldots,b_t$. Their reciprocal sums still satisfy the
+comparison. If $r=0$ the result is immediate. Otherwise $t\ge r$,
+since $b_j>a_i$ for all $i,j$, giving the size claim.
+
+For each $1\le k\le r$ we have
+\begin{equation}
+ e_k(1/b_1,\ldots,1/b_t)\ \ge\ e_k(1/a_1,\ldots,1/a_r),
+ \label{ek}
+\end{equation}
+where $e_k$ is the $k$th elementary symmetric sum. Indeed, scale
+the first vector down to the total of the second and pad the
+second by zeros. Every entry of the scaled vector is at most the
+smallest positive entry of the padded one. Starting with the
+scaled vector, increase the first $r$ coordinates to the specified
+positive entries, drawing mass only from the other coordinates.
+At each transfer the receiving coordinate should be at least as
+large as the donor. This holds on sorting the scaled vector in
+decreasing order before starting. The transfers preserve the sum
+of the two affected entries and decrease their product, so cannot
+increase $e_k$ by expansion in those entries. This proves
+\eqref{ek}.
+
+Fix any product $c$ of common primes, including $c=1$. If any
+product of $c$ and $k$ missing primes exceeds $s$, then \emph{every}
+product of $c$ and $k$ of the $b_j$ exceeds $s$. Inequality~\eqref{ek}
+therefore pays for all terms of this type. Terms with $k=0$ agree,
+and the remaining squarefree products and higher powers in $m$ only
+increase its tail.
+\end{proof}
+
+For the rest of the proof take $c>0$ fixed and
+\[
+   1+c/\log P\le\lambda\le2,\qquad
+   0<\beta<1/8,
+\]
+\[
+   V=P^\lambda-P,\qquad R=P+(1-\beta)V,\qquad
+   Z=\exp((1-2\beta)V).
+\]
+Here $\beta$ is fixed, whereas $\lambda$ may depend on $P$.
+All constants may depend on $c,\beta$ and on the fixed constant in
+any hypothesis of the form $I(m)\ge\lambda-O(1/\log^2 P)$.
+
+\begin{lemma}\label{tail}
+Uniformly for $P$-rough $m$ with $I(m)\ge\lambda-O(1/\log^2 P)$,
+for sufficiently large $P$ we have
+\[
+ m\ge Z,\qquad sT_m(s)>2\qquad (P\le s\le Z).
+\]
+\end{lemma}
+
+\begin{proof}
+Take $B$ as in Lemma~\ref{compress}. We have $V\gg P$ and
+$R/P^\lambda=1-\beta(1-P^{1-\lambda})\le1-\beta(1-e^{-c})<1$.
+The prime number theorem and the prime reciprocal estimate
+\cite[Theorems~5.2 and 6.10]{D} give
+\begin{align}
+ \log B&=R-P+o(R),\quad K:=\#\{P\le p\le R\}\gg R/\log R,
+ \label{pnt}\\
+ \sum_{P\le p\le R}\frac1p
+ &=\log\frac{\log R}{\log P}+O(1/\log^2P)
+   =\log\lambda+\frac{\log(R/P^\lambda)}{\lambda\log P}
+               +O(1/\log^2 P).\label{mass}
+\end{align}
+By the Euler factors,
+$\log I(m)\le\sum_{p\mid m}1/p+O(1/P)$, since
+$\sum_{j\ge P}j^{-2}=O(1/P)$. The negative term of order
+$1/\log P$ in \eqref{mass} gives the comparison hypothesis.
+The same asymptotics with $R=(1\pm a)P^2$ for any fixed
+$0<a<1$, and $\log(1+1/p)=1/p+O(1/p^2)$, justify the
+first-crossing example after Theorem~\ref{smooth}.
+
+It suffices to bound the tail of $B$. For $P\le s\le R$ the
+products of two distinct primes alone contribute at least
+$\binom K2/R^2\gg1/\log^2 P$, since $R<P^2$. For
+$R<s\le Z$, order the primes of $B$ uniformly at random. Stop at
+the first prefix whose product exceeds $s$. The stopping product
+is in $(s,Rs]$. Its length is between $2$ and $K-2$, since
+$B/R^2>Z$ by \eqref{pnt}. Any fixed subset of size $j$ is a
+prefix with probability $1/\binom Kj$. There must therefore be
+at least $\binom K2$ possible stopping products. It follows that
+$sT_B(s)\ge\binom K2/R\to\infty$.
+\end{proof}
+
+For example, if $m$ is $P$-rough and $I(m)\ge2-1/\log^2P$, taking
+$\lambda=2$ shows that any proper divisor $w$ at least $m/Z$ is smaller than half the sum of
+the divisors below it. This uses $m/w\ge P$. The next step
+produces actual consecutive sums to take advantage of that total.
+
+\section{Starting a long interval}\label{block}
+
+We use dyadic bands $(X/2,X]$ with $X=2^\ell$. Say a band is
+\emph{dense} for an integer when at least
+$\lceil 64+16/c\rceil\ell$ distinct prime factors lie in it.
+We first need just $16\ell$ of those primes.
+A Cartesian product of choices keeps the weights comparable and
+allows a direct proof of connectedness after a few vertices are
+discarded. This adapts the phase argument of \cite{G}.
+
+\begin{lemma}\label{start}
+For sufficiently large $\ell$, split $16\ell$ distinct primes
+in $(X/2,X]$ into $\ell$ groups of sixteen. Form the list of all
+products choosing one prime per group. Put $W=X^\ell$. The list
+has total $S\le X^4W$, all weights are at most $W$, and its
+subset sums contain an interval $[h,S-h]$ of width at least $W$.
+\end{lemma}
+
+\begin{proof}
+There are $N=16^\ell=X^4$ distinct weights $d$, each in
+$(W/X,W]$. For $-1/2\le\alpha\le1/2$ write
+\[
+       H(\alpha)=\sum_d\dist(\alpha d,\mathbb Z)^2,
+       \qquad L=2\ell^2 .
+\]
+Suppose $H(\alpha)\le L$. Call a vertex bad if its distance is at
+least $1/(3X)$, so at most $9X^2L$ vertices are bad. Along any edge
+of good vertices differing in one choice, with weights $ap,aq$,
+the nearest integers $b_{ap},b_{aq}$ satisfy
+\[
+          |q b_{ap}-p b_{aq}|<(p+q)/(3X)<1 .
+\]
+Thus $b_d/d$ is constant on each good component.
+
+Two independent uniform vertices are connected by copying coordinates
+in order from the second to the first. Every intermediate vertex is
+uniform. The probability of touching a bad vertex is at most
+$(\ell+1)9X^2L/N=o(1)$. The probability of starting and ending in
+the same good component is the sum of squares of the component
+fractions, bounded by the largest fraction. Consequently a component
+contains more than $N/2$ vertices. Their weights have gcd one, since
+any prime divides at most $N/16$ weights. The common ratio is an
+integer and must be zero by $|\alpha|\le1/2$ and the distance test.
+In particular,
+\[
+    L\ge H(\alpha)\ge \tfrac N2 (|\alpha|W/X)^2,\qquad
+                 |\alpha|W\le \sqrt{2L}/X=o(1).
+\]
+
+Select weights independently with probability $1/2$. By expanding
+the characteristic function and integrating, the probability of
+sum $z\in\mathbb Z$ is
+\[
+ \int_{-1/2}^{1/2}
+     \cos\bigl(2\pi\alpha(S/2-z)\bigr)\prod_d\cos(\pi\alpha d)
+     \,\dd\alpha .
+\]
+For $|z-S/2|\le W$ the integrand is nonnegative on $H\le L$.
+On $|\alpha|\le1/(100S)$ it exceeds $1/2$, by
+$\cos t\ge1-t^2/2$, $\sum d^2\le S^2$ and $S\ge W$.
+This interval lies in $H\le L$. On $H>L$ the absolute value is
+at most $\exp(-2L)$, by
+$|\cos(\pi t)|\le\exp(-2\dist(t,\mathbb Z)^2)$, which follows
+from the chord bound for sine. Since
+$\log S\le(\ell+4)\ell\log 2$, this last bound is $o(1/S)$.
+The probability is positive. Rounding the endpoints inwards
+gives the assertion.
+\end{proof}
+
+\begin{lemma}[A cut or an interval]\label{cut}
+Suppose the largest prime factor of $m$ lies in a dense top band
+$(X/2,X]$, with $X=2^\ell$ sufficiently large. Let $U$ be the
+product of the $\ell$ largest \emph{distinct} prime factors. One of
+the following holds.
+\begin{enumerate}
+\item For some $0\le h\le X^{\ell+4}$ we have
+$[h,\sigma(m)-m-h]\subseteq\SSS(m)$.
+\item There is a divisor $r$ of $m$ with
+\[
+               1<r<U,\qquad rT_m(r)<1+X^{-2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{start} on a selection from the band. Its weights
+are proper divisors. Insert all unused proper divisors in increasing
+order. A weight at most the current interval width plus one joins
+two translates, preserving the loss $h$ at each end. If nothing
+fails we have the first conclusion.
+
+Let $d$ be the first weight that fails, so $d>W=X^\ell$.
+Every starting weight is below $d$. Thus the sum $F$ of all
+divisors below $d$ satisfies
+\[
+           F<d+2h\le d+S,\qquad r=m/d>1,\qquad F=mT_m(r).
+\]
+We adapt the prefix argument in \cite{G} to prove $r<U$.
+Let $B$ be a product of $k=64\ell$ distinct primes in the top
+band. If $r\ge U$, choose the least divisor $v$ of $m/B$ with
+$vB\ge dU$, which exists since $dU\le m$. If $v>1$ then
+$v<XdU/B$ by dividing by a prime. Hence
+$d/v>B/(XU)>X^\ell$. When $v=1$ the same final inequality
+$d/v>X^\ell$ holds directly.
+
+Starting at $v$, multiply the primes of $B$ in random order. The
+predecessor of the first product at least $d$ is in $[d/X,d)$ and
+uses at least $\ell$ and at most $k-\ell$ of those primes. Indeed
+the first $\ell$ primes cannot reach $d$, whereas leaving out any
+$\ell$ primes gives at least $vB/U\ge d$. Any particular predecessor
+has probability at most $1/\binom{k}{\ell}$ by the prefix count.
+This remains true with $(v,B)>1$, since the subset is determined
+after dividing by $v$. It follows that
+\[
+    F\ge \binom{k}{\ell}d/X\ge64^\ell d/X=X^5d>d+S ,
+\]
+a contradiction. Finally $r<U\le X^\ell$ gives
+\[
+       S/d\le X^{2\ell+4}/(X/2)^{64\ell}<X^{-2}.
+\]
+Dividing $F<d+S$ by $d$ proves the second conclusion.
+\end{proof}
+
+\section{Keeping the loss exponentially small}
+
+We need two elementary observations. First, if $q$ is a prime
+factor of $m$ then
+\begin{equation}
+   (1-1/q)I(m)\le I(m/q)\le I(m).
+   \label{loss}
+\end{equation}
+The lower bound holds even after removing the full power of $q$,
+by the geometric series. Second, if $q\mid m$ and $r\ge q$ is real then
+\begin{equation}
+       (r/q)T_{m/q}(r/q)\le rT_m(r).
+       \label{peel}
+\end{equation}
+Use just the multiples of $q$ in the tail. These observations work
+also when $q^2\mid m$.
+
+\begin{lemma}[Reducing a cut]\label{reduce}
+Let $m$ be $P$-rough with $I(m)\ge\lambda-O(1/\log^2P)$ and
+a dense top band as in Lemma~\ref{cut}. If the second alternative
+there occurs, there is a divisor $a$ of $m$ and a real $s$ with
+\begin{align}
+    Z<s,\qquad (1+c/(4\log P))s&< p_{\max}(m), \qquad
+                      p_{\max}(a)\le s, \label{dec}\\
+    \log I(m)-\log I(a)&\ll \frac{\log X}{X}+\frac1s.\label{dec2}
+\end{align}
+Here $p_{\max}$ denotes the largest prime factor, with value $1$
+for the unit.
+\end{lemma}
+\begin{proof}
+Start with $m,r$. As long as the current largest prime is at most
+the current cutoff, remove one copy of that prime and divide the
+cutoff by it. Denote the product removed by $J$, the remaining
+integer by $B=m/J$, and the final real cutoff by $s=r/J$.
+This process removes fewer than $\ell$ primes counted with
+multiplicity, since the product of the first $\ell$ removals
+would be at least $U>r$. Thus $B$ retains a prime in the top
+band, every removal is of a prime above $X/2$, and
+\[
+       1\le s<q:=p_{\max}(B),\qquad
+       sT_B(s)<1+X^{-2}
+\]
+by \eqref{peel}. In particular the procedure does not require the
+current prime to divide the cutoff. By \eqref{loss} the logarithmic
+cost so far is $O(\ell/X)$, hence
+$I(B)\ge\lambda-O(1/\log^2 P)$.
+
+For $P\le s\le Z$ we contradict Lemma~\ref{tail}. For
+$P/2\le s<P$ we have $sT_B(s)=s(I(B)-1)\ge Pc/(4\log P)$,
+again impossible. Consider $1\le s<P/2$. Then $J>1$ since
+$r>1$ divides the $P$-rough integer $m$. Choose one removed
+prime $q_0$, and choose $\lceil 8\log P/c\rceil$ distinct primes
+$p_i$ of the top band outside $J$. There are enough by the density
+condition. Delete all powers of these primes and the primes of $J$
+from $m$, obtaining $D$ with $I(D)\ge1+c/(2\log P)$ by
+\eqref{loss}. The distinct divisors
+\[
+                  (J/q_0)p_i d,\qquad d\mid D,\quad d>1,
+\]
+all exceed $Js=r$, since $p_i/q_0>1/2$ and $d\ge P$.
+Consequently $rT_m(r)\ge s\sum_i(q_0/p_i)(I(D)-1)>1+X^{-2}$,
+contradicting the cut. This step accounts for cutoffs that
+become very small after division.
+
+We have proved $s>Z$. All multiples of $q$ among the divisors
+of $B$ are in the tail, so
+\[
+       1+X^{-2}>sT_B(s)\ge (s/q)I(B/q)
+                        \ge(s/q)(1+c/(2\log P)).
+\]
+Here $q>X/2$ and we used \eqref{loss} once more. This proves
+the strict decrease in \eqref{dec}. Keep in $a$ the full powers
+of $B$ on primes at most $s$. Every divisor of $B$ through $s$
+is retained, so $I(B)-I(a)\le T_B(s)<2/s$. This proves
+\eqref{dec2}.
+\end{proof}
+
+The following estimate converts every successful interval in
+Lemma~\ref{cut} to the required scale. If $m$ meets the assumptions
+of Lemma~\ref{reduce}, delete one copy of each prime of the product
+$B$ of $64\ell$ primes in the proof of Lemma~\ref{cut}. The cost in
+$\log I$ is $O(\ell/X)$, so Lemma~\ref{tail} gives $m/B\ge Z$.
+Consequently
+\begin{equation}
+        \frac{X^{\ell+4}}{m}
+        \le\frac{X^{\ell+4}}{Z(X/2)^{64\ell}} <\frac1Z .
+        \label{tiny}
+\end{equation}
+
+\begin{lemma}[Bounded prime factors]\label{bounded}
+Let $u$ be $P$-rough with $I(u)\ge\lambda-O(1/\log^2 P)$,
+and with all prime factors at most $Z$. For sufficiently large
+$P$ we have
+\[
+       [h,\sigma(u)-u-h]\subseteq\SSS(u)
+       \qquad\text{for some integer }0\le h\le 2u/Z.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $u=CA$ where $C$ keeps the full powers on dense dyadic bands.
+By the Euler factors and summation over all the other bands,
+\[
+  \log I(A)\ll\sum_{2^j\ge P} j\,2^{-j}\ll (\log P)/P.
+\]
+Hence $I(C)\ge\lambda-O(1/\log^2 P)$ and $C>1$. The top band
+of $C$ is dense. Since $p_{\max}(C)\le Z$, Lemma~\ref{reduce}
+rules out the cut in Lemma~\ref{cut}. By \eqref{tiny} we have
+an interval $[h_0,\sigma(C)-C-h_0]$ of proper sums with
+$h_0<C/Z$. Its width $W_0$ satisfies
+\[
+             W_0\ge cC/(2\log P)>Z.
+\]
+For the last inequality use $C\ge Z(X/2)^{64\ell}$ as in
+\eqref{tiny}.
+
+For each $y\mid A$ take $y$ times this interval on a disjoint
+list. These arithmetic progressions add to a full interval.
+Indeed, process the $y$ in increasing order, starting at one.
+Each subsequent $y$ is at most $Z$ times the preceding one,
+by dividing out a prime. The width already present is at least
+$W_0$ times the preceding $y$, so successive translates meet.
+The resulting width is $W_0\sigma(A)$ and the loss at either
+end is $h_0\sigma(A)$. The remaining proper weights are $Cy$
+with $y\mid A$, $y<A$. Each is at most $CA/P<W_0\sigma(A)$,
+so all can be inserted without further loss. Finally
+$h_0\sigma(A)\le u I(A)/Z<2u/Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smooth}]
+Use $\lambda=2$, $c=1$, and $0<\beta<\min(1/8,\eta/4)$.
+Then $2/Z<\exp(-(1-\eta)P^2)$ for sufficiently large $P$.
+Apply Lemma~\ref{bounded}.
+\end{proof}
+
+\begin{proposition}\label{divisor}
+Suppose $u$ is $P$-rough and $I(u)\ge\lambda$. There is
+a divisor $v$ of $u$ satisfying
+\begin{gather}
+ \log I(u)-\log I(v)\ll (\log P)(\log Z)/Z,\label{cheap}\\
+       [h,\sigma(v)-v-h]\subseteq\SSS(v),\qquad
+                  0\le h\le 2v/Z .\label{good}
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+Start at $u$. At each stage with current integer $m$, if
+$p_{\max}(m)\le Z$ use Lemma~\ref{bounded} and stop.
+Otherwise let $(X/2,X]$ be its top band.
+\begin{itemize}
+\item If the band is sparse, delete every full prime power in it
+and continue. This costs $O((\log X)/X)$ in log index.
+\item For a dense band use Lemma~\ref{cut}. The interval alternative
+finishes by \eqref{tiny}. In the cut alternative use
+Lemma~\ref{reduce} and continue with $a$.
+\end{itemize}
+All continuation steps decrease the largest prime. The total sparse
+cost is $O((\log Z)/Z)$, summed over dyadic bands. In the other
+steps the successive values of $s>Z$ decrease by at least the factor
+$1+c/(4\log P)$ by \eqref{dec}, including when there are intervening
+sparse deletions. Since $X>s$, each cost in \eqref{dec2} is
+$O((\log s)/s)$. There are $O(\log P)$ such steps per dyadic band
+of $s$, proving \eqref{cheap}.
+
+The cost bound applies to every finite initial segment. In
+particular it preserves $I(m)\ge\lambda-1/\log^2 P$ for large $P$,
+so by induction all uses of the lemmas are valid. The process
+must terminate and its endpoint gives \eqref{good}.
+\end{proof}
+
+\section{Restoring the small prime powers}
+
+\begin{proof}[Proof of Theorem~\ref{base}]
+Choose $0<\beta<\min(1/8,\eta/4)$ and put
+$\epsilon=\exp(-(1-\eta)V)$. Suppose $n=bu$ as in the statement
+satisfies $I(n)\ge2+\epsilon$. Replace $u$ by a divisor minimal
+under divisibility with $I(bu)\ge2+\epsilon$. This choice is
+nontrivial since $I(b)=2/\lambda<2$. Removing one prime of $u$
+and using \eqref{loss} gives
+\[
+              2+\epsilon\le I(bu)<(2+\epsilon)/(1-1/P).
+\]
+Apply Proposition~\ref{divisor} to $u$ with the indicated $\lambda$.
+The estimate \eqref{cheap} is $o(\epsilon)$, so $v\mid u$ satisfies
+\[
+                 2+\epsilon/2\le I(bv)\le 2+O(1/P).
+\]
+Put $E=\sigma(bv)-2bv$. For each $y\mid b$ use $y$ times the
+interval in \eqref{good}. The lists are disjoint because $(b,v)=1$.
+As in Lemma~\ref{bounded}, these sum to the interval
+\[
+         [h\sigma(b),\,(\sigma(v)-v)\sigma(b)-h\sigma(b)] .
+\]
+Indeed successive $y$ have ratio at most $P$, whereas the initial
+width is at least $cv/(2\log P)>P$ by Lemma~\ref{tail}.
+Every divisor used is proper in $bv$.
+
+The loss $h\sigma(b)\le4bv/Z$ is smaller than $E$. At the other
+end we have exactly
+\[
+       (\sigma(v)-v)\sigma(b)-E=(2-I(b))bv
+                                  \ge (c/\log P)\,bv .
+\]
+Thus the interval contains $E$. Its representation, complemented
+among all proper divisors, gives a representation of $bv$. Scaling
+gives one of the original $n$, as required.
+\end{proof}
+
+\section{What the argument leaves open}
+
+For a fixed deficient $b$, a putative sequence $bu$ of weird
+numbers, with $u$ supported on primes tending to infinity, would
+have to approach index two from above at the rate in
+Theorem~\ref{base}. The interval method still leaves an endpoint
+range. In particular it cannot supply a sum of distinct odd
+divisors equal to $2$. Also the threshold on $P$ is asymptotic.
+This paper does not establish a finite search bound for
+Erd\H{o}s~470(i).
+
+The companion \texttt{check.py} tests the compression inequality,
+cutoff reduction and interval operations on small lists with exact
+integers. No computation is needed in the proof. Literature notes
+and further remarks appear in the accompanying repository directory.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 21:33 UTC (13:33 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/rough}{\texttt{problems/erdos470-i/rough}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{BE} S.~J. Benkoski and P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{On weird and
+pseudoperfect numbers}, Math. Comp. \textbf{28} (1974), 617--623.
+
+\bibitem{EP} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s problem 470}, accessed 15 December 2026.
+
+\bibitem{D} P. Dusart,
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions
+over primes without R.H.}, arXiv:1002.0442 (2010).
+
+\bibitem{G} grp06, \href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound}
+{How abundant can a weird number be?}, research notes (2026),
+revision \texttt{186acdf}, especially \texttt{cut.md} and
+\texttt{transfer.md}. See also the reciprocal condition in
+\href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/earlytie}
+{\texttt{earlytie}}.
+
+\bibitem{H} K. Hisamoto,
+\href{https://arxiv.org/abs/2607.25278}{On weird numbers with
+high abundancy index}, arXiv:2607.25278 (2026).
+
+\bibitem{L} D. Larsen,
+\href{https://github.com/Larsen-Daniel/Erdos-825/blob/18411fce83ce49ee0adbb628de04603e003004f5/825.pdf}
+{Sufficiently abundant numbers are pseudoperfect}, manuscript
+(2026), revision \texttt{18411fc}.
+\end{thebibliography}
+\end{document}

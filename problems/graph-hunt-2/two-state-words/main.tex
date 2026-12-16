@@ -1,0 +1,717 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Word probabilities with two classical states},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Word probabilities}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Word probabilities\\[3pt] with two classical states\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{abstract}
+For a word of deterministic complexity $D>2$ over any finite
+alphabet, the
+probability of producing the word with two classical states is
+at most $8/27$ if $D=3$, and at most $(1-1/k)^{k-1}/k$ if
+$D\ge4$, where $k=\lceil D/2\rceil$. Both bounds are sharp at
+each complexity. This gives the two-state case of Conjecture~1
+of Vieira and Budroni. We split a word at the first prefix that
+two deterministic states cannot produce. The main estimates
+control a run between opposite symbols and an alternating prefix
+ending with a repeated bit. The proof uses a finite certificate
+for 84 short binary prefixes, checked by rational interval arithmetic.
+A counting argument and two row estimates extend the result to
+larger alphabets without further computation.
+\end{abstract}
+
+\section{The comparison for two states}
+
+Let $T_0,T_1$ be nonnegative two-by-two matrices with stochastic
+sum. A clock in state $i$ emits bit $a$ and moves to state $j$
+with probability $(T_a)_{ij}$ at each step. The rule is fixed.
+For a binary word $w=w_1\cdots w_L$ put
+$T_w=T_{w_1}\cdots T_{w_L}$. Write $\norm{M}$ for the maximum
+row sum of a nonnegative matrix. Then $\norm{T_w}$ is the largest
+probability of $w$ over all initial laws for this clock. The norm
+is submultiplicative and each word matrix has norm at most one.
+
+The deterministic complexity $D(w)$ of \cite[Sec.~3]{VB} is the
+fewest classical states required to produce $w$ with certainty.
+It is the least number of states on a deterministic route consisting
+of an initial path followed by a cycle, whose output begins with $w$.
+Indeed under certainty we may fix any positive-probability initial
+state and a single permitted transition at each state, since the
+resulting path also has positive probability through step $L$.
+In particular $D(w)$ is the least $j\ge1$ such that $w_{j+1}\cdots
+w_L$ occurs in $w_1\cdots w_{L-1}$, allowing an empty suffix.
+An earlier occurrence starting at $i\le j$ gives a cycle from
+step $i$ through step $j$, with overlap allowed. Conversely
+repetition of a state at step $j+1$ gives such an occurrence.
+We put $D(\varnothing)=0$. In particular
+$D(uv)\le |u|+D(v)$ by prepending a path.
+
+Write
+\[
+      J(t)=\frac1t(1-1/t)^{t-1}\quad(t>1),\qquad
+      F(D)=\begin{cases}
+             8/27 & D=3,\\
+             J(\lceil D/2\rceil)&D\ge4 .
+            \end{cases}
+\]
+The maximum of $(1-z)z^{t-1}$ on $[0,1]$ is $J(t)$.
+Also $\log J$ has derivative $\log(1-1/t)$, so $J$ is strictly
+decreasing and log-convex.
+
+\begin{theorem}\label{th:main}
+For every binary word $w$ with $D(w)>2$,
+\[
+                          \norm{T_w}\le F(D(w)).
+\]
+The bound is attained at each complexity by a one-tick word.
+\end{theorem}
+
+This proves the case of two classical states in the proposed
+comparison of Vieira and Budroni \cite[Conjecture~1]{VB}.
+Their comparison word at complexity $D$ is $0^{D-1}1$, with
+deterministic complexity $D$. For $D=3$ use two successive states,
+each repeating with probability $1/3$ or advancing with probability
+$2/3$. Output one only on the second advance. Exactly one repeat
+before that advance gives probability $8/27$. For $D\ge4$ use a
+two-cycle with one tick opportunity per lap of probability $1/k$,
+where $k=\lceil D/2\rceil$. Choose the phase so that step $D$ is
+the $k$th opportunity. These are models of \cite{BVW,VB}, giving
+the stated lower bounds. The companion preprint \cite{R} treats
+one-tick words. We include the two-state estimates here, since we
+will need stronger bounds when a run is preceded or followed by
+additional letters.
+
+\section{Three estimates for runs}
+
+Throughout this section $A,B$ are the two letter matrices in
+either order. The same letters in a word will denote the respective
+symbols. Write $a\ge b$ for the two row sums of $A$.
+We will use
+\begin{equation}\label{eq:square}
+ \max_{0\le z\le1}(1-z)^2z^t
+      =\frac{4t^t}{(t+2)^{t+2}}\le J(2t+1) \qquad(t\ge1).
+\end{equation}
+Indeed the ratio to $J(2t+1)$ is one at $t=1$ and has logarithmic
+derivative $\log((2t+1)^2/(4t(t+2)))<0$.
+
+\begin{lemma}\label{lem:run}
+For each integer $n\ge2$,
+\begin{align}
+       \norm{A^n B}&\le F(n+1),\label{eq:run}\\
+       (1-b)\norm{A^n B}&\le J(n),\label{eq:between}\\
+       \norm{A^n B}\,\norm{A^{n+1}}&\le F(n+2).\label{eq:survive}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $\lambda\ge|\nu|$ for the Perron root and other eigenvalue
+of $A$. We have $0\le b\le\lambda\le a\le1$, $\nu\le b$ by the
+two-by-two eigenvalue formula, and $\lambda\nu=\det A\ge-ab\ge-b$.
+By continuity it suffices to consider positive matrices with row
+sums below one, so $\lambda>0$ and $|\nu|<\lambda<1$.
+From a starting state with row sum $s$, the row sums of
+$A^j$ and $A^jB$ are respectively
+\begin{align*}
+ S_j(s)&=\frac{(s-\nu)\lambda^j+(\lambda-s)\nu^j}{\lambda-\nu},\\
+ f_j(s)&=S_j(s)-S_{j+1}(s).
+\end{align*}
+The first formula follows from the characteristic recurrence
+and $S_0=1,S_1=s$. The second uses $B\one=\one-A\one$.
+In particular $S_{n+1}(s)\le S_{n+1}(1)$.
+
+\subsection*{Nonnegative second eigenvalue}
+
+When $\nu\ge0$, $f_n(s)$ is affine on $[\nu,1]$. At $s=\nu$
+it is at most $J(n+1)$, sufficient for all three bounds.
+At $s=1$ it equals
+\[
+     f_n(1)=(1-\lambda)(1-\nu)
+               \sum_{j=0}^{n-1}\lambda^{n-1-j}\nu^j .
+\]
+For \eqref{eq:run}, use the identity
+\[
+  \sum_{j=0}^{n-1}\lambda^{n-1-j}\nu^j
+     =n\int_0^1(u\lambda+(1-u)\nu)^{n-1}\,du .
+\]
+The factor
+$(1-\lambda)(1-\nu)/(1-u\lambda-(1-u)\nu)^2$
+is a probability density on $[0,1]$ by direct integration.
+Using it to average $n(1-z)^2z^{n-1}$ with
+$z=u\lambda+(1-u)\nu$ gives
+\[
+       f_n(1)\le n\max_z(1-z)^2 z^{n-1}
+               =\frac{4n}{(n+1)^2}
+                   \left(\frac{n-1}{n+1}\right)^{n-1}.
+\]
+This is at most $F(n+1)$ by substitution for $2\le n\le6$.
+For $n\ge7$ its ratio to $J((n+2)/2)$ is at most
+$2e(1+2/(n-1))^{-(n-1)}\le2e(3/4)^6<1$.
+
+For~\eqref{eq:survive}, the averages of the first $j$ powers
+$1,\nu/\lambda,\ldots,(\nu/\lambda)^{j-1}$ decrease with $j$.
+Consequently $f_j(1)\ge(j/n)f_n(1)$ for $1\le j\le n$.
+Summing gives $S_{n+1}(1)\le1-((n+1)/2)f_n(1)$, so
+\[
+          f_n(1) S_{n+1}(1)\le\frac1{2(n+1)}\le F(n+2).
+\]
+For the last comparison $J(k)>1/(ek)$ suffices for $n\ge4$
+with $k=\lceil(n+2)/2\rceil$, and $n=2,3$ follow directly.
+
+For~\eqref{eq:between}, it suffices since $b\ge\nu$ to bound
+\[
+       G=(1-\lambda)(1-\nu)^2
+                 \sum_{j=0}^N \lambda^{N-j}\nu^j,\qquad N=n-1
+\]
+on $0\le\nu\le\lambda\le1$. At $\nu=0$ the maximum is $J(n)$,
+and at $\lambda=1$ the value is zero. On the diagonal the maximum
+is at $\lambda=\nu=N/(N+3)$, where the partial logarithmic
+derivative in $\nu$ is $N/(2\nu)-2/(1-\nu)<0$. Decreasing $\nu$
+strictly increases $G$ there.
+
+At an interior maximum put $t=\nu/\lambda$,
+$U=\sum_{j=0}^N t^j$, $V=\sum_{j=0}^N j t^j$ and $E=V/U$.
+The logarithmic derivatives would give
+\[
+      \lambda=\frac{N-E}{1+N-E},\qquad \nu=\frac E{2+E}.
+\]
+Thus $2t(N-E)=E(1+(1-t)(N-E))$. As
+$(1-t)(NU-V)=N+1-U$, this is equivalent to
+\[
+                      2t(NU-V)U=(N+1)V.
+\]
+For each $1\le j\le N$ the coefficient of $t^j$ on the left is
+$j(2N-j+1)\ge j(N+1)$, and the coefficient of $t^{N+1}$ is
+positive. The equality is impossible for $t>0$, proving the bound.
+
+\subsection*{Negative second eigenvalue}
+
+Write $\nu=-t\lambda$ with $0<t<1$. The inequality $f_1(s)\ge0$
+implies
+\[
+           b\ge s_*=\frac{t\lambda^2}{1-\lambda+t\lambda}.
+\]
+We use the two endpoints $s_*,1$ as in \cite{R}. At $s_*$,
+$f_1=0$, and for $n\ge2$ the characteristic recurrence gives
+\[
+     f_n(s_*)=\frac{(1-\lambda)(1+t\lambda)}{1-\lambda+t\lambda}
+                t\lambda^n\frac{1-(-t)^{n-1}}{1+t}.
+\]
+This is at most $(1-\lambda^2)\lambda^n$, since
+$(1+\lambda)(1-\lambda+t\lambda)-t(1+t\lambda)$ is concave
+in $t$ and nonnegative at both endpoints. It is also true that
+$(1-b)f_n(s_*)\le(1-\lambda)\lambda^{n-1}$. Indeed $1-b\le
+1-t\lambda^2$, and for $u=t\lambda$ we have
+\[
+       1-\lambda+u-u(1+u)(1-\lambda u)
+             =(1-\lambda)(1-u^2)+\lambda u^3\ge0.
+\]
+
+At the other endpoint
+\[
+       f_n(1)=(1-\lambda)(1+t\lambda)\lambda^{n-1}
+                       \frac{1-(-t)^n}{1+t}.
+\]
+For even $n$ this is at most $(1-\lambda)\lambda^{n-1}$.
+The two endpoint bounds for even $n$ give~\eqref{eq:between}
+and $f_n(s)\le J((n+2)/2)$ by optimizing in $\lambda$.
+The latter implies both~\eqref{eq:run} and~\eqref{eq:survive}.
+
+For odd $n\ge3$ the maximum is at $s=1$ by the positive slope,
+and $f_n(1)\le(1-\lambda^2)\lambda^{n-1}$, giving~\eqref{eq:run}.
+Also $S_{n+1}(1)\le\lambda^n$ by its formula above. Hence
+\[
+        f_n(1)S_{n+1}(1)\le(1-\lambda^2)\lambda^{2n-1}
+                       \le J(n+1/2)\le F(n+2).
+\]
+To prove~\eqref{eq:between}, use $1-b\le1-t\lambda^2$ and
+$(1+t^n)/(1+t)\le1-t+t^2$. With $C=\lambda(1-\lambda)$ and
+$E=\lambda^3$ the additional factor beyond
+$(1-\lambda)\lambda^{n-1}$ is at most
+\[
+       (1+Ct-Et^2)(1-t+t^2)\le \max\{1,1+C-E\}.
+\]
+If $C\le E$, bound the first factor by $1+Et(1-t)$.
+If $C>E$, then $E<1/4$ since $C\le1/4$, and subtracting the
+product from $1+(C-E)t$ gives
+$t(1-t)(1+Ct-E(1+t^2))\ge0$.
+The two resulting bounds for $(1-b)f_n(1)$ are therefore
+$(1-\lambda)\lambda^{n-1}$ and
+$(1-\lambda^2)^2\lambda^{n-1}$, each at most $J(n)$ by
+maximization and~\eqref{eq:square}. This finishes the proof.
+\end{proof}
+
+\section{Splitting a word}
+
+Up to exchanging bits, two deterministic states produce only
+a constant word, a single bit followed by a constant, or an
+alternating word. This follows
+from the possible paths and cycles. Thus the shortest prefix
+of complexity greater than two, if it exists, has one of the forms
+\[
+   \text{I}\quad A^n B,\qquad
+   \text{II}\quad BA^n B,\qquad
+   \text{III}\quad X(AB)^k AA ,
+\]
+where $n\ge2$, $k\ge1$ and $X$ is empty or $B$.
+The first two describe a break after a constant run. The last
+describes the first doubled symbol after at least three alternating
+symbols.
+
+For type III put $M=\norm{AB}$. If $M>1/4$ then
+\begin{equation}\label{eq:double}
+                     \norm{AA}\le 1-M.
+\end{equation}
+Indeed $M$ must come from a row of $A$ with row sum $a$, since
+the other row of $AB$ has sum at most $b(1-b)$. The same row
+maximizes the row sum of $AA$, giving at least $ab$ while the
+other gives at most $ba$. Now $AA\one+AB\one=A\one$.
+Thus type III has norm at most $J(k+1)$ by bounding it by
+$M^k(1-M)$ for $M>1/4$ and by $4^{-k}\le J(k+1)$ otherwise.
+The latter inequality follows by taking $z=1/2$ in the
+maximization defining $J(k+1)$.
+
+Remove a shortest prefix of complexity greater than two repeatedly
+until the remaining tail has complexity at most two. For a removed
+prefix of length $\ell$ put $r=\lfloor\ell/2\rfloor$. Its norm is
+at most $h_r$, where
+\[
+                  h_1=8/27,\qquad h_r=J(r)\quad(r\ge2).
+\]
+This follows from Lemma~\ref{lem:run} for types I and II, since
+$\norm{B}=1-b$, and from the preceding estimate for type III.
+For any $r,s\ge1$,
+\[
+                           h_r h_s\le h_{r+s+2}.
+\]
+For $r\ge2$ increasing $r$ cannot increase the ratio of the two
+sides, by log-convexity of $J$. Similarly for $s$. The three
+cases with $r,s\in\{1,2\}$ follow directly.
+
+If $v\ge2$ prefixes are removed, the resulting bound is
+$J(\sum_i r_i+2(v-1))$. Since
+$D(w)\le\sum_i(2r_i+1)+2$, its argument is at least
+$\lceil D(w)/2\rceil$, giving the theorem in this case.
+
+\section{One removed prefix}
+
+Write $w=HT$ with $H$ the only removed prefix and $D(T)\le2$.
+Thus $D(w)\le |H|+2$.
+
+\subsection*{Types I and II}
+
+For type I, if $T=A^j$ with $0\le j\le n$, this suffix already
+occurs in the initial run and $D(w)\le n+1$.
+Use~\eqref{eq:run}. For $T=A^j$ with $j>n$ we have
+$D(w)\le n+2$, so~\eqref{eq:survive} suffices. If $T$ contains
+a $B$, then the matrix of the tail has norm at most $1-b$. Hence~\eqref{eq:between} gives $J(n)$. For $n\ge3$,
+$\lceil(n+3)/2\rceil\le n$ and the estimate suffices. For $n=2$
+it suffices up to complexity four.
+
+For type II,~\eqref{eq:between} gives $J(n)$ directly.
+This suffices up to complexity $2n$, covering all cases with
+$n\ge4$ since $|H|+2=n+4$.
+
+\subsection*{Type III}
+
+We already have $J(k+1)$, sufficient up to complexity $2k+2$.
+Suppose $k\ge3$. If $T$ contains a double letter, put
+$N=\norm{BA}$. The prefix $(AB)^k$ has norm at most both
+$M^k$ and $N^{k-1}$ by grouping its interior pairs. If $M$ or $N$
+is at most $1/4$, we obtain $4^{1-k}\le J(k+3)$, by checking
+$k=3$ and using the successive ratios of $J$. Otherwise let
+$z=\min(M,N)$. Equation~\eqref{eq:double} and its version with
+the letters exchanged bound the terminal $AA$ of $H$ and the
+double letter of $T$ each by $1-z$. The norm is thus at most
+\[
+                   z^{k-1}(1-z)^2\le J(k+3)
+\]
+by~\eqref{eq:square} for $k\ge4$. At $k=3$ the maximum is
+$1/16<J(6)$. Since $D(w)\le2k+5$, the assertion follows.
+
+If $T$ has no double letter, it alternates. When its length is
+at least five it contains two disjoint copies of $AB$, giving
+$M^{k+2}(1-M)\le J(k+3)$ for $M>1/4$. The smaller $M$ case
+is covered by the same power bound as above. For a tail of length
+at most four, $T$ occurs in $(AB)^k$, so $D(w)\le2k+3$.
+If it contains $AB$, one extra factor $M$ gives $J(k+2)$
+as required. Otherwise $T$ is empty, $A$, $B$, or $BA$.
+In each case the final letter of $H$ together with $T$ occurs
+earlier, using the overlapping $AA$ for $T=A$. Hence
+$D(w)\le2k+2$.
+
+\section{The finite certificate}
+
+The preceding reductions leave the following cases up to bit exchange.
+We write $A=0$ and $B=1$ for these prefixes.
+\[
+\begin{array}{c|c}
+    H & \text{complexities already covered through}\\ \hline
+    001 &4\\
+    1001&4\\
+    10001&6\\
+    0100,\ 10100&4\\
+    010100,\ 1010100&6
+\end{array}
+\]
+The tail $T$ is empty, constant, a single letter followed by a
+constant, or alternating. For $|T|<5$ take the entire tail and
+test at its exact word complexity $d_*=D(HT)$. For $|T|\ge5$
+retain its first five bits $U$. Use the following upper bound
+$d_*$ on the complexity of the full word.
+\begin{itemize}
+\item If $U$ is nonconstant take $|H|+2$.
+\item If $U$ is constant then $T$ is constant. Take $|H|$ if
+it starts with the last letter of $H$, by overlapping the final
+constant run with itself, and $|H|+1$ otherwise. Omit $H=001$
+followed by all zeros, covered by~\eqref{eq:survive}.
+\end{itemize}
+Only test cases where $d_*$ exceeds the table entry. The norm
+of the retained prefix bounds that of the full word, and
+$F(d_*)\le F(D(w))$.
+
+\begin{lemma}\label{lem:finite}
+For the 84 retained words specified by these rules the maximum row
+sum is strictly less than $F(d_*)$.
+\end{lemma}
+
+\begin{proof}[Proof by finite computation]
+Parameterize a clock by six numbers in $[0,1]$. For each current
+state $i\in\{0,1\}$ use the probability $p_i$ of bit zero and the
+probability $u_{ci}$ of going to state zero given bit $c$.
+Arbitrary choices for conditioning events of probability zero
+are allowed. Thus the whole cube suffices.
+
+On a box of coordinate intervals, initialize $v_0=v_1=1$.
+Read the retained word backwards. At each bit $c$ simultaneously
+replace the two entries by
+\[
+        v'_i=\max_{p_i}|c-p_i|\,
+              \max_{u_{ci}}\bigl(u_{ci} v_0+(1-u_{ci})v_1\bigr),
+\]
+where each maximum ranges over the two endpoints of its interval.
+By induction these entries bound the probabilities of the suffix
+just read for every clock in the box, since both factors are
+nonnegative and affine on their respective intervals. If the
+final maximum is less than $F(d_*)$ the whole box is certified.
+
+The file \texttt{certificate.txt} gives a binary subdivision tree
+for each word and its $d_*$. Start with the full cube in the order
+$p_0,p_1,u_{00},u_{01},u_{10},u_{11}$. Read the tree in preorder.
+A digit from 0 to 5 splits the indicated coordinate at its midpoint,
+with the lower half first. A period denotes a terminal box.
+Thus the boxes cover the cube, including all boundaries.
+The independent implementation \texttt{verify.py} enumerates
+the required pairs, checks the tree syntax and performs the
+displayed recursion using exact fractions on all 7,803 terminal
+boxes. It excludes a missing or extra pair and unused tree data.
+The command is \texttt{python3 -B verify.py} in this directory.
+All terminal comparisons pass.
+\end{proof}
+
+Together with the preceding reductions this proves
+Theorem~\ref{th:main}.
+
+\section{Arbitrary finite alphabets}
+
+We prove a stronger statement. Let the alphabet be any finite set,
+with one nonnegative two-by-two matrix per symbol, their sum
+stochastic. The definitions of $D$ and the norm are unchanged.
+The path and cycle description of Section~1 used no assumption
+on the alphabet size.
+
+\begin{theorem}\label{th:any}
+For every word $w$ over a finite alphabet with $D(w)>2$,
+\[
+                         \norm{T_w}\le F(D(w)).
+\]
+This is sharp for every complexity on every alphabet of size
+at least two.
+\end{theorem}
+
+A letter in a matrix expression again denotes its matrix. A sum
+over a set of letters permits any of them at a given position,
+so replacing a letter by such a sum can only increase row sums.
+In particular the binary bounds apply after grouping the letters
+into two sets. We do not assume that grouping preserves complexity.
+
+\subsection{Counting letter occurrences}
+Choose one maximizing row of each letter matrix. Among the letters
+assigned to one row, their norms sum to at most one. We may bound
+the word probability by the product of the norms of any collection
+of disjoint factors, ignoring all other positions.
+
+If at least three distinct letters occur, with two of them
+appearing at least $s$ times each, then
+\[
+                     \norm{T_w}\le J(s+1).
+ \tag{5}
+\]
+Indeed some two of the three share a maximizing row, and at
+least one of this pair occurs $s$ times. If four distinct letters
+occur the bound $1/16$ also holds. Either three share a row and
+give a product at most $1/27$, or each row contributes at most
+$1/4$ from two letters.
+
+Here is a further consequence. If two distinct letters occur at
+least $j$ times each with $j\ge2$, and there are at least two
+positions outside this pair, then
+\[
+                     \norm{T_w}\le J(j+3).
+ \tag{6}
+\]
+If the two letters share a maximizing row use $4^{-j}$, enough
+at $j=2$ and thereafter by log-convexity of $J$. If they use
+different rows, the two extra positions give either
+$J(j+1)^2$ when assigned to different rows, or
+$\max_z z^j(1-z)^2$ when assigned to the same row.
+The product estimate of Section~3 and \eqref{eq:square},
+respectively, give (6).
+
+\subsection{Two estimates for extra letters}
+Fix a letter $A$ with row sums $a\ge b$.
+Let $R,C$ be distinct from each other and from $A$.
+We claim
+\[
+ \norm{A^2 R}\,\norm{C}\le J(3),\qquad
+ \norm{A^3 R}\,\norm{C}^2\le J(4).
+ \tag{7}
+\]
+Put $z=\norm{C}$. If $C$ attains its norm in the row of sum
+$a$ for $A$, use $a^n(1-a)$ for $n=2,3$. Otherwise
+\[
+ R\one\le(1-z)(\one-A\one)+z(1-a)\one .
+\]
+For the first row this is the bound $1-a$. For the second
+it follows from $1-b-z\le1-b-z(a-b)$. Multiplying by $A^n$
+and applying \eqref{eq:run} to $A$ and the sum of all other
+letters gives
+\[
+            \norm{A^nR}\le(1-z)F(n+1)+zJ(n+1).
+\]
+For $n=2$ use $F(3)=2J(3)$ and $z(2-z)\le1$.
+For $n=3$ use $F(4)<3J(4)$ and $z^2(3-2z)\le1$.
+This proves (7).
+
+We also need the following estimate. Suppose a word contains
+disjoint factors $(AB)^k$, $AA$, $C$ and, when $\delta=1$,
+another $B$, where $A,B,C$ are distinct, $k\ge1$ and
+$\delta\in\{0,1\}$. They may occur in any order. Then
+\[
+                   \norm{T_w}\le J(k+2+\delta).
+ \tag{8}
+\]
+If $B$ or $C$ attains its norm on the row of sum $a$ for $A$,
+use $a^{k+2}(1-a)\le J(k+3)$. Otherwise put $p=\norm B$,
+$z=\norm C$, so $b+p+z\le1$. Put $M=\norm{AB}\le p$.
+If $M$ comes from the second row, $M\le bp$, so the bound
+\[
+       M^k z\le4^{-k}(1-z)^{2k}z\le4^{-k}J(2k+1)
+\]
+suffices, including $k=1$. If $M$ comes from the first row,
+the same row maximizes $AA$ as in Section~3. Thus
+$\norm{AA}\le1-M$. For $\delta=0$ use
+$M^k(1-M)z\le M^k(1-M)^2\le J(2k+1)$.
+For $\delta=1$ use
+$M^k(1-M)pz\le J(k+1)/4\le J(k+3)$,
+where the last comparison follows at $k=1$ and then by
+log-convexity. This proves (8).
+
+\subsection{Completing the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{th:any}]
+Words using only two letters are covered by
+Theorem~\ref{th:main}, grouping unused symbols with either one.
+Assume there are at least three distinct letters in the word.
+In every removal step of Section~3 the shortest prefix with
+complexity above two now has one of the following forms.
+The letters $A,B$ are distinct, and $R$ may be a new symbol.
+\[
+\begin{array}{ccl}
+ \mathrm{I}   & A^n B             & n\ge2,\\
+ \mathrm{II}  & B A^n R           & n\ge2,\ R\ne A,\\
+ \mathrm{III} & X(AB)^k A R       & k\ge1,\ R\ne B,\ X=\varnothing
+                                      \text{ or }B,\\
+ \mathrm{IV}  & A B C             & A,B,C\text{ pairwise distinct}.
+\end{array}
+\]
+Indeed before the first failure we still have a constant, one
+letter then a constant, or an alternation. A third distinct
+letter in the first three positions gives type IV.
+Grouping every letter other than $A$ together handles I and II.
+For III group every letter other than $B$ together.
+These binary prefixes have the same respective forms as before.
+For IV use (5) with $s=1$. Thus the prefix bound $h_r$ still
+holds, and Section~3 handles two or more removals.
+
+Write $w=HT$ when only one prefix is removed. We have
+$D(w)\le|H|+2$, with an improvement by one for constant $T$.
+We also use that any bound $J(s)$ for integer $s\ge2$ suffices
+when $D(w)\le2s$.
+
+\paragraph{Types I and II.}
+For I the tail contains a third letter. If $n\ge3$ the
+bound $J(n)$ follows from \eqref{eq:between} by grouping the
+other letters and retaining one in the tail. For $n=2$ use
+the first part of (7) on $A^2 B$ and one occurrence of the
+third letter. This suffices through complexity five.
+
+For II apply \eqref{eq:between} as before, leaving only
+$n=2$ and $n=3$. At $n=2$ use the first part of (7) with
+$A^2R$ and any third letter. At $n=3$ we need only consider
+$D(w)=7$, so $T$ is nonconstant. Outside the factor $A^3R$
+there are at least two positions different from $A$, including
+the initial $B$. At least one is different from $R$ as well.
+Choose two with this property for at least one of them.
+If either attains its norm on the maximizing row of $A$,
+use $a^3(1-a)\le J(4)$. Otherwise both are assigned to the
+other row. If distinct, they contribute at most $1/4$ and
+$\norm{A^3R}\le F(4)=1/4$, which suffices. If identical, the
+second part of (7) applies.
+
+\paragraph{Type IV.}
+Five is the largest possible complexity. The bound $1/4$ from
+(5) handles complexity at most four. At five the tail is
+nonconstant. Either there are four distinct letters or two
+of the three occur at least twice, giving $1/16$ or $J(3)$.
+
+\paragraph{Type III.}
+Put $\delta=|X|$. Thus $D(w)\le2k+4+\delta$ and the prefix
+bound is $J(k+1)$. Count positions outside $A,B$.
+If at least two occur and $k\ge2$, use (6) with $j=k$.
+For $k=1$ and $\delta=1$ use (6) with $j=2$.
+For $k=1$ and $\delta=0$, either four distinct letters occur,
+or $A$ and the third letter each occur at least twice.
+The bounds $1/16$ and $J(3)$ suffice.
+
+There remains exactly one outsider, say $C$. If $R=A$,
+apply (8) with the displayed factors of the prefix and the
+outsider in the tail. Suppose $R=C$. When $\delta=1$, both
+$A,B$ occur at least $k+1$ times, so (5) gives $J(k+2)$.
+Only $D(w)=2k+5$ could require more. In that case $T$ is
+nonconstant, hence contains both $A,B$, and (5) gives
+$J(k+3)$. When $\delta=0$ a $B$ in the tail suffices for
+$J(k+2)$ by (5). Otherwise the tail is all $A$.
+At length at most one the prefix bound suffices, as the last
+$A$ if present has occurred already. At length at least two
+use (8) with $AA$ taken from the tail.
+
+These cases prove the upper bound. The binary examples of
+Section~1 give sharpness on every larger alphabet by setting
+the unused matrices equal to zero.
+\end{proof}
+
+\begin{corollary}
+On any finite alphabet a two-state device that succeeds with
+probability greater than $8/27$ on a prescribed word can be
+replaced by one with the same number of states that succeeds
+with certainty. The strict threshold is optimal.
+\end{corollary}
+\begin{proof}
+This follows from Theorem~\ref{th:any} since $F$ is
+nonincreasing and the word $001$ has complexity three.
+\end{proof}
+
+\section*{Provenance and scope}
+
+The model, deterministic complexity, conjectured comparison and
+attaining constructions come from \cite{VB,BVW,V}. The two-state
+affine dependence on the starting row and the spectral endpoint
+analysis in \cite{R} are used in the run estimates. The integral
+for the nonnegative spectrum is the two-factor version of the
+mixture used there, related to \cite[proof of Theorem~5]{Y}.
+The new contributions of this paper are the first-prefix
+classification, the run bounds, the estimates for alternating words,
+the product argument, the finite certificate, and the extension to
+finite alphabets in (5)--(8). The certificate was constructed by
+\texttt{check.py} and checked separately by \texttt{verify.py}.
+These computations certify only the stated finite inequalities.
+As a separate diagnostic, \texttt{alphabets.py} checked the
+Section~6 case split on all 818,940 word patterns with three or
+more different symbols through length eleven, up to relabeling.
+The argument is a candidate proof awaiting independent review. We make no claim here for arbitrary words in three or
+more states.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:13 UTC (12:13 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/two-state-words}{\texttt{problems/graph-hunt-2/two-state-words}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+Ticking-clock performance enhanced by nonclassical temporal
+correlations, \emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\href{https://doi.org/10.1103/PhysRevResearch.3.033051}{Journal article}.
+
+\bibitem{R}
+Z.~J.~Lewis, First-tick probabilities of finite-state clocks,
+preprint, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/one-tick-range}{\texttt{problems/graph-hunt-2/one-tick-range}}.
+
+\bibitem{V}
+L.~Vieira Barbosa,
+\emph{Nonclassical Temporal Correlations Under Finite-Memory
+Constraints}, doctoral thesis, University of Vienna (2024).
+\href{https://doi.org/10.25365/thesis.76733}{Thesis},
+Eqs.~(2.36)--(2.37).
+
+\bibitem{VB}
+L.~B.~Vieira and C.~Budroni,
+Temporal correlations in the simplest measurement sequences,
+\emph{Quantum} \textbf{6} (2022), 623.
+\href{https://doi.org/10.22331/q-2022-01-18-623}{Journal article}.
+\href{https://arxiv.org/abs/2104.02467v2}{arXiv:2104.02467v2}.
+
+\bibitem{Y}
+Y.~Yu, Stochastic ordering of exponential family distributions and
+their mixtures, \emph{J. Appl. Probab.} \textbf{46} (2009), 244--254.
+\href{https://arxiv.org/abs/0909.4570}{arXiv:0909.4570}.
+
+\end{thebibliography}
+\end{document}

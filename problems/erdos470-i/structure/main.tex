@@ -1,0 +1,539 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Odd weird multiples of 315, 1155 and 1365},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird multiples}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Odd weird multiples of\\[3pt]315, 1155 and 1365\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\begin{abstract}
+We give a computer-assisted argument that an odd weird multiple
+of $315$, $1155$ or $1365$ has at least nine distinct prime
+factors, allowing arbitrary exponents. For $1365$ with the
+exponent of $13$ odd, a direct argument gives at least
+twenty-five. The main step constructs an interval of proper
+divisor sums after two large primes have been introduced.
+A residue calculation preserves this interval when their
+exponents increase. An integer search then excludes the few
+remaining possible small excesses.
+\end{abstract}
+
+\section{Statement}
+
+Let $\sigma(n)$ be the sum of the positive divisors of $n$,
+$s(n)=\sigma(n)-n$ and $u(n)=n-s(n)$. We call $n$ deficient,
+perfect or abundant according as $u(n)$ is positive, zero
+or negative. For $n$ abundant put $\Delta(n)=-u(n)$.
+Write $\PP(n)$ for the subset sums of the distinct proper
+positive divisors of $n$, including zero. Let
+$\DD(n)=\PP(n)\cup(n+\PP(n))$ be the corresponding set allowing
+all positive divisors. An abundant number is weird if
+$n\notin\PP(n)$, or equivalently $\Delta(n)\notin\PP(n)$
+by taking complements. If a divisor $d$ satisfies $d\in\PP(d)$
+then $n\in\PP(n)$ by scaling. In particular a weird number
+can have no perfect divisor.
+
+Benkoski and Erd\H{o}s \cite{BE} raised the existence question
+for odd weird numbers, listed as problem 470(i) in \cite{Bloom}.
+Fang \cite{Fang} gives computational exclusions by size.
+Yu \cite{Yu1,Yu2} obtains a cutoff on the primes contributing
+to an odd weird multiple of $1155$. We use that cutoff argument
+in a form suitable for three different starting numbers.
+
+\begin{theorem}\label{main}
+If an odd weird number $N$ is divisible by $315$, $1155$ or
+$1365$, then $\omega(N)\ge9$, where $\omega$ counts distinct
+prime divisors. If $1365\mid N$ and the exponent of $13$ in
+$N$ is odd, then $\omega(N)\ge25$.
+\end{theorem}
+
+The bound on the number of distinct primes leaves their sizes
+and multiplicities unrestricted. The theorem does not decide
+whether any odd weird number exists.
+
+\section{The initial interval}
+
+For integers $B>0$ say $m$ has the interval at $B$ if
+\[
+                  [B,s(m)-B]\subseteq\PP(m).
+\]
+Intervals here refer to integers. Denote by $G(m)$ the largest
+difference between consecutive members of $\PP(m)$.
+For $m$ odd with least prime $3$ and $s(m)\ge6$, the interval
+at $3$ implies
+that only $2$ and $s(m)-2$ are missing from $[0,s(m)]$.
+We will often use, for $p$ prime and $p\nmid b$,
+\begin{equation}\label{decomp}
+        \PP(bp^{a+1})=\DD(b)+p\PP(bp^a),\qquad a\ge0 .
+\end{equation}
+The addition is of sets. Split the proper divisors according
+as they are divisible by $p$ or not.
+
+\begin{lemma}\label{small}
+Suppose $m\ge315$ is odd with least prime $3$,
+$0.96m\le s(m)<m$, and the interval at $3$ holds.
+For any prime $p\nmid m$ with $5\le p\le s(m)-5$ the interval
+at $3$ holds for $mp^a$ for every $a\ge1$.
+\end{lemma}
+\begin{proof}
+This is the interval propagation argument of \cite{Yu1,Yu2}.
+Put $s=s(m)$ and assume inductively that the interval at $3$
+holds for $mp^{a-1}$, with proper sum $t\ge s$. By
+\eqref{decomp} we can use all translates of $[3,s-3]$ by
+\[
+     p x,\quad m+p x,\qquad
+          x\in\{0,1\}\cup[3,t-3]\cup\{t-1,t\}.
+\]
+If $2p\le s-5$ the first family joins without gaps and meets
+its translate by $m$. Otherwise it covers the two intervals
+$[3,p+s-3]$ and $[3p+3,(t-3)p+s-3]$.
+The translate of the first by $m$ connects them since
+$m\le p+s-5$ and $2p\le m+s-5$. The second overlaps its
+translate by $m$, and symmetry about $(m+s+pt)/2$ then gives
+the required interval.
+\end{proof}
+
+For $h=315,1155,1365$, respectively, the proper sums are
+$309,1149,1323$, and each has the interval at $3$ by direct
+subset summation. Repeating any prime of the base once gives
+a divisor with a representable positive excess, except for
+repeating $13$ in $1365$. The respective excesses in increasing
+prime order, omitting this exception, are
+\[
+                 (30,74,36),\qquad (558,354,246,126),\qquad
+                         (546,238,42).
+\]
+All lie in the indicated proper intervals. Thus only $13$
+can have its base exponent increased. The resulting base
+$105\cdot13^a$, $a\ge1$, has
+\begin{equation}\label{thirteen}
+     \sigma(105\cdot13^a)=16(13^{a+1}-1),\qquad
+     u(105\cdot13^a)=2\cdot13^a+16 .
+\end{equation}
+The interval at $3$ persists for this base. To check it directly,
+$\DD(105)$ contains representatives for every residue modulo
+$13$ between $0$ and $192$ by subset summation. In
+\eqref{decomp}, if $105\cdot13^a$ has the interval at $3$
+with proper sum $t\ge1323$, this gives $[39+192,13(t-3)]$.
+The earlier interval $[3,t-3]$ is still available, and taking
+complements finishes the induction.
+
+From any of the allowed bases, introduce the remaining prime
+powers in increasing order of their primes. The initial power
+of $13$ in \eqref{thirteen} is included in the base. Stop at
+the first nondeficient prefix. A perfect prefix rules out
+weirdness. All prefix deficiencies are divisible by six,
+since the base and its divisor sum are divisible by three,
+and the latter is even. Hence at an abundant prefix with the
+interval at $3$ the excess is represented.
+
+For a deficient prefix $m$ with $r$ primes remaining, including
+the next prime $p$, abundance of the eventual number implies
+\begin{equation}\label{r}
+       \frac{\sigma(m)}{2m}>
+          \prod_{\ell\ {\rm remaining}}(1-1/\ell)
+          \ge 1-\frac{r}{p},
+       \qquad\text{so}\qquad u(m)<\frac{2mr}{p}.
+\end{equation}
+The first inequality uses the strict geometric upper bound
+on each remaining prime power. At any step with $p>s(m)-5$
+we therefore have $u(m)<2mr/(s(m)-4)$.
+
+\subsection*{The base divisible by 13}
+
+Take $m_0=105\cdot13^a$. If $a$ is odd, the two quantities
+in \eqref{thirteen} are divisible by $42$. The same therefore
+holds for the deficiency at every later prefix.
+We have $m\ge1365$ and $s(m)/m\ge1323/1365$. If $r\le20$,
+a prime above the cutoff forces $u(m)<42$ by \eqref{r},
+a contradiction. Lemma~\ref{small} applies through the first
+nondeficient prefix. This proves the claim at odd $a$.
+
+For even $a\ge2$ suppose at most four further primes occur.
+At the base itself $u(m_0)\ge354$, so \eqref{r} excludes
+an above-cutoff prime. If $m_0 p^b$ is still deficient then
+$p>\sigma(m_0)/u(m_0)=:\theta$. This ratio is
+$104-1680/(2\cdot13^a+16)$. For $a=2$ it is between $99$
+and $99.5$, so $p\ge101$. For $a\ge4$ it is between $103$
+and $104$, so $p\ge107$. Thus
+\[
+    u(m_0 p^b)\ge p^b u(m_0)(1-\theta/(p-1))>100.
+\]
+Again the next prime cannot exceed the cutoff. At all later
+steps $r\le2$ and \eqref{r} would give $u(m)<6$ above the
+cutoff. This proves the theorem for $1365$.
+
+\subsection*{Reduction for the two remaining bases}
+
+For $h=315$ allow at most five further primes, and for $h=1155$
+at most four. Write $R=(h-3)/3$, so $\sigma(h)=6R$,
+$2h=6(R+1)$ and $R$ is respectively $104$ or $384$.
+If the first new prime $p$ satisfies $p\le R$, then $hp$ has
+positive excess $6(R-p)$ represented in $\DD(h)$, checked
+directly in \texttt{check.py}. Here $p\nmid h$.
+Otherwise, if $hp^b$ is deficient, then
+\[
+       u(hp^b)\ge6p^b(1-R/(p-1))>12,
+\]
+since the first possible prime is $107$ or $389$, respectively.
+Thus the second prime cannot exceed the cutoff by \eqref{r}.
+When at most two new primes remain, divisibility of $u(m)$ by
+six likewise suffices. There is just one further case, for
+$h=315$ with three primes remaining. An above-cutoff prime
+would require
+\[
+              105 p^a q^b-104\sigma(p^a)\sigma(q^b)=1
+                     \qquad (107\le p<q).
+\]
+The function \texttt{two\_prime\_deficiency} excludes this in
+$2433$ exponent boxes. Indeed it requires
+$104pq/((p-1)(q-1))>105-1/10000$, hence $p<211$ and $q<6000$.
+In each box an exponent is either fixed or at least a given
+integer. Check the minimum exponents and discard a box if
+the expression is already nonpositive, by monotonicity of
+$\sigma(n)/n$. Also discard it if $105$ minus an upper bound
+for $104\sigma(p^a q^b)/(p^a q^b)$, multiplied by the minimum
+$p^a q^b$, exceeds one. Use $r/(r-1)$ at each prime $r$
+of free exponent. Otherwise split a free exponent into its
+minimum and the remaining range.
+
+It follows that only the very first prime can exceed the
+cutoff. For $315$ the prime $307=s(315)-2$ also preserves
+the interval at $3$. This is checked directly for the first
+power. Further powers follow as for $13$, since $\DD(315)$
+meets all residue classes modulo $307$, and
+$3\cdot307+624<s(315\cdot307)-3$. We have therefore reduced
+to the following cases.
+\[
+\begin{array}{c|r|r|r}
+     h & R & \text{first new prime at least}
+                 & \text{number of new primes at most}\\ \hline
+     315&104&311&5\\
+     1155&384&1151&4
+\end{array}
+\]
+For both bases one new prime power alone is insufficient by
+the geometric bound. Write $p<q$ for the first two new primes.
+
+\section{An interval after two large primes}
+
+We take $B=48h$. Our aim from now on is the interval at $B$
+together with $G\le6$. When the interval at $B$ holds with
+$s(m)>2B$ and $G(m)\le6$, any multiple retaining that interval
+with its new proper sum also has gap at most six. Indeed all
+the old sums up to $B$ remain, and the other end follows by
+taking complements.
+
+\begin{lemma}\label{seed}
+For every eligible pair $p,q$ in the two cases above,
+$m=h p^a q^b$ has the interval at $B$ and $G(m)\le6$
+for all $a,b\ge1$.
+\end{lemma}
+\begin{proof}
+Here a pair is eligible if the trivial upper bounds on the
+remaining prime powers allow eventual abundance. More precisely,
+with $k$ the number of allowed new primes, we require
+\[
+ \frac{R}{R+1}\frac{p}{p-1}
+        \prod_{i=0}^{k-2}\frac{q+2i}{q+2i-1}>1 .
+\]
+Even if fewer primes are used, this inequality is necessary
+since the ordered new primes after the first are at least
+$q,q+2,\ldots$ as far as they occur. The finite checks on
+these pairs are given below.
+
+Set $S=\sigma(h)=2h-6$. For our pairs we have
+$p<q<2p$, $q\le S$ and $28p\le B$.
+The set $\DD(h)$ omits just nine elements of $[0,S]$,
+namely $2,s(h)-2$, the five between $s(h)$ and $h$,
+and $h+2,S-2$. Consider
+\[
+       Y=\DD(h)+p\DD(h)+q\DD(h),\qquad U=S(1+p+q).
+\]
+We claim $[B,U-B]\subseteq Y$. By symmetry take
+$B\le x\le U/2$. For $b\in[0,28]\setminus\{2\}$ write
+\[
+                     x-pb=qa+v,\qquad 0\le v<q .
+\]
+All $28$ choices have $b\in\DD(h)$ and $0\le a\le S$, since
+$U/2\le qS$. The remainders are distinct as $p,q$ are distinct
+primes above $28$, and each quotient occurs at most twice
+since $q<2p$. Thus the nine holes of $\DD(h)$ exclude at
+most $9+18=27$ choices, proving the claim.
+
+The finite checks give $U-2B+1\ge2pq$. The remaining layer
+of proper divisors of $hpq$ gives $pq\PP(h)$. Its consecutive
+sums differ by at most $2pq$, so adjoining it to $Y$ gives
+the interval at $B$ for $hpq$. To verify the gap at the ends,
+order the coins $d,pd,qd$ for $d\mid h$ together. Each is at
+most six above the preceding total, checked in the same
+calculation. Thus consecutive sums differ by at most six,
+by joining the old set of sums to its translate at each step.
+This covers the ends since $U\ge2B$.
+
+Now increase either exponent one unit at a time.
+Write the current number as $m=b_0 r^e$ where $r$ is the prime
+being increased, $e\ge1$, and $b_0=h t^f$, where $t$ is the
+other prime. For both choices the finite verification shows that
+$\DD(ht)$ meets every residue modulo $r$, with representatives
+at most $V=S(1+t)$, and that
+$rB+V\le s(hpq)-B+1$. By \eqref{decomp} we may therefore use
+\[
+                   [rB+V,\ r(s(m)-B)]\subseteq\PP(mr).
+\]
+This meets or touches the old interval. The new interval and
+its reflection about $s(mr)/2$ meet as well, since
+$r(s(m)-2B)\ge\sigma(b_0)$. Indeed $s(m)\ge0.96m$,
+$2B\le0.01m$ and $\sigma(b_0)\le S t^f t/(t-1)<3b_0$.
+This proves the interval and preserves the gap bound at the
+ends, finishing the induction.
+\end{proof}
+
+\section{Further primes}
+
+For the remainder of the proof suppose $m$ is a deficient prefix
+containing both new primes. Thus $m\ge h\cdot311^2$,
+$s(m)\ge0.96m$ and $2B\le0.01m$. Suppose the interval at $B$
+and $G(m)\le6$ hold. For the next prime $r$, if
+\begin{equation}\label{good}
+                      6r\le s(m)-2B+1 ,
+\end{equation}
+they hold for $mr^a$ at all $a\ge1$. Indeed by \eqref{decomp}
+translate $[B,s(m)-B]$ by $r\PP(mr^{a-1})$, using induction.
+There are no gaps because of \eqref{good}. Including the
+translate by $m$ fills the desired interval since
+$s(m)+r s(mr^{a-1})-2B+1\ge m$. The argument at the start
+of the preceding section preserves the endpoint gap bound.
+
+When \eqref{good} fails, \eqref{r} forces
+\[
+                  u(m)<\frac{12}{0.95}\,
+                       (\text{number of remaining primes}).
+\]
+We show this can happen only when one prime remains and
+$u(m)=6$. First, at the prefix containing just $p,q$,
+\[
+          u(m)\ge 2h(p_0-1)(q_0-1)-S p_0 q_0 ,
+\]
+where $(p_0,q_0)$ is $(311,313)$ or $(1151,1153)$.
+Indeed use the upper geometric ratios for the two primes
+and $m\ge h p_0 q_0$. The resulting bounds exceed $40$.
+For $1155$ after three new primes, the analogous bound with
+$1151,1153,1163$ exceeds $30$.
+
+For $315$ after three new primes use the same argument with
+$311,313,331$, except for the triple $311,313,317$. In that
+triple two exponents at least two already force abundance,
+checked using the three possibilities at exponents $2,2,1$
+in some order. Otherwise use exponent one at two primes and
+the geometric upper ratio at the third to get $u(m)\ge30$.
+All these small inequalities are checked in
+\texttt{small\_checks}. Finally, when just one prime remains,
+$u(m)\equiv6\bmod12$ since $h$ is odd divisible by three,
+the other primes are odd and $12\mid\sigma(h)$. This proves
+the claim.
+
+Suppose then $u(m)=6$ and $6r>s(m)-2B+1$ at the last prime.
+The number $\sigma(m)/6$ is an integer. To reach abundance
+we need $r-1<\sigma(m)/6$, hence already $mr$ is nondeficient.
+Perfection rules out weirdness. Otherwise
+$E=\Delta(mr)=\sigma(m)-6r<m+2B$. If $E\ge B$ it is represented.
+For $E\le s(m)-B$ use the old interval, and for larger $E$
+use $r$ and the old interval, since
+\[
+              B\le E-r\le s(m)-B.
+\]
+Indeed $r\le\sigma(m)/6<m/3$ and
+$r>(s(m)-2B+1)/6>0.15m$.
+
+Consequently in a weird number there is a prefix, possibly
+using only the first power of the last prime, that has a
+positive excess below $B$. This excess must be absent from
+the subset sums of the following proper divisors of that
+prefix.
+\[
+                   d,\ \ell d\qquad
+                (d\mid h,\ \ell\text{ a new prime in the prefix}).
+\]
+These divisors are all distinct when listed once per layer.
+There are at least two new primes, and $h$ remains relatively
+prime to each.
+
+
+\section{Certificate for the remaining excesses}
+
+The recorded calculation uses \texttt{check.py} with arbitrary
+precision integers. Its entire input is in that file. The
+following description specifies the coverage of the search.
+There is no imposed bound on an exponent or on the largest
+prime.
+
+Write a prefix as $h t$ and put
+\[
+                v=R\sigma(t),\qquad u=(R+1)t-v .
+\]
+The excess at an abundant prefix is $-6u$. Retain a set
+$\mathcal H$ of possible missing excesses, initially the positive
+integers below $B$ congruent to $6\bmod12$. Subset sums below
+$B$ using the layers above are represented as a bit vector,
+starting with bit zero set. On introducing a new coin $d$
+take the bitwise union with the left shift by $d$. Bits at
+or above the cutoff are irrelevant since every weight is
+positive. Beginning at two new primes, remove from
+$\mathcal H$ all the represented values. If $\mathcal H$ is
+empty this branch and all its extensions are excluded.
+
+For the primes already introduced, allow each exponent to be
+fixed or to range from a positive lower endpoint to infinity.
+Evaluate $t,u,v$ at the minimum exponents. If $u\le0$, the
+calculation checks either perfection or $-6u>\max\mathcal H$.
+In the latter case it is impossible to realize a remaining
+candidate on this box or any extension, since both the number
+and the positive excess ratio are nondecreasing under taking
+multiples. In the perfect case every extension has a perfect
+divisor.
+
+For $u>0$ bound $R\sigma(t)/t$ above by $a/b$, using the
+exact ratios for fixed exponents and $\ell/(\ell-1)$ at free
+exponents. If $g=(R+1)b-a\le0$, split a free exponent into
+its minimum and the remaining unbounded range. Otherwise
+the entire box is deficient. If there is allowance for $j$
+more primes, then the next prime $p$ must satisfy
+\[
+                     p< j(R+1)b/g
+\]
+by the argument of \eqref{r}. This is a bound for reaching
+abundance through any positive number of further primes up to
+$j$. For $j>1$ we also use
+\[
+         a\prod_{i=0}^{j-1}(p+2i)>
+                       (R+1)b\prod_{i=0}^{j-1}(p+2i-1).
+\]
+Once this fails it continues to fail as $p$ increases, since
+each ratio decreases. At the second prime these bounds include
+all pairs required for Lemma~\ref{seed}. There the program
+checks all the inequalities in its proof. For the residue test
+it uses the subset $\DD(h)+t(\DD(h)\cap[0,29])$ of $\DD(ht)$,
+reducing modulo $r$ by folding the bit vector into blocks of
+$r$ bits.
+
+For $j=1$ the excess of the minimum prefix times $p$ is
+$6(v-up)$, so necessarily
+\[
+                 p\ge (v-\max\mathcal H/6)/u.
+\]
+A wider than necessary interval is harmless. If this interval
+is large and some exponent is free, the program may instead
+split an exponent and recalculate both bounds. For each trial
+prime in the range it introduces the exponent range starting
+at one. Primality is determined by sieving through $200000$
+and direct trial division through the integer square root
+above that point. Exhaustion of the recursion certifies that
+no omitted unbounded range requires further testing.
+
+\[
+\begin{array}{c|r|r|r|r}
+ h &\text{pairs checked}&\text{largest }p,q
+          &\text{exponent splits}&\text{nodes}\\\hline
+ 315&784&509,\ 619&210820&495911\\
+ 1155&2061&1523,\ 1723&94&666
+\end{array}
+\]
+The node count excludes immediate rejections by the bit
+vectors before entering a recursive call. With no remaining
+candidate the preceding sections prove Theorem~\ref{main}.
+\hfill$\square$
+
+\section*{Provenance and review status}
+
+The starting problem is due to Benkoski and Erd\H{o}s \cite{BE}.
+Yu \cite{Yu1,Yu2} supplies the prime-power cutoff method for
+$1155$. The ordered prime search follows the general idea
+of \cite{Fang}. The proposed additions here are the interval
+after two large primes, residue propagation for repeated
+factors, and the exclusion by combining these steps with
+the search for small omitted excesses. The computational
+claim depends on the accompanying integer calculation. The
+manuscript and program are candidates awaiting independent
+review.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 21:40 UTC (13:40 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure}{\texttt{problems/erdos470-i/structure}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{BE}
+S.~J.~Benkoski and P.~Erd\H{o}s,
+On weird and pseudoperfect numbers,
+\emph{Math. Comp.} \textbf{28} (1974), 617--623.
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{Article}.
+
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/470}{Erd\H{o}s
+problem 470}, part I, accessed 15 December 2026.
+
+\bibitem{Fang}
+W.~Fang, \href{https://arxiv.org/abs/2207.12906v1}{Searching on
+the boundary of abundance for odd weird numbers},
+arXiv:2207.12906v1 (2022).
+
+\bibitem{Yu1}
+Y.~Yu, Odd weird numbers (Erdos Problem \#470), a prime-power
+block criterion and prescribed multiplicities, Theorem~1
+(1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701743}{Zenodo preprint}.
+
+\bibitem{Yu2}
+Y.~Yu, The odd weird number problem (Erdos Problem 470),
+a prime-power cutoff and constructions with prescribed
+exponents, Theorem~1 (1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701729}{Zenodo preprint}.
+\end{thebibliography}
+\end{document}

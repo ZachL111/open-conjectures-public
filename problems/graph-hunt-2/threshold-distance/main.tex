@@ -1,0 +1,513 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The largest Euclidean threshold distance of a tree},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Threshold distance of trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The largest Euclidean threshold\\[3pt] distance of a tree\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+King conjectured that the path uniquely maximizes the Euclidean
+distance from a tree degree partition to the set of threshold
+partitions. Uniqueness already fails at order six. From order
+thirty-four onward the path is never a maximizer. We give the
+exact maximum at every order and characterize all maximizing degree
+partitions. The largest squared distance is $n^{3/2}/3+O(n)$.
+We also give a linear-time formula for any sorted input, determine
+the best universal factor in King's lower bound for trees and
+disprove the proposed strengthening by cyclomatic number.
+\end{abstract}
+
+\section{The problem and its answer}
+
+A threshold graph is obtained from one vertex by successively adding
+either an isolated vertex or a vertex adjacent to all existing
+vertices. A threshold partition of length $n$ is the nonincreasing
+degree sequence of such a graph on $n$ vertices. Following King
+\cite[Definition 1]{King}, write
+\[
+ \delta(d)^2=\min_{\tau}\sum_{i=1}^n(d_i-\tau_i)^2
+\]
+for the minimum over threshold partitions, and $\delta(G)$ for
+the distance at the degree partition of a finite simple graph $G$.
+We allow the minimizing threshold graph to be disconnected and to
+have a different number of edges. The threshold gap studied by
+Hammer, Ibaraki and Simeone \cite[Section 5]{HIS} uses half the
+$\ell^1$ distance. Here we work with King's Euclidean metric.
+
+King \cite[Theorem 5 and Conjecture 1]{King} obtains
+$\delta(P_n)^2=4(n-5)$ for $n\ge6$ and asks whether the path
+uniquely maximizes the distance among trees of that order.
+At $n=6$ the tree of degrees $(3,3,1,1,1,1)$ also has squared
+distance four. At $n=34$ take sixteen vertices of degree three
+and eighteen leaves. This is a tree degree list, and its squared
+distance is $118$ while that of the path is $116$.
+
+Here is our full replacement for the conjecture. Write $N=n-2$.
+For each positive integer $m$, let $N=mh+r$, $0\le r<m$, and put
+\begin{align}
+ F_m&=(m+3)N-\frac{4m^3+15m^2+17m}{3},\nonumber\\
+ B_m&=F_m-r(m-r).\label{Bm}
+\end{align}
+Call $m$ admissible if $h\ge2m+2$. Its list consists of $h$ entries
+$m+1$, one entry $r+1$ if $r>0$, and ones to fill the $n$ positions.
+
+\begin{theorem}\label{thm:maximum}
+For every $n\ge6$ the largest squared threshold distance of a tree is
+\[
+ \max_{m\ \mathrm{admissible}} B_m.
+\]
+The maximizing degree partitions are exactly the lists of the
+maximizing parameters, with one additional partition when $n=6$,
+namely $(3,3,1,1,1,1)$. Every tree with any of these partitions
+attains the maximum.
+\end{theorem}
+
+The proof first gives a formula for the distance itself, answering
+a question in \cite[Section 6.3]{King}. We then express the distance
+through the sizes of diagonals in a Ferrers diagram and bound the
+possible differences of opposite diagonals. The final section on
+lower bounds answers two further questions in the same source.
+
+\section{An exact distance formula}
+
+Take any nonincreasing integers $n-1\ge d_1\ge\cdots\ge d_n\ge0$,
+and put $b_i=d_i-i+1$. Write $x_+=\max(x,0)$.
+
+\begin{theorem}\label{thm:formula}
+The squared distance is
+\begin{equation}\label{pairs}
+ \delta(d)^2=\sum_i d_i^2-2\sum_{i<j}(b_i+b_j)_+ .
+\end{equation}
+All nearest threshold partitions arise from the graphs on
+$1,\ldots,n$ containing all pairs $i<j$ with $b_i+b_j>0$,
+any subset of the pairs with $b_i+b_j=0$, and no other edges.
+\end{theorem}
+
+\begin{proof}
+Use the order-ideal description of threshold partitions
+\cite[Theorem 2.1]{BSS}. With vertices in decreasing degree order,
+the edge set is closed downwards among pairs $i<j$ in coordinatewise
+order, and every such set yields a threshold graph with degrees in
+that order. For instance, downward closure means that the neighbors
+of each vertex are an initial segment of the ordered vertices after
+omitting the vertex itself. One can also see the recursive construction
+directly. If the last vertex has a neighbor, the first vertex is
+adjacent to every other vertex. Otherwise remove the isolated last
+vertex. In each case the smaller set of pairs remains downward closed.
+
+Starting at the zero vector, the cost at position $i$ changes by
+$2k-1-2d_i$ when its degree increases from $k-1$ to $k$.
+In a downward closed edge set an edge $i<j$ is the $(j-1)$-st
+neighbor of $i$ and the $i$-th neighbor of $j$. Its combined
+contribution to the change is therefore
+\[
+ (2j-3-2d_i)+(2i-1-2d_j)=-2(b_i+b_j).
+\]
+This is an additive formula for the total change, by summing the
+successive increments at each vertex. Since the $b_i$ are strictly
+decreasing, taking all negative costs and any selection of zero
+costs always gives a downward closed set. This achieves the
+unconstrained minimum, so every minimum must make precisely these
+choices.
+\end{proof}
+
+Formula \eqref{pairs} takes linear time on sorted input in the
+arithmetic model. For each $i$, the last position satisfying
+$b_j>-b_i$ moves only left as $i$ increases. Prefix sums of the
+$b_j$ evaluate the contribution from $j>i$ in constant time once
+that position is known.
+
+\subsection{Opposite diagonals}
+
+Draw $d_i$ cells in row $i$, starting in column one. For
+$0\le j\le n-2$ let $p_j$ count the cells with column minus row
+equal to $j$, and $q_{j+1}$ those with row minus column equal to
+$j+1$. Extend both sequences by zeros. For integers $t$ put
+$A(t)=|\{i:b_i\ge t\}|$. Then
+\[
+ p_j=A(j+1),\qquad q_{j+1}=A(-j)-(j+1)
+ \quad (0\le j\le n-2).
+\]
+The first $j+1$ rows qualify for $A(-j)$ automatically, and lie
+above the start of that lower diagonal. Both sequences are
+nonincreasing and drop by at most one in a step, since the $b_i$
+are distinct and the final diagonal sizes are at most one.
+
+\begin{lemma}\label{lem:diag}
+For every such list,
+\begin{equation}\label{diag}
+ \delta(d)^2=\sum_{j=0}^{n-2}(p_j-q_{j+1})^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Give a cell in column $k$ weight $2k-1$. Summing by rows gives
+$\sum_i d_i^2$, while summing by diagonals gives
+\[
+ \sum_i d_i^2
+ =\sum_{j=0}^{n-2}\left(p_j^2+2jp_j+q_{j+1}^2\right).
+\]
+For ordered pairs of rows, $(b_i+b_k)_+$ counts the integers
+$t$ satisfying $1-b_k\le t\le b_i$. Consequently
+\[
+ \sum_{i,k}(b_i+b_k)_+
+ =\sum_{t\in\mathbb Z} A(t)A(1-t)
+ =2\sum_{j=0}^{n-2} p_j(q_{j+1}+j+1).
+\]
+The diagonal terms $i=k$ on the left sum to
+$2\sum_i(b_i)_+=2\sum_j p_j$. Subtracting these terms gives the
+second sum with its factor two in \eqref{pairs}, and cancellation
+yields \eqref{diag}.
+\end{proof}
+
+The two arrays $p_j,q_{j+1}$ determine the diagram uniquely, since
+on each diagonal the cells form an initial segment starting at the
+first row or first column.
+
+\section{Tree profiles and a lower construction}
+
+A nonincreasing positive integer list of length $n\ge2$ is a
+tree degree list exactly when the sum is $2n-2$. Sufficiency follows
+by deleting a one and reducing an entry greater than one, then
+restoring the leaf after induction. Thus the admissible lists in
+Theorem~\ref{thm:maximum} are realizable.
+
+Suppose the largest degree $D$ occurs at least $2D$ times. In
+\eqref{pairs} all contributing pairs have $i+j\le 2D+1$, so
+only the first $2D$ positions are needed. The saving from those
+pairs is
+\begin{equation}\label{saving}
+ 2\sum_{i<j}(b_i+b_j)_+
+ =\sum_{u=0}^{D-1}(2u+1)(2u+2)=\frac{D(D+1)(4D-1)}3 .
+\end{equation}
+Indeed for $i=1,\ldots,D$ the positive summands before doubling
+run down from $2(D-i)+1$ to one. For an admissible list with
+$D=m+1$ the squared degrees sum to
+$n+(m+2)N-r(m-r)$. Substitution gives exactly $B_m$.
+
+In comparing upper bounds we may allow all $m\ge1$ in \eqref{Bm}
+without changing the maximum. For $m\ge2$,
+\begin{equation}\label{difference}
+ F_m-F_{m-1}=N-(2m+1)(2m+2).
+\end{equation}
+If $N<m(2m+3)$, this difference is less than
+$-2m^2-3m-2$, whereas $F_{m-1}-B_{m-1}\le(m-1)^2/4$.
+Hence $B_m<B_{m-1}$. In particular every maximizing $m\ge2$
+has $h\ge2m+3$. The parameter $m=1$ is always admissible for
+$n\ge6$, and satisfies $h\ge2m+3$ when $n\ge7$.
+
+\section{Proof of the maximum}
+
+For a tree every row of the diagram is nonempty. Consequently
+$q_{j+1}\ge1$ for $0\le j\le n-2$. Define
+\[
+ a_j=p_j,\qquad c_j=q_{j+1}-1,\qquad w_j=c_j-a_j
+ \qquad(0\le j\le n-2),
+\]
+and extend $a,c,w$ by zeros. Both $a,c$ are nonnegative and
+nonincreasing, with successive drops at most one. In particular
+$|w_{j+1}-w_j|\le1$. If $a_0=k$, then $q_1$ is $k-1$ or $k$
+by inspecting the first diagonal below the main one. Thus
+$w_0=-2$ or $-1$. Counting the diagram and using \eqref{diag}
+gives
+\begin{align}
+ \sum_j(a_j+c_j)&=n-1,\qquad
+ \sum_j |w_j|=n-1-2\sum_j\min(a_j,c_j),\label{area}\\
+ \delta(d)^2&=n-1+\sum_j(w_j^2+2w_j).\label{distance}
+\end{align}
+Write $M=\max_j w_j\ge0$, $K=\max_j(-w_j)\ge1$.
+
+\subsection{When the positive values control the bound}
+
+Assume $M=m\ge1$ and $K\le m+1$. Let $j_*$ be the first
+position at which $w_{j_*}=m$. Then $c_0\ge c_{j_*}\ge m$ and
+$a_0\ge m+1$. We have $j_*\ge m+1$ by the step bound. For
+$0\le j\le m$ we therefore have
+\[
+ \min(a_j,c_j)\ge \min(m+1-j,m).
+\]
+Summing this inequality in \eqref{area} gives
+\begin{equation}\label{mass}
+ \sum_j |w_j|\le U:=n-1-m^2-3m.
+\end{equation}
+
+For a positive value $w_j=h$ write $w_j^2+2w_j$ as
+$(m+2)h-h(m-h)$. For a negative value $w_j=-h$ the corresponding
+expression is $(m+2)h-h(m+4-h)$. We call the subtracted quantities
+losses. There is at least one $-1$, of loss $m+3$, and at least
+two copies of each positive integer $1,\ldots,m-1$, one on the
+way up to $m$ and one on the way back to zero. Reserve one such
+$-1$ and two copies of each of those positive values. Their
+combined positive-value loss is
+\[
+ 2\sum_{h=1}^{m-1}h(m-h)=(m^3-m)/3 .
+\]
+
+We must also account for the remainder of $N$ modulo $m$.
+For an integer $v\ge0$ put $\rho(v)=s(m-s)$ with
+$s=v\bmod m$. This function is subadditive. For residues
+$s,t$ the difference $\rho(s)+\rho(t)-\rho(s+t)$ is $2st$
+when $s+t\le m$, and $2(m-s)(m-t)$ otherwise. In particular
+the inequality is strict whenever both residues are nonzero.
+
+Every unreserved positive value $h$ has loss $\rho(h)$.
+Each additional negative value $-h$ costs strictly more than
+$\rho(h)$, including $h=m+1$ by direct substitution. Any unused
+mass $U-\sum_j|w_j|$ in the bound $(m+2)U$ costs $m+2$ per
+unit, strictly more than $\rho(1)$. The total mass still to be
+charged, including this unused mass, equals
+\[
+ U-1-m(m-1)=N-2m(m+1)\equiv r\pmod m .
+\]
+Subadditivity thus supplies a further loss of at least $r(m-r)$.
+Equation \eqref{distance} now yields
+\begin{align}
+ \delta(d)^2&\le n-1+(m+2)U-(m+3)-(m^3-m)/3-r(m-r)
+ =B_m.\label{positive}
+\end{align}
+
+\subsection{When the negative values are larger}
+
+Suppose $K\ge M+2$ and $K\ge3$. Now $a_0\ge K$ and
+$c_0\ge K-2$. Since both decrease by at most one, \eqref{area}
+gives
+\[
+ \sum_j |w_j|\le n-1-(K-2)(K-1).
+\]
+Bound each positive contribution $w_j^2+2w_j$ by $K|w_j|$.
+A negative entry $-h$ gives $Kh-h(K-h)-2h$.
+Since $w_0=-1$ or $-2$ and the sequence eventually vanishes,
+the negative magnitudes include two copies of $1,\ldots,K-1$
+except possibly one missing copy of one. They also include $K$.
+Their sum is therefore at least $K^2-1$, and their total loss
+from $h(K-h)$ is at least $(K^3-K)/3-(K-1)$. Hence
+\begin{align*}
+ \delta(d)^2
+ &\le n-1+K\bigl(n-1-(K-2)(K-1)\bigr)
+       -(K^3-K)/3+(K-1)-2(K^2-1)\\
+ &= F_{K-2}-2K(K-1)<B_{K-2},
+\end{align*}
+where the last step uses $F_{K-2}-B_{K-2}\le(K-2)^2/4$.
+
+The only cases left have $M=0$ and $K\le2$. Then every term
+$w_j^2+2w_j$ is nonpositive. For $n\ge7$ this gives
+$\delta(d)^2\le n-1<4(n-5)=B_1$.
+
+\subsection{Equality}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:maximum}]
+For $n\ge7$ only equality in \eqref{positive} can yield a
+maximizing list. The construction and \eqref{difference} show
+that the maximum over all $B_m$ is attained. We prove uniqueness
+of the partition at any maximizing $m$.
+
+Equality requires $\sum_j|w_j|=U$, just one negative entry
+$w_0=-1$, and at most one unreserved positive entry smaller than
+$m$. Indeed unused mass and extra negative entries carry strict
+losses, and two nonzero residues give a strict loss by subadditivity.
+Equality in \eqref{mass} forces
+$\min(a_j,c_j)=\min(m+1-j,m)$ for $0\le j\le m$ and zero
+thereafter. Thus $c_0=m$, $a_0=m+1$ and $c_j=m$ up to $j_*$.
+Since $w_j\ge0$ for $j\ge1$,
+\[
+ a_j=\max(0,m+1-j)\quad(j\ge0),\qquad j_*=m+1 .
+\]
+After that first peak the values $w_j=c_j$ are nonincreasing.
+The descent contains each height $1,\ldots,m-1$ once, with
+a single additional occurrence at height $r$ if $r>0$.
+All other positive entries have height $m$, and their number is
+fixed by \eqref{mass}. This determines both diagonal arrays and
+hence the entire degree partition.
+
+The list constructed at this maximizing $m$ has $h\ge2m+3$.
+Its largest degree is $m+1$, so $c_j\le m$ everywhere and
+$a_{m+1}=0$. The first $2m+3$ equal degrees imply
+$q_{m+2}=m+1$, so $w_{m+1}=m$. Also $K\le m+1$ since
+$a_j\le m+1$. Thus the constructed list is in the case just
+analyzed. As it attains $B_m$, it is the unique partition at
+that parameter.
+
+For $n=6$ the excesses above one partition four. In order
+$(4),(3,1),(2,2),(2,1,1),(1,1,1,1)$, formula \eqref{pairs}
+gives squared distances $0,2,4,2,4$, respectively.
+\end{proof}
+
+\begin{corollary}
+The path is the unique maximizing tree for $7\le n\le31$.
+It ties at $n=6,32,33$ and is strictly suboptimal for every $n\ge34$.
+As $n\to\infty$ the largest squared distance is
+$n^{3/2}/3+O(n)$.
+\end{corollary}
+
+\begin{proof}
+For $n\le33$, \eqref{difference} makes every $F_m$ with $m\ge3$
+strictly smaller than $F_1$.
+The difference $B_2-B_1=n-32-(N\bmod 2)$ gives all comparisons
+for $n\ge7$, since $m=2$ is admissible from $n=14$ onward.
+At $n=6$ use the direct calculation above. For the asymptotic
+claim, $mN-4m^3/3$ has maximum $N^{3/2}/3$ over nonnegative reals
+at $m=\sqrt N/2$. This bounds $B_m$ above by $N^{3/2}/3+3N$.
+Taking a nearest integer to $\sqrt N/2$ is admissible for all large
+$n$, with the other terms and the rounding cost in \eqref{Bm}
+bounded by $O(N)$.
+\end{proof}
+
+\section{Lower bounds and cyclomatic number}
+
+Let $G$ be connected of order $n\ge2$, with $\ell$ leaves,
+$r=n-\ell$ nonleaves and cyclomatic number $\mu=|E(G)|-n+1$.
+King \cite[Section 6.3]{King} asks whether the tree lower bound
+$r-3$ can be improved by a constant factor, and proposes a
+lower bound $r-3+c\mu$ for connected graphs with $c>0$.
+The complete graph for $n\ge4$ is itself threshold and immediately
+disproves the latter assertion. The following gives a sharp
+alternative.
+
+\begin{theorem}\label{thm:lower}
+Every such graph satisfies
+\[
+ \delta(G)^2\ge2(r-2-\mu).
+\]
+For every $\mu\ge0$, $r\ge\mu+3$ and $\ell\ge r-1-\mu$ this is
+attained by a connected graph with those parameters. In particular
+the best universal constant in $\delta(T)^2\ge c(r-3)$ for trees
+is $c=2$.
+\end{theorem}
+
+\begin{proof}
+It suffices to take $r\ge3$. From the degree sum and the numbers
+of leaves and nonleaves,
+\[
+ d_1\le n-r+2\mu,\qquad d_1+d_2\le n-r+2+2\mu.
+\]
+Take any threshold partition $\tau$, with $t$ zeros and $s$
+entries of at least two. If it vanishes identically the result
+is immediate. Otherwise $\tau_1=n-t-1$ since its nonisolated
+part has a universal vertex. If $s\ge2$, deleting that vertex
+leaves exactly $s-1$ nonisolated vertices in another threshold
+graph, giving $\tau_2=s-1$.
+
+Each zero costs at least one in squared distance, and each
+position $s<i\le r$ costs at least one. Any overlap costs at least
+four. When $s\ge2$ these counts omit the first two positions,
+whose squared errors are at least their signed differences.
+Consequently
+\begin{align*}
+ \|d-\tau\|^2
+ &\ge t+r-s+(\tau_1-d_1)+(\tau_2-d_2)\\
+ &=n+r-2-d_1-d_2\ge 2(r-2-\mu).
+\end{align*}
+For $s\le1$ the same counting at positions $2,\ldots,r$ gives
+$\|d-\tau\|^2\ge t+r-1+\tau_1-d_1
+=n+r-2-d_1\ge2(r-1-\mu)$.
+
+For equality, join two vertices $u,v$ by an edge and by $\mu$
+internally disjoint paths of length two. Attach $\ell-1$ leaves
+at $u$ and a path of length $r-\mu-1$ at $v$. The resulting graph
+has the required parameters and degree partition
+\[
+ (\ell+\mu,\ \mu+2,\ \underbrace{2,\ldots,2}_{r-2},\
+ \underbrace{1,\ldots,1}_{\ell}).
+\]
+For a comparison threshold graph take a star of degree $\mu+1$
+and enough isolated vertices to give $\ell+\mu$ vertices. Add
+one universal vertex and finally $r-1-\mu$ isolates. The first
+two degrees agree with those of $G$, followed by $\mu+1$ twos
+and then ones before the isolates. Thus $r-\mu-3$ twos have
+become ones and $r-1-\mu$ ones have become zeros. The squared
+distance is exactly $2(r-2-\mu)$. Taking $\mu=0$ and letting
+$r$ tend to infinity proves optimality of the factor two.
+\end{proof}
+
+\section{Checks and scope}
+
+The companion script \texttt{check.py} independently generates
+threshold partitions by binary creation sequences. For every
+nonincreasing length-$n$ list in $\{0,\ldots,n-1\}$, $1\le n\le9$,
+it tests the minimum and the complete set of nearest partitions in
+Theorem~\ref{thm:formula} against the full set of threshold
+partitions. This gives $33\,098$ input lists, including nongraphical
+ones. The script also computes \eqref{diag} directly by counting
+cells.
+
+For trees, the script generates the partitions of $n-2$ and adds
+one to each entry, padding with ones to length $n$. It checks
+Theorem~\ref{thm:maximum}, including the maximizing lists, and the
+tree lower bound on $313\,058$ degree partitions at orders six
+through forty-four. It also tests Theorem~\ref{thm:lower} on all
+$27\,475$ connected labeled graphs of orders two through six by
+filtering all edge sets for connectivity.
+
+The order-ideal description, threshold gap and questions are from
+the sources below. The Euclidean formulas, extremal argument on
+diagonal sizes and lower-bound comparison were developed for this
+project. These are candidate proofs pending independent review.
+The finite tests do not certify the general claims.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 17:43 UTC (09:43 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/threshold-distance}{\texttt{problems/graph-hunt-2/threshold-distance}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{BSS}
+A. Bhattacharya, S. Sivasubramanian and M. K. Srinivasan,
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1r46}
+{The polytope of degree partitions}, \emph{Electron. J. Combin.}
+\textbf{13} (2006), R46.
+\bibitem{HIS}
+P. L. Hammer, T. Ibaraki and B. Simeone,
+\href{https://doi.org/10.1137/0602006}{Threshold sequences},
+\emph{SIAM J. Algebraic Discrete Methods} \textbf{2} (1981),
+39--49. See equation (20) and Theorem~18.
+\bibitem{King}
+P. M. King,
+\href{https://doi.org/10.46793/match.98-1.24526}{A geometric
+topological index via threshold partitions},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{98} (2027),
+149--175. See pp.~171--172.
+\end{thebibliography}
+\end{document}

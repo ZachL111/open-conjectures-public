@@ -1,0 +1,437 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Interval bounds for hitting times in finite Markov chains},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Interval bounds for hitting times}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Interval bounds for hitting times\\[3pt] in finite Markov chains\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{abstract}
+For an arbitrary $n$-state Markov chain, let $\tau$ be the first
+visit to a target. We show that the probability of a hit in
+$[t,t+n]$ is at most $C n^{3/2}/t$ and that this order is optimal.
+This gives a sharp replacement for Holroyd's interval conjecture,
+which Chiclana disproved. The bound also gives the correct order for
+windows of length at least $n^{1/2+\varepsilon}$ for each fixed
+$\varepsilon>0$. In continuous time we bound the hitting density
+at $t$ by $\sqrt{n-1}/(2t)$. Both results apply to nonreversible
+chains. The proof follows the difference of the conditional
+probabilities of hitting by a deadline for two independent copies.
+\end{abstract}
+
+\section{Results}
+
+Let $X$ be a time-homogeneous Markov chain on $n\ge2$ states and
+$\tau$ its first hitting time of a nonempty set $B$, started at
+$x\notin B$. A hit may have probability less than one, in which case
+$\tau=\infty$ on the remaining event. Write $m=n-|B|$ for the
+number of states outside $B$.
+
+In discrete time Holroyd's conjecture, recorded by Norris, Peres
+and Zhai \cite[Conjecture~7.2 in the preprint]{NPZ}, proposed
+an $O(n/t)$ bound on $\PP_x(t\le\tau\le t+n)$ for a single target
+and $t>n$. Chiclana \cite[Proposition~B.1]{C} disproved this even
+on trees of bounded degree. For arbitrary chains, the general
+single-time bound $n/t$ of \cite[Proposition~1.1]{NPZ} gives an
+interval bound of order $n^2/t$. Their Theorem~1.3 gives
+$O(n^{3/2}/t)$ by summation in the reversible case. We obtain that
+order for every chain.
+
+\begin{theorem}\label{th:interval}
+For all integers $n\ge2$ and $t>n$,
+\[
+ \sup_{X,x,y}\PP_x(t\le\tau_y\le t+n)
+       \asymp \min\{1,n^{3/2}/t\}.
+\]
+Here the supremum is over all discrete-time chains on $n$ states and
+distinct states $x,y$, and $\tau_y$ denotes the first hit of $y$.
+The constants are absolute.
+\end{theorem}
+
+We prove a more general estimate with a parameter controlling the
+tradeoff for shorter windows.
+
+\begin{theorem}\label{th:windows}
+For integers $t,L\ge1$ and $0<\beta\le1$,
+\begin{equation}\label{eq:bound}
+ t\PP_x(t\le\tau\le t+L)
+ \le C\left(L\sqrt{m/\beta}+m L^\beta\right)
+\end{equation}
+with an absolute constant $C$. For every fixed $\varepsilon>0$,
+if $L\ge n^{1/2+\varepsilon}$ and $t>n$, then
+\[
+ \sup_{X,x,y}\PP_x(t\le\tau_y\le t+L)
+       \asymp_\varepsilon \min\{1,L\sqrt n/t\}.
+\]
+\end{theorem}
+
+There is a particularly short proof of the continuous-time analogue.
+
+\begin{theorem}\label{th:continuous}
+For a finite continuous-time chain with generator $Q$, write
+$F_i(t)=\PP_i(\tau\le t)$ and $f_i(t)=F_i'(t)$ for $t>0$. Then
+\[
+              t f_x(t)\le \sqrt{m F_x(t)(1-F_x(t))}
+                     \le \tfrac12\sqrt m.
+\]
+The order $\sqrt m$ is sharp even on a directed path.
+\end{theorem}
+
+
+\section{Two independent chains in continuous time}
+
+\begin{proof}[Proof of Theorem~\ref{th:continuous}]
+Make $B$ absorbing. Then $F(u)=e^{uQ}\one_B$, so $f=QF$ and
+$f_i=0$ on $B$. Fix $t>0$, put $p_i(s)=\PP_x(X_s=i)$ and let
+$X'$ be an independent copy of the chain with the same start. The
+processes
+\[
+             M_s=F_{X_s}(t-s),\qquad M'_s=F_{X'_s}(t-s),
+                   \qquad 0\le s\le t
+\]
+are the two conditional probabilities of success by time $t$.
+They are martingales, so $Z_s=|M_s-M'_s|$ is a submartingale.
+
+When both chains are at the same state $i$ at time $s$, $Z_s=0$.
+The contribution of exactly one jump in the next $h$ units of time
+gives conditional expected increase of at least
+\[
+  2h\sum_{j\ne i}Q_{ij}|F_j(t-s)-F_i(t-s)|+O(h^2)
+      \ \ge\ 2h f_i(t-s)+O(h^2).
+\]
+The error is uniform in $s\le t-h$ for the fixed chain and deadline,
+by bounded rates and bounded derivatives on $[0,t]$. At all other
+pairs the expected increase is nonnegative. Sum over equal mesh
+intervals and pass to the limit. By independence and the terminal
+Bernoulli laws,
+\[
+ \int_0^t\sum_{i\notin B} p_i(s)^2 f_i(t-s)\,ds
+ \le \tfrac12\EE Z_t=F_x(t)(1-F_x(t)).
+\]
+On the other hand the semigroup identity gives
+$f_x(t)=\sum_i p_i(s)f_i(t-s)$. Integrating this and applying
+Cauchy--Schwarz with weights $f_i(t-s)$ yields
+\[
+       (t f_x(t))^2
+       \le F_x(t)(1-F_x(t))\sum_{i\notin B}F_i(t).
+\]
+The last sum is at most $m$.
+
+For sharpness take $m$ successive transitions at rate one along a
+directed path to the target. The density of this sum of independent
+unit-rate exponentials is $e^{-t}t^{m-1}/(m-1)!$ by convolution.
+At $t=m$ we obtain $t f_x(t)\sim\sqrt{m/(2\pi)}$ by Stirling's
+formula.
+\end{proof}
+
+\section{A smoothed deadline in discrete time}
+
+The continuous-time argument uses the possibility that just one of
+the two chains moves in a short time. In discrete time both copies
+can take a deterministic step together, giving zero immediate
+increase of their absolute difference. We compensate by waiting for
+a return to a common state. States with few short returns will be
+estimated directly.
+
+For an integer $L\ge1$ put
+\[
+  K(r)=c_L e^{-|r|/L}, \qquad
+  c_L=\frac{1-e^{-1/L}}{1+e^{-1/L}},\qquad r\in\mathbb Z .
+\]
+This is a probability mass function with $c_L\asymp1/L$.
+Use the following smoothed masses and distribution functions,
+with the integrand zero for an infinite hitting time,
+\[
+ d_i(u)=\EE_i K(u-\tau),\qquad H_i(u)=\sum_{v\le u}d_i(v),
+               \qquad u\in\mathbb Z .
+\]
+For $i\in B$, these are just $K$ and its cumulative sum.
+For every $i$, $\sum_u d_i(u)\le1$ and the triangle inequality gives
+\begin{equation}\label{eq:comparable}
+            d_i(v)\ge e^{-|u-v|/L}d_i(u).
+\end{equation}
+
+
+For $s=0,1,\ldots$ write $s_*=s\wedge\tau$ and put
+\[
+  D_s=d_{X_{s_*}}(t-s_*),\qquad M_s=H_{X_{s_*}}(t-s_*).
+\]
+They are bounded martingales since, outside $B$, the two functions
+satisfy the one-step recursion with $u$ reduced by one on the next
+step. Equivalently these are conditional expectations of $K(t-\tau)$
+and $\sum_{v\le t}K(v-\tau)$ given the path so far.
+
+Let $p_i(s)=\PP_x(X_s=i,s<\tau)$ and put
+\[
+               A_i=\sum_{s\ge0}p_i(s)d_i(t-s)
+                          \quad (i\notin B).
+\]
+Summing the conditional expectation identity for $D_s$ before the
+hit and using nonnegativity gives
+\begin{equation}\label{eq:A}
+ \sum_{i\notin B}A_i
+   =\EE_x[\tau K(t-\tau)\one_{\{\tau<\infty\}}]
+   \ge c\,\frac{t}{L}\PP_x(t\le\tau\le t+L).
+\end{equation}
+The product on the left of the inequality is interpreted as zero
+on a missed hit.
+
+\section{States with few or many returns}
+
+When $L=1$, every $A_i\le1$ since $\sum_u d_i(u)\le1$.
+Thus \eqref{eq:A} already gives \eqref{eq:bound}. In the rest of
+the estimates suppose $L\ge2$. For $i\notin B$ write
+\[
+             G_i(r)=\sum_{s=0}^r\PP_i(X_s=i,s<\tau).
+\]
+Divide the states outside $B$ into two classes,
+\[
+ \mathcal L=\{i:G_i(L)\le L^\beta\},
+ \qquad \mathcal H=\{i:G_i(L)>L^\beta\}.
+\]
+For a block $I$ of $L$ consecutive nonnegative integers,
+$\sum_{s\in I}p_i(s)\le G_i(L)$ by stopping on the first visit to
+$i$ in that block before the hit. By \eqref{eq:comparable} the
+largest $d_i(t-s)$ on $I$ is at most $e$ times its average there.
+Partitioning the nonnegative integers into such blocks gives
+\begin{equation}\label{eq:low}
+         A_i\le eG_i(L)/L\le e L^{\beta-1}
+                          \quad (i\in\mathcal L).
+\end{equation}
+
+\begin{lemma}\label{lem:return}
+For each $i\in\mathcal H$ there is an integer $1\le h_i\le2L$
+such that
+\[
+    \PP_i\bigl(\exists r\in(h_i/2,h_i]:
+                         X_r=i,\ r<\tau\bigr)\ge c\beta
+\]
+for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Compare $G_i(0)=1$ with its values at
+$1,2,4,\ldots,2^{\lceil\log_2 L\rceil}$. There are at most
+$3\log_2 L$ successive ratios. Their product exceeds $L^\beta$, so
+one has
+\[
+                 G_i(h_i)>2^{\beta/3}G_i(\lfloor h_i/2\rfloor).
+\]
+The expected number of visits in the indicated interval is the
+difference of these two $G_i$ values. Conditional on a first such
+visit, the expected count including that visit is at most $G_i(h_i)$
+by the strong Markov property. The probability in the lemma is
+therefore at least $1-2^{-\beta/3}\ge c\beta$.
+\end{proof}
+
+\begin{lemma}\label{lem:high}
+For an absolute constant $C$,
+\[
+                      \sum_{i\in\mathcal H} A_i^2\le C/\beta.
+\]
+\end{lemma}
+\begin{proof}
+Use two independent copies started from $x$, writing primes for the
+second copy. In the joint filtration $\mathcal F_s$ the processes
+$M_s,M'_s,D_s$ are still martingales, and
+$Z_s=|M_s-M'_s|$ is a submartingale between zero and one. Put
+\[
+       W_s=\one_{\{s<\tau\wedge\tau',\ X_s=X'_s\in\mathcal H\}} D_s .
+\]
+
+Suppose at time $s$ the two copies occupy the same $i\in\mathcal H$
+before either hit. Put $h=h_i$. Conditional on $\mathcal F_s$,
+look at the first copy and let $\sigma$ be its first return time
+measured from $s$ in $(h/2,h]$ before hitting $B$, setting
+$\sigma=h$ if there is no such return. On the return event,
+\[
+ \begin{aligned}
+ M_s-M_{s+\sigma}
+    &=H_i(t-s)-H_i(t-s-\sigma)\\
+    &=\sum_{r=0}^{\sigma-1}d_i(t-s-r)
+      \ge\tfrac12 h e^{-2}d_i(t-s)
+ \end{aligned}
+\]
+by \eqref{eq:comparable}. Given $\mathcal F_s$ and the first copy's
+future, $\sigma$ is fixed and $M'_{s+\sigma}$ has conditional mean
+$M'_s=M_s$ by independence. Jensen's inequality, optional sampling
+for $Z$ and Lemma~\ref{lem:return} give
+\begin{equation}\label{eq:profit}
+ \begin{aligned}
+ \EE[Z_{s+h}-Z_s\mid\mathcal F_s]
+    &\ge\EE[Z_{s+\sigma}\mid\mathcal F_s]\\
+    &\ge\EE[|M_{s+\sigma}-M_s|\mid\mathcal F_s]
+     \ge c\beta h\, d_i(t-s).
+ \end{aligned}
+\end{equation}
+Here $Z_s=0$ and $\sigma$ is a bounded stopping time relative to
+$s$. On the same event, the second martingale gives
+\[
+      \EE\left[\sum_{r=0}^{h-1}W_{s+r}\ \middle|\ \mathcal F_s\right]
+         \le\sum_{r=0}^{h-1}\EE[D_{s+r}\mid\mathcal F_s]
+         =h\,d_i(t-s).
+\]
+
+Starting at $s=0$, advance $h_i$ steps in the above situation and
+one step otherwise. In the latter case $W_s=0$ and the expected
+increment of $Z$ is nonnegative. Each decision uses only the
+current information. The successive block starts are stopping times
+bounded by $2L$ times the number of completed blocks, so the same
+conditional estimates apply there. Summing \eqref{eq:profit} and
+the bound on the block sums for the first $N$ blocks telescopes
+the increments of $Z$. Letting $N\to\infty$ by monotone convergence
+gives
+\[
+       \sum_{s\ge0}\EE W_s
+       =\sum_{i\in\mathcal H}\sum_{s\ge0}p_i(s)^2 d_i(t-s)
+       \le C/\beta .
+\]
+The equality uses independence. Finally $A_i^2\le\sum_s p_i(s)^2
+d_i(t-s)$ by Cauchy--Schwarz and $\sum_s d_i(t-s)\le1$.
+\end{proof}
+
+Now \eqref{eq:A}, \eqref{eq:low} and Lemma~\ref{lem:high} give
+\[
+ \frac{t}{L}\PP_x(t\le\tau\le t+L)
+       \le C\left(m L^{\beta-1}+\sqrt{m/\beta}\right).
+\]
+This proves \eqref{eq:bound}. If $L\ge n^{1/2+\varepsilon}$ take
+$\beta=2\varepsilon/(1+2\varepsilon)$. Then
+$L^{1-\beta}\ge\sqrt n$, as required for the second upper bound
+of Theorem~\ref{th:windows}. In particular take $\beta=1/2$ for
+Theorem~\ref{th:interval}.
+
+
+\section{Examples and sharpness}
+
+For all integers $t>n$ and $L\ge1$ there are examples giving
+\begin{equation}\label{eq:lower}
+ \sup_{X,x,y}\PP_x(t\le\tau_y\le t+L)
+        \ge c\min\{1,(n+L\sqrt n)/t\}.
+\end{equation}
+For the first term use the periodic construction of
+\cite[Claim~2.1]{NPZ}, credited there to Kozma and Zeitouni.
+Run around a directed cycle of $m=n-1$ states with one chance per
+lap to leave for the target. For $m=1$ the cycle is a holding step.
+Choose the start so that $t$ is the $k$th possible exit step,
+$k=\lceil t/m\rceil$. With exit probability $1/k$ the chance of
+a hit exactly at $t$ is $(1-1/k)^{k-1}/k\ge c n/t$.
+
+For the second term take a directed path of $m=n-1$ steps to the
+target, advancing with probability $p=m/t$ at every step and holding
+otherwise. This is the classical sum of $m$ independent geometric
+variables used in \cite[Sections~3--4]{NPZ}. Put
+$w=\sqrt{t(t-m)/m}$. Counting successes before the last step and
+applying Stirling's bounds gives
+\[
+ a_0:=\PP_x(\tau_y=t)
+    =\frac mt\,\PP(\operatorname{Bin}(t,m/t)=m)
+    \asymp\frac mt\sqrt{\frac{t}{m(t-m)}}=\frac1w .
+\]
+Writing $a_j=\PP_x(\tau_y=t+j)$, for integers $j\ge0$ the ratio is
+\[
+ \frac{a_{j+1}}{a_j}
+    =\frac{(1-p)(t+j)}{t-m+1+j}
+    =\left(1+\frac{1+j m/t}{(t-m)(1+j/t)}\right)^{-1}.
+\]
+Consequently $a_j/a_0\ge
+\exp(-j/(t-m)-m j^2/(2t(t-m)))$, bounded below by a positive
+constant for $0\le j\le w$, since
+$w/(t-m)=\sqrt{1/m+1/(t-m)}\le\sqrt2$.
+Summing up to $\min(L,\lfloor w\rfloor)$ yields at least
+$c\min(1,L/w)\ge c\min(1,L\sqrt m/t)$.
+Taking the larger of the two examples gives \eqref{eq:lower}.
+This proves the lower bounds in Theorems~\ref{th:interval}
+and~\ref{th:windows}.
+
+For intermediate windows these estimates leave room. For example
+$L$ of order $\sqrt n$ permits an upper bound of order
+$n\sqrt{\log(2+n)}/t$ by taking $\beta=1/\log(2+n)$,
+where \eqref{eq:lower} has numerator of order $n$.
+
+
+\section*{Provenance and checks}
+
+This candidate proof awaits independent review. The question, earlier
+point bounds and standard examples are from \cite{NPZ}. Chiclana
+\cite{C} refuted the original conjecture. A separate project draft
+\cite{H} studies sharp constants under reversibility. The proposed
+contribution here is the pair of deadline martingales, combined in
+discrete time with the return estimate and the choice of successive
+observation times. The accompanying \texttt{check.py} tests the
+discrete conditional estimates using rational geometric smoothing
+on small chains. None of the results relies on those computations.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:45 UTC (10:45 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/surprise-interval}{\texttt{problems/graph-hunt-2/surprise-interval}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+R.~Chiclana,
+Nonconcentration of hitting times for random walks on graphs,
+\href{https://arxiv.org/abs/2605.17513v1}{arXiv:2605.17513v1}
+(17 May 2026).
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{doi:10.1017/S0963548317000074}.
+Numbering quoted from
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}
+(4 August 2014).
+
+\bibitem{H}
+Z.~J.~Lewis,
+Sharp hitting windows in reversible Markov chains,
+preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/holroyd}{\texttt{problems/graph-hunt-2/holroyd}}.
+\end{thebibliography}
+\end{document}

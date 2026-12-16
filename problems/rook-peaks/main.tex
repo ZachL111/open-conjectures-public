@@ -1,0 +1,77 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,longtable,booktabs}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Separated peaks of Garsia-Remmel rook polynomials},
+ pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Separated peaks of rook polynomials}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{highlight}{RGB}{181,72,23}
+\newcommand{\rookprofile}{%
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{semilogxaxis}[
+    width=.96\linewidth,height=5.15cm,
+    xmin=3,xmax=700000,ymin=0,ymax=470000,
+    xtick={10,100,1000,10000,100000},
+    ytick={0,100000,200000,300000,400000},
+    yticklabels={0,100,200,300,400},
+    ylabel={Coefficient (thousands)},xlabel={Deleted cells $d$ (logarithmic scale)},
+    axis lines=left, axis line style={gray!75},tick style={gray},
+    tick label style={font=\small},label style={font=\small},ymajorgrids,
+    grid style={gray!22},scaled y ticks=false,
+    tick align=outside,enlarge x limits=false]
+    \addplot[no marks,ink,thick] table {profile.dat};
+    \addplot[only marks,mark=*,mark size=1.9pt,highlight]
+       coordinates {(212,305378) (404,99650) (6412,369846) (12820,131602) (320002,438783)};
+  \end{semilogxaxis}
+  \end{tikzpicture}
+  \par\small\textit{Rank two.} The dots mark the five coefficients in the table.
+  \end{center}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Separated peaks of Garsia--Remmel\\[3pt]rook polynomials\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+We prove a conjecture of Lewis and Morales by adjoining two long rows to
+a square Ferrers board. One partition gives nonunimodal Garsia--Remmel
+rook polynomials in every rank from two through any prescribed $K$.
+For a fixed rank $k\ge2$ and fixed $A>1$, we also show that the largest
+number of peaks separated by a drop of a factor greater than $A$ on
+boards of area at most $n$ is $\Theta_{k,A}(\log n)$. The lower bound
+uses groups of rows at different scales. A weighted count of moves
+between consecutive coefficients gives the upper bound.
+\end{abstract}
+\input{proof.tex}
+\end{document}

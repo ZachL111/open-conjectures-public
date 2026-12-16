@@ -1,0 +1,489 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Possible excesses of odd weird numbers on seven primes},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Possible excesses of odd weird\\[3pt]numbers on seven primes\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted candidate proof that an odd
+weird number with seven distinct prime factors has excess
+in $\{2,6,7,11,18,22\}$, where the excess is the sum of
+its proper divisors minus the number. We also obtain a
+lower bound of ten distinct prime factors for an odd weird
+number coprime to three. Both arguments allow arbitrary
+prime exponents. A short table of small deficiencies
+allows the transfer of intervals of attainable subset sums
+throughout large families of multiples. The existence of
+an odd weird number remains open.
+\end{abstract}
+
+\section{Results}
+
+Let $\sigma(n)$ be the sum of the positive divisors of $n$
+and put
+\[
+ L(n)=\sigma(n)-n,\qquad E(n)=\sigma(n)-2n,\qquad
+ D(n)=-E(n),\qquad H(n)=\sigma(n)/n.
+\]
+Write $\omega(n)$ for the number of distinct prime divisors
+and $\mathcal P(n)$ for the subset sums of distinct proper
+positive divisors, including zero. A number $n$ is weird
+when $E(n)\ge0$ and $n\notin\mathcal P(n)$. Every weird
+number has positive excess. By complementing the subset,
+$n\in\mathcal P(n)$ is equivalent to $E(n)\in\mathcal P(n)$.
+
+\begin{theorem}\label{thm}
+Suppose $n$ is odd and weird.
+\begin{enumerate}
+\item If $3\nmid n$, then $\omega(n)\ge10$.
+\item If $\omega(n)=7$, every proper divisor of $n$ is
+strictly deficient and
+\[
+ E(n)\in\{2,6,7,11,18,22\}.
+\]
+In particular a square in this case has excess $7$ or $11$.
+\end{enumerate}
+\end{theorem}
+
+This concerns Erd\H{o}s Problem~470(i) \cite{ep}. We rely on
+the preceding six-prime exclusion and interval transfer
+argument \cite{six} and the exclusion of multiples of
+$315$, $1155$ and $1365$ on seven prime bases \cite{blocks}.
+The separate excess-five result of Tu\v{s}ar \cite{five}
+already covers one particular value removed below.
+The statement here imposes neither a size bound nor
+a restriction on prime exponents.
+
+\section{Transfer test}
+
+It is enough initially to study a weird $n$ with all proper
+divisors strictly deficient. Indeed, a representation of a
+divisor by distinct smaller divisors scales to one of $n$.
+Thus a weird number has a divisor of this minimal kind,
+and one can require that divisor to be odd or coprime to
+three whenever $n$ is. We return to the seven-base
+minimality issue in Section~\ref{minimal}.
+
+We recall the test of \cite{six}. Write $G(m)$ for the
+largest adjacent gap of $\mathcal P(m)$, $m>1$. A seed
+$m\mid n$ has the smallest $k$ prime bases of $n$ at
+specified minimum exponents. Exactly $r$ new bases remain.
+Some exponents of $m$ are fixed. The others may increase.
+Suppose $B\ge1$ is an integer and
+\begin{equation}\label{int}
+ [B,L(m)-B]\cap\mathbb Z\subseteq\mathcal P(m),\qquad
+ T(m):=L(m)-2B+1\ge m/2.
+\end{equation}
+For each base $p$ allowed to increase, with $m=p^a A$
+and $p\nmid A$, check
+\begin{equation}\label{old}
+ p^{a+1}G(A)\le T(m),\qquad
+ 2pL(A)\ge A,\qquad
+ \frac{L(A)}A\ge
+ \begin{cases}1/5&p=3,\\1/3&p\ne3.\end{cases}
+\end{equation}
+For each $0\le i<r$, let $d_{k+i}$ be a lower bound on
+the positive deficiencies of admissible multiples of $m$
+with $k+i$ bases. Check
+\begin{equation}\label{new}
+ T(m)d_{k+i}\ge 2(r-i)mG(m).
+\end{equation}
+Then \eqref{int} holds at $n$ with the same $B$. The only
+possible excesses are the positive sums below $B$ missing
+at $m$.
+
+For completeness, on passing from $m$ to $mp$, the new
+proper divisors are $m$ and $p^{a+1}$ times the proper
+divisors of $A$. The first inequality in \eqref{old}
+lets all translates of the old interval by the latter
+subset sums meet or touch. Its enlarged length in integer
+points is at least $m$ by the second inequality, so the
+weight $m$ now fits. The old lower end and reflection at
+the upper end give $G(mp)\le G(m)$. The ratio $T(m)/m$
+increases under multiplication. Moreover $G(tA)\le tG(A)$
+when $t$ is a prime different from $p$, since the sums
+$t\mathcal P(A)$ already span $tL(A)\ge A$ by the last
+inequality in \eqref{old}. All remaining weights are at most
+$A$. Thus \eqref{old} persists.
+
+Raise old bases to their final powers first. At the prefix
+$c$ just before a new prime $q$ is introduced, $j=r-i$
+bases remain, so
+\[
+ 2<H(n)<H(c)(1-1/q)^{-j},\qquad qD(c)<2jc .
+\]
+This follows from $(1-1/q)^j\ge1-j/q$. Hence
+\eqref{new} gives $qG(c)\le T(c)$, the first test in
+\eqref{old} with $a=0$. The others follow from $T(c)\ge c/2$.
+The interval extends to the end. Since $L(n)-E(n)=n$,
+any excess at least $B$ is represented.
+
+\section{Arithmetic bounds and the deficiency table}
+
+We summarize the arithmetic search of \cite{six} to specify
+the changes. At each state let $m$ be the product using the
+current minimum exponents, $s=\sigma(m)$ and $d=2m-s$.
+An active exponent $a$ denotes all exponents at least $a$.
+Split it into the fixed value and the active range starting
+at $a+1$. For the bases selected so far, an upper ratio
+$h/g$ uses $\sigma(p^a)/p^a$ for fixed exponents and
+$p/(p-1)$ for active ones. Set $D=2g-h$.
+The product $F$ of the fixed geometric sums divides
+$\sigma(n)$ and therefore $\gcd(m,F)\mid E(n)$.
+
+To search either for small deficiencies $1\le D(n)\le K$
+or for abundance with $K=0$, a next prime $q$ with $r>0$
+bases remaining must satisfy
+\begin{equation}\label{range}
+ 2-\frac{K}{mq}\le\frac hg(1-1/q)^{-r},\qquad
+ qD\le2gr+Kg/m.
+\end{equation}
+The second follows by expanding the lower bound with
+Bernoulli's inequality. The bounds can be strict for
+abundance. For $r=0$, require $mD\le Kg$, strictly for
+abundance. A nondeficient lower endpoint permits only
+$m$ itself as a target. The same principle applies to
+$mq$ where $D(mq)=dq-s$. To handle a prescribed excess
+$e$ at $r=1$, it therefore suffices to use
+$q\ge\lceil(s-e)/d\rceil$. A smaller $q$ gives excess
+greater than $e$ at $mq$. In a search with several
+permitted excesses, one can instead check the $mq$
+cases directly and then require $q>s/d$.
+
+The following bounds are outputs of \texttt{low6.py}
+and \texttt{certify.py}. For each support size we search
+positive deficiencies up to one less than the stated
+bound. No transfer test is used in preparing the table.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+Bases & Bound & Exceptions $(n,D(n))$\\
+\midrule
+3&42&$(105,18),(315,6)$\\
+4&30&$(1155,6),(33705,18)$\\
+5&70&$(449295,30)$\\
+6&10&$(815634435,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An exception is relevant only if divisible by the seed.
+When neither 5 nor 7 divides the seed, after at least
+three initial prime bases have been selected, neither
+5 nor 7 can occur later. For this case the five- and
+six-base searches with $K=1000$ give no solutions, so
+we use $1001$ in both rows. The six-prime integer in
+the table already appears in \cite{oeis}.
+
+In the six-base search, when a single exponent remains
+active and all primes are chosen, write $n=bp^a$ with
+$p\nmid b$. For each intended deficiency $t$ use
+\[
+ \big(2b(p-1)-p\sigma(b)\big)p^a=t(p-1)-\sigma(b).
+\]
+The coefficient is nonzero modulo $p$. Test divisibility
+and check that the quotient is a power of $p$ at least
+as large as the current minimum. This is the deficiency
+version of the final-power calculation in \cite{offsets}.
+The search made $24\,884\,347$ calls with no remaining
+prime and $38\,884\,036$ with one remaining.
+
+When only the last base remains we can replace
+\eqref{new} by another sufficient check. If $D>0$ put
+$q_{\max}=\lfloor(2g-1)/D\rfloor$. By strict abundance,
+$q\le q_{\max}$. Thus $q_{\max}G(m)\le T(m)$ suffices,
+since the gap decreases and the interval length increases
+while the old exponents grow.
+
+\section{Numbers coprime to three}
+
+Every odd integer with at most six prime factors and
+coprime to three has abundancy strictly below $39/20$.
+Indeed the product
+\[
+ \prod_{p\in\{5,7,11,13,17,19\}}\frac{p}{p-1}
+ < \frac{39}{20}
+\]
+bounds it from above. In particular its deficiency
+exceeds one twentieth of its value. At six bases the
+smallest possible value is $1616615$. At seven and
+eight bases the two arithmetic searches in
+\texttt{cop3.py} with $K=100$ return no positive
+deficiencies in this range.
+
+The interval search in \cite{six} now runs with the
+minimum base raised to five. It uses the preceding
+six-base lower bound and $101$ for seven and eight bases.
+For fewer bases the first computation retains the earlier
+deficiency bounds in \cite{six}. The cross-check
+\texttt{check3.py} instead uses the product bound for each
+such count, multiplied by the least possible product of
+the bases to convert a relative deficiency into an
+absolute one. It reconstructs the starting intervals by
+exact unions of runs of attainable sums. It also repeats
+the two searches for small positive deficiencies.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+States visited & \texttt{cop3.py} & \texttt{check3.py}\\
+\midrule
+Seven bases &322&328\\
+Eight bases &52\,465&64\,656\\
+Nine bases &72\,471\,343&78\,755\,983\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both searches exclude every case with seven through nine
+prime bases. This proves the first assertion of
+Theorem~\ref{thm}, since a minimal weird divisor of a
+number coprime to three is also coprime to three.
+
+\section{Seven prime bases}
+
+Apply the sharper deficiency bounds to odd integers on
+seven prime bases. The program \texttt{certify.py}
+stops at any seed satisfying the transfer tests. It
+also stops on multiples of $315$, $1155$ or $1365$
+by \cite{blocks}. At a seed it lists every positive
+excess below $B$ left after the necessary tests in
+\cite{six}. These include the divisibility by
+$\gcd(m,F)$ and the parity of $F$. For odd excess,
+$n$ must be square, so for every odd prime
+$\ell\mid F$ we have
+$-2E\equiv4n\pmod\ell$. Selected prime divisors up
+to $1200$ are checked.
+
+The traversal visits $701$ states and ends $339$ branches
+at the stopping tests. The union of the resulting lists
+is
+\[
+\begin{aligned}
+ &2,3,4,5,6,7,8,9,10,11,14,15,16,17,18,19,22,\\
+ &23,24,25,26,27,29,30,35,36,38,42,44,45,46,50,108 .
+\end{aligned}
+\]
+No other branch can give a minimal odd weird number.
+All interval certificates used here have $B<10000$.
+
+\subsection*{Reducing the list}
+
+The program \texttt{prune.py} continues the traversal
+below each certificate seed, setting aside
+\[
+ 2,\ 6,\ 7,\ 11,\ 14,\ 18,\ 22,\ 26 .
+\]
+It removes an excess from the remaining list whenever
+a subset of already forced divisors represents it.
+In detail, for a candidate $e$ let $u$ be the odd part of
+$\gcd(F,e)$. Since $F\mid 2n+e$, we have $u\mid n$.
+All odd divisors through $108$ of
+$\operatorname{lcm}(m,u)$ are therefore available.
+They are proper because $n$ has seven prime bases.
+The program stores their subset sums in a bit vector.
+For a cache key it suffices to take a greatest common
+divisor with the least common multiple of all odd numbers
+through $108$.
+
+For odd $e$ one can sharpen the quadratic test without
+factoring the geometric sums. If $p^a$ is a fixed power
+and $t\mid a+1$, then $(p^t-1)/(p-1)$ divides $F$.
+Remove all prime factors dividing $e$ from that quotient
+by repeated greatest common divisors, leaving an odd
+integer $v$ coprime to $2e$. Every prime divisor of $v$
+must see $-2e$ as a nonzero quadratic residue. Thus the
+Jacobi symbol $\left(\frac{-2e}{v}\right)$ must equal
+one. The computation uses quadratic reciprocity and the
+supplement for two to evaluate this necessary condition.
+
+The continued search visits $17\,915\,077$ states. It
+leaves no candidate outside the eight values set aside.
+In particular it rechecks the excess-five case previously
+treated in \cite{five}.
+
+\subsection*{Separate searches for 26 and 14}
+
+For these two values \texttt{targets.py} starts an
+arithmetic search at each certificate seed still
+permitting that excess. It uses \eqref{range} with
+$K=0$, the last-base lower bound above, and the tests
+$\gcd(m,F)\mid e$ and $e\notin\mathcal P(n)$ on forced
+small divisors. At a nondeficient lower endpoint with all
+bases present it checks directly that the excess differs
+from the target. This uses minimality, since a strictly
+larger multiple would have a nondeficient proper divisor.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Excess & Seeds & Calls with $r=1$ & Calls with $r=0$\\
+\midrule
+26&8&45\,288\,576&13\,695\,754\\
+14&73&358\,646\,550&99\,878\,829\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both traversals finish without an equality. This gives
+the claimed list for minimal examples.
+
+\section{Why every seven-base example is minimal}\label{minimal}
+
+Let $n$ be a minimal odd weird number on seven prime
+bases. For $p\mid n$ put $A=n/p^{v_p(n)}$. As a proper
+divisor with six odd prime bases, $A$ is strictly
+deficient and at least $255255$. Thus
+\[
+ 255255<E(np)=pE(n)+\sigma(A)
+ <\left(\frac{108}{255255}+\frac23\right)n.
+\]
+Here we use only the initial bound $E(n)\le108$,
+$p\le n/255255$ and $A\le n/3$. The displayed range
+lies in $[B,L(n)-B]$ because $B<10000$ and $n\ge255255$.
+The transfer test supplies a representation using
+proper divisors of $n$, hence also of $np$. Complementing
+inside the proper divisors of $np$ gives a representation
+of $np$ itself. Consequently every multiple of $np$ is
+pseudoperfect.
+
+By \cite{six}, a minimal weird divisor of an odd weird
+number on seven bases must have all seven bases. Any
+strict enlargement on the same bases would be a multiple
+of some $np$ as just considered. This proves minimality
+and the excess list for every such number. Finally
+$\sigma(n)$ is odd for odd $n$ precisely when $n$ is a
+square, by parity of the prime-power sums. This proves
+the last assertion of Theorem~\ref{thm}.
+
+\section{Calculation and scope}
+
+The files are supplied with the manuscript. Run
+\texttt{./verify.sh} using Python 3.9 or later with
+integer assertions enabled. The calculations reuse
+\texttt{six.py} and \texttt{audit.py} from the parent
+directory. Their interval tests and exponent splitting
+rules are detailed in \cite{six}. An active exponent is
+always partitioned into its minimum and the remaining
+range, except for skipping impossible odd exponents
+when the target is a square.
+
+For the separate deficiency and prescribed-excess runs
+the next active power to split minimizes $p^{a+1}$.
+Split when no new prime remains or $D\le0$. When
+$r>1$ split if $p^{a+1}d<18m$. For the last base split
+if the interval between the integer bounds has width
+greater than eight in \texttt{low6.py}, or four in
+\texttt{targets.py}. These rules choose an order of
+enumeration only. All searches terminate by completing
+the stated finite traversals.
+
+The small prime table is a sieve through five million
+in the primary routines. For larger short intervals we
+admit all odd candidates passing a necessary test,
+either Fermat's test to base two or coprimality with
+the first twenty odd primes. The longer intervals in
+\texttt{targets.py} use segments of at most one million
+odd numbers, sieved by all odd primes through the
+square root of the upper endpoint. An assertion checks
+that the table reaches this square root. Thus no prime
+path is lost. The supplementary \texttt{check3.py}
+calculation uses the odd sieve of \cite{six} through
+six million. Both calculations were written in this
+investigation. There has been no independent external
+review or formal proof verification.
+
+The initial bounds, persistent interval test and general
+search framework come from \cite{six}. The proposed
+steps here are the sharp small-deficiency table, the
+last-base interval test, the computation of possible
+excesses on seven bases and the minimality argument,
+as well as the larger support exclusion away from three.
+We consulted \cite{oeis} for known solutions at deficiency
+six and \cite{five} for the separate excess-five result.
+Searches on December 15, 2026 for stronger prime bounds,
+odd weird numbers coprime to three, and excess restrictions
+on seven bases did not reveal an earlier proof of the
+combined theorem. Priority remains uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 22:17 UTC (14:17 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic/seven}{\texttt{problems/erdos470-i/arithmetic/seven}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep}
+T. F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem \#470},
+accessed December 15, 2026.
+
+\bibitem{six}
+Z.~J.~Lewis, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic}
+{An odd weird number must have at least seven distinct prime factors},
+preprint, December 2026.
+
+\bibitem{blocks}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure}
+{Odd weird multiples of 315, 1155 and 1365},
+preprint, December 2026.
+
+\bibitem{five}
+A. Tu\v{s}ar,
+\href{https://aixiv.online/abs/2612.03764}{Odd weird numbers
+of excess five must exceed $10^{64}$ and have at least
+eight distinct prime factors}, preprint, December 2026.
+
+\bibitem{oeis}
+OEIS Foundation, \href{https://oeis.org/A141548}{A141548},
+numbers of deficiency six, accessed December 15, 2026.
+
+\bibitem{offsets}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/bridges}
+{Odd integers with divisor sum two units from twice their value},
+preprint, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,821 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Elliptic Sombor extrema for trees with matching and degree constraints},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Elliptic Sombor extrema for trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Elliptic Sombor extrema for trees\\[3pt] with matching and degree constraints\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We characterize the trees of given order and matching number that
+minimize the elliptic Sombor index. An optimal tree has a minimum
+vertex cover whose degrees differ by at most one. Its nonleaf
+vertices outside the cover all have degree two. We also determine
+both extrema when the number of vertices of maximum degree is fixed.
+If the maximum degree $D$ is prescribed as well, minimization reduces
+to a weighted forest problem on at most $r-2$ vertices, where $r$
+counts the vertices of degree $D$. We give a direct rule through
+$D=40$. The first instances requiring an additional branching vertex
+of degree three and four occur at $D=19$ and $D=41$, respectively.
+\end{abstract}
+
+\section{Two questions about trees}
+
+For a finite simple tree $T$ of order $n$, write $d_v$ for the degree
+of $v$. Its elliptic Sombor index is
+\[
+ I(T)=\sum_{uv\in E(T)} f(d_u,d_v),\qquad
+ f(x,y)=(x+y)\sqrt{x^2+y^2}.
+\]
+We consider two questions of Ali, Gutman, R\'eti, Albalahi and
+Hamza \cite[Problems 2.1.1 and 2.1.2, pp.~103--104]{survey}.
+
+First, let $\beta$ denote the matching number, the largest size of a
+family of pairwise vertex-disjoint edges. Tang, Li and Deng
+\cite[Theorems 3.3 and 3.4]{Tang} give the maximum at prescribed
+$n,\beta$ and the minimum when $n=2\beta$. The first question asks
+for the minimizers when $n>2\beta$. Section~\ref{sec:match} gives
+the minimum and all equality cases. The main step bounds the cost
+of high degrees outside a minimum vertex cover.
+
+Second, let $D$ be the maximum degree and $r$ its multiplicity. The
+second question asks for both extrema given $n,r$. The discussion
+in \cite[p.~104]{survey} also suggests prescribing $D$, so we treat
+both formulations. Previous results include the minimum with a single
+vertex of prescribed maximum degree \cite{ADF,survey} and the
+molecular case $D\le4$ \cite{AG}. Section~\ref{sec:max} gives
+maximizers by degree concentration. Section~\ref{sec:min} gives
+an explicit minimum rule for $n,r$. Sections~\ref{sec:marked}
+and \ref{sec:forest} treat minimization at fixed $n,r,D$.
+
+We use continually the following bounds, valid for $x,y>0$.
+Writing $R=\sqrt{x^2+y^2}$ gives
+\begin{equation}\label{derivatives}
+ f_x=R+\frac{x(x+y)}R\ge 2x,\qquad
+ f_{xx}=\frac{2x}{R}+\frac{(x+y)y^2}{R^3}>0,\qquad
+ \frac{1}{\sqrt2}\le f_{xy}=\frac{x^3+y^3}{R^3}\le1.
+\end{equation}
+The first inequality follows from $R+x^2/R\ge2x$. For the last
+two bounds on $f_{xy}$, set $p=x^2/R^2$ and minimize or maximize
+$p^{3/2}+(1-p)^{3/2}$ on $[0,1]$.
+
+\section{Minimum at prescribed matching number}\label{sec:match}
+
+The cases $\beta=0,1$ force the singleton and a star respectively,
+since any path of length three contains two disjoint edges. Let
+$\beta\ge2$ and $n>2\beta$. Write
+\[
+ m=n-1=q\beta+h,\qquad 0\le h<\beta,\qquad \ell=\beta-h .
+\]
+Thus $q\ge2$. Introduce
+\[
+ A(d)=d f(d,1),\qquad B(d)=f(d,2)-f(d,1),\qquad
+ z=\ell+\min\{\beta-2,\ell(q-1)\}.
+\]
+
+\begin{theorem}\label{thm:match}
+For the stated $n,\beta$ the minimum is
+\[
+ I_*=\ell A(q)+h A(q+1)+z B(q)+(2\beta-2-z)B(q+1).
+\]
+All minimizers are obtained as follows.
+\begin{enumerate}
+\item Label $\ell$ vertices by $q$ and $h$ by $q+1$, writing $d_i$
+for these labels.
+\item Choose a tree on these $\beta$ vertices with degrees $t_i\le d_i$
+such that $\sum_{i:\,d_i=q} t_i=z$.
+\item Subdivide every edge once and add $d_i-t_i$ leaves at each
+original vertex $i$.
+\end{enumerate}
+\end{theorem}
+
+To see feasibility, give each $t_i$ one unit, then distribute
+$\beta-2$ further units under the bounds $d_i$, using all available
+places at smaller labels before spending any at larger ones.
+The total spare capacity is $m-\beta\ge\beta$. Any positive
+integer list of length $k\ge2$ summing to $2k-2$ is realizable
+as tree degrees. Indeed, when $k>2$ remove a one and decrement
+an entry of at least two, realize recursively and restore the leaf.
+
+There are $m-2\beta+2$ added leaves, giving order $n$. The original
+vertices form a cover, a set meeting every edge, so a matching has at
+most $\beta$ edges. Root the initial tree at a vertex receiving a leaf.
+Match that root to the leaf and each other original vertex to the
+subdivision vertex toward its parent. This attains $\beta$. Counting
+edges to leaves and subdivision vertices gives $I_*$.
+
+\subsection{Counting at a vertex cover}
+
+In any tree under consideration, choose a minimum vertex cover $C$
+containing no leaves. Its cardinality is $\beta$ by K\H{o}nig's
+theorem, for which the forest case follows directly by induction.
+Indeed, choose a leaf $v$ and its neighbor $w$. An optimal matching
+can contain $vw$, by exchanging any other edge at $w$ for $vw$.
+A minimum cover can contain $w$ and omit $v$, by exchange as well.
+Thus both optima are one plus their counterparts after deleting
+$v,w$. The induction ends at an edgeless forest. In the original tree
+every leaf has a nonleaf neighbor, so successive exchanges remove
+all leaves from the chosen cover.
+
+Write $U=V(T)\setminus C$, let $x$ count the edges inside $C$, and put
+\[
+ e=\sum_{v\in U:\ d_v\ge3}(d_v-2),\qquad
+ E=\sum_{v\in U:\ d_v\ge3}\sum_{u\sim v}
+        \bigl(f(d_u,d_v)-f(d_u,2)\bigr).
+\]
+For $u\in C$ let $t_u$ count its nonleaf neighbors. We have
+$1\le t_u\le d_u$, since a vertex adjacent only to leaves would
+make the tree a star. The degree sums on $C,U$ are $m+x,m-x$
+respectively. In particular $\sum_{v\in U}(d_v-1)=\beta-1-x$,
+and $U$ contains $\beta-1-x-e$ nonleaves. Hence
+\begin{equation}\label{counts}
+ \sum_{u\in C} d_u=m+x,\qquad
+ \sum_{u\in C} t_u=2x+2(\beta-1-x-e)+e=2\beta-2-e .
+\end{equation}
+
+If every nonleaf neighbor of a cover vertex is initially charged at
+degree two, the correction for neighbors outside $C$ is exactly $E$.
+For an edge within $C$ with degrees $a,b\ge2$, the required correction is
+\[
+ f(a,b)-f(a,2)-f(2,b)\ge-f(2,2)
+\]
+by integration of $f_{xy}$ over $[2,a]\times[2,b]$. Consequently
+\begin{equation}\label{cover}
+ I(T)\ge \sum_{u\in C}\bigl(A(d_u)+t_u B(d_u)\bigr)+E-x f(2,2).
+\end{equation}
+
+\subsection{Balancing the cover degrees}
+
+By \eqref{derivatives}, $0<B'(d)\le1$ and $B(d)\ge B(2)>1$ for
+$d\ge2$. Choose $j=q$ when $\beta-2\le\ell(q-1)$ and $j=q+1$
+otherwise. Set $\lambda=B(j)$. On integers $d\ge2$ define
+\[
+ H(d)=\min_{1\le t\le d}\bigl(A(d)+t(B(d)-\lambda)\bigr)
+ =\begin{cases}
+ d f(d,2)-d\lambda & d\le j,\\
+ A(d)+B(d)-\lambda & d\ge j .
+ \end{cases}
+\]
+The two expressions agree at $j$. Put
+$\eta=H(q+1)-H(q)$ and $L(d)=H(d)-H(q)-\eta(d-q)$.
+
+\begin{lemma}\label{lem:line}
+We have $\eta>f(2,2)$ and $L(d)\ge0$, with equality only at
+$q,q+1$. For $2\le d<q$ we have $L(d)\ge3q(q-d)$.
+\end{lemma}
+
+\begin{proof}
+For $a=1,2$ we have $(x f(x,a))''\ge4x$ by \eqref{derivatives}.
+Integrating this inequality on $[d-1,d+1]$ against $1-|x-d|$
+bounds the central second difference below by $4d$. On the right
+branch of $H$ the second difference of $B$ is at least $-1$ by its
+slope bounds. At $d=j\ge3$ the value at $j+1$ differs from the
+extension of the left branch by
+$-j(B(j+1)-B(j))\ge-j$. Thus for every $d\ge3$,
+\[
+ H(d+1)-2H(d)+H(d-1)\ge 3d .
+\]
+This proves the statements about $L$, since for $q>2$ every slope
+to the left of $q$ is at most $\eta-3q$. Finally for either choice
+of $j$, $\eta\ge A(q+1)-A(q)$. As $A'(x)\ge3x^2$, this gives
+$\eta\ge(q+1)^3-q^3\ge19>f(2,2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:match}]
+The degrees $t_i$ of the construction attain each minimum defining
+$H(d_i)$. Indeed $t_i=d_i$ for $d_i<j$ and $t_i=1$ for $d_i>j$.
+It follows that $I_*=\beta H(q)+\eta h+\lambda(2\beta-2)$. Using
+\eqref{counts} and \eqref{cover} gives
+\begin{equation}\label{gap}
+ I(T)-I_*\ge (\eta-f(2,2))x+\sum_{u\in C} L(d_u)+E-\lambda e.
+\end{equation}
+
+For a vertex in $U$ of degree $a\ge3$, distribute $\lambda(a-2)$
+equally over the $a$ incident edges. Put $\rho=(a-2)/a$. At a
+neighbor of degree $d$, strict convexity in the second variable gives
+\[
+ f(d,a)-f(d,2)>(a-2)B(d)\ge3\rho B(d).
+\]
+We claim that $\lambda-3B(d)\le\max(0,q-d)$. For $d\le q$ use
+$B(q+1)-B(d)\le q+1-d$ and $2B(d)>1$, and for $d>q$ use
+$j\le d$. Thus the loss at a cover vertex of degree $d$ from the
+distributed charges, after subtracting the edge corrections, is at
+most $d\max(0,q-d)\le L(d)$, strictly less if any such charge
+occurs. This proves $\sum_{u\in C}L(d_u)+E\ge\lambda e$, strictly
+when $e>0$.
+
+By \eqref{gap}, equality forces $x=e=0$, and then every $L(d_u)$
+vanishes. The cover degrees are $q,q+1$ with the stated
+multiplicities. Equality in the definition of $H$ forces exactly the
+allocation in the construction. Deleting leaves and suppressing the
+degree-two vertices outside $C$ recovers a tree on $C$ of degrees
+$t_u$. This proves necessity, and feasibility and sufficiency were
+shown above.
+\end{proof}
+
+\section{Maximizing with a given number of maximum degrees}\label{sec:max}
+
+For $n=1,2$ the tree is unique and $r=n$. When $n\ge3$, either
+$r=n-2$ and the tree is a path, or
+\begin{equation}\label{range}
+ 1\le r\le\left\lfloor\frac{n-2}{2}\right\rfloor,\qquad
+ 3\le D\le D_*:=1+\left\lfloor\frac{n-2}{r}\right\rfloor .
+\end{equation}
+Indeed the degree excess $\sum_v(d_v-1)$ is $n-2$. After reserving
+$r$ degrees equal to $D$, there remain
+\[
+ s=n-2-r(D-1)
+\]
+excess units, which can all be placed at distinct vertices of degree
+two. This also proves feasibility throughout \eqref{range}.
+
+For a decreasing degree list $d_1\ge\cdots\ge d_n$ of a tree, form
+two lists of length $n-1$. The list of parent degrees consists of
+$d_1$ copies of $d_1$ and $d_i-1$ copies of each $d_i$ for $i>1$.
+The child degrees are $d_2,\ldots,d_n$. Pair the two lists in
+decreasing order and sum $f$ on the pairs. Call this value $V(d)$.
+
+\begin{theorem}\label{thm:max}
+In \eqref{range} use $D=D_*$ when only $n,r$ are fixed, and the
+specified $D$ otherwise. Write $s=b(D-2)+t$, $0\le t<D-2$.
+The maximum is $V(d)$ for the list consisting of $r$ copies of $D$,
+$b$ copies of $D-1$, one entry $1+t$ if $t>0$, and ones to fill
+the list. A tree is a maximizer exactly when it has this list and,
+rooted at a vertex of degree $D$, it has no two parent--child
+degree pairs $(x,y),(x',y')$ with $x>x'$ and $y<y'$.
+\end{theorem}
+
+The fixed-list greedy construction is due to Wang \cite{Wang}.
+Zhang, Zhang, Bass and Wang \cite[Theorems 1.1 and 2.1]{ZZBW}
+give the greedy rule and a comparison under majorization. We give
+the strict comparison and the equality test below, including the
+case in which the root degree changes.
+
+\begin{proof}
+At a fixed degree list, every tree rooted at a vertex of degree $d_1$
+pairs the two indicated lists. Removing a strict inversion increases
+the sum, by integrating $f_{xy}>0$ over the rectangle between the
+two pairs. Sorting within ties has no cost, so exactly the pairings
+without strict inversions give $V(d)$. The sorted pairing is realized
+by a tree. For a child at position $i>1$, its parent slot is at
+position $i-1$. If the first $i-1$ vertices are all nonleaves
+they supply at least $i$ slots, and otherwise they supply all
+$n-1$. Thus every child receives an earlier parent.
+
+Suppose a degree $A$ at position $i$ is increased by one and a
+degree $B$ at position $j>i$ is decreased by one, where $A\ge B\ge2$
+and the new list is still sorted. We show that $V$ strictly increases.
+First change the child list, retaining the old parent slots. If $i>1$,
+the change is nonnegative by monotonicity of $f_x$ in both variables
+and symmetry. If $i=1$, only the decrease occurs, losing at most
+$f_x(A,A)=2\sqrt2 A$.
+
+Next update the parent slots without sorting them yet. One slot
+belonging to vertex $j$ changes from $B$ to $A+1$, a strict gain.
+Each of the other $B-2$ slots of that vertex drops to $B-1$.
+Pair each drop with a distinct slot of vertex $i$ raised from $A$
+to $A+1$. The child degree at each raised slot is at least that of
+its partner, since the updated child list is sorted. Each pair gives
+a nonnegative change by monotonicity of $f_x$. In the root case
+there remain at least $A-(B-2)\ge2$ unpaired increases, each gaining
+at least $2A$ by \eqref{derivatives}. This covers the possible loss
+in the child list. Sorting the new parent slots can only raise the
+sum further.
+
+Finally, the claimed degree list majorizes every admissible list,
+meaning that all its prefix sums are weakly greater. Indeed, until
+all excess units have been placed, it fills each position to its
+cap, $D-1$ units for the first $r$ positions and $D-2$ thereafter.
+The caps for smaller maximum degrees are no larger.
+
+To reach a majorizing target, raise the first differing position of
+the current sorted list and decrease the position where the prefix
+difference first returns to zero. The recipient is below its target
+and the donor above its own. The donor must end a run of equal
+degrees, since otherwise the next prefix difference would be negative.
+The new list stays sorted and majorized by the target. It is still a
+tree degree list and the sum of the absolute differences decreases by
+two. These transfers need preserve only tree degree lists, since we
+compare $V$ at the two endpoints. Strict increase proves the result.
+\end{proof}
+
+\subsection{Other degree restrictions}
+
+Here are two consequences of the preceding comparison. They concern
+the questions around Theorem 2.1.6 in \cite[pp.~103--104]{survey}.
+For fixed maximum degree alone, the maximizing value and a greedy
+maximizer follow already from \cite[Corollary 3.2]{ZZBW}. We include
+the equality rule and the case of a prescribed number of branching
+vertices under a degree bound.
+
+\begin{corollary}\label{cor:branches}
+In each of the following cases the maximum is $V(d)$ for the list
+specified below. The maximizers are all trees with that list satisfying
+the parent--child ordering in Theorem~\ref{thm:max}.
+\begin{enumerate}
+\item For maximum degree $D$ alone, $2\le D<n$, start with $n$
+ones and distribute $n-2$ extra units in order, filling each
+position up to $D$ before going on to the next.
+\item For $n\ge3$, a prescribed number $b$ of vertices of degree
+at least three, and a degree cap $L\ge3$, require
+$0\le b\le\lfloor(n-2)/2\rfloor$. Start with $b$ threes followed
+by $n-b$ ones. Place $n-2-2b$ further units in order, filling
+each of the first $b$ positions up to $L$ and each later position
+up to two before proceeding.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first list reaches $D$ because $n-2\ge D-1$. In the second
+case the initial threes are necessary, and the remaining units fit
+even in the last $n-b$ positions. In either case every admissible
+decreasing list has at least the prescribed starting entries and is
+bounded by the same coordinate caps. At each prefix the proposed
+list spends the smaller of the total available extra units and the
+available space in that prefix. It therefore majorizes every feasible
+list. The strict transfer and the fixed-list equality condition
+give both claims.
+\end{proof}
+
+In particular $L=4$ handles chemical trees. With no effective cap and
+$b>0$ the second rule yields one degree $n+1-2b$, followed by
+$b-1$ threes and $n-b$ ones. When $b=0$ only a path is possible.
+
+\clearpage
+\section{The minimum when only the count is given}\label{sec:min}
+
+\begin{theorem}\label{thm:min}
+Fix $n,r$ as in \eqref{range}. All minimizers have $D=3$. Put
+$s=n-2-2r$.
+\begin{itemize}
+\item For $r=1$ start with a three-leaf star and place all $s$
+subdivisions on a single edge.
+\item For $r\ge2$ choose any tree on $r$ vertices of maximum degree
+at most three. Fill each of its degrees to three with leaves. Place
+all $s$ subdivisions on exactly $\min(s,r-1)$ distinct edges of
+the original tree, using each chosen edge at least once.
+\end{itemize}
+These constructions give all minimizers.
+\end{theorem}
+
+\begin{proof}
+The normalized edge weight satisfies
+$f(x,y)/\sqrt2\ge (x+y)^2/2\ge4(x+y)-8$. Using
+$\sum_v d_v^2=4n-6+\sum_{d_v\ge3}(d_v-1)(d_v-2)$ gives
+\[
+ \frac{I(T)}{\sqrt2}\ge 8n-16+4\sum_{d_v\ge3}(d_v-1)(d_v-2).
+\]
+When $D\ge4$ this is at least $8n-16+24r$.
+
+To compare with degree three, put
+\begin{equation}\label{interaction}
+ c=f(2,2),\qquad
+ H_2(x,y)=f(x,y)-f(x,2)-f(2,y)+c .
+\end{equation}
+Subdividing an edge of degrees $x,y$ once costs $c-H_2(x,y)$.
+The mixed derivative in \eqref{derivatives} implies that
+$H_2(3,3)>0$, $H_2(3,1)<0$, and $H_2(2,y)=0$. Also
+$-H_2(3,1)<\sqrt2$ by integrating $f_{xy}\le1$.
+
+For $D=3$, suppressing all degree-two vertices leaves $r-1$ edges
+of degrees $(3,3)$ and $r+2$ of degrees $(3,1)$. Their respective
+normalized costs are $18$ and $4\sqrt5<9$. A first subdivision
+on an internal edge is cheapest, further subdivisions there cost
+$c$, and a first subdivision at a leaf is most expensive. This
+forces the stated forms, including the single subdivided arm when
+$r=1$ and $s>0$. Their normalized cost is at most
+\[
+ 18(r-1)+9(r+2)+8s+1=8n-15+11r<8n-16+24r .
+\]
+Thus no larger maximum degree can give equality.
+\end{proof}
+
+\section{Prescribing the maximum degree as well}\label{sec:marked}
+
+Now fix $n,r,D$ throughout \eqref{range}, and again set
+$s=n-2-r(D-1)$. Call each vertex of degree $D$ marked. We first
+reduce the tree to the subtree joining the marked vertices.
+With $c,H_2$ as in \eqref{interaction}, put
+\[
+\begin{aligned}
+ g(x)&=f(x,2)-c,& P(x)&=xg(x)+(x-2)g(1),\\
+ Q(x)&=-H_2(x,1),& C_D(x)&=P(x)-(x-2)Q(D).
+\end{aligned}
+\]
+The number of leaves is $2+\sum_{d_v\ge3}(d_v-2)$. Expanding each
+edge at degree two therefore gives the exact expression
+\begin{align}
+ I(T)&=(n-1)c+2g(1)+\sum_{d_v\ge3} P(d_v)\nonumber\\
+ &\quad+\sum_{uv\in E(T):\ d_u,d_v\ge2} H_2(d_u,d_v)
+       -\sum_{v:\ d_v=1} Q(d_{w(v)}),\label{expanded}
+\end{align}
+where $w(v)$ is the neighbor of the leaf $v$.
+
+On $[2,\infty)^2$ the function $H_2$ is nonnegative and
+nondecreasing in both variables, and is positive if both exceed two.
+Also $Q$ is strictly increasing on $[2,\infty)$ with $0\le Q(x)\le x-2$.
+Since $g(1)>-5$ and $g'(x)\ge2x$, for $d>2$ we have
+\begin{equation}\label{Pbound}
+ \frac{P(d)}{d-2}\ge d(d+2)+g(1)>d(d+2)-5 .
+\end{equation}
+Moreover $P(2)=0$ and $P''(x)=2g'(x)+xg''(x)>0$.
+Hence for integers $d>j\ge2$,
+\begin{equation}\label{discount}
+ \frac{P(d)-P(j)}{d-j}\ge\frac{P(d)}{d-2}>d,\qquad
+ P(d)>d Q(d).
+\end{equation}
+
+\begin{lemma}\label{lem:prune}
+For $r=1$ the minimizing tree is a star of degree $D$ with all
+$s$ subdivisions on one edge. For $r\ge2$ let $K$ be the minimal
+subtree containing all marked vertices. Every minimizing tree has
+only leaves outside $K$, each attached to a marked vertex.
+\end{lemma}
+
+\begin{proof}
+For $r=1$ every unmarked vertex of degree at least three contributes
+more through $P$ than the discounts for all its adjacent leaves, by
+\eqref{discount}. Internal interactions are nonnegative. If $s>0$
+the marked vertex can have at most $D-1$ direct leaves. The stated
+tree attains this bound with no further branching and no positive
+interaction. Equality requires all these conditions. When $s=0$
+the star is forced.
+
+For $r\ge2$, every unmarked vertex in $K$ has degree at least two
+in $K$. Replace each branch outside $K$ at a marked vertex by one
+leaf, and delete all branches outside $K$ at unmarked vertices.
+Restore the order by inserting the saved vertices along any edge
+of $K$. Marked degrees remain $D$. No internal interaction increases,
+since retained degrees weakly decrease and edges incident to new
+degree-two vertices have zero interaction.
+
+At an unmarked vertex of $K$ reduced from degree $d$ to $j<d$,
+the loss of at most $d-j$ leaf discounts is strictly covered by
+$P(d)-P(j)$, by \eqref{discount}. Each deleted vertex of degree
+$d\ge3$ saves more than all its leaf discounts. Neighbors of degree
+two give no discount. Finally, replacing any nontrivial branch at a
+marked vertex gains a discount $Q(D)>0$. Thus every departure from
+the claimed structure would allow a strict improvement.
+\end{proof}
+
+Assume $r\ge2$. Suppress the degree-two vertices of $K$ to obtain a
+tree $S$. Its $r$ marked vertices now have degrees between one and $D$.
+Its $b$ unmarked vertices have degrees $d_i$ between $3$ and $D-1$.
+Label marked vertices by $D$ and all other vertices by $d_i$. To
+recover the full tree, fill the marked degrees to $D$ with leaves and
+place
+\begin{equation}\label{u}
+ u=s-\sum_{i=1}^b(d_i-1)
+\end{equation}
+subdivisions on the edges of $S$. This follows by counting the degree
+excess above one. We require $u\ge0$. Call an edge of $S$ direct
+if it receives no subdivision. Its interaction is $H_2$ evaluated at
+its endpoint labels. Denote the label of $v$ by $l_v$. By
+\eqref{expanded} the index is the constant
+\begin{equation}\label{const}
+ (n-1)c+2g(1)+rP(D)-\bigl(2+r(D-2)\bigr)Q(D)
+\end{equation}
+plus the score
+\begin{equation}\label{score}
+ \sum_{i=1}^b C_D(d_i)+
+ \sum_{vw\ \mathrm{direct}} H_2(l_v,l_w).
+\end{equation}
+Indeed, each extra branching vertex of degree $d_i$ accounts for
+$d_i-2$ additional leaves at marked vertices.
+
+\begin{lemma}\label{lem:separate}
+If $b>0$ in a minimizer, every edge of $S$ incident to a marked
+vertex receives at least one subdivision.
+\end{lemma}
+
+\begin{proof}
+For each integer $d\ge3$ we have
+\begin{equation}\label{deficit}
+ (d-2)Q(D)-H_2(D,d)\le\frac{d^3-8}{4}<P(d).
+\end{equation}
+Indeed $Q(D)\le D-2$, and
+\[
+ 1-f_{xy}(x,y)
+ \le 1-(1+y^2/x^2)^{-3/2}\le\frac{3y^2}{2x^2}.
+\]
+Integrating this upper bound over $2\le x\le D$, $2\le y\le d$
+and extending the upper $x$ limit to infinity gives the first
+inequality. The second follows from \eqref{Pbound}, since
+$d(d+2)-5>(d^2+2d+4)/4$ for $d\ge3$.
+
+Suppose an unmarked vertex of degree $d$ has a direct edge to a
+marked vertex. Remove the unmarked vertex from $S$. Each of the
+$d$ resulting components contains an original leaf of $S$, which
+is marked. Join the components in a path with $d-1$ new edges.
+In each component put one of its new incidences at the neighbor
+of the removed vertex, restoring its degree. In each internal
+component put the second incidence at an original leaf of $S$.
+The two choices may coincide. Thus all remaining unmarked degrees
+are unchanged, and any increased marked degree is at most two.
+Restore the leaves at marked vertices according to their new degrees.
+
+The number $u$ in \eqref{u} increases by $d-1$, so all new edges
+can be subdivided while retaining all subdivisions on surviving
+edges. Any subdivisions from deleted edges can also go on the new
+edges. In \eqref{score} the cost removed is at least
+$C_D(d)+H_2(D,d)>0$ by \eqref{deficit}, and no cost is added.
+This contradicts minimality.
+
+There is at least one edge between the two classes when $b>0$,
+and we have proved it is subdivided. If a direct marked--marked
+edge remained, moving one subdivision to it from that mixed edge
+would strictly improve the score, since $H_2(D,D)>H_2(D,d)$ for
+$d<D$. This proves the lemma.
+\end{proof}
+
+\section{A forest rule for all prescribed degrees}\label{sec:forest}
+
+For $r\ge2$ write $a=s-(r-1)$ and $R_0=r-2$. A useful base
+construction takes any tree on the $r$ marked vertices of maximum
+degree at most $D$, fills their degrees to $D$ with leaves, and
+puts the $s$ subdivisions on exactly $\min(s,r-1)$ distinct original
+edges. This is precisely the best construction with $b=0$, since
+each first subdivision eliminates a positive interaction.
+
+\begin{theorem}\label{thm:forest}
+For $a\le0$ the base construction gives all minimizers, with score
+$-a H_2(D,D)$. For $a>0$ consider forests $F$ on $b$ vertices
+labeled by integers $3\le d_i\le D-1$ with $\deg_F(i)\le d_i$.
+Allow the empty forest. Let $k$ count components, including isolated
+vertices, and require
+\begin{equation}\label{budgets}
+ w=\sum_i(d_i-2)\le R_0,\qquad w+b+k\le a .
+\end{equation}
+The minimum equals \eqref{const} plus the least value of
+\begin{equation}\label{objective}
+ \sum_i C_D(d_i)+\sum_{ij\in E(F)}H_2(d_i,d_j).
+\end{equation}
+To obtain all minimizers, take every optimal forest, complete it in
+any way to a tree $S$ as above on the unmarked vertices and $r$
+marked vertices, and leave exactly the forest edges direct. Give
+each remaining edge at least one subdivision, distributing all $u$
+subdivisions from \eqref{u}, and fill marked degrees to $D$ with
+leaves. The optimum and the choices attaining it admit a dynamic
+program with a polynomial number of arithmetic operations and
+comparisons in $r$.
+\end{theorem}
+
+\begin{proof}
+A minimizer with $b>0$ has direct edges only between unmarked
+vertices by Lemma~\ref{lem:separate}. These edges form a forest $F$
+on the $b$ unmarked vertices. Counting degree excess above two in
+$S$, whose leaves are marked, gives $w\le r-2$. Of the $r+b-1$
+edges, $b-k$ are direct. Thus $u\ge r+k-1$, exactly the second
+inequality of \eqref{budgets} by \eqref{u}. This is impossible for
+$a\le0$, proving the first assertion. For $a>0$ the base
+construction corresponds to the empty forest.
+
+Conversely every nonempty forest meeting \eqref{budgets} admits
+a completion. Each component $J$ has
+\[
+ \sum_{i\in J}(d_i-\deg_F(i))=2+\sum_{i\in J}(d_i-2)
+\]
+unused incidences. Join the components in a path, using at most
+two incidences per component. Exactly $w+2$ incidences remain.
+Attach one distinct marked leaf to each, possible by $w+2\le r$.
+Append any remaining marked vertices in a path extending one
+marked leaf. This gives a tree $S$ with the required degrees and
+with at least one edge outside $F$. Subdivide every edge outside
+$F$ once and place any surplus subdivisions on those edges. This
+uses exactly the allowance \eqref{u} by \eqref{budgets}. The
+empty forest works by the base construction. Formula \eqref{score}
+now proves both the minimum and the equality description.
+
+For the computation, a rooted component can be stored by its
+weight $w$, its sum $t=\sum_i(d_i-1)$, its root label $d$ and
+its number $j$ of children at the root. Store the least cost
+\eqref{objective} for each state. Start with a single vertex at
+$(d-2,d-1,d,0)$ of cost $C_D(d)$. Attach a whole rooted tree
+of state $(w',t',d',j')$ as a new child when $j<d$ and $j'<d'$.
+The result has state
+\[
+ (w+w',t+t',d,j+1)
+\]
+and the sum of the two costs plus $H_2(d,d')$. Process by increasing
+weight, keeping all tied choices of predecessor states. This covers
+all rooted trees by deletion of a child subtree. Finally append
+whole rooted trees as components of a forest, starting at cost zero
+and adding $w$ and $t+1$ to the two respective totals at each step.
+Keep the least cost for each pair of totals and minimize over the
+allowed totals. This covers every forest by component deletion.
+All labels are bounded by $R_0+2$, and $w+b+k\le3R_0$, so the
+state sets and all pairwise transitions are polynomial in $r$.
+This counts exact arithmetic and comparisons of radical sums.
+It gives no polynomial bit bound for those comparisons or for
+listing all tied trees.
+\end{proof}
+
+\subsection{An explicit rule through degree forty}
+
+\begin{corollary}\label{cor:cut}
+Suppose $a>0$. Through $D=18$ the base construction gives all
+minimizers. For $19\le D\le40$ put
+\[
+ B_0=\min\{r-2,\lfloor(a-1)/2\rfloor\},\qquad
+ b_0=\min\{B_0,\lfloor a/3\rfloor\}.
+\]
+All optimal forests in Theorem~\ref{thm:forest} have only labels
+three, and all forests with those labels, maximum degree at most
+three, $b$ vertices and $\max(0,3b-a)$ edges are optimal, where
+\[
+ b=\begin{cases}
+ b_0 & D=19,\\
+ \min\{B_0,\lceil a/3\rceil\}& D=20,\\
+ B_0 & 21\le D\le40.
+ \end{cases}
+\]
+Both degree cutoffs, $18$ and $40$, are sharp.
+\end{corollary}
+
+\begin{proof}
+Let $L=H_2(3,3)>0$ and $G_D=Q(D)-P(3)$. The comparisons needed are
+\begin{align}
+ G_{18}<0<G_{19}<L,\qquad 2L<G_{20}<3L<G_{21},\label{small}\\
+ Q(40)<P(4)-P(3)<Q(41).\label{large}
+\end{align}
+For reproducibility, each sign can be obtained by replacing every
+$\sqrt{m}$ by the interval
+$[z,z+1]/10^{14}$, where $z=\lfloor\sqrt{10^{28}m}\rfloor$.
+For example these give
+\[
+\begin{array}{c|rrrrr}
+ &G_{18}&G_{19}&G_{20}&G_{21}&L\\ \hline
+ \text{lower}&-0.455&0.536&1.527&2.519&0.714\\
+ \text{upper}&-0.454&0.537&1.528&2.520&0.715
+\end{array}
+\]
+and $Q(40)<37< P(4)-P(3)<37.4<Q(41)$.
+
+For $D\le18$, convexity of $P$ and $P(2)=0$ give
+$P(d)/(d-2)\ge P(3)>Q(D)$ for all $d\ge3$. Thus any nonempty
+forest has strictly positive cost. For $19\le D\le40$,
+\eqref{large} implies $C_D(d)>C_D(d-1)$ whenever $d\ge4$.
+Reduce such a label by one, deleting an incident forest edge if
+necessary to preserve the degree bound. The weight $w$ drops by
+one and the component count increases by at most one.
+Feasibility is preserved and the cost strictly decreases. Hence
+all labels equal three.
+
+For fixed $b>0$, a forest with $e$ edges has $k=b-e$, and
+\eqref{budgets} requires $e\ge3b-a$ and $b\le r-2$. The least
+possible edge count is $\max(0,3b-a)$ provided it is at most
+$b-1$, exactly the restriction $b\le B_0$ together with the first
+budget. A path and isolated vertices suffice. We therefore minimize
+\[
+ -bG_D+L\max(0,3b-a),\qquad 0\le b\le B_0.
+\]
+Before $a/3$ the cost decreases. Beyond it each full step adds
+$3L-G_D$. A step straddling $a/3$ adds either $L-G_D$ or
+$2L-G_D$. The strict inequalities in \eqref{small} yield the
+three cases, including integer $a/3$.
+
+At $D=19$, $r=3$, $a=3$ a single label three beats the empty forest.
+At $D=41$, $r=4$, $a=4$ two labels are impossible. By \eqref{large}
+a single label four beats a single label three, which already beats
+the empty forest. These examples prove sharpness.
+\end{proof}
+
+\section{Checks and scope}
+
+Four accompanying Python scripts check different parts of these
+arguments. Each extracts square factors to combine equal radicals.
+Strict comparisons use upper and lower bounds from integer square
+roots, with a failed separation treated as an error.
+
+The matching test in \texttt{elliptic-matching/check.py} generates
+every unordered rooted tree on three through thirteen vertices by
+recursively listing multisets of rooted child trees. This covers
+all trees since every tree admits a rooting. The matching number
+is computed by allowing or forbidding one edge from the root to a
+child. For the $19\,697$ rooted trees with $2\beta<n$, the test
+compares the index with the claimed minimum and checks equality by
+testing both color classes against the construction.
+
+The test in \texttt{elliptic-count/check.py} decodes all $280\,391$
+Pr\"ufer words \cite{Prufer} on three through eight vertices. It
+checks the path multiplicity directly. For every other tree it
+compares both extrema and equality conditions at fixed $n,r$ and
+fixed $n,r,D$. These small orders cover only the base construction
+and the one-marked-vertex case for minimization at fixed degree.
+
+Using the same decoding procedure, \texttt{elliptic-count/branching.py}
+checks Corollary~\ref{cor:branches}, including attainment and equality,
+by $1\,592\,275$ comparisons over $68$ classes. It uses each actual
+maximum degree for the first part and every feasible cap from three
+to $n-1$ for the second part.
+
+The test in \texttt{elliptic-trees/check.py} checks the signs in
+\eqref{small} and \eqref{large}. It also compares the forest
+calculation against a direct enumeration of $S$ and its subdivisions.
+For $2\le r\le5$ it generates every labeled tree with $r$ designated
+marks and $0\le b\le r-2$ other vertices of degree at least three,
+using Pr\"ufer words. There are $596$ such trees before grouping
+by degrees and edge types. For each feasible tree the test enumerates
+the choices of edges left direct after using as many distinct edges
+as possible. This suffices since each first subdivision in $S$
+strictly reduces the interaction. The $480$ parameter triples use
+\[
+ 1-r\le a\le3(r-2)+2,\qquad
+ D\in\{4,5,10,18,19,20,21,40,41,42,80,1000\}.
+\]
+The script also checks the direct rule through degree forty at
+the listed degrees. These finite tests do not certify the
+arbitrary-order results.
+
+The cover estimate and charge in Section~\ref{sec:match}, the
+strict comparison in Section~\ref{sec:max} and the reduction to
+forests in Sections~\ref{sec:marked} and \ref{sec:forest} were
+developed for this project. The references below provide the
+questions, related results and the methods identified above.
+This is a candidate proof pending independent review. Literature
+searches through 15 December 2026 did not establish priority.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 17:07 UTC (09:07 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/elliptic-trees}{\texttt{problems/graph-hunt-2/elliptic-trees}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{ADF}
+S. Ahmad, K. C. Das and R. Farooq,
+\href{https://doi.org/10.1007/s40840-025-01894-6}{On elliptic
+Sombor index with applications},
+\emph{Bull. Malays. Math. Sci. Soc.} \textbf{48} (2025), article 108.
+\bibitem{AG}
+S. Ahmad and I. Gutman,
+\href{https://doi.org/10.30538/psrp-odam2025.0118}{Sharp bounds on
+elliptic Sombor index of molecular trees with given number of vertices
+of given maximum degree}, \emph{Open J. Discret. Appl. Math.}
+\textbf{8} (2025), no.~2, 70--84.
+\bibitem{survey}
+A. Ali, I. Gutman, T. R\'eti, A. M. Albalahi and A. E. Hamza,
+\href{https://doi.org/10.47443/dml.2026.056}{Survey on extremal
+results and bounds for elliptic Sombor and Euler--Sombor indices},
+\emph{Discrete Math. Lett.} \textbf{17} (2026), 101--112.
+\bibitem{Prufer}
+H. Pr\"ufer, Neuer Beweis eines Satzes \"uber Permutationen,
+\emph{Arch. Math. Phys.} (3) \textbf{27} (1918).
+\bibitem{Tang}
+Z. Tang, Y. Li and H. Deng,
+\href{https://doi.org/10.47443/ejm.2024.009}{Elliptic Sombor index
+of trees and unicyclic graphs}, \emph{Electron. J. Math.}
+\textbf{7} (2024), 19--34.
+\bibitem{Wang}
+H. Wang,
+\href{https://doi.org/10.2478/s11533-014-0439-5}{Functions on adjacent
+vertex degrees of trees with given degree sequence},
+\emph{Cent. Eur. J. Math.} \textbf{12} (2014), 1656--1663.
+\bibitem{ZZBW}
+X.-M. Zhang, X.-D. Zhang, R. Bass and H. Wang,
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match78/n2/match78n2_307-322.pdf}
+{Extremal trees with respect to functions on adjacent vertex degrees},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{78} (2017), 307--322.
+\end{thebibliography}
+\end{document}

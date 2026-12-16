@@ -1,0 +1,352 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Odd integers with divisor sum two units from twice their value},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd integers and divisor sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Odd integers with divisor sum\\[3pt]two units from twice their value\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted candidate proof that $3$ is the
+only odd positive integer $n$ with at most six distinct prime
+factors and $|\sigma(n)-2n|=2$. In particular, an odd number
+of excess two must have at least seven distinct prime
+factors. Such an integer would be weird. There is no bound
+on the size of $n$ or its prime exponents. We describe two
+exact implementations with different tests for the final
+exponent. These results leave the existence of an odd weird
+number open.
+\end{abstract}
+
+\section{Problem and result}
+
+Let $\sigma(n)$ denote the sum of positive divisors of $n$,
+write $E(n)=\sigma(n)-2n$ and let $\omega(n)$ be the number
+of distinct prime divisors of $n$. An integer is weird when
+$E(n)>0$ and no subset of its proper divisors sums to $n$.
+By taking complements in the proper divisors, this last
+condition is equivalent to the impossibility of summing
+to $E(n)$. For odd $n$ the value two is impossible as
+such a sum, since the divisors are odd and distinct.
+
+Li, Ma and Zhang \cite{LMZ} proved that an odd number of
+excess two has at least six distinct prime factors.
+The project notes \cite{Atlas} report a search requiring
+one of the exponents below the largest prime to be at
+least eleven in the six-prime case. We remove the exponent
+restriction and include deficiency two.
+
+\begin{theorem}\label{main}
+If $n$ is odd and $|E(n)|=2$, then either $n=3$ or
+$\omega(n)\ge7$.
+\end{theorem}
+
+Theorem~\ref{main} concerns one sufficient construction for
+an odd weird number. Erd\H{o}s problem 470(i) \cite{EP} also
+allows other excesses. For example, if $m$ is deficient and
+$p,q$ are distinct primes not dividing $m$, multiplicativity
+gives
+\[
+ E(mpq)=\sigma(m)(p+q+1)-(2m-\sigma(m))pq.
+\]
+The coefficient $2m-\sigma(m)$ matters in constructions for
+part (ii) of the problem \cite{grp}. At deficiency one the
+threshold where $p,q$ are approximately equal is near
+$2\sigma(m)$, allowing a gap above the sum of all divisors
+of $m$. At deficiency two this heuristic threshold becomes
+$\sigma(m)$ itself. The negative sign of $E(m)$ in
+Theorem~\ref{main} restricts this second kind of starting
+integer.
+
+\section{Exact intervals}
+
+Write $N$ for a possible solution with $k$ distinct odd
+prime divisors in increasing order, and set
+$R(x)=\sigma(x)/(2x)$. We use
+\begin{equation}
+ R(N)=1\pm1/N,\qquad\gcd(N,\sigma(N))=1.
+ \label{target}
+\end{equation}
+The gcd follows since any common divisor divides two and
+$N$ is odd. The search starts with the empty list and adds
+the prime bases in increasing order. The exponent of an
+assigned base $p$ is either fixed at $e$ or lies in the
+infinite interval $[e,\infty)$ with $e\ge1$. We call the
+latter an open exponent. Splitting such an interval into
+$\{e\}$ and $[e+1,\infty)$ was used in the separate
+excess-$630$ calculation of \cite{grp}. We use this
+partition together with tests specific to \eqref{target}.
+
+Let $m$ be the product of the assigned prime powers
+using minimum exponents, $s=\sigma(m)$, and let $r$ count
+the bases still to be assigned. For the assigned part
+of $N$ we have lower and upper bounds
+\[
+ L=\frac{s}{2m},\qquad
+ U=\frac12
+ \prod_{\text{fixed }p^e}\frac{\sigma(p^e)}{p^e}
+ \prod_{\text{open }p}\frac{p}{p-1}
+\]
+on its ratio $R$. This follows by summing a geometric
+series and bounding each open exponent by its infinite
+limit. Reject if any assigned prime divides a fixed
+$\sigma(p^e)$, by \eqref{target}. The test uses only fixed
+exponents, since a higher exponent can change divisibility.
+
+\begin{lemma}\label{qbound}
+Suppose $r>0$ and $q$ is the next prime. Then $s<2m$ and
+\[
+ (2m-s)q\ge s-2,\qquad (1-U)q\le r+1/m.
+\]
+\end{lemma}
+\begin{proof}
+By monotonicity and $N\ge mq$,
+\[
+ L(1+1/q)\le R(N)\le1+1/(mq).
+\]
+For $m>1$ this implies $L<1$, and $m=1$ has $L=1/2$.
+Rearranging gives the first inequality. Write $N_0$ for
+the part of $N$ supported on the assigned primes. Each
+remaining prime supplies a factor at most $q/(q-1)$.
+Consequently
+\[
+ U\ge R(N_0)\ge (1-1/(mq))(1-1/q)^r
+           \ge 1-1/(mq)-r/q,
+\]
+where the last inequality is the elementary product bound
+$\prod(1-a_i)\ge1-\sum a_i$ for $0\le a_i\le1$.
+\end{proof}
+
+If $r=0$ the necessary tests are
+\begin{equation}
+ s\le 2m+2,\qquad U\ge1-1/m. \label{final}
+\end{equation}
+These follow from $N\ge m$ and $L\le R(N)\le U$.
+
+\section{Exhaustion of unbounded exponents}
+
+When $r>0$, let $p_0$ be three at the root and otherwise
+the previous prime plus two. Lemma~\ref{qbound} allows
+rejection as soon as $s\ge2m$ or $(1-U)p_0>r+1/m$.
+If $U<1$, all remaining possibilities for the next prime
+lie between
+\[
+ Q_{\min}=\max\left(p_0,\left\lceil\frac{s-2}{2m-s}\right\rceil\right),
+ \qquad
+ Q_{\max}=\left\lfloor\frac{r+1/m}{1-U}\right\rfloor.
+\]
+Append each candidate $q$ with an open exponent starting
+at one. Alternatively, split an existing open exponent.
+If $U\ge1$ and no rejection applied, there is always an
+open exponent because otherwise $U=L$. In that case split
+before adjoining a prime.
+
+When $r=0$, use \eqref{final}. If all exponents are fixed
+test the equation directly. Otherwise split an open exponent,
+or use the following shortcut in the first implementation.
+If only $p$ remains open, put $N=M p^f$ with $p\nmid M$,
+$a=\sigma(M)$ and $f\ge e$. For $b\in\{-2,2\}$ the equation
+is exactly
+\[
+ (p a-2M(p-1))p^f=a+b(p-1).
+\]
+If the coefficient vanishes, simultaneous vanishing of
+the right side would require $a=2(p-1)$ and $M=p$,
+which is impossible. Otherwise divide and test whether
+the resulting integer is a power $p^f$ with $f\ge e$.
+
+For the first implementation choose the open $p$ minimizing
+$v=p^{e+1}$. With $r>0$ split when $U\ge1$, when
+$v(2m-s)<20m$, or when $r=1$ and $v(2m-s)^2<3m^2$.
+Otherwise append primes. With $r=0$ use the shortcut or
+split. These thresholds affect the order of work alone.
+Every split covers the full interval, with no finite
+upper bound on the exponent.
+
+For clarity, even the version without the shortcut
+terminates. Along a hypothetical infinite path the list
+of assigned primes eventually stops changing, as does
+the set of fixed exponents. Repeatedly splitting the
+least $p^{e+1}$ forces every remaining open exponent
+towards infinity. Hence $L$ tends to the constant upper
+bound $U$. This constant differs from one, because the
+largest open prime divides its numerator and none of its
+denominators. If $U>1$ the lower tests eventually reject.
+If $U<1$, then $r=0$ eventually fails \eqref{final},
+while $r>0$ eventually requires appending a prime
+or rejecting the node. In the latter case $Q_{\max}$
+stays bounded and $2m-s$ stays above a positive constant
+times $m$. A finitely branching tree with no infinite path
+is finite.
+
+\section{Computational proof and two further restrictions}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We executed the preceding tree for each $1\le k\le6$,
+using arbitrary-precision integer arithmetic throughout.
+The second implementation recomputes the rational endpoints
+from the fixed powers and active exponent ranges and
+uses no terminal power shortcut. The following counts
+include nodes rejected immediately upon entry.
+\[
+\begin{array}{r|r|r|r}
+k&\text{first tree}&\text{second tree}&
+        \text{largest }Q_{\max}\text{ used in the first}\\\hline
+1 &2&4&4\\
+2 &5&5&6\\
+3 &22&24&16\\
+4 &294&363&387\\
+5 &19\,706&22\,943&1\,193\,806\\
+6 &23\,695\,682&28\,824\,581&44\,703\,343\,102\,810
+\end{array}
+\]
+Both trees find exactly $N=3$ at $k=1$ and no solutions
+for the other five values of $k$. Directly $\sigma(3)=4$,
+and $N=1$ gives $E(1)=-1$. This proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{further}
+Suppose $N>3$ is odd with $|E(N)|=2$.
+If $\omega(N)=7$, at least one of the three smallest prime
+divisors has exponent at least four. If $3\nmid N$ then
+$\omega(N)\ge10$.
+\end{corollary}
+
+\begin{proof}
+Run the same procedure at $k=7$ suppressing extensions
+beyond exponent three at the first three prime bases.
+The final exact power test may still allow higher exponents,
+which only enlarges the set tested. Both searches return
+no solutions. Starting the prime range at five instead, with
+no exponent restrictions, gives no solutions for $k=7,8,9$.
+Together with Theorem~\ref{main} this proves the result.
+The first tree visits $6\,718\,660$ nodes in the restricted
+seven-prime run and $130$, $14\,162$, $7\,401\,295$ nodes
+in the three runs starting at five.
+\end{proof}
+
+Here are implementation details for both searches. The
+first is \texttt{offsets.py}, the second \texttt{audit.py}.
+When at least two primes remain to be assigned, all
+intervals used fit below $5\,000\,000$, as checked by
+assertions. The primes there are generated by the sieve
+of Eratosthenes. The first tree uses this sieve also for
+the last base when the upper endpoint fits. Otherwise
+it checks every odd integer in the interval, with assertions
+that $r=1$ and $Q_{\max}-Q_{\min}<20\,000$.
+The second tree checks all odd integers in every last
+interval. Testing composite bases as if prime can add
+spurious candidates, but cannot lose prime solutions.
+The base must be coprime to previous bases and to all
+fixed divisor sums. The general termination argument above concerns the prime-only
+tree. Completion of the runs confirms termination also on
+all auxiliary composite branches actually visited.
+
+In the second implementation, when $r>0$ and $U<1$, split
+an open exponent if $v<4Q_{\max}$ or if $r=1$ and
+$Q_{\max}-Q_{\min}>5$. On a hypothetical infinite path
+at $r=1$ with $U<1$, the unrounded upper and lower bounds
+tend to $1/(1-U)$ and $U/(1-U)$ before the lower bound
+is raised to $p_0$. Their limiting difference is one, so
+the extra width test cannot keep splitting indefinitely.
+At $r=0$ this version continues
+splitting until either the interval tests fail or all
+exponents are fixed. The resulting four counts in the
+order used in Corollary~\ref{further} are
+$7\,290\,580$, $140$, $14\,928$, and $8\,394\,263$.
+
+Run \texttt{./verify.sh} using Python 3.9 or later with
+assertions enabled. It repeats both complete calculations
+and compares their output with \texttt{offsets.txt} and
+\texttt{audit.txt}. The same author wrote both programs.
+They provide a cross-check of the arithmetic and traversal,
+with the same necessary inequalities. There has been no
+independent human review or formal proof verification.
+
+\section{Scope and sources}
+
+We consulted the statement and earlier bound in
+\cite{LMZ}, the exponent targets in \cite{Atlas}, and the
+interval approach of \cite{grp} for a different divisor
+equation. The proposed contributions are the two-sign
+search, the explicit bounds for adjoining bases and the
+complete elimination of these unrestricted exponents.
+A December 15, 2026 search for odd solutions of
+$\sigma(n)=2n\pm2$, odd weird numbers of excess two, and
+stronger prime-count bounds did not reveal an earlier proof
+of Theorem~\ref{main}. Priority is uncertain. A direct
+extension of the same search to seven prime bases without
+the exponent restriction produces very large penultimate
+prime intervals, and is outside this claim.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 21:35 UTC (13:35 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/bridges}{\texttt{problems/erdos470-i/bridges}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{EP} T. F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem \#470}, accessed December 15, 2026.
+
+\bibitem{LMZ} Y. Li, L. Ma and J. Zhang,
+\href{https://doi.org/10.5486/PMD.2013.5125}
+{Odd solutions of $\sigma(n)-2n=2$ have at least six distinct
+prime factors}, Publ. Math. Debrecen \textbf{82} (2013), 255--266.
+
+\bibitem{Atlas} ProofAtlas,
+\href{https://www.proofatlas.ai/collaboration/odd-weird-numbers/}
+{Existence of odd weird numbers}, open questions and
+computation summary, accessed December 15, 2026.
+
+\bibitem{grp} grp06,
+\href{https://github.com/grp06/erdos-470}
+{Are there infinitely many primitive weird numbers?},
+proposed proof and supplementary searches, in particular
+\href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/excess630}
+{The excess-630 construction needs at least seven new primes},
+section \textit{Integer sieve}, accessed December 15, 2026.
+\end{thebibliography}
+\end{document}

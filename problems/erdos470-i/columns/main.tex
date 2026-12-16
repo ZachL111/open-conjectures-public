@@ -1,0 +1,621 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={An excess bound from the deficiency at a divisor cutoff},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The excess at a divisor cutoff}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\prmax}{p_{\mathrm{max}}}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries An excess bound from the deficiency\\[3pt]at a divisor cutoff\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+Suppose an odd deficient integer $m$ has deficiency $2d\le0.04m$
+and its proper divisors make every sum from three to three below
+their total. If $d\ge4000$ and all prime divisors of $t$ are at
+least $m-2d-4$, we give a candidate proof that weirdness of $mt$
+requires relative excess below $m^{3000-d}$. In particular, this
+bound applies when $d$ tends to infinity arbitrarily slowly with
+$m$. The argument uses the available sums at $m$ as coefficients.
+A separate set of divisor products and the Chinese remainder theorem
+remove the dependence on $\log m$ from the number of primes needed
+to start the interval argument. A related bound for the lower end
+of a full interval of divisor sums has optimal leading exponent.
+\end{abstract}
+
+\section{Results}
+
+Write $\sigma(n)$ for the sum of all positive divisors,
+$s(n)=\sigma(n)-n$, $I(n)=\sigma(n)/n$, and let $\PP(n)$ be
+the sums of subsets of the distinct proper positive divisors,
+including zero. A number $n$ is weird if $\sigma(n)>2n$ and
+$n\notin\PP(n)$. Equivalently the positive excess
+$\sigma(n)-2n$ is absent from $\PP(n)$, by complementation.
+Benkoski and Erd\H{o}s \cite{BE,Bloom} ask if such a number
+can be odd.
+
+Throughout, assume
+\begin{equation}\label{base}
+\begin{gathered}
+ m\text{ odd},\qquad \sigma(m)=2m-2d,\qquad 4000\le d\le m/50,\\
+ [3,L-3]\subseteq\PP(m),\qquad L=s(m)=m-2d,\qquad P=L-4.
+\end{gathered}
+\end{equation}
+All intervals of sums are integer intervals. Call an integer
+$P$-rough if its prime divisors are at least $P$. Set
+\[
+                    Z=m^{d-2800}.
+\]
+The sums $3,5,7$ force $105\mid m$, since each needs the
+divisor of that value. In particular $\gcd(m,t)=1$ for any
+$P$-rough $t$, and consecutive elements of $\PP(m)$ differ
+by at most two.
+
+\begin{theorem}\label{main}
+If $t$ is $P$-rough and $mt$ is weird, then
+\[
+                      0<I(mt)-2<m^{3000-d}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{smooth}
+If $t$ is $P$-rough, every prime factor of $t$ is at most $Z$
+and $I(mt)\ge2$, then for some integer $0\le h\le 2mt/Z$,
+\[
+                        [h,s(mt)-h]\subseteq\PP(mt).
+\]
+For each fixed $\eta>0$ the conclusion fails in general if one
+requires $h\le mt/m^{(1+\eta)d}$, even along sequences with
+$d\to\infty$. This sharpness assertion concerns a full interval
+of sums. It does not assert the existence of weird numbers.
+\end{theorem}
+
+The scale $P$ occurs at the first failure of the prime-power
+cutoff of Yu \cite{Yu1,Yu2} in the form used in \cite{C}.
+When $6$ divides the deficiency of a starting number satisfying
+the interval and ratio conditions, any odd weird extension on
+new primes must encounter such a failure. Indeed the interval
+persists for a new prime at most the proper divisor sum minus
+five, including all its powers. The deficiency remains a multiple
+of six. An abundant prefix with the interval would represent its
+excess, and a perfect prefix would represent itself. Either
+representation scales to the extension. Theorem~\ref{main}
+applies at the deficient prefix just before failure if its
+half-deficiency is at least $4000$.
+
+The argument develops the interval method of \cite{G,R}.
+The earlier estimate in \cite{R} for a prescribed cofactor
+assumes $2/I(m)\ge1+c/\log P$ with $c>0$ fixed.
+Here $2/I(m)-1=d/(m-d)$ can be much smaller.
+For $t$ as above consider the disjoint divisor lists
+\[
+             \CC(t)=\sum_{\substack{v\mid t\\v<t}} v\PP(m).
+\]
+The sum is a sum of sets. A column at $v$ uses all weights
+$va$ with $a\mid m$, $a<m$. Its total is $Lv$ and its gaps
+are at most $2v$. The availability of large coefficients
+allows us to work with very few primes near $m$.
+
+\section{A lower bound for reciprocal tails}
+
+For real $s\ge1$ write $T_u(s)=\sum_{v\mid u,\,v>s}1/v$.
+Put $\lambda=2/I(m)=1/(1-d/m)$.
+\begin{lemma}\label{tail}
+If $u$ is $P$-rough and $\log I(u)\ge\log\lambda-2410/m$,
+then
+\[
+              u>m^{70} Z,\qquad sT_u(s)>4/m
+                       \quad(1\le s\le Z).
+\]
+\end{lemma}
+\begin{proof}
+The Euler product bound gives
+\[
+ \sum_{p\mid u}\frac1p
+ \ge \log I(u)-\sum_{n\ge P}\frac1{n(n-1)}
+ \ge\frac{d-2412}{m},
+\]
+where $p$ always denotes a prime. For comparison form a
+list $a_0,\ldots,a_{d-1}$ of the first $d$ integers at least
+$P$ coprime to $210$. Entries in this list need not be prime.
+
+We record the elementary estimates
+\begin{equation}\label{list}
+ a_i\le 1.1m,\qquad
+ \sum_{i<d}1/a_i\le d/m,\qquad
+ \prod_{i<d}a_i\ge m^d .
+\end{equation}
+Indeed every 210 consecutive integers supply 48 entries, so
+\[
+ m+z_i\le a_i\le P+210\lceil d/48\rceil,\qquad
+                 z_i=35i/8-2d-214 .
+\]
+The lower bound follows by removing complete blocks of
+48 entries before the $i$th, starting at index zero.
+In particular $|z_i|\le 5d/2$, $m+z_i\ge47d$, and
+\[
+ \sum_{i<d}\frac{mz_i}{m+z_i}
+ \ge d\left(\frac{3d-3459}{16}-\frac{25d}{188}\right)>0.
+\]
+Here $214+35/16=3459/16$ and $d\ge4000$. The middle estimate
+in \eqref{list} follows by subtraction from $d/m$.
+For the last one use $\log(1+x)\ge x/(1+x)$ for $x>-1$.
+
+Keep the first $k=d-2700$ entries. Their reciprocal sum
+is at most $(d-2700/1.1)/m$, and their product $B$ satisfies
+\[
+     B\ge m^{d-2700}(1.1)^{-2700}\ge m^{d-2725}
+       =m^{75}Z ,
+\]
+since $m\ge200000$. We claim that $T_u(s)$ dominates the
+sum of reciprocals of the subset products above $s$ in
+this shorter list, counting subsets with multiplicity.
+This is the comparison of \cite[Lemma~4]{R} with formal
+entries. Every prime of $u$ through $a_{k-1}$ occurs in
+the list. Retain these primes and replace all unmatched
+entries by the primes of $u$ above $a_{k-1}$. The replacements
+have at least the old reciprocal sum, and every new reciprocal
+is at most every old unmatched reciprocal.
+
+For clarity, if $b$ entries are replaced and their old
+reciprocals are $x_i$, let $a=\min x_i$ when $b>0$.
+For $1\le j\le b$, the sum of products over ordered distinct
+$j$-tuples of new reciprocals is at least
+$\prod_{i=0}^{j-1}(\sum_h x_h-ia)$, since each choice removes
+at most $a$. The corresponding old sum is at most that
+product. Divide by $j!$. For each fixed subset of retained
+entries, if any old choice of $j$ unmatched entries passed
+the cutoff, all new choices of size $j$ pass it. The new
+products are distinct by prime factorization. This proves
+the claim and also $u\ge B$, since there are at least $b$
+replacement primes.
+
+Order the $k$ entries uniformly at random, stopping at the
+first prefix whose product exceeds $s$. Its length is from
+one to $k-1$ because $s\le Z<B/(1.1m)$. Each fixed subset
+of that size has probability at most $1/k$ of being the
+stopping set. Thus there are at least $k$ stopping sets,
+each with product at most $1.1ms$. The comparison gives
+$sT_u(s)\ge k/(1.1m)>4/m$.
+\end{proof}
+
+\section{Producing an interval with few primes}
+
+For integers $j\ge0$ put $Y=2^j$, $X=mY$ and $l=16+j$.
+The band $(X/2,X]$ is dense in an integer if at least
+$24l$ distinct primes from the band divide it. The starting
+point is the following finite estimate.
+
+\begin{lemma}\label{start}
+Given $17l+1$ distinct primes in the band, one can select
+distinct products $v$ of $l$ of them so that the columns
+$v\PP(m)$ together give every integer $z$ with
+$|z-S/2|\le mW$, where $W=X^l$ and $S=L\sum v$.
+Moreover every $v\le W$ and $S\le2m16^l W$.
+\end{lemma}
+\begin{proof}
+From $16l$ primes form $l$ groups of sixteen. Take all
+$N=16^l$ products selecting one prime per group. From the
+other $l+1$ primes, with product $Q$, take also the $l+1$
+products $Q/p$ obtained by omitting one prime. All selected
+products lie in $(W/2^l,W]$, so $mW\le S/2$ and the claimed
+upper bound holds.
+
+Put $M=\lfloor m/8\rfloor\ge m/9$. At each product,
+independently, use the random digit
+\[
+      \lfloor L/2\rfloor+A-B+\xi ,
+\]
+where $A,B$ are independent and uniform on $\{0,\ldots,M-1\}$
+and $\xi$ is independent and uniform on $\{0,1\}$.
+All digits belong to $[3,L-3]$ and have mean $L/2$, since
+$L$ is odd. Put $e(t)=\exp(2\pi i t)$, and
+\[
+ K(t)=\left|M^{-1}\sum_{a=0}^{M-1}e(at)\right|^2,\qquad
+ \Phi(t)=\cos(\pi t)K(t).
+\]
+For $\norm t$ the distance to the nearest integer,
+\begin{equation}\label{decay}
+           K(t)\le\exp\{-\min(M^2\norm t^2,1)/16\}.
+\end{equation}
+Indeed for $\norm t\ge1/M$ the geometric series gives
+$K(t)\le(2M\norm t)^{-2}$. Otherwise use
+\[
+ 1-K(t)=\frac4{M^2}\sum_{r=1}^{M-1}(M-r)\sin^2(\pi rt)
+ \ge \frac{8\norm t^2}{M}\sum_{r\le M/2}r^2
+ \ge \frac{8}{81}M^2\norm t^2 ,
+\]
+by the chord bound for sine on $[0,\pi/2]$.
+
+The probability of weighted digit sum $z$ is
+\begin{equation}\label{fourier}
+ \int_{-1/2}^{1/2}
+       \cos(2\pi\alpha(S/2-z))\prod_v\Phi(\alpha v)\,\dd\alpha .
+\end{equation}
+This follows by integrating the finite expansion of the
+characteristic function. The extra $l+1$ products give the
+exact integral
+\begin{equation}\label{crt}
+                \int_{-1/2}^{1/2}\prod_{p\mid Q}K(\alpha Q/p)
+                            \,\dd\alpha=M^{-(l+1)}.
+\end{equation}
+Indeed the integral is the probability that two independent
+uniform digit vectors have equal sums with weights $Q/p$.
+Reduction modulo each prime $p\mid Q$ forces the corresponding
+digits to agree, since $M<p$.
+
+On the first $N$ products, regarded as vertices of a Cartesian
+product, put
+\[
+                 H=\sum_v\min(M^2\norm{\alpha v}^2,1).
+\]
+On $H\le l^3$, call a vertex bad if $\norm{\alpha v}\ge1/(3X)$.
+There are at most $729Y^2 l^3$ bad vertices. For adjacent good
+vertices $ap,aq$ differing in one coordinate, let $b_v$ be
+the nearest integer to $\alpha v$. Then
+\[
+              |q b_{ap}-p b_{aq}|<(p+q)/(3X)<1,
+\]
+so $b_v/v$ is constant along good paths. Copy the coordinates
+of one independent uniform vertex to another in order. Every
+intermediate vertex is uniform. The chance of touching a bad
+vertex is at most
+\[
+        (l+1)729Y^2 l^3/16^l<1/2
+\]
+by $l=16+j$. The probability that both vertices lie in the
+same good component equals the sum of squared component
+fractions, at most the largest fraction. Thus one component
+contains more than half the vertices. Its products have gcd
+one, since a prime occurs in at most $N/16$ of them.
+The common ratio is an integer and must be zero since
+$|\alpha|\le1/2$. On this component the terms in $H$ are
+$M^2\alpha^2 v^2$, whence
+\[
+                  mW|\alpha|\le 9\sqrt2\,l^{3/2}/2^l<1/20.
+\]
+Thus the integrand in \eqref{fourier} is nonnegative on this
+set for the stated $z$. On $|\alpha|\le1/(100S)$ it exceeds
+$1/2$, since it is an average of cosines at arguments of
+absolute value at most $2\pi/100$. This smaller interval
+lies in $H\le l^3$ by $M\le L$.
+
+On $H>l^3$, use \eqref{decay} on the first products and
+\eqref{crt} on the others. The absolute contribution is
+at most $e^{-l^3/16} M^{-(l+1)}<1/(100S)$, since
+\[
+       100S/M^{l+1}\le 200\cdot16^l\,9^{l+1}2^{l(l-16)}
+                         <\exp(l^3/16)\qquad(l\ge16).
+\]
+The positive contribution therefore prevails. Every digit
+can be realized on its own column, proving the lemma.
+\end{proof}
+
+\section{Inserting the other columns}
+
+The largest prime of $u>1$ is written $\prmax(u)$.
+Call the band containing that prime the top band of $u$.
+Removing any number of copies of a prime $p$ costs at most
+$1/(p-1)$ in $\log I$, by the geometric series. For $P$-rough
+integers this is at most $2/X$ in our band, including the
+first band because $p\ge P$. In particular the combined cost
+of removing every power in every band that is not dense is
+at most
+\begin{equation}\label{sparse}
+                 \sum_{j\ge0}\frac{48(16+j)}{m2^j}
+                               =\frac{1632}m.
+\end{equation}
+
+\begin{lemma}\label{cut}
+Suppose $u$ is $P$-rough with a dense top band and
+$\log I(u)\ge\log\lambda-1633/m$. Then either
+\begin{equation}\label{interval}
+ [h,L(\sigma(u)-u)-h]\subseteq\CC(u)
+            \quad\text{for some integer }0\le h\le mu/Z
+\end{equation}
+or there is a divisor $a\mid u$ and a real number $s$ such that
+\begin{align}
+           &Z<s<4\prmax(u)/m,\qquad \prmax(a)\le s,\label{drop}\\
+           &\log I(u)-\log I(a)\le2l/X+4/(ms).\label{cost}
+\end{align}
+Use $\prmax(1)=1$.
+\end{lemma}
+\begin{proof}
+Take $B$ to be a product of $24l$ distinct primes in the top
+band. We have
+$\log I(u/B)\ge\log\lambda-(1633+768)/m$, since
+$48l/X\le768/m$. Lemma~\ref{tail} gives $u/B>Z$.
+Use Lemma~\ref{start} inside this band. The interval initially
+misses at most $h\le S/2\le m16^lW$ at either end, where
+$W=X^l$. Thus $h<mu/Z$, by $B>(X/2)^{24l}>16^l W$.
+
+Adjoin the unused columns in increasing order of scale $v$,
+always with $v\mid u$, $v<u$. Whenever twice the scale is at
+most the present width plus one, the translates of the interval
+meet or touch. The loss $h$ is unchanged. If no step fails,
+\eqref{interval} follows.
+
+At the first failure $w$ we have $w>mW$ by the initial width.
+In particular all starting columns have smaller scale. Thus
+\begin{equation}\label{fail}
+        L F<2w+2h,\qquad F=\sum_{\substack{v\mid u\\v<w}}v
+                     =uT_u(r),\qquad r=u/w>1 .
+\end{equation}
+Let $U$ be the product of the $l$ largest distinct primes of
+$u$. We show $r<U$. Otherwise $wU\le u$, so there is a least
+divisor $b$ of $u/B$ with $bB\ge wU$. If $b>1$, division by
+a prime factor gives $b<XwU/B$ and $w/b>B/(XU)>W$.
+For $b=1$ we already know $w/b>W$.
+
+Starting from $b$, multiply the $24l$ primes of $B$ in
+random order. The product just before first reaching or
+passing $w$ lies in $[w/X,w)$. It uses at least $l$ and
+at most $24l-l$ of these primes, since any $l$ have product
+at most $U$ and $bB/U\ge w$. As in Lemma~\ref{tail}, this
+gives at least $\binom{24l}{l}$ distinct predecessors.
+Dividing by $b$ identifies their subsets even if $b$ and $B$
+have common factors. Hence
+\[
+    LF\ge L\binom{24l}{l}\frac wX
+         \ge0.96\frac{40^l}Y w > (2+2\cdot16^l)w,
+\]
+contrary to \eqref{fail}. Here the binomial estimate follows
+from $l!\le((l+1)/2)^l$ and $l\ge16$.
+
+Since $r<U\le W$, we now have $w>B/W>2m16^lW\ge2h$.
+Thus $rT_u(r)<3/L<4/m$. Starting with $u,r$, while the
+largest prime factor is no larger than the current real
+cutoff, divide both the number and cutoff by that prime.
+For $p\mid v$ and $y\ge p$,
+\[
+                    (y/p)T_{v/p}(y/p)\le yT_v(y)
+\]
+by using only multiples of $p$ in the latter tail.
+Fewer than $l$ divisions occur, since the $l$ largest
+factors with repetitions have product at least $U>r$.
+They are all from the top band. At the resulting $v,s$,
+\[
+  s\ge1,\qquad sT_v(s)<4/m,\qquad
+  \log I(v)\ge\log\lambda-2410/m .
+\]
+Lemma~\ref{tail} implies $s>Z$. The largest prime $q$ of
+$v$ exceeds $s$, so $s/q\le sT_v(s)<4/m$.
+Keep in $a$ just the full prime powers of $v$ with primes
+at most $s$. Every divisor of $v$ up to $s$ remains. Thus
+\[
+       \log I(v)-\log I(a)\le I(v)-I(a)
+                 \le T_v(s)<4/(ms).
+\]
+The preceding divisions cost at most $2l/X$ in total,
+giving \eqref{drop} and \eqref{cost}.
+\end{proof}
+
+\section{The two bounds}
+
+\begin{lemma}\label{bounded}
+If $u$ is $P$-rough, $\log I(u)\ge\log\lambda-1/m$
+and $\prmax(u)\le Z$, then
+\begin{equation}\label{final}
+         [h,s(mu)-h]\subseteq\PP(mu),\qquad 0\le h\le2mu/Z .
+\end{equation}
+The same holds without the bound on the largest prime if
+\eqref{interval} holds for $u$.
+\end{lemma}
+\begin{proof}
+In the bounded case write $u=CA$, keeping in $C$ the full
+powers on dense bands only. By \eqref{sparse},
+$I(A)\le\exp(1632/m)<2$ and
+$\log I(C)\ge\log\lambda-1633/m\ge(d-1633)/m$.
+In particular $C>1$ and Lemma~\ref{tail} gives $C>Z$.
+The top band of $C$ is dense and \eqref{drop} is impossible.
+We have \eqref{interval} at $C$ with loss $h_0\le mC/Z$.
+In the second assertion take $C=u,A=1$, with the same
+conclusions by hypothesis. The width of this interval is
+\[
+             W_0=L(\sigma(C)-C)-2h_0
+              \ge (0.96(d-1633)-2m/Z)C>1000C.
+\]
+
+Use a copy of the interval scaled by each $y\mid A$. The
+columns are disjoint because $(A,C)=1$. These progressions
+sum to an interval. Indeed the first $y$ is one and, in
+increasing order, each next $y$ is at most $Z$ times the
+previous one, by dividing out a prime. The width available
+is already at least $W_0$ times that preceding value.
+Thus the new loss is $h_0\sigma(A)\le2mu/Z$ and the width
+is $W_0\sigma(A)>1000u$. The remaining proper weights of
+$mu$ consist of the following lists.
+\begin{itemize}
+\item The unused columns at $Cy$ for $y\mid A$, including
+the scale $u$, have gaps at most $2u$.
+\item The weights $mv$ for $v\mid u$, $v<u$, are each
+at most $mu/P<2u$.
+\end{itemize}
+They all fit without further loss. This proves \eqref{final}.
+\end{proof}
+
+The first assertion of Theorem~\ref{smooth} is immediate from
+Lemma~\ref{bounded}, since $I(t)\ge\lambda$. We prove its
+sharpness assertion below.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $I(mt)\ge2+\epsilon$, where $\epsilon=m^{3000-d}$.
+Starting at $u=t$, we descend to a divisor. If
+$\prmax(u)\le Z$, use Lemma~\ref{bounded} and stop. Otherwise
+remove the entire top band if it is not dense. For a dense
+band use Lemma~\ref{cut}. If \eqref{interval} holds, apply
+the second part of Lemma~\ref{bounded} and stop. In the
+other case continue with $a$ from \eqref{drop}.
+
+Each continuation leaves the current band. In the dense
+case this follows from $\prmax(a)<4X/m$. Let $j_0$ be the
+first index with $m2^{j_0}>Z$. The cumulative cost in
+$\log I$, including \eqref{cost}, is less than
+\[
+         \sum_{j\ge j_0}\frac{48(j+16)}{m2^j}+\frac{8}{mZ}
+      < \frac{96(j_0+17)+1}{Z}<\frac{m^3}{Z}.
+\]
+Indeed successive values of $s$ in \eqref{drop} decrease
+by a factor exceeding $m/4$, even with intervening removals.
+Also $j_0\le d\log_2 m+1<m^2$. This estimate holds for every
+partial descent and is less than $1/m$. Thus
+$\log I(u)\ge\log\lambda-1/m$ throughout, justifying the
+applications by induction. The process terminates by strict
+decrease of the largest prime.
+
+At its endpoint, $I(mu)\ge (2+\epsilon)\exp(-m^3/Z)>
+2+\epsilon/2$. The excess exceeds $2mu/Z$ and is $mu$
+below $s(mu)$. By \eqref{final} it is represented by
+proper divisors of $mu$. Complementing represents $mu$
+itself, and scaling by $t/u$ represents $mt$. This proves
+the contrapositive.
+\end{proof}
+
+\section{The limiting scale of an interval}
+
+\begin{proof}[Proof of the sharpness assertion in
+Theorem~\ref{smooth}]
+Begin at $m=315$ with $d=3$. The interval at three follows
+by adding its proper divisors, as in \cite{C}. Make the
+following iteration before imposing $d\ge4000$. Write
+$R=\sigma(m)/(2d)=m/d-1$, initially 104. Choose a prime
+$2R<p<2.4R$ by Nagura's theorem \cite{N} applied at
+$\lfloor2R\rfloor$. Replace $m$ by $mp$. The new values are
+\[
+        d'=d(p-R),\qquad R'=R\frac{p+1}{p-R},
+        \qquad (12/7)R<R'<2R+1.
+\]
+These formulas follow by multiplicativity. Each prime is
+new, since the next lower bound $2R'$ exceeds $p$. Also
+$p<s(m)-5=d(R-1)-5$ so the interval persists by the
+cutoff of \cite{C,Yu1,Yu2}. The ratio condition is preserved
+since $R$ increases. After $j$ steps $\log m=O(j^2)$, whereas
+$R$ grows at least geometrically and $d$ tends to infinity.
+In particular $d=o(m/\log m)$ and \eqref{base} holds eventually.
+
+Fix $\eta>0$. Take for $t$ the product of the first
+$\lceil(1+\eta/4)d\rceil$ primes above $m$. By the prime
+number theorem \cite{D} they all equal $(1+o(1))m$ uniformly.
+Thus
+\[
+  \log I(t)=(1+\eta/4+o(1))d/m>\log\lambda,\qquad
+  \frac{\log(mt)}{d\log m}=1+\eta/4+o(1).
+\]
+All these primes lie below $Z$. But $mt/m^{(1+\eta)d}$
+tends to zero, while $2$ is absent from $\PP(mt)$ by
+oddness. This proves the assertion.
+\end{proof}
+
+\section*{Origin of the argument and scope}
+
+The problem is from \cite{BE,Bloom}. The initial interval
+and cutoff use \cite{C,Yu1,Yu2}. The proof draws on the
+phase and descent methods of \cite{G}, the product comparison
+and Cartesian construction of \cite{R}, the use of coefficient
+intervals in \cite{S}, and the residue spacing of \cite{H}.
+The steps specific to this paper include the comparison with
+a list of formal integer entries, the triangular digit law
+combined with the auxiliary products in \eqref{crt}, and a
+descent losing a bounded number of units in the exponent
+even when $d=o(m/\log m)$. The argument gives a necessary
+condition. It neither supplies an odd weird number nor
+excludes all positive integer excesses.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 22:17 UTC (14:17 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/columns}{\texttt{problems/erdos470-i/columns}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{BE} S.~J. Benkoski and P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{On weird and
+pseudoperfect numbers}, Math. Comp. \textbf{28} (1974), 617--623.
+
+\bibitem{Bloom} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s problem 470}, accessed 15 December 2026.
+
+\bibitem{C} Z.~J.~Lewis, \emph{Odd weird multiples of
+315, 1155 and 1365}, Lemma 2, companion paper
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure}{\texttt{problems/erdos470-i/structure}}, December 2026.
+
+\bibitem{D} P. Dusart,
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions
+over primes without R.H.}, arXiv:1002.0442 (2010), Theorem 5.2.
+
+\bibitem{G} grp06, \href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound}
+{How abundant can a weird number be?}, research notes (2026),
+revision \texttt{186acdf}, especially \texttt{cut.md} and
+\texttt{transfer.md}.
+
+\bibitem{H} Z.~J.~Lewis, \emph{Common divisors and the number
+of primes in an odd weird multiple}, companion paper
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/gcd}{\texttt{problems/erdos470-i/structure/gcd}}, December 2026.
+
+\bibitem{N} J. Nagura, \href{https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_article/-char/en}
+{On the interval containing at least one prime number},
+Proc. Japan Acad. \textbf{28} (1952), 177--181.
+
+\bibitem{R} Z.~J.~Lewis, \emph{An exponential bound on the
+excess of rough weird numbers}, companion paper
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/rough}{\texttt{problems/erdos470-i/rough}}, December 2026.
+
+\bibitem{S} grp06, \href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/signed}
+{When several large primes work together}, especially the column
+construction in \texttt{low.md}, revision \texttt{186acdf} (2026).
+
+\bibitem{Yu1} Y. Yu, Odd weird numbers (Erdos Problem \#470),
+a prime-power block criterion and prescribed multiplicities,
+\href{https://doi.org/10.5281/zenodo.24701743}{Zenodo preprint},
+1 December 2026.
+
+\bibitem{Yu2} Y. Yu, The odd weird number problem (Erdos Problem
+470), a prime-power cutoff and constructions with prescribed
+exponents, \href{https://doi.org/10.5281/zenodo.24701729}{Zenodo
+preprint}, 1 December 2026.
+\end{thebibliography}
+\end{document}

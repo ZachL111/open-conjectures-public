@@ -1,0 +1,311 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Linear recurrences for binary rectangles without a strict local majority},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Binary rectangles without a strict local majority}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{\texttt{A#1}}}
+\newcommand{\bits}{\{0,1\}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Linear recurrences for binary rectangles\\[3pt] without a strict local majority\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+In a rectangular binary array, require that each cell agree with at most
+half of its horizontal and vertical neighbors. We count the arrays up to
+global complementation. We prove three empirical recurrences recorded
+by the On-Line Encyclopedia of Integer Sequences and compute reduced
+generating functions for widths three through eight. Their denominators
+have degrees $3,14,29,93,248,700$. The computation stores only horizontal
+equalities and a set of positions where a further match is forbidden.
+At width three a five-state calculation gives a short proof by hand.
+Proofs in Lean for all three recurrences start with individual cells.
+\end{abstract}
+
+\section{The counting problem}
+
+Let $a_w(n)$ be half the number of fillings of an $n$ by $w$ rectangle
+with zeros and ones in which no cell agrees with a strict majority of its
+neighbors. Neighbors share a side and must lie inside the rectangle.
+For example, when $n=1$ and $w=3$, both end cells must differ from
+the middle cell. The two possibilities $010$ and $101$ give $a_3(1)=1$.
+For every positive height, complementation pairs the fillings freely.
+
+R.\ H.\ Hardin tabulated these numbers in \oeis{183312}~\cite{oeis}.
+The individual entries for widths three through five give empirical
+recurrences. At width six Robert Israel derived a recurrence of order
+93~\cite{israel}. We ask how to prove the three formulas and how much
+memory a linear recurrence for each width actually needs.
+
+\begin{theorem}\label{main}
+The recurrences in \oeis{183304}, \oeis{183305} and \oeis{183306}
+hold at every indicated height. In particular,
+\[
+ a_3(n)=2a_3(n-1)+a_3(n-3)\quad(n\ge4),\qquad
+ (a_3(1),a_3(2),a_3(3))=(1,4,9).
+\]
+For $3\le w\le8$, the least order of an eventual linear homogeneous
+recurrence with constant rational coefficients is given in Table~\ref{orders}.
+\end{theorem}
+
+The first claim at width three has a proof by hand in Section~\ref{small}.
+The other orders use an exact finite calculation. We state the coefficients
+of the three empirical recurrences explicitly in Section~\ref{cert}.
+
+\clearpage
+\begin{table}[t]
+\centering
+\caption{Exact orders and sizes of the certificates. $S$ counts reachable
+states before any reflection symmetry is used. The reduced denominator has
+degree $d$. Its recurrence holds from $n_0$ onward and fails at $n_0-1$
+when the sequence is extended by zero at nonpositive indices.
+The last column gives the end of the long check in Section~\ref{cert}.}
+\label{orders}
+\smallskip
+\begin{tabular}{clrrrr}
+\toprule
+$w$ & OEIS & $S$ & $d$ & $n_0$ & Last height \\
+\midrule
+3 & \oeis{183304} & 10 & 3 & 4 & 31\\
+4 & \oeis{183305} & 29 & 14 & 16 & 69\\
+5 & \oeis{183306} & 89 & 29 & 32 & 189\\
+6 & \oeis{183307} & 254 & 93 & 95 & 519\\
+7 & \oeis{183308} & 731 & 248 & 250 & 1473\\
+8 & \oeis{183309} & 2114 & 700 & 702 & 4239\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remembering equalities}
+
+Throughout this section $w\ge2$. Fix the top left bit to zero. For a
+row $x$, record $h_j=1$ if $x_j=x_{j+1}$ and $h_j=0$ otherwise.
+Use $h_0=h_w=0$ and write $L_j(h)=h_{j-1}+h_j$. The horizontal
+degree $d_j$ is one at either end and two elsewhere. At height one,
+count the vectors $h$ for which $2L_j(h)\le d_j$ for all $j$.
+
+At larger heights a top or bottom cell may have at most one match.
+An interior row permits $d_j$ matches at position $j$. Retain a state
+$(h,f)$ where $f_j=1$ precisely when position $j$ has reached its
+allowance before the next row arrives. In particular, the start vector
+$u$ counts each $h$ with $L_j(h)\le1$ once, with $f_j=L_j(h)$.
+
+For a new row choose its vertical matches $v\in\bits^w$ subject to
+$f_jv_j=0$. Horizontal equality changes exactly when one of the two
+positions flips. The new flags $g$ and partial loads $b$ are therefore
+\[
+ g_j=h_j\oplus v_j\oplus v_{j+1},\qquad b_j=L_j(g)+v_j.
+\]
+If $b_j\le d_j$ throughout, add one transition to the state
+$(g,(\mathbf1_{b_j=d_j})_j)$ in the interior matrix $T$. Separately,
+count this choice of $v$ in the terminal column $z$ if all $b_j\le1$.
+Both instructions can apply to the same $v$.
+
+\begin{lemma}\label{transfer}
+For every $n\ge2$, we have $a_w(n)=uT^{n-2}z$.
+\end{lemma}
+\begin{proof}
+Horizontal flags and the first bit determine the first row uniquely.
+Each chosen $v$ specifies exactly which bits to flip. The restriction
+on $v$ completes the previous row legally, and the last test checks
+the bottom row. Conversely each valid filling with first bit zero gives
+exactly this sequence of choices. Counting parallel transitions with
+multiplicity preserves distinct fillings even when their states agree.
+\end{proof}
+
+\clearpage
+\section{A five-state proof at width three}\label{small}
+
+The shortest recurrence admits a proof by hand. A word $h/f$ denotes
+a state of Lemma~\ref{transfer}. The successors column lists a row of
+the transition matrix after grouping. For instance, $A+2B+C$ gives
+one transition to $A$, two to $B$ and one to $C$.
+
+\begin{center}
+\begin{tabular}{clccr}
+\toprule
+Group & States & Successors & $u$ & $z$\\
+\midrule
+$A$ & $00/000$ & $A+2B+C$ & 1 & 2\\
+$B$ & $01/011,\ 10/110,\ 10/111,\ 01/111$ & $D$ & 2 & 1\\
+$C$ & $00/101$ & $A$ & 0 & 1\\
+$D$ & $01/001,\ 10/100$ & $B+D+E$ & 0 & 2\\
+$E$ & $00/100,\ 00/001$ & $A+B$ & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To see the entries, try the masks $v$ allowed by $f$ and discard any
+that exceed an allowance. At $A$ the surviving masks are $000,011,110,111$
+for interior rows, of which $000,111$ also work at the bottom.
+For the remaining groups the lists of surviving masks, for the first
+state displayed in each group, are
+\[
+ B:\ 000,\quad C:\ 000,\quad D:\ 000,010,110,\quad E:\ 000,011.
+\]
+The other orientations follow by reflection. In $B$ replacing $011$
+by $111$ in the forbidden mask removes only an already invalid choice.
+Thus the grouped transitions and bottom counts are constant on each
+group, so the smaller matrix gives the same count.
+
+Write $T$ now for the five by five matrix in the table. With
+$u=(1,2,0,0,0)$, multiplication gives
+\[
+\begin{aligned}
+ uT   &=(1,2,1,2,0),\\
+ uT^2 &=(2,4,1,4,2),\\
+ uT^3 &=(5,10,2,8,4)=2uT^2+u .
+\end{aligned}
+\]
+Multiplying by $T^{n-5}z$ proves the recurrence for $n\ge5$.
+The three products $uz,uTz,uT^2z$ are $4,9,19$. Since
+$19=2\cdot9+1$, the recurrence also holds at height four. The
+generating function suggested by Barker~\cite{oeis} follows immediately,
+\[
+ \sum_{n\ge1} a_3(n)x^n=\frac{x(1+x)^2}{1-2x-x^3}.
+\]
+The numerator and denominator have no common root, proving minimality
+at width three.
+
+\clearpage
+\section{Certifying a recurrence}\label{cert}
+
+For $d\ge1$ and $Q(x)=1-\sum_{j=1}^{d}c_j x^j$ define
+$R_n=a_w(n)-\sum_{j=1}^d c_j a_w(n-j)$, taking $a_w(n)=0$ at
+nonpositive indices. The following elementary test is useful because
+the first applicable height need not equal the order plus one.
+
+\begin{lemma}\label{tail}
+Let $S$ denote the dimension in Lemma~\ref{transfer}. If
+$R_b,\ldots,R_{b+S-1}$ vanish with $b\ge d+2$, then $R_n=0$
+for all $n\ge b$.
+\end{lemma}
+\begin{proof}
+At these heights every count in the recurrence is a matrix product.
+Hence
+\[
+ R_n=uT^{n-d-2}\left(T^d-\sum_{j=1}^d c_j T^{d-j}\right)z.
+\]
+The characteristic polynomial of $T$ annihilates $T$ by the
+Cayley--Hamilton theorem. Its leading coefficient is one, so every
+subsequent value of $R_n$ is a linear combination of its $S$ predecessors.
+\end{proof}
+
+\paragraph{The three empirical recurrences.}
+In lag order, the coefficient vectors in the three entries~\cite{oeis}
+are $c^{(3)}=(2,0,1)$ and
+\[
+\begin{aligned}
+ c^{(4)}={}&(5,-6,1,1,-9,4,1,28,-16,-3,2,-6,2,-1),\\
+ c^{(5)}={}&(9,-26,24,47,-157,-43,641,-643,-952,3460,\\
+ &-2021,-2111,2715,-1249,-4657,-1514,1961,-1230,\\
+ &6713,8832,10212,1971,-6552,-2819,-2898,-973,302,433,286).
+\end{aligned}
+\]
+The short computation in \texttt{cert.py} starts with the allowed $h$
+and visits every newly reached state. For each state, it loops over
+every $v$ vanishing on the support of $f$, forms $g,b$, and adds the
+interior and terminal contributions as in Section~2. It then multiplies
+$u$ successively by $T$, pairing each result with $z$. Exact integer
+substitution gives zero residuals on the inclusive intervals
+\[
+ [4,14],\qquad[16,44],\qquad[32,120]
+\]
+in the respective widths. At width three, $n=4$ is a separate check.
+The remaining intervals contain precisely $10,29,89$ consecutive
+zeros in the range of Lemma~\ref{tail}, respectively. This proves the
+three formulas at all the stated heights.
+
+\clearpage
+\section{Reduced fractions and proof checks}
+
+Let $A_w(x)=\sum_{n\ge1}a_w(n)x^n$. The supplementary file
+\texttt{fractions.json} gives integer coefficient lists for $P_w,Q_w$
+in ascending order, normalized by $Q_w(0)=1$.
+To discover candidate denominators we used the Berlekamp--Massey
+algorithm~\cite{massey} modulo $2^{521}-1$. The proof uses only the
+resulting integers.
+
+\begin{proof}[Proof of the order assertion in Theorem~\ref{main}]
+For each width \texttt{extend.py} computes $A_w$ through the final
+height of Table~\ref{orders} and multiplies by $Q_w$ to this precision.
+The result agrees with $P_w$, of degree $n_0-1$. In each row the final
+height is at least $\max(n_0,d+2)+S-1$. Lemma~\ref{tail} proves
+$Q_w A_w=P_w$ as a formal identity.
+
+The program checks that $P_w$ and $Q_w$ retain their degrees modulo
+the prime 1009 and that the Euclidean algorithm there yields a constant
+greatest common divisor. A nonconstant common factor over the rationals
+would give a primitive integral common factor by Gauss's lemma.
+Its leading coefficient could not vanish modulo 1009, a contradiction.
+Thus the displayed degree $d$ is minimal. Indeed, any eventual recurrence
+produces a polynomial $D$ with $D A_w$ polynomial, forcing $Q_w\mid D$.
+\end{proof}
+
+\paragraph{A second certificate.}
+Keep an ordered pair of full rows $(x,y)$. Start precisely when $x$
+passes with $y$ below it, move to $(y,z)$ when $y$ passes between $x,z$,
+and stop when the last row passes with only its upper neighbor.
+This counts $2a_w(n)$ for $n\ge2$ using $4^w$ states. With a direct
+height-one check, \texttt{direct\_certificate.py} verifies the same
+residual intervals extended through $68,271,1055$. Lemma~\ref{tail}
+applies again. The Lean proofs use induction on suffix counts at all three widths.
+They check the cell predicate, coverage, uniqueness and exact halving. At width five the kernel also checks a partition of 1,056 states into 67 classes, preserving terminal indicators and successor multiplicities.
+
+\paragraph{Credits.}
+We credit the conjectured recurrence formulas to the OEIS entries below.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+A standalone Lean~4.33.1 formalization (no Mathlib dependency) in \texttt{lean/} verifies the transfer-matrix recurrences at widths 3, 4, and 5 from the grid definition, together with Python certificate scripts for widths through~8.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 16:19 UTC (08:19 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/arithmetic-search}{\texttt{problems/arithmetic-search}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} R.\ H.\ Hardin, \oeis{183312} and \oeis{183304}--\oeis{183309},
+\emph{The On-Line Encyclopedia of Integer Sequences}, accessed 15 December 2026.
+See the generating functions of C.\ Barker and R.\ J.\ Mathar at widths three and four.
+\bibitem{israel} R.\ Israel, \href{https://oeis.org/A183307/a183307.pdf}{Maple-assisted derivation of the recurrence for A183307}, 23 October 2019.
+\bibitem{massey} J.\ L.\ Massey, \href{https://doi.org/10.1109/TIT.1969.1054260}{Shift-register synthesis and BCH decoding},
+\emph{IEEE Trans. Inform. Theory} \textbf{15} (1969), 122--127.
+\end{thebibliography}
+\end{document}

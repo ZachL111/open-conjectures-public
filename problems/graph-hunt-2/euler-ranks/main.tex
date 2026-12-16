@@ -1,0 +1,764 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Ranked Euler-Sombor values at fixed diameter},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Ranked Euler--Sombor values}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Ranked Euler--Sombor values\\[3pt] at fixed diameter\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+For unicyclic graphs of prescribed order and diameter we give the
+four largest distinct Euler--Sombor values and characterize every
+graph attaining them. An exceptional fourth maximum occurs at
+order eight and diameter four. We also give the four smallest values
+for trees and unicyclic graphs of order at least seventeen and
+diameter at least half the order rounded down. For all parameters
+a recurrence generates the first $k$ distinct values at either end,
+with all equality cases. The recurrence works for arbitrary weights
+on pairs of degrees. A two-row representation of the cycle keeps
+the number of states polynomial in the order.
+\end{abstract}
+
+\section{Problem and method}
+
+For a finite simple connected graph $G$ write $n$ for its order,
+$d$ for its diameter and $d_v$ for the degree of a vertex $v$.
+The Euler--Sombor index is
+\[
+ I(G)=\sum_{uv\in E(G)}f(d_u,d_v),\qquad
+ f(x,y)=\sqrt{x^2+xy+y^2}.
+\]
+A unicyclic graph has exactly one cycle. At given $n,d$ we rank
+\emph{distinct values}, so ties occupy one rank. A short list
+means that no further rank exists. The direct formulas assume the
+class is nonempty.
+
+Sekar, Balachandran, Elumalai and Liu \cite[open problems 1 and 2]{Sekar}
+ask for low and high ranks in trees and unicyclic graphs. Ali et al.\
+\cite[Problems 3.1.2 and 3.1.3]{survey} ask for the corresponding
+graphs. Related work includes the unicyclic maximum \cite{Sekar,Raza},
+the unicyclic minimum \cite{Kiz} and the first nine tree maxima
+\cite{DB}. We claim no priority for these ranks.
+
+Our direct rules address all unicyclic maxima through rank four
+and the first four minima in both classes for $n\ge17$ and
+$d\ge\lfloor n/2\rfloor$. The general minimum answer for the
+remaining parameters is recursive. We first give the recurrence to
+make the scope of the answer explicit.
+
+\section{A construction for all parameters}\label{sec:rec}
+
+\begin{theorem}\label{thm:rec}
+For any symmetric real edge weight on degree pairs, the following
+rules construct the first $k$ smallest and largest distinct index
+values and all graphs attaining them among trees or unicyclic graphs
+of given order and diameter. They use a number of additions and
+comparisons polynomial in $n,k$, prior to expanding the list of
+graphs.
+\end{theorem}
+
+At every state keep the $k$ smallest and $k$ largest distinct sums,
+or all sums if fewer. For every retained sum keep every transition
+and pair of input values giving it. A terminal value specifies a
+family of graphs by following these transitions backwards. Arbitrary
+orderings of children and of the cycle are allowed, so repetitions
+up to isomorphism can be discarded.
+
+\subsection{Tree states}
+
+Reserve $e=0,1,2$ external neighbors at a root according as it is
+the root of the entire tree, a child to be attached to a parent,
+or a cycle vertex. Choose a final root degree $v\ge e$ in advance.
+Begin with one vertex, height and diameter zero, no children, and
+sum zero. Store the order, height $h$, diameter $a$, $e,v$ and
+number of children already attached. The height is the greatest
+distance from the root to a vertex presently in the rooted tree.
+
+To add a child, take any completed tree state with one reserved
+neighbor at its root, root degree $w$, height $g$ and diameter $b$.
+Add its order to the present order, increment the child count,
+add both sums and $f(v,w)$, and update
+\begin{equation}\label{tree}
+ (h,a)\longmapsto
+ \bigl(\max(h,1+g),\ \max(a,b,h+1+g)\bigr).
+\end{equation}
+A state is complete at $v-e$ children. Keep orders at most $n$
+and degrees at most $n-1$. Merge the completed states of order $n$,
+diameter $d$ and $e=0$ to read off the tree answer. For the
+singleton allow the isolated root of degree zero and sum zero.
+
+\subsection{Closing a cycle}
+
+Choose a cycle length $m=2p+\epsilon$ between three and $n$,
+with $\epsilon\in\{0,1\}$. In cyclic order write its vertices
+\[
+ A_0,\ldots,A_{p+\epsilon-1}, B_0,\ldots,B_{p-1}.
+\]
+At every position place a completed tree with $e=2$, identifying
+its root with that cycle vertex. Process positions in the order
+$A_0,B_0,A_1,B_1,\ldots$, with a final $A_p$ if $m$ is odd.
+
+Store the total order so far and the largest distance seen using
+the metric of the \emph{final} cycle. For each nonempty row store
+the first and last root degrees and two quantities
+\[
+ M_-=\max_i(h_i-i),\qquad M_+=\max_i(h_i+i),
+\]
+where $h_i$ is the height at a processed position of that row.
+For a new tree of height $h$ and diameter $b$ at column $j$,
+take the maximum of the current distance, $b$, and
+\begin{equation}\label{distance}
+ h+j+M_-^{\rm same},\qquad
+ h-j+\begin{cases}p+\epsilon &\text{at } A_j,\\
+                    p &\text{at } B_j
+       \end{cases}
+       +M_+^{\rm other}.
+\end{equation}
+Omit a term for an empty row. Update the row data and order.
+Add the new tree sum and the edge weight joining its root to the
+preceding root in the same row if present. At the end add the
+two edges joining each row's last vertex to the other row's first.
+Merge final states of order $n$ and distance $d$ over all $m$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rec}]
+Every tree decomposes by removing a child subtree, and its longest
+path either stays on one side or crosses the joining edge, giving
+\eqref{tree}. Every unicyclic graph decomposes by deleting its cycle
+edges. The distance between vertices of distinct resulting trees
+uses their distances to their respective roots plus the shorter
+cycle arc between the roots. This standard diameter reduction also
+appears in algorithms for a given unicyclic graph \cite{WZ}.
+
+Within one row the cycle distance to an earlier position $i$ is
+$j-i$. From $A_j$ to an earlier $B_i$ we have $i<j$ and distance
+$p+\epsilon+i-j$. From $B_j$ to an earlier $A_i$ we have $i\le j$
+and distance $p+i-j$. Each formula is the smaller of the two arc
+lengths. Taking the greatest possible distances gives exactly
+\eqref{distance}. The two stored degrees at each row suffice for
+every future edge weight. This proves that states with the same
+data admit precisely the same continuations.
+
+If a sum has at least $k$ smaller distinct sums at its state, any
+continuation adds the same amount to those sums and to the one
+under consideration. That sum cannot contribute to the first $k$
+minima. The same argument applies to maxima. Thus deleting sums
+outside both ranges never removes a required graph. Keeping all
+tied transitions proves the equality assertion. The states use a
+fixed number of integer coordinates of magnitude $O(n)$, including
+the cycle length and processing step. Each transition combines at
+most two states and their lists of length at most $2k$. The
+recurrence is acyclic by tree order, child count and cycle step.
+This proves the operation bound.
+\end{proof}
+
+For Euler--Sombor weights all sums are linear combinations of
+square roots of integers. Exact comparison is possible by arithmetic
+on real algebraic numbers. The bound in Theorem~\ref{thm:rec} counts
+such comparisons as single operations. No polynomial bit bound is
+claimed.
+
+\section{Separating degrees from adjacencies}\label{sec:cost}
+
+For the rest of the paper $f$ denotes the Euler--Sombor weight. Put
+\begin{align*}
+ c&=f(2,2)=2\sqrt3,\qquad g(x)=f(x,2)-c,\\
+ H(x,y)&=f(x,y)-f(x,2)-f(2,y)+c,\\
+ P(x)&=xg(x)+(x-2)g(1),\qquad Q(x)=H(x,1).
+\end{align*}
+A branch vertex has degree at least three. For $n\ge3$ let $J$ be
+the index minus the path value $(n-1)c+2g(1)$ in a tree, or minus
+$nc$ in a unicyclic graph. Counting leaves by the degree sum gives
+\begin{equation}\label{cost}
+ J=\sum_{v:\,d_v\ge3}P(d_v)
+ +\sum_{uv:\,d_u,d_v\ge3}H(d_u,d_v)
+ +\sum_{v:\,d_v=1}Q(d_{w(v)}),
+\end{equation}
+where $w(v)$ is the neighbor of the leaf $v$, and the middle sum
+is over edges. Indeed, each edge contributes $c+g(x)+g(y)+H(x,y)$,
+and the number of leaves is $\sum_{d_v\ge3}(d_v-2)$ plus two for
+a tree or plus zero in the unicyclic case. For trees this accounting
+is equivalent to collecting the penalties for paths with degree-two
+interiors as in Allikvere \cite[Lemma 1]{Allikvere}, who determines
+the first thirteen minima without a diameter constraint.
+
+Write
+\[
+ A=P(3),\qquad B=Q(3),\qquad L=-H(3,3).
+\]
+We collect a few bounds to make the rank comparisons transparent.
+Since $f_{xy}=-3xy/(4f^3)<0$, we have $H(x,y)<0$ for $x,y>2$,
+and $Q(x)$ strictly increases for $x\ge2$. The derivative
+$f_y>1/2$ gives
+\begin{equation}\label{bounds}
+ 0\le Q(x)<0.32,\qquad H(x,3)>-0.4,\qquad H(x,4)>-0.83
+ \qquad(x\ge2).
+\end{equation}
+Furthermore $P(2)=0$, and $P$ is increasing and strictly convex
+for $x\ge2$ since $f_x>1/2$, $f_{xx}>0$ and $g(1)>-1$.
+By substitution,
+\begin{align}
+ 1.8660<A<1.8661,\quad 0.0650<B<0.0651,\quad
+ 0.0575<L<0.0576,\label{constants}\\
+ 5.672<P(4)<5.674,\quad 11.449<P(5)<11.450,\quad
+ 19.208<P(6)<19.210.\nonumber
+\end{align}
+Here and below every numerical interval for fixed small arguments
+can be checked by enclosing $\sqrt{m}$ in $[z,z+1]/10^{14}$ with
+$z=\lfloor\sqrt{10^{28}m}\rfloor$. In particular $L<B<2L$.
+
+\section{The four largest unicyclic values}\label{sec:maximum}
+
+Let $d\ge3$, $q=n-d\ge2$, and put
+\[
+ M=q+1,\quad X=Q(M),\quad Y=H(M,3),\quad
+ J_0=P(M)+(q-2)X+A .
+\]
+Define the exceptional offsets
+\begin{align*}
+ Z&=2P(4)+4Q(4)-J_0,\\
+ W&=\begin{cases}
+ 3A+3B-3L-J_0 &q=3,\\
+ P(q)+P(4)+(q-2)Q(q)+2Q(4)+H(q,4)-J_0 &q\ge4.
+ \end{cases}
+\end{align*}
+
+\begin{theorem}\label{thm:umax}
+The largest distinct unicyclic values, in descending order, are
+$nc+J_0$ plus the entries of the appropriate row.
+\begin{center}
+\begin{tabular}{cc@{\qquad}llll}
+\toprule
+$d$ & $q$ & first & second & third & fourth\\
+\midrule
+$\ge6$ & $2$ & $B$ & $B+Y$ & $0$ & $Y$\\
+$\ge6$ & $3,4$ & $X$ & $B$ & $X+Y$ & $0$\\
+$\ge6$ & $\ge5$ & $X$ & $B$ & $0$ & $X+Y$\\
+$5$ & $2$ & $B$ & $B+Y$ & $Y$ & $-A$\\
+$5$ & $\ge3$ & $X$ & $B$ & $X+Y$ & $B+Y$\\
+$4$ & $2$ & $X+B$ & $X+Y$ & $-A$ & \\
+$4$ & $4$ & $X+B$ & $X+Y$ & $B+Y$ & $Z$\\
+$4$ & $3$ or $\ge5$ & $X+B$ & $X+Y$ & $B+Y$ & $-A$\\
+$3$ & $2$ & $X+B+Y$ & $X-A$ & $-A$ & \\
+$3$ & $\ge3$ & $X+B+Y$ & $X-A$ & $-A$ & $W$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All attaining graphs are given by the constructions below, taking
+every allowed placement with the indicated offset. For $d=1$ only
+the triangle occurs. For $d=2$ the possibilities are a triangle
+with all $n-3\ge1$ leaves at one vertex, and also the cycle $C_n$
+when $n=4,5$, in this order.
+\end{theorem}
+
+\subsection{The constructions for diameter at least four}
+
+For $d\ge4$ take a path of length $d$ and join $q-1$ new vertices
+to a single internal vertex $v$ of the path. Add one more edge by
+one of the following rules.
+\begin{enumerate}
+\item Join two new vertices, requiring $q\ge3$. Let $l$ be the
+number of path endpoints adjacent to $v$. The offset is
+$-A+(l-1)X$.
+\item Join a new vertex to a path vertex $w$ at distance $t=1$ or
+$2$ from $v$. If $w$ is an endpoint the offset is $-A$.
+Otherwise let $a,b$ be the lengths left beyond $v,w$ respectively,
+so $a,b\ge1$ and $a+b=d-t$. The offset is
+\begin{equation}\label{placement}
+ [a=1]X+[b=1]B+[t=1]Y ,
+\end{equation}
+where brackets are indicators.
+\end{enumerate}
+Each construction has diameter $d$. The last edge never shortens
+the distance between the path endpoints, and each new vertex lies
+within distance $d$ of every vertex. The displayed offsets follow
+by counting in \eqref{cost}. For the single exceptional entry $Z$
+when $(n,d)=(8,4)$, take a four-cycle and attach two leaves at
+each of two opposite vertices.
+
+\begin{lemma}\label{lem:hub}
+For a unicyclic graph of diameter $d\ge4$ the maximum degree is at
+most $M$. The graphs with maximum degree $M$ are exactly the two
+path constructions above.
+\end{lemma}
+
+\begin{proof}
+Take a shortest path of length $d$. It is induced and there are
+$q-1$ vertices outside it. A path vertex has degree at most $q+1$,
+with equality only at an internal vertex adjacent to all outside
+vertices. An outside vertex has at most two neighbors on the path
+since three would create two cycles. Thus its degree is at most $q$.
+In the equality case exactly one edge remains after the path and all
+edges from the chosen vertex to outside vertices are included.
+It either joins two outside vertices or joins one to a path vertex
+at distance at most two from the chosen vertex, since a greater
+distance would shorten the path. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:ordering}
+Among the constructions of maximum degree $M$ and diameter at least
+four the first four offsets are the rows of Theorem~\ref{thm:umax}
+with $Z$ replaced by $-A$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{placement}, for $d\ge6$ the offsets for $t=2$ are
+$X,B,0$, and those for $t=1$ are $X+Y,B+Y,Y$. At $d=5$ omit
+the zero for $t=2$. At $d=4$ the $t=2$ choice gives only $X+B$
+and the $t=1$ choices give $X+Y,B+Y$. All these exceed $-A$
+by \eqref{bounds} and \eqref{constants}. The other constructions
+supply $-A$, and possibly $-A-X$ when $q\ge3$.
+
+We have $X\ge B$, with equality only for $q=2$, and $Y<0$.
+For $M=3,4,5,6$ direct evaluation gives respectively
+\[
+\begin{array}{c|rrrr}
+ M&3&4&5&6\\\hline
+ \text{lower bound on }X+Y&0.0074&0.0058&0.0013&-0.0040\\
+ \text{upper bound on }X+Y&0.0075&0.0059&0.0014&-0.0039
+\end{array}
+\]
+For $M\ge6$ the sum $X+Y$ decreases. Indeed, it equals the
+central second difference in $y$ at $2$ of $f(M,y)-f(2,y)$.
+On $1\le y\le3$ the derivative in $x$ of
+$f_{yy}=3x^2/(4f^3)$ has the sign of $-2x^2+xy+4y^2$, negative
+for $x\ge6$. Integrating against $1-|y-2|$ proves the decrease.
+This orders the lists, with ties occupying a single rank.
+\end{proof}
+
+\subsection{Why a smaller degree usually loses}
+
+A shortest path contains at most $\lfloor m/2\rfloor+1$ vertices
+of a cycle of length $m$ in a unicyclic graph. It can only follow a
+single shortest arc, since the components off the cycle attach at
+single roots. Hence at least one of the $q-1$ outside vertices is
+a nonleaf. A diametral path contains at most two leaves, so there
+are at most $q$ leaves in total.
+
+Suppose the maximum degree is at most $q$. For $q=2$ the graph is
+a cycle, impossible when $n=d+2$ and $d\ge4$. For $q\ge4$,
+\eqref{cost} gives
+\begin{equation}\label{gapmax}
+ J\le P(q)+P(4)+q Q(q).
+\end{equation}
+Indeed the positive excesses $d_v-2$ sum to the leaf count, at most
+$q$, and each is at most $q-2$. By convexity of $P$ with $P(2)=0$,
+concentrating this allowance into $q-2$ and $2$ gives an upper
+bound. All interactions between branch vertices are negative.
+
+For $q\ge5$, inequality \eqref{gapmax} is strictly below $J_0-A$
+because
+\[
+ P(q+1)-P(q)\ge P(6)-P(5)>P(4)+0.64,\qquad
+ qQ(q)-(q-2)X<0.64.
+\]
+For $q=4$, $d\ge5$ it is strictly below $J_0-0.4$ since
+$P(5)-P(4)>P(4)$ and $A>1.04$. All four listed offsets in
+these rows exceed $-0.4$. For $q=4,d=4$ the bound equals
+$J_0+Z$ with $-1.815<Z<-1.814$, strictly between $-A$ and
+$B+Y$. Equality requires two vertices of degree four, four leaves
+adjacent to them, and no edge joining the degree-four vertices.
+After deleting the leaves there are four vertices and four edges.
+The two original degree-two vertices must supply all four edges,
+so the graph is the indicated four-cycle with two leaves at each
+opposite vertex.
+
+For $q=3$ the analogous bound is $3A+3B<J_0-0.4$, sufficient
+for $d\ge5$. At $d=4$, $n=7$, at most two branch vertices give
+$J\le2A+2B<J_0-A$. If there are three, the remaining vertices
+are three leaves and one vertex of degree two. Of the four edges
+left after deleting the leaves, at least two join branch vertices.
+Thus $J\le3A+3B-2L<P(4)+Q(4)=J_0-A$. This proves all the rows
+with $d\ge4$.
+
+\subsection{Diameter at most three}
+
+For $d=1$ the graph is complete and unicyclic, forcing the triangle.
+For $d=2$ a cycle of length four or five permits no attachments,
+and on a triangle any leaves must all be at one vertex. This gives
+the stated order by \eqref{cost}.
+
+For $d=3$ the first three constructions in order are
+\begin{enumerate}
+\item a triangle with leaf counts $(q-1,1,0)$,
+\item a four-cycle with $q-1$ leaves at one vertex,
+\item a triangle with $q-2$ leaves and a path of length two attached
+at a single vertex.
+\end{enumerate}
+The fourth, when present, is a triangle with leaf counts $(1,1,1)$
+for $q=3$ and $(q-2,2,0)$ for $q\ge4$. Formula \eqref{cost} gives
+the four stated offsets.
+
+To prove completeness, the cycle has length at most seven. Length
+six or seven allows only the cycle itself. At length four or five
+all attachments are leaves, at one vertex or two adjacent vertices.
+For a triangle one may have leaves at two or three vertices.
+The remaining possibility is a tree of height two attached to one
+triangle vertex, with no other attachments. Only one child of that
+vertex can have children, since otherwise the diameter is at least
+four. Thus the triangle vertex has $a$ direct leaves and one child
+having $b$ leaves, with $a+b=q-1$, $a\ge0$ and $b\ge1$.
+
+We detail the comparisons. For leaves at specified cycle vertices
+the index is strictly convex along any nonconstant linear transfer
+of leaf counts. Every cycle edge weight is a norm of an affine pair
+and hence convex. A group of $u$ leaves contributes $u f(u+2,1)$,
+strictly convex for $u\ge0$. In the height-two family the same
+argument applies with terms $a f(a+3,1)$ and $b f(b+1,1)$.
+All remaining edges there also have affine pairs of degrees.
+
+On a triangle with leaves only, arrange the counts decreasingly.
+The largest list is $(q-1,1,0)$, because transferring from a smaller
+positive entry to a larger one strictly raises a symmetric strictly
+convex function along the transfer. This follows by comparing the
+two allocations with their interchanged copies on the same line.
+For $q\ge4$ the best remaining list is $(q-2,2,0)$. Raise the first
+entry to $q-2$ by transfers, then place both remaining units in one
+entry. For $q=3$ only $(1,1,1)$ remains, and for $q=2$ none remains.
+
+For $q\ge3$, all candidates outside these triangle lists and the
+second and third constructions have
+\begin{equation}\label{smallcap}
+ J\le P(q)+A+(q-1)Q(q).
+\end{equation}
+Indeed, on a four-cycle with a positive split of the $q-1$ leaves,
+convexity puts the maximum at a split with one leaf on the smaller
+side. On a five-cycle put all $q-2$ leaves at one vertex. In the
+height-two family excluding $b=1$, convexity leaves only $b=2$
+and $b=q-1$. Each endpoint has at most two branch vertices, with
+degrees bounded respectively by $q$ and three, and at most $q-1$
+leaves. Cycles have $J=0$. These observations prove \eqref{smallcap}.
+
+For $q=3$ the proposed fourth value $3A+3B-3L$ lies strictly
+between \eqref{smallcap} and $J_0-A$. For $q\ge4$ the fourth
+value exceeds \eqref{smallcap} by at least
+$P(4)-A-0.32-0.83>0$. It is below $J_0-A$, since
+\[
+ P(q+1)-P(q)\ge P(5)-P(4)>P(4)+2Q(4)+H(4,4)
+\]
+and $H(q,4)\le H(4,4)$ while $X>Q(q)$. The first three are
+strictly ordered since $A+B+Y>0$ and $X>0$. For $q=2$ the
+three displayed constructions exhaust the possibilities.
+This completes Theorem~\ref{thm:umax}.
+
+\section{The low ranks at large diameter}\label{sec:min}
+
+Throughout this section $n\ge17$ and $d\ge\lfloor n/2\rfloor$.
+The following notation simultaneously describes a value of $J$
+and \emph{all} graphs giving that entry within the prescribed
+class and parameters.
+\begin{itemize}
+\item The entry $0$ denotes a graph without branch vertices.
+\item $S_j=A+jB$ denotes one branch vertex of degree three with
+$j$ adjacent leaves.
+\item $T_{ij}=2A-iL+jB$ denotes two branch vertices of degree
+three, with $i$ edges between them and $j$ leaves adjacent to a
+branch vertex.
+\item $V_{ij}=3A-iL+jB$ uses the same convention for three
+branch vertices, all of degree three.
+\end{itemize}
+In all cases the count of branch vertices is exact. These rules
+can be tested by degrees and adjacency alone, given the order,
+diameter and graph class.
+
+\begin{lemma}\label{lem:low}
+For either class, any graph with at least four branch vertices or
+with a vertex of degree at least four satisfies
+$J>3A-L+B$. A graph with at least three branch vertices satisfies
+$J>2A+3B$.
+\end{lemma}
+
+\begin{proof}
+The inequality $f(x,y)\ge\sqrt3(x+y)/2$ gives a bound by the
+degree squares. In the tree and unicyclic cases respectively,
+\[
+ \sum_v d_v^2=4n-\delta+\sum_{v:\,d_v\ge3}(d_v-1)(d_v-2),
+ \qquad\delta=6,\ 0.
+\]
+Subtracting the base value defining $J$ gives
+\[
+ J\ge \frac{\sqrt3}{2}\sum_{v:\,d_v\ge3}(d_v-1)(d_v-2)-0.10.
+\]
+Indeed the loss in the tree case is $2\sqrt7-3\sqrt3<0.10$.
+The sum is at least eight for four branch vertices or for a
+degree at least four together with any other branch vertex. For
+a single branch vertex of degree at least four use
+$J\ge P(4)>3A-L+B$ from \eqref{cost}. Finally three branch vertices
+give a sum at least six, enough for the second assertion.
+\end{proof}
+
+\subsection{Unicyclic graphs}
+
+\begin{theorem}\label{thm:umin}
+Put $t=2d-n$. In increasing order the first four unicyclic entries
+for $J$ and their equality cases are
+\[
+\begin{array}{c|cccc}
+ t&1\text{st}&2\text{nd}&3\text{rd}&4\text{th}\\ \hline
+ -1 &0&T_{10}&T_{00}&T_{12}\\
+ 0 &0&S_1&T_{10}&T_{00}\\
+ 1 &S_0&S_1&T_{10}&T_{00}\\
+ \ge2 &S_0&T_{10}&T_{00}&T_{11}.
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Write $q=n-d$. A cycle gives the entry $0$ exactly for $t=-1,0$.
+One branch vertex of degree three forces a cycle with a single
+tail. Its cycle length must be $2q$ or $2q-1$, since the diameter
+equals the tail length plus half the cycle length rounded down.
+The respective tail lengths are $t$ and $t+1$, of which only
+positive lengths are valid. This gives the listed one-branch entries.
+
+For two degree-three vertices, the values in increasing order start
+$T_{10},T_{00},T_{11},T_{01},T_{12},T_{02}$, by $0<L<B$.
+When $t=-1$ there can be no entry with exactly one direct leaf.
+If both branch vertices are on the cycle, one tail has length one
+and the other length $u\ge2$. For cycle length $m$,
+\[
+ 2d\ge2u+2\lfloor m/2\rfloor\ge 2u+m-1>n-1
+\]
+since $n=m+u+1$. If just one branch vertex is on the cycle, a
+path of length $b\ge1$ leads to the other, which has arms of lengths
+one and $u\ge2$. Now $2d\ge2b+2u+m-1>n-1$ again.
+These exhaust the two-branch shapes.
+
+Here are explicit witnesses for all needed two-branch entries.
+A pair of tails $u,v$ on a cycle of length $m$ at mutual cycle
+distance $z$ has diameter
+\[
+ \max\bigl\{\max(u,v)+\lfloor m/2\rfloor,\ u+v+z\bigr\}.
+\]
+For $t=-1,0$ use $u=v=2$, $m=n-4$ and $z=1,2$ to realize
+$T_{10},T_{00}$ respectively. At $t=-1$ take $u=v=1$,
+$m=n-2$, $z=1$ for $T_{12}$. For $t\ge1$ and $q\in\{2,3\}$
+take $z=1,2$, $m=q+z$, $v=2$ and $u=n-m-v$ for $T_{10},T_{00}$.
+Taking $z=1$, $v=1$ and adjusting $u$ gives $T_{11}$.
+
+Finally for $t\ge1$, $q\ge4$, use a cycle with a path of length
+$b$ leading to a fork with arms $u\ge v$. Its diameter is
+$\max(u+v,u+b+\lfloor m/2\rfloor)$. For $t\ge2$ set
+\[
+ m=2q-4,\quad v=2,\quad b=1,2,\quad u=t+2-b
+\]
+to obtain $T_{10},T_{00}$. At $t=1$ reduce $m$ by one and increase
+$u$ by one, which preserves the desired diameter. To obtain
+$T_{11}$ for $t\ge2$, take $m=2q-2$, $b=v=1$ and $u=t$.
+The order and diameter follow by substitution. Lemma~\ref{lem:low}
+excludes all remaining degree patterns from these ranks.
+\end{proof}
+
+\subsection{Trees}
+
+\begin{theorem}\label{thm:tmin}
+Put $p=n-d-1$ and $j=\max(0,4-p)$. In increasing order the first
+four tree entries for $J$ and their equality cases are
+\[
+\begin{array}{l|cccc}
+ \text{condition}&1\text{st}&2\text{nd}&3\text{rd}&4\text{th}\\ \hline
+ p=0&0&&&\\
+ p=1&S_1&S_2&&\\
+ p\ge2,\ d\ge2p&S_0&T_{1j}&T_{0j}&T_{1,j+1}\\
+ 2p-2\le d<2p&T_{10}&T_{00}&T_{11}&T_{01}\\
+ p+2\le d<2p-2&T_{10}&T_{00}&V_{20}&V_{10}\\
+ d=p+1&T_{10}&V_{20}&V_{10}&V_{21}\\
+ d=p&V_{20}&V_{10}&V_{21}&V_{00}.
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+The parameter $p$ counts the vertices outside a diametral path.
+When $p=0$ the path is forced. A single branch vertex of degree
+three gives a tree with three arms, the two longest totaling $d$
+and the shortest having length $p$. This is possible exactly when
+$1\le p\le d/2$. For $p=1$ the additional vertex must be a leaf
+at an internal path vertex, so only $S_1,S_2$ occur, both attained.
+For $p\ge2$ a one-branch entry of this kind is always $S_0$.
+
+Consider now two vertices of degree three joined by a path of
+length $b\ge1$, with arms $u\ge v\ge1$ at one end and $w\ge z\ge1$
+at the other. We have
+\begin{equation}\label{arms}
+ n-1=u+v+w+z+b,\qquad d=\max(u+v,w+z,u+b+w).
+\end{equation}
+The cross distance gives $p=n-1-d\le v+z$. Since $d\ge u+b+w\ge v+b+z$,
+we have $2d\ge n-1+b$ and hence $d\ge p+b$.
+A direct leaf implies, after possibly exchanging ends, $v=1$.
+Then $z\ge p-1$ and $d\ge2p-2$. Also at least $j$ leaves are
+direct. Indeed two leaves lie outside a diametral path and
+each of their terminal arms up to its first branch lies off the
+path except possibly its branch endpoint. Thus these two arms
+consume at least four outside vertices unless one or both have
+length one.
+
+For $p\ge2$, $d\ge2p$, the following choices realize $T_{1j}$
+and $T_{0j}$. Take $b=1,2$, respectively. For $p=2,3$ set
+$v=1$, $z=p-1$, $u=2$, $w=d-b-u$. For $p\ge4$ set
+$v=2$, $z=w=p-2$, $u=d-b-w$. These choices satisfy \eqref{arms}.
+To get $T_{1,j+1}$ take $b=1$, $v=1$, $z=p-1$, $w=d-1-u$,
+and use $u=1$ for $p=2,3$ or $u=d-p$ for $p\ge4$.
+For $2p-2\le d<2p$, we have $p\ge6$ from $n\ge17$.
+Take $b=1,2$, $v=1$, $z=w=p-1$ and $u=d-b-w$ for the entries
+with one direct leaf.
+
+For the entries with no direct leaves when $p+1\le d<2p$,
+set $v=\lfloor p/2\rfloor$, $z=\lceil p/2\rceil$, and
+$u=\lfloor(d-b)/2\rfloor$, $w=\lceil(d-b)/2\rceil$.
+Use $b=1$ and also $b=2$ when $d\ge p+2$. Then $u\ge v$,
+$w\ge z$ and $w+z\le d$, verifying \eqref{arms}. The restrictions
+already shown exclude $T_{00}$ at $d=p+1$ and exclude all
+two-branch entries at $d=p$.
+
+It remains to check the three-branch entries. In a tree the three
+vertices of degree three lie along a path, since a divergence from
+that path would give another branch vertex. Let the successive
+distances be $b_1,b_2$, the two end pairs of arms $u,v$ and
+$w,z$, and the middle arm $y$. Write $b=b_1+b_2$. The conditions
+for a cross path of length $d$ to be diametral are
+\begin{align}
+ u+b+w=d,\qquad v+z+y=p,\qquad u\ge v,\quad w\ge z,\nonumber\\
+ \max(u+v,w+z,u+b_1+y,w+b_2+y)\le d .\label{three}
+\end{align}
+For $V_{20},V_{10},V_{00}$ choose $(b_1,b_2)=(1,1),(1,2),(2,2)$
+respectively. When $d\ge p+1$ use $y=2$ for the required first
+two choices. At $d=p$ use $y=b$ for all three. Split $d-b$
+as evenly as possible into $u,w$ with $u\le w$, and $p-y$ into
+$v,z$ with $v\le z$. In these rows $p\ge6$, and at $d=p$ we
+have $p\ge8$. Thus each arm is at least two, $d-b\ge p-y$,
+$w+z\le d$, $y\le u+b_1$ and $y\le w+b_2$, proving
+\eqref{three}. Finally for $V_{21}$ at $d=p,p+1$ choose
+\[
+ b_1=b_2=v=1,\quad z=w=\lfloor p/2\rfloor,\quad
+ y=\lceil p/2\rceil-1,\quad u=d-2-w.
+\]
+Here $p\ge8$, so $u\ge2$, and \eqref{three} holds.
+
+Since $L<B<2L$, the first four possible three-branch costs are
+$V_{20},V_{10},V_{21},V_{00}$ in that order. The restrictions
+and constructions for one and two branches, together with
+Lemma~\ref{lem:low}, give the displayed rows.
+\end{proof}
+
+\section{Checks and scope}
+
+The companion script \texttt{ranks.py} implements the value
+recurrences with sums grouped by squarefree radicand. Strict
+comparisons use disjoint intervals from integer square roots.
+An unresolved comparison stops the computation. The implementation
+outputs values only. The transitions in Theorem~\ref{thm:rec}
+specify how to reconstruct the attaining families.
+
+The independent graph generator in \texttt{check.py} builds every
+unordered rooted tree recursively as a multiset of rooted child
+trees. For unicyclic graphs it lists cyclic sequences of these
+rooted trees, taking the least sequence under rotation and reversal.
+Every such graph has a unique cycle, so these sequences cover all
+isomorphism classes. It uses breadth-first search from every vertex
+for the diameter and sums the actual edge weights directly.
+Through order seventeen it generated $1\,011\,311$ rooted trees
+and $1\,363\,817$ unicyclic graphs. Across all $228$ nonempty
+classes of type, order and diameter, the first four and last four
+distinct values agreed with the recurrence. The direct tables also
+agreed wherever applicable in that range. The generator and recurrence
+share the radical arithmetic. These tests check values and do not
+independently certify all equality cases.
+
+A separate script \texttt{witnesses.py} tests the length, incidence
+and diameter constraints in the constructions for the minima for
+orders seventeen through five hundred. The tests are finite.
+The two-row recurrence, degree comparison for the upper ranks,
+and large-diameter structural arguments were developed for this
+project. These are candidate proofs pending independent review.
+Priority outside the cited results is uncertain.
+
+\clearpage
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 17:13 UTC (09:13 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/euler-ranks}{\texttt{problems/graph-hunt-2/euler-ranks}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{survey}
+A. Ali, I. Gutman, T. R\'eti, A. M. Albalahi and A. E. Hamza,
+\href{https://doi.org/10.47443/dml.2026.056}{Survey on extremal
+results and bounds for elliptic Sombor and Euler--Sombor indices},
+\emph{Discrete Math. Lett.} \textbf{17} (2026), 101--112.
+See pp.~107--108.
+\bibitem{Allikvere}
+J. Allikvere,
+\href{https://doi.org/10.46793/match.97-3.28526}{Minimal trees for
+the Euler Sombor index revisited, a correction and the first thirteen
+minima}, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{97}
+(2026), 1281--1293.
+\bibitem{DB}
+K. C. Das and J. Bera,
+\href{https://doi.org/10.1007/s12190-026-02879-9}{Resolving an open
+problem on the Euler Sombor index for trees with given diameter},
+\emph{J. Appl. Math. Comput.} \textbf{72} (2026), article 227.
+\bibitem{Kiz}
+G. \"O. K{\i}z{\i}l{\i}rmak,
+\href{https://doi.org/10.46793/match.94-3.09025}{Extremal Euler
+Sombor index of unicyclic graphs with fixed diameter},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{94} (2025),
+725--738.
+\bibitem{Raza}
+Z. Raza, S. Akhter, S. Mondal and M. Ghorbani,
+\href{https://doi.org/10.1080/09728600.2025.2517077}{Maximal tree
+and unicylic graph for Euler Sombor index with given diameter},
+\emph{AKCE Int. J. Graphs Comb.} \textbf{22} (2025), 289--304.
+\bibitem{Sekar}
+S. Sekar, S. Balachandran, S. Elumalai and H. Liu,
+\href{https://doi.org/10.46793/match.95-3.12225}{Maximum Euler
+Sombor index of unicyclic graphs with given diameter},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{95} (2026),
+759--776.
+\bibitem{WZ}
+H. Wang and Y. Zhao,
+\href{https://doi.org/10.1016/j.tcs.2021.09.014}{Algorithms for
+diameters of unicycle graphs and diameter-optimally augmenting trees},
+\emph{Theoret. Comput. Sci.} \textbf{890} (2021), 192--209.
+\end{thebibliography}
+\end{document}

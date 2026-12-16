@@ -1,0 +1,453 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Word bounds for finite alphabets},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Word bounds}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Word bounds\\[3pt] for finite alphabets\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{abstract}
+We study binary word bounds for classical clocks when the output
+alphabet can be any finite set. First, with $d\ge2$ states and
+exactly $d$ distinct letters in a word of deterministic complexity
+greater than $d$, the sharp uniform bound is $8/27$.
+For more than $d$ distinct letters we give a different exact bound
+by balancing the number of letters assigned to each state.
+We classify all attaining words in both cases. Second,
+for three and four states we extend the sharp uniform bounds for
+binary words to arbitrary finite alphabets. Binary relabeling
+reduces the extension to eight ternary prefixes. A finite interval
+certificate treats these prefixes.
+\end{abstract}
+
+\section{Words and states}
+
+A clock has $d$ internal states and a finite alphabet $\mathcal A$.
+At each step it emits $a$ and moves from $i$ to $j$ with probability
+$(T_a)_{ij}$, where $\sum_a T_a$ is stochastic. The rule is fixed.
+For a word $w$ let $T_w$ be the product of its letter matrices in
+order. Its largest probability over initial states is $\norm{T_w}$,
+the maximum row sum. Write $K(w)$ for the number of distinct
+letters occurring in $w$.
+
+The deterministic complexity $D(w)$ is the least number of states
+needed to produce $w$ with certainty. Equivalently it is the least
+$h+p$ such that $w$ begins a string with an initial part of length
+$h\ge0$ and a repeating block of length $p\ge1$. Indeed under
+certainty any supported initial state and one fixed permitted
+transition per state still give the word, since that finite route
+has positive probability. This is the criterion of \cite[Sec.~3]{VB}
+extended to the present alphabet.
+
+Vieira and Budroni \cite[Conjecture~1 and Observation~3]{VB}
+studied upper bounds for binary words when $D(w)>d$. In
+\cite{T,S} we addressed binary words for small $d$, with an
+extension to arbitrary finite alphabets when $d=2$ in \cite{T}.
+Here we give estimates in all dimensions when the word has many
+distinct letters and then treat arbitrary alphabets at $d=3,4$.
+
+\begin{theorem}\label{th:many}
+Let $d\ge2$. Among clocks with $d$ states and words with $D(w)>d$
+and $K(w)=d$, the maximum probability is $8/27$.
+For $K(w)=K>d$, write $K=md+r$ with $0\le r<d$.
+The maximum is
+\[
+                m^{-m(d-r)}(m+1)^{-(m+1)r}.
+\]
+\end{theorem}
+
+\begin{proof}
+For each occurring letter $a$, let $m_a$ be the largest probability
+of emitting it in a single step. Assign it to a state where this
+maximum occurs. The word probability is bounded by the product of
+the $m_a$, using just one occurrence of each letter.
+For $K>d$, if $c_i$ letters are assigned to state $i$ then their
+maxima sum to at most one, so their product is at most $c_i^{-c_i}$
+with empty product one. Convexity of $x\log x$, extended by zero
+at zero, makes the resulting product largest for the balanced
+integer sizes $m,m+1$. To attain it, give each state a disjoint
+list of the assigned number of letters, each emitted with equal
+probability. Stay there unless the last letter of that list is
+emitted, in which case advance to the next state, staying in the
+last state at the end. The concatenation of the lists has the
+claimed probability and has complexity $K$ because all symbols
+are distinct.
+
+Now suppose $K=d$ and that the probability exceeds $1/4$.
+No two letters can be assigned to the same state, since their
+maxima would have product at most $1/4$. Thus every state is
+assigned exactly one letter. For every contiguous subword $v$
+starting with $a$, the maximum row sum of $T_v$ must be attained
+at the state of $a$. In fact if it is attained at the state of
+another letter $c$, the first emission there has probability at
+most $1-m_c$. An occurrence of $c$ elsewhere in the word, whether
+inside or outside $v$, contributes at most $m_c$. Submultiplicativity,
+using the specified first row for $v$, then gives at most $1/4$.
+
+Some letter $a$ must have different successors. Otherwise the
+current letter determines the next one at every nonterminal
+position, giving a deterministic clock with $d$ states.
+If two occurrences with different successors define disjoint
+length-two subwords, both subwords have their maxima at the state
+of $a$. Their outputs are incompatible there, so the two maxima
+sum to at most one, again giving a product at most $1/4$.
+Consequently there is a contiguous $aab$ with $a\ne b$.
+
+Write $i$ for the state of $a$, $x=m_a$, $u=(T_a)_{ii}$, and
+$R=\prod_{c\notin\{a,b\}}m_c$, using just occurring letters.
+The probability of the whole word is bounded by $R$ times the
+chance of $aab$ from $i$. Put $y_j=\PP_j(b)$, the one-step
+probability from $j$. That chance is at most
+\[
+           u^2(1-x)+
+           \sum_{j\ne i}(T_a)_{ij}\bigl(u y_j+\PP_j(ab)\bigr).
+\]
+Indeed the two initial $a$ steps either stay at $i$ both times,
+leave after the second, or leave immediately. For an upper bound
+put the total weight $x-u$ of the sum on the largest bracket.
+If this is the state of $b$, let $v=1-m_b$. We obtain, dropping
+$R\le1$,
+\[
+             u^2(1-x)+(x-u)(1-v)(u+v).
+\]
+This is affine in $x\in[u,1]$. At $x=u$ the value is at most
+$4/27$. At $x=1$ it is $(1-u)(1-v)(u+v)\le8/27$ by the
+arithmetic-geometric mean inequality.
+
+If the chosen state belongs to $c\notin\{a,b\}$, both $y_j$ and
+$\PP_j(ab)$ are at most $1-m_c$, while $R\le m_c$. The bound is
+\[
+          m_c\bigl(u^2(1-x)+(x-u)(1-m_c)(1+u)\bigr).
+\]
+At $x=u$ it is at most $4/27$, and at $x=1$ it is at most
+$m_c(1-m_c)(1-u^2)\le1/4$. This proves the upper bound.
+
+For equality use the two-state one-way clock of \cite{BVW,VB}
+for $aab$. At each of the two states repeat on $a$ with probability
+$1/3$ and advance with probability $2/3$, emitting $a$ on the
+first advance and $b$ on the second. Then use $d-2$ states
+emitting distinct fresh symbols in order. The resulting word has
+length and complexity $d+1$, since its last symbol is new. Exactly
+one repeat before the second advance gives probability $8/27$.
+\end{proof}
+
+\newpage
+\subsection{Equality for many letters}
+
+We can decide which individual words realize both maxima
+in Theorem~\ref{th:many}. A successor is a letter immediately
+following a particular occurrence. A final occurrence contributes
+no successor.
+
+\begin{proposition}\label{prop:attainment}
+Suppose $K(w)=d$ and $D(w)>d$. Equality holds for some clock
+if and only if
+\[
+                         w=P\,aab\,S
+\]
+for distinct $a,b$, where $P$ contains neither $a$ nor $b$,
+$S$ contains no $b$ and can contain $a$ only at its final
+position, and each letter other than $a,b$ has at most one
+distinct successor in the whole word.
+
+For $K(w)>d$, equality holds precisely when the letters can be
+partitioned into $d$ blocks of the balanced sizes $m,m+1$
+such that
+\begin{enumerate}
+\item every letter in a block of size at least two occurs just once,
+\item the successors of each singleton letter all lie in a single
+block, if there are any.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First take $K=d$. In the upper bound for $aab$, equality
+requires the state of $b$ in the maximizing bracket and $x=1$,
+as the other bounds are strict. Equality in the
+arithmetic-geometric mean gives $u=v=1/3$. We must have $R=1$,
+so every other letter $c$ has a state that emits it surely.
+Every contribution from a state of such a $c$ in the bracket
+is zero. Thus the state of $a$ emits $a$ with a self-loop
+of probability $1/3$ and a transition to the state of $b$
+of probability $2/3$. From there $b$ has probability $2/3$.
+Equality in the bound $\PP_j(ab)\le v(1-v)$ at this state
+forces its other transition to be a self-loop emitting $a$,
+since only this state emits $b$.
+
+The prefix before $aab$ must be certain and lead to the state
+of $a$ with certainty. It cannot contain $b$, which is never certain. Nor can it contain
+$a$, which would leave positive probability on the state of
+$b$, where no next symbol is certain. After $aab$ the
+remainder must again be certain. An $a$ is possible only at
+the end. Each $c$ occurs at its own state. At every nonfinal
+occurrence its successor must be certain, including the first
+$a$ of $aab$ if the occurrence ends the prefix. Since the
+transition rule from this state is fixed, all such successors
+coincide.
+
+Conversely give each $c$ a deterministic transition to the
+state of its successor whenever prescribed. Use the two
+states just described for $a,b$, sending the $b$ transition
+to the state of the first letter of $S$ if $S$ is nonempty.
+Unspecified destinations can be arbitrary. Starting at the
+state of the first letter gives the required probability.
+
+For $K>d$ equality in the product bound requires balanced
+block sizes, and the emissions of each state are uniform
+on its assigned block. These probabilities exhaust each
+row. In particular each letter has a unique emitting state.
+Any repetition of a letter of probability less than one
+would lower the probability strictly. For a repeated singleton
+letter, all destinations of its transition must emit the next
+prescribed letter with its full maximal probability, forcing
+the same successor block at every nonfinal occurrence.
+Conversely choose the uniform laws and move after each
+letter to the required next block. This is well defined by
+the two conditions. The resulting word probability is the
+product in Theorem~\ref{th:many}.
+\end{proof}
+
+The partition test takes linear time for indexed letters.
+For $K\ge2d$ every letter must occur just once, which suffices.
+For $d<K<2d$ we need $K-d$ pairs. Only letters occurring
+once are eligible, so at least $2(K-d)$ such letters are
+needed. Each repeated letter must have at most two distinct
+successors. Two distinct successors force an eligible pair.
+These forced pairs are disjoint since each eligible letter
+occurs once. If there are at most $K-d$ forced pairs, the
+remaining pairs can be filled arbitrarily from unused eligible
+letters. The test at $K=d$ is also linear since the letter
+with two successors must be unique and is the only possible
+$a$.
+
+For instance let $d=3$ and consider $abace$. The two successors
+of $a$ force the blocks $\{a\},\{b,c\},\{e\}$, which yield
+probability $1/4$. In $abacae$ the letter $a$ has three
+successors, so no three-state clock achieves $1/4$.
+
+\section{Three and four states}
+
+\begin{theorem}\label{th:small}
+For $d\in\{3,4\}$ every finite alphabet and every word of
+complexity above $d$ satisfy
+\[
+                    \norm{T_w}\le B_d=(d/(d+1))^{d+1}.
+\]
+Equality is attainable precisely for the words $a^d b a^j$ with
+$a\ne b$ and $0\le j<d$.
+\end{theorem}
+
+\begin{proof}
+A map $\phi:\mathcal A\to\{0,1\}$ gives a binary clock by summing
+letter matrices with the same image. If $D(\phi(w))>d$, then the
+binary result \cite{S} bounds the probability by $B_d$.
+
+At equality the binary image must be $0^d1\,0^j$, up to exchanging
+the bits, with $j<d$. As proved in \cite{S}, its clock starts at
+state one and its zero matrix is upper bidiagonal with constant
+diagonal $1/(d+1)$ and superdiagonal $d/(d+1)$. There is just
+one self-loop before the one on every successful binary path.
+Every possible location of this self-loop has positive probability.
+Since the original word has the same probability as its binary
+image, all of these paths must give exactly its letters.
+Each advance from state $i$ to $i+1$ can occur at either position
+$i$ or $i+1$ as the loop location varies, for $1\le i<d$.
+The same advance has the same possible original labels each time,
+forcing the two letters at those positions to coincide. Therefore
+all first $d$ symbols equal some $a$, and every self-loop on a zero
+also emits $a$. The one emits a different letter $b$. Any certain
+continuation of zeros must consist of $a$'s because every state
+can take a self-loop. Conversely the binary construction in \cite{S}
+with a reset to state one gives every claimed example.
+
+It remains to consider $D(\phi(w))\le d$ for all binary maps.
+Choose the shortest prefix $H$ of $w$ with $D(H)>d$. All binary
+images of $H$ still have complexity at most $d$. Before its final
+letter $H$ follows a deterministic path and cycle with $h+p=d$,
+by extending the initial path along the cycle if needed. Its final
+letter differs from the predicted one. If $|H|-1\ge h+dp$, the
+last $dp$ symbols before that letter are $d$ copies of some block
+$V$. Map its first symbol and the final letter to opposite bits.
+A deterministic binary route with $d$ states cannot then produce
+the word. Indeed among the $d+1$ states just before each block and
+before the final letter two would coincide, forcing the first bit
+of the block also at the end by determinism. This is a contradiction,
+so $|H|\le d^2$.
+
+The remaining possibilities up to first-appearance labeling are
+as follows. The finite enumeration is detailed below.
+\[
+ \begin{array}{ccl}
+ d&K(H)&H\\ \hline
+ 3&3&01202\\
+ 4&4&012303,\ 012313\\
+ 4&3&001202,\ 010212,\ 011202,\ 012002,\\
+   &&012010,\ 012021,\ 012202,\ 0012002
+ \end{array}
+\]
+The first two rows have probability at most $8/27<B_d$ by
+Theorem~\ref{th:many}. The last row has probability below
+$81/256<B_4$ by the next lemma. Extra letters in the alphabet
+can be merged into one of the three occurring letters without
+decreasing the probability of the prefix. This completes the proof.
+\end{proof}
+
+\begin{lemma}
+The table exhausts the prefixes in the preceding argument.
+The eight ternary prefixes at dimension four each have probability
+less than $81/256$.
+\end{lemma}
+\begin{proof}[Proof by finite computation]
+Label symbols $0,1,\ldots$ by first appearance. Enumerate all
+strings of $d$ labels from $0,\ldots,d-1$ consistent with that
+order and all initial path lengths $h$ from zero to $d-1$. Extend
+the first $d$ letters by repeating their final $d-h$ letters.
+For each $d\le m<d^2$ append to the first $m$ positions a letter
+differing from the prescribed next one, permitting one new letter.
+Retain the prefix if none of the $d$ possible path lengths
+generates it and if every binary relabeling is generated by some
+such length. Testing the $2^{d+1}$ maps on the available labels
+suffices. Removing duplicates gives the table.
+
+For the ternary words we extend the interval certificate of
+\cite{S}. Use the twelve emission probabilities $p_{ci}$ and
+the forty-eight conditional transition probabilities $u_{cij}$
+for letter $c$ from state $i$ to state $j$. A conditional row can
+be arbitrary at zero emission probability. Order states by
+nonincreasing $p_{0i}$.
+Recursively split a coordinate interval in the unit cube at its
+midpoint on a grid of denominator $2^{24}$, rounding the midpoint
+down if necessary. Both halves include the split point. Intersect
+the bounds with the stated ordering and the probability row
+equations. For a row with intervals $[l_j,h_j]$, these equations
+allow intersection at $j$ with
+$[1-\sum_{k\ne j}h_k,1-\sum_{k\ne j}l_k]$.
+These steps retain all feasible parameters.
+
+At each leaf compute bounds $v_j$ on suffix probabilities from
+each state, beginning with ones and reading the word backwards.
+At each symbol $c$ order destinations by $v_{j_1}\ge\cdots\ge
+v_{j_4}$. For each conditional row let
+$C_k=\min(\sum_{r\le k}h_{j_r},1-\sum_{r>k}l_{j_r})$.
+The new value at $i$ is the upper bound on $p_{ci}$ times
+\[
+          v_{j_4}+\sum_{k=1}^{3}(v_{j_k}-v_{j_{k+1}})C_k .
+\]
+This is valid by summation by parts, since $C_k$ bounds the
+probability of the first $k$ destinations. Round the expression
+and then the product upwards to the same grid, updating all states
+simultaneously. The resulting upper bound covers every clock in
+the box by induction. Signed 64-bit integers suffice, since
+individual products use at most two factors $2^{24}$ before
+rounding down the scale.
+
+The command \texttt{bash check.sh} generates and checks the
+certificate. The program \texttt{cases.py} enumerates words from
+possible routes. For each word and initial state
+\texttt{generate.cpp} streams a binary tree of cuts in preorder,
+visiting the lower half first. A period marks a terminal box and
+byte $65+j$ splits coordinate $j$ counting from zero, first
+$p_{ci}$ and then $u_{cij}$ in lexicographic order.
+The separate program \texttt{verify.cpp} enumerates the table
+as above, verifies all trees including the case coverage, and checks
+every final inequality by strict integer comparison. Floating-point
+scores are used only in selecting cuts by the generator.
+The recorded run covers 300,191 terminal boxes with all checks
+passing.
+\end{proof}
+
+\section*{Provenance and scope}
+
+The comparison problem and binary attaining model are from
+\cite{VB,BVW}. The row maximum argument builds on the use of
+letter counts in \cite{T}, and the binary theorem
+and interval method come from \cite{S}.
+The new contributions of this paper are the sharp bound when at least $d$
+distinct letters occur, the binary relabeling argument with its
+equality conditions, the finite check for the residual ternary
+words, and Proposition~\ref{prop:attainment} with its linear
+decision procedure. All accompanying programs are self-contained
+Python implementations. The file \texttt{attainment.py} compares the
+linear decision procedure against all balanced partitions and a
+separate enumeration of the equality clocks at $K=d$, through
+length eight and up to relabeling, using $2\le d\le5$ when
+$K=d$. It computes the constructed probabilities as exact
+fractions. The general mathematics awaits independent review. This does not settle the
+dependence on the full deterministic complexity for $d\ge3$.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:50 UTC (12:50 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/multiletter-words}{\texttt{problems/graph-hunt-2/multiletter-words}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+Ticking-clock performance enhanced by nonclassical temporal
+correlations, \emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\href{https://doi.org/10.1103/PhysRevResearch.3.033051}{Journal article}.
+\href{https://arxiv.org/abs/2005.04241v2}{arXiv:2005.04241v2}.
+
+\bibitem{S}
+Z.~J.~Lewis, Sharp word bounds for three and four classical states,
+preprint, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/small-state-words}{\texttt{problems/graph-hunt-2/small-state-words}}.
+
+\bibitem{T}
+Z.~J.~Lewis, Word probabilities with two classical states,
+preprint, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/two-state-words}{\texttt{problems/graph-hunt-2/two-state-words}}.
+
+\bibitem{VB}
+L.~B.~Vieira and C.~Budroni,
+Temporal correlations in the simplest measurement sequences,
+\emph{Quantum} \textbf{6} (2022), 623.
+\href{https://doi.org/10.22331/q-2022-01-18-623}{Journal article}.
+\href{https://arxiv.org/abs/2104.02467v2}{arXiv:2104.02467v2}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,449 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp bounds for hitting-time atoms in reversible chains},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Hitting-time atoms in reversible chains}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp bounds for hitting-time atoms\\[3pt] in reversible chains\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf{1}}
+\begin{abstract}
+For simple random walk on an $n$-vertex graph of maximum degree $D$,
+we bound each hitting-time probability at time $t$ by a constant times
+$t^{-1}\sqrt{D\log n/\log D}$. This gives the square-root logarithm
+asked about by Chiclana for bounded degrees. Without a degree bound
+we obtain the optimal order $\log n/(t\log\log n)$, improving the
+general logarithmic estimate of Norris, Peres and Zhai. For finite
+reversible chains the sharp asymptotic supremum of $t$ times a
+hitting-time atom, subject to $\log(1/\pi(x))\le h$ at the starting
+state, is $h/\log h$. The proof averages a two-step difference of
+the transition operator over all time splits. Conditional entropy
+loss and conditional variance then telescope separately.
+\end{abstract}
+
+\section{What replaces the square-root conjecture?}
+
+Let $P$ be a finite irreducible reversible transition matrix with
+stationary law $\pi$. For the discrete-time chain started at $x$
+and a nonempty set $A$ with $x\notin A$, put
+\[
+ \tau_A=\inf\{s\ge0:X_s\in A\},\qquad
+ p_t=\PP_x(\tau_A=t),\qquad H=\log(2/\pi(x)).
+\]
+We use natural logarithms. Norris, Peres and Zhai
+\cite[Theorem~1.2 and Conjecture~7.1 in the preprint]{NPZ} obtained
+an upper bound of order $H/t$ for a single target and proposed replacing
+$H$ by $\sqrt H$. Chiclana \cite[Proposition~1.4 and Remark~7.2]{C}
+disproved the conjecture on graphs of unbounded degree. He left
+the bounded-degree case open \cite[p.~2]{C}. We give a positive
+answer for bounded degree and a sharp replacement in general.
+
+\begin{theorem}\label{th:main}
+For every integer $t\ge1$ and every $\theta>0$,
+\begin{equation}\label{eq:bennett}
+  t(p_t+p_{t+1})\le \frac{H+e^\theta-1-\theta}{\theta}.
+\end{equation}
+If every positive transition probability is at least $1/D$, $D\ge2$,
+then also
+\begin{equation}\label{eq:sparse}
+  t(p_t+p_{t+1})\le 2\sqrt{\frac{2D H}{\log(2D)}}.
+\end{equation}
+\end{theorem}
+
+For large $H$, taking $\theta=\log H-2\log\log H$ gives
+$(1+o(1))H/\log H$ in \eqref{eq:bennett}. For simple random walk
+on a connected graph with $n$ vertices, $\pi(x)\ge1/(n(n-1))$.
+Consequently, for $n\ge3$ and maximum degree $D$,
+\begin{equation}\label{eq:graph}
+ p_t\le\frac{C}{t}\min\left\{
+       \sqrt{\frac{D\log n}{\log D}},
+       \frac{\log n}{\log\log n}\right\}.
+\end{equation}
+The first term gives the bounded-degree conclusion. The examples
+in \cite[Claim~2.2 and Remark~2.4]{NPZ} already attain its order
+for a single target at maximum degree four. Chiclana's examples
+\cite[Remark~7.2]{C} attain the second order for a single target
+without a degree cap. We detail the sharpness statements below.
+
+\begin{theorem}\label{th:optimal}
+Let $M(h)$ be the supremum of $t\PP_x(\tau_{\{y\}}=t)$ over
+all finite irreducible reversible chains, distinct $x,y$ and $t\ge1$
+with $\log(1/\pi(x))\le h$. Then
+\[
+                   M(h)\sim \frac{h}{\log h}.
+\]
+If $M(h,D)$ further restricts positive transition probabilities to
+be at least $1/D$, then, uniformly for integers $D\ge3$ as $h$ grows,
+\[
+       M(h,D)\asymp
+       \min\left\{\sqrt{\frac{D h}{\log D}},\frac{h}{\log h}\right\}.
+\]
+For simple graphs of order at most $n$ and maximum degree at most
+$D\ge3$, the analogous supremum with arbitrary target sets has
+the order in \eqref{eq:graph} after multiplication by $t$.
+\end{theorem}
+
+The proof of Theorem~\ref{th:main} applies to a more general
+two-step difference. Taking indicators of arbitrary events at a fixed
+time gives the same bounds for
+$t\|P^{t-1}(x,\cdot)-P^{t+1}(x,\cdot)\|_{\rm TV}$
+with $H$ replaced by $\log(1/\pi(x))$ and $2D$ replaced by $D$ in
+\eqref{eq:sparse}. The time shift by two allows periodic chains.
+
+\section{A sum of conditional covariances}
+
+For functions on the state space write
+$\langle f,g\rangle=\sum_i\pi(i)f(i)g(i)$.
+Let $f\ge0$ be a density with respect to $\pi$ and put
+$\Ent(f)=\sum_i\pi(i) f(i)\log f(i)$, with $0\log0=0$.
+Fix a real $g$ with $|g|\le1$ and an integer $t\ge1$.
+For $0\le s<t$ define
+\[
+       f_s=P^s f,\qquad h_s=P^{t-1-s}g .
+\]
+Extend $f_s$ by the same rule to all nonnegative $s$.
+For a row $P(i,\cdot)$ write $\EE_i,\Var_i,\Cov_i$ for its expectation,
+variance and covariance acting on functions of the next state.
+
+By stationarity and self-adjointness, for every split $s$,
+\begin{equation}\label{eq:cov}
+ \sum_i\pi(i)\Cov_i(f_s,h_s)
+ =\langle f_s,h_s\rangle-\langle Pf_s,Ph_s\rangle
+ =\langle f,(P^{t-1}-P^{t+1})g\rangle .
+\end{equation}
+Write $m_{si}=Pf_s(i)=f_{s+1}(i)$ and
+$z_{si}=f_s/m_{si}$ as a random variable in row $i$.
+When $m_{si}=0$ set $z_{si}=1$, since this row has zero contribution.
+In every row $\EE_i z_{si}=1$. Set
+\[
+ d_{si}=\EE_i(z_{si}\log z_{si}),\quad
+ v_{si}=\Var_i h_s,\quad w_{si}=\pi(i)m_{si}.
+\]
+Two exact sums explain the choice of normalization.
+
+\begin{lemma}\label{lem:sums}
+Summing over $0\le s<t$ and all states $i$ gives
+\begin{align}
+ \sum_{s,i} w_{si}d_{si}
+     &=\Ent(f)-\Ent(P^t f)\le\Ent(f), \label{eq:ent}\\
+ \sum_{s,i} w_{si}v_{si}
+     &=\langle f_{t+1},g^2\rangle
+       -\langle f_1,(P^t g)^2\rangle\le1. \label{eq:var}
+\end{align}
+\end{lemma}
+\begin{proof}
+At a fixed split the entropy sum is
+$\Ent(f_s)-\Ent(P f_s)$ by expanding $z\log z$ and using stationarity.
+For the variance sum at that split use reversibility to obtain
+\[
+ \langle f_{s+1}, P(h_s^2)-(P h_s)^2\rangle
+     = \langle f_{s+2}, (P^{t-1-s}g)^2\rangle
+       -\langle f_{s+1}, (P^{t-s}g)^2\rangle .
+\]
+Both differences telescope. The last bounds follow from nonnegative
+relative entropy and the unit bound on $g$.
+\end{proof}
+
+\begin{lemma}\label{lem:diff}
+Assume $|h_s(j)-P h_s(i)|\le1$ whenever $P(i,j)>0$. Then for $\theta>0$,
+\[
+ t\big|\langle f,(P^{t-1}-P^{t+1})g\rangle\big|
+ \le\frac{\Ent(f)+e^\theta-1-\theta}{\theta}.
+\]
+With or without this additional assumption, if every positive entry of
+$P$ is at least $1/B$, $B>1$, the left side is at most
+$2\sqrt{B\Ent(f)/\log B}$.
+\end{lemma}
+\begin{proof}
+For a single row abbreviate $z=z_{si}$ and
+$u=h_s-\EE_i h_s$. Our first inequality uses
+\[
+ \theta z u\le z\log z-z+e^{\theta u}.
+\]
+This follows by maximizing the left side minus $z\log z-z$ over
+$z\ge0$. For $|u|\le1$ the exponential series gives
+$e^{\theta u}\le1+\theta u+(e^\theta-1-\theta)u^2$.
+Taking expectations and also using $-u$ gives
+\[
+ \theta|\EE_i zu|\le d_{si}+(e^\theta-1-\theta)v_{si}.
+\]
+Multiply by $w_{si}$ and sum. Since
+$m_{si}\EE_i zu=\Cov_i(f_s,h_s)$, equations
+\eqref{eq:cov}--\eqref{eq:var} prove the first bound.
+
+For the second, every $z$ value with positive row probability
+is at most $B$ by the unit mean. For $0\le z\le B$,
+\[
+ z\log z-z+1
+  =(z-1)^2\int_0^1\frac{1-v}{1+v(z-1)}\,dv
+  \ \ge\ (z-1)^2\,\frac{\log B}{4B}.
+\]
+Indeed integrate only to $1/2$ and use $(B+1)/2\ge\sqrt B$.
+The case $z=0$ follows by continuity.
+Cauchy--Schwarz now gives
+\[
+ |\EE_i zu|=|\EE_i(z-1)u|
+       \le 2\sqrt{B d_{si}v_{si}/\log B}.
+\]
+Apply Cauchy--Schwarz once more to the weighted sum and use the
+same two telescoping identities.
+\end{proof}
+
+\section{Turning survival into a transition probability}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take two copies of the complement of $A$, called positive and negative,
+and keep one copy of each state in $A$. Outside $A$ run $P$ preserving
+the sign until entering $A$. From a state in $A$ use the same next-state
+distribution, assigning a fresh uniform sign whenever the next state
+is outside $A$. Call the resulting transition matrix $\widehat P$.
+It is reversible with measure $\widehat\pi$ obtained by dividing
+$\pi(i)$ equally between the two copies of each $i\notin A$ and
+retaining $\pi(i)$ on $A$. Indeed across the boundary of $A$ the
+stationary flow on each signed edge is half the original flow
+in both directions. The same is true within each sign, and inside
+$A$ the flow is unchanged.
+
+Let $g$ equal the sign outside $A$ and zero on $A$. For every $u\ge0$,
+\[
+  \widehat P^u g(i,\pm)=\pm\PP_i(\tau_A>u),\qquad
+  \widehat P^u g(i)=0\quad(i\in A).
+\]
+This follows by one-step induction, or by sign symmetry after first
+entrance. In particular each row outside $A$ sees values in $[0,1]$
+or $[-1,0]$ in $\widehat P^u g$. In a row inside $A$ the mean
+of those values is zero. Thus the centered row variables in
+Lemma~\ref{lem:diff} are bounded by one in absolute value.
+
+Start at $(x,+)$. The density of this point has entropy
+$\log(1/\widehat\pi(x,+))=H$, while the two-step difference of the
+survival probabilities is $p_t+p_{t+1}$. Apply Lemma~\ref{lem:diff},
+noting that the smallest positive transition probability decreases
+by at most a factor of two.
+\end{proof}
+
+For the total variation assertion after Theorem~\ref{th:optimal},
+take $g$ to be any indicator on the original state space and $f$
+the density of the starting point. Indicators and all their iterates
+under $P$ take values in $[0,1]$, which is sufficient for both
+inequalities of Lemma~\ref{lem:diff}.
+
+\section{Sharpness}
+
+We first give a family of reversible chains, also realized as the
+level process on rooted trees up to the target. The outward bias
+is the same mechanism as in Chiclana's high-degree example
+\cite[Section~7]{C}.
+
+\begin{lemma}\label{lem:example}
+Let $B\ge3$ and $l\ge1$ be integers. There is a reversible nearest-neighbor
+chain on $\{0,\ldots,l\}$, all positive transition probabilities at
+least $1/B$, with
+\[
+ \frac1{\pi(0)}\le4(B-1)^{l-1},\qquad
+ \sup_t t\,\PP_0(\tau_{\{l\}}=t)\ge c\min(l,\sqrt{Bl})
+\]
+for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Force both endpoints to step inwards. From an interior state step to
+the right with probability $p=1-1/B$ and to the left with $q=1/B$.
+Unnormalized reversible weights are one at zero,
+$B(B-1)^{j-1}$ at $1\le j<l$ and $(B-1)^{l-1}$ at $l$.
+Summing the geometric series gives the claimed bound.
+
+By the strong Markov property the time to hit $l$ from zero is a
+sum of independent crossing times $Z_j$, $0\le j<l$, for going from
+$j$ to $j+1$. Here $Z_0=1$. For $j\ge1$ the crossing takes one step
+with probability $p$. Otherwise it takes one step plus independent
+copies of $Z_{j-1}$ and $Z_j$. All moments are finite since $l$
+consecutive rightward steps suffice to hit the target with uniformly
+positive probability at fixed $l,B$. Thus for the means $m_j$ and
+variances $v_j$,
+\[
+   m_j=\frac{1+q m_{j-1}}p,\qquad
+   v_j=\frac qp v_{j-1}+q(m_{j-1}+m_j)^2.
+\]
+Induction gives $m_j\le3$ and $v_j\le72/B$.
+The sum has variance at most $72l/B$, so an interval of length
+$36\sqrt{l/B}$ contains at least three quarters of its mass by
+Chebyshev's inequality. All possible times are at least $l$.
+One atom therefore has $t$ times its mass at least
+$3l/(4+144\sqrt{l/B})$, as needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:optimal}]
+The upper bounds are immediate from Theorem~\ref{th:main}, using
+$H\le h+\log2$ in the displayed inequalities.
+For the leading constant in the unrestricted case take
+$B=\lceil h\rceil$ and $l=\lfloor(h-\log4)/\log B\rfloor$ for large
+$h$. Lemma~\ref{lem:example} respects the entropy restriction.
+The chance of hitting at exactly time $l$ is
+$(1-1/B)^{l-1}=1-o(1)$, and $l\sim h/\log h$.
+
+For the uniform bounded-transition assertion choose
+\[
+     B=\min\bigl(D,\lfloor h/\log h\rfloor\bigr),\qquad
+     l=\left\lfloor\frac{h-\log4}{\log B}\right\rfloor.
+\]
+Then $l\asymp h/\log B$ and $l\ge cB$. The lower bound in
+Lemma~\ref{lem:example} is therefore at least a constant times
+$\sqrt{Bh/\log B}$. If $B=D$ this suffices by the first term in
+the proposed minimum. Otherwise it is of order $h/\log h$.
+
+For the graph assertion use the same choices with $h=\log n$.
+The rooted $(B-1)$-ary tree of depth $l$ has at most
+$2(B-1)^l\le n$ vertices and maximum degree at most $B$. Take the
+root as start and the leaves as target set. Up to the hit its level
+process is exactly the preceding chain. This proves the assertion.
+\end{proof}
+
+For a \emph{single} target in a simple graph, the two endpoint
+orders in \eqref{eq:graph} are already witnessed by earlier examples.
+Norris, Peres and Zhai \cite[Claim~2.2 and Remark~2.4 in the preprint]{NPZ}
+give arbitrarily large graphs of maximum degree four with
+$t p_t\ge c\sqrt{\log n}$. At the other extreme, attach a common
+new target to all leaves of a rooted $L^4$-ary tree of depth $L$,
+as in Chiclana \cite[Remark~7.2]{C}. The chance of a hit at time
+$L+1$ is
+\[
+         \tfrac12\left(\frac{L^4}{L^4+1}\right)^{L-1}.
+\]
+Since $\log n\asymp L\log L$, the resulting $t p_t$ has order
+$\log n/\log\log n$. We leave open the best joint dependence on
+$n$ and growing $D$ for singleton targets in simple graphs.
+
+\section{Continuous time}
+
+In continuous time the entropy calculation gives a square-root bound
+without any restriction on jump rates.
+
+\begin{proposition}\label{th:ct}
+Let $Q$ generate an irreducible finite continuous-time reversible
+chain with stationary law $\pi$. For the density $b_x(t)$ of its
+first hitting time of $A$ from $x\notin A$,
+\[
+               t b_x(t)\le\sqrt{\tfrac12\log(2/\pi(x))},
+               \qquad t>0.
+\]
+The square-root order is optimal for singleton targets.
+\end{proposition}
+\begin{proof}
+Use the same signed construction on the rates, dividing the rates
+out of $A$ equally between the signs. The signed expectation is again
+the survival probability. On this enlarged chain write $Q,\pi$ for
+the new generator and law, $P_s=e^{sQ}$, $f$ for the starting density,
+$f_s=P_s f$ and $h_s=P_{t-s}g$ for the sign function $g$.
+Set $c_{ij}=\pi(i)Q(i,j)$ for $i\ne j$ and sum over unordered
+pairs with positive conductance. For $0<s<t$,
+\[
+ b_x(t)=-\langle f_s,Qh_s\rangle
+   =\sum_{\{i,j\}} c_{ij}(f_s(i)-f_s(j))(h_s(i)-h_s(j)).
+\]
+All $f_s(i)$ are positive by irreducibility. Differentiating gives
+\begin{align*}
+ -\frac{d}{ds}\Ent(f_s)
+  &=\sum_{\{i,j\}} c_{ij}(f_s(i)-f_s(j))
+                     (\log f_s(i)-\log f_s(j))\\
+  &\ge2\sum_{\{i,j\}} c_{ij}
+             \frac{(f_s(i)-f_s(j))^2}{f_s(i)+f_s(j)},\\
+ \frac{d}{ds}\langle f_s,h_s^2\rangle
+  &=\sum_{\{i,j\}} c_{ij}(f_s(i)+f_s(j))(h_s(i)-h_s(j))^2 .
+\end{align*}
+The inequality follows by integrating $1/u$ between the two
+arguments and using its convexity. Cauchy--Schwarz over edges and
+then in $s$ bounds $t b_x(t)$ by
+$\sqrt{\Ent(f)/2}$, since the second derivative expression integrates
+to at most one. Entropy is continuous at the starting density, so
+the endpoint at zero follows by a limit.
+
+For sharpness use the chain of Lemma~\ref{lem:example} with $B=3$
+and jump rate one. Its hitting time is the sum of independent
+unit-mean exponentials up to the discrete hitting count, independent
+of these exponentials. It has mean between $l$ and $3l$ and variance
+$O(l)$ by conditioning on that count. An interval of length
+$O(\sqrt l)$ about its mean contains at least half its mass.
+For large $l$ some $t$ there has $t b_0(t)\ge c\sqrt l$, while
+$\log(1/\pi(0))\asymp l$.
+\end{proof}
+
+\section*{Provenance and verification}
+This candidate proof awaits independent review. The question, earlier
+upper bound and bounded-degree lower examples are from \cite{NPZ}.
+Chiclana \cite{C} provides the unrestricted counterexample and the
+explicit bounded-degree question. The proposed contributions are the
+two-step entropy and variance estimate, its application through signed
+copies, and the sharp dependence on starting mass. The accompanying
+\texttt{check.py} compares direct hitting probabilities with signed
+transition differences and tests the covariance identities on small
+examples. The arguments do not depend on finite computation.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:16 UTC (10:16 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/surprise}{\texttt{problems/graph-hunt-2/surprise}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+R.~Chiclana,
+Nonconcentration of hitting times for random walks on graphs,
+\href{https://arxiv.org/abs/2605.17513v1}{arXiv:2605.17513v1}
+(17 May 2026).
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{doi:10.1017/S0963548317000074}.
+Numbering quoted from
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}
+(4 August 2014).
+\end{thebibliography}
+\end{document}

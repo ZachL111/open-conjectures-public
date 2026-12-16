@@ -1,0 +1,707 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Four conjectures of Guo and Wang on q-binomial sums},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Guo and Wang conjectures}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Four conjectures of Guo and Wang\\[3pt]on $q$-binomial sums\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We address all four questions in Section~6 of Guo and Wang's
+paper on sums of Gaussian coefficients and powers of $q$-integers.
+We give candidate proofs of Conjectures 6.2 and 6.3. The first
+uses a normalization that makes two successive Vandermonde
+convolutions preserve coefficient positivity. The second follows
+from a positive expansion by repeated summation by parts and
+Guo and Wang's induction. We also prove the integrality assertion
+of Conjecture 6.1 and give infinite counterexample families for
+its positivity assertion and for Conjecture 6.4. For the latter we determine
+the exact denominator for every cyclic list and all moment
+indices. We prove positivity when the endpoints agree and give
+a positive multiple for arbitrary endpoints.
+\end{abstract}
+
+\newcommand{\G}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\Pp}{\mathbb Z_{\ge0}[q,q^{-1}]}
+\newcommand{\Zz}{\mathbb Z[q,q^{-1}]}
+\newcommand{\vv}{\boldsymbol n}
+
+\section{Statements and counterexamples}
+
+Throughout, the numbering of the questions refers to
+\cite[\S6, p.~8]{GW}. Write $[a]=(1-q^a)/(1-q)$,
+$[a]!=\prod_{i=1}^a[i]$, $[0]!=1$, and
+\[
+ G(a,b)=\G{a}{b}=\frac{[a]!}{[b]![a-b]!},\qquad
+ N(a,b)=\frac{G(a,b)G(a,b-1)}{[a]}.
+\]
+Take $G(a,b)=0$ outside $0\le b\le a$. For a list
+$\vv=(n_1,\ldots,n_m)$ of positive integers let $n_{m+1}=n_1$,
+$z_i=n_i+n_{i+1}$ and $H=[n_1]G(z_m,n_1)$. For $r\ge0$ and
+$j\in\mathbb Z$ define
+\[
+ \xi_k=q^{-k}[k]^2,\qquad
+ w_{r,j}(k)=q^{jk^2-k}[2k]\xi_k^r .
+\]
+Consider the two sums
+\begin{align*}
+ S(\vv;r,j)&=\frac1H\sum_{k=1}^{n_1}w_{r,j}(k)
+                      \prod_{i=1}^m G(z_i,n_i+k),\\
+ U(\vv;r,j)&=\frac1H\sum_{k=1}^{n_1}w_{r,j}(k)
+                      \prod_{i=1}^m N(z_i+1,n_i+k+1).
+\end{align*}
+All parameters used as indices or exponents are integers.
+
+\begin{theorem}\label{main}
+For all these parameters the following hold.
+\begin{enumerate}
+\item $S(\vv;r,j)\in\Zz$, with $S(\vv;r,j)\in\Pp$ for
+$0\le j\le m$. When $r\ge1$ both statements hold also for
+$S(\vv;r,j)/[n_m]$.
+\item If $n_1=n_m$ then $U(\vv;r,j)\in\Zz$, with
+$U(\vv;r,j)\in\Pp$ for $0\le j\le2m$.
+\item For $\vv=(3b,1)$ with $b\ge1$, $U(\vv;r,j)$ has a pole
+at a primitive cube root of unity.
+\end{enumerate}
+\end{theorem}
+
+The first part includes Conjecture 6.3. In the second, the
+constant list gives Conjecture 6.2, with the length $m$ and
+moment index $r$ denoted by $r$ and $a$ respectively in
+\cite[(5.2)]{GW}. The third disproves Conjecture 6.4 as printed.
+
+\begin{proof}[Proof of part 3]
+Set $\vv=(A,1)$. Every $k>1$ has $G(A+2,A+k+1)=0$.
+At $k=1$ the first Narayana factor is 1 and the second is
+$N(A+2,3)$. Thus
+\[
+ U((A,1);r,j)
+ =q^{j-r-1}\frac{[2]N(A+2,3)}{[A][A+1]}
+ =q^{j-r-1}\frac{[A+2][A+1]}{[2][3]}.
+\]
+For $3\mid A$ the denominator vanishes and the numerator does
+not. Already $A=3$ gives $10/3$ at $q=1$.
+\end{proof}
+
+For Conjecture 6.1, let $M,N_0,s,t$ be positive integers,
+$r\ge0$ and $2h=r+s+t+1$ even. Define
+\[
+ B_{m,k}=\frac{[k]}{[m]}G(2m,m-k),\qquad
+ C(M,N_0)=\frac{[2M]![2N_0]!}{[M+N_0]![M]![N_0]!}
+\]
+and
+\[
+ V=\frac{1}{C(M,N_0)}
+ \sum_{k=1}^M(1+q^k)[k]^r q^{jk^2-hk}B_{M,k}^s B_{N_0,k}^t .
+\]
+
+\begin{theorem}\label{ballot}
+For every integer $j$, $V\in\Zz$.
+For $s=t=1$ we have $V\in\Pp$ if $0\le j\le2$.
+In general the positivity assertion of Conjecture 6.1 fails.
+\end{theorem}
+\begin{proof}[Proof of the last assertion]
+Take $M=N_0=2$, $r=j=0$ and $s+t=2h-1\ge3$. Here
+$B_{2,1}=1+q^2$, $B_{2,2}=1$ and $C(2,2)=[3](1+q^2)$. Thus
+\[
+ q^{2h}V=\frac{1+q^h(1+q)(1+q^2)^{2h-2}}{[3]}.
+\]
+The coefficient of $q$ is $-1$. Indeed the numerator has no
+linear term and $[3]=1+q+q^2$. For $s=1,t=2$ the displayed
+quotient is $1-q+q^2+q^3+q^5$.
+\end{proof}
+
+\section{Positive single-factor moments}
+
+The first step replaces the subtractive recurrence in
+\cite[(2.1)]{GW} with a sum of positive terms. For $k\le n$ put
+\[
+ T_{s,k}=\frac{[n]![n-1]!}{[n+k-s]![n-k]!},\qquad T_{s,n+1}=0
+\]
+whenever the factorials in use have nonnegative indices.
+Let $h_b(X)$ be the complete homogeneous polynomial of degree
+$b$ in the finite list $X$, with $h_0=1$ and $h_b=0$ for $b<0$.
+For $0\le s\le n-1$ write $L_{n,s}=[n-1]!/[n-s-1]!$.
+
+\begin{lemma}\label{single}
+Writing $S_{n,r}=S((n);r,0)$, one has
+\begin{align}
+ S_{n,r}
+ &=\sum_{s=0}^{\min(r,n-1)}
+ q^{-n(s+1)}[s]!\,L_{n,s}\,
+ h_{r-s}(\xi_1,\ldots,\xi_{s+1}), \label{one}\\
+ S_{n,r}/[n]
+ &=\sum_{s=0}^{\min(r-1,n-1)}
+ q^{-n(s+2)}[s+1]!\,L_{n,s}\,
+ h_{r-1-s}(\xi_1,\ldots,\xi_{s+1}) \quad(r\ge1).
+ \label{extra}
+\end{align}
+\end{lemma}
+\begin{proof}
+Direct subtraction gives
+\[
+ T_{s+1,k}-T_{s+1,k+1}=q^{n-k}[2k-s]T_{s,k},\qquad
+ \xi_k-\xi_{k-d}=q^{-k}[d][2k-d].
+\]
+Put $H_s(k)=h_{r-s}(\xi_{k-s},\ldots,\xi_k)$. For $k\ge s+2$,
+subtract the generating functions $\prod_{x\in X}(1-xz)^{-1}$
+for the two overlapping lists to obtain
+\[
+ H_s(k)-H_s(k-1)=(\xi_k-\xi_{k-s-1})H_{s+1}(k).
+\]
+Consequently the sums
+\[
+ A_s=\sum_{k=s+1}^n q^{-k}[2k-s]T_{s,k}H_s(k)
+\]
+satisfy
+\[
+ A_s=q^{-n}\bigl(L_{n,s}H_s(s+1)+[s+1]A_{s+1}\bigr).
+\]
+Indeed the first term comes from $T_{s+1,s+1}=L_{n,s}$.
+The next sum is zero at the last step, either by an empty
+range or by a negative degree. Starting with $A_0=S_{n,r}$
+gives \eqref{one}.
+
+For $r\ge1$, the second difference identity above with
+$\xi_n-\xi_k=q^{-n}[n-k][n+k]$ gives the normalized form of
+\cite[(2.1)]{GW},
+\[
+ S_{n,r}/[n]=q^{-n}\bigl([n]S_{n,r-1}-[n-1]S_{n-1,r-1}\bigr).
+\]
+Omit the second term when $n=1$. Substitute \eqref{one} and
+use $[n]-q^{s+1}[n-s-1]=[s+1]$ after extracting $L_{n,s}$.
+For $s=n-1$ the omitted contribution is zero as required.
+This proves \eqref{extra}.
+\end{proof}
+
+\section{The Gaussian product}
+
+For $b\ge0$ put $D_b(k)=[b+k]![b-k]!$, using $1/D_b(k)=0$
+when $|k|>b$. We will use two forms of Vandermonde convolution.
+For $\delta=0,1$ put
+\[
+ e_0(a,b,u)=(a-u)(b-u),\qquad e_1(a,b,u)=u^2.
+\]
+Then
+\begin{equation}
+ \frac{q^{\delta k^2}}{D_a(k)D_b(k)}
+ =\sum_{u=|k|}^{\min(a,b)}
+ \frac{q^{e_\delta(a,b,u)}}
+ {[a+b]![a-u]![b-u]!\,D_u(k)}. \label{merge}
+\end{equation}
+For $\delta=1$ this is \cite[(3.4)]{GW} after setting
+$u=s+k$ for $k\ge0$. Symmetry handles negative $k$.
+The second form follows by replacing $q$ by $q^{-1}$ and
+using $[b]!_{q^{-1}}=q^{-b(b-1)/2}[b]!$.
+
+For $m\ge2$, the recurrences \cite[(3.5)--(3.6)]{GW} give
+\begin{equation}
+ S(\vv;r,j)=\sum_{\ell=1}^{\min(n_1,n_2)}
+ q^{\ell^2}G(n_1-1,\ell-1)\,G(n_2+c,n_2-\ell)
+ S((\ell,n_3,\ldots,n_m);r,j-1), \label{shorten}
+\end{equation}
+where $c=n_3$ if $m>2$ and $c=0$ otherwise. The shorter
+list has just the entry $\ell$ when $m=2$. Indeed the product
+of Gaussians divided by $H$ equals
+\[
+ \frac{[n_1-1]![n_m]!\prod_{i<m}[z_i]!}
+ {\prod_{i=1}^m D_{n_i}(k)},
+\]
+so \eqref{shorten} also follows immediately from
+\eqref{merge} on the first two factors.
+Degree counting as in \cite[\S3]{GW} yields
+\[
+ S(\vv;r,j)(q)=q^{\sum_{i<m}n_i n_{i+1}-n_1-2r}
+ S(\vv;r,m-j)(q^{-1}).
+\]
+In fact the total Gaussian degree before division by $H$ is
+$\sum_{i=1}^m n_i n_{i+1}-mk^2$ because the linear terms telescope.
+
+For $0\le j\le m$, positivity now follows by induction.
+Use Lemma~\ref{single} and reciprocity for $m=1$.
+For a longer list use \eqref{shorten} when $j\ge1$, recovering
+$j=0$ by reciprocity. For $r\ge1$ the same induction works
+after division by $[n_m]$. For $m>2$ this divisor passes to
+the shorter list. For $m=2$ rewrite the last two factors as
+\[
+ \frac{G(n_2,\ell)}{[n_2]}S((\ell);r,j-1)
+ =G(n_2-1,\ell-1)\frac{S((\ell);r,j-1)}{[\ell]}.
+\]
+Reciprocity still holds up to a monomial for the quotient.
+
+\subsection*{All integral exponents}
+
+For $d>1$ the order of vanishing of $[b]!$ at a primitive
+$d$th root $\zeta$ is $\lfloor b/d\rfloor$. In particular
+$G(a,b)$ has a simple zero precisely when $b\bmod d>a\bmod d$,
+and otherwise is nonzero for $0\le b\le a$. This is the
+cyclotomic criterion of \cite[Proposition~4.1]{GW}.
+The Gaussian in $H$ has no zero when $d$ divides either
+$n_1$ or $n_m$. Hence $H$ is squarefree, and $H[n_m]$ has
+double zeros only at orders dividing both endpoints.
+
+At a given $\zeta$, one has
+\[
+ \xi_k(\zeta)=\frac{\zeta^k+\zeta^{-k}-2}{(1-\zeta)^2}.
+\]
+Two values coincide precisely for indices congruent up to sign
+modulo $d$, by the quadratic with roots $\zeta^k,\zeta^{-k}$.
+For any integer $j$ we can thus interpolate a complex polynomial
+$P$ with $P(\xi_k(\zeta))=\zeta^{jk^2}$ at all the finitely many
+values used. Replace $q^{jk^2}$ in the numerator by $P(\xi_k)$.
+The result is a linear combination of numerators at $j=0$,
+with moment indices at least $r$, so has every required zero
+with multiplicity. The replacement changes the numerator by
+a function vanishing at $\zeta$. At any required double zero
+we have $r\ge1$ and $d\mid n_1,n_m$. Each summand already has
+a zero in its remaining factors, from $[k]^{2r}$ if $d\mid k$
+and from $G(n_m+n_1,n_m+k)$ otherwise. Hence the change also
+vanishes to second order there. Clearing negative powers of $q$
+and dividing by a monic denominator now gives integer coefficients.
+This proves Theorem~\ref{main}, part~1.
+
+\section{The Narayana product}
+
+For the rest of this section assume $n_1=n_m=x$. We use the
+standard fact that a product of Gaussians is symmetric and
+unimodal, and that a polynomial quotient of such a product
+by a single $q$-integer has nonnegative coefficients
+\cite[Lemma~5.1 and proof of Theorem~3.1]{GK}. For the
+quotient assertion, expand $(1-q)/(1-q^d)$ against the
+numerator through the midpoint of the quotient. Only
+nonnegative successive differences occur. Symmetry handles
+the other half. Products preserve symmetric unimodality by
+decomposing each factor into centered intervals of ones.
+
+For fixed $k\ge1$ and $k\le\ell\le a$, define
+\[
+ R_a(\ell)=
+ \frac{[x]![x-1]!}{[a-\ell]![a+1-\ell]!\,D_\ell(k)},\qquad
+ F(a,b)=\frac{[a+b]![a+b+1]!}{D_b(k)D_{b+1}(k)}.
+\]
+The normalized product in $U$ has the factorization
+\begin{equation}
+ \frac{1}{H}\prod_{i=1}^m N(z_i+1,n_i+k+1)
+ =\frac{[x]![x-1]![2x+1]!}{D_x(k)D_{x+1}(k)}
+    \prod_{i=1}^{m-1}F(n_i,n_{i+1}). \label{narprod}
+\end{equation}
+Indeed each node contributes the four factorials in
+$D_{n_i}(k)D_{n_i+1}(k)$ after cyclic reindexing, and division
+by $H$ cancels $[2x]!$ at the closing edge.
+
+\begin{lemma}\label{transfer}
+For $k\le\ell\le a$ and $\delta,\epsilon\in\{0,1\}$,
+\begin{align*}
+ q^{(\delta+\epsilon)k^2}R_a(\ell) F(a,b)
+ &=\sum_{u=k}^{\min(\ell,b)}\sum_{v=k}^u
+ q^{e_\delta(\ell,b,u)+e_\epsilon(u,b+1,v)}
+ P(a,b;\ell,u,v)R_b(v),
+\end{align*}
+where the following coefficient is a nonnegative polynomial,
+also for $k=0$ when the definitions are extended to that index,
+\begin{equation}
+ P(a,b;\ell,u,v)=
+ \frac{G(a+b,a-\ell)\,G(a+b+1,a-u)
+       \,G(a+1-u,\ell-u)\,G(b-v,u-v)}
+ {[a+1-u]} . \label{P}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{merge} first to $\ell,b$ and then to $u,b+1$.
+After removing the factor $R_b(v)$ the factorial multiplier is
+\[
+ \frac{[a+b]![a+b+1]![b-v]!}
+ {[a-\ell]![a+1-\ell]![\ell+b]![\ell-u]![b-u]!
+ [u+b+1]![u-v]!},
+\]
+which gives \eqref{P}. For any $d>1$ dividing $a+1-u$, either
+the third Gaussian vanishes at primitive $d$th roots or
+$d\mid\ell-u$. In the latter case $a-\ell$ and $a-u$ both
+have residue $d-1$. The two consecutive upper indices cannot
+both have this residue, so one of the first two Gaussians
+vanishes. This proves divisibility by $[a+1-u]$ and the
+quotient assertion above proves positivity.
+\end{proof}
+
+For $0\le j\le2m$, choose $2m$ bits with sum $j$. Use
+the first bit $\delta$ in \eqref{merge} on the initial
+factor in \eqref{narprod}, obtaining
+\[
+ q^{\delta k^2}\frac{[x]![x-1]![2x+1]!}{D_x(k)D_{x+1}(k)}
+  =\sum_{\ell=k}^x q^{e_\delta(x,x+1,\ell)}R_x(\ell).
+\]
+Apply Lemma~\ref{transfer} for each subsequent edge, using
+two more bits per edge. The last bit $\eta$ is left for
+the moment sum. At the final endpoint each state has the form
+\[
+ R_x(v)=
+ \frac{G(x-1,v-1)G(x,v-1)}{[v]}\,
+ \frac{[v]![v-1]!}{D_v(k)},\qquad 1\le k\le v\le x .
+\]
+The first factor is a nonnegative polynomial. Indeed, at any
+order $d>1$ dividing $v$, the lower index $v-1$ has residue
+$d-1$ and the upper indices are consecutive. Apply the same
+criterion and quotient argument as for \eqref{P}.
+
+Interchange the finite sums. For each path of indices the last
+index $v$ is the smallest, so precisely $1\le k\le v$ occur.
+The second factor in the last display, summed against
+$w_{r,\eta}(k)$, gives $S((v);r,\eta)$. All other factors are
+nonnegative polynomials. This proves the claimed positivity.
+For general integral $j$ use interpolation as in Section~3.
+The denominator $H$ is squarefree and every $N(a,b)$ is a
+polynomial, since for $d>1$ dividing $a$ at least one of the
+two consecutive lower indices gives a zero in its Gaussian.
+This proves Theorem~\ref{main}, part~2.
+
+\section{The Catalan triangle}
+
+For $s=t=1$ cancellation of factorials gives
+\[
+ V=S((M,N_0);(r+1)/2,j)/[N_0].
+\]
+Here $r$ is odd, so Theorem~\ref{main} gives the asserted
+positivity in this case. To prove integrality for arbitrary
+$s,t$ we give a direct root-of-unity argument.
+
+For $d>1$ write $a=M\bmod d$, $b=N_0\bmod d$. The
+cyclotomic exponent in $C(M,N_0)$ is
+\[
+ \mathbf{1}_{2a\ge d}+\mathbf{1}_{2b\ge d}
+ -\mathbf{1}_{a+b\ge d}.
+\]
+This is zero or one. Also $B_{m,k}$ is a polynomial, since
+when $d\mid m$ either $d\mid k$ or the Gaussian in $B_{m,k}$
+vanishes at order $d$. It suffices to show cancellation in
+the numerator of $V$ at a primitive $d$th root $\zeta$
+whenever the displayed exponent equals one. By symmetry of
+the two factors, using $k\le\min(M,N_0)$, take $b\ge d/2$.
+
+If $d\mid k$ then $B_{N_0,k}$ vanishes at $\zeta$. If
+$k\equiv d/2\bmod d$ for even $d$ then $1+\zeta^k=0$.
+Pair the remaining positive indices in each block as
+\[
+ k=ld+p,\qquad k'=(l+1)d-p,\qquad 0<p<d/2,\quad l\ge0 .
+\]
+Terms outside the range are understood to be zero. Consider
+a node $m=Ld+c$ with $c\ge d/2$. For either index, the
+Gaussian $G(2m,m-k)$ can be nonzero at $\zeta$ only if
+$c\ge d-p$. In fact the two denominator floors in
+$[2m]!/D_m(k)$ have sum
+$2L+\mathbf{1}_{c\ge d-p}$ for each index in range,
+while the numerator floor is $2L+1$.
+If $a<d/2$ then $a+b<d$ by the exponent condition, so
+$b\ge d-p$ would imply $a<p$. When $0<a<p$, at either
+index in range the denominator floors at this node sum
+to $2\lfloor M/d\rfloor-1$ and the numerator floor is
+$2\lfloor M/d\rfloor$. Thus the corresponding $B$ vanishes.
+
+It remains to consider nodes having either $c\ge d-p$ or
+$c=0$. For each such node $k\le m$ if and only if $k'\le m$.
+Indeed for the first type both require $l\le L$, and for the
+second both require $l<L$. At a node of the first type the
+floors of $(m+k)/d$ and $(m-k)/d$ are $(L+l+1,L-l)$
+for both indices. At a node of the second type they are
+$(L+l,L-l-1)$ for both. The residues are interchanged
+in each case.
+
+For clarity, if $w=Ad+c'$ with $0\le c'<d$, then
+\[
+ \lim_{q\to\zeta}\frac{[w]!}{[d]^A}
+ =A!\left(\prod_{i=1}^{d-1}[i]_\zeta\right)^A
+       \prod_{i=1}^{c'}[i]_\zeta .
+\]
+This follows by separating multiples of $d$ and using
+$[id]/[d]\to i$. The matching floors and unordered residues
+therefore give $D_m(k)/D_m(k')\to1$.
+At $c=0$ the Gaussian has exactly one zero, canceled by
+$[m]$, and at $c\ge d-p$ neither has a zero. Consequently
+\[
+ B_{m,k'}(\zeta)=-\zeta^{-p} B_{m,k}(\zeta),
+\]
+since $[k']_\zeta/[k]_\zeta=-\zeta^{-p}$.
+The ratio of the two complete terms is
+$\zeta^{-p}(-\zeta^{-p})^{r+s+t}\zeta^{2hp}=-1$.
+Here $k'^2\equiv k^2\bmod d$ removes the dependence on $j$.
+This proves cancellation and Theorem~\ref{ballot}.
+
+\section{The exact denominator in Conjecture 6.4}\label{denom}
+
+We now allow arbitrary endpoints. In particular, the failure in
+Theorem~\ref{main} is part of a complete classification of the
+Laurent integrality assertion. Write $\Phi_d$ for the $d$th
+cyclotomic polynomial. A reduced denominator here is monic, with
+powers of $q$ disregarded.
+
+\begin{theorem}\label{poles}
+For every $r\ge0$ and every integer $j$, the reduced denominator
+of $U(\vv;r,j)$ is
+\[
+                         \prod_{d\in E(\vv)}\Phi_d(q).
+\]
+The set $E(\vv)$ is given by the following two rules.
+\begin{enumerate}
+\item Include $3$ precisely if $n_1\equiv0\pmod 3$, every
+$n_i$ has residue $0$ or $1$ modulo $3$, and no two cyclically
+adjacent residues are both zero.
+\item For $d\ge4$, include $d$ precisely if $m$ is even and
+\[
+ n_i\equiv\begin{cases}0 & i\text{ odd},\\-2 & i\text{ even}
+                   \end{cases}\pmod d .
+\]
+\end{enumerate}
+\end{theorem}
+
+In the second rule one can just take the divisors $d\ge4$
+of $\gcd(n_1,n_2+2,n_3,n_4+2,\ldots,n_{m-1},n_m+2)$ for even
+$m$. For example, $(12,10)$ has pole orders $3,4,6,12$.
+The odd-length list $(3,1,1)$ illustrates the separate rule at
+order three. If $n_1=1$ the set is empty for every list.
+
+\begin{proof}
+Let $W(k)=\prod_i N(z_i+1,n_i+k+1)$ and $K=\min_i n_i$.
+As noted earlier, $W(k)$ is a polynomial. It is zero for
+$k>K$. For $1\le k\le K$, cyclic reindexing gives
+\begin{equation}\label{cyclicD}
+ W(k)=\prod_{i=1}^m
+ \frac{[z_i]![z_i+1]!}{D_{n_i}(k)D_{n_i+1}(k)} .
+\end{equation}
+Since $H$ is squarefree, it suffices to test the numerator at
+a primitive $d$th root $\zeta$ for each $d>1$ with
+$\Phi_d\mid H$. Writing $a_i=n_i\bmod d$ in $\{0,\ldots,d-1\}$, we need exactly
+the orders with
+\begin{equation}\label{allowed}
+                a_1=0\quad\text{or}\quad a_1+a_m\ge d.
+\end{equation}
+Terms with $d\mid 2k$ vanish due to $[2k]$, disposing of
+$d=2$. Group every other index into pairs
+\[
+             k=ld+p,\qquad k'=(l+1)d-p,
+             \quad l\ge0,\quad 1\le p<d/2.
+\]
+We keep an out-of-range partner at weight zero.
+
+\subsection*{The possible residue patterns}
+
+For fixed $p$ define
+\[
+ c(a,b)=\left\lfloor\frac{a+b}d\right\rfloor+
+         \left\lfloor\frac{a+b+1}d\right\rfloor,\qquad
+ f(a)=\sum_{e=0}^1\sum_{\epsilon=\pm1}
+          \left\lfloor\frac{a+e+\epsilon p}d\right\rfloor .
+\]
+Taking factorial orders in \eqref{cyclicD} shows that twice
+the order of vanishing of $W$ at $\zeta$ for either in-range
+index is
+\[
+       \sum_i \bigl(2c(a_i,a_{i+1})-f(a_i)-f(a_{i+1})\bigr).
+\]
+Whole multiples of $d$ coming from $n_i$ cancel by cyclicity,
+and the two shifts $\pm ld$ cancel within each $D$.
+The values of $f$ are
+\[
+\begin{array}{c|ccccc}
+ a & [0,p-2] & p-1 &[p,d-p-2] & d-p-1 &[d-p,d-1]\\
+ \hline
+ f(a)&-2&-1&0&1&2 .
+\end{array}
+\]
+An interval may be empty. Each edge contribution is nonnegative.
+Indeed if the two $f$-values sum to a positive number, the
+possible unordered pairs are
+$(-1,2),(0,1),(1,1),(1,2),(2,2)$.
+In the first three cases $a+b\ge d-1$, and in the last two
+$a+b\ge d$. As $c$ is $0,1,2$ according as $a+b$ is below,
+equal to or above $d-1$, the only zero edges are as follows.
+\begin{itemize}
+\item The $f$-values sum to zero and $a+b\le d-2$.
+\item Both $f$-values are 2.
+\item Both $f$-values are 1 and $d=2p+1$.
+\end{itemize}
+In particular $|f|$ is constant on the whole cycle whenever
+$W(k)$ survives. The value zero is impossible by
+\eqref{allowed}, since then all residues are positive and all
+adjacent sums are at most $d-2$.
+
+If $|f|=1$, the only residues are $p-1$ and $d-p-1$.
+Adjacent sums are at most $d-1$, so \eqref{allowed} forces
+$a_1=0$ and $p=1$. The two residues alternate, except that a
+pair of the larger residue is allowed when $d=3$.
+These are exactly the two rules in the theorem. Conversely
+each listed pattern gives zero contribution on every edge
+at $p=1$ and satisfies \eqref{allowed}.
+
+\subsection*{Which pairs cancel}
+
+For $t=Ld+b$, $0\le b<d$, compare $D_t(k)$ and $D_t(k')$.
+Call the residue $b$ middle if $p\le b<d-p$.
+For both indices in range the two factorial arguments have
+the same unordered residues. Their quotients upon division
+by $d$ are as follows, in the order of the plus and minus signs.
+\[
+\begin{array}{c|cc}
+ &k& k'\\\hline
+ b<p &(L+l,L-l-1)&(L+l,L-l-1)\\
+ p\le b<d-p &(L+l,L-l)&(L+l+1,L-l-1)\\
+ b\ge d-p &(L+l+1,L-l)&(L+l+1,L-l)
+\end{array}
+\]
+The limit formula from the Catalan triangle argument gives
+\[
+ \lim_{q\to\zeta}\frac{D_t(k)}{D_t(k')}=
+ \begin{cases}
+ (L-l)/(L+l+1)& b\text{ middle},\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+Also $w_{r,j}(k')(\zeta)=-w_{r,j}(k)(\zeta)$, since $\xi$
+and $q^{jk^2}$ agree there and $q^{-k}[2k]$ changes sign.
+
+If $|f|=2$ then none of the $2m$ indices $t=n_i,n_i+1$
+has a middle residue. For each $n_i$ the two indices $k,k'$
+are in range simultaneously, as the table shows. Thus
+$W(k')(\zeta)=W(k)(\zeta)$ and the two terms cancel.
+
+If $|f|=1$ then $p=1$ and each node contributes one middle
+residue among $n_i,n_i+1$. Thus
+$W(k')(\zeta)/W(k)(\zeta)$ is a positive real number strictly
+less than one whenever both are in range. It is zero when only
+$k$ is in range. Furthermore $W(ld+1)(\zeta)/W(1)(\zeta)>0$
+for every in-range $ld+1$. Indeed, for each factorial pair
+$D_t$ its residues and the sum of its quotients stay fixed as
+$l$ varies, leaving only ratios of positive ordinary factorials
+in the limit. The factor $w_{r,j}(ld+1)(\zeta)$ is fixed and
+nonzero. Hence all nonzero pair sums are positive multiples
+of the same nonzero complex number, and $k=1$ occurs.
+No other $p$ contributes after cancellations.
+
+This proves that the numerator is nonzero exactly at the
+asserted orders among the roots of $H$. Monic division after
+clearing powers of $q$ proves the theorem over the integers.
+\end{proof}
+
+\subsection*{A positive multiple for arbitrary endpoints}
+
+The exact denominator does not by itself determine coefficient
+signs. There is also a uniform positive multiple. Put
+$x=n_1$, $y=n_m$. For $0\le j\le2m$ one has
+\begin{equation}\label{scaled}
+ G(2x+1,x-1)U(\vv;r,j)=G(x+y+1,y-1)\,P(q),
+ \qquad P(q)\in\Pp .
+\end{equation}
+To see this, keep $x$ fixed in the states $R_a(\ell)$ of
+Lemma~\ref{transfer}. Relative to the initial factor in
+\eqref{narprod}, the exact product $W(k)/H$ now has an extra
+factor $[y]![x+y+1]!/([x]![2x+1]!)$. At the terminal state
+$R_y(v)$ the same computation with endpoint $y$ gives the
+extra constant $[x]![x-1]!/([y]![y-1]!)$. Their product is
+$G(x+y+1,y-1)/G(2x+1,x-1)$. All remaining factors are the
+positive ones in the transfer proof, which proves \eqref{scaled}.
+
+\section{Checks and provenance}
+
+The proofs require no computation. Run \texttt{./verify.sh}
+for three separate exact tests. The first program uses Pascal recursion and
+integer polynomial division on the original sums. It checks
+12,216 Gaussian examples, including 9,216 with the extra
+divisor, 4,050 Catalan triangle examples and 648 constant-list
+Narayana examples. The Catalan triangle tests include 150
+failures of the proposed positivity. The counterexample at
+$(3,1)$ is also tested directly at $q=1$ using ordinary binomials.
+The second program compares 932 transition factors against
+their unreduced factorial expressions and 2,160 expansions
+against direct calculation for equal endpoints. It also verifies
+\eqref{scaled} in 5,156 unequal-endpoint cases. The third
+checks the exact reduced denominator in 6,953 cases, 458 with
+poles. After clearing just this denominator, all cases tested
+within the proposed positivity range had nonnegative coefficients.
+Whether that holds in general is a further question.
+
+Guo and Wang \cite{GW} provided the conjectures, the Gaussian
+induction and the previously known integrality of $S$ and
+constant-list $U$ in the stated positivity ranges. Liu
+\cite[\S4]{Liu} discusses deletion and reciprocity in a
+different positivity problem. Guo and Krattenthaler \cite{GK}
+supply the unimodality criterion used above. The proposed
+contributions here are the single-factor expansion, the
+stronger last divisor, interpolation, the normalization in
+Lemma~\ref{transfer}, the root pairing and both counterexample
+families. Two independent derivations obtained the same pole classification,
+together with the positive multiple for unequal endpoints.
+Li and Wang \cite{LW} report partial divisibility results in
+their abstract. We could check only the public preview of that
+paper, so overlap is possible. The claims here concern the
+formulas in the cited arXiv version of \cite{GW}. Priority and
+independent review remain open.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:40 UTC (12:40 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/guo-wang}{\texttt{problems/guo-wang}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{GW} V.~J.~W. Guo and S.-D. Wang,
+\href{https://arxiv.org/abs/1701.07016v2}{Factors of sums
+involving $q$-binomial coefficients and powers of $q$-integers},
+arXiv:1701.07016v2 (2017),
+\href{https://doi.org/10.1080/10236198.2017.1355366}{journal version}.
+
+\bibitem{GK} V.~J.~W. Guo and C. Krattenthaler,
+\href{https://arxiv.org/abs/1301.7651}{Some divisibility
+properties of binomial and $q$-binomial coefficients},
+J. Number Theory \textbf{135} (2014), 167--184.
+
+\bibitem{Liu} J.-C. Liu,
+\href{https://arxiv.org/abs/2605.28012}{Proofs of two positivity
+conjectures of Guo}, arXiv:2605.28012 (2026).
+
+\bibitem{LW} S.-X. Li and S.-D. Wang,
+\href{https://doi.org/10.1007/s13398-026-01867-9}{Divisibility
+of sums of products related to the $q$-Narayana numbers},
+Rev. Real Acad. Cienc. Exactas Fis. Nat. Ser. A-Mat.
+\textbf{120} (2026), article 75.
+\end{thebibliography}
+\end{document}

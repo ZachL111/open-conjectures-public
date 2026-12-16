@@ -1,0 +1,467 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Ten distinct primes for three classes of odd weird numbers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird multiples}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Ten distinct primes for three classes\\[3pt]of odd weird numbers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\begin{abstract}
+We extend the nine-prime bound of a companion note by one,
+with no upper bound on the prime factors or their multiplicities.
+The extension uses two integer searches. One detects prefixes
+with unusually small positive deficiency, and the other excludes
+small positive excesses omitted by the sums of a few divisor
+layers. An exceptional prefix of deficiency six is handled by
+locating the next possible primes in an interval of length $34$.
+\end{abstract}
+
+\section{Reduction to exceptional prefixes}
+
+Let $s(m)=\sigma(m)-m$, where $\sigma$ sums all positive divisors,
+and write $u(m)=m-s(m)$ for the deficiency. For $u(m)<0$ call
+$m$ abundant and $-u(m)$ its excess. The set $\PP(m)$ consists
+of the subset sums of the distinct proper positive divisors, and
+$\DD(m)=\PP(m)\cup(m+\PP(m))$ allows $m$ itself. An abundant
+$m$ is weird if $m\notin\PP(m)$. Equivalently, by complements,
+its excess is missing from $\PP(m)$. If $d\in\PP(d)$ then every
+multiple $m$ satisfies $m\in\PP(m)$ by scaling.
+
+The question of Benkoski and Erd\H{o}s \cite{BE,Bloom} asks if
+even one odd weird number exists. We obtain the following
+necessary condition.
+
+\begin{theorem}\label{main}
+If an odd weird number $N$ is divisible by $315$, $1155$ or $1365$,
+then it has at least ten distinct prime divisors.
+\end{theorem}
+
+Suppose instead that there are at most nine. We use the initial
+reductions of \cite[Section 2]{companion}, including the
+prime-power cutoff of Yu \cite{Yu1,Yu2}. An interval at $B$
+means $[B,s(m)-B]\subseteq\PP(m)$, with integer endpoints.
+The starting base $h$ must have one of the forms
+\[
+\begin{array}{c|r|r}
+ h & k\text{ (maximum further primes)} & \text{minimum further prime}\\\hline
+ 315&6&107\\
+ 1155&5&389\\
+ 105\cdot13^a,\ a\ge2\text{ even}&5&101
+\end{array}
+\]
+Indeed, repeating any of $3,5,7,11$ in its indicated base yields
+a divisor with representable excess, and odd $a$ already
+requires at least 25 primes by \cite{companion}. For the last row,
+a prime $p<101$ would give a nondeficient $hp$ with the interval
+at $3$ by the same cutoff argument. In each row the remaining
+factor is relatively prime to $h$.
+
+Introduce the further primes in increasing order with their
+full multiplicities, stopping at the first nondeficient product.
+Such products at any stage are called prefixes. Each prefix $m$
+has $s(m)\ge0.96m$, with $6\mid u(m)$, and the starting base has
+the interval at $3$. Perfection of any divisor is impossible.
+At an abundant prefix the interval at $3$ represents the excess,
+since it is at least six and at most $s(m)-3$. By
+\cite[Lemma 2]{companion} the interval at $3$ persists upon
+adjoining a new prime power to a deficient prefix $m$ if its
+prime $p$ satisfies $p\le s(m)-5$. For a step violating this
+condition, with $r$ further primes remaining including $p$, we
+have
+\begin{equation}\label{ineq}
+ u(m)<2m\left(1-\prod_{\ell\ \rm remaining}(1-1/\ell)\right)
+ \le 2m\sum_{\ell\ \rm remaining}\frac1\ell
+ \le \frac{2mr}{p}\le\frac{2mr}{s(m)-4}.
+\end{equation}
+The strict inequality follows by bounding the divisor ratio of
+each remaining prime power by the infinite geometric series.
+
+After at least one further prime, $r\le5$, so a violation requires
+$u(m)=6$ and $r\ge3$. With exactly one further prime introduced,
+the lower bounds in \cite[Section 2]{companion} give $u(m)>12$
+if deficient. For the third row a violation at the base itself is
+also impossible since $u(h)=2\cdot13^a+16$. With two further
+primes in the first row, deficiency six was already excluded by
+\texttt{two\_prime\_deficiency} in \cite{companion}.
+The following search covers every outstanding case. Its fourth
+row is needed later.
+
+\subsection*{Small positive deficiencies}
+
+The calculation \texttt{deficiency.py} enumerates deficient
+$m=h_0t$ with $1\le u(m)\le b$. The factor $t$ consists of
+$j_0$ distinct primes $\ge L_0$ with arbitrary positive powers,
+and also $13^a$ with $a\ge2$ in the third row only.
+\[
+\begin{array}{r|r|r|r|r|l}
+ h_0&L_0&j_0&b&\text{calls}&m\text{ found}\\\hline
+ 315&107&3&6&1714449&\text{none}\\
+ 1155&389&2&6&3162&815634435\\
+ 105&101&2&6&7441&\text{none}\\
+ 315&311&4&30&65701&\text{none}
+\end{array}
+\]
+
+Here is the coverage argument. Put $C=2h_0$. For primes already
+included, allow each exponent either a fixed value or a ray
+from a given minimum to infinity. At the minimum product $T$
+write $w=\sigma(h_0)\sigma(T)$ and $u=CT-w$. If $u\le0$
+no extension can be deficient. Otherwise bound
+$\sigma(h_0)\sigma(t)/t$ for these primes above by $c/d$,
+using the exact ratios at fixed exponents and the infinite
+geometric ratios at free exponents.
+
+With $j>0$ new primes still needed, the next prime $p$ must be
+at least $L_0$, exceed the previous prime and exceed $w/u$,
+since $u(h_0Tp)=pu-w$. Denote the resulting integer lower
+bound by $L$ and put $D=TL^j$. The final product $t$ is at
+least $D$, so the final ratio must reach $C-b/D$. Thus
+\[
+ (C-b/D)(1-j/p)\le c/d.
+\]
+When $F=(Cd-c)D-bd>0$ we use the consequence $p\le CdDj/F$.
+For $j\ge2$ we also require
+\[
+          \frac{c}{d}\prod_{i=0}^{j-1}
+                     \frac{p+2i}{p+2i-1}\ge C-b/D,
+\]
+whose left side decreases when $p$ grows. Primes are
+sieved to $200000$, then tested by trial division.
+
+When $F\le0$, or optionally when the interval is wide, split
+a free exponent into the minimum and the remaining ray.
+When $j=0$, the inequality $(Cd-c)T>bd$ discards the box.
+Otherwise split until all exponents are fixed, checking the
+exact deficiency. Successful completion of the calculation
+accounts for all splits without a prescribed exponent bound.
+
+The unique exception
+$m=1155\cdot547\cdot1291=815634435$ has deficiency six. This
+number already appears among proposed starting points in
+\cite[Section 5]{Amato}. A violating step must have three primes
+remaining, each at least $s(m)-4=m-10$. All three must be at
+most $m+24$ since
+\[
+             \frac{2}{m-10}+\frac{1}{m+24}<\frac{3}{m}
+\]
+would contradict \eqref{ineq} if even one were larger.
+Trial division finds just $815634431$ prime in this interval.
+
+Consequently only the first step can violate the cutoff. As in
+\cite[Section 2]{companion}, $307$ also preserves the interval
+for $315$. We are left with $h=315$ and first further prime
+at least $311$, or $h=1155$ and first further prime at least
+$1151$. In both cases one such prime power alone is insufficient
+for abundance.
+
+\section{An interval with a smaller starting value}
+
+Write $R=h/3-1$, $S=\sigma(h)=6R$, and $B=12h$. For
+$p<q$ the first two further primes, let $Q$ consist of $p$
+and the first $k-1$ primes starting at $q$. Necessarily
+\[
+                  R\prod_{\ell\in Q}\ell>
+                  (R+1)\prod_{\ell\in Q}(\ell-1).
+\]
+Indeed this maximizes the geometric upper bound over all
+choices after $p,q$. We need only $p<k(R+1)$ by \eqref{ineq}
+using the bound $2hr/p$ before its final inequality.
+For each such $p$ we increase $q$ until the product test fails.
+
+\begin{lemma}\label{seed}
+For every such pair, $hp^a q^b$ has the interval at $B$, and
+consecutive elements of its proper divisor sum set differ by
+at most six, for all $a,b\ge1$.
+\end{lemma}
+\begin{proof}
+Let $Y=\DD(h)+p\DD(h)+q\DD(h)$ and $U=S(1+p+q)$.
+The function \texttt{pair\_checks} in \texttt{search.py} checks
+\[
+ p\le S,\qquad 28q\le80h,\qquad U-2B+1\ge2pq,\qquad
+                   [B,80h-1]\subseteq Y.
+\]
+The last test uses a bit vector, starting at one and replacing
+the vector by its bitwise union with its left shift by each
+coin in turn. Positive weights make bits at and above $80h$
+irrelevant.
+
+For $80h\le x\le U/2$ let
+\[
+ b_0=\max(0,\lceil(x-pS)/q\rceil),\qquad
+               x-bq=pa+v,\quad 0\le v<p,
+\]
+where $b$ ranges from $b_0$ to $b_0+27$. All three
+coordinates $a,b,v$ lie in $[0,S]$. Indeed $b_0\le S/2$,
+and $x-bq\le pS$. The latter difference is nonnegative,
+since $x\ge28q$ if $b_0=0$, and otherwise
+$x-bq>pS-28q\ge0$ by $p\ge311$ and $S=2h-6$.
+The $28$ quotients are distinct as $q>p$, and so are the
+remainders by coprimality and $p>28$. As $\DD(h)$ misses
+just nine values in $[0,S]$, the three tests exclude at most
+$27$ choices. Hence $x\in Y$. Symmetry gives $[B,U-B]\subseteq Y$.
+
+The remaining layer is $pq\PP(h)$, with successive gaps at
+most $2pq$. Adding it therefore gives the interval at $B$.
+At the ends we check that every coin of $Y$ in sorted order
+is at most six above the preceding total. Inductively, adjoining
+a coin takes the union of the old set and its translate and
+leaves gaps at most six.
+
+For each $(r,t)=(p,q),(q,p)$ the calculation checks that
+$\DD(h)+t(\DD(h)\cap[0,29])$ meets every residue modulo $r$
+by folding the bit vector into blocks of $r$ bits. It also
+checks $rB+S(1+t)\le s(hpq)-B+1$. These are the hypotheses
+of the exponent induction in \cite[Section 3]{companion}.
+In detail, if $m=ht^f r^e$ then
+$\PP(mr)=\DD(ht^f)+r\PP(m)$ contains
+$[rB+S(1+t),r(s(m)-B)]$. This touches or overlaps the old
+interval, and meets its own reflection since
+$r(s(m)-2B)>\sigma(ht^f)$ by $s(m)\ge0.96m$, $2B<0.01m$
+and $\sigma(ht^f)<3ht^f$. The old sums below $B$ and
+complements preserve the gap bound.
+\end{proof}
+
+As in \cite[Section 4]{companion}, at any deficient prefix
+$m$ after these two primes, the interval and gap conditions
+persist upon adjoining a new prime power if
+\begin{equation}\label{good}
+                         6p\le s(m)-2B+1.
+\end{equation}
+Indeed the old interval translated by $p\PP(mp^{e-1})$ and
+again by $m+p\PP(mp^{e-1})$ gives the assertion by induction
+on $e\ge1$. If \eqref{good} fails, \eqref{ineq} up to the
+bound $2mr/p$ gives $u(m)<12r/0.95$.
+
+After two further primes the respective lower bounds for
+$u(m)$ are $191568$ and $2642688$. After three they are
+$182772$ and $13158144$ if deficient. For clarity, use the
+geometric bound
+\[
+                 2h\prod(\ell-1)-S\prod\ell
+\]
+when positive, with the smallest admissible primes $\ell$,
+as in \cite[Section 4]{companion}. For $315$ the triple
+$311,313,331$ bounds all triples except $311,313,317$.
+In the latter triple two exponents at least two already
+give abundance. With any two exponents fixed at one, say
+at $x,y$, use the geometric ratio at the third prime $z$,
+giving $630xy(z-1)-624(x+1)(y+1)z\ge182772$.
+After four further primes for $315$, the last row of the
+deficiency search excludes $u(m)\le30$.
+
+Thus failure of \eqref{good} requires $r=1$ and $u(m)=6$,
+using $u(m)\equiv6\bmod12$. In this case abundance requires
+$p-1<\sigma(m)/6$, so $mp$ is already nondeficient. Its
+positive excess $E=\sigma(m)-6p$ is below $m+2B$.
+For $B\le E\le s(m)-B$ it is represented. If $E>s(m)-B$,
+we have $B\le E-p\le s(m)-B$, since $0.15m<p<m/3$.
+Adjoining $p$ to this representation suffices.
+
+Consequently a weird number must have a prefix, possibly with
+only the first power at the last prime, with positive excess
+$6\delta<B$ for odd $\delta$. This covers also a first abundant
+prefix reached without violating \eqref{good}. For that prefix
+the excess must be absent even from the sums using only the
+coins
+\[
+                   d,\ \ell d\qquad(d\mid h,\,
+                   \ell\text{ a further prime already introduced}).
+\]
+Each coin is used once. These are distinct proper divisors
+as at least two further primes occur.
+
+\section{Excluding small excesses}
+
+The script \texttt{layers.py} searches each remaining $\delta$
+at each eligible pair, using bit vectors truncated below $B$
+to remove represented values at each further prime. The
+target for a prefix $ht$ is
+\begin{equation}\label{target}
+                    R\sigma(t)-(R+1)t=\delta.
+\end{equation}
+Thus each exponent $e$ at $\ell$ must satisfy
+$\gcd(\sigma(\ell^e),R+1)\mid\delta$. The function
+\texttt{least} skips failing exponents when taking a minimum
+on a ray. Admissible exponents always exist, since for each
+prime divisor $w$ of $R+1$ not dividing $\ell$, a positive
+multiple $e$ of the order of $\ell$ modulo $w(\ell-1)$
+makes $1+\cdots+\ell^e\equiv1\bmod w$. For $w\mid\ell$ this
+congruence holds automatically.
+
+At the minimum product $T$ in a box put
+\[
+ v=R\sigma(T),\qquad z=(R+1)T-v,\qquad
+ g=(R+1)b-a,
+\]
+where $a/b$ bounds $R\sigma(t)/t$ above for the introduced
+primes by the same geometric rule as before. Equality
+$-z=\delta$ triggers a stop for examination. A perfect
+divisor or $-z>\delta$ excludes the branch by monotonicity
+of the divisor ratio. Indeed, a nondeficient multiple of an
+abundant integer has excess at least that of the divisor times
+the quotient. For $0<-z<\delta$ only exponents
+of existing primes need be considered. Indeed any new prime
+$p$ would give $v-pz>\delta$, since $T\ge311^2$ and
+$\delta<2h$. Split a free exponent, or discard if none is
+free. With no allowance for new primes and $g\ge0$, the
+whole box is nonabundant. Otherwise, for $z>0$ and $g\le0$,
+split a free exponent into the minimum and the remaining ray.
+
+For $z,g>0$, with allowance for $j\ge1$ more primes, the
+next prime $p$ must exceed the preceding prime and satisfy
+\[
+                   (v-\delta)/z\le p<j(R+1)b/g.
+\]
+The left endpoint follows from $v-pz\le\delta$ by monotonicity
+under taking multiples. The right endpoint is the geometric
+ratio bound used in \eqref{ineq}. For $j>1$ we again use
+the smallest $j$ primes starting at $p$ to test possible
+abundance before recursing. A sieve to $5000000$ supplies
+these primes. The code splits a ray or stops with an error
+if this is insufficient.
+
+For $j=1$ we use a last-power test related to the one in
+\cite{grp}. For $p^e$ the minimum prefix must have scaled
+excess at most $\delta$ after this multiplication, and the
+upper estimate must permit positive excess. Multiplying by
+$p-1$ gives
+\[
+   p^e(v-(p-1)z)\le v+\delta(p-1),\qquad
+   p^e(a-(p-1)g)>a .
+\]
+If the second coefficient is nonpositive, discard. Otherwise
+take the least positive $e$ meeting the second inequality.
+Failure of the first then excludes all larger exponents too.
+For a surviving $p$ recurse with its whole allowed exponent
+range. Wide intervals can instead be handled by splitting a
+free exponent and repeating the test. Beyond the sieve the
+last-prime loop can use all odd integers in the interval as a
+superset, with the geometric sum evaluated formally. This
+does not omit a prime.
+
+The completed run gives the following counts. A pair with
+holes has at least one unrepresented candidate $6\delta$
+using the three initial layers.
+\[
+\begin{array}{r|r|r|r|r}
+ h&\text{pairs}&\text{pairs with holes}&
+             \text{exponent splits}&\text{calls}\\\hline
+ 315&1638&449&7413912&17411197\\
+ 1155&7240&1470&425501&1067367
+\end{array}
+\]
+No target survived. Together with the preceding reductions
+this proves Theorem~\ref{main}, subject to the accompanying
+integer computation. \hfill$\square$
+
+\section*{Provenance and review status}
+The problem, the initial cutoff, and the ordered-prime
+search background are due to \cite{BE,Bloom}, \cite{Yu1,Yu2}
+and \cite{Fang}, respectively. The argument extends
+\cite{companion}. The repository \cite{grp} uses exponent
+rays and a last-power test in a search specifically for
+excess $630$ above $98595$. Its exclusion through six new
+prime bases for that equation is stronger there than the
+present bound. We use our own integer code. The additions
+here include the three-coordinate interval argument with a
+shorter initial segment, the small-deficiency calculation,
+and the application of the last-power bounds across all
+missing targets. The status is a candidate result, pending
+independent review. No assertion of priority is made.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 21:50 UTC (13:50 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/nine}{\texttt{problems/erdos470-i/structure/nine}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{BE}
+S.~J.~Benkoski and P.~Erd\H{o}s,
+On weird and pseudoperfect numbers,
+\emph{Math. Comp.} \textbf{28} (1974), 617--623.
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{Article}.
+
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/470}{Erd\H{o}s
+problem 470}, part I, accessed 15 December 2026.
+
+\bibitem{Fang}
+W.~Fang, \href{https://arxiv.org/abs/2207.12906v1}{Searching on
+the boundary of abundance for odd weird numbers},
+arXiv:2207.12906v1 (2022).
+
+\bibitem{Yu1}
+Y.~Yu, Odd weird numbers (Erdos Problem \#470), a prime-power
+block criterion and prescribed multiplicities, Theorem~1
+(1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701743}{Zenodo preprint}.
+
+\bibitem{Yu2}
+Y.~Yu, The odd weird number problem (Erdos Problem 470),
+a prime-power cutoff and constructions with prescribed
+exponents, Theorem~1 (1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701729}{Zenodo preprint}.
+
+\bibitem{Amato}
+G.~Amato, M.~Hasler, G.~Melfi and M.~Parton,
+\href{https://www.sci.unich.it/~amato/papers/matparma16.pdf}{Primitive
+weird numbers having more than three distinct prime factors},
+Section~5.
+
+\bibitem{companion}
+Z.~J.~Lewis, \emph{Odd weird multiples of 315, 1155 and
+1365}, December 2026, preprint, and calculation
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure}{\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/erdos470-i/structure}{\texttt{problems/erdos470-i/structure}}}.
+
+\bibitem{grp}
+grp06, \href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/excess630}{The
+excess-630 construction needs at least seven new primes},
+sections \emph{Integer sieve} and \emph{Exact finish}, revision
+\texttt{186acdf}, consulted 15 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,470 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local hitting probabilities with a bound on the target degree},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local hitting probabilities and target degree}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Local hitting probabilities with\\[3pt] a bound on the target degree\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\one}{\mathbf{1}}
+\begin{abstract}
+For simple random walk on a connected locally finite graph,
+$t\PP_x(\tau_y=t)$ is at most a constant times
+$\sqrt{\log(2+t)}+\log(2+d_y)/\log\log(3+d_y)$, where $d_y$
+is the degree of the target alone. In a finite graph one can replace
+$t$ inside the logarithm by the smaller of $t$ and the graph order.
+We obtain matching bounds for the supremum with simultaneous caps on
+time, graph order, maximum degree and target degree. A discounted hitting
+probability defines a reversible chain whose total reversible mass is
+controlled by the target. A second estimate on the two-step transition
+difference treats times large relative to its logarithm.
+\end{abstract}
+
+\section{A target-degree bound}
+
+Let $G$ be a connected, locally finite, simple undirected graph.
+For discrete-time simple random walk started at $x\ne y$, put
+$\tau_y=\inf\{j\ge0:X_j=y\}$, allowing infinity.
+Write $d_y$ for the degree of $y$ and $n=|V(G)|$, allowing $n=\infty$.
+For $u\ge1$ put
+\[
+       \Lambda(u)=\frac{\log(2+u)}{\log(2+\log(2+u))}.
+\]
+All logarithms are natural. This increasing function is asymptotic
+to $\log u/\log\log u$.
+
+Norris, Peres and Zhai \cite[Conjecture~7.1 in the preprint]{NPZ}
+asked for a square-root logarithmic bound on hitting probabilities
+in a reversible chain. Chiclana \cite[Remark~7.2]{C} disproved it
+on simple graphs of unbounded degree, leaving the bounded-degree
+question open. Our companion note \cite{S} treats bounded degrees
+by summing conditional entropy and variance. For a single target we
+can go further. In particular no upper bound on degrees outside the
+target is necessary.
+
+\begin{theorem}\label{th:target}
+There is an absolute constant $C$ such that for every integer $t\ge1$,
+\[
+ t\PP_x(\tau_y=t)\le C\left(
+        \sqrt{\log(2+\min(t,n))}+\Lambda(d_y)\right).
+\]
+\end{theorem}
+
+This local bound yields a uniform description of the possible sizes
+of hitting-time atoms. We give simultaneous caps so that sharpness
+has a precise meaning even when the parameters grow together.
+
+\begin{theorem}\label{th:joint}
+For integers $N\ge2$, $D\ge3$, $B\ge1$ and $T\ge1$, take the
+supremum of $t\PP_x(\tau_y=t)$ over graphs of order at most $N$
+with maximum degree at most $D$, distinct vertices $x,y$ with
+$d_y\le B$, and $1\le t\le T$. Its order up to absolute constants is
+\[
+ \min\left\{ T,\,
+   \sqrt{\log(2+\min(T,N))}+\Lambda(\min(B,D,N))\right\}.
+\]
+For $D=1,2$ this supremum is bounded above and below by absolute
+positive constants.
+\end{theorem}
+
+The upper bound for $D\ge3$ follows at once from Theorem~\ref{th:target}
+and $\PP_x(\tau_y=t)\le1$. The two lower constructions are adapted
+from \cite{NPZ,C}. In the first we attach the binary trees by single
+edges so that even a maximum degree of three suffices.
+
+\section{Transition differences at long times}
+
+Work for now with an arbitrary finite reversible transition matrix
+$P$ and a positive stationary probability $\pi$. Put
+\[
+ H(i)=1+\log(1/\pi(i)),\qquad
+ \Delta_t g(x)= P^{t-1}g(x)-P^{t+1}g(x).
+\]
+Expectations $\EE_x$ in this section refer to this chain. For
+$|g|\le1$ we shall use two bounds. We recall the shorter entropy
+argument from \cite{S} for completeness.
+Write $\langle f,h\rangle=\sum_i\pi(i)f(i)h(i)$ and
+$\Ent(f)=\langle f,\log f\rangle$ for densities, with
+$0\log0=0$. Let $f=\one_{\{x\}}/\pi(x)$ and $f_j=P^j f$.
+Then $f_j$ is the density of $X_j$ by reversibility.
+
+\begin{lemma}\label{lem:short}
+For $|g|\le1$ and $t\ge1$,
+\[
+       t|\Delta_t g(x)|\le C\frac{H(x)}{\log(2+H(x))}.
+\]
+\end{lemma}
+\begin{proof}
+For $0\le j<t$ let $h=P^{t-1-j}g$. Write $\EE_i^P$ for expectation
+in row $P(i,\cdot)$. Stationarity and self-adjointness give
+\[
+ \Delta_t g(x)=\langle f_j,h\rangle-\langle P f_j,P h\rangle
+   =\sum_i\pi(i)f_{j+1}(i)\EE_i^P(zu),
+\]
+where in row $i$ we set
+$z=f_j/f_{j+1}(i)$, $u=h-P h(i)$, and omit zero-weight rows.
+Then $\EE_i^P z=1$, $\EE_i^P u=0$, $|u|\le2$.
+For $\theta>0$, use
+$\pm\theta z u/2\le z\log z-z+\exp(\pm\theta u/2)$ and the
+exponential series. This gives
+\[
+ \theta |\EE_i^P(zu)|/2\le
+ \EE_i^P(z\log z)+(e^\theta-1-\theta)\EE_i^P u^2/4 .
+\]
+Summing with the weights $\pi(i) f_{j+1}(i)$, the entropy term becomes
+$\Ent(f_j)-\Ent(f_{j+1})$. The variance term before its coefficient
+is
+$\langle f_{j+2},h^2\rangle-\langle f_{j+1},(Ph)^2\rangle$.
+Summing in $j$, the two differences telescope to at most
+$\Ent(f)$ and one respectively. Taking
+$\theta=\log(2+H(x))$ proves the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:long}
+With $r=\lfloor(t-1)/4\rfloor$, for $|g|\le1$,
+\begin{equation}\label{eq:long}
+ t|\Delta_t g(x)|\le
+ C\sqrt{H(x)\left(1+\frac1{t^2}\sum_{j=0}^r
+                 \EE_x H(X_{2j})^2\right)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the two-step matrix $R=P^2$. At split $0\le j\le r$, put
+$a=f_{2j}$ and $h=P^{t-1-2j}g$. By reversibility,
+\[
+ \Delta_t g(x)=\langle a,(I-R)h\rangle
+    =\tfrac12\sum_{i,k}\pi(i)R(i,k)(a(i)-a(k))(h(i)-h(k)).
+\]
+Factor the density difference into the sum and difference of its
+square roots. The squared difference has sum
+\[
+ \sum_{i,k}\pi(i)R(i,k)(\sqrt{a(i)}-\sqrt{a(k)})^2
+   =2\sum_i\pi(i)\Var_{P(i,\cdot)}(\sqrt a)
+   \le2\bigl(\Ent(a)-\Ent(Pa)\bigr).
+\]
+For the inequality normalize $z=a/Pa(i)$ within each nonzero row.
+Then $z\log z-z+1\ge(\sqrt z-1)^2$ by convexity of $v\log v$
+at $v=1$, applied to $v=\sqrt z$. The expectation of the right
+side dominates the variance of $\sqrt z$. Multiply by $Pa(i)$
+and sum with weights $\pi(i)$.
+
+For the other factor use $(\sqrt{a(i)}+\sqrt{a(k)})^2\le
+2(a(i)+a(k))$ and symmetry. Its squared sum including the
+$h$ differences is at most $4U_j$, where
+\[
+ U_j=\sum_{i,k}\pi(i)a(i)R(i,k)(h(i)-h(k))^2
+   =\langle a,R(h^2)-(Rh)^2\rangle
+     +\langle a,(h-Rh)^2\rangle .
+\]
+The first terms sum to at most one. Indeed they are
+$\langle f_{2j+2},(P^{t-1-2j}g)^2\rangle-
+  \langle f_{2j},(P^{t+1-2j}g)^2\rangle$
+and telescope. For the second terms, Lemma~\ref{lem:short} gives
+\[
+ |h(i)-Rh(i)|=|\Delta_{t-2j}g(i)|\le C H(i)/t
+\]
+since $t-2j\ge t/2$.
+
+Apply Cauchy--Schwarz in the edge sum and then in the sum over $j$.
+The entropy drops at the even indices sum to at most $\Ent(f)$,
+because every one-step drop is nonnegative by Jensen's inequality.
+Thus
+\[
+ (r+1)|\Delta_t g(x)|\le
+   \left(2\Ent(f)\sum_{j=0}^r U_j\right)^{1/2}.
+\]
+Since $r+1\ge t/4$, the preceding estimates prove \eqref{eq:long}.
+\end{proof}
+
+\section{Discounting the approach to the target}
+
+We first record how the last two lemmas apply to hitting times.
+For any such finite chain $P$ give each state outside $y$ two copies
+with signs $+,-$, and retain just one copy of $y$. Transitions away
+from $y$ preserve the sign until entering $y$. On leaving $y$ for
+another state assign a fresh uniform sign. This is the signed
+construction in \cite{S}. It has reversible measure given by splitting
+the original masses equally between the two copies outside $y$,
+since each stationary flow between different states splits equally.
+The transition probabilities on projecting back are precisely $P$.
+For $g$ equal to the sign away from $y$ and zero there, the expected
+value of $g$ after $j$ steps from $(x,+)$ is
+$\PP_x(\tau_y>j)$ by symmetry after a hit. Thus
+\[
+ \PP_x(\tau_y=t)\le \Delta_t g(x,+)
+    =\PP_x(\tau_y=t)+\PP_x(\tau_y=t+1)
+\]
+on interpreting the difference on the signed chain. Its logarithmic
+mass function at each state is bounded by $H$ at the projection
+plus $\log2$. Consequently both lemmas give upper bounds for
+$t\PP_x(\tau_y=t)$ in terms of the original $H$ and its moments,
+up to absolute constants.
+
+Now take $P$ to be simple random walk on the finite graph $G$.
+Fix $t\ge1$, put $\rho=e^{-1/t}$ and define the discounted
+hitting probability
+\[
+ w(i)=\EE_i[\rho^{\tau_y}],\qquad
+       w(y)=1,\qquad w(i)=\rho P w(i)\quad(i\ne y).
+\]
+Every $w(i)$ belongs to $(0,1]$. Apply the usual change of transition
+probabilities by the positive function $w$,
+\[
+ Q(i,j)=\rho P(i,j)\frac{w(j)}{w(i)}
+    +\one_{\{i=j=y\}}\bigl(1-\rho P w(y)\bigr).
+\]
+This is a stochastic matrix. Along any path up to the first visit to
+$y$ the ratios telescope, and therefore
+\begin{equation}\label{eq:tilt}
+     \PP_x^P(\tau_y=t)= e\,w(x)\PP_x^Q(\tau_y=t).
+\end{equation}
+Detailed balance holds for $Q$ with weights $\nu(i)=d_i w(i)^2$.
+The following two estimates make the change of measure useful.
+
+\begin{lemma}\label{lem:localized}
+For $L=\log(e+t d_y)$, if $w(x)\ge1/t$ then under $Q$ the
+logarithmic mass function $H_Q(i)=1+\log(\sum_z\nu(z)/\nu(i))$
+satisfies
+\[
+           H_Q(x)\le C L,\qquad
+           \EE_x^Q H_Q(X_j)^2\le C L^2
+               \quad(0\le j\le t).
+\]
+\end{lemma}
+\begin{proof}
+Since each first visit is a visit, reversibility gives
+\[
+ \sum_i\nu(i)\le\sum_i d_i w(i)
+ \le\sum_{s\ge0}\rho^s\sum_i d_i P^s(i,y)
+ =\frac{d_y}{1-\rho}\le 2t d_y .
+\]
+Thus $H_Q(i)\le1+\log(2t d_y)+2\log(1/w(i))$.
+Although $w$ can be extremely small at remote vertices, the reciprocal
+satisfies
+\[
+       Q(1/w)(i)\le 1/w(i)+1
+\]
+by substitution. Consequently $\EE_x^Q[1/w(X_j)]\le t+j\le2t$.
+The function $(1+\log u)^2$ is increasing and concave on $u\ge1$.
+Applying Jensen's inequality proves the moment estimate and the
+starting bound follows as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:target}]
+If $w(x)<1/t$, equation~\eqref{eq:tilt} gives an absolute bound for
+$t\PP_x^P(\tau_y=t)$. Otherwise apply the two transition estimates
+to $Q$ using Lemma~\ref{lem:localized} and \eqref{eq:tilt}. We have
+\begin{equation}\label{eq:combined}
+ t\PP_x^P(\tau_y=t)\le C\min\left\{
+     \frac{L}{\log(2+L)},\sqrt{L(1+L^2/t)}\right\}.
+\end{equation}
+If $t\ge L^2$ the second term is $O(\sqrt L)$, at most a constant
+times $\sqrt{\log(2+t)}+\Lambda(d_y)$. Otherwise
+$L\le\log(e+d_y)+2\log L$, so $L=O(\log(e+d_y))$ since
+$2\log L\le L/2$ for all sufficiently large $L$. Use the first term
+in \eqref{eq:combined} to bound the result by $C\Lambda(d_y)$.
+This proves the time-dependent bound.
+
+For $t\ge n$ apply Lemma~\ref{lem:long} directly to the original
+chain via the signed construction. Now $H(i)\le1+2\log n$ everywhere,
+so $t\PP_x^P(\tau_y=t)\le C\sqrt{\log(2+n)}$ by boundedness of
+$(1+\log n)^2/n$. Finally, for an infinite locally finite graph and
+fixed $t$, pass to the finite induced ball of radius $t$ about $x$
+if $y$ lies there, since otherwise the event is impossible. All
+transition probabilities used before time $t$ are unchanged, and
+the degree of $y$ can only decrease. This completes the proof.
+\end{proof}
+
+\section{Matching examples}
+
+We give the details needed to handle the four parameters in
+Theorem~\ref{th:joint}. In every range, a single edge and $t=1$
+give the lower bound one.
+
+\subsection*{Maximum degree two}
+
+In a path, restrict to the segment from the endpoint on the starting
+side up to $y$. If this segment has length $b$, the absolute value of
+simple walk on the integers, started at the distance of $x$ from that
+endpoint, realizes the walk on the segment up to its first visit to
+$b$. Thus we have the first hit of either $-b$ or $b$. On a cycle,
+cutting at $y$ again gives the first hit of either endpoint of an
+interval.
+
+Let $S$ be simple walk on the integers from zero. For a boundary at
+distance $a>0$, the probability of first hitting that boundary at
+time $t$ in the absence of any other boundary is
+\[
+ \frac12\bigl(\PP(S_{t-1}=a-1)-\PP(S_{t-1}=a+1)\bigr)
+       =\frac at\PP(S_t=a).
+\]
+Indeed reflect paths ending at $a-1$ that already touched $a$ about
+$a$ after that touch, and then use the binomial probabilities for
+the equality. By unimodality along the relevant parity, at least
+$a/2$ nonnegative positions up to $a$ have mass at least
+$\PP(S_t=a)$ when this is positive. Hence $a\PP(S_t=a)\le2$.
+Adding the bounds for the two endpoints gives
+$t\PP_x(\tau_y=t)\le4$.
+
+\subsection*{A target of degree one in a tree of maximum degree three}
+
+Adapt the spine construction of \cite[Claim~2.2 and Remark~2.4]{NPZ}.
+Fix an integer $m\ge2$, let $b=2^m$, $R=4^m$, and start with the path
+$v_0,\ldots,v_b$. For $0\le k<m$, attach a perfect binary tree of
+height $2m-k-1$ to $v_{2^k}$ by a single additional edge to its root.
+The attached tree has $W_k=R/2^k-1$ vertices. The resulting tree has
+order $O(R)$ and maximum degree three. Take $x=v_b$ and $y=v_0$.
+
+Root the entire tree at $y$. Write $S_z$ for the size of the subtree
+rooted at $z$, including $z$. For each $z\ne y$ let $\mu_z,V_z$ be
+the mean and variance of the time from $z$ to its parent. They are
+finite because the chance of reaching the parent in a block of steps
+equal to the graph order is uniformly positive over starting states.
+With $a$ children $u$ of $z$, the first-step recursions give
+\begin{align*}
+ \mu_z &=1+a+\sum_u\mu_u=2S_z-1,\\
+ V_z &=\sum_u V_u+\sum_u(\mu_u+\mu_z)^2
+            -(a+1)(\mu_z-1)^2
+       \le\sum_u V_u+C S_z^2 .
+\end{align*}
+Indeed, conditional on moving to a child $u$, the remaining time
+is the sum of independent crossings from $u$ and from $z$ by the
+strong Markov property. Conditional on moving to the parent it is
+zero. Multiply the total variance identity by $a+1$ and cancel
+$aV_z$. The upper bound uses $a\le2$.
+
+
+The full hitting time is a sum of independent successive crossings
+from $v_b$ down to $v_1$. For $1\le j\le b$ we have
+\[
+ S_{v_j}= b-j+1+\sum_{2^k\ge j} W_k\le C R/j,\qquad
+ \sum_{j=1}^b S_{v_j}\ge\sum_{k=0}^{m-1}2^k W_k\asymp mR,
+\]
+where the first sum over $k$ is restricted to $0\le k<m$.
+Consequently $\EE_x\tau_y\asymp mR$.
+Iterating the variance bound, each $S_z^2$ contributes once per
+spine vertex $v_j$, $j\ge1$, ancestral to $z$ including itself.
+For the spine this gives at most
+$C\sum_j j(R/j)^2=O(mR^2)$. In the $k$th tree the sum of the squared
+subtree sizes is $O(W_k^2)$, since at depth $i$ there are $2^i$
+vertices each of subtree size at most $W_k/2^i$. This contributes
+at most $C\sum_k 2^k W_k^2=O(R^2)$ in all. Thus
+$\Var_x(\tau_y)=O(mR^2)$.
+
+For all sufficiently large $m$, Chebyshev's inequality puts at least
+three quarters of the mass on an interval of $O(\sqrt m R)$
+integers, each of order $mR$. Some such $t$ therefore has
+$t\PP_x(\tau_y=t)\ge c\sqrt m$. Choose $m$ maximal subject to
+$C_0m4^m\le\min(N,T)$ for a sufficiently large absolute $C_0$.
+Then $m\asymp\log\min(N,T)$ for large $\min(N,T)$. The single edge
+covers bounded values.
+
+\subsection*{Growing target degree}
+
+Use the example in \cite[Remark~7.2]{C}. For $l\ge2$ take a perfect
+$l^4$-ary tree of depth $l$, start at its root, and join every leaf
+to one new vertex $y$. Both the target degree and maximum degree
+are $l^{4l}$ and the order is at most $3l^{4l}$. At the earliest
+possible hit time, every step before reaching a leaf must move away
+from the root. Hence
+\[
+      \PP_x(\tau_y=l+1)=\tfrac12
+               \left(\frac{l^4}{l^4+1}\right)^{l-1}\ge c>0.
+\]
+Write $M=\min(B,D,N)$. For $M,T$ sufficiently large choose $l$
+maximal with $3l^{4l}\le M$ and $l+1\le T$. The degree constraint
+alone permits a largest $l$ of order $\Lambda(M)$, since
+$\log M$ then lies between $\log 3+4l\log l$ and
+$\log 3+4(l+1)\log(l+1)$. Thus this example and the single edge give
+a lower bound of order $\min(T,\Lambda(M))$ in every range.
+Taking the larger of this bound and the preceding tree bound gives
+the asserted order in Theorem~\ref{th:joint}.
+
+
+\section*{Provenance and verification}
+
+This candidate proof awaits independent review. The question and
+the two families giving lower bounds are due to \cite{NPZ,C}.
+The signed extension and the shorter entropy estimate are from our
+companion preprint \cite{S}. The proposed contributions here are the
+long-time estimate, its combination with the discounted change of
+measure to control the target-degree dependence, and the joint
+sharpness statement including maximum degree three. The accompanying
+\texttt{check.py} tests the change-of-measure identities and crossing
+moments by exact arithmetic on finite examples. No assertion depends
+on those tests.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:21 UTC (10:21 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/surprise-target}{\texttt{problems/graph-hunt-2/surprise-target}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+R.~Chiclana,
+Nonconcentration of hitting times for random walks on graphs,
+\href{https://arxiv.org/abs/2605.17513v1}{arXiv:2605.17513v1}
+(17 May 2026).
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{doi:10.1017/S0963548317000074}.
+Numbering quoted from
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}
+(4 August 2014).
+
+\bibitem{S}
+Z.~J.~Lewis,
+Sharp bounds for hitting-time atoms in reversible chains,
+preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/surprise}{\texttt{problems/graph-hunt-2/surprise}}.
+\end{thebibliography}
+\end{document}

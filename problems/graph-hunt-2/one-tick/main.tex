@@ -1,0 +1,301 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A sharp finite-memory bound for the first tick},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A sharp finite-memory bound}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A sharp finite-memory bound\\[3pt] for the first tick\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\begin{abstract}
+A classical time-homogeneous clock with $d$ internal states has
+probability at most $(d/(d+1))^{d+1}$ of producing its first tick
+at any prescribed step $L>d$. The bound is strictly below $1/e$ and
+is attained at $L=d+1$. We classify equality. This establishes the
+one-tick case of the proposed universal classical bound of Vieira
+and Budroni, and the optimality of the one-way clock at the first
+length beyond deterministic memory. Conditional on a loop-erased
+path, we keep the lengths of first-return excursions as marks.
+After a common randomization the number of excursions is negative
+binomial and independent of the marks. A strictly increasing sequence
+of partial sums can hit the prescribed excess length at most once.
+\end{abstract}
+
+\section{Classical clocks}
+
+A classical clock has $d\ge1$ internal states, an initial distribution
+$\alpha$ and nonnegative $d$-by-$d$ matrices $T_0,T_1$ whose sum is
+stochastic. In state $i$ it emits $b\in\{0,1\}$ and moves to $j$
+with probability $(T_b)_{ij}$, using the same rule at each step.
+The first tick is the first output $1$, at time $\tau$ possibly
+infinite. For positive integers $L$,
+\[
+       \PP(\tau=L)=\alpha T_0^{L-1}T_1\mathbf 1 .
+\]
+Thus a first tick at $L$ specifies the one-tick word $0^{L-1}1$.
+Equivalently, add a target state, use $T_0$ between the original
+states and send all remaining probability in each row to the target.
+Then $\tau$ is its hitting time.
+
+Budroni, Vitagliano and Woods \cite[Sec.~VI and Appendix~B]{BVW}
+study clocks built from cycles and the special one-way clock.
+Vieira and Budroni \cite[Conjecture~1 and Observation~3]{VB}
+propose a comparison with a family of enhanced multicyclic clocks.
+One implication is a strict $1/e$ bound on a word's probability
+whenever fewer states are available than needed for certain
+production. A one-tick word of length $L$ requires $L$ states for
+certainty. Indeed a deterministic clock must count the first $L$
+steps without repeating its state before a step, and a path with
+$L$ states suffices.
+We establish the strict bound for every one-tick word and find the
+exact maximum at fixed memory when the length ranges over $L>d$.
+
+\begin{theorem}\label{th:bound}
+Every such clock and every integer $L>d$ satisfy
+\[
+        \PP(\tau=L)\le B_d:=\left(\frac{d}{d+1}\right)^{d+1}
+                      <\frac1e .
+\]
+Equality in the first inequality requires $L=d+1$. It holds precisely
+for the following clock up to relabeling and arbitrary choices of
+destination on the tick. Start at state one. Each state holds with
+probability $1/(d+1)$, emitting zero. Otherwise it advances one
+state, emitting zero, except that advancement from the last state
+emits the tick.
+\end{theorem}
+
+In particular this proves the case of Conjecture~1 of \cite{VB}
+in which the tested sequence is itself a one-tick word and $L=d+1$,
+since their family includes the one-way clock. For other lengths
+we give the uniform bound. The exact optimum at each longer length
+and the comparison for arbitrary words are separate questions.
+
+
+\section{Independent excursions with positive lengths}
+
+The following lemma is the main estimate. It uses the negative
+binomial mixture in Yu \cite[proof of Theorem~5]{Y}. The extra
+point is to retain the type of each summand so its contribution
+can have a random positive length.
+
+\begin{lemma}\label{lem:marks}
+For $1\le j\le s$ let $N_j$ be independent with
+\[
+     \PP(N_j=k)=(1-q_j)q_j^k,\qquad k\ge0,\qquad 0\le q_j<1 .
+\]
+Given these counts draw independent positive integer lengths, $N_j$
+of law $\nu_j$ for each $j$. Let $V$ be their total length. For
+every positive integer $r$,
+\[
+                      \PP(V=r)\le B_s.
+\]
+Equality holds precisely if every $q_j=1/(s+1)$ and every
+$\nu_j$ is the point mass at $r$.
+\end{lemma}
+\begin{proof}
+Write $a_j=q_j/(1-q_j)$. Take independent unit-rate exponential
+variables $E_j$ and conditional on them take independent Poisson
+counts with means $a_j E_j$. Integrating the Poisson probabilities
+against $e^{-v}\,dv$ recovers the required independent geometric
+counts. If all $a_j$ are zero the bound is strict, so suppose at least
+one is positive.
+
+The sum $S=\sum_j E_j$ has density $v^{s-1}e^{-v}/(s-1)!$ on
+$v>0$ and is independent of $U=(E_1/S,\ldots,E_s/S)$, which is
+uniform on the simplex. This follows by the change of variables
+with Jacobian $v^{s-1}$, with $U_1=1$ when $s=1$.
+Conditional on $U$, put $a=\sum_j a_j U_j>0$ almost surely.
+Before integrating out $S$, the total number $N$ of lengths is
+Poisson with mean $aS$. Given $N$, their types, in random order,
+are independent with probabilities $a_j U_j/a$, as follows by
+dividing the joint Poisson mass by its total-count probability.
+These probabilities do not depend on $S$ or $N$. Thus conditional
+on $U$ we may first draw an infinite independent sequence of lengths
+$W_1,W_2,\ldots$ with common law
+$\sum_j(a_j U_j/a)\nu_j$, and independently draw $N$ with law
+\begin{equation}\label{eq:NB}
+      \PP(N=k\mid U)=\binom{s+k-1}{k}p^s(1-p)^k,
+                  \qquad p=\frac1{1+a}.
+\end{equation}
+This last formula follows by integrating over $S$. Now $V$ has
+the distribution of $\sum_{\ell=1}^N W_\ell$.
+
+Given the infinite sequence, at most one index $k$ can have
+$\sum_{\ell=1}^k W_\ell=r$, and that index must be positive.
+Hence it suffices to maximize \eqref{eq:NB} over $k\ge1$ and $p$.
+For fixed $k$ the unique maximum occurs at $p=s/(s+k)$ with value
+\[
+ b_{s,k}=\binom{s+k-1}{k}
+           \left(\frac{s}{s+k}\right)^s
+           \left(\frac{k}{s+k}\right)^k .
+\]
+Successive ratios satisfy
+\[
+ \frac{b_{s,k+1}}{b_{s,k}}
+       =\frac{(1+1/k)^k}{(1+1/(s+k))^{s+k}}<1 ,
+\]
+since $v\log(1+1/v)$ increases strictly for $v>0$.
+The maximum is $b_{s,1}=B_s$.
+
+
+For equality we need $p=s/(s+1)$ and $W_1=r$ almost surely.
+The first condition means $\sum_j a_j U_j=1/s$ almost surely.
+Since the simplex has full support under this law, the linear
+function must be constant there, so all $a_j=1/s$. Now every type
+has positive conditional weight and the second condition forces
+each $\nu_j$ to concentrate at $r$. Conversely these conditions
+give equality directly in \eqref{eq:NB}.
+\end{proof}
+
+\section{Reduction to excursions}
+
+\begin{proof}[Proof of Theorem~\ref{th:bound}]
+Work with the added target $y$. On a finite first-hitting path use
+the loop erasure of \cite[Sec.~4]{NPZ}. Start at its initial state
+$v_1$, take the state after the last visit to $v_1$ as $v_2$, and
+continue by taking the state after the last visit to each new
+$v_j$, ending at $v_{s+1}=y$. The states $v_1,\ldots,v_s$ are
+distinct, so $s\le d$.
+
+Fix such a path of distinct states having positive probability as
+the loop erasure. At $v_j$ the original path has a list of
+first-return excursions to $v_j$, all avoiding
+$\{v_1,\ldots,v_{j-1},y\}$, followed by the fixed step to $v_{j+1}$.
+These lists and steps reconstruct the original path uniquely, and
+every such choice of lists has the required erasure. Let $q_j$ be
+the probability from $v_j$ of a positive-time return before hitting
+the forbidden set. This is strictly below one, since the remaining
+fixed steps give a positive-probability route to $y$ with no such
+return.
+
+Conditional on the erasure, the excursion lists are independent.
+Indeed the path probability is a fixed factor for the start and
+the fixed steps, multiplied by the probabilities of all the
+individual excursions. At site $j$ the sum of weights of lists of
+length $k$ is $q_j^k$. Normalizing the product yields precisely
+the counts of Lemma~\ref{lem:marks}, with $\nu_j$ the return-length
+law conditional on a permitted return when $q_j>0$.
+The actual hitting time is $s+V$. Since $r=L-s>0$,
+\[
+   \PP(\tau=L\mid\text{erasure})\le B_s\le B_d.
+\]
+Here $B_s$ increases strictly to $1/e$, as follows for instance
+by differentiating $(s+1)\log(s/(s+1))$. Averaging over erasures,
+allowing also for paths that never tick, gives the claimed bound.
+
+
+For equality, the hit must be almost sure and every positive-weight
+erasure must have $s=d$. Fix one of these erasures. The last state
+$v_d$ can make an allowed return only by a self-loop, since every
+other state is forbidden. Lemma~\ref{lem:marks} requires a positive
+return probability and length exactly $L-d$ at this state. Therefore
+$L=d+1$, and all the allowed returns at every state have length one
+and probability $1/(d+1)$.
+
+There can be no transition from $v_j$ back to $v_i$ for $i<j$.
+Otherwise following the fixed steps from $v_i$ to $v_j$ and taking
+this edge would give a permitted return of length greater than one
+at $v_i$. Any forward step skipping a state, including an early tick,
+would produce a shorter erasure. The same would hold for any
+positive initial probability at a later state. This forces exactly
+the clock in the theorem. Conversely the probability that this clock
+has one hold in total before the tick is
+$d(1/(d+1))(d/(d+1))^d=B_d$.
+\end{proof}
+
+\section*{Provenance and checks}
+
+This candidate proof awaits independent review. The one-way clock
+and conjectural comparisons come from \cite{BVW,VB}. We use the
+path factorization of \cite{NPZ} and the geometric-count mixture of
+\cite{Y}, also used in a separate reversible-chain draft \cite{H}.
+The proposed step here is to retain independent positive lengths
+after mixing the counts. This handles nonreversible clocks and gives
+the sharp finite-memory bound and equality classification.
+The accompanying \texttt{check.py} tests direct clock probabilities
+and the excursion expansion with exact arithmetic. The proof
+is independent of these tests.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 18:55 UTC (10:55 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/one-tick}{\texttt{problems/graph-hunt-2/one-tick}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+Ticking-clock performance enhanced by nonclassical temporal
+correlations, \emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\href{https://doi.org/10.1103/PhysRevResearch.3.033051}{Journal article}.
+\href{https://arxiv.org/abs/2005.04241v2}{arXiv:2005.04241v2}.
+
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{Journal article}.
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}.
+
+\bibitem{H}
+Z.~J.~Lewis,
+Sharp hitting windows in reversible Markov chains,
+preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/holroyd}{\texttt{problems/graph-hunt-2/holroyd}}.
+
+\bibitem{VB}
+L.~B.~Vieira and C.~Budroni,
+Temporal correlations in the simplest measurement sequences,
+\emph{Quantum} \textbf{6} (2022), 623.
+\href{https://doi.org/10.22331/q-2022-01-18-623}{Journal article}.
+\href{https://arxiv.org/abs/2104.02467v2}{arXiv:2104.02467v2}.
+
+\bibitem{Y}
+Y.~Yu, Stochastic ordering of exponential family distributions and
+their mixtures, \emph{J. Appl. Probab.} \textbf{46} (2009), 244--254.
+\href{https://arxiv.org/abs/0909.4570}{arXiv:0909.4570}.
+\end{thebibliography}
+\end{document}

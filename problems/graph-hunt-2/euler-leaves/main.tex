@@ -1,0 +1,581 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The minimum Euler-Sombor index with prescribed leaves},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Euler--Sombor minima and leaves}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The minimum Euler--Sombor index\\[3pt] with a prescribed number of leaves\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a constructive description of the connected graphs minimizing
+the Euler--Sombor index at fixed order and leaf count. With at least
+two leaves every minimizer is a tree. The internal degrees are as
+equal as possible through mean degree fifteen. They first fail to
+balance at order $269$, with $251$ leaves. An explicit formula through
+mean degree sixteen counts exactly how often degree seventeen appears.
+When the mean degree forces a vertex of degree at least one less
+than the number of internal vertices, a strictly convex search suffices.
+For the remaining parameters we give a finite recurrence with all
+equality choices and polynomially many real arithmetic operations.
+\end{abstract}
+
+\section{Statement and prior results}
+
+For a finite simple connected graph $G$, let $d_v$ denote vertex
+degree. A leaf has degree one. We minimize
+\[
+ I(G)=\sum_{uv\in E(G)}f(d_u,d_v),
+ \qquad f(x,y)=\sqrt{x^2+xy+y^2}
+\]
+at fixed order $n$ and number of leaves $k$. This is the minimum
+question of Khanra and Das \cite[problem 3]{KD} for $n\ge3$.
+Das and Bera \cite{DB} treat the maximum. Su and Deng \cite{SD}
+obtain the tree minimum for $3\le k\le\lfloor(n+2)/3\rfloor$.
+The survey of Ali et al.\ \cite[Problems 3.1.1 and 3.1.5]{survey}
+asks for the remaining tree range and the general connected case.
+
+Assume for now that $n\ge3$ and $2\le k\le n-1$. Define
+\[
+ p=n-k,\qquad M=2n-2-k=2p+k-2,\qquad q=M/p .
+\]
+In a tree these are the count, total degree and mean degree of the
+internal vertices, respectively. Call a list \emph{balanced} when
+its entries differ by at most one. A balanced list of specified
+length and sum is unique up to order.
+
+\begin{theorem}\label{thm:main}
+Every minimizer is a tree. For $q\le16$ its internal degree multiset
+is unique and given by the following rules.
+\begin{enumerate}
+\item For $q\le15$ take the balanced list of length $p$ and sum $M$.
+\item For $15<q\le16$ put $r=M-15p$. When $r<15$ put $t=0$.
+Otherwise put
+\begin{equation}\label{eq:t}
+ t=\max\left(0,\min\left(
+ \left\lfloor\frac{p-2}{16}\right\rfloor,
+ \left\lfloor\frac{15r+2-p}{14}\right\rfloor,
+ \left\lfloor\frac{r+3}{17}\right\rfloor\right)\right).
+\end{equation}
+Take $t$ copies of $17$, $r-2t$ of $16$ and $p-r+t$ of $15$.
+\end{enumerate}
+For either list the minimum is the sorted sum in
+Lemma~\ref{lem:slots}. Its ordering condition describes all minimizers.
+\end{theorem}
+
+Thus within the second range the balanced rule fails precisely when
+$r\ge15$ and $18\le p\le15r-12$. This includes $(n,k)=(269,251)$,
+where the optimal list is
+\[
+ 17,\quad \underbrace{16,\ldots,16}_{13},\quad
+       \underbrace{15,\ldots,15}_{4}.
+\]
+We prove that no smaller order fails. Section~\ref{sec:star}
+treats $q>p-2$ by a strictly convex search and
+Section~\ref{sec:recursion} gives a recursive characterization for
+all parameters. This last characterization is algorithmic.
+
+\section{Tree reduction and the order of neighbors}
+
+\begin{lemma}\label{lem:tree}
+If $k\ge2$ in the stated range, every minimizer is a tree.
+\end{lemma}
+
+\begin{proof}
+The derivatives on the positive quadrant satisfy
+\begin{equation}\label{eq:derivatives}
+ \tfrac12<f_x=\frac{2x+y}{2f}<1,\qquad
+ f_{xx}=\frac{3y^2}{4f^3}>0,\qquad
+ f_{xy}=-\frac{3xy}{4f^3}<0.
+\end{equation}
+Taking a spanning tree preserves the original leaves and strictly
+decreases $I$ if any edge is removed. The resulting tree may have too
+many leaves. While it does, it has a vertex $u$ of degree at least
+three. Pick a leaf $v$ and a neighbor $z$ of $u$ off the $u$--$v$
+path. Replace $uz$ by $vz$.
+
+The result is a tree with one fewer leaf. The moved edge decreases
+in weight since the new degree at $v$ is two. The remaining edges
+at $u$ together lose more than one, whereas the old edge at $v$
+gains less than one by \eqref{eq:derivatives}. If the edge $uv$
+exists, first decrease the argument at $u$ and then increase the
+one at $v$. This process reaches the required number of leaves by
+strict improvements.
+\end{proof}
+
+For fixed degrees the greedy tree principle of Wang \cite{W},
+also stated in \cite[Theorem 1.2]{ZZBW}, applies since $f_{xy}<0$.
+We give the short sorting proof to keep track of equality.
+
+\begin{lemma}\label{lem:slots}
+Take any $p$ integers at least two with sum $M$ and append $k$ ones.
+Choose a root of maximum degree. Form a list of parent slots, with
+$d$ copies of the root degree $d$ and $d-1$ copies of each other
+degree $d$. Pair this list in decreasing order with the decreasing
+list of nonroot degrees. Let $C$ be the sum of $f$ over the pairs.
+Then $C$ is the minimum for this list. A tree attains it precisely
+when every child of a higher-degree parent has degree at least that
+of every child of a strictly lower-degree parent.
+\end{lemma}
+
+\begin{proof}
+A strict inversion can be improved by swapping the two child entries,
+by integration of $f_{xy}<0$ over the rectangle between them.
+Consequently all assignments without strict inversions minimize
+over arbitrary bijections, with tied entries interchangeable.
+The sorted assignment can be realized by a tree. Order the vertices
+by decreasing degree, starting with the root, and allocate their
+slots in the same order. The first $j$ internal vertices provide at
+least $j+1$ slots. Each nonroot internal vertex therefore receives an
+earlier parent, and leaves come last. This realizes the lower bound,
+so a strict inversion in a tree precludes equality even if directly
+swapping those particular edges would disconnect the tree.
+\end{proof}
+
+\section{Restricting the internal degrees}
+
+Write $\dd_a(y)=f(a,y)-f(a-1,y)$ and $\alpha=\sqrt3/2$.
+By \eqref{eq:derivatives}, $\dd_a(y)$ increases in $a$ and decreases
+in $y$.
+
+\begin{lemma}\label{lem:band}
+If the largest and smallest internal degrees $a,b$ of a minimizing
+tree satisfy $a\ge b+2$, then $b\ge15$. If $b=15$, then $a=17$.
+\end{lemma}
+
+\begin{proof}
+Pick vertices $u,v$ with degrees $a,b$. Move an edge $uz$ off the
+$u$--$v$ path to $vz$. Neither vertex becomes a leaf. Each old edge
+at $u$ loses at least $\dd_a(a)$ in the comparison, counting $vz$
+as the replacement for $uz$ since $b+1\le a-1$. Among the $b$ old
+edges at $v$, the one towards $u$ has an internal neighbor of degree
+at least $b$, even after decreasing $u$'s degree. Thus the net drop
+is at least
+\begin{equation}\label{eq:drop}
+ a\dd_a(a)-(b-1)\dd_{b+1}(1)-\dd_{b+1}(b).
+\end{equation}
+If $u,v$ are adjacent we change the arguments in that order.
+
+Since $f(j,j+1)^2=3(j+1/2)^2+1/4$ and
+$\sqrt{z^2+1/4}\le z+1/(8z)$, \eqref{eq:drop} is bounded below by
+\begin{equation}\label{eq:coarse}
+ (a-1)\alpha-(b-1)
+ -\frac{a/(a-1/2)+1/(b+1/2)}{8\sqrt3}.
+\end{equation}
+The last fraction is less than $.112$ for $a\ge4$, $b\ge2$.
+If $b\le13$, the first two terms together are at least
+$14\alpha-12>.124$, by setting $a=b+2$ and then $b=13$.
+The bound is also positive for $b=14$, $a\ge17$ and for $b=15$,
+$a\ge18$.
+
+The remaining pair to exclude is $(a,b)=(16,14)$. Choose $u$ of
+degree at most one in the forest induced by all vertices of degree
+sixteen. At least fifteen of its neighbors have degree at most
+fifteen. The improved lower bound for the drop is
+\[
+ \dd_{16}(16)+15\dd_{16}(15)-13\dd_{15}(1)-\dd_{15}(14)>.072 .
+\]
+This strict inequality follows by enclosing each $\sqrt h$ between
+$\lfloor10^6\sqrt h\rfloor/10^6$ and the next multiple of $10^{-6}$.
+The contradiction proves the lemma.
+\end{proof}
+
+For $q\le15$, an unbalanced list would have $b\le14$,
+proving the first rule in Theorem~\ref{thm:main}. For
+$15<q\le16$, the lemma confines every possible minimizer to
+$\{15,16,17\}$, including the balanced case. The length and sum
+then force the multiplicities in the second rule for some integer
+$0\le t\le\lfloor r/2\rfloor$.
+
+\section{Counting the vertices of degree seventeen}
+
+Let $C_t$ be the sorted sum for the list just found. We compute
+its first differences by counting the initial segments of the two
+sorted lists. Set $N=p-1$ and let $\eps_t$ be one for $t>0$ and zero
+for $t=0$. The number of slots or children at least a given degree is
+\[
+\begin{array}{c|cc}
+ &\text{parent slots}&\text{children}\\
+\hline
+ \ge16 & P_t=15r-14t+1 & R_t=r-t-1\\
+ \ge17 & Q_t=16t+\eps_t & S_t=t-\eps_t .
+\end{array}
+\]
+The extra slot at the root and the omission of the root as a child
+account for the corrections. Define the positive constants
+\begin{align*}
+ x&=\dd_{16}(1)-\dd_{16}(15),&
+ y&=\dd_{17}(1)-\dd_{17}(15),&
+ z&=\dd_{17}(15)-\dd_{17}(16).
+\end{align*}
+
+Starting all internal degrees at fifteen in the paired lists, while
+retaining their numbers of slots, gives
+$C_{\rm base}=Nf(15,15)+k f(15,1)$. The exact sum is
+\begin{align}
+ C_t-C_{\rm base}
+ ={}& P_t\dd_{16}(1)-x\min(P_t,N)
+       +R_t\dd_{16}(16) \nonumber\\
+ &+Q_t\dd_{17}(1)-y\min(Q_t,N)
+       -z\min(Q_t,R_t)+S_t\dd_{17}(17).
+ \label{eq:slots}
+\end{align}
+Indeed first raise $P_t$ parent slots to sixteen, of which
+$\min(P_t,N)$ have internal children. Then raise $R_t$ children to
+sixteen, all under these slots since $R_t\le P_t$. Raise $Q_t$ slots
+to seventeen, accounting for their children at levels fifteen and
+sixteen by the two minima. Finally raise $S_t$ children to seventeen,
+all under such slots.
+
+For $t\ge1$ write $h_t=17$ if $t=1$ and $16$ otherwise. Put
+\begin{align*}
+ U_t&=\min(P_{t-1},N)-\min(P_t,N),\\
+ V_t&=h_t-\min(Q_t,N)+\min(Q_{t-1},N),\\
+ W_t&=\min(Q_t,R_t)-\min(Q_{t-1},R_{t-1}).
+\end{align*}
+The first two are nonnegative integers and $W_t\le h_t$. Subtraction
+in \eqref{eq:slots} gives
+\begin{equation}\label{eq:diff}
+ C_t-C_{t-1}=
+ \begin{cases}
+ A+xU_t+yV_t-zW_t & t=1,\\
+ B+xU_t+yV_t-zW_t & t\ge2,
+ \end{cases}
+\end{equation}
+where
+\begin{align*}
+ A&=-14\dd_{16}(1)-\dd_{16}(16)+17\dd_{17}(15),\\
+ B&=A+\dd_{17}(17)-\dd_{17}(15).
+\end{align*}
+
+For clarity, the following strict enclosures suffice. They follow
+by integer square-root bounds at scale $10^9$ and are also certified
+in \texttt{thresholds.py}.
+\[
+\begin{array}{r|rrrrr}
+ &10^5x&10^5y&10^5z&10^5A&10^5B\\
+\hline
+ \text{lower}&12785&11929&900&10901&9126\\
+ \text{upper}&12786&11930&901&10902&9127
+\end{array}
+\]
+Either $U_t>0$ or $V_t>0$ forces \eqref{eq:diff} positive. Otherwise
+the sign is negative precisely for $W_1\ge13$ at the first step,
+or $W_t\ge11$ at subsequent steps. There is no equality.
+
+The conditions $U_t=V_t=0$ say $P_t\ge N$ and $Q_t\le N$.
+At $t=1$, $W_1=\min(17,r-2)$. At $t\ge2$ the inequality
+$W_t\ge11$ forces $Q_{t-1}<R_{t-1}$ because $R_t$ decreases.
+It is then equivalent to $R_t\ge Q_{t-1}+11$. Thus a strict drop
+occurs exactly under the conditions
+\[
+\begin{array}{c|ll}
+ t=1 &18\le p\le15r-12 & r\ge15,\\
+ t\ge2 &16t+2\le p\le15r-14t+2 & r\ge17t-3 .
+\end{array}
+\]
+These steps form an initial segment of the integers. Its length
+is precisely \eqref{eq:t} when $r\ge15$, and zero otherwise.
+The length cannot exceed $\lfloor r/2\rfloor$. Together with
+Lemmas~\ref{lem:tree}--\ref{lem:band}, this proves
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Few internal vertices and the first exception}\label{sec:star}
+
+If $p=1$, the star is forced. For $p\ge2$, a second rule applies
+whenever the largest degree can accommodate all other internal vertices.
+
+\begin{proposition}\label{prop:star}
+Suppose $p\ge2$ and $q>p-2$. For each $\lceil q\rceil\le a\le k$,
+take one degree $a$ and a balanced list $d_2,\ldots,d_p$ with sum
+$M-a$. The sorted sum for this list is
+\begin{equation}\label{eq:star}
+ C(a)=(a-p+1)f(a,1)
+ +\sum_{j=2}^p\bigl((d_j-1)f(d_j,1)+f(a,d_j)\bigr).
+\end{equation}
+Keep precisely the values of $a$ minimizing $C(a)$ and apply
+Lemma~\ref{lem:slots}. This gives all minimizers. The forward
+differences of $C(a)$ strictly increase.
+\end{proposition}
+
+\begin{proof}
+The largest degree satisfies $a\ge p-1$ and
+$a\le M-2(p-1)=k$. For fixed $a$, root the sorted realization
+at such a vertex. Its first $p-1$ children can be all other
+internal vertices. The value is \eqref{eq:star} for any list of
+remaining degrees. Each summand is strictly convex in $d_j\ge2$
+by \eqref{eq:derivatives}, so only balancing minimizes this sum.
+The balanced choice is feasible since its entries are at most $a$
+and at least two.
+
+To see strict discrete convexity in $a$, order the remaining degrees
+decreasingly. Increasing $a$ by one decreases the last of the largest
+remaining degrees by one. Let
+\[
+ L(a)=(a-p+1)f(a,1),\qquad
+ H(a,d)=(d-1)f(d,1)+f(a,d).
+\]
+First increase $a$ in all terms. The increment of $L$ strictly
+increases since $L''>0$. Each increment $H(a+1,d)-H(a,d)$
+increases with $a$ and decreases with $d$. At the next step
+no entry $d$ is larger than before. Finally reduce one largest
+degree $d$ at cost $H(a+1,d-1)-H(a+1,d)$. This cost increases
+as $a$ increases and as $d$ decreases, by the mixed derivative
+and convexity in $d$. Adding all changes proves the assertion.
+\end{proof}
+
+Thus the first nonnegative difference can be found by binary search,
+with both neighboring lists retained if that difference vanishes.
+A strictly decreasing sequence takes its minimum at the right endpoint.
+
+\begin{corollary}\label{cor:first}
+The smallest order admitting an unbalanced minimizing internal degree
+list with $k\ge2$ is $269$.
+\end{corollary}
+\begin{proof}
+In the range of Theorem~\ref{thm:main} unbalance requires $p\ge18$
+and $r\ge15$. Thus $n=14p+r+2\ge269$, with equality attained at
+$p=18$, $r=15$.
+
+Suppose $n<269$ and $q>16$. Then $n>15p+2$ implies $p\le17$.
+For $p\ge2$ use the realization in Proposition~\ref{prop:star}.
+If the root degree $a$ exceeds the smallest internal degree $b$ by
+at least two, the root has at least one leaf since $a\ge17\ge p$.
+Transfer such a leaf to a degree-$b$ neighbor. The edge between
+the two vertices decreases in weight since its degree sum is fixed
+and its arguments become closer. The other $p-2$ internal edges
+drop by at least $\dd_a(a-1)$ each, as their other degrees are
+at most $b+1\le a-1$.
+
+The net drop on leaf edges is
+\[
+ (a-p)\dd_a(1)-(b-1)\dd_{b+1}(1)+f(a,1)-f(b+1,1)
+ \ \ge\ (a-b-p+2)\dd_{b+1}(1).
+\]
+For $p\le4$ this is nonnegative. For $5\le p\le16$ it exceeds
+$4-p$, and $(p-2)\dd_a(a-1)>(p-2)\alpha>p-4$.
+When $p=17$, a gap at least three is also covered since
+$15\alpha>12$. For a gap of two,
+$b\le M/17\le283/17$ forces $a\le18$.
+Now $\dd_a(a-1)\ge\dd_{18}(17)>13/15$, since
+$\sqrt{3(a-1/2)^2+1/4}-\sqrt3(a-1)$ decreases in $a$.
+The transfer always gives a strict improvement.
+\end{proof}
+
+\section{All remaining degree ranges}\label{sec:recursion}
+
+For completeness we give a recurrence producing all minimizers for
+arbitrary $p,k$. Delete the leaves from a tree and call the resulting
+tree its \emph{core}. Label each core vertex by its full degree $d$.
+The labels lie in $[2,k]$, sum to $M$ and dominate the core degrees.
+Conversely every core with these properties gives a tree by filling
+the degree deficits with leaves. This adds exactly $M-2(p-1)=k$
+vertices. Introduce the weights
+\[
+ h(d)=d f(d,1),\qquad
+ g(d,u)=f(d,u)-f(d,1)-f(u,1).
+\]
+Sum $h$ over core vertices and $g$ over core edges. This gives $I$,
+since every core edge replaces two provisional leaf contributions.
+
+Let $F(j,y,u)$ denote the minimum for a branch of $j$ core vertices
+with total label $y$, rooted at label $u$ and with one slot reserved
+for its parent. Exclude the edge to that parent. Let $H(d,j,y,t)$
+denote the minimum for a forest of $t$ such branches, totaling $j$
+vertices and sum $y$, attached to a parent of label $d$. Include
+all $t$ attachment edge terms and exclude the parent vertex.
+Impossible entries are $+\infty$. The only finite empty forest
+entry for each $d$ is $H(d,0,0,0)=0$. Take all labels in $[2,k]$.
+
+\begin{theorem}\label{thm:dp}
+For $j\ge1$ and, in the second line, $t>0$, compute
+\begin{align}
+ F(j,y,u)&=h(u)+
+ \min_{0\le t\le\min(j-1,u-1)}H(u,j-1,y-u,t),\\
+ H(d,j,y,t)&=\min_{i,z,u}
+ \bigl(F(i,z,u)+g(d,u)+H(d,j-i,y-z,t-1)\bigr),
+\end{align}
+where $1\le i\le j$ and $0\le z\le y$. The minimum index is
+\begin{equation}\label{eq:answer}
+ \min_{d,\ 0\le t\le\min(p-1,d)}
+ \bigl(h(d)+H(d,p-1,M-d,t)\bigr).
+\end{equation}
+Retain every tying choice from \eqref{eq:answer} downwards, attach
+the chosen branches and fill all degree deficits with leaves.
+Forgetting roots and orders gives exactly the minimizing trees.
+\end{theorem}
+
+\begin{proof}
+Compute in increasing size, with branches before forests of the same
+size. Removing a branch root leaves at most $u-1$ children.
+Separating the first branch of a nonempty forest leaves a forest of
+strictly smaller size. These are precisely the two recurrences.
+A better subchoice with the same parameters could be substituted
+without changing the parent's degree constraint or the total sum.
+Thus every optimum follows minimizing choices. Conversely those
+choices always assemble to a feasible tree of the claimed value.
+The final root in \eqref{eq:answer} has no parent and may use all
+$d$ slots.
+\end{proof}
+
+There are $O(n^4)$ entries, each testing at most $O(n^3)$ choices.
+This bounds the number of real arithmetic and comparison operations
+before enumerating ties. No polynomial bound on the bit cost of
+comparing sums of radicals is asserted. The implementation groups
+squarefree radicands and refines integer square-root enclosures.
+Distinct squarefree radicals are linearly independent over the
+rationals \cite{Klazar}, so unequal collected expressions eventually
+separate.
+
+One can prune labels. In an unbalanced minimizer, the transfer at
+\eqref{eq:drop} loses at least
+$a\alpha-a/(8\sqrt3(a-1/2))>.866a-.09$ at the larger vertex
+and gains less than $b$ at the smaller one. Thus $b>.866a-.09$.
+For a nonconstant list one also has $a\ge\lfloor q\rfloor+1$
+and $b\le\lceil q\rceil-1$. These bounds restrict the interval
+of labels searched, always retaining the balanced choice.
+
+\section{Zero and one leaf}
+
+For $n\ge3$ and $k=0$, every degree is at least two and there are at
+least $n$ edges. The cycle uniquely minimizes. For $k=1$ one needs
+$n\ge4$ and the number of edges $m$ is at least $n$. Since
+$f(x,y)\ge\alpha(x+y)$, if $m\ge n+1$ then
+\[
+ I\ge\alpha\sum_v d_v^2\ge 4\alpha(n+1)^2/n
+ >2f(3,2)+f(3,1)+(n-3)f(2,2),
+\]
+where the last expression is attained by adding one leaf to a cycle.
+For $m=n$ exactly one vertex has degree three and every other
+nonleaf has degree two. The graph is a cycle with an attached path.
+Length at least two decreases the direct-attachment value by
+\[
+ f(3,1)+f(2,2)-f(3,2)-f(2,1)>0
+\]
+by \eqref{eq:derivatives}. Thus every such longer path gives a
+minimizer when $n\ge5$. At $n=4$ only the direct attachment is
+possible. The singleton and the two-vertex edge are forced for
+$(n,k)=(1,0)$ and $(2,2)$, respectively.
+
+\section{Verification and attribution}
+
+The finite tests are reproducible with Python's standard library.
+The script \texttt{check.py} examines all $27\,476$ connected labeled
+graphs of orders one through six by edge masks, checks $72$ unpruned
+recurrences and reconstructed trees, and compares all feasible
+internal degree partitions at $496$ parameter pairs through order
+$33$. It includes two larger examples with strict improvements over
+balanced lists. The script \texttt{thresholds.py} certifies the five
+radical enclosures, the borderline transfer and $18\,445$ first
+differences in the three-degree calculation. It compares the convex
+search with direct enumeration for $735$ parameter pairs.
+The program \texttt{solver.py} returns the exact value. The tie
+instructions in Theorem~\ref{thm:dp} describe all optimal shapes,
+whereas the implemented recurrence stores one witness.
+
+As a reproducible example,
+\texttt{python3 -B solver.py 269 251} gives
+\[
+ 56\sqrt{241}+195\sqrt{273}+4\sqrt{769}+13\sqrt{817}.
+\]
+The core is a star. Its center has degree seventeen in the original
+tree and the other internal vertices support all $251$ leaves.
+The difference from the balanced value is $A-13z$, between
+$-.0082$ and $-.0079$. The small size of this gap motivates the
+use of integer enclosures.
+
+The extremal questions, earlier ranges and fixed-list principle are
+credited below. The reduction to trees, estimates for the choice of
+degrees, exact threshold calculation and core recurrence were derived
+in this project. This is a candidate solution pending independent
+review. The tests share arithmetic and do not establish the universal
+claims by themselves.
+
+\clearpage
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 16:47 UTC (08:47 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/euler-leaves}{\texttt{problems/graph-hunt-2/euler-leaves}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{survey}
+A. Ali, I. Gutman, T. R\'eti, A. M. Albalahi and A. E. Hamza,
+\href{https://doi.org/10.47443/dml.2026.056}{Survey on extremal
+results and bounds for elliptic Sombor and Euler--Sombor indices},
+\emph{Discrete Math. Lett.} \textbf{17} (2026), 101--112.
+See Theorems 3.1.5 and 3.1.19 and Problems 3.1.1 and 3.1.5.
+\bibitem{DB}
+K. C. Das and J. Bera,
+\href{https://doi.org/10.46793/match.95-3.16625}{Resolving open
+problems on the Euler Sombor index},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{95} (2026), 901--918.
+\bibitem{KD}
+B. Khanra and S. Das,
+\href{https://doi.org/10.46793/match.94-2.525K}{Euler Sombor index
+of trees, unicyclic and chemical graphs},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{94} (2025),
+525--548. See p.~546.
+\bibitem{Klazar}
+M. Klazar,
+\href{https://kam.mff.cuni.cz/~klazar/tomek_pr.pdf}{A question on
+linear independence of square roots}, note dated 17 August 2009.
+\bibitem{SD}
+Z. Su and H. Deng,
+\href{https://doi.org/10.46793/match.95-1.17225}{On the minimum
+vertex-degree-based topological indices of trees with given pendent
+vertices}, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{95}
+(2026), 179--192.
+\bibitem{W}
+H. Wang,
+\href{https://doi.org/10.2478/s11533-014-0439-5}{Functions on
+adjacent vertex degrees of trees with given degree sequence},
+\emph{Cent. Eur. J. Math.} \textbf{12} (2014), 1656--1663.
+\bibitem{ZZBW}
+X.-M. Zhang, X.-D. Zhang, R. Bass and H. Wang,
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match78/n2/match78n2_307-322.pdf}{Extremal trees with respect to functions on adjacent vertex degrees},
+\emph{MATCH Commun. Math. Comput. Chem.} \textbf{78} (2017), 307--322.
+\end{thebibliography}
+\end{document}

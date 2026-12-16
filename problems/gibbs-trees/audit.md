@@ -1,0 +1,88 @@
+# Source and referee audit
+
+15 December 2026 · [Proof](proof.md) · [Reproduction](README.md#reproduction) · [Exact output](verification.txt)
+
+## Candidate selection
+
+| 2023–2024 problem | Decision |
+|---|---|
+| [Athanasiadis, Conjecture 7.1](https://arxiv.org/pdf/2302.00754#page=19), interlacing for uniform triangulations | Rejected on priority. A [Dalian University of Technology seminar announcement](https://math.dlut.edu.cn/info/2051/109042.htm) reports a solution of both parts by Mou and Ma. An earlier public claim is enough to disqualify it here, regardless of review status. |
+| [Xie and Xu, Conjecture 4.4](https://arxiv.org/pdf/2408.09152#page=15), ultra log-concavity for additive 2-matroids | Deferred. The two-quotient result has restricted scope. The [published online audit of that result](https://itsdavis.com/solved-conjectures/results/xie-xu-matroid-quotients/audit/) gives a counterexample to the stronger complementary-pair test considered here. |
+| [Digraph redicolouring, Problem 17](https://arxiv.org/pdf/2301.03417), complexity of directed mixing | Deferred. A Boolean encoding with fixed reference colours leaves extra components in the state graph. The decision problem concerns connectivity of the entire graph of colourings, so the proposed encoding does not establish hardness. |
+| [Makowiec, Salvi and Sun, Question 6](https://arxiv.org/html/2410.16830v1), ranks of random spanning trees | Retained the last question as a consequence to investigate alongside the agreement problem. A global empirical central limit theorem already appears in [Kabluchko, Theorem 3](https://arxiv.org/pdf/1005.3207#page=3). That result alone does not locate the mass rank for growing inverse temperature. |
+| [Kúsz, Problem 2](https://arxiv.org/pdf/2410.18269v2#page=7), agreement of weighted trees and their generating algorithms | Selected. This asks for **both** thresholds, with the same random labels throughout. One can use the same graph process to study all label scales. The principal obstacles are the indirect electrical routes left out by single-edge approximations and the ordering bias in selecting nearly equal boundary labels. |
+
+## Statement and open-status check
+
+The [arXiv record](https://arxiv.org/abs/2410.18269) first lists 23 October 2024. Both [v1](https://arxiv.org/pdf/2410.18269v1#page=7) and [v2](https://arxiv.org/pdf/2410.18269v2#page=7) contain the question. The README quotes its requested conclusion and links the complete surrounding text. In v2 the relevant references are as follows.
+
+* Definition 1.1 on page 2 uses positive weights proportional to the exponential of minus the inverse temperature times the sum of the labels. The labels are independent uniform variables. In §1.2 the two algorithms start at the same specified vertex of the complete graph and use the same labels. The order event compares first entrance **edges**, including their visited endpoints.
+* Theorem 1.4 gives disagreement below order $n^3$ and agreement for $\beta_n\gg n^3\log n$. Theorem 1.5 gives disagreement below order $n^2$ and agreement for $\beta_n\gg n^2\log n$. The comparisons in the proof use these statements only to describe the old bounds. All four directions and the limits between them are derived there.
+* Positive distinct conductances in the auxiliary Assumption 2.4 hold almost surely for $\beta_n>0$. At zero we order by labels and use non-strict conductance bounds. We do not invoke any proposition requiring distinct conductances in that case.
+
+The [subsequent Kúsz preprint](https://arxiv.org/pdf/2512.25001#page=4), revised 1 December 2026, summarizes the agreement transitions at exponent precision. Its §3 concerns local statistics. Its [page 8](https://arxiv.org/pdf/2512.25001#page=8) mentions a third version of the earlier manuscript and describes moving local results between papers. On 15 December the earlier paper's public version history listed only v1 and v2, including through the author's [publication page](https://math.bme.hu/~kusza/). The version-specific v3 abstract and PDF were unavailable. No claim is made to have checked an unlisted revision. The [2025 thesis of Makowiec, Theorem 5.5.13](https://arxiv.org/pdf/2507.07702#page=97) also retains a logarithmic gap for exact tree agreement.
+
+The mass question is the last sentence of Question 6 of [the 22 October 2024 original](https://arxiv.org/pdf/2410.16830v1#page=6) and [the 17 May 2026 revision](https://arxiv.org/pdf/2410.16830#page=6). The least crossing rank uses the conditional probabilities in that question. Averaging before sorting would define a different quantity. Theorem 2 gives asymptotics with the precision specified there. In particular (2) and (3) estimate logarithms. We do not claim a multiplicative equivalent for every growing rank or a result for the diameters asked about elsewhere in Question 6.
+
+### Searches before selection and after the proof
+
+Searches covered arXiv records and full text, MathOverflow, journal and thesis results, author listings, seminar pages, indexed GitHub and public research pages. The first queries used the titles, arXiv numbers, author names, problem numbers, WST, RSTRE, Gibbs spanning trees, agreement, temperature, critical window, rank and half mass. After deriving the proof, queries also used Prim order, consecutive spacings, active gaps, first entrance, sharp agreement probability, Kruskal contraction, conditional odds, conductance, near-minimum cost, two-level systems, Poisson subset sums, entropy and regularized Laplacian. Queries included the powers $n^2,n^3$ and the constant $1/18$. No public solution or direct implication of the two profiles or the full rank calculation surfaced. Searches cannot rule out unpublished or unindexed work.
+
+### Comparison with the closest arguments
+
+| Source | What it supplies and where the present proof needs more |
+|---|---|
+| [Kúsz v2](https://arxiv.org/pdf/2410.18269v2), Lemma 2.11, §3.1 (8), Lemma 3.2, §§3.2–3.3 | The path comparison, global spacing bound, independence of order and spacings, and conditional unused-edge distributions are precedents. A bound using every successor gap omits the fraction that can compete. Lemma 2 in the present paper determines that fraction and §6 sums the actual conditional exit errors. The unused-edge calculation alone gives no control on all trees using indirect exchanges. |
+| [Read, §II.F](https://arxiv.org/pdf/cond-mat/0504268#page=8) | Describes independent alternatives connecting the same two clusters in a low-temperature picture on lattices. We credit that mechanism. Equations (5) and (8)–(12) bound the **full** partition sum for the complete graph, including indirect alternatives and collisions at arbitrarily slow divergence of $\beta_n/n$. |
+| [Broutin and Marckert, §4](https://arxiv.org/pdf/1409.4266#page=13) and [their later Lemma 1.6 and discussion](https://arxiv.org/pdf/2307.12260#page=6) | The contiguity of Prim components and the study of conditional endpoints are established tools. Our permutation comparison moves two specific edges to the front of an unexposed continuation. This handles whether the endpoints on the far side have already been visited. |
+| [Makowiec](https://arxiv.org/pdf/2410.16836) and [Kúsz on balanced networks](https://arxiv.org/pdf/2512.25001) | Local limits and expected overlaps permit errors on a vanishing fraction of edges. A single changed edge already destroys exact equality. An order error may leave every edge intact. |
+| [Dey and Terlov, §2](https://arxiv.org/pdf/2402.07825#page=12) and [Kabluchko, Theorem 3](https://arxiv.org/pdf/1005.3207#page=3) | Fixed-temperature partition-function and global empirical central limit results provide background. The near-uniform argument is included for completeness. The claims about the low spectrum, temperatures of order $n$ or larger and the two algorithmic thresholds require estimates outside that regime. |
+
+All citations in the manuscript identify definitions, antecedents and comparisons. No quoted theorem is a premise of the proof. In particular the weighted walk law, tree determinant identity, component estimates, count of active spacings and Poisson limits are established in the text.
+
+## Hostile referee pass
+
+Four parallel AI referee passes and a separate reread checked the proof. The reviews focused on finding objections. The following are the principal failure modes examined.
+
+| Objection tested | Resolution |
+|---|---|
+| An ordered agreement might only match vertices. | The boundary current uses the exact visited endpoint of the requested edge. The backward recursion in the test gives zero credit to every wrong edge, including one reaching the correct new vertex. |
+| A fixed start might invalidate the walk’s tree law. | Condition the stationary chain on its terminal root. Reversibility of the root walk then gives the fixed-start law. The proof uses coverage in a long finite stationary trajectory and works even for the periodic two-vertex graph. |
+| A competitor could be separated by a more expensive internal edge. | A prefix component must be exhausted before leaving. An active competitor from an earlier component would have been available at entrance into the last one. The two ranks in question are consecutive, so no intervening rank permits that entrance. At zero inverse temperature conductances can be equal. The revised wording of §6.1 only uses a weak inequality there. |
+| Prim order biases the endpoints of the two candidate edges. | Permuting still-unvisited targets separately at each visited vertex preserves all comparisons so far. In a preliminary continuation only a vanishing fraction of vertices precede the large component. The two moved edges are sampled independently of that continuation, and only then promoted. The test of conditional histories below addresses this symmetry. |
+| A large number of inactive very small spacings could change the answer. | Triple exclusion is restricted to the range containing the chosen edges. Outside a single close pair at each step the aggregate exit bound is summable. The restricted version of Lemma 2 gives paths of much higher conductance below the window, without requiring a monotonicity assumption on the order event. |
+| A limit of conditioned counts could fail without convergence of means. | The conditional mean of the point count tends to $L/18$ in probability. We clarified this qualifier. The two selections actually used each have cardinality at most $n$, which also controls the tails. |
+| A small set of mergers of very large components could dominate (10). | The smaller side is charged at most once per vertex per dyadic bin. Before the cutoff use branching survival, and afterward use either the component size estimate or a subcritical exploration in its complement. This gives summable bounds uniform in $n$. The rate integral in (12) has a separate integrable large-time tail. |
+| Prefix conditioning might be confused with conditioning on the completed tree. | Equation (11) conditions only through the current merger. Section 4.1 now explicitly conditions on the final minimum tree **and its edge labels**. The latter gives independent gap intervals with edge-dependent lengths. |
+| A near-optimal tree could require several nonlocal changes. | The conditional cofactor odds include the entire indirect network. Each direct choice produces a different tree. At $\beta=n^2$ one missing bounded-gap configuration would have weight bounded away from zero, contradicting the vanishing missing mass with high probability. |
+| Rank convergence might fail at an atom or require uniform integrability of the partition sum. | An independent point beyond the finite leading list makes its normalized mass nonatomic. The sum-norm truncation argument uses bounded tests and a probability tail. The revised text spells out that inequality. |
+| The spectral prescription might count the constant mode or impose degrees after pruning. | Subtract one eigenvalue in (17) and keep $\log(nt)/n$ in the regularization. Degrees in (19) are tested before the second deletion. The text specifies which traversal blocks may be short and distinguishes the trace of a square from a squared trace. |
+| Inferring a derivative from convergence of pressures need not be valid. | The expected second derivative has a uniform bound on compact positive intervals by the trace tail estimate. This gives differentiability and permits the two-sided secant comparison. For small $\beta$ the sharper error is controlled relative to $n\beta^2$, including sequences tending to zero. |
+
+The checks also cover singleton and two-vertex graphs, ties in deterministic test examples, the endpoints of both windows, divergent and oscillating deterministic sequences by subsequences, and the distinction between conditional and averaged probabilities. The problem concerns positive integer orders tending to infinity. It requires no tree on zero vertices. All finite graph selections can use fixed tie rules. The probability-zero boundaries of continuous labels and the Poisson lists are dealt with in the proof.
+
+## Reproducible checks
+
+The [recorded output](verification.txt) comes from [verify.py](verify.py) with assertions enabled. Each check uses integers and rational numbers. No random simulation is an input. The computation supports the audit, and the limiting constants and estimates are proved analytically.
+
+### Conditional targets, traces and constants
+
+* The verifier runs through all orders of crossing edges for eight specified partitions, starting in the first part. Each history records the exact earlier crossing edges. All 91 histories across 484,920 orders have equal counts for every remaining target vertex. Conditioning on the order of the unexposed edges themselves would defeat this test.
+* For each order two through five, every nontrivial degree cap from one to $n-1$ and powers one through four, the script enumerates all graphs with equal probability. It forms the degree-pruned Laplacian and compares the average normalized trace to a separate walk expansion. That expansion retains all finite patterns, enumerates unforced internal edges and sums external degree choices by binomial coefficients. This tests the finite combinatorics behind (19) in the unit-weight case. All 40 comparisons agree.
+* Exact fractions check the integration constants from Lemma 2 and the Taylor coefficient in (2). Alternating partial sums bracket the cold integral independently of the arctangent series calculation of $\pi^2/12$. The latter uses $\pi/4=4\arctan(1/5)-\arctan(1/239)$, verified by the tangent addition formula in the script. The angle is positive and below $4/5<\pi/2$, fixing its branch.
+
+### Tree weights and direct exchanges
+
+[exchanges.py](exchanges.py) uses every strict edge order through four vertices and eight deterministic orders at each of five through seven vertices. It tests three exponent scales per order. Four additional superincreasing instances remove all cost ties. Weights are powers of two, with a common rescaling to integers. A common conductance factor cancels from every probability.
+
+All labelled trees in each tested environment are enumerated by Prüfer words. To see coverage, remove the smallest leaf repeatedly until two vertices remain and record the neighbor at each removal. Each vertex occurs in the remaining word exactly its current degree minus one times, because only the final incident edge leaves no record of it as a neighbor. Thus the least vertex of remaining degree one is precisely the next leaf to decode. Conversely any word gives such a choice at each step and a final pair, building a tree by adding leaves in reverse. The singleton is handled separately.
+
+The program compares total weight by enumeration and a cofactor, then compares every conditional retention probability against the direct and indirect conductances after contraction. It checks the bottleneck paths, every simultaneous direct selection and bounds on the missing fractions. It finds the first half-mass rank by two independent counts, checking monotonicity in the three temperature settings. The printed table covers 2,256 tests with 472,092 tree evaluations and 25,410 direct choices. These are evaluations across environments, not counts of distinct trees. The four tie-free tests are additional.
+
+### Ordered walk
+
+[discovery.py](discovery.py) compares the product of forward currents with a backward recursion using the walk probabilities directly. It eliminates internal states by summing their self-loop series. It also reconstructs Prim order recursively from the hierarchy of mergers. It enters one child, exhausts it, crosses the merging edge and exhausts the other child. This follows from the component property in §5.2.
+
+Across 751 edge orders the script checks one dense control per order and 3,956 cases with a single isolated close adjacent pair. In each isolated case the competing edge has half the preceding conductance. All other ratios are $2^{-20}$. For the 1,189 active cases the predicted success is $2/3$, and otherwise it is one, up to the explicit error $nM(n+1)2^{-20}$. For a noncompeting step the bound follows by summing all wrong exits. At a competing step the two endpoint voltages differ by at most $n2^{-20}/w_f$ along a simple path in the component. Combining the second edge's half weight with the remaining exit bound gives at most $M(n+1)2^{-20}$ per step. The tests verify the individual and product bounds.
+
+**Scope.** The proof and checks passed internal review. They have not been formally verified or reviewed by a human expert. Priority is subject to the version and search limitations above.

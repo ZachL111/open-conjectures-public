@@ -1,0 +1,395 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Factorial ratios on the Boolean lattice},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Boolean factorial ratios}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Factorial ratios on the Boolean lattice\\[3pt]and regular set families\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+Chen and Wang asked if a factorial ratio over the nonempty
+subsets of an $n$-element set is integral. They reported
+computations through $n=6$. We prove integrality for every
+$n$ and polynomiality of the $q$-analogue. Both Boolean statements
+have been checked in Lean.
+The proof works for regular families closed under taking subsets
+that contain every set of size at most three. We allow decreasing
+multiplicities. A uniquely largest vertex degree of at least two obstructs
+integrality in every simple set family with at least two vertices.
+We also give a sufficient condition for matrices of general
+nonnegative integer coefficients.
+\end{abstract}
+
+\section{The Boolean ratio and a generalization}
+
+Write $[j]=1+q+\cdots+q^{j-1}$ and $[j]!=\prod_{i=1}^j[i]$,
+with $[0]!=1$. Let $I=\{1,\ldots,n\}$, $n\ge1$, and
+$x(S)=\sum_{i\in S}x_i$. Chen and Wang \cite[\S6.1, p.~11]{CW}
+asked whether the value at $q=1$ of
+\[
+                 \frac{\prod_{i\in I}[2^{n-1}a_i]!}
+                      {\prod_{\varnothing\ne S\subseteq I}[a(S)]!}
+\]
+is integral for every nonnegative integer vector $a$.
+They also asked for sufficient conditions in a more general
+problem, their equation (9). Here are answers to the Boolean
+question and a class of the more general cases.
+
+Give each nonempty subset $S$ an integer multiplicity
+$c_S\ge0$. Its vertices have degrees
+$d_i=\sum_{S\ni i}c_S$, counted with multiplicity.
+
+\begin{theorem}\label{ratio}
+Suppose all $d_i$ equal $M$, and
+\begin{itemize}
+\item $c_T\ge c_S$ for every $\varnothing\ne T\subseteq S$,
+\item $c_S\ge1$ whenever $1\le |S|\le3$.
+\end{itemize}
+For every nonnegative integer vector $a$ we have
+\[
+            \frac{\prod_{i\in I}[M a_i]!}
+                 {\prod_{\varnothing\ne S\subseteq I}[a(S)]!^{c_S}}
+                 \in\mathbb Z[q].
+\]
+In particular the corresponding ordinary factorial ratio is an
+integer.
+\end{theorem}
+
+Taking $c_S=1$ for every nonempty $S$ gives the Boolean ratio.
+More generally take all sets of sizes 1 through $r$, with
+$3\le r\le n$, and any common multiplicity at each size,
+positive and nonincreasing with size. The theorem also allows
+a regular selection of larger faces. For example, to all sets
+of size one through three one can add just the blocks of a
+partition of the vertex set into groups of four.
+
+The Boolean case is formally verified in Lean~4. The extension
+to regular families is proved analytically below. The signs
+of the coefficients are a separate question.
+
+\subsection{Reduction to floors}
+We prove
+\[
+ \sum_i\lfloor Mx_i\rfloor\ \ge\
+ \sum_{\varnothing\ne S\subseteq I}c_S\lfloor x(S)\rfloor
+                    \qquad(x\in\mathbb R^n).
+ \tag{1}
+\]
+This uses the floor approach of \cite[pp.~10--12]{CW}.
+Indeed the exponent of the cyclotomic polynomial of order
+$d\ge2$ in $[j]!$ is $\lfloor j/d\rfloor$, by factoring
+$1-q^i$ for $1\le i\le j$ and canceling $1-q$. Applying (1)
+to $x_i=a_i/d$ therefore gives Theorem~\ref{ratio}.
+Balance makes (1) invariant under translating each coordinate
+by an integer.
+
+\section{Localizing a possible failure}
+
+For real $t$ put $\{t\}=t-\lfloor t\rfloor$ and
+$\|t\|=\operatorname{dist}(t,\mathbb Z)$. Suppose (1) fails.
+The difference of its sides is an integer. Balance therefore gives
+\[
+ F:=\sum_{\varnothing\ne S\subseteq I} c_S\{x(S)\}
+        \le\sum_i\{M x_i\}-1<n-1.
+ \tag{2}
+\]
+For a fixed $i$ pair every copy of a set $S$ containing $i$ with
+a different copy of $S\setminus\{i\}$. The multiplicity condition
+allows these disjoint pairs, supplying as many empty sets as
+necessary at zero cost. In each pair the difference of the
+fractional parts is congruent to $x_i$ modulo one. Their sum
+is at least the absolute difference, hence at least $\|x_i\|$.
+Thus $M\|x_i\|\le F$.
+
+Translate each $x_i$ into $[-1/2,1/2)$, leaving (1) and $F$
+unchanged. We have
+\[
+                 M|x_i|<n-1\qquad (i\in I).
+ \tag{3}
+\]
+At $n=1$ the contradiction is already complete.
+
+\begin{lemma}\label{positive}
+Under (2), the sum of the strictly positive translated
+coordinates is less than one.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the set of positive indices, $s=|P|$. Suppose
+$x(P)\ge1$, and choose $i\in P$ with $x_i\ge1/s$.
+Every positive coordinate is less than $1/2$, so no fractional
+part wraps around on the singletons and pairs within $P$.
+One copy of each of these sets contributes $s x(P)\ge s$
+to $F$.
+
+For each $j\notin P$, take the pair $\{j\},\{j,i\}$
+and the $s-1$ pairs
+\[
+               \{j,k\},\ \{j,k,i\}\qquad (k\in P\setminus\{i\}).
+\]
+They use only singletons, pairs and triples. They are disjoint
+as collections of sets for different $j$ because $j$ is their
+only index outside $P$. Each pair contributes at least
+$\|x_i\|=x_i$. Thus each outside index contributes at least
+$s x_i\ge1$ in addition to the first $s$. We obtain
+$F\ge n$, contradicting (2).
+\end{proof}
+
+\section{Counting negative sums}
+
+By Lemma~\ref{positive} every subset has sum less than one.
+Let $T$ count the subsets with negative sum, with multiplicities.
+The right side of (1) is at most $-T$.
+If every coordinate is nonnegative we have a contradiction.
+Otherwise put
+\[
+ A=\{i:x_i<0\},\qquad m=|A|\ge1,\quad p=n-m,\quad
+ H=\max_{i\in A}\lceil-Mx_i\rceil .
+\]
+By (3), $1\le H\le n-1$. Each negative coordinate contributes
+at least $-H$ to the left side of (1). It suffices to prove
+\[
+                 T+\sum_{j\notin A}\lfloor Mx_j\rfloor\ge mH.
+ \tag{4}
+\]
+All singletons, pairs and triples within $A$ have negative sum.
+Choose $i_*\in A$ with $-Mx_{i_*}>H-1$.
+For each $j\notin A$, either $\lfloor Mx_j\rfloor\ge H-1$
+or $Mx_j<H-1$. In the latter case the pair $\{j,i_*\}$ and
+the $m-1$ triples obtained by adjoining one more element of $A$
+all have negative sum. These sets are distinct for different
+$j$, and each occurs at least once. The left side of (4)
+is therefore at least
+\[
+              m+\binom m2+\binom m3+p\min(H-1,m).
+ \tag{5}
+\]
+We use the identity
+\[
+           m+\binom m2+\binom m3=m(m-1)+1+\binom{m-1}3
+\]
+with vanishing binomial coefficients when the lower index
+exceeds the upper. If the minimum in (5) is $m$, the claim follows
+from $H\le m+p-1$. If the minimum is $H-1$ and $p\ge m$,
+use $m+p(H-1)\ge mH$. Finally, if $p<m$ then
+\[
+  mH-p(H-1)=(m-p)H+p\le m(m-1)+p(2-p)\le m(m-1)+1 .
+\]
+This proves (4) in every case, contradicting the assumed failure
+of (1) and proving Theorem~\ref{ratio}.
+\hfill$\square$
+
+\section{An obstruction to unequal degrees}
+
+For simple families, meaning $c_S\in\{0,1\}$, a vertex of
+strictly greatest degree gives an obstruction even without the
+subset conditions.
+
+\begin{proposition}\label{obstruct}
+Let $n\ge2$ and $d_1>\max_{i>1}d_i$ in a simple family.
+If $d_1\ge2$, the ratio
+\[
+      \frac{\prod_i(d_i a_i)!}{\prod_S a(S)!^{c_S}}
+\]
+is nonintegral for infinitely many positive integer vectors $a$.
+\end{proposition}
+
+\begin{proof}
+Choose $0<z<1$ with $d_1 z>1$ and $d_i z<1$ for every $i>1$.
+The strict inequalities hold on a nonempty open interval.
+At $x=(-z,z,\ldots,z)$ the sum of the vertex floors
+$\sum_i\lfloor d_i x_i\rfloor$ is at most $-2$. On the subset
+side only $\{1\}$ can have negative sum, contributing at worst
+$-1$. Translating $x_1$ by one preserves the difference.
+
+For every sufficiently large prime $p$ the interval contains
+a point $z=h/p$, $0<h<p$. Take $a=(p-h,h,\ldots,h)$.
+All factorial arguments are less than $p^2$ once $p>\max(n,d_1)$,
+so the exponent of $p$ in the ratio is exactly the negative
+floor difference just found. The vectors are distinct as
+$a_1+a_2=p$.
+\end{proof}
+
+For example, on five vertices take all sets of size one through
+three and the four sets of size four containing vertex one.
+The degrees are $15,14,14,14,14$. With $p=29$, $h=2$ and
+$a=(27,2,2,2,2)$ the exponent of 29 is $-1$. Thus dropping
+regularity can fail even when the remaining hypotheses of
+Theorem~\ref{ratio} hold.
+
+\section{A test for general coefficient matrices}
+
+For equation (9) of \cite{CW}, take a matrix $A=(a_{ij})$
+of nonnegative integers with nonzero rows and columns.
+Write $d_j=\sum_i a_{ij}$ and $A_i x=\sum_j a_{ij}x_j$.
+The proposed polynomial here is
+\[
+               Q_A(b)=\frac{\prod_j[d_j b_j]!}
+                                {\prod_i[A_i b]!}
+\]
+at a nonnegative integer vector $b$.
+Let $R$ consist of the rows other than coordinate unit vectors.
+For $i\in R$ put
+\[
+ w_i=\sum_j\frac{a_{ij}}{d_j},\qquad
+ D_i=\operatorname{lcm}_{j:a_{ij}>0}
+           \frac{d_j}{\gcd(d_j,a_{ij})},\qquad
+ \eta_i=1-w_i+\frac1{D_i}.
+\]
+
+\begin{proposition}\label{capacity}
+Suppose $\eta_i>0$ for every $i\in R$ and
+\[
+                \sum_{i\in R}\frac{a_{ij}}{\eta_i}\le d_j
+                        \qquad\text{for each }j .
+ \tag{6}
+\]
+Then $Q_A(b)$ belongs to $\mathbb Z[q]$ for every $b$.
+\end{proposition}
+
+\begin{proof}
+Again it suffices to compare floors. By translation reduce to
+$0\le x_j<1$, and put $r_j=\lfloor d_jx_j\rfloor$.
+The omitted unit rows have zero floor. For $i\in R$ put
+$B_i=\sum_j a_{ij}r_j/d_j$ and $t_i=\lfloor A_i x\rfloor$.
+The inequality $t_i<B_i+w_i$ is strict since every row is
+nonzero. Both sides are multiples of $1/D_i$, so
+\[
+                B_i\ge t_i-w_i+1/D_i=t_i-1+\eta_i .
+\]
+We have $0<\eta_i\le1$ since $D_i w_i$ is a positive integer.
+Thus $B_i\ge\eta_i t_i$ for $t_i\ge1$, and this also holds
+for $t_i=0$. Summing $t_i\le B_i/\eta_i$ and applying (6)
+gives $\sum_i t_i\le\sum_j r_j$, as required.
+\end{proof}
+
+For instance, take any regular multigraph without loops of degree
+$r\ge1$. Take one row for each edge, with ones at its endpoints,
+and one unit row per vertex. Here $d_j=r+1$, $\eta_i=r/(r+1)$
+on edges, and (6) holds with equality. Thus the polynomiality
+conclusion includes the ratio
+\[
+       \frac{\prod_j[(r+1)b_j]!}
+         {\prod_j[b_j]!\prod_{uv\in E}[b_u+b_v]!}.
+\]
+For three vertices and the triangle this is the ratio in
+\cite[Conjecture 6.3]{CW}, whose polynomiality was already
+known there. For the complete graph on $n\ge3$ vertices
+the total-excess criterion of \cite[Remark 6.5]{CW} would
+require $\binom n2<n$, which fails. Condition (6) uses the
+incidences within each column.
+
+For unequal column sums, consider three copies of the row
+$(1,0)$, five copies of $(0,1)$ and one row $(2,1)$.
+Then $d_1=5$, $d_2=6$, $D_i=30$ and $\eta_i=7/15$ for the
+nonunit row. Both inequalities (6) hold.
+
+\subsection{A finite characterization}
+
+There is also an exact finite test for the general question.
+For every integer vector $r$ with $0\le r_j<d_j$ check
+\[
+ \sum_i\left(\left\lceil\sum_j
+               \frac{a_{ij}(r_j+1)}{d_j}\right\rceil-1\right)
+ \ \le\ \sum_j r_j.
+ \tag{7}
+\]
+These inequalities are equivalent both to polynomiality for
+every $b$ and to integrality at one for every $b$.
+
+Indeed each box $r_j\le d_jx_j<r_j+1$ has constant vertex
+floors. The simultaneous maximum of the other floors is the
+left side of (7), attained on an open box just below the upper
+corner since every row has positive sum. Thus (7) suffices
+by the cyclotomic argument. Conversely if a test fails then
+for every sufficiently large prime $p$ the open box contains
+a point $b/p$ with $b$ an integer vector. All factorial arguments
+are below $p^2$ once $p$ exceeds every row and column sum.
+Hence $Q_A(b)$ at one has negative $p$-adic valuation.
+This proves necessity as well.
+
+\section{Checks and provenance}
+
+The accompanying Lean 4.33.1 project checks both the ordinary and
+polynomial Boolean divisibilities. Its theorems
+\texttt{CWBoolean.chen\_wang} and \texttt{CWBoolean.chen\_wang\_q}
+use the nonempty subsets of \texttt{Fin n} with $n>0$. They use
+integer remainders and count all nonempty subsets of the negative
+indices. The final steps use Legendre's formula and a cyclotomic
+product identity from Mathlib. The broader results are outside
+the scope of the formalization.
+
+For separate finite tests run
+\texttt{python3 -B check.py} with assertions enabled. For
+$1\le n\le5$ the program applies (7) to every Boolean input
+box up to permutation. It also checks (5) against $mH$ through
+$n=150$, verifies the obstruction at 29 and compares (6)
+with the exact test on small matrices.
+
+Chen and Wang \cite{CW} give the questions, floor method and
+the uniform-column estimate using the total excess of row sizes.
+The new contributions of this paper are the Boolean proof by pairing
+subsets and counting negative sums, the extension to regular set
+families via the positive-coordinate lemma and subsets of size at
+most three, the maximum-degree obstruction, and the matrix tests.
+Literature searches on December 15, 2026 for the Boolean factorial
+ratio, subset sums of fractional parts, regular set families, and
+factorial divisibility did not locate an earlier solution of the
+Boolean question.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} verifies Chen--Wang's Boolean factorial-ratio divisibility and its $q$-analogue, accompanied by exact Python finite tests (\texttt{check.py}); the extensions to regular set families and matrix obstructions rely on the written proof and finite checks.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:33 UTC (12:33 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/chen-wang-boolean}{\texttt{problems/chen-wang-boolean}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{CW} X.~Chen and J.~Wang,
+\href{https://www-users.cse.umn.edu/~reiner/REU/ChenWang2012.pdf}{The
+super Catalan numbers $S(m,m+s)$ for $s\le3$ and some integer
+factorial ratios}, University of Minnesota summer REU report
+(2012), \S6, pp.~10--12.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,570 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.95in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp word probabilities with one more state than letters},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{One more state than letters}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\B}{81/256}
+\newcommand{\cc}{\kappa}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp word probabilities\\[3pt]with one more state than letters\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+\begin{abstract}
+A classical clock with $d$ states emits a word over a finite
+alphabet. Suppose the word uses $d-1$ distinct letters and
+needs more than $d$ states for certain production. We give a
+candidate proof that its probability is at most $81/256$ for
+every $d\ge3$ and characterize all attaining words.
+A subword estimate removes states assigned to outside letters
+without weakening any upper bound above $1-1/\sqrt2$.
+The remaining argument uses overlapping occurrences of
+incompatible suffixes. Besides an earlier three-state result,
+the proof needs finite certificate checks for just three
+ternary words on four states.
+\end{abstract}
+
+\section{Statement}
+
+At every step a clock in state $i$ emits a letter $a$ and
+goes to state $j$ with probability $(T_a)_{ij}$. The matrices
+are fixed and nonnegative with stochastic sum. On an arbitrary
+finite alphabet, write $T_w$ for the product of the letter
+matrices in order and $\norm{T_w}$ for its maximum row sum.
+This is the best probability of $w$ over initial distributions.
+Let $M_d(w)$ be the maximum over all clocks with $d$ states.
+It exists by compactness. Unused letters can always be merged
+into one of the occurring letters.
+
+Let $K(w)$ count the letters used, and $D(w)$ denote the
+fewest states needed for $w$ with certainty. As in
+\cite[Sec.~3]{VB}, this is the least $h+p$ such that $w$
+begins an infinite output with a stem of length $h$ followed by
+a period of length $p\ge1$. Under certainty we can select any
+supported start and one positive transition per state, since
+the resulting finite path still has positive probability.
+
+\begin{theorem}\label{main}
+Let $d\ge3$, $K(w)=d-1$ and $D(w)>d$. Then
+\[
+                         M_d(w)\le \frac{81}{256}.
+\]
+Equality holds exactly for words
+\[
+                   P\,a^3 b\,S\,a^j,\qquad 0\le j\le2,
+\]
+where $a\ne b$, $P,S$ use only letters outside $\{a,b\}$,
+and each such outside letter has at most one distinct immediate
+successor in the whole word.
+\end{theorem}
+
+For instance, take $a^3b$ followed by $d-3$ pairwise distinct
+new letters. This has complexity $d+1$, since a final letter
+that has not appeared earlier requires a new state. The value
+is the three-state one-way probability from \cite{BVW,VB}.
+
+The binary comparison problem and proposed uniform bound
+$1/e$ come from \cite[Conjecture~1 and Observation~3]{VB}.
+The above theorem concerns the uniform problem with a prescribed
+number of distinct output letters. The case $K(w)=d$ has sharp
+value $8/27$ in the companion paper \cite{Many}. Theorem~\ref{main}
+continues that calculation one step further.
+
+\section{Removing states assigned to outside letters}
+
+Two finite strings are incompatible if they differ before
+either runs out. We use the following observation from
+\cite{Uni}. The suffixes of $w$ starting at its first $D(w)$
+positions are pairwise incompatible. Indeed if the suffix
+at $j$ agrees through its end with the one at $i<j$, then a
+stem of length $i-1$ followed by the repeating block from
+$i$ to $j-1$ suffices, using $j-1$ states. Also every occurring
+letter appears among the first $D(w)$ letters.
+
+\begin{lemma}\label{remove}
+Let $v$ be a contiguous subword of $w$. Select $s$ distinct
+letters of $w$ that do not occur in $v$. Put $r=d-s\ge1$
+and suppose $D(v)>r$. Then
+\[
+            M_d(w)\le\max\{\cc,M_r(v)\},
+                     \qquad \cc=1-\frac1{\sqrt2}.
+\]
+If $M_d(w)=M_r(v)>\cc$ and $s>0$, every maximizing clock
+has a distinct state for each selected letter that emits that
+letter with probability one.
+\end{lemma}
+
+\begin{proof}
+The case $s=0$ follows from submultiplicativity. Otherwise fix a
+clock. Assign each selected letter to a state at which its one-step
+emission probability is largest. Multiplying these $s$ maxima and
+$\norm{T_v}$ gives an upper bound, by splitting off a single
+occurrence of each outside letter. If two letters are assigned to
+the same state their maxima sum to at most one, so the bound
+is at most $1/4<\cc$.
+
+Call the $s$ assigned states reserved and the other $r$ states
+retained. At reserved state $i$ write $u_i$ for the probability
+of emitting something other than its assigned letter. Label
+them so that $u_1\ge\cdots\ge u_s$. Form a new clock by
+conditioning each reserved row on avoiding its assigned
+letter, choosing any stochastic row if $u_i=0$. Leave the retained
+rows unchanged. Starting at a state realizing $\norm{T_v}$ in
+the original clock, run this new clock for $|v|$ steps.
+To recover the original probability of $v$, weight a successful
+path by $\prod_i u_i^{N_i}$, with $N_i$ the number of emissions
+from reserved state $i$. This follows directly from multiplication
+of the transition probabilities, even at zero weights.
+
+Let $A$ be the unweighted probability of producing $v$ on this
+new clock without using any reserved state for an emission.
+Let $B_i$ be the analogous probability with exactly the one
+reserved state $i$ used, possibly repeatedly. The destination
+after the final step is unrestricted. We have $A\le M_r(v)$.
+Indeed redirect all transitions into removed states to retained
+states, preserving their emitted letters. This keeps the
+contribution $A$. If the start is removed, $A=0$.
+
+\subsection*{A constraint on one additional state}
+
+Put $H=A+B_i$. We claim
+\begin{equation}\label{extra}
+                      H\le\max\{2A,1-\sqrt2 A\}.
+\end{equation}
+Only $H>2A$ needs consideration. When $H\le1/2$, we have
+$A<1/4$ and the claim follows. For $H>1/2$, keep the $r$
+retained states and state $i$ and redirect transitions to removed
+states as before. This $(r+1)$-state clock gives $v$ probability
+at least $H$ at the given start. Each of the first $r+1$ suffixes
+has maximum probability at least $H$ by submultiplicativity.
+Their maximizing states must be distinct since the suffixes are
+incompatible.
+
+One of these suffixes, starting at position $t$, thus has
+its maximum at $i$. Each retained state gives this suffix
+probability at most $1-H$, since that state gives a different
+incompatible suffix probability at least $H$. Let $z$ be the
+probability in the redirected clock of matching the prefix before
+$t$ and being at a retained state just before emitting at $t$.
+The paths counted by $A$ still occur, with the last destination
+possibly changed. Therefore
+\[
+       A\le z(1-H),\qquad H\le z(1-H)+(1-z)=1-zH .
+\]
+It follows that $AH\le(1-H)^2$. Since $H>2A$, this implies
+$1-H\ge\sqrt2 A$, proving \eqref{extra}.
+
+\subsection*{Combining the losses}
+
+Write $x=u_1$, $y=u_2$, $z=u_3$, filling missing entries and
+their $B_i$ by zero. Set $b=\max\{z,xy\}$. Every successful
+path outside the classes counted by $A,B_1,B_2$ incurs a factor
+at most $b$, since it uses a later reserved state or both of the
+first two. Thus
+\begin{equation}\label{combined}
+ \norm{T_w}\le(1-x)(1-y)(1-z)
+ \bigl[A+xB_1+yB_2+b(1-A-B_1-B_2)\bigr].
+\end{equation}
+By \eqref{extra}, $B_1,B_2$ are at most
+$\max\{A,1-(1+\sqrt2)A\}$. Their coefficients in the bracket
+are nonnegative, so we can replace both by this upper bound.
+
+For $A\ge\cc$ this replaces each by $A$. Since $1-3A\le A$,
+the bracket is at most $A(1+x+y+b)$. If $b=z$ then
+\[
+          (1-x)(1-y)(1-z)(1+x+y+z)\le1
+\]
+by $1+x+y+z\le(1+x)(1+y)(1+z)$. If $b=xy$ then
+$1+x+y+b=(1+x)(1+y)$, with the same conclusion.
+Both bounds are strict for $x>0$.
+
+On $0\le A\le\cc$, the right side of \eqref{combined} after
+replacement is affine in $A$. At $\cc$ it is at most $\cc$
+by the preceding argument. At zero the bracket becomes
+$x+y-b\le1-(1-x)(1-y)$, giving at most $1/4$ after
+multiplication. This proves the estimate. Equality above $\cc$
+requires $x=0$, which proves the last assertion.
+\end{proof}
+
+\section{Short subwords and incompatible suffixes}
+
+Fix $d\ge3$, $K(w)=d-1$, $D=D(w)>d$. It suffices to
+consider a clock giving $w$ probability at least $\B$.
+
+\begin{lemma}\label{small}
+A binary subword of complexity at least four forces
+$\norm{T_w}\le\B$. At equality that subword has the form
+$a^3 b a^j$, $a\ne b$, $0\le j\le2$. The three ternary
+subwords below force strict inequality.
+\[
+                         aabbc,\qquad ababc,\qquad abbabbc.
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{remove} with all outside letters.
+For a binary subword there remain three states. The bound and
+equality description are Theorem~1 of \cite{Small}. For one of
+the three ternary subwords there remain four states, and the
+complexity is the full length because the last letter is new.
+The strict four-state estimates are proved by the certificate
+in Section~\ref{checks}. In both cases $\cc<8/27<\B$.
+\end{proof}
+
+We next prove that $w$ contains $a^3 b$ for some $a\ne b$.
+Suppose otherwise. Write $w=w_1\cdots w_L$. For each position
+$t$ choose one state $i_t$ giving its entire suffix maximum
+probability
+\[
+     f_t=\norm{T_{w_t\cdots w_L}},\qquad f_{L+1}=1.
+\]
+Then $0<f_1\le\cdots\le f_{L+1}$. For any interval $[t,h]$,
+\begin{equation}\label{ratio}
+ \frac{f_t}{f_{h+1}}\le
+       \PP_{i_t}(w_t\cdots w_h).
+\end{equation}
+Indeed the remaining suffix has probability at most $f_{h+1}$
+from any later state. Products of these ratios on disjoint
+intervals bound $f_1$ from above, since the omitted single-step
+ratios are at most one.
+
+If two disjoint intervals begin at the same chosen state,
+their words cannot be incompatible. Otherwise their probabilities
+from that state sum to at most one, giving $f_1\le1/4$.
+In particular the sets of chosen states for different letters
+are disjoint. Since there are $d-1$ letters and $d$ states,
+at most one letter can have two chosen states. Call that
+letter special when it exists.
+
+More generally Lemma~\ref{remove} has the following useful
+variant, for any $d$ and $w$. For a block $v$ choose $s$ distinct
+states among the $i_t$ for positions carrying letters absent
+from $v$, allowing the selected positions to carry the same
+letter. If $r=d-s\ge1$ and $D(v)>r$, then
+$f_1\le\max\{\cc,M_r(v)\}$. Indeed the block interval and the
+$s$ single positions are disjoint, so \eqref{ratio} gives the
+product bound at the start of the proof of Lemma~\ref{remove}
+with the emission probabilities at these particular states.
+The rest of that proof is unchanged.
+
+\begin{lemma}\label{adjacent}
+If positions $t<u$ have incompatible suffixes and $i_t=i_u$,
+then $u=t+1$ and the three letters starting at $t$ are $aab$
+for some $a\ne b$.
+\end{lemma}
+\begin{proof}
+Put $p=u-t$ and let $h$ be the number of initial letters in
+agreement. We must have $h\ge p$, since otherwise the two
+intervals of length $h+1$ would be disjoint and incompatible.
+Immediately before position $u+h$ the word therefore contains
+two copies of a block $V$ of length $p$, followed at $u+h$
+by a letter $c$ different from the first letter of $V$.
+
+For $p\ge2$, compare the two copies starting at offset $j$
+for each $1\le j<p$, using offset zero for the first letter.
+They disagree after $p-j$ common letters, where the earlier
+one reaches the next copy and the later reaches $c$.
+Since $p-j+1\le p$, their chosen states must be distinct.
+Thus every position of $V$ except possibly the first carries
+the same special letter $a$. Writing $b$ for the first letter,
+the subword is
+\[
+                        b a^{p-1} b a^{p-1} c,\qquad b\ne c.
+\]
+If $b=a$ or $p\ge4$, this contains a forbidden triple followed
+by a different letter. If $b\ne a$ and $c=a$, its complexity
+is $p+2$. The final run $a^p$ starting at position $p+2$ has
+no earlier occurrence, so that position cannot be past the
+first full stem and period. The run can continue forever.
+This contradicts Lemma~\ref{small}, since the subword does not
+begin with three equal letters. For three distinct letters and
+$p=2,3$ the ternary estimates of that lemma apply.
+
+Hence $p=1$. The $h+1$ consecutive equal letters are followed
+by a different one. By our supposition $h=1$, as required.
+\end{proof}
+
+\section{An overlapping pair and the remaining states}
+
+If no letter is special, every repeated letter in the first
+$D$ positions occurs exactly twice there, in adjacent positions
+by Lemma~\ref{adjacent}. Since $D-K(w)\ge2$, we have two such
+pairs. A pair at $t,t+1$ with the same chosen state $i$ is
+followed by a different letter, say the block is $aab$. Then
+\[
+ \frac{f_t+f_{t+1}}{f_{t+3}}
+          \le\PP_i(aab)+\PP_i(ab)\le1.
+\]
+Thus $f_t/f_{t+3}\le1/2$. Disjoint three-letter blocks would
+give $f_1\le1/4$. If they overlap we have $aabbc$ with $c\ne b$.
+When $c=a$ the binary subword $aabba$ has complexity four
+because its last two letters have no earlier occurrence.
+Otherwise the ternary estimate applies. Both alternatives
+contradict Lemma~\ref{small} and our supposition.
+
+There must therefore be one special letter and every state
+is chosen at least once. Select a pair of positions in the first
+$D$ with the same chosen state, as follows.
+\begin{itemize}
+\item If a nonspecial letter repeats there, use its pair.
+\item Otherwise the special letter occurs at least three times
+there. Two occurrences have the same chosen state. The other
+state for that letter occurs there too, since three positions
+with the same state would contradict Lemma~\ref{adjacent}.
+\end{itemize}
+Again the positions are $t,t+1$ and the subword is $aab$.
+Write $i=i_t=i_{t+1}$ and $j=i_{t+2}$. In particular $i\ne j$.
+
+Let $p$ be the probability of emitting $a$ at $i$ and
+$x=(T_a)_{ii}$. Put $U=w_{t+3}\cdots w_L$ and for any state
+$\ell$ write
+\[
+ y_\ell=\PP_\ell(bU)/f_{t+3},\qquad
+ g_\ell=\PP_\ell(abU)/f_{t+3}.
+\]
+Thus $g=T_a y$ and $y_j=\max_\ell y_\ell$.
+Expanding first at $i$ and then again at $i$ on a self-loop,
+choose $\ell\ne i$ maximizing $xy_\ell+g_\ell$. We have
+\begin{equation}\label{local}
+ \frac{f_t}{f_{t+3}}\le x^2(1-p)+(p-x)(xy_\ell+g_\ell).
+\end{equation}
+Indeed $y_i\le1-p$ and the weights on non-self transitions
+emitting $a$ sum to $p-x$. Write $z=\PP_\ell(a)$. We have
+$y_\ell\le1-z$, $g_\ell\le zy_j$, and
+$g_\ell\le\PP_\ell(ab)$. Each upper bound below is affine in
+$p$ for $x\le p\le1$. At $p=x$ we get at most
+$x^2(1-x)\le4/27$, even before any extra factors. We give the
+other endpoint explicitly in each case.
+
+\paragraph{Case $\ell=j$.}
+Here $xy_\ell+g_\ell\le(1-z)(x+z)$. At $p=1$ the bound is
+$(1-x)(1-z)(x+z)\le8/27$ since the three factors sum to two.
+
+\paragraph{Case $\ell\ne j$ chosen for a letter different from $a$.}
+This occurrence is outside the three positions. Its single-step
+ratio in \eqref{ratio} is at most $1-z$, so the bound in
+\eqref{local} can be multiplied by $1-z$ to bound $f_1$.
+Use $xy_\ell+g_\ell\le x(1-z)+z$. At $p=1$ the result is
+\[
+                   (1-z)(1-x)\bigl(x(1-z)+z\bigr)\le1/4 .
+\]
+
+\paragraph{Case $\ell\ne j$ chosen for $a$.}
+Now $a$ is special. By the selection of the pair there is
+a position $h\le D$ with $i_h=\ell$, $w_h=a$. It has a next
+letter, since its suffix is incompatible with the one at $t+1$.
+It cannot be at $t-1$, which would give $a^3b$.
+So $[h,h+1]$ is disjoint from $[t,t+2]$.
+Its second letter cannot be $b$. Otherwise the incompatible
+suffixes at $h+1$ and $t+2$ start with the nonspecial letter
+$b$ and have the same chosen state at distance at least two,
+contrary to Lemma~\ref{adjacent}. Hence
+\[
+ \frac{f_h}{f_{h+2}}\le\PP_\ell(aw_{h+1})
+                \le z-\PP_\ell(ab)\le z-g_\ell .
+\]
+Multiply \eqref{local} by this additional bound.
+At $p=1$ we obtain
+\[
+             (1-x)\bigl(x(1-z)+g_\ell\bigr)(z-g_\ell)
+                     \le1/4,
+\]
+since the last two factors are nonnegative and sum to at most one.
+
+Thus in every case $f_1\le8/27$, a contradiction. This proves
+that $a^3b$ occurs. By Lemma~\ref{small} it also proves the
+upper bound in Theorem~\ref{main}.
+
+\section{Equality}
+
+Suppose equality holds, and fix an occurrence of $a^3b$. By
+Lemma~\ref{remove} and the binary bound, the $d-3$ other letters
+each have a state emitting them with certainty. The probability
+of $a^3b$ is maximal on the three retained states. In fact a
+successful path cannot visit an outside state during any of
+the four emissions. Redirect any transitions out of the three
+states back into them, preserving emitted letters. The resulting
+three-state clock has probability at least $\B$ for $a^3b$,
+and therefore exactly $\B$. Extra letters on these three states
+can be combined with $b$.
+
+By the one-tick equality case of \cite[Lemma~2]{Small},
+up to relabeling the start is state one and the $a$-matrix is
+\[
+       Q=\begin{pmatrix}
+       1/4&3/4&0\\
+       0&1/4&3/4\\
+       0&0&1/4
+       \end{pmatrix}.
+\]
+There is no transition emitting $a$ from these states to an
+outside state in the original clock. Indeed, varying the
+destination of any such redirected transition would change
+the diagonal entry of its row in $Q$, although all three diagonal
+entries must always be $1/4$. With the $a$-matrix fixed, the
+probability $3/4$ left in row three must all emit $b$, since
+state three is reached with positive probability after three
+$a$'s. The destination of that emission remains free.
+
+The prefix before $a^3b$ is certain and leads to state one
+with certainty, by the same equality case. A $b$ is never
+certain. An earlier $a$ would enter the three-state part and
+could not subsequently leave it with certainty, or end with
+certainty at state one. Hence the prefix uses only outside
+letters. The suffix after $b$ must likewise be certain. Once
+it emits $a$ it can use only $a$'s, at most two, since every
+retained state has a positive probability of emitting $b$
+within three steps. Each outside letter is emitted at its
+own state only. Therefore all its nonfinal occurrences must
+have the same successor, including an occurrence immediately
+before the chosen $a^3b$.
+
+Conversely use $Q$ on three states. Each outside letter has
+a state that emits it deterministically and leads to the state
+of its prescribed successor, using state one for $a$.
+On emitting $b$ go to the state of the first letter of $S$
+if present and otherwise to state one. Unspecified destinations
+are arbitrary. Start at the state of the first letter.
+Exactly one self-loop during the initial three $a$'s of
+$a^3b$ gives probability $\B$. All remaining prescribed
+letters are then certain. This proves Theorem~\ref{main}.
+\hfill$\square$
+
+\section{The three certificates}\label{checks}
+
+Use the model and verification algorithm of \cite{Many} at
+$d=4$ on $00112$, $01012$ and $0110112$. An alphabet with
+additional unused letters can be reduced to these three letters
+by merging them. The program \texttt{check.sh} in this folder
+runs the generator and the separate integer checker of the
+companion paper with this explicit list of words.
+
+For clarity, take each state's three emission probabilities
+and, separately for each state and letter, the four probabilities
+of the conditional destination. When the letter has probability
+zero take any conditional law. Order states by nonincreasing
+probability of emitting zero. This covers all models.
+Each certificate is a binary tree, splitting a coordinate
+interval into two closed halves at an interior point on the grid
+of denominator $2^{24}$. Propagate the ordering and the
+probability sum constraints. For instance an interval at
+coordinate $j$ in a stochastic row with bounds $[l_i,h_i]$
+can be intersected with
+$[1-\sum_{i\ne j} h_i,1-\sum_{i\ne j}l_i]$.
+No feasible model is lost.
+
+At a leaf start with suffix bounds all one and work backwards.
+Sort the current bounds $v_1\ge\cdots\ge v_4$, permuting the
+conditional destination intervals in each row accordingly.
+The expected bound under any such row is at most
+\[
+ v_4+\sum_{i=1}^3(v_i-v_{i+1})
+       \min\left\{\sum_{j\le i}h_j,1-\sum_{j>i}l_j\right\}
+\]
+by summation by parts. Round up on the same grid. Multiply by
+the upper emission probability of the required letter and
+round up again. Updating every state simultaneously gives
+valid bounds by induction. Each upper bound is compared by
+integer cross multiplication at the specified initial state.
+The checker processes the full tree for each of the four
+initial states, with independent checks for incomplete or extra
+data. Every comparison was strict.
+\[
+\begin{array}{lrr}
+\text{Word}&\text{Terminal boxes}&\text{Maximum depth}\\\hline
+00112&21\,049&58\\
+01012&634\,110&82\\
+0110112&4\,897&49
+\end{array}
+\]
+The 64-bit arithmetic has room for the intermediate products,
+each using at most two factors of $2^{24}$ before rescaling.
+The floating-point choice of the split coordinate has no role
+in verification.
+
+For supplementary checks, \texttt{overlap.py} enumerates
+words through length nine up to renaming. It tests the case split
+on 25,242 eligible words by enumerating possible assignments
+of chosen states where needed. It also builds 115 clocks from
+the equality construction and recomputes their probabilities
+with exact fractions. The proof uses no cutoff on word length.
+
+\section*{Provenance}
+
+The comparison problem and one-way example are from
+\cite{VB,BVW}. This paper uses three earlier drafts in the same
+project. The three-state theorem and its equality case are
+from \cite{Small}. The idea of comparing rows on overlapping
+two-letter words, the finite-alphabet equality construction
+and both certificate programs come from \cite{Many}. The
+incompatibility of the first $D$ suffixes and a simpler
+state-reservation inequality for unifilar clocks appear in
+\cite{Uni}. We use the unrestricted model throughout. The
+proposed contributions here are the removal estimate for
+several letters, the overlap reduction for chosen suffix
+maxima, the classification at $K=d-1$ and its three short
+certificates. All proofs require independent review.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 21:06 UTC (13:06 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/one-spare}{\texttt{problems/graph-hunt-2/one-spare}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{VB} L.~B.~Vieira and C.~Budroni,
+\href{https://arxiv.org/abs/2104.02467v2}{Temporal correlations
+in the simplest measurement sequences}, \emph{Quantum}
+\textbf{6} (2022), 623, Secs.~3--4.
+\bibitem{BVW} C.~Budroni, G.~Vitagliano and M.~P.~Woods,
+\href{https://arxiv.org/abs/2005.04241v2}{Ticking-clock performance
+enhanced by nonclassical temporal correlations},
+\emph{Phys. Rev. Research} \textbf{3} (2021), 033051.
+\bibitem{Small} Z.~J.~Lewis, Sharp word bounds for three and
+four classical states, December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/small-state-words}{\texttt{problems/graph-hunt-2/small-state-words}}.
+\bibitem{Many} Z.~J.~Lewis, Word bounds for finite alphabets,
+December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/multiletter-words}{\texttt{problems/graph-hunt-2/multiletter-words}}.
+\bibitem{Uni} Z.~J.~Lewis, Word probabilities for unifilar clocks,
+December 2026, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/unifilar-words}{\texttt{problems/graph-hunt-2/unifilar-words}}.
+\end{thebibliography}
+\end{document}

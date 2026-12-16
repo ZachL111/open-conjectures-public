@@ -1,0 +1,640 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Maximal transition sums for finite reversible chains},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Maximal transition sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Maximal transition sums for finite\\[3pt] reversible chains\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+For a finite reversible chain started at $x$, we sum the largest
+transition probability to each state, allowing a different time for
+each target. Write $p=\pi(x)$. With at most $r$ observation times
+the sharp universal upper bound in continuous time is
+$1+(r-1)(1-p^{1/(r-1)})$ for $r\ge2$, provided there are at least $r$
+states. The same holds at even discrete times. At arbitrary integer
+times, for $p\le1/2$ and even $r\ge4$, the sharp bound is
+$2+(r-2)(1-(2p)^{2/(r-2)})$. In particular we obtain the supremum
+without a time budget on every even number of states. A localized
+inequality for posterior probabilities accounts for the two parities.
+Nested averaging kernels give sharpness.
+\end{abstract}
+
+\section{The bounds}
+Let $P_t$ denote the transitions of an irreducible finite reversible
+chain with stationary law $\pi$, in discrete or continuous time.
+Write $n$ for the number of states and $p=\pi(x)$ for the mass of
+a fixed initial state $x$. For a nonempty finite set $T$ of observation
+times, put
+\[
+ M_T(x)=\sum_y\max_{t\in T} P_t(x,y),\qquad
+ M(x)=\sum_y\sup_{t\ge0} P_t(x,y).
+\]
+Include time zero among the allowed times. The quantity $M(x)$ is
+the supremum of $M_T(x)$ over $|T|\le n$, since we can approximate
+the supremum for each target separately. For an integer $k\ge0$
+and $v\ge1$ put
+\[
+ F_0(v)=1,\qquad F_k(v)=1+k(1-v^{-1/k})\quad (k>0).
+\]
+
+\begin{theorem}\label{th:main}
+Fix $2\le r\le n$ and $0<p<1$. The following assertions concern
+$M_T(x)$ with at most $r$ observation times. Sharpness means a
+supremum over such $T$ and all reversible chains with the given
+$n$ and $p$, allowing the other stationary masses to vary.
+\begin{enumerate}
+\item In continuous time and for even observation times in discrete
+time, the sharp bound is $F_{r-1}(1/p)$.
+\item At unrestricted integer times, if $p\ge1/2$ the sharp bound
+is $1/p$. If $p<1/2$, there is an upper bound
+\[
+ B_r(p)=
+ \begin{cases}
+ 2,& r=2,\\
+ 2+(r-2)\bigl(1-(2p)^{2/(r-2)}\bigr),&r>2 .
+ \end{cases}
+\]
+It is sharp for every even $r$. For odd $r\ge3$ and $p<1/2$,
+the supremum is strictly smaller than $B_r(p)$.
+\end{enumerate}
+\end{theorem}
+
+A single observation gives one. In particular at arbitrary integer
+times we obtain
+\[
+ M(x)\le
+ \begin{cases}
+ 2+2\log(1/(2p)),&p\le1/2,\\
+ 1/p,&p\ge1/2 .
+ \end{cases}
+ \tag{1}
+\]
+Throughout, logarithms are natural. The estimate for $p\le1/2$ in
+(1) is a sharp supremum over all finite orders at given $p$, by
+letting even $r$ tend to infinity. The corresponding sharp estimate
+in continuous time is $1+\log(1/p)$.
+
+Norris, Peres and Zhai \cite[Proposition 1.5]{NPZ} bounded the
+discrete sum by $2e\max\{1,\log(1/p)\}$ via Starr's inequality \cite{Starr}.
+We use the classical reverse-martingale representation of even
+powers \cite{Rota}, in the form of \cite[\S9.1]{NPZ}, and the sharp bounded-martingale maximal
+inequality of Hill and Kertz \cite[Corollary 3.4]{HK}. Merely
+applying that inequality to the two parities separately would
+charge the full stationary mass twice. We derive a version restricted
+to selected targets, including targets observed after one extra
+transition. It is the resulting division of mass, together with
+the sharpness constructions, that is at issue here.
+
+The class in Theorem~\ref{th:main} includes weighted chains and
+chains with self-transitions. For simple regular graphs, a companion preprint \cite{G} gives a lower bound exceeding the cycle constant
+asked about in \cite[Remark 2.3]{NPZ}. The sharp leading constant
+for simple regular graphs is not determined here. This manuscript is
+a candidate proof awaiting independent review.
+
+\section{A localized martingale inequality}
+
+Work on a finite probability space. All uses below involve only
+finitely many observations. Let $C$ be an event of probability
+$p>0$, let $\F_0\subseteq\cdots\subseteq\F_k$ be a filtration and
+put $Z_i=\PP(C\mid\F_i)$. Write $\EE_C$ for expectation given $C$.
+We first retain an extra term in the bound of Hill and Kertz.
+
+\begin{lemma}\label{lem:records}
+If $H_i=\max_{0\le j\le i} Z_j$ and $m=\EE_C H_k$, then
+\[
+ \frac{\EE H_k}{p}\le F_k(m/p).
+\]
+\end{lemma}
+\begin{proof}
+Here $p\le \EE_C Z_0=\EE Z_0^2/p\le m\le1$. For $k=0$
+the result is immediate. For $k\ge1$, use
+\[
+ H_i-H_{i-1}=Z_i(1-H_{i-1}/H_i)
+\]
+with the parenthesis set equal to zero when $H_i=0$. Indeed the
+right side is zero unless there is a new record. The parenthesis
+is $\F_i$-measurable, so in expectation we may replace $Z_i$ by
+$\ind_C$. On $C$ we have $H_i\ge Z_0>0$ almost surely. The
+arithmetic--geometric mean inequality therefore gives
+\[
+ \frac{\EE H_k}{p}
+ =1+\EE_C\sum_{i=1}^k(1-H_{i-1}/H_i)
+ \le1+k\bigl(1-\EE_C (Z_0/H_k)^{1/k}\bigr).
+\]
+By convexity of $u\log u$,
+$\EE_C\log Z_0=\EE[Z_0\log Z_0]/p\ge\log p$, with $0\log0=0$.
+Also $\EE_C\log H_k\le\log m$. Applying Jensen's inequality to the
+exponential now bounds the subtracted expectation below by
+$(p/m)^{1/k}$.
+\end{proof}
+
+For $a\ge1$ define the increasing function
+\[
+ h_a(v)=
+ \begin{cases}
+ v,&0\le v\le1,\\
+ F_{a-1}(v),&v\ge1.
+ \end{cases}
+\]
+Here and below increasing allows equality. The function $h_a$ is
+concave and has slopes between zero and one. Indeed on $v>1$ the
+derivative is $v^{-1-1/(a-1)}$ for $a>1$ and zero for $a=1$.
+
+\begin{lemma}\label{lem:localized}
+Suppose $E$ is an event conditionally independent of $\F_k$
+given $C$, in the sense that
+$\PP(E\cap A\mid C)=\PP(E\mid C)\PP(A\mid C)$ for every
+$A\in\F_k$. Then
+\[
+ \frac1p\,\EE\bigl[\ind_E \max_{0\le i\le k} Z_i\bigr]
+       \le h_{k+1}\bigl(\PP(E)/p\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Put $v=\PP(E)/p$ and $b=\PP(E^c\mid C)$. When $v\le1$ the
+bound is immediate, so assume $v\ge1$. Condition the whole
+experiment on $D=E\cup C$, of probability $p(v+b)$. In the new
+law $C$ has probability $1/(v+b)$. Its posterior at time $i$ is
+\[
+ Z'_i=\frac{Z_i}{\PP(D\mid\F_i)}\ge Z_i
+ \quad\text{on }D.
+\]
+Choose it to be zero on the null cells of that law. Put
+$H'=\max_i Z'_i$ and $m=\EE_C H'$. The part of $D$ outside $E$
+contributes exactly $pbm$ to $\EE[\ind_D H']$, by the stipulated
+conditional independence. Lemma~\ref{lem:records} in the new law
+gives
+\[
+ \frac{\EE[\ind_E\max_i Z_i]}p
+ \le \frac{\EE[\ind_D H']}p-bm
+ \le F_k((v+b)m)-bm
+ \le F_k(v).
+\]
+The last step uses $(v+b)m\le v+bm$, monotonicity and the slope
+bound. The argument of $F_k$ lies in its domain because
+$m\ge1/(v+b)$.
+\end{proof}
+
+The conditioning is useful even when $E$ contains just part of $C$, up to null sets. In the application to odd times, $b$ is the
+probability of missing the selected targets after one step from $x$.
+Replacing $m$ by one in Lemma~\ref{lem:records} before subtracting
+the contribution of $D\setminus E$ would lose the last comparison.
+
+\section{Reversible transitions}
+
+Consider a stationary trajectory and let $C=\{X_0=x\}$. At any
+finite list of nonnegative times $s$ take $\F(s)$ generated by the
+observations in that list at and after $s$. In decreasing order of
+$s$ these form an increasing filtration. The Markov property and
+reversibility give
+\[
+ Z(s)=\PP(C\mid\F(s))=P_s(X_s,x).
+\]
+For discrete time introduce, given $X_0$, a draw $Y$ from
+$P_1(X_0,\cdot)$ independent of all later observations. In
+continuous time we will only need the mark $X_0$ itself.
+By stationarity and reversibility,
+\begin{align*}
+ \EE[\ind_{\{X_0=y\}}Z(s)]
+  &=\pi(y)P_{2s}(y,x)=pP_{2s}(x,y),\\
+ \EE[\ind_{\{Y=y\}}Z(s)]
+  &=\sum_z\pi(z)P_1(z,y)P_{2s}(z,x)=pP_{2s+1}(x,y).
+\end{align*}
+The second identity is only used for discrete time. The marks
+$X_0$ and $Y$ each have law $\pi$, and on $C$ each is independent
+of the filtration.
+
+For a target set $A$ and a list of $a$ times of one parity, take
+$s$ equal to half the time in the even case, and half the time
+minus one half in the odd case. Use the corresponding mark $W$.
+Each summand below is at most the expectation of the maximum
+inside the marked event. Lemma~\ref{lem:localized} therefore gives
+\[
+ \sum_{y\in A}\max_{t\text{ in list}}P_t(x,y)
+ \le\frac1p\EE\left[\ind_{\{W\in A\}}\max_s Z(s)\right]
+ \le h_a(\pi(A)/p).
+ \tag{2}
+\]
+For continuous times use $s=t/2$ and $W=X_0$, with no restriction
+on the list. Taking $A$ to be the entire space proves the first
+upper bound in Theorem~\ref{th:main}, since $h_a$ increases in $a$.
+This monotonicity also follows by concavity of $u\mapsto1-e^{-u}$
+and its value zero at the origin.
+
+\subsection{Dividing the observation times}
+Reversibility gives $P_t(x,y)\le\pi(y)/p$ directly. This proves
+the bound when $p\ge1/2$. Assume $R=1/p>2$. Enlarge the set of
+times to size $r$ if necessary. For $r=2$ the bound follows
+by summing both distributions. Suppose $r>2$.
+
+If all times have the same parity, (2) gives
+\[
+ F_{r-1}(R)=r-(r-1)R^{-1/(r-1)}
+       < r-(r-2)(2/R)^{2/(r-2)}=B_r(p).
+\]
+Indeed $(r-1)2^{-1/(r-1)}\ge r-1-\log 2>r-2$, and the ratio
+of the subtracted terms increases with $R$.
+
+Otherwise let $a,b$ denote the positive numbers of even and odd
+observation times. Assign each target to a parity realizing its
+maximum. If $v,w$ are the stationary masses of the resulting
+sets divided by $p$, (2) gives
+\[
+ M_T(x)\le h_a(v)+h_b(w),\qquad v+w=R .
+ \tag{3}
+\]
+In bounding the right side we can assume $v,w\ge1$. If one is
+smaller, increase it to one at the expense of the other, using
+the slope bound on the latter.
+
+Write $i=a-1$, $j=b-1$ and $K=i+j=r-2$. For $i,j>0$ the
+weighted arithmetic--geometric mean inequality gives
+\[
+ i v^{-1/i}+j w^{-1/j}
+ \ge K(vw)^{-1/K}\ge K(2/R)^{2/K}.
+\]
+Subtract from $r$ to obtain the desired bound. When $i=0$, the
+left side is interpreted as $K w^{-1/K}$, which is at least
+$K(vw)^{-1/K}$ since $v\ge1$. The case $j=0$ is symmetric.
+Equality requires $v=w=R/2>1$, which rules out either zero
+weight and then forces $i=j$. For odd $r$ this is impossible.
+The right side of (3) has a maximum on the compact segment
+$v+w=R$, $v,w\ge0$, for each of the finitely many splits.
+Hence the gap for odd $r$ holds for the supremum as well.
+
+\section{Sharpness by nested averaging}
+We use a finite version of hierarchical averaging, familiar from
+hierarchical Laplacians \cite{BK}. The block masses here are chosen
+to make the record ratios equal. The transition kernels below are
+written explicitly so that sharpness does not depend on a spectral
+approximation theorem.
+
+\begin{lemma}\label{lem:construct}
+Let $B_0=\{x\}\subsetneq B_1\subsetneq\cdots\subsetneq B_k=S$
+be a chain of subsets of a finite set, $k\ge1$, with any strictly
+positive probability distribution $\nu$ on $S$. Write
+$u_j=\nu(B_j)$. There are reversible irreducible kernels with
+stationary law $\nu$ and lists of $k+1$ even times for which the
+maximal sum has lower limit at least
+\[
+     1+\sum_{j=1}^k (1-u_{j-1}/u_j).
+     \tag{4}
+\]
+One may also use the next odd times, or continuous time for a
+reversible generator.
+\end{lemma}
+\begin{proof}
+Let $K_j$ replace points of $B_j$ by a draw from $\nu$ conditioned
+on $B_j$ and fix points outside $B_j$. Then $K_0=I$, each $K_j$
+is reversible, and $K_iK_j=K_{\max(i,j)}$. For instance, a draw
+from the larger block already has the desired law inside the smaller
+one, so resampling there preserves its law.
+
+For $0<\delta<1$ let $J$ have values $0,\ldots,k$ and tails
+$\PP(J\ge j)=\delta^j$ for $0\le j\le k$. Set $P=\EE K_J$.
+The positive weight on $K_k$ makes $P$ irreducible. Its $t$-th
+power for an integer $t$ is the mixture determined by the largest
+of $t$ independent copies of $J$, with the empty maximum defined
+as zero. Take $t_0=0$ and, for $1\le j\le k$, take an even integer
+$t_j$ within two of $\delta^{-j-1/2}$. The chance that the maximum
+is below $j$ is at most $\exp(-t_j\delta^j)$, and the chance it
+exceeds $j$ is at most $t_j\delta^{j+1}$. Both tend to zero as
+$\delta\downarrow0$. Thus
+\[
+ P^{t_j}\longrightarrow K_j,\qquad P^{t_j+1}\longrightarrow K_j
+       \quad(0\le j\le k),
+\]
+where $P\to I$ handles $j=0$. The continuous-time version uses
+generator $P-I$, so the number of draws is Poisson of mean $t_j$
+and the same two bounds apply. Now use time zero for $x$ (time
+one in the odd list) and the $j$-th time for $B_j\setminus B_{j-1}$.
+The limiting contribution of this difference is
+$(u_j-u_{j-1})/u_j$, proving (4).
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+For the first assertion take $k=r-1$ and $u_j=p^{1-j/k}$.
+Each successive block adds at least one point. Any extra points
+can share a positive mass increment. Each of the $k$ noninitial
+terms in (4) is $1-p^{1/k}$.
+
+For discrete time with $p\ge1/2$, choose any stationary
+distribution with the indicated mass at $x$. From every other
+point go to $x$ with probability one. From $x$ go to $y\ne x$
+with probability $\pi(y)/p$ and hold with the remaining
+probability. This defines a reversible chain and times zero and
+one give $1/p$. If $p<1/2$ and $r=2$, let $x$ always move to a
+draw from $\pi$ conditioned off $x$. From each other state
+return to $x$ with probability $p/(1-p)$ and otherwise hold.
+This gives two.
+
+Finally suppose $p<1/2$ and $r=2s$ with $s\ge2$. On $s$ states
+use Lemma~\ref{lem:construct} with $k=s-1$, initial mass $2p$
+and $u_j=(2p)^{1-j/k}$. Form a chain on two copies of these
+states, applying $P$ and changing the copy at each step. Its
+stationary law is $\nu/2$ on each copy, it is reversible, and
+positivity of $P$ ensures irreducibility. From $(x,0)$ the even
+and odd lists reach disjoint copies. Using both lists gives lower
+limit $2F_{s-1}(1/(2p))=B_r(p)$.
+
+If $n>r$, split any state other than the initial one into enough
+copies to reach order $n$, dividing its mass into positive parts.
+Divide every incoming transition to this state in the same
+proportions and use identical outgoing laws for its copies,
+including the same rule for transitions back to this group.
+Detailed balance follows by multiplying the original edge flows
+by the corresponding proportions at each endpoint. Irreducibility
+persists. Projection recovers the old chain, so the maximal
+sum can only increase. This proves sharpness at the specified order.
+\end{proof}
+
+\section{Prescribing all stationary masses}
+There is a rigidity statement behind the geometric choice in (4).
+We give criteria for the supremum to stay the same when every
+stationary mass is prescribed. The supremum still allows the
+transition rule and observation times to vary.
+
+\begin{theorem}\label{th:rigid}
+Fix the positive law $\pi$ on $S$ and the starting state $x$.
+\begin{enumerate}
+\item In continuous time or at even integer times, the sharp
+value in Theorem~\ref{th:main} remains the supremum if and only if
+there are nested subsets
+\[
+ \{x\}=B_0\subsetneq\cdots\subsetneq B_k=S,\qquad
+ \pi(B_j)=p^{1-j/k},\qquad k=r-1 .
+\]
+\item For arbitrary integer times let $r=2s\ge4$, $k=s-1$
+and $p<1/2$. Then $B_r(p)$ remains the supremum if and only if
+there are two disjoint chains of sets
+\[
+ B^e_0\subsetneq\cdots\subsetneq B^e_k,\qquad
+ B^o_0\subsetneq\cdots\subsetneq B^o_k,\qquad B^e_0=\{x\},
+\]
+with $\pi(B^e_j)=\pi(B^o_j)=(2p)^{1-j/k}/2$. Disjointness means
+$B^e_k\cap B^o_k=\varnothing$. In particular these two final
+sets partition the space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from Lemma~\ref{lem:construct}. In part 2,
+split each of the $2s$ states in the construction into the required
+layer of the corresponding chain of sets, with its prescribed masses.
+The initial state stays a singleton.
+
+For necessity, take a sequence approaching the bound. Enlarge the
+lists to exactly $r$ times. For each target choose one observation
+where its maximum occurs. Pass to a subsequence with fixed parities
+and fixed assignments to the ordered observations within each parity.
+In part 2, strictness in the proof of (3) requires $s$ times of each
+parity and stationary mass $1/2$ for each target set. Indeed, after
+any transfer up to mass ratio one the pair of ratios cannot be equal
+to $R/2,R/2$ if either was initially below one.
+
+Consider a single list, and write $E$ for its mark event, $C$ for
+$\{X_0=x\}$ and $v=\PP(E)/p>1$. The list has length $k+1$.
+In part 1 we take $E$ to be the whole space. The joint laws of
+$X_0$, the mark and the ordered observations $X_{s_i}$ have a
+subsequential limit on a fixed finite space. In that limit the
+conditional independence given $C$ is preserved. Conditional
+probabilities on cells of positive limiting probability converge,
+and cells of zero limiting probability contribute nothing to bounded
+expectations. Thus the marked sum reaches equality in the
+localized inequality in the limiting experiment. Here the filtration
+at index $i$ is generated by the first $i+1$ observations, in order
+of decreasing $s_i$. We do not require the limit to be a trajectory
+of any one irreducible chain.
+
+Use the notation of Lemma~\ref{lem:localized}. Since $F_k$ has
+slope strictly smaller than one on $(1,\infty)$ and $m>0$, the
+last comparison in that proof is strict if $b>0$. Therefore $C$
+is contained in $E$ up to a null set, and $m=1$ by strict
+monotonicity. Work henceforth under the law conditioned on $E$.
+Its initial probability of $C$ is $p'=1/v$. In the proof of
+Lemma~\ref{lem:records}, equality in the convexity step forces
+$Z'_0=p'$ almost surely. On $C$, the final maximum is one, and
+equality in the arithmetic--geometric mean step makes all successive
+ratios of running maxima equal. With $\rho=(p')^{1/k}$ we get
+\[
+ Z'_i=\rho^{k-i}\quad\text{on }C,\qquad 0\le i\le k ,
+\]
+since every later observation there is a strict record.
+On the event $L_i=\{Z'_i>0\}$ the same value holds almost surely.
+Indeed an $\F_i$-measurable exception with positive posterior would
+intersect $C$ with positive probability.
+
+The events $L_i$ decrease with $i$, because zero posterior is
+absorbing. Their conditional probabilities given $E$ are
+$p'/\rho^{k-i}=\rho^i$, and $L_k=C$ up to a null set. Thus the
+unique time of the posterior maximum is the last surviving index.
+Equality in the marked sum forces each mark to be assigned to
+this very index, since the selected $Z_i$ is bounded by $Z'_i$
+and hence by the maximum. The marks assigned to indices
+$k-j,\ldots,k$ therefore have total mass
+\[
+             \PP(E)\rho^{k-j}=\PP(E)(p')^{1-j/k}.
+\]
+The last index corresponds to $C$, hence to the singleton $x$
+when the mark is $X_0$. This gives exactly the required chains.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+For uniform $\pi$, part 1 of Theorem~\ref{th:rigid} holds exactly
+when $n$ is a perfect $(r-1)$-st power of an integer. In part 2
+the condition is that $n/2$ is a perfect $(s-1)$-st power of an
+integer.
+\end{corollary}
+\begin{proof}
+The first enlarged set must have cardinality $n^{1/(r-1)}$ or
+$(n/2)^{1/(s-1)}$, respectively. Conversely, if this quantity is
+an integer, choose successive sets of cardinalities given by its
+powers, using separate halves in part 2.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+No single irreducible chain has the supremum from
+Theorem~\ref{th:main} as its own supremum over observation times
+under either of the following hypotheses.
+\begin{enumerate}
+ \item continuous or even times with $r\ge3$,
+ \item arbitrary integer times with even $r\ge4$ and $p<1/2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+First consider part 2. The limiting proof of Theorem~\ref{th:rigid}
+gives $\PP(Y\in B^o_0\mid X_0=x)=1$ and $\pi(B^o_0)=p$.
+For a fixed chain this joint law does not change along the sequence.
+By stationarity, $Y\in B^o_0$ thus implies $X_0=x$ almost surely.
+Reversibility makes a return from every point of $B^o_0$ to $x$
+certain in one step. This closes the set $\{x\}\cup B^o_0$ of
+mass $2p<1$, a contradiction.
+
+For part 1, a discrete chain with period two always remains in
+the starting class at even times. This class has mass $1/2$, so
+applying (2) to it gives a strictly smaller bound. In the remaining
+cases transitions converge to $\pi$ at large times and the chain
+sampled at any fixed positive allowed time is irreducible.
+For clarity, in discrete time an irreducible reversible chain has
+return walks of length two. Outside period two there is also an odd
+closed walk. By joining walks and inserting backtracks, every
+sufficiently large power is strictly positive. In continuous time
+a positive-time kernel is strictly positive by the positive chance
+to follow any fixed finite path. A positive stochastic matrix
+contracts the oscillation of functions by a fixed factor less than
+one, by removing the common minimum in each column. This gives
+the asserted convergence by stationarity.
+
+Now an intermediate index $0<i<k$ in the limiting experiment has
+posterior on $C$ strictly between $p$ and one. Its half-time $s_i$
+therefore cannot tend to infinity or to zero, by convergence or
+continuity at zero. Pass to a subsequence with limit $u\in(0,\infty)$,
+eventually constant in the discrete case. The event $L_i$ in the
+proof of Theorem~\ref{th:rigid} equals $\{X_0\in B_{k-i}\}$ and
+is also determined by $X_u$, since its posterior is $P_u(X_u,x)$.
+This last assertion follows by taking the limit of the single-time
+formula for $Z(s_i)$ on the positive limiting cells.
+Stationarity and reversibility then imply
+\[
+ \ind_{\{X_0\in B_{k-i}\}}=\ind_{\{X_{2u}\in B_{k-i}\}}
+       \quad\text{almost surely}.
+\]
+Indeed the pairs $(X_0,X_u)$ and $(X_{2u},X_u)$ have the same law.
+This contradicts irreducibility of $P_{2u}$, since the set has mass
+strictly between zero and one.
+\end{proof}
+
+\section{Uniform asymptotics and open cases}
+
+For uniform mass on $n$ points, take one new point at a time in
+(4). The resulting lower bound is $H_n=\sum_{j=1}^n 1/j$.
+The upper bound is $1+\log n$. Thus the best leading constant
+in continuous time and at even times is one. On $2m$ points
+the two-copy construction gives $2H_m$ with uniform masses.
+For $2m+1$ points, first use the even construction on $2m$
+points and leave the last point fixed. Mix this kernel with a
+positive weight $\varepsilon$ of the uniform averaging kernel
+on all $2m+1$ points. This preserves symmetry and gives
+irreducibility. Letting $\varepsilon$ tend to zero for any fixed
+finite list of times recovers the lower bound as a supremum.
+Together with (1), the best leading constant in discrete time
+for uniform reversible chains is two.
+
+For example, consider $r=6$ integer observations and uniform
+stationary mass on eight states. The required block sizes on each
+side are $1,2,4$. Thus the supremum is
+\[
+ 2+4\bigl(1-(2/8)^{1/2}\bigr)=4 .
+\]
+By Proposition~\ref{prop:fixed} the supremum cannot be attained
+by one chain. With ten states and six observations, the corresponding
+upper bound $2+4(1-1/\sqrt5)$ is sharp if only $p=1/10$ is fixed.
+It is strictly too large for the uniform law, since five is not
+a square.
+
+The exact value at unrestricted integer times for odd $r>2$
+and $p<1/2$ remains open here, as does the general sharp value
+at a prescribed stationary law failing the partition criterion.
+The uniform examples use transition weights with widely
+separated scales. They do not settle the analogous extremal
+question for simple regular graphs.
+
+\clearpage
+\section*{Checks and status}
+The proofs are analytic. Three scripts use Python standard-library
+arithmetic. The script \texttt{posterior.py} checks the martingale
+bounds in 19,440 experiments with 450,000 choices of mark
+restriction. The script \texttt{chains.py} checks 1,196 symmetric
+edge-weight matrices of orders two to four, all starting points
+and every nonempty subset of times zero through six. It compares
+the inequalities by clearing denominators and raising nonnegative
+sides to integer powers. The script \texttt{construction.py} compares
+the largest-index mixtures with direct powers of nine lifted kernels.
+These checks are illustrative and do not establish the general results.
+
+The original steps proposed here are the marked restriction via
+the conditional final maximum, the resulting two-parity bound and
+the matching mass criteria for fixed stationary laws. The
+unrestricted bounded-martingale formula itself is due to Hill and
+Kertz. Searches through December 15, 2026 for sharp transition
+sums, reverse martingale maximal bounds, prophet inequalities in
+reversible chains and hierarchical kernels did not identify a
+prior proof of these claims. Priority remains uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 19:33 UTC (11:33 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/maximal-reversible}{\texttt{problems/graph-hunt-2/maximal-reversible}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{BK} A.~Bendikov and P.~Krupski,
+\href{https://arxiv.org/abs/1308.4883}{On the spectrum of the
+hierarchical Laplacian}, arXiv:1308.4883.
+\bibitem{HK} T.~P.~Hill and R.~P.~Kertz,
+\href{https://doi.org/10.1090/S0002-9947-1983-0697070-7}{Stop
+rule inequalities for uniformly bounded sequences of random variables},
+\emph{Trans. Amer. Math. Soc.} \textbf{278} (1983), 197--207.
+\bibitem{NPZ} J.~Norris, Y.~Peres and A.~Zhai,
+\href{https://arxiv.org/abs/1408.0822v1}{Surprise probabilities in
+Markov chains}, arXiv:1408.0822v1. Published in
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+Numbering follows the preprint.
+\bibitem{Rota} G.-C.~Rota,
+\href{https://doi.org/10.1090/S0002-9904-1962-10737-X}{An
+\textquotedblleft alternierende Verfahren\textquotedblright\ for general positive operators},
+\emph{Bull. Amer. Math. Soc.} \textbf{68} (1962).
+\bibitem{Starr} N.~Starr,
+\href{https://doi.org/10.2307/1994334}{Operator limit theorems},
+\emph{Trans. Amer. Math. Soc.} \textbf{121} (1966), 90--115.
+\bibitem{G} Z.~J.~Lewis, \emph{Maximal transition probabilities on regular
+graphs of large girth}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/maximal}{\texttt{problems/graph-hunt-2/maximal}}.
+\end{thebibliography}
+\end{document}

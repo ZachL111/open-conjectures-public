@@ -1,0 +1,973 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Strict unimodality for the F4 q-factorial ratio},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The $F_4$ ratio}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Strict unimodality for the\\[3pt] $F_4$ $q$-factorial ratio\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted candidate proof of strict unimodality
+for the two-parameter $q$-factorial ratio associated with $F_4$.
+This implies both positivity and the corresponding instance of
+Warnaar and Zudilin's unimodality conjecture. A length comparison
+on fourteen intervals allows the tilted contour method despite
+several changes of sign in the factorial multiplicities.
+Near a primitive cube root of unity we estimate all harmonics
+divisible by three recursively. The remaining finite range
+comprises 7259 nonzero parameter pairs.
+\end{abstract}
+
+\section*{Statement and scope}
+Let $[j]=1+q+\cdots+q^{j-1}$ and
+$[j]!=\prod_{a=1}^j[a]$, with $[0]!=1$.
+For nonnegative integers $m,n$, define
+\[
+ P(q)=\prod_i[a_i]!\bigg/\prod_j[b_j]!
+\]
+with the following tuples from \cite[p.~3]{WZ}.
+\[
+\begin{aligned}
+ a={}&(2m,2n,3m,3n,4n,2m+4n,4m+2n,\\
+      &\qquad 2m+6n,4m+4n,6m+6n),\\
+ b={}&(m,m,n,n,n,m+n,m+2n,2m+n,m+3n,2m+3n,\\
+      &\qquad 3m+3n,3m+4n,3m+5n,5m+6n).
+\end{aligned}
+\]
+This is the $F_4$ example associated with the Macdonald--Morris
+constant term identity. We check polynomiality directly.
+
+\begin{theorem}\label{main}
+The quotient $P$ is a reciprocal polynomial of degree
+$d=12(m^2+n^2)$. Writing $P(q)=\sum_{t=0}^d p_tq^t$, we have
+\[
+  p_0=1,\qquad p_t>p_{t-1}\quad(1\le t\le d/2).
+\]
+\end{theorem}
+
+In particular all coefficients are positive. The lower half of
+the coefficient sequence of $(1+q)P$ also increases strictly,
+by taking adjacent sums with $p_{-1}=0$. This proves the
+corresponding case of \cite[Conjecture 5]{WZ}, including every
+positive dilation by scaling both parameters. The unrestricted
+conjecture has a reported counterexample \cite[Corollary 6.1]{Counter},
+and Correia \cite[Theorem 1]{Corr} reports failures at every
+sufficiently large dilation of certain fixed pairs. Both
+concern other families.
+
+\paragraph{Verification scope.}
+The finite calculations use exact integer arithmetic; the analytic
+argument has not been formalized in a proof assistant. We use Qin's half-integer tilt and annular
+maximum principle \cite[\S\S2--3]{Q}, adapting the interval
+techniques from our drafts \cite{U,C,B,S,D,P}. We reuse parts
+of the corresponding descriptions, particularly Sections 2--7
+of \cite{P}, giving the full details for these parameters.
+Decimals used as bounds are rational.
+
+\section{Polynomiality and lengths}
+The sums of the two tuples agree. Extend $a,b$ linearly to
+real inputs. The floor difference
+\[
+ D(x,y)=\sum_i\lfloor a_i(x,y)\rfloor-
+             \sum_j\lfloor b_j(x,y)\rfloor
+\]
+is periodic with period one in each variable. We show it
+is nonnegative on $[0,1]^2$. The program \texttt{structure.py}
+takes all lines $ix+jy=k$ for $(i,j)$ a coefficient pair in
+$a$ or $b$, and $k=0,\ldots,i+j$. This includes the square
+boundaries. Collect the first coordinates of all intersections
+of nonparallel lines inside the closed square. Test at these
+coordinates and midway between consecutive ones. Indeed on
+each intervening open strip no vertical line occurs, and the
+order and incidence of the other lines are constant. At a
+fixed first coordinate test just the heights of these lines
+within the square. The floors are constant from one height up
+to the next, including the lower endpoint since all coefficients
+are nonnegative. On a strip these values at each line are
+constant since no new intersection occurs. All 3521 tests on
+85 slices pass.
+
+For each $j\ge2$ the cyclotomic valuation at order $j$ equals
+$D(m/j,n/j)$. Thus $P$ is a polynomial. The identities for
+$[j]$ under $q\mapsto q^{-1}$ give reciprocity, and expansion
+gives $d=(\sum a_i^2-\sum b_j^2)/2=12(m^2+n^2)$.
+At $m=n=0$ the claim is immediate. Otherwise write
+\[
+ L=m+n,\quad N=6L,\quad v=\min(m,n),\quad V=\max(m,n),
+\]
+so that $d\le N^2/2$. Set
+\[
+ c_r=\#\{j:b_j\ge r\}-\#\{i:a_i\ge r\},\qquad
+ P(z)=\prod_{r=1}^N(1-z^r)^{-c_r}.
+\]
+Take each length with its absolute multiplicity. Call the
+positive $c_r$ denominator lengths and the negative $c_r$
+numerator lengths. Their counts agree by balance.
+
+\subsection{Length comparison}
+We use the following facts for $1\le r\le N$.
+\begin{align*}
+ -2\le c_r\le4,\qquad c_r&\ge-1\quad(r\le L),\\
+ c_r&\ge1\quad(r\le V),\\
+ c_r&=4\quad(r\le v\ \text{or}\ 4v<r\le V),\\
+ \sum_{j=1}^r c_j&\ge0,\qquad
+ R=\sum_{j=1}^N\max(0,-c_j)\le N.
+\end{align*}
+In particular $c_1=4$. The cumulative inequality permits pairing
+each numerator length with a strictly smaller denominator
+length, by taking any unused one as the numerator lengths
+are encountered in increasing order.
+
+Here is the finite check of all these comparisons in
+\texttt{structure.py}. Normalize $L=1$ and write
+$m=t,n=1-t$ in the linear forms. Include $0$ and $4m$ as
+well, so $v,V,4v,L,N$ all occur among the endpoints. Cut
+$[0,1]$ at every crossing of two different forms, giving
+14 intervals. At fixed $t$ the multiplicity function
+\[
+ c(s)=\sum_j\mathbf1_{s\le b_j}-\sum_i\mathbf1_{s\le a_i}
+ \qquad(0<s\le6)
+\]
+is constant from each sorted endpoint to the next, excluding
+the left endpoint and including the right. Use each interval
+midpoint in $t$ for the pointwise conditions and test the
+interval ends separately. The order is fixed on the open
+intervals. The integrals of $c$ and of $\max(0,-c)$ up to
+each sorted endpoint are affine there and continuous to the
+ends since an interval that disappears has length tending to
+zero. Thus checking the integral inequalities at the ends
+suffices, and checking at sorted lengths suffices by linearity
+in $s$ between them. Scaling back multiplies the integrals by
+$L$. For integer $m,n$ the resulting step function takes
+value $c_r$ on $(r-1,r]$, proving the discrete forms above.
+
+\section{The finite verification}
+Take $L_0=120$, $N_0=6L_0=720$. For $1\le L<L_0$ the
+program \texttt{finite.cpp} checks every $0\le m\le L$ with
+$n=L-m$, a total of $\sum_{L=1}^{119}(L+1)=7259$ pairs.
+It reports strict increase through $d/2$ in every case.
+Maintain the column at $m=0$ by increasing $L$, starting at
+$(0,0)$. For each $L$ copy the column and increase $m$ by
+one while decreasing $n$ by one at each step.
+Store $X=(1-q)P$ through $d/2$.
+Use $X_t=-X_{d+1-t}$ and zeros outside the support to extend
+to the next cutoff if necessary, or truncate for a decrease.
+For a transition let $c_r'$ be the new list. Pair the lengths
+with $c_r'-c_r<0$ and those with $c_r'-c_r>0$, repeated with
+absolute multiplicities. The totals agree by balance. For each
+numerator and denominator pair $(a,b)$ advance the series by
+\[
+ Y=X(1-q^a)/(1-q^b),\qquad Y_t=X_t-X_{t-a}+Y_{t-b}
+\]
+in increasing degree, keeping the new cutoff throughout.
+
+For the sign test, put $c=\max c_r$ and take $R$ from Section~1.
+On $|q|=e^{-\eta}$, $\eta>0$, bound numerator factors by two
+and the denominator reciprocals by $c$ partition products.
+Since
+\[
+ \sum_{j\ge1}-\log(1-e^{-j\eta})
+ =\sum_{h\ge1}\frac1{h(e^{h\eta}-1)}
+ \le\frac{\pi^2}{6\eta},
+\]
+Cauchy's coefficient estimate optimized over $\eta$ gives
+$|X_t|\le2^{1+R}\exp(\pi\sqrt{2ct/3})\le2^{1+R+4\sqrt{ct}}$.
+Here $\pi\sqrt{2/3}<4\log2$ by the first two terms of twice
+the atanh series at $1/3$. Choose the least positive $J$ with
+$64J>3+R+4\sqrt{cd/2}$, comparing by integer squaring.
+Then every stored $X_t$ has absolute value less than $2^{64J-1}$.
+Use arithmetic modulo $2^{64J}$ with unsigned 64-bit digits,
+digitwise complements and initial carry one for subtraction,
+and 128-bit intermediate sums. At a transition sign-extend
+previous coefficients when $J$ grows and discard high digits
+when it shrinks. Only completed transitions need sign tests.
+The allocation uses $N_0$ leading zero coefficients and space
+for $3+\lfloor N_0^2/4\rfloor$ coefficients at
+$\lfloor(3+5N_0+64)/64\rfloor$ words each, sufficient by
+$R\le N$, $c\le4$ and $d\le N^2/2$.
+
+\section{The tilted contour}
+Assume henceforth $N\ge N_0$. For $M>0$ set $q=e^{-1/M}$ and
+write $\mu=qP'(q)/P(q)$, $\sigma^2=q\,d\mu/dq$.
+These are logarithmic derivatives at positive real $q$, where the product
+is positive. Define
+\[
+ h(y)=(y/2)\coth(y/2),\qquad
+ f(y)=\left(\frac{y}{2\sinh(y/2)}\right)^2,
+ \qquad h(0)=f(0)=1.
+\]
+A paired factor $(1-q^\alpha)/(1-q^\beta)$ with $\alpha>\beta$
+contributes $M^2(f(\beta/M)-f(\alpha/M))>0$ to $\sigma^2$.
+Indeed $1<h(y)\le1+y^2/12$ for $y>0$ by coefficient comparison
+after multiplying by $\sinh(y/2)$, so
+\[
+ 0<-f'(y)=2f(y)(h(y)-1)/y\le y/6.
+\]
+Thus $\mu$ increases from zero to $d/2$ by reciprocity.
+In particular $P(q)$ increases for $0<q<1$. Choose the unique $M$
+with $\mu=t-1/2$ for the target first difference $[q^t](1-q)P$ at
+$1\le t\le d/2$.
+
+\subsection{Low coefficients}
+For $M<18$, by decreasing-function integration and the geometric
+series expansion,
+\[
+ t-\tfrac12=\mu
+ =\sum_{r=1}^N\frac{c_r r}{e^{r/M}-1}
+ \le4M^2\int_0^\infty\frac{y}{e^y-1}\,dy
+ =4M^2\pi^2/6.
+\]
+Thus $t\le2132$ using $\pi^2/6<1.645$. Write
+$a=\min(v,60)$ and $b=120-a$. We have $V\ge b$.
+By Section~1 the denominator lengths contain the following sublist.
+\begin{itemize}
+\item Four copies of 1, and one copy of each length from 2 to $b$.
+\item Three additional copies of each length from 2 to $a$
+and from $\max(2,4a+1)$ to $b$.
+\end{itemize}
+The last range is empty if $v>60$. Cancel one copy of 1 against
+$1-q$ and denote the coefficients of the product of remaining
+reciprocals $(1-q^r)^{-1}$ in this sublist by $p(t)$, extended
+by zero to negative indices. For all $a=0,\ldots,60$ and
+$0\le t\le2132$ the program \texttt{low.py} checks
+\[
+ p(t)>\sum_{r>b}p(t-r)+\sum_{r>120}p(t-r).
+ \tag{1}
+\]
+It uses ascending partition recurrences and two running sums.
+By Section~1 every numerator length exceeds $b$, and every
+length with multiplicity two in the numerator exceeds 120.
+Thus (1) implies strict positivity through degree 2132 after
+multiplication by all numerator factors. Indeed inductively the
+intermediate coefficients remain between zero and $p(t)$,
+since the total subtraction can be at most the right side.
+The unused denominator reciprocals preserve strict positivity.
+
+\subsection{Integral for the remaining range}
+Take $M\ge18$ and put
+\[
+\begin{gathered}
+ H=\min(N,M),\quad u=N/M,\quad x=H/M,\\
+ E=\sigma^2/H^2,\quad \theta=s/H,\quad w=M\theta=s/x .
+\end{gathered}
+\]
+For $z=qe^{i\theta}$ let $\phi=e^{-i\mu\theta}P(z)/P(q)$.
+By coefficient extraction the sign of $[q^t](1-q)P$ is the sign of
+\[
+ I=\sqrt E\int_0^{\pi H}\left(\cos(\theta/2)\Re\phi+
+ \coth(1/(2M))\sin(\theta/2)\Im\phi\right)\,ds.
+ \tag{2}
+\]
+Indeed the multiplier before taking real parts is
+$(1-z)e^{-i\theta/2}/(1-q)$ and opposite angles are conjugate.
+The coefficient of $\Im\phi$ has magnitude at most $1.01s/x$
+by the bound on $h$.
+
+\section{Local estimates}
+On $0\le s\le s_0$ we shall use
+\[
+ e^{-CEs^2}\le|\phi|\le e^{-cEs^2},\qquad
+ |\arg\phi|\le D_1xEs^3,\qquad E\ge E_0 ,
+ \tag{3}
+\]
+with phase continuous from the origin and the following table.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Range & $s_0$ & $c$ & $C$ & $D_1$ & $E_0$\\\midrule
+$0<u\le1$ & 2 & .45 & .56 & .10 & 3.8\\
+$1\le u\le2$ & 1.5 & .45 & .62 & .25 & 2.9\\
+$2\le u\le4$ & .75 & .30 & .57 & .68 & 10\\
+$4\le u\le6$ & .50 & .27 & .56 & 1 & 32\\
+$u\ge6$ & .40 & .27 & .73 & 1.55 & 35\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{Variance}
+Write $V_0=\sigma^2(1)/N^2$ at $q=1$. Each factor pair there
+contributes $(\alpha^2-\beta^2)/12$ before division by $N^2$,
+by Taylor expansion. Thus the derivative estimate for $f$
+gives $\sigma^2\le N^2 V_0$. Summing squares in the factorials
+gives
+\[
+ \frac{4.4}{N_0}\le \frac{V_0}N
+ =\frac{\sum a_i^3-\sum b_i^3}{36N^3}+\frac d{12N^3}
+ \le .028 .
+\]
+For the bounds, the code \texttt{structure.py} partitions
+$m/L$ into intervals of length $1/4096$ in $[0,1]$. Each endpoint divided by $N$
+is affine in this variable. Bound every cube separately at the
+two ends and use $0\le d/(12N^3)\le1/(24N_0)$.
+
+On $[0,1]$ and $[0,2]$ we have $-f'(y)/y\ge.148,.112$
+respectively as checked below. Hence $E\ge6(.148)V_0>3.8$
+when $u\le1$, and $E\ge6(.112)u^2V_0>2.9$ for $1\le u\le2$.
+For $u\ge1$ we shall also use
+\[
+ E\le\min(N,13.2M). \tag{4}
+\]
+Indeed there are $R\le N$ pairs, and $f\le1$.
+Alternatively sum over the denominator with multiplicity
+at most four and use $\int_0^\infty f=\pi^2/3$ by expanding
+$f(y)=y^2\sum_{j\ge1}j e^{-jy}$.
+
+\subsection{Pair bounds}
+The following local calculation and the description of the integer
+enclosures reuse the corresponding passages of our drafts
+\cite[\S4]{U} and \cite[\S4]{B} with changed parameters. In the
+calculation $a,b$ stand for the two lengths, and $A,B,t$ below
+are local variables.
+Write $v$ for a length divided by $H$, $y=xv$, $t=sv$. Put
+$g(z)=\log(\sinh(z/2)/(z/2))$ with branch continuous along the segments used
+below. For each pair $a\ge b$ integrate in $v$ from $b/H$ to $a/H$. The negative
+log modulus, centered phase up to sign, and variance parameter of this pair are
+increments of
+
+\[
+g(y)-\Re g(y+it),\quad \Im g(y+it)-t g'(y),\quad -f(y)/x^2.
+\]
+
+This follows by writing $1-e^{-z}=ze^{-z/2}\exp(g(z))$ and canceling the common
+factors and the mean. Divide the derivative of the first quantity by the
+derivative of the third times $s^2$, and the derivative of the second by the
+derivative of the third times $xs^3$. The resulting ratios are
+
+\[
+\begin{aligned}
+R_c &=\frac{A(y^2 B U+t^2 A R)}{B(y^2 A+t^2 U)},\\
+R_d &=\frac{v^2 A(y^2 L U+t^2 A Z)}{B(y^2 A+t^2 U)} .
+\end{aligned}
+\]
+
+Within this calculation $A,B,L$ are the following series evaluated at $Y=y^2$, and
+$U,R,Z$ are the same three series at $Y=-t^2$, respectively.
+
+\[
+\sum_{j\ge0}\frac{Y^j}{(2j+2)!},\qquad
+\sum_{j\ge0}\frac{(j+1)Y^j}{(2j+4)!},\qquad
+\sum_{j\ge0}\frac{(j+1)Y^j}{3(2j+5)!}.
+\]
+
+To check the simplification, $z g'(z)=h(z)-1$, $f(y)=1/(2A)$, $h(y)-1=y^2 B/A$,
+$1/6-h'(y)/y=y^2 L/A$ and $\cosh y-\cos t=y^2 A+t^2 U$. The derivative
+numerators after multiplication by $v$ are $h(y)-\Re h(y+it)$ and $\Im h(y+it)-t
+h'(y)$. Substitution gives the displayed ratios. They extend by limits on the
+relevant boundaries.
+
+
+Enclosing $c\le R_c\le C$ and $0\le R_d\le D_1$ suffices by
+integrating against $-f'(y)/x$ and summing the pairs. The script
+\texttt{checks.py} invokes \texttt{local.py} from \cite{U}.
+For the first two rows of (3) it takes $(v,y,t)$ bounded above
+componentwise by $(1,1,2)$ and $(2,2,3)$. For the third and fourth it takes
+$v=y\le4,6$ respectively, $t=ys$ with $s\le.75,.50$ respectively, canceling $y^2$ first.
+For later use it checks $R_c\ge.42$ and $R_d\le.38$ through
+$(1,1,5)$. For the variance estimates on $-f'(y)/y=B/A^2$ it
+uses intervals of length $1/128$, bounding $B$ on the left
+and $A$ on the right.
+For reproducibility, the program evaluates the three series to term 40 with
+exact rational arguments before rounding outwards at scale $10^{14}$. At
+arguments of absolute value at most 10 before squaring, twice the magnitude of
+term 41 is less than $10^{-14}$ for each series and later ratios are below
+$1/2$. The positive series are increasing. For the alternating series, write
+
+\[
+U(t)=\int_0^1(1-z)\cos(tz)\,dz,\quad
+R(t)=\tfrac12\int_0^1(1-z)z^2\operatorname{sinc}(tz)\,dz,\quad
+Z(t)=\tfrac13\int_0^1 z^4 R(tz)\,dz
+\]
+
+with $\operatorname{sinc}(t)=\sin(t)/t$. These give derivative bounds
+$1/6,1/80,1/1440$, using $|\operatorname{sinc}'|\le1/2$. The code takes both
+endpoints and adds half the width times the derivative bound. Nonnegative lower
+bounds used in interval multiplication are valid since $U\ge0$, $R=-U'/(2t)\ge0$
+through $2\pi$ by monotonicity of $\operatorname{sinc}(t/2)$ there, and $Z\ge0$.
+At a box containing the origin, use instead the convex combinations with weights
+proportional to $y^2 A,t^2 U$. For $R_c$ the entries are $U,A^2R/(BU)$, and for
+$R_d$ they are $v^2 LU/B,v^2 A^2Z/(BU)$. Boxes are bisected until the
+inequalities hold or the routine reports a failure.
+
+\subsection{Moment bounds and the remaining variance estimates}
+For a single length with $y=a/M$ expand
+$\log(1-e^{-y+iys})$ in its convergent series. Write
+\[
+ f_j(y)=y^j\sum_{b\ge1} b^{j-1}e^{-by},\qquad f_2=f.
+\]
+By the sine and cosine Taylor inequalities the log modulus change
+lies between $s^2f(y)/2-s^4 f_4(y)/24$ and $s^2f(y)/2$,
+while the phase change after subtracting its linear term lies
+between zero and $s^3 f_3(y)/6$. In subtracting the two lists,
+each error is bounded by the larger of the two one-sided errors.
+
+The identities $f_3(y)=y\coth(y/2)f(y)$ and
+$f_4(y)=6f(y)^2+y^2 f(y)$ follow by differentiation.
+The function $f_3$ decreases from 2 by
+$3\sinh y\le y(\cosh y+2)$, verified by comparing power series.
+We use $f_3(y)\le(2+\min(y,y^2/6))f(y)$, from the bound on
+$h$ and $e^y\ge1+y$. For $u\ge6$ the program \texttt{moments.cpp}
+proves for each list separately
+\[
+ \sum f_3(r/M)\le6(1.55)E,\qquad
+ \sum f_4(r/M)\le24(1.40)E .
+\]
+Since $1.40(.40)^2<.23$, these bounds imply the last row of
+(3). We give details of the computation, which also proves the
+last three variance lower bounds.
+
+\subsection{The two-variable calculation}
+Set $X=m/M$ and $Y=n/M$. Both are nonnegative.
+Every $a_i/M,b_i/M$ is a linear form in these coordinates with
+nonnegative integral coefficients, and $u=6(X+Y)$. Define
+\[
+ c(t)=\sum_j\mathbf1_{t\le b_j/M}-\sum_i\mathbf1_{t\le a_i/M},
+ \quad t>0.
+\]
+On $((r-1)/M,r/M]$ this equals $c_r$. On a parameter box
+form $c_-$ by taking the smallest possible endpoints in the
+positive terms and the largest in the negative terms. Reverse
+these choices for $c_+$. Thus $c_-\le c\le c_+$, and we can
+integrate either bound against step functions by sorting its
+endpoints and taking the running signed sum from right to left.
+
+Use the grid $10^{-5}$ for $X,Y$. For a range $u_0\le u\le u_1$
+let both coordinates range from zero through $u_1/6$.
+Round outward. Clip each coordinate at 16 for the moment and
+compact tests. Any larger coordinate forces every endpoint
+depending on it to reach at least 16. The estimates after
+integration up to 16 include the cost of all tails. Also
+$\max(N_0/u,16)$ and $\max(N_0/u,18)$ have then reached their
+constant values since $L_0=120$. After clipping $u\le192$,
+so ending the last range at 2400 suffices.
+Discard boxes missing the required $u$ range. Intersect the box's $u$ interval with
+the required range before using its endpoints. Bisect unresolved
+boxes along the larger width on the mesh. If one width is already at most one unit, bisect
+the other. An unresolved box of widths at most one mesh unit
+triggers a failure or, in Section~5, a frequency subdivision.
+
+\subsection{Enclosing the moments}
+By decreasing-function integration, for $u\ge1$ we have
+\[
+ \int_0^\infty c(t)f(t)\,dt-\frac{4(1-f(u))}M
+ \le \frac EM\le
+ \int_0^\infty c(t)f(t)\,dt+\frac{2(1-f(u))}M .
+ \tag{5}
+\]
+Each right-endpoint error before multiplication by $c_r$
+is a decrease bounded by the drop on the cell divided by $M$.
+Use multiplicity at most four on the positive side and at most
+two on the negative side. The sums of $f_3$ on either list
+divided by $M$ are bounded above by the corresponding integrals
+by monotonicity. This also applies to $6f^2$ in $f_4$.
+The other term $t^2 f(t)$ increases then decreases since its
+logarithmic derivative is $(4-2h(t))/t$ and $h$ increases by
+$\sinh t>t$. Its maximum is below 20 since $f\le1$ through
+4 and the term decreases thereafter. Thus add $80/M$ to each
+upper fourth moment integral, charging four times the upward
+variation.
+
+Use $c_-$ in the lower integral of (5), and the positive part
+of $c_+$ or the absolute value of the negative part of $c_-$
+for upper moments. On cells $[a,b]$ of length $.001$ through
+16 use $f(b)$ and $f(a)$ below and above with the directed
+enclosures of Section~5. For $f_3,f_4$ use the upper step functions
+\[
+ (2+\min(b,b^2/6))f(a),\qquad 6f(a)^2+b^2f(a).
+\]
+Integrate these step functions by cumulative tables and linear
+interpolation, rounding both endpoints outwards and reversing
+upper and lower choices on negative intervals. Beyond 16 the
+integrals of $f,f_3,f_4$ are bounded by $.0001,.001,.02$,
+respectively, using $f(t)\le t^2 e^{-t}/(1-e^{-16})^2$
+and $f^2\le f$. Subtract $.0002$ from the lower variance
+integral and add four times the respective bounds to the upper
+moment integrals. The scalar comparisons are in \texttt{checks.py}.
+
+On each box take $M\ge M_*=\max(N_0/u_{\max},16)$, a
+relaxation of $M\ge18$. Bound $1-f(u)$ using $u_{\max}$
+rounded upward to a multiple of $.001$, or use one for the
+whole difference past 16. The code tests the lower bound on
+$E/M$ times $M_*$ against $E_0$ in the last three rows of
+(3). For $u\ge6$ it compares the upper bounds on each moment
+sum divided by $M$ with the specified multiples of that same
+lower bound. All tests pass.
+
+\subsection{Local integral}
+Put $\tau=s\sqrt E$ in (2). The integrand is bounded below by
+$|\phi|$ times
+\[
+ P_*(\tau)=.999-\frac{D_1^2\tau^6}{2E_0}
+               -\frac{1.01D_1\tau^4}{E_0}.
+\]
+This uses $\cos(\theta/2)\ge.999$, $\cos v\ge1-v^2/2$ and
+$|\sin v|\le|v|$. When $P_*<0$ replace it by the larger of $P_*$
+and $-1-1.01D_1\tau^4/E_0$ in the first row, or
+$-1-1.01\cdot.51\tau^2/E_0$ in the other rows.
+The latter uses $\sqrt{1+(1.01s)^2}\le1+1.01\cdot.51s^2$ for $x=1$.
+
+The routine \texttt{local} in \texttt{core.py} of \cite{U} uses
+intervals of width $.01$ through 12, with the bracket evaluated
+at the right endpoint. For positive brackets use $e^{-C\tau^2}$
+at the right endpoint, counting positive terms only through 2,
+which is inside every local interval. For negative brackets use
+$e^{-c\tau^2}$ at the left endpoint, even if extending past the
+local interval. Beyond 12 the cost is less than $10^{-6}$ by
+integrating $(1+\tau^4)e^{-.18\tau^2}$ using
+$\tau^2\ge144+24(\tau-12)$. The exponentials $e^{-z}$ are bounded
+by $(1-z/4096)^{4096}$ and $(1+z/4096)^{-4096}$ with directed
+integer rounding at scale $10^{14}$. Calling the routine from
+\texttt{checks.py} gives a lower bound greater than $.54$
+for every row.
+
+\section{Compact frequencies for \texorpdfstring{$u\ge1$}{u at least one}}
+Here $w=s$, $H=M$. Let $\mathcal A=-\log|\phi|$ and define
+\[
+ g_w(t)=\tfrac12\log\left(1+
+ \frac{\sin^2(wt/2)}{\sinh^2(t/2)}\right),\qquad
+ g_w(0)=\tfrac12\log(1+w^2).
+\]
+Taking log moduli gives
+\[
+ \frac{\mathcal A}{M}
+ =\frac1M\sum_{r=1}^N c_r g_w(r/M)
+ =\int_0^\infty c(t)\,g_w(\lceil Mt\rceil/M)\,dt .
+ \tag{6}
+\]
+We treat frequencies through 16 for $18\le M<125$, through
+48 for $125\le M<500$, and through 64 for $M\ge500$. In the table the conclusions are
+$\sqrt E\,e^{-\mathcal A}\le e^{-g}$ and $\mathcal A\ge0$.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{\qquad}lcc@{}}\toprule
+$w$ & $u\ge$ & $g$ & $w$ & $u\ge$ & $g$\\\midrule
+$.40$ to $.45$ & 6 & .80 & 1.75 to 2 & 1 & 4\\
+$.45$ to $.50$ & 6 & 1.50 & 2 to 2.5 & 1 & 5.50\\
+$.50$ to $.60$ & 4 & 1.85 & 2.5 to 3 & 1 & 8\\
+$.60$ to $.75$ & 4 & 3 & 3 to 5 & 1 & 10\\
+$.75$ to $.85$ & 2 & 2.20 & 5 to 16 & 1 & 10.60\\
+$.85$ to 1 & 2 & 2.90 & 16 to 24 & 1 & 11\\
+1 to 1.5 & 2 & 4.45 & 24 to 32 & 1 & 11\\
+1.5 to 1.75 & 1 & 3 & 32 to 48 & 1 & 11\\
+\bottomrule\end{tabular}
+\end{center}
+The bands starting at 16 or above require $M\ge125$.
+Use one additional band from 48 to 64 with $u\ge1$, $g=13$
+and $M\ge500$. For $u=1$ and $5\le w\le64$ the additional bound is
+\[
+ \mathcal A/M\ge .014+30/N_0. \tag{7}
+\]
+
+\subsection{The interval test}
+The program \texttt{compact.cpp} implements (6).
+Divide the range of $u$ at the applicable endpoints
+$1,2,4,6,8,12,16,24,32,48,64,2400$, using the parameter
+boxes of Section~4. On each frequency box enclose $g_w$
+on the cells $[i/1000,(i+1)/1000]$ through 16 as detailed
+below. For $t\ge16$,
+\[
+ g_w(t)\le\log\coth(t/2)\le 2e^{-t}/(1-e^{-2t}).
+\]
+The last bound at 16 and its integral from 16 are each below
+$1/4000000$. The shifted argument in (6) lies between $t$
+and $t+1/M$. On a $u$ range ending at $U$ take the minimum of
+the lower bounds and the maximum of the upper bounds on the
+current and the next $\delta=\min(63,2U)$ cells. Reduce the cap
+63 to 8 on bands starting at 16 or higher.
+Indeed $\delta\ge1000/M$ by $N\ge500$ and the applicable
+lower bounds on $M$. Use zero below and $1/4000000$ above
+past 16. The code computes the sliding extrema with ordered
+queues, dropping dominated entries. Clip negative lower
+bounds at zero.
+
+Since $g_w\ge0$, replace $c$ by $c_-$ clipped to $[-2,4]$.
+Between its sorted endpoints take the lower step function for
+positive sign and the upper one for negative sign. Integrate
+by linear interpolation of cumulative tables with directed
+rounding. Subtract $2/4000000$ for the negative tail beyond 16.
+This gives a lower bound $B$ for (6) on the box.
+
+Put $M_0=\max(N_0/u,16)$ and $r=M/M_0\ge1$. The test uses
+$G=B\max(N_0/u_{\max},16)$ truncated to hundredths.
+Only positive values of $G$ pass, and then $\mathcal A\ge Gr$.
+For (7) take the point $u=1$ and require $G\ge30+.014 N_0$.
+For the table, if $G\ge g+3.5$, use $E/r\le960<e^7$.
+This follows from (4) since $M_0=N_0/u$ gives $E/r\le N_0$,
+while $M_0=16$ gives $E/r\le13.2\cdot16$.
+Otherwise require $G\ge g+.5$ and put
+$j=\lfloor2(G-g)\rfloor\in\{1,\ldots,6\}$.
+Bound $E/r$ above using the upper integral of (5) with $c_+$
+clipped to $[-2,4]$, the same directed table for $f$, and
+$.0004$ added for the positive tail. Multiply the integral
+bound by $\max(N_0/u_{\min},16)$ and add $2(1-f(u_{\max}))$
+rounded as in Section~4. This suffices since $M_0/M\le1$ and
+the integral is nonnegative by pairing. Test that the result
+is at most the $j$th entry of
+\[
+ 2.71,\quad7.38,\quad20.08,\quad54.59,\quad148.41,\quad403.42,
+\]
+each below $e^j$ by \texttt{checks.py}.
+In either case $\sqrt{E/r}\le e^{G-g}$, and
+$\sqrt r e^{-Gr}$ decreases on $r\ge1$, proving the claim.
+If any parameter test remains unresolved, bisect the frequency
+box on the $10^{-5}$ mesh. The output \texttt{analytic.log}
+gives the subdivision counts. All bands pass, including the
+additional estimates (7).
+
+\subsection{Enclosing the profile}
+The program adapts the profile routine from \cite[\S8]{C},
+using scale
+$10^{10}$ and a guard of 2,000 scaled units. It tabulates
+$\operatorname{sinc}(v)$ through 3 and $\sinh(v)/v$ through 8 using 33 terms.
+Twice the first omitted term is below one scaled unit and later ratios are below
+one half. In the recurrence the error after each step from rounding down
+increases by at most one unit plus the preceding error times $64/((2i)(2i+1))$
+for step $i$. Starting at zero, the first four errors are at most $1,5,9,9$ and
+later ones stay below 10. Their accumulated sum is below 330 units. For sine
+through the first interval use monotonicity of the sinc function, rounding
+argument endpoints outwards at spacing $10^{-5}$. For larger arguments evaluate
+the absolute sine at the midpoint rounded downward, reducing by multiples of
+$3.14159$ to distance at most $1.571$ and using the sine bound just proved. The product error including the
+floor is at most $330\cdot1.571+1$ units. Each
+multiple costs less than $10^{-5}$ additional error and the maximum distance
+from midpoint covers the cell by the derivative bound 1.
+
+The ratio $|\sin(wy/2)|/\sinh(y/2)$ is rounded outwards to multiples of
+$10^{-5}$ and clipped to $[0,64]$. For its increasing half-log expression the
+program reduces the positive argument by powers of two to $[1,2]$ and uses $\log
+a=2\operatorname{atanh}((a-1)/(a+1))$. Nineteen terms suffice for an argument at
+most $1/3$ with tail below one scaled unit. The power recurrence has two floors
+per step with multiplier at most $1/9$, so its errors stay below three units.
+The accumulated error in one logarithm is below 160 units, including division by
+odd indices and the factor 2. At most twelve copies of $\log 2$ are used. This
+proves the guard suffices. For $f$, take the reciprocal square
+of the guarded hyperbolic table. For the upper estimate let
+$S=10^{10}$ and $T$ be the lower guarded denominator. The code
+floors $S^2/T$, multiplies by $S/T$, floors again and adds two
+units. If $T\ge S$ this covers both rounding errors. Otherwise
+$S-T\le2000$ and $S^2/T=S+(S-T)+(S-T)^2/T$, so the first floor
+loses at most $.001$ unit and again the allowance suffices.
+
+\subsection{Cost}
+Including every band even when the integral needs fewer, the
+cost from $s_0$ through the compact cutoff is bounded by
+\[
+ \sum_{[a,b]}(b-a)(1+1.01 b)e^{-g}<.24,
+\]
+as checked in \texttt{checks.py}.
+
+\section{Large frequencies}
+Continue with $u\ge1$. Write $W=16$ for $18\le M<125$,
+$W=48$ for $125\le M<500$, and $W=64$ for $M\ge500$. For $W\le w\le\pi M$ the program
+\texttt{harmonic.cpp} gives the lower bounds $\mathcal A\ge gM$
+in the table, with $\epsilon$ used for real-axis estimates.
+\begin{center}\small
+\begin{tabular}{@{}rcc@{}}\toprule
+$M$ & $\epsilon$ & $g$\\\midrule
+$[500,\infty)$ & .009 & $.056$\\
+$[250,500)$ & .016 & .078\\
+$[125,250)$ & .028 & .150\\
+$[62,125)$ & .051 & .250\\
+$[32,62)$ & .087 & .450\\
+$[25,32)$ & .107 & .545\\
+$[22,25)$ & .119 & .600\\
+$[18,22)$ & .140 & .705\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{The full product}
+Write
+\[
+ F(v)=-\log(1-e^{-v}),\qquad J(v)=\int_0^v F(y)\,dy
+ =\frac{\pi^2}6-\sum_{h\ge1}e^{-hv}/h^2 .
+\]
+For $Mv$ a nonnegative integer,
+\[
+ \max(0,J(v)-\epsilon)\le M^{-1}\sum_{r=1}^{Mv}F(r/M)\le J(v).
+\]
+Indeed $F$ decreases, and on $[1/M,v]$ for $Mv\ge1$ the
+trapezoidal sum dominates the integral by convexity. This
+recovers at least $F(1/M)/(2M)\ge(\log M)/(2M)$ of the missing
+first interval. That interval has integral at most
+$(1+\log(M+1))/M$ since $1-e^{-y}\ge y/(1+y)$.
+The code checks $(1+1/M+.5\log M)/M<\epsilon$ at each lower
+endpoint and the expression decreases. Hence
+\[
+ M^{-1}\log P(q)\ge
+ L_*=\sum_j\max(0,J(b_j/M)-\epsilon)-\sum_i J(a_i/M).
+\]
+
+Put $S_h=\sum_r c_r z^{hr}$. For the complex circle use
+\[
+ M^{-1}\log |P(z)|=\sum_{h\ge1}\Re S_h/(Mh).
+\]
+Write $e_h(v)=e^{-hv}$, and set $d_0=\max(X,Y)$, $d_1=X+Y$. For $|S_h|/(Mh)$ take
+the least of the following three bounds, omitting the last
+one for zero sine.
+\[
+\begin{gathered}
+ \frac4{h^2},\qquad
+ \frac{4+\sum_i e_h(a_i/M)-\sum_j e_h(b_j/M)+2e_h(d_0)+2e_h(d_1)}{h^2},\\
+ \frac{4+\sum_i e_h(a_i/M)+\sum_j e_h(b_j/M)}
+ {2Mh|\sin(h\theta/2)|}.
+\end{gathered}
+\]
+The first two follow by bounding the sum in absolute value
+by $h^{-1}\int_0^\infty |c(t)|e^{-ht}\,dt$ and then using
+$|c(t)|\le4$ and $|c(t)|\le c(t)+2\mathbf1_{t>d_0}+2\mathbf1_{t>d_1}$ by Section~1.
+The last follows by summing the geometric prefixes,
+since the number of denominator endpoints minus the number
+of numerator endpoints is four including any zero endpoints,
+and $|1-z^h|\ge2q^{h/2}|\sin(h\theta/2)|$.
+Keep $h\le100$ and allow $4/100$ for the rest.
+
+Near $\theta=\pi$ and $2\pi/3$ we use a recursion extending
+the even-harmonic estimate of \cite{S}.
+Prove $|P(z)|\le P(q)$ on the entire circle together with
+the table by induction on $\lfloor\log_2(M/18)\rfloor$ at
+fixed parameters, $18\le M\le N$. The local and compact
+bounds already suffice below $W$. We use $j=2$ when $M\ge62$
+or $j=3$ when $M\ge125$, on the blocks indicated below.
+Then $M/j$ is covered by induction, including the angle of
+$z^j$ by periodicity and conjugation. Thus the harmonics
+divisible by $j$ contribute
+\[
+ \frac{\log |P(z^j)|}{jM}
+ \le \frac{\log P(q^j)}{jM}
+ \le \frac{\log P(q)}{jM}
+\]
+by the monotonicity in Section~3. Subtract the upper bounds
+for the other harmonics and the same tail from $(1-1/j)L_*$
+in this version.
+
+\subsection{The integer checks}
+The scale is $10^{12}$. Use
+$.999000499833<e^{-.001}<.999000499834$ and
+$1.644934066848<\pi^2/6<1.644934066849$, checked by
+\texttt{checks.py}. Form the powers on $[0,24]$ by directed
+rounding, and beyond 24 use zero and the last upper bound for
+the exponential. The rounded lower exponential bound at 24
+is itself zero, so this convention is valid at the clipping
+point as well. Take $J(0)=0$, use 1000 terms with tail bounded
+by $e^{-1000v}/1000$ through 24, and beyond 24 take the lower
+bound at 24 and upper bound $\pi^2/6$. For the parameter boxes
+use Section~4's mesh with coordinate cap 24. Clipping any larger
+coordinate makes every endpoint depending on it at least 24,
+as required for the same table bounds. After clipping
+$1\le u\le3600$ suffices because $6(24+24)=288$. For a finite
+upper limit $M^*$ of the row, impose also
+$u\ge N_0/M^*$, rounded down to the mesh. Clipping preserves
+this restriction since $L_0=120$ and $M^*\ge22$.
+Round function arguments outward to the $.001$ grid using the
+corners of the boxes.
+
+For angles use $t=\theta/(2\pi)$ and cells
+$[i/B,(i+1)/B]$, $B=12000$, $0\le i<6000$.
+Bound the reciprocal of $2Mh|\sin(\pi ht)|$ from above.
+For $i<60$, $ht\le1/2$, and
+\[
+ 2\sin(\pi ht)\ge ht(6.28-10.4(ht)^2)
+\]
+by the cubic Taylor bound. Use the right endpoint in the
+square and $Mt\ge W/6.29$ outside it. For $i\ge60$ the
+distance from $ht$ to the nearest integer is at least
+$\delta=\max(0,\operatorname{dist}(hi/B,\mathbb Z)-h/B)$.
+Take the minimum of the cubic at $\delta$ and $1/2$ by
+concavity, and use $M\ge\max(M_*,WB/(6.29(i+1)))$, with
+$M_*$ now the lower limit of the table row. When $\delta=0$
+a placeholder 10 ensures the other bounds are chosen.
+
+Store the maxima of the resulting upper bounds for each
+harmonic in a binary tree of 8192 leaves padded with zeros.
+Starting at the root, use the maxima to test a whole block.
+Use $j=2$ recursion when $M_*\ge62$ and the block starts at
+$i\ge5900$, and $j=3$ recursion when $M_*\ge125$ and all
+indices in the block satisfy $3900\le i<4100$.
+Bisect any unresolved block, discarding padding, and require
+every active angle to pass for a successful parameter box.
+All rows pass.
+
+Finally by (4) and $\pi/18+1.01\pi^2/2<6$, the cost in (2)
+is at most
+\[
+ 6\sqrt{13.2M}\,M^2 e^{-gM}<.13 .
+\]
+This decreases in each row, and \texttt{checks.py} checks each
+left endpoint.
+Thus $I>.54-.24-.13>0$ for $u\ge1$.
+
+\section{The range \texorpdfstring{$0<u\le1$}{u at most one}}
+Now $H=N$, $x=u$, $s=N\theta$. For $2\le s\le5$, the extra
+pair bounds of Section~4 give
+\[
+ |\phi|\le e^{-.42 E s^2},\qquad |\arg\phi|\le .38xEs^3 .
+\]
+Using the phase estimate to cancel $1/x$ in (2) bounds the cost by
+\[
+ \sqrt{3.8}\int_2^\infty (1+.384\cdot3.8s^4)e^{-.42\cdot3.8s^2}\,ds<.05 .
+\]
+Both terms decrease in $E\ge3.8$ before evaluation at 3.8.
+The numerical bound uses $s^2\ge4+4(s-2)$.
+
+For the rest of the circle put $\xi=x-is$ and
+\[
+ C(\xi)=e^{d\xi/(2N)}P(e^{-\xi/N})/P(1).
+\]
+This is entire. The real function $\log C(x)$ vanishes together
+with its first derivative at zero and has second derivative
+$\sigma^2/N^2\in[0,V_0]$. Therefore $1\le C(x)\le e^{V_0 x^2/2}$
+for $0\le x\le1$. On $x=1$ and $5\le s\le\pi N$,
+the additional compact estimate (7) and the first harmonic row give
+\[
+ |C(1-is)|\le \exp(V_0/2-.014N-30N/N_0)\le e^{-30N/N_0}.
+\]
+Apply the maximum principle to $|x|\le1$,
+$5\le s\le2\pi N-5$. Reciprocity and complex conjugation reduce the
+other boundary checks to $s=5$, $0\le x\le1$. There the modulus
+of each centered length pair increases with $x$. Indeed for a
+length $r$ and $v=r/N$ the logarithmic derivative in $x>0$ of
+$|\sinh((x-is)v/2)|$ equals
+\[
+ \frac{h(xv)}
+ {x(1+\sin^2(sv/2)/\sinh^2(xv/2))}.
+\]
+It increases with $v$, since $sv/2\le2.5$, $\sin t/t$ decreases
+and stays positive there, and $\sinh t/t$ increases. The centered
+pair is a constant times the ratio of the two hyperbolic sines,
+larger length on top. Take the limit at zero to complete the
+boundary estimate. Consequently $|\phi|=|C(x-is)|/C(x)\le e^{-30N/N_0}$
+throughout $5\le s\le\pi N$.
+
+Finally $d/2-\mu\ge1/2$ and the derivative bound for $\log C$
+give $(d/2-\mu)/N\le V_0 x$. Thus $1/x\le.056 N^2$,
+while $E\le V_0\le.028N$. The remaining cost in (2) is at most
+\[
+ \sqrt{.028N}\,\pi N(1+.057\pi N^3)e^{-30N/N_0}<.24 ,
+\]
+by decrease for $N\ge N_0$ and the endpoint check at $N_0=720$.
+The local gain exceeds both costs together. This proves $I>0$
+also for $u\le1$, proving Theorem~\ref{main}.
+
+\section{Reproduction and provenance}
+From this directory run \texttt{./verify.sh} with Python 3.9 or
+newer, assertions enabled, and a C++17 compiler supporting
+128-bit integers and \texttt{-ftrapv}. Temporary build products
+are removed on exit. Set \texttt{CXX} to select the compiler
+or \texttt{JOBS} to select one through four workers for the finite
+sweep. Analytic and sweep outputs are compared to
+\texttt{analytic.log} and \texttt{finite.log}. A separate
+calculation in \texttt{audit.py} multiplies the original factorial
+products directly as truncated series through the full degree
+for $1\le m+n\le12$. It checks reciprocity, nonnegativity and
+strict unimodality in all 90 cases. Both algorithms use the same
+factorial arguments.
+
+The file \texttt{explore.py} transcribes the tuples from
+\cite[p.~3]{WZ}. The files \texttt{params.py} and
+\texttt{family.h} pass these to the C++ programs.
+The finite sweep, low coefficients, moments and angular
+estimates adapt the programs of \cite{P} to these length
+multiplicities and harmonic recursions. The shared profile
+table builder comes from \texttt{c2/large/compact.cpp} of \cite{C}.
+The shared routines \texttt{local.py}, \texttt{core.py} and
+\texttt{bounds.py} in \texttt{problems/super-narayana/unimodality/}
+are from \cite{U}. Exact scalar comparisons use Machin's formula
+with alternating arctangent sums for $\pi$. To enclose $e^{-v}$,
+halve $v\ge0$ until it is at most $1/2$, use the alternating
+Taylor sums through orders 27 and 28, then square with directed
+integer rounding at scale $10^{32}$. Upper logarithms at arguments
+at least 1 use powers of two and the first 15 terms of twice the
+atanh series, with geometric tail ratio at most $1/9$.
+Square roots use integer square roots and one extra unit at
+scale $10^{32}$. Section 4 specifies the alternative exponential
+enclosures used for local integration.
+
+The length comparison on the fourteen intervals, the two
+prefix ranges in (1), the simultaneous parameter bounds and
+the treatment of multiples of three near $2\pi/3$ were developed
+for this proof. Searches on December 15, 2026 for $F_4$,
+the explicit factorial arguments, the Macdonald--Morris constant
+term identity and stronger results on positivity or unimodality
+did not locate a previous proof of Theorem~\ref{main}.
+Priority remains uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+Companion exact integer/rational verification scripts (\texttt{verify.sh}) accompany this paper, together with independent Bernstein-polynomial checks of the local contour domains in \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/contour-audit}{\texttt{problems/contour-audit}}. The analytic reductions rely on the written proof; no formal proof-assistant verification has been carried out.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 20:01 UTC (12:01 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/wz-f4}{\texttt{problems/wz-f4}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{99}\small
+\bibitem{WZ} S. O. Warnaar and W. Zudilin,
+\href{https://arxiv.org/abs/2502.03993}{$q$-rious unimodality},
+arXiv:2502.03993 (2025). Numbering follows the arXiv version.
+\bibitem{Q} C. Qin,
+\href{https://arxiv.org/abs/2611.38062}{Unimodality of the
+$q$-super Catalan polynomials}, arXiv:2611.38062 (2026).
+\bibitem{U} Z.~J.~Lewis, \emph{Unimodality and strict increases
+in super $q$-Narayana numbers}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/super-narayana/unimodality}{\texttt{problems/super-narayana/unimodality}}.
+\bibitem{C} Z.~J.~Lewis, \emph{Coefficientwise log-concavity
+of super $q$-Narayana numbers}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/super-narayana/unimodality/c2}{\texttt{problems/super-narayana/unimodality/c2}}.
+\bibitem{B} Z.~J.~Lewis, \emph{Unimodality and its exceptions for a
+two-parameter $q$-factorial ratio}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/wz-b}{\texttt{problems/wz-b}}.
+\bibitem{S} Z.~J.~Lewis, \emph{Unimodality of the 52 dilated
+sporadic factorial ratios}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/wz-sporadic}{\texttt{problems/wz-sporadic}}.
+\bibitem{D} Z.~J.~Lewis, \emph{Strict unimodality for the
+$q$-Dixon quotient}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/wz-dixon}{\texttt{problems/wz-dixon}}.
+\bibitem{P} Z.~J.~Lewis, \emph{Unimodality for two partition
+families of $q$-factorial ratios}, preprint, December 2026,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/wz-partitions}{\texttt{problems/wz-partitions}}.
+\bibitem{Counter} GPT 6-Astra, GPT 6.1-Sol,
+F.~Levic\'an-Santib\'a\~nez and A.~Yoshida,
+\href{https://projectdiderot.com/papers/ae0f59f5-0adf-4644-8fc3-9962ffac8876}{A $q$-rious counterexample},
+Diderot preprint, November 11, 2026.
+\bibitem{Corr} T.~Correia,
+\href{https://doi.org/10.5281/zenodo.24997906}{Negative coefficients in
+Landau-admissible $q$-factorial ratios and their products with $1+q$
+at every sufficiently large dilation (computer-assisted proof)},
+Zenodo, version 1.0, December 9, 2026.
+\end{thebibliography}
+\end{document}

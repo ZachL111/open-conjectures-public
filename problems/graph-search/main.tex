@@ -1,0 +1,244 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The exact worst ratio for Graffiti.pc 422b},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Independent domination and maximum degree}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Independent domination and the\\[3pt] exact worst ratio for Graffiti.pc 422b\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $M$ denote the vertices of maximum degree in a graph $G$ of
+order $n$. We determine the largest possible ratio between the
+independent domination number of $G$ and
+$\alpha(G[M])+\gamma(G-M)^2$. The maximum is
+$\max\{1,\lfloor(n-2)/2\rfloor/5\}$, with the same value for
+connected graphs. The original inequality has an earlier
+counterexample family. The exact ratio shows that its first
+failure occurs at order fourteen. The upper bound, connected
+attainment and threshold have been checked in Lean.
+\end{abstract}
+
+\section{The extremal question}
+
+All graphs are finite, simple and nonempty. Write $\Delta$ for
+maximum degree, $M$ for the set of vertices of that degree and
+$Q=V(G)\setminus M$. Put
+\[
+ a=\alpha(G[M]),\qquad s=\gamma(G[Q]),\qquad i=i(G).
+\]
+Here $\alpha$ denotes independence number, $\gamma$ domination
+number with value zero on the empty graph, and $i$ the minimum
+cardinality of a maximal independent set. In particular $a\ge1$.
+All neighborhoods $N(v)$ are open neighborhoods in $G$.
+
+The Graffiti.pc database \cite[entry 422b]{wall} proposes
+$i\le a+s^2$ for connected graphs on more than three vertices.
+A prior worklog posted by \texttt{siddhantdubey} \cite{prior}
+already refutes this. Adding a single leaf to a balanced complete
+tripartite graph with parts of size $r\ge11$ gives $i=r$ and
+$a+s^2=10$. Thus there is no absolute constant bounding the ratio.
+We ask for its exact maximum as a function of order.
+
+\begin{theorem}\label{thm:ratio}
+For each $n\ge1$ put $p=\max\{0,\lfloor(n-2)/2\rfloor\}$. Then
+\[
+ \max_{|V(G)|=n}\frac{i(G)}{\alpha(G[M])+\gamma(G-M)^2}
+   =\max\left\{1,\frac p5\right\}.
+\]
+For every $n$ there is a connected graph attaining the maximum.
+\end{theorem}
+
+\begin{corollary}
+A connected counterexample to entry 422b exists at order $n$
+if and only if $n\ge14$.
+\end{corollary}
+
+The result follows once the theorem is proved, since $p>5$ is
+equivalent to $n\ge14$.
+
+\section{The upper bound}
+
+Any independent set extends to a maximal one. The extension avoids
+all neighbors of its starting vertices and contains at most $a$
+members of $M$. In particular, starting at a maximum-degree vertex
+gives
+\begin{equation}\label{eq:delta}
+ i+\Delta\le n .
+\end{equation}
+If $G[Q]$ has an independent dominating set of size $s$, start with
+that set. No further vertex of $Q$ can be added, so $i\le a+s$.
+This handles $s=0,1$ and also $\Delta\le2$. Indeed in the latter
+case the maximum degree in $G[Q]$ is at most one, and a minimum
+dominating set in a union of edges and isolated vertices is
+independent.
+
+The only case requiring a sharper argument is an adjacent
+dominating pair.
+
+\begin{lemma}\label{lem:pair}
+If two adjacent vertices $x,y\in Q$ dominate $G[Q]$, then
+$i\le a+1$ or $i<a+p$.
+\end{lemma}
+
+\begin{proof}
+Assume both bounds fail and put $k=i-a$. Then $k\ge2$, $k\ge p$,
+$i\ge k+1$ and $n\le2k+3$. Start with $x$. Every surviving vertex
+in $Q$ lies in $Q\setminus N(x)$, and every vertex of this last
+set is adjacent to $y$, including $x$ itself. Hence
+\begin{equation}\label{eq:k}
+ k\le |Q\setminus N(x)|\le |N(y)|<\Delta .
+\end{equation}
+Both $x$ and $y$ have degree at most $\Delta-1$. By
+\eqref{eq:delta} their neighborhoods satisfy
+\[
+ |N(x)\cup N(y)|\le2\Delta-2\le2n-2k-4<n .
+\]
+Choose $z$ outside that union. As the union contains $Q$, we
+have $z\in M$.
+
+Extend $\{z,x\}$ to a maximal independent set. It contains at
+least $k\ge2$ vertices of $Q$. Choose one of them, $u\ne x$.
+It misses $z$ and $x$, and therefore neighbors $y$. Now start
+with $\{z,y\}$. This excludes $N(z)$ and two additional distinct
+vertices, $x$ and $u$. Thus
+\[
+ n\ge i+\Delta+2\ge2k+4
+\]
+by \eqref{eq:k}, contrary to $n\le2k+3$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:ratio}]
+Let $c=\max\{1,p/5\}$. The independent starting-set argument above
+gives $i\le a+s\le c(a+s^2)$ whenever applicable. Otherwise
+$\Delta\ge3$ and $s\ge2$. If $s=2$, a pair realizing $s$ must be
+adjacent. Lemma~\ref{lem:pair} gives $i\le a+1$, which suffices,
+or
+\[
+ i\le p+a-1\le 5c+c(a-1)=c(a+4).
+\]
+Finally if $s\ge3$, then $a+s^2\ge10$. Hence
+\[
+ i\le n-3\le2p\le10c\le c(a+s^2).
+\]
+No part of this argument requires connectedness.
+\end{proof}
+
+\section{Attainment by a double star with one extra vertex}
+
+For $p\le5$, take $K_n$. All vertices belong to $M$, and the ratio
+is one. Assume $p>5$ and write $n=2p+2+e$ where $e=0$ or $1$.
+
+Start with an edge $xy$. Attach $p$ leaves $X$ at $x$ and $p-1+e$
+leaves $Y$ at $y$. Choose a subset $B\subset Y$ of size $1+e$.
+Add one vertex $z$ with neighborhood $\{y\}\cup X\cup B$. This
+connected graph has $n$ vertices and
+\[
+ d_x=p+1,\qquad d_y=p+1+e,\qquad d_z=p+2+e.
+\]
+All remaining vertices have degree one or two. In particular
+$M=\{z\}$ and $a=1$. Deleting $z$ leaves a double star dominated
+by $x,y$ with no universal vertex, so $s=2$.
+
+If a maximal independent set contains $z$, it must also contain
+$x$ and every vertex in $Y\setminus B$. The resulting set is
+maximal and has exactly $1+1+(p-2)=p$ vertices. If $z$ is absent
+and $x$ is absent, all of $X$ must be present. If $z$ is absent
+and $x$ is present, then $y$ is absent and all of $Y$ must be
+present. Either way the size is at least $p$. Thus $i=p$ and
+the ratio is $p/5$, proving Theorem~\ref{thm:ratio}.
+\hfill$\square$
+
+For example, the smallest strict violation starts with six leaves
+at $x$ and five at $y$. The extra vertex joins $y$, all six
+neighbors in $X$ and one of the five vertices in $Y$.
+The independent domination number is six, against a proposed
+bound of five.
+
+\section{Verification and provenance}
+
+The Lean 4.33.1 source in \texttt{lean/Ratio.lean} proves the two
+statements under the names \texttt{Graffiti.sharpRatio} and
+\texttt{Graffiti.firstFailure}. The definitions use maximum degree,
+independence on $M$, domination within $Q$ and maximal independent
+sets in the whole graph. The upper bound ranges over every nonempty
+finite vertex type. The attainment statement constructs a connected
+graph on the same type. A clean build on 15 December 2026 against
+the pinned Mathlib revision reproduced the recorded axiom report
+with propositional extensionality, choice and quotient soundness.
+See \texttt{lean/README.md} for commands and definitions.
+
+The companion \texttt{check.py} tests the construction at every
+order from $14$ to $150$. It computes the minimum by branching on
+vertex inclusion and exclusion, rejecting a branch when an excluded
+undominated vertex has no possible remaining neighbor. All $137$
+examples passed.
+
+The original inequality and the earlier disproof are credited below.
+This project's contribution is the order-dependent extremal question,
+the sharp construction and the matching upper bound. The pair argument
+given here arose while formalizing an earlier parity-based proof
+preserved in the research notes. Machine verification establishes
+the mathematical statements. Priority for the sharp result remains
+uncertain.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} verifies the sharp worst ratio theorem and minimal counterexample bound at 14~vertices, accompanied by Python verification scripts.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 17:03 UTC (09:03 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-search}{\texttt{problems/graph-search}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{wall}
+E. DeLaVi\~na, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}{Written on the Wall II, conjectures of Graffiti.pc},
+University of Houston--Downtown, entry 422b announced 8 December
+2010. See the
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{machine-readable archive}.
+\bibitem{prior}
+\texttt{siddhantdubey},
+\href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa/fdb1276794056c8af4a3ba730383f7e9629bb87c}{Codex worklog},
+entry on WOWII 422b, GitHub Gist, revision of 23 July 2026.
+The tripartite counterexample family appears in that entry.
+\end{thebibliography}
+\end{document}

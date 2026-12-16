@@ -1,0 +1,440 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Maximal transition probabilities on regular graphs of large girth},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Maximal transition probabilities}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Maximal transition probabilities\\[3pt] on regular graphs of large girth\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+
+\begin{abstract}
+For simple random walk on a finite connected graph let $M(x)$ be
+the sum over vertices $y$ of the largest transition probability from
+$x$ to $y$, with a separate choice of time for each vertex. Norris,
+Peres and Zhai asked if the constant $4/\sqrt{2\pi e}$ from the even
+cycle suffices as an asymptotic upper bound on $M(x)/\log n$ for
+regular graphs. For every fixed degree $d\ge3$, we construct connected simple
+bipartite examples of diverging girth with lower limit at least
+$0.67869/\log 2$, which is strictly larger. The counterexample
+persists even at girth proportional to the logarithm of the order.
+The construction uses binary trees of doubling size separated by
+paths of doubling length. Averaging at a sum of independent geometric
+times reduces the estimate to a rational calculation on 44 states.
+\end{abstract}
+
+\section{The question}
+
+For simple random walk on a connected simple graph of order $n$
+write
+\[
+ p^*(x,y)=\sup_{s\in\mathbb Z_{\ge0}}\PP_x(X_s=y),
+ \qquad M(x)=\sum_y p^*(x,y).
+\]
+Norris, Peres and Zhai \cite[Proposition~1.5]{NPZ} proved that
+$M(x)=O(\log n)$ uniformly over such graphs and starting points.
+They obtained a lower bound on even cycles with leading constant
+$4/\sqrt{2\pi e}$, and asked in Remark~2.3 of their preprint if
+$M(x)\le(4/\sqrt{2\pi e}+\varepsilon)\log n$ holds on regular graphs
+for every $\varepsilon>0$ once $n$ is sufficiently large.
+We give a negative answer. All logarithms are natural.
+
+\begin{theorem}\label{th:main}
+Fix an integer $d\ge3$ and a real $0\le\gamma\le1/100$.
+There exist connected simple $d$-regular bipartite graphs $G_m$
+of orders $n_m\to\infty$, with girths $g_m\to\infty$ and
+starting vertices $x_m$, such that
+\[
+ \liminf_{m\to\infty}\frac{g_m}{\log_{d-1} n_m}\ge\gamma,\qquad
+ \liminf_{m\to\infty}\frac{M(x_m)}{\log n_m}
+     \ge \frac{0.67869(1-\gamma)}{\log 2}>\frac{4}{\sqrt{2\pi e}} .
+\]
+\end{theorem}
+
+Our graph has a sequence of disjoint vertex sets. Near a time scale
+chosen for each set, the walk has probability at least $0.339345$ to be
+in that set. We use at least $(1-\gamma-o(1))(\log n_m)/\log 2$
+such sets.
+Bipartiteness approximately doubles each contribution by separating
+the two parities. We first prove the finite calculation that determines
+the numerical margin, and then justify the approximation on the graph.
+
+\section{A calculation on a weighted path}
+
+Fix the constants
+\[
+ a=40,\qquad b=3,\qquad \lambda=310,\qquad k=256,
+ \qquad J=\{-a,\ldots,b\}.
+\]
+Give site $j\in J$ mass $m_j=2^j$ and the edge from $j$ to $j+1$
+conductance $2^{-j}$. The point $b+1$ has prescribed value zero,
+and there is no edge to the left of $-a$. For a function $f$ on
+$J$, define $u=Rf$ by
+\begin{equation}\label{eq:finite}
+ \lambda (u_j-f_j)
+   +4^{-j}\bigl(u_j-u_{j+1}
+          +2\one_{\{j>-a\}}(u_j-u_{j-1})\bigr)=0
+          \quad (j\in J).
+\end{equation}
+The term with a missing left neighbor is omitted. Multiplying row
+$j$ by $m_j$ gives
+\[
+ A u=\lambda Df,\qquad A=\lambda D+L,\qquad
+ D=\operatorname{diag}(m_j),\quad
+ z^\top Lz=\sum_{j\in J}2^{-j}(z_j-z_{j+1})^2.
+\]
+This positive definite system has a unique solution. At a negative
+minimum the left side of \eqref{eq:finite} would be negative if
+$f\ge0$. The same argument at a positive maximum gives
+$\|Rf\|_\infty\le\|f\|_\infty$. Thus $R$ preserves order and is a
+contraction in the supremum norm.
+
+
+\begin{lemma}\label{lem:finite}
+With $e_0=\one_{\{0\}}$ on $J$,
+\[
+                 (R^k e_0)_{-a}>0.3393 .
+\]
+\end{lemma}
+\begin{proof}
+Here is a reproducible rational calculation including the rounding
+rule. Start with the integer vector $z=2^{32} e_0$. Repeat the
+following pass $k$ times. In increasing order of $j$ compute
+\[
+ \begin{aligned}
+  r_j&=4^{-j},\qquad l_j=2r_j\one_{\{j>-a\}},\\
+  h_j&=\lambda+r_j+l_j(1-c_{j-1}),\\
+  c_j&=r_j/h_j,\qquad
+  d_j=(\lambda z_j+l_j d_{j-1})/h_j ,
+ \end{aligned}
+\]
+setting $c_{-a-1}=d_{-a-1}=0$. In decreasing order compute
+$v_j=d_j+c_jv_{j+1}$ starting with $v_{b+1}=0$. Finish the pass
+by replacing each $z_j$ with $\lfloor v_j\rfloor$.
+The recursions eliminate the preceding unknown in \eqref{eq:finite}
+and give $v=Rz$ before rounding. The denominators are positive since
+$0<c_j<1$ by induction.
+The resulting $z_{-a}$ is $1457492055$. Monotonicity gives
+\[
+          (R^k e_0)_{-a}\ge 1457492055/2^{32}>0.3393 .
+\]
+The accompanying \texttt{check.py} implements the pass and checks
+every unrounded equation exactly. A second calculation in
+\texttt{exact.py} uses integer arithmetic with a common denominator
+and no intermediate rounding. It gives
+$\lfloor 10^{12}(R^k e_0)_{-a}\rfloor=339348843030$.
+\end{proof}
+
+We also need a bound on the effect of perturbing the right side of
+the symmetric system. If $Az=h$, telescoping $z$ to the zero
+boundary and using Cauchy--Schwarz gives
+\[
+ \|z\|_\infty^2\le
+   \Big(\sum_{j\in J}2^j\Big)z^\top Lz
+   \le16 z^\top h\le16\|z\|_\infty\|h\|_1 .
+\]
+Consequently
+\begin{equation}\label{eq:inverse}
+                  \|A^{-1}h\|_\infty\le16\|h\|_1 .
+\end{equation}
+
+\section{A walk on a tree}
+
+For an integer $m$ tending to infinity put
+$q=\lceil\sqrt m\rceil$ and $Q=2^q$. Put centers
+$o_0,\ldots,o_m$ on a path, with $2^s$ edges between $o_s$ and
+$o_{s+1}$. At each $o_s$ attach a perfect binary tree of
+$q+s$ levels by a single edge to its root. Let $B_s$ consist of
+$o_s$ and this attached tree, so $|B_s|=Q2^s$. Write $T_m$ for the
+entire tree, whose degrees are at most three. Let $Y$ start at $o_0$
+and move to each neighbor with probability $1/d$, holding with
+the remaining probability.
+
+The use of binary trees on a path is inspired by the hitting-time
+example of \cite[Claim~2.2]{NPZ}. Here the sizes of the attached
+trees increase in the direction of travel in proportion to the
+following path lengths. The resulting masses and resistances double
+together. This will realize \eqref{eq:finite} at many different
+scales on the same graph.
+
+For $q+a\le i\le m-b-1$, set
+\[
+ p_i=\frac{\lambda}{\lambda+dQ4^i}.
+\]
+Let $S_i$ be the sum of $k$ independent random variables each having
+law $\PP(G=s)=p_i(1-p_i)^s$, $s=0,1,\ldots$, independent of $Y$.
+
+\begin{lemma}\label{lem:tree}
+For all sufficiently large $m$, uniformly over the indicated $i$,
+\[
+                     \PP_{o_0}(Y_{S_i}\in B_i)\ge0.339345 .
+\]
+\end{lemma}
+
+\begin{proof}
+Kill the walk on first reaching $o_{i+b+1}$, which can only reduce
+the probability in question. Write $V$ for the vertices reachable
+before killing, and assign value zero at this boundary point. Let
+$P$ be the substochastic transition matrix on $V$. For functions
+on $V$ write
+\[
+ \mathcal R f=\sum_{s\ge0}p_i(1-p_i)^s P^s f .
+\]
+By independence the probability with killing is
+$(\mathcal R^k\one_{B_i})(o_0)$. For $u=\mathcal R f$,
+the equation $u=p_i f+(1-p_i)Pu$ becomes, on multiplying by
+the vertex mass $\mu=1/(Q2^i)$ after dividing by $p_i/\lambda$,
+\begin{equation}\label{eq:graph}
+ \lambda\mu(u(v)-f(v))+
+    2^i\sum_{w\sim v}(u(v)-u(w))=0,\qquad v\in V.
+\end{equation}
+This sum includes the boundary when adjacent.
+With these masses each $B_{i+j}$ for $j\in J$ has mass $m_j$.
+The mass $\eta$ of all other vertices of $V$ satisfies
+\[
+ \eta\le\sum_{s=0}^{i-a-1}2^{s-i}
+       +\frac1{Q2^i}\sum_{s=0}^{i+b}2^s
+    \le 2^{-a}+16/Q .
+\]
+The total mass of $V$ is at most $32$.
+
+Suppose $0\le f\le1$, so $0\le u\le1$. For any edge, sum
+\eqref{eq:graph} over the component on the side away from the
+boundary after deleting that edge. All the interior differences
+cancel, leaving
+\[
+                 |u(v)-u(w)|\le32\lambda\,2^{-i}
+                 \quad\text{on every edge}.
+\]
+Write $U_j=u(o_{i+j})$ for the vector of center values. It follows that
+\begin{align}
+ \max_{j\in J}\max_{v\in B_{i+j}}|u(v)-U_j|
+       &\le32\lambda(q+m)2^{-i}=:\delta ,\label{eq:flat}\\
+ |u(o_0)-U_{-a}|&\le32\lambda\,2^{-a} .\label{eq:start}
+\end{align}
+The first estimate uses the depth of the attached trees. The second
+uses the path length $2^{i-a}-1$. Since $i\ge q+a$, we have
+$\delta=o(1)$ uniformly in $i$.
+
+For each $j\in J$ take a test function $\phi_j$ with value one at
+$o_{i+j}$ and zero at the other selected centers and the boundary.
+Interpolate linearly on each path between successive selected centers
+and up to the boundary. Extend constantly from each center to its
+attached tree and from the leftmost selected center over the whole
+part to its left. Then $\phi_j\ge0$ and $\sum_j\phi_j\le1$.
+Multiply \eqref{eq:graph} by $\phi_j$ and sum over $V$. On the
+path of length $2^{i+s}$ between consecutive centers with offsets
+$s,s+1$, the difference of test values per edge is constant.
+Thus summing the edge terms telescopes to the endpoint difference
+of $u$ times the endpoint difference of $\phi_j$, weighted by
+$2^i/2^{i+s}=2^{-s}$. This gives exactly $(LU)_j$ after adding all
+paths.
+
+
+Let $\bar f_j$ be the average of $f$ on $B_{i+j}$. The preceding
+test and \eqref{eq:flat} give
+\[
+                AU=\lambda D\bar f+h,\qquad
+                \|h\|_1\le\lambda(16\delta+\eta).
+\]
+Indeed replacing $u$ by its center value on each selected set costs
+at most $\lambda\delta$ times the sum of their masses. On all other
+vertices use $|u-f|\le1$ and $\sum_j\phi_j\le1$.
+By \eqref{eq:inverse} and \eqref{eq:flat},
+\[
+         \|\bar u-R\bar f\|_\infty
+             \le\delta+16\lambda(16\delta+\eta).
+\]
+Starting from $f=\one_{B_i}$ gives $\bar f=e_0$.
+Iterating the last estimate $k$ times, using contractivity of $R$,
+and then returning to $o_0$ by \eqref{eq:flat} and \eqref{eq:start},
+we get
+\[
+ \left|(\mathcal R^k\one_{B_i})(o_0)-(R^ke_0)_{-a}\right|
+ \le k\bigl(\delta+16\lambda(16\delta+\eta)\bigr)
+           +\delta+32\lambda\,2^{-a}.
+\]
+The upper limit of this error is at most
+$(16k+32)\lambda\,2^{-a}<0.000002$. The conclusion follows since
+$1457492055/2^{32}>0.339347$ in Lemma~\ref{lem:finite}.
+\end{proof}
+
+\section{Regular graphs with a prescribed girth bound}
+
+We need a walk on a simple regular graph whose projection makes
+exactly the holding moves of the last section. We adapt the switching
+method of Erd\H os and Sachs \cite{ES}, restricting each change to a
+single fiber so that the prescribed transition probabilities survive.
+
+\begin{lemma}\label{lem:fibers}
+For any finite tree $T$ with maximum degree at most $d$, and any
+integer $g\ge4$, there is a connected simple bipartite $d$-regular
+graph $G$ of girth at least $g$, with
+\[
+     |T|\le |G|\le C_d(d-1)^g |T|.
+\]
+There is a map onto $T$ under which a vertex over $v$ has exactly
+one neighbor over each neighbor of $v$, and every other neighbor
+over $v$ itself.
+\end{lemma}
+
+\begin{proof}
+Let $h=2+d\sum_{r=0}^{g-1}(d-1)^r$. Start with $2h$ labeled
+copies of $T$, coloring half of them with the opposite choice of
+bipartition. The $2h$ copies of each vertex form its fiber, with
+$h$ red and $h$ blue vertices. Add as many red--blue edges within
+fibers as possible subject to simplicity, maximum degree at most $d$
+and girth at least $g$. Here we maximize the total number over all
+choices, while keeping all original edges.
+
+Suppose a fiber is deficient. The sum of its internal degrees is
+the same on both colors, and the external degrees are fixed, so
+there are deficient vertices $u$ red and $v$ blue in this fiber.
+A ball of radius $g$ contains at most $h-1$ vertices. Thus there
+is a vertex in the same fiber outside both radius-$g$ balls about
+$u,v$. It must be full, since otherwise one could add an edge to
+the deficient vertex of opposite color. Moreover a deficient
+fiber has external degree less than $d$. Hence this full vertex
+has an internal edge $xy$, with $x$ red and $y$ blue. Both ends
+are at distance at least $g$ from both $u$ and $v$.
+
+Delete $xy$ and add $uy$ and $xv$. Any cycle using just one of
+the new edges has length at least $g+1$. For a cycle using both,
+the remaining two paths either connect $u$ to $x$ and $v$ to $y$,
+or connect $u$ to $v$ and $x$ to $y$. In the first case both paths
+have length at least $g$. In the second the path from $x$ to $y$
+has length at least $g-1$ by the old girth. Thus the switch is
+allowed, contradicting maximality. Every vertex is full.
+Take one connected component. It contains at least one whole
+copy of $T$, and $2h\le C_d(d-1)^g$ for a constant depending
+only on $d$. The original edges supply the claimed projection.
+\end{proof}
+
+\section{The contribution of both parities}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{lem:fibers} to $T_m$ with
+\[
+ g=4+\lceil\sqrt m\rceil+
+    \left\lceil\frac{\gamma}{1-\gamma}\,m\log_{d-1}2\right\rceil .
+\]
+Write $n_m=|G_m|$ and start at any lift $x_m$ of $o_0$.
+Simple random walk on $G_m$ projects exactly to $Y$ because of
+the neighbor counts in the lemma. There are $Q(2^{m+1}-1)$
+vertices in the sets $B_s$ and fewer than $2^m$ other vertices
+in $T_m$. Consequently
+\[
+ m\log2\le\log n_m\le m\log2+g\log(d-1)+O_d(\sqrt m)
+       =\frac{m\log2}{1-\gamma}+O_d(\sqrt m).
+\]
+This gives the claimed lower bound on normalized girth.
+
+For each $i$ in Lemma~\ref{lem:tree} let $\widetilde B_i$ denote
+the inverse image of $B_i$ in $G_m$. At any deterministic consecutive
+times $s,s+1$ the supports of the two walk distributions are disjoint
+by bipartiteness. Therefore
+\[
+ \sum_{y\in\widetilde B_i} p^*(x_m,y)
+        \ge\PP_{o_0}(Y_s\in B_i)+\PP_{o_0}(Y_{s+1}\in B_i).
+\]
+Average this inequality over $s=S_i$. The law of a geometric
+variable used in $S_i$ and its shift by one have total variation
+distance $p_i$, by summing the decreasing probabilities. Convolution
+with the other variables cannot increase this distance. The two
+averaged terms thus differ by at most $p_i$. Lemma~\ref{lem:tree}
+gives
+\[
+             \sum_{y\in\widetilde B_i}p^*(x_m,y)\ge0.67869-p_i .
+\]
+The sets are disjoint, their number is $m-o(m)$ and the largest
+$p_i$ tends to zero. Summing proves the lower limit. For the strict comparison use $\log2<0.6932$, $\pi>3.1415$
+and $e>2.718$. The first follows by summing six terms of
+$2\operatorname{atanh}(1/3)$ with a geometric tail of ratio $1/9$,
+the second by the classical bound $333/106<\pi$, and the third
+by summing $1/j!$ through $j=6$.
+\end{proof}
+
+\section*{Provenance and checks}
+
+This candidate counterexample awaits independent review. The question,
+cycle constant and prior logarithmic estimate are from \cite{NPZ}.
+Their separate construction with binary trees on a path suggested
+the use of trees here. The proposed contribution is the choice of
+doubling masses and path lengths together with the geometric-time
+comparison and a regular bipartite construction that preserves the
+walk while forcing logarithmic girth. The finite
+calculation in Lemma~\ref{lem:finite} is part of the proof. Both
+scripts use only standard Python and exact arithmetic. They check the
+44-state system, leaving the reduction to that system and the
+asymptotic estimates for mathematical review. As a further test,
+\texttt{fibers.py} builds four finite examples for Lemma~\ref{lem:fibers}
+and verifies all projection counts and girth bounds. It also checks
+the rational comparisons in the last step of the proof.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 19:22 UTC (11:22 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/maximal}{\texttt{problems/graph-hunt-2/maximal}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{ES}
+P.~Erd\H os and H.~Sachs,
+Regul\"are Graphen gegebener Taillenweite mit minimaler Knotenzahl,
+\emph{Wiss. Z. Univ. Halle (Math. Nat.)} \textbf{12} (1963),
+251--257. Bibliographic entry in
+\href{https://aeb.win.tue.nl/drg/graphs/cages/cages.html}{Brouwer's cage survey}.
+\bibitem{NPZ}
+J.~Norris, Y.~Peres and A.~Zhai,
+Surprise probabilities in Markov chains,
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 603--627.
+\href{https://doi.org/10.1017/S0963548317000074}{doi:10.1017/S0963548317000074}.
+Numbering quoted from
+\href{https://arxiv.org/abs/1408.0822v1}{arXiv:1408.0822v1}
+(4 August 2014).
+\end{thebibliography}
+\end{document}

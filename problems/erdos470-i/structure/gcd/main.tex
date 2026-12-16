@@ -1,0 +1,339 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Common divisors and the number of primes in an odd weird multiple},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird multiples}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Common divisors and the number of\\[3pt]primes in an odd weird multiple\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 16 December 2026, 19:39 UTC (11:39 PST)\par}
+\end{center}
+
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\begin{abstract}
+Suppose $m$ is odd, deficient and near abundance, and its
+proper divisor sums cover all but the usual two omissions.
+Under a divisibility condition on $\sigma(m)$, any odd weird
+multiple $mt$ with coprime factors must have strictly more than
+$\gcd(m,\sigma(m)/2)$ distinct primes in $t$. We obtain a
+quantitative version at the first prime exceeding the
+prime-power cutoff. The common divisor can grow multiplicatively
+along chains of primes dividing earlier divisor sums. For
+example, an odd weird multiple of $1365\cdot30941$ with exponent
+of $13$ congruent to $4$ modulo $10$ would need at least
+$92830$ distinct prime factors.
+\end{abstract}
+
+\section{The bound}
+
+Write $\sigma(n)$ for the sum of the positive divisors,
+$s(n)=\sigma(n)-n$ and $u(n)=n-s(n)$ for the deficiency.
+Let $\PP(n)$ consist of the sums of subsets of the distinct
+proper positive divisors. An abundant $n$, meaning $u(n)<0$,
+is weird when $n\notin\PP(n)$. Equivalently, $-u(n)\notin
+\PP(n)$ by taking complements. Any divisor $d$ with
+$d\in\PP(d)$ excludes weirdness by scaling.
+
+Benkoski and Erd\H{o}s \cite{BE,Bloom} ask if there exists
+an odd weird number. We give a necessary condition for a
+class of such numbers. Write $\omega(t)$ for the number of
+distinct prime factors of $t$.
+
+\begin{theorem}\label{gcd}
+Suppose $m\ge315$ is odd with
+\[
+      0.96m\le s(m)<m,\qquad [3,s(m)-3]\subseteq\PP(m),
+                     \qquad 6\mid u(m).
+\]
+If $mt$ is odd and weird with $\gcd(m,t)=1$, then
+\[
+                  \omega(t)>G,\qquad G=\gcd(m,\sigma(m)/2).
+\]
+If $u(m)>2G$, then $\omega(t)\ge G+2$.
+\end{theorem}
+
+The assertion $\omega(t)>3$ for $G=3$ is the companion result \cite{three}.
+For larger $G$, the strict inequality comes from bounding
+the spacing of primes after the cutoff using residue classes
+modulo $210$. The proof gives the following more local
+version.
+
+\begin{lemma}\label{jump}
+Suppose $n$ meets the hypotheses on $m$ in Theorem~\ref{gcd}.
+Put $d=u(n)/2$. If $nv$ is odd and weird with
+$\gcd(n,v)=1$ and every prime factor of $v$ at least
+$s(n)-4$, then
+\begin{equation}\label{strong}
+                       \omega(v)>d+\frac{d^2}{16n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The sums $3,5,7$ in $\PP(n)$ force $105\mid n$. Indeed,
+$3$ and $5$ must be present, and $7$ cannot be made from
+$1,3,5$. Moreover $4\mid\sigma(n)$. Otherwise, since
+$6\mid\sigma(n)$, we would have $2\parallel\sigma(n)$.
+An odd exponent of either $3$ or $7$ would already supply
+a factor four by pairing successive powers in its divisor
+sum. Both exponents must therefore be even, giving
+$3^2\cdot5\cdot7^2\mid n$, impossible since that divisor is
+abundant. Thus $d$ is an odd multiple of three.
+When $d=3$, \cite[Theorem 1]{three} gives $\omega(v)\ge4$,
+which suffices.
+
+Take $d\ge9$, so $n\ge50d$. Write $r=\omega(v)$ and index
+the primes of $v$ by $p_0<\cdots<p_{r-1}$. By the geometric
+ratio bound, abundance requires
+\begin{equation}\label{logs}
+ \frac{d}{n}+\frac{d^2}{2n^2}
+      \le-\log(1-d/n)
+      <\sum_{i<r}\log\left(1+\frac1{p_i-1}\right)
+      <\sum_{i<r}\frac1{p_i-1}.
+\end{equation}
+For $0\le i<d$ we will give offsets $z_i$ such that
+$p_i-1\ge n+z_i$ whenever that prime occurs, and
+\begin{equation}\label{offset}
+             \sum_{i<d}\left(z_i-\frac{z_i^2}{n+z_i}\right)
+                                      \ge -\frac{7d^2}{16}.
+\end{equation}
+We also have $p_d-1\ge n$ if $r>d$. Indeed these assertions
+give
+\[
+     \sum_{i<r}\frac1{p_i-1}
+         \le \frac dn+\frac{7d^2}{16n^2}+
+                    \frac{\max(0,r-d)}n
+\]
+by expanding each $1/(n+z_i)$ exactly. Together with
+\eqref{logs} this proves \eqref{strong}.
+
+All our primes exceed seven and satisfy $p_i\ge n-2d-4$.
+For $d=9,15,21,27$, list the integers $t_i$ starting at
+$-2d-4$ in increasing order subject to
+$\gcd(105+t_i,210)=1$. Since $n\equiv105\bmod210$,
+we may take $z_i=t_i-1$. The table lists the required sums
+over $0\le i<d$, and the next offset.
+\[
+\begin{array}{r|r|r|r}
+ d&\sum z_i&\sum z_i^2&z_d\\\hline
+ 9&-31&1217&21\\
+ 15&-49&6287&33\\
+ 21&-67&16349&45\\
+ 27&35&34235&63
+\end{array}
+\]
+Using $n+z_i\ge48d-5$ gives \eqref{offset} in all four rows.
+
+For $d\ge33$ write $C(x)$ for the number of positive integers
+at most $x$ relatively prime to $210$. For integer $x\ge0$,
+\[
+                   -45\le35C(x)-8x\le53.
+\]
+This expression is periodic modulo $210$ since
+$\varphi(210)=48$, and its extrema over a period occur
+at $10$ and $199$. Applying the bound to
+$[n-2d-4,p_i]$, which contains at least $i+1$ such integers,
+gives
+\[
+           p_i-1\ge n+z_i,\qquad z_i=35i/8-2d-14.
+\]
+In particular $z_d>0$, $|z_i|\le5d/2$ for $i<d$ and
+$n+z_i\ge47d$. The left side of \eqref{offset} is at least
+\[
+       d\left(\frac{3d-259}{16}-\frac{25d}{188}\right)
+                            \ge-\frac{7d^2}{16},
+\]
+the last step holding for $d\ge33$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gcd}]
+Introduce the prime powers in $t$ with their full exponents,
+in increasing prime order. Every prefix $n$ has
+$s(n)\ge0.96n$ and $6\mid u(n)$ by multiplicativity of
+$\sigma$ on coprime factors. Moreover
+\[
+                          G\mid u(n)/2
+\]
+since $G$ divides both $n$ and $\sigma(n)/2$.
+
+The interval at $3$ means $[3,s(n)-3]\subseteq\PP(n)$.
+By the cutoff of Yu \cite{Yu1,Yu2} as stated in
+\cite[Lemma 2]{companion}, this interval persists when
+adjoining the next prime power to a deficient prefix
+provided the prime is at most $s(n)-5$. A perfect prefix
+is impossible. At an abundant prefix the interval would
+represent the excess, since it is at least six. Thus there
+is a first failure at some deficient prefix $n$, with all
+remaining primes at least $s(n)-4$. Apply Lemma~\ref{jump}.
+It gives strictly more than $u(n)/2\ge G$ remaining primes.
+If $n>m$, a further prime has already been introduced.
+If $n=m$ and $u(m)>2G$, then $u(n)/2\ge2G$ by divisibility.
+This proves both claims.
+\end{proof}
+
+\section{Primes dividing earlier divisor sums}
+
+In the factor-chain method for odd perfect numbers, divisors
+of prime-power sums constrain the next primes
+\cite[p.~432]{Brent}. Here we consider only primes already
+known to divide the proposed odd weird number.
+
+\begin{corollary}\label{chain}
+Under the hypotheses of Theorem~\ref{gcd}, let $q_1,\ldots,q_k$
+be distinct primes dividing $t$, with exact exponents
+$e_1,\ldots,e_k$ in $t$. Suppose each $q_i$ divides either
+$\sigma(m)$ or $\sigma(q_j^{e_j})$ for some $j<i$. Then
+\[
+               \omega(t)\ge k+1+
+                                  G\prod_{i=1}^k q_i.
+\]
+\end{corollary}
+\begin{proof}
+Introduce these powers first, in the indicated order.
+At each step with current prefix $n$ the next prime
+$q_i$ divides $\sigma(n)$. Since $6\mid\sigma(n)$ and
+$q_i$ is coprime to six, $q_i\le\sigma(n)/6<s(n)-5$.
+The cutoff argument gives the interval at $3$ for each
+prefix, which therefore stays deficient. Put
+$M=m\prod q_i^{e_i}$. Then $G\prod q_i$ divides both
+$M$ and $\sigma(M)/2$, since the new primes are distinct
+and coprime to $G$. Apply Theorem~\ref{gcd} at $M$.
+\end{proof}
+
+\begin{corollary}\label{thirteen}
+Let $N$ be odd and weird with $1365\mid N$ and let
+$a$ be the exponent of $13$ in $N$. If $a$ is even and
+a prime $q\ge107$ divides both $N$ and $13^{a+1}-1$, then
+\[
+                         \omega(N)\ge3q+7.
+\]
+In particular the following conditions each imply the
+indicated minimum number of distinct primes.
+\[
+\begin{array}{r|l|r}
+ q\mid N & a & \omega(N)\ \text{at least}\\\hline
+ 30941& a\equiv4\bmod10&92830\\
+ 5229043& a\equiv6\bmod14&15687136
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+As shown in \cite[Section 2]{companion}, $3,5,7$ cannot be
+repeated, and $m=105\cdot13^a$ has the interval at $3$,
+$\sigma(m)=16(13^{a+1}-1)$ and $u(m)=2\cdot13^a+16$.
+Our hypotheses require $a\ge4$, since the prime divisors
+of $13^3-1$ are $2,3,61$. We have $G\ge3$. If $q^e$ is
+the full power in $N$, then as in Corollary~\ref{chain},
+$M=mq^e$ has the interval at $3$ and
+$G'=\gcd(M,\sigma(M)/2)\ge3q$.
+
+The geometric bound gives
+\[
+ u(M)\ge q^e u(m)
+            \left(1-\frac{\sigma(m)}{(q-1)u(m)}\right)
+          > q^e(2\cdot13^4)\frac{2}{106}>6q,
+\]
+since $\sigma(m)/u(m)<104$. If $G'=3q$, the second
+conclusion of Theorem~\ref{gcd} gives at least $3q+2$
+further primes. If $G'>3q$, its first conclusion suffices.
+Adding the five primes of $M$ gives the claim. Finally,
+$30941=(13^5-1)/12$ and $5229043=(13^7-1)/12$ are prime
+by trial division. Each divides $13^{a+1}-1$ under the
+corresponding congruence.
+\end{proof}
+
+\section*{Scope and provenance}
+We use Yu's cutoff \cite{Yu1,Yu2}, the starting family in
+\cite{companion}, and the three-prime result of \cite{three}.
+Prime divisibility chains have long been used for perfect
+numbers \cite{Brent}. The proposed additions are the
+quantitative prime-spacing estimate, the bound in terms
+of a common divisor, and its use on chains in odd weird
+multiples. The numbers in Corollary~\ref{thirteen} are
+conditional bounds. The hypotheses might never hold for an
+odd weird number. This draft awaits independent review.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+All companion source files, scripts, and computational checks are published in the repository directory below. Unless explicitly noted above, the analytic arguments rely on the written proof and have not been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 16 December 2026, 19:39 UTC (11:39 PST).
+Original manuscript completed: 15 December 2026, 22:08 UTC (14:08 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/gcd}{\texttt{problems/erdos470-i/structure/gcd}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{BE}
+S.~J.~Benkoski and P.~Erd\H{o}s,
+On weird and pseudoperfect numbers,
+\emph{Math. Comp.} \textbf{28} (1974), 617--623.
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{Article}.
+
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/470}{Erd\H{o}s
+problem 470}, part I, accessed 15 December 2026.
+
+\bibitem{Yu1}
+Y.~Yu, Odd weird numbers (Erdos Problem \#470), a prime-power
+block criterion and prescribed multiplicities, Theorem~1
+(1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701743}{Zenodo preprint}.
+
+\bibitem{Yu2}
+Y.~Yu, The odd weird number problem (Erdos Problem 470),
+a prime-power cutoff and constructions with prescribed
+exponents, Theorem~1 (1 December 2026).
+\href{https://doi.org/10.5281/zenodo.24701729}{Zenodo preprint}.
+
+\bibitem{companion}
+Z.~J.~Lewis, \emph{Odd weird multiples of 315, 1155 and
+1365}, December 2026, preprint, and calculation
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure}{\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/erdos470-i/structure}{\texttt{problems/erdos470-i/structure}}}.
+
+
+\bibitem{three}
+Z.~J.~Lewis, \emph{Three primes above the cutoff},
+December 2026. The proof and numerical checks appear in
+the companion directory \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/three}{\texttt{problems/erdos470-i/structure/three}}.
+
+\bibitem{Brent}
+R.~P.~Brent and G.~L.~Cohen, A new lower bound for odd perfect
+numbers, \emph{Math. Comp.} \textbf{53} (1989), 431--437.
+\href{https://maths-people.anu.edu.au/brent/pd/rpb100.pdf}{Article}.
+\end{thebibliography}
+\end{document}
