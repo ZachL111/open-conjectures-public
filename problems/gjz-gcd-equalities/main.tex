@@ -1,0 +1,947 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The gcd conjecture of Guo, Jouhet and Zeng for alternating sums of binomial powers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The gcd conjecture of Guo, Jouhet and Zeng}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\newcommand{\Zp}{\mathbb Z_{(p)}}
+\newcommand{\ord}{\nu_p}
+\newcommand{\bs}{\beta^{*}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The gcd conjecture of Guo, Jouhet and Zeng\\[3pt] for alternating sums of binomial powers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 07:04 UTC (23:04 PST)\par}
+\end{center}
+
+\begin{abstract}
+For $S_s(n)=\sum_{k=-n}^{n}(-1)^k\binom{2n}{n+k}^s$, Guo, Jouhet and Zeng
+conjectured closed forms for the greatest common divisors of $S_{3r}(n)$,
+$S_{3r+1}(n)$ and $S_{3r+2}(n)$ over $r\ge1$, in terms of digit statistics
+of $n$ in the bases $3$, $7$ and $13$. We show that the second of the three
+equalities is false: at $n=74$ the predicted divisor $7\binom{148}{74}$ does not
+divide $S_4(74)$. A Lean proof of this refutation is included. More is true.
+At every $n\equiv164157502843\pmod{73^7}$ the prime $73$ divides
+$S_{3r+1}(n)/\binom{2n}n$ for all $r\ge1$, and $164157502843$ is the smallest
+positive integer with this property. Hence no formula built from the primes $7$
+and $13$ alone can describe the second gcd. We prove the corrected divisibility
+$\binom{2n}{n}7^{\beta^*(n)}13^{\gamma(n)}\mid S_{3r+1}(n)$, where $\beta^*$
+counts the base $7$ digits $1$ that receive no carry when $n$ is doubled, and we
+show that $7$ and $13$ divide the normalized gcd exactly when these statistics
+are positive. They are only lower bounds for the valuations: the difference can be arbitrarily large for both primes. The third equality holds, and more generally the gcd of
+$S_{hr+2}(n)$ over $r\ge1$ is $\binom{2n}n$ for every $h\ge1$. This part also
+follows from a theorem of Cao and Pan. For the first
+equality we prove that the exact power of $3$ is the predicted one, and that no
+prime below $200$ other than $3$ divides the normalized gcd. The tools are a
+chain formula for $S_s(n)/\binom{2n}n$, a digit factorization modulo $p$, and a
+block decomposition that controls higher powers of $p$.
+\end{abstract}
+
+\section{The question and the results}\label{sec:intro}
+
+For integers $n\ge0$ and $s\ge1$ put
+\[
+ S_s(n)=\sum_{k=-n}^{n}(-1)^k\binom{2n}{n+k}^{s},\qquad
+ H_s(n)=\frac{S_s(n)}{\binom{2n}{n}} .
+\]
+Calkin \cite{Calkin} proved that $\binom{2n}n$ divides $S_s(n)$, and Guo, Jouhet
+and Zeng \cite{GJZ} proved far reaching $q$-analogues. Section~\ref{sec:chain}
+recalls, with a self-contained proof, that $H_s(n)$ is a positive integer for $s\ge2$; for $s\ge3$ this is contained in
+\cite[Theorem 1.2]{GJZ} at $q=1$, and $H_2(n)=1$ is \cite[(2.5)]{GJZ} at $q=1$.
+Guo, Jouhet and Zeng \cite[Conjecture 5.3]{GJZ} asked whether the gcd of
+$S_r(n)$ over all $r\ge m$ is $\binom{2n}n$; Cao and Pan proved this
+\cite[Theorem 1.1]{CP}. The refined question is \cite[Conjecture 5.4, page 13]{GJZ}.
+
+To state it, write $n=[a_1\cdots a_r]_3=[b_1\cdots b_s]_7=[c_1\cdots c_t]_{13}$
+with the most significant digit first. In the words of \cite[page 12]{GJZ}:
+$\alpha(n)$ is the number of disconnected $2$s in $a_1\cdots a_r$, where two
+nonzero digits are disconnected if there is at least one $0$ between them;
+$\beta(n)$ is the number of $1$s in $b_1\cdots b_s$ which are not immediately
+followed by a $4$, $5$ or $6$; and $\gamma(n)$ is the number of $1$s in
+$c_1\cdots c_t$ which are immediately followed by one of $7,\dots,12$, or
+immediately followed by a number of $6$s and then one of $7,\dots,12$.
+We read $\alpha(n)$ as the number of maximal blocks of nonzero ternary digits
+that contain a $2$, which is the largest number of pairwise disconnected $2$s; this
+agrees with the examples of the source, for instance $\alpha(1640)=\alpha([2020202]_3)=4$. The source checks the definitions on examples such as
+$\alpha(185)=2$, $\beta(2480)=1$ and $\gamma(3296)=1$.
+
+\medskip\noindent\textbf{Conjecture 5.4 of \cite{GJZ}.} For every positive integer $n$,
+\begin{align*}
+ \gcd\bigl(S_{3r}(n),\ r=1,2,\dots\bigr)&=\binom{2n}{n}3^{\alpha(n)},\\
+ \gcd\bigl(S_{3r+1}(n),\ r=1,2,\dots\bigr)&=\binom{2n}{n}7^{\beta(n)}13^{\gamma(n)},\\
+ \gcd\bigl(S_{3r+2}(n),\ r=1,2,\dots\bigr)&=\binom{2n}{n}.
+\end{align*}
+
+Since $\binom{2n}n$ divides every $S_s(n)$, the three statements concern
+\[
+ G_j(n)=\gcd\bigl(H_{3r+j}(n),\ r=1,2,\dots\bigr),\qquad j=0,1,2,
+\]
+and predict $G_0=3^{\alpha}$, $G_1=7^{\beta}13^{\gamma}$ and $G_2=1$.
+
+\subsection{The refutation}
+
+\begin{theorem}\label{thm:74}
+The second equality fails at $n=74$. In base $7$, $74=[134]_7$, so $\beta(74)=1$;
+in base $13$, $74=[5\,9]_{13}$, so $\gamma(74)=0$. The prediction would make
+$7\binom{148}{74}$ divide $S_4(74)$. In fact
+\[
+ S_4(74)\equiv 5\binom{148}{74}\pmod{7\binom{148}{74}},
+\]
+that is, $H_4(74)\equiv5\pmod 7$, where
+\begin{align*}
+ \binom{148}{74}&=23362265873332749085315221863910685052043000,\\
+ H_4(74)&=677456925474577805761824344586828941546945402123957025727297238\\
+ &\phantom{{}={}}349219570649500117100317826011596484205046860879 .
+\end{align*}
+\end{theorem}
+
+The theorem is a finite computation with exact integers, which any computer
+algebra system confirms in a fraction of a second. It can also be checked by
+hand with the digit factorization of Section~\ref{sec:digits}:
+$H_4(74)\equiv79459\cdot6637\cdot13\equiv2\cdot1\cdot6\equiv5\pmod7$
+(Example~\ref{ex:74}). The statement is also proved in Lean~4 with Mathlib,
+by kernel evaluation of the exact sum (Section~\ref{sec:verify}). Among $n<400$
+the second equality fails exactly at $n=74,75,76$, the only $n<400$ where a
+base $7$ digit $1$ is followed by a run of $3$s and then a $4$, $5$ or $6$
+(Lemma~\ref{lem:carries}). For the other $n<400$ an exact computation gives
+$\gcd(H_4(n),H_7(n),\dots,H_{3R+1}(n))=7^{\beta(n)}13^{\gamma(n)}$ with some $R\le5$, and
+Theorem~\ref{thm:second}(a) below supplies the reverse divisibility, so the second
+equality holds there. In the same way the first equality holds for every $n<400$.
+
+\subsection{The second progression}
+
+When $n$ is doubled in base $p$, let $b_i\in\{0,1\}$ be the carry entering the
+digit $x_i$ of $n$, so $b_0=0$ and $b_{i+1}=\lfloor(2x_i+b_i)/p\rfloor$.
+Let $\bs(n)$ be the number of base $7$ digits $x_i=1$ with $b_i=0$.
+Lemma~\ref{lem:carries} shows $\bs(n)\le\beta(n)$, with equality unless some digit
+$1$ is followed by a nonempty run of $3$s and then one of $4,5,6$, and that
+$\gamma(n)$ is exactly the number of base $13$ digits $x_i=1$ with $b_i=1$.
+
+\begin{theorem}\label{thm:second}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(a)] $7^{\bs(n)}13^{\gamma(n)}$ divides $H_{3r+1}(n)$ for every $r\ge1$. Hence
+\[
+ \binom{2n}n7^{\bs(n)}13^{\gamma(n)}\ \text{divides}\ \gcd\bigl(S_{3r+1}(n),\ r=1,2,\dots\bigr).
+\]
+\item[(b)] $7\mid G_1(n)$ if and only if $\bs(n)\ge1$, and $13\mid G_1(n)$ if
+and only if $\gamma(n)\ge1$. If $\bs(n)=0$ then $7\nmid H_{10}(n)$, and if
+$\gamma(n)=0$ then $13\nmid H_{10}(n)$.
+\item[(c)] Let $n_0=164157502843=[1,6,13,40,20,35,48]_{73}$. If $n\equiv n_0\pmod{73^7}$
+then $73\mid H_{3r+1}(n)$ for every $r\ge1$, so $73\mid G_1(n)$. The integer $n_0$ is the
+smallest positive $n$ with $73\mid G_1(n)$.
+\item[(d)] Apart from $7$, $13$ and $73$, no prime $p<200$ divides $G_1(n)$ for
+any $n$, and no prime $p\equiv2\pmod3$ divides $G_1(n)$ for any $n$.
+\item[(e)] The divisor in (a) is not exact either. For every $d\ge1$ there are infinitely many $n$
+with $7^{\bs(n)+d}\mid G_1(n)$, and infinitely many $n$ with $13^{\gamma(n)+d}\mid G_1(n)$.
+\end{enumerate}
+\end{theorem}
+
+By (c), no formula $G_1(n)=7^{u(n)}13^{v(n)}$ with any functions $u,v$ can hold.
+By (b), $\beta(n)-\nu_7(G_1(n))$ is unbounded: for
+$n=74(1+7^4+\dots+7^{4(m-1)})$ one has $\beta(n)=m$ and $\bs(n)=0$, so $7\nmid G_1(n)$.
+By (e), $\nu_7(G_1(n))-\bs(n)$ and $\nu_{13}(G_1(n))-\gamma(n)$ are unbounded as well. The $n$ that we construct for
+$7$ have no base $7$ digit $3$, so $\bs(n)=\beta(n)$ and they exceed the original prediction too.
+A formula for these valuations, and the list of primes that divide some $G_1(n)$, remain open; see Section~\ref{sec:open}.
+
+\subsection{The third and first progressions}
+
+\begin{theorem}\label{thm:third}
+For every $n\ge1$ and every $h\ge1$,
+$\gcd\bigl(S_{hr+2}(n),\ r=1,2,\dots\bigr)=\binom{2n}{n}$. In particular the third
+equality of Conjecture 5.4 holds.
+\end{theorem}
+
+This theorem is not a new contribution in substance. Put $C=\binom{2n}n$. Cao and Pan
+\cite[Theorem 1.1]{CP} proved that $\nu_p(S_s(n))=\nu_p(C)$ for every prime $p\mid C$ if
+$s\equiv2\pmod{\varphi(C)\,C}$. For a prime $p\nmid C$ and $s\equiv2\pmod{p-1}$, $s\ge2$, Fermat's
+theorem gives $S_s(n)\equiv S_2(n)=C\not\equiv0\pmod p$. Both congruences for $s$ can be met by some
+$s=hr+2$ with $r\ge1$, and the theorem follows. We include a short proof because it is immediate
+from the digit factorization.
+
+\begin{theorem}\label{thm:first}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(a)] $3^{\alpha(n)}$ divides $H_{3r}(n)$ for every $r\ge1$, and
+$H_6(n)/3^{\alpha(n)}\equiv1\pmod3$. Hence $\nu_3(G_0(n))=\alpha(n)$.
+\item[(b)] No prime $p\equiv2\pmod 3$ (in particular not $2$) and no prime $p<200$ other than $3$ divides $G_0(n)$.
+\end{enumerate}
+Consequently $G_0(n)=3^{\alpha(n)}m$, where every prime factor of $m$ is
+congruent to $1$ modulo $3$ and larger than $200$.
+\end{theorem}
+
+The first equality is therefore proved up to primes $p\equiv1\pmod3$ with $p>200$,
+and we do not settle those.
+
+\subsection{Method and prior work}
+Section~\ref{sec:chain} writes $H_s(n)$ as a sum over decreasing chains.
+For $b=0$ and $s\ge3$ this chain formula is the case $q=1$, $m=s$, $n_1=\dots=n_s=n$ of \cite[Theorem 1.2, (1.3)]{GJZ}
+(for $s=2$ it is \cite[(2.5)]{GJZ} at $q=1$), and our proof
+follows their recurrence \cite[Lemma 2.1]{GJZ}, with Vandermonde's identity in place of the $q$-Pfaff--Saalsch\"utz identity.
+The case $b=1$, which gives the local factors at a position with an incoming carry, is the same argument with the weights
+$(-1)^k(2k+1)$.
+Section~\ref{sec:digits} uses Lucas's theorem to factor $H_s(n)$ modulo a prime
+$p$ into local factors, one for each base $p$ digit of $n$ and its incoming carry,
+each of which is a small binomial sum. This settles Theorem~\ref{thm:74},
+Theorem~\ref{thm:second}(b) to (d), Theorem~\ref{thm:third} and
+Theorem~\ref{thm:first}(b), with finite certificates in
+Sections~\ref{sec:digits}, \ref{sec:73} and \ref{sec:primes}.
+Section~\ref{sec:blocks} controls higher powers of $p$ by a decomposition of the
+chain sum into blocks of consecutive digits; it proves
+Theorem~\ref{thm:second}(a) and (e) and Theorem~\ref{thm:first}(a). This block
+decomposition is close in spirit to the treatment of digit blocks in Dwork type
+congruences by Mellit and Vlasenko \cite{MV}, but the proof here is direct.
+The third equality is a consequence of the theorem of Cao and Pan \cite{CP}, as explained after
+Theorem~\ref{thm:third}; their paper settles Conjectures 5.1 to 5.3 of \cite{GJZ} and does not
+mention Conjecture 5.4. A search of the works citing \cite{GJZ}
+did not find an earlier treatment of Conjecture 5.4.
+
+\section{Chain sums}\label{sec:chain}
+
+Throughout, $1/m!=0$ for negative integers $m$, and $\binom{a}{c}=0$ unless
+$0\le c\le a$. For integers $X,Y,t\ge0$ define the chain sum
+\[
+ Z_t(X,Y)=\sum_{X=z_0\ge z_1\ge\cdots\ge z_t\ge0}\ \prod_{i=1}^{t}\binom{z_{i-1}}{z_i}\binom{Y}{X-z_i},
+\]
+with $Z_0(X,Y)=1$. It is a nonnegative integer, and the constant chain $z_i=X$ contributes $1$.
+
+\begin{lemma}\label{lem:vdm}
+Let $b\in\{0,1\}$ and put $D_w(k)=(w-k)!\,(w+k+b)!$. For integers $z,x\ge0$ and $k$,
+\[
+ \frac{(z+x+b)!}{D_z(k)D_x(k)}=\sum_{u=0}^{\min(z,x)}\frac{1}{(z-u)!\,(x-u)!\,D_u(k)},
+\]
+where both sides are read with the convention $1/D=0$ when a factorial argument is negative.
+\end{lemma}
+
+\begin{proof}
+If $k>\min(z,x)$ or $k+b<-\min(z,x)$, both sides vanish: on the right, every
+$u\le\min(z,x)$ has $u-k<0$ or $u+k+b<0$. Otherwise $z-k\ge0$ and $x+k+b\ge0$.
+Multiply by $(z-k)!(x+k+b)!$. The left side becomes $\binom{z+x+b}{x-k}$ and the right side
+becomes $\sum_u\binom{z-k}{u-k}\binom{x+k+b}{x-u}$. By Vandermonde's identity the
+sum of this expression over all integers $u$ is $\binom{z+x+b}{x-k}$. A term is nonzero only if
+$u\ge k$, $u\ge-k-b$, $u\le z$ and $u\le x$, and the first two conditions give $u\ge0$
+because $b\le1$. So the sum over all $u$ equals the sum over $0\le u\le\min(z,x)$.
+\end{proof}
+
+For $b=0$ let $R_0=\mathbb Z$ and $\lambda_k=(-1)^k$; for $b=1$ let
+$R_1=\{0,1,2,\dots\}$ and $\lambda_k=(-1)^k(2k+1)$.
+
+\begin{lemma}\label{lem:base}
+For $u\ge0$, $\sum_{k\in R_b}\lambda_k/D_u(k)$ equals $1$ if $u=0$ and $0$ if $u\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $b=0$ the sum is $\sum_k(-1)^k\binom{2u}{u-k}/(2u)!=(1-1)^{2u}/(2u)!$.
+For $b=1$ and $u=0$ only $k=0$ contributes, giving $1$. For $b=1$ and $u\ge1$,
+the map $k\mapsto-1-k$ preserves $D_u(k)$ and $\lambda_k$, and exchanges
+$k\ge0$ with $k\le-1$. Hence twice the sum is
+$\sum_{k\in\mathbb Z}(-1)^k(2k+1)\binom{2u+1}{u-k}/(2u+1)!$. Substituting
+$m=u-k$ turns it into $(-1)^u\sum_{m}(-1)^m(2u+1-2m)\binom{2u+1}{m}/(2u+1)!$,
+which vanishes because $\sum_m(-1)^m\binom{N}{m}=\sum_m(-1)^m m\binom Nm=0$ for $N\ge2$.
+\end{proof}
+
+\begin{proposition}\label{prop:chain}
+For $b\in\{0,1\}$, $x\ge0$ and $s\ge2$,
+\[
+ Z_{s-2}(x,2x+b)=\frac{x!^2}{(2x+b)!}\sum_{k\in R_b}\lambda_k\binom{2x+b}{x-k}^{s}.
+\]
+In particular $H_s(n)=Z_{s-2}(n,2n)$ is a positive integer for all $n\ge0$ and $s\ge2$.
+\end{proposition}
+
+\begin{proof}
+Fix $x$ and $b$. For $0\le z\le x$ and $t\ge0$ let
+\[
+ J_t(z)=z!\,x!\,(z+x+b)!\,(2x+b)!^{t}\sum_{k\in R_b}\frac{\lambda_k}{D_z(k)D_x(k)^{t+1}} .
+\]
+Apply Lemma~\ref{lem:vdm} to the factor $(z+x+b)!/(D_z(k)D_x(k))$. For $t\ge1$ this gives
+\[
+ J_t(z)=z!\,x!\,(2x+b)!^{t}\sum_{u=0}^{z}\frac{1}{(z-u)!\,(x-u)!}
+ \sum_{k}\frac{\lambda_k}{D_u(k)D_x(k)^{t}}
+ =\sum_{u=0}^{z}\binom zu\binom{2x+b}{x-u}J_{t-1}(u),
+\]
+using $z!/(z-u)!=\binom zu u!$ and $(2x+b)!/(x-u)!=\binom{2x+b}{x-u}(x+u+b)!$.
+For $t=0$ the same step and Lemma~\ref{lem:base} give $J_0(z)=z!\,x!/(z!\,x!)=1$.
+By induction $J_t(z)$ is the chain sum from $z_0=z$ with weights
+$\binom{z_{i-1}}{z_i}\binom{2x+b}{x-z_i}$, so $J_t(x)=Z_t(x,2x+b)$. On the other hand
+$\binom{2x+b}{x-k}=(2x+b)!/D_x(k)$ gives
+$J_t(x)=x!^2(2x+b)!^{-1}\sum_k\lambda_k\binom{2x+b}{x-k}^{t+2}$. Take $t=s-2$.
+For $b=0$ the right side is $H_s(x)$, since $\binom{2x}{x-k}=\binom{2x}{x+k}$.
+\end{proof}
+
+\begin{definition}\label{def:local}
+For $x\ge0$, $b\in\{0,1\}$ and $s\ge2$ let $\ell_s(x,b)=Z_{s-2}(x,2x+b)$. Thus
+$\ell_s(x,0)=H_s(x)$ and
+\[
+ \ell_s(x,1)=\frac{x!^2}{(2x+1)!}\sum_{k=0}^{x}(-1)^k(2k+1)\binom{2x+1}{x-k}^{s}.
+\]
+Write $\ell_s(x,b)=T_s(x,b)/D(x,b)$ with $D(x,b)=(2x+b)!/x!^2$ and
+$T_s(x,b)=\sum_{k\in R_b}\lambda_k\binom{2x+b}{x-k}^s$.
+\end{definition}
+
+For example $\ell_s(0,b)=1$, $\ell_2(x,b)=1$, $\ell_s(1,0)=2^{s-1}-1$ and
+$\ell_s(1,1)=(3^{s-1}-1)/2$. More generally a chain from $1$ stays at $1$ for some steps and
+then drops to $0$, so
+\begin{equation}
+ Z_t(1,y)=1+y+\dots+y^{t}. \label{eq:one}
+\end{equation}
+
+\section{The digit factorization modulo a prime}\label{sec:digits}
+
+Lucas's theorem states that $\binom{A}{C}\equiv\prod_i\binom{a_i}{c_i}\pmod p$
+for a prime $p$ and base $p$ digits $a_i,c_i$ of $A,C$; it follows by comparing
+coefficients in $(1+T)^{A}\equiv\prod_i(1+T^{p^i})^{a_i}$ over $\mathbb F_p$.
+In particular $\binom AC\not\equiv0$ forces $c_i\le a_i$ for every $i$.
+
+\begin{proposition}\label{prop:digits}
+Let $p$ be prime and let $X,Y\ge0$ have base $p$ digits $x_i,y_i$. Then
+$Z_t(X,Y)\equiv\prod_i Z_t(x_i,y_i)\pmod p$.
+\end{proposition}
+
+\begin{proof}
+Modulo $p$ only chains with $z_i$ digitwise at most $z_{i-1}$ survive, by Lucas's
+theorem applied to $\binom{z_{i-1}}{z_i}$. Along such a chain every $z_i$ is digitwise
+at most $X$, so $X-z_i$ has digits $x_j-z_{i,j}$, and Lucas's theorem gives
+$\binom{z_{i-1}}{z_i}\binom{Y}{X-z_i}\equiv\prod_j\binom{z_{i-1,j}}{z_{i,j}}\binom{y_j}{x_j-z_{i,j}}$.
+A digitwise decreasing chain is the same as a family of decreasing chains of digits,
+one for each position $j$, starting at $x_j$. Summing the product over these
+independent families gives the product of the local chain sums.
+\end{proof}
+
+Now let $n\ge0$, let $x_i$ be its base $p$ digits and $b_i$ the incoming carries
+when $n$ is doubled, so that the digits of $2n$ are $y_i=2x_i+b_i-pb_{i+1}$.
+
+\begin{theorem}[Digit factorization]\label{thm:digits}
+For every prime $p$, every $n\ge0$ and every $s\ge2$,
+$H_s(n)\equiv\prod_i\ell_s(x_i,b_i)\pmod p$, the product running over the positions
+of $2n$.
+\end{theorem}
+
+\begin{proof}
+By Propositions~\ref{prop:chain} and~\ref{prop:digits},
+$H_s(n)=Z_{s-2}(n,2n)\equiv\prod_iZ_{s-2}(x_i,y_i)$. The chain sum
+$Z_{s-2}(x_i,Y)$ uses $\binom Y c$ only for $c\le x_i<p$. For such $c$ Lucas's
+theorem gives $\binom{2x_i+b_i}{c}\equiv\binom{b_{i+1}}0\binom{y_i}{c}=\binom{y_i}c$,
+so $Z_{s-2}(x_i,y_i)\equiv Z_{s-2}(x_i,2x_i+b_i)=\ell_s(x_i,b_i)$.
+\end{proof}
+
+\begin{example}\label{ex:74}
+In base $7$, $74=[1\,3\,4]_7$ and the pairs $(x_i,b_i)$ from the units digit up are
+$(4,0)$, $(3,1)$, $(1,1)$. Here $\ell_4(4,0)=H_4(4)=79459$, $\ell_4(3,1)=6637$
+and $\ell_4(1,1)=13$, which are $2,1,6$ modulo $7$. Hence $H_4(74)\equiv5\pmod 7$.
+For $n=74(1+7^4+\dots+7^{4(m-1)})$ the same three pairs occur $m$ times,
+separated by $(0,0)$, and $H_4(n)\equiv5^m\not\equiv0\pmod7$ while $\beta(n)=m$.
+\end{example}
+
+The local factors are periodic in $s$ in a strong sense.
+
+\begin{lemma}\label{lem:period}
+Let $p$ be prime, $0\le x<p$ and $b\in\{0,1\}$, and let $e=\nu_p(D(x,b))$. Then
+$e\le1$ and $\ell_s(x,b)\equiv\bigl(T_s(x,b)/p^e\bigr)\bigl(D(x,b)/p^e\bigr)^{-1}\pmod p$.
+For $s\ge2$ and $j\ge0$:
+\begin{enumerate}
+\item[(i)] if $e=0$ then $T_{s+j(p-1)}\equiv T_s\pmod p$;
+\item[(ii)] if $e=1$ then $T_{s+j(p-1)}\equiv T_s+j\,(T_{s+p-1}-T_s)\pmod{p^2}$.
+\end{enumerate}
+Consequently $s\mapsto\ell_s(x,b)\bmod p$ is periodic on $s\ge2$ with period
+dividing $p(p-1)$, and $\ell_{2+hp(p-1)}(x,b)\equiv\ell_2(x,b)=1\pmod p$ for $h\ge0$.
+If $e=1$, then for fixed $s$ the residue of $\ell_{s+j(p-1)}(x,b)$ modulo $p$ is an
+affine function of $j$ modulo $p$, so it vanishes for all $j$, for exactly one class
+of $j$ modulo $p$, or for none.
+\end{lemma}
+
+\begin{proof}
+Since $2x+b<2p$, $\nu_p((2x+b)!)\le1$, so $e\le1$; and $p^e\mid T_s$ because
+$\ell_s$ is an integer. Every binomial $c=\binom{2x+b}{x-k}$ in $T_s$ is either
+divisible by $p$, in which case $c^s\equiv0\pmod{p^2}$ for $s\ge2$, or a unit.
+For a unit, $c^{p-1}=1+pu$ with an integer $u$, hence
+$c^{s+j(p-1)}\equiv c^s(1+jpu)\pmod{p^2}$, which gives (ii), and (i) is Fermat's theorem.
+Dividing (ii) by $p$ shows that $T_{s+j(p-1)}/p$ is affine in $j$ modulo $p$.
+The period follows from (i) and from (ii) with $j=p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:third}]
+By Proposition~\ref{prop:chain}, $\binom{2n}n$ divides every $S_s(n)$. Let $p$ be a prime
+and put $q=p(p-1)$. By Lemma~\ref{lem:period} every local factor of $H_{2+hq}(n)$ is $1$ modulo
+$p$, so by Theorem~\ref{thm:digits} $H_{2+hq}(n)\equiv1\pmod p$. Thus no prime divides all
+of $H_{hr+2}(n)$, $r\ge1$, and their gcd is $1$.
+\end{proof}
+
+\subsection{The primes \texorpdfstring{$7$}{7} and \texorpdfstring{$13$}{13} modulo \texorpdfstring{$p$}{p}}
+
+\begin{lemma}\label{lem:carries}
+Let $p$ be odd. A digit $x\ge(p+1)/2$ always sends a carry to the next position, a
+digit $x\le(p-3)/2$ never does, and the digit $(p-1)/2$ passes on its incoming carry.
+Hence a digit receives a carry exactly when the digits to its right, read from the
+left, are a run (possibly empty) of digits $(p-1)/2$ followed by a digit at least $(p+1)/2$.
+In particular $\gamma(n)$ is the number of base $13$ digits $1$ with incoming carry
+$1$, and $\bs(n)=\beta(n)-\varepsilon(n)$, where $\varepsilon(n)$ counts the base $7$
+digits $1$ followed by a nonempty run of $3$s and then one of $4,5,6$.
+\end{lemma}
+
+\begin{proof}
+The outgoing carry is $1$ exactly when $2x+b\ge p$. For $p=13$ the rule gives the
+definition of $\gamma$ verbatim, with $(p-1)/2=6$. For $p=7$ a $1$ counted by $\beta$
+is followed by nothing or by a digit in $\{0,1,2,3\}$; it receives a carry exactly when
+it is followed by $3\cdots3$ and then a digit in $\{4,5,6\}$.
+\end{proof}
+
+Call a position distinguished if $(x_i,b_i)=(1,0)$ when $p=7$, or $(x_i,b_i)=(1,1)$
+when $p=13$; equivalently $(x_i,y_i)=(1,2)$, respectively $(1,3)$. Let $\delta_p(n)$
+be their number, so $\delta_7=\bs$ and $\delta_{13}=\gamma$. By \eqref{eq:one}, a
+distinguished local factor is $Z_{s-2}(1,y)=(y^{s-1}-1)/(y-1)$ with $y=2$ or $y=3$, and
+$y$ has order $3$ modulo $p$. So it is divisible by $p$ whenever $s\equiv1\pmod 3$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccccccccccc}\toprule
+$x$&0&1&2&3&4&5&6&7&8&9&10&11&12\\\midrule
+$\ell_{10}(x,0)\bmod7$&1&0&5&1&5&6&1\\
+$\ell_{10}(x,1)\bmod7$&1&6&5&1&2&6&1\\
+$\ell_{10}(x,0)\bmod13$&1&4&11&6&1&4&1&5&1&2&9&7&12\\
+$\ell_{10}(x,1)\bmod13$&1&0&6&9&6&2&1&8&9&9&11&3&1\\\bottomrule
+\end{tabular}
+\caption{The local factors at $s=10$. The only zeros are the distinguished pairs.}
+\label{tab:s10}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}(b)]
+If $\delta_p(n)\ge1$ then one local factor vanishes modulo $p$ for every $s=3r+1$, so
+$p\mid H_s(n)$ by Theorem~\ref{thm:digits}. If $\delta_p(n)=0$, then all local factors of
+$H_{10}(n)$ are nonzero modulo $p$ by Table~\ref{tab:s10}, which lists $\ell_{10}(x,b)$
+modulo $p$ for every digit pair, computed from Definition~\ref{def:local}.
+\end{proof}
+
+Example~\ref{ex:74} gives the unbounded gap between $\beta(n)$ and $\nu_7(G_1(n))$ stated
+after Theorem~\ref{thm:second}, since $\bs(n)=0$ for those $n$.
+
+\section{The prime 73}\label{sec:73}
+
+Let $p=73$. By Lemma~\ref{lem:period}, divisibility of $\ell_s(x,b)$ by $73$ for
+$s\equiv1\pmod3$, $s\ge4$, depends only on $s$ modulo $73\cdot72=5256$. Write
+$s=c+72j$ with $4\le c<76$, $c\equiv1\pmod 3$, and $j\ge0$. There are $24$
+columns $c$, each containing the $73$ classes $j\bmod73$. Say that $(x,b)$ covers
+the column $c$ in full if $73\mid\ell_{c+72j}(x,b)$ for every $j\ge0$. By
+Lemma~\ref{lem:period}, when $e=0$ this holds as soon as $73\mid T_c(x,b)$, and when
+$e=1$ it holds as soon as $73^2$ divides both $T_c(x,b)$ and $T_{c+72}(x,b)$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rccl}\toprule
+position&$(x_i,b_i)$&$e$&exponents $s$ with $73\mid\ell_s(x_i,b_i)$ certified\\\midrule
+0&$(48,0)$&1&40\\
+1&$(35,1)$&0&7, 13, 16, 19, 25, 31, 34, 37, 43, 49, 52, 55, 61, 67, 73\\
+2&$(20,0)$&0&58\\
+3&$(40,0)$&1&4\\
+4&$(13,1)$&0&70\\
+5&$(6,0)$&0&22\\
+6&$(1,0)$&0&10, 28, 46, 64\\\bottomrule
+\end{tabular}
+\caption{The base $73$ digits of $n_0=164157502843$ with incoming carries, units digit
+first, and a certificate. For $e=0$ the check is $73\mid T_s(x,b)$; for $e=1$ it is
+$73^2\mid T_s(x,b)$ and $73^2\mid T_{s+72}(x,b)$. The $26$ sums involve binomial
+coefficients $\binom{v}{c}$ with $v\le 96$.}
+\label{tab:73}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}(c), divisibility]
+The digits of $n_0$ with their carries are listed in Table~\ref{tab:73}: indeed
+$2\cdot48=96$ sends a carry into the digit $35$, $2\cdot35+1=71$ does not, and
+$2\cdot40=80$ sends a carry into the digit $13$. Each listed check is a finite
+computation with exact integers. By Lemma~\ref{lem:period}, the row of $(x,b)$ covers
+in full every column $c\equiv s\pmod{72}$ for the listed $s$. The listed exponents are
+exactly $4,7,10,\dots,73$, one in each column. Hence every $s=3r+1$ with $r\ge1$ has
+some local factor of $H_s(n_0)$ divisible by $73$, and Theorem~\ref{thm:digits} gives
+$73\mid H_s(n_0)$. The same holds for every $n\equiv n_0\pmod{73^7}$, because
+its seven lowest digits and the carries into them are those of $n_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}(c), minimality]
+Let $n<73^{72}$ with $73\mid G_1(n)$. The number $2n$ has at most $73$ base $73$
+digits and the top position, if it is new, carries the pair $(0,1)$ with local factor $1$.
+Suppose some column $c$ is not covered in full by any pair of $n$. By
+Lemma~\ref{lem:period} each pair then kills at most one class $j$ of that column, so at
+most $72$ of its $73$ classes are killed and $73\nmid H_s(n)$ for some $s$ in the column.
+Therefore every column is covered in full by some pair of $n$.
+
+A direct computation over all $146$ pairs $(x,b)$ shows that the columns $4$, $10$, $16$,
+$22$, $40$, $58$, $70$ are covered in full only by the pairs in
+\begin{gather*}
+ \{(32,1),(40,0)\},\quad \{(1,0)\},\quad \{(18,0),(35,1)\},\quad \{(6,0),(28,0),(33,1)\},\\
+ \{(48,0)\},\quad \{(20,0),(30,0)\},\quad \{(13,1),(33,0),(49,0)\}
+\end{gather*}
+respectively. These seven sets are pairwise disjoint, so $n$ has at least seven
+digits, that is $n\ge73^6$. If $n<73^7$, it has exactly seven digits, and its seven
+pairs are one from each set in some order. Of the $2\cdot1\cdot2\cdot3\cdot1\cdot2\cdot3=72$
+choices and $7!$ orders, exactly $3648$ are consistent with the carries and cover all
+$24$ columns in full, and the smallest of the corresponding integers is $n_0$.
+Larger numbers of digits give $n\ge73^7>n_0$.
+\end{proof}
+
+The search over the $3648$ arrangements and the coverage table are part of
+\texttt{verify.py}; \texttt{second.py} reaches the same minimum by an exhaustive
+depth first search over all digit strings of length at most seven.
+
+\begin{remark}
+The pair $(35,1)$ alone covers $15$ of the $24$ columns in full, and $(1,0)$ covers
+four of the others. Rearranging the seven pairs of $n_0$ gives other witnesses, such as
+$164345893651=[1,6,20,13,40,35,48]_{73}$.
+\end{remark}
+
+\section{Blocks of digits and higher powers of \texorpdfstring{$p$}{p}}\label{sec:blocks}
+
+In this section $p$ is an odd prime and $\Zp$ is the ring of rationals whose
+denominators are prime to $p$. For $u\ge0$ put
+\[
+ F(u)=(-1)^{\lfloor u/p\rfloor}\prod_{1\le m\le u,\ p\nmid m}m ,
+ \qquad N(u)=\sum_{h\ge1}\lfloor u/p^h\rfloor=\nu_p(u!).
+\]
+
+\begin{lemma}\label{lem:F}
+\begin{enumerate}
+\item[(i)] $F(u+p^r)\equiv F(u)\pmod{p^r}$ for $u\ge0$ and $r\ge1$.
+\item[(ii)] $A!=(-p)^{N(A)}\prod_{i\ge0}F(\lfloor A/p^i\rfloor)$ for $A\ge0$.
+\item[(iii)] Let $a\ge1$ and $A\ge0$, and define $\theta\in\Zp$ by
+$F(A+p^a)/F(A)=1+\theta p^a$. For $u\in\{0,1,2\}$ and every integer $m$,
+\[
+ \bigl(F(A+up^a)/F(A)\bigr)^m\equiv1+mu\theta p^a\pmod{p^{a+1}}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The new factors $m\in(u,u+p^r]$ prime to $p$ form a reduced residue system modulo
+$p^r$. Their product is $-1$ modulo $p^r$: pairing each unit with its inverse leaves
+the solutions of $m^2\equiv1$, which are $\pm1$ because $p$ is odd and cannot divide
+both $m-1$ and $m+1$. The sign changes by $(-1)^{p^{r-1}}=-1$. (ii) Removing the
+multiples of $p$ gives $A!=(-1)^{\lfloor A/p\rfloor}F(A)\cdot p^{\lfloor A/p\rfloor}\lfloor A/p\rfloor!$;
+iterate. (iii) By (i), $\theta\in\Zp$. The two quotients
+$F(A+2p^a)/F(A+p^a)$ and $F(A+p^a)/F(A)$ carry the same sign, and their ratio is
+$\prod(1+p^a/m)$ over the $m\in(A,A+p^a]$ prime to $p$. This is
+$1+p^a\sum1/m$ modulo $p^{2a}$, and $\sum1/m\equiv0\pmod{p^a}$ because the
+inverses $1/m$ run over a reduced residue system modulo $p^a$, which is closed
+under $m\mapsto-m$. Hence $F(A+2p^a)/F(A+p^a)\equiv1+\theta p^a\pmod{p^{a+1}}$,
+so $F(A+up^a)/F(A)\equiv(1+\theta p^a)^u\equiv1+u\theta p^a$, and the $m$th power is
+$1+mu\theta p^a$ modulo $p^{a+1}$.
+\end{proof}
+
+\subsection{Expansion of a factorial product}
+Fix $l\ge1$. Boundaries are the integers $h$ with $1\le h\le l-1$; boundary $h$ lies
+between the digits in positions $h-1$ and $h$. Let $0\le A<p^l$ have digits $a_i$,
+and for $0\le i<l$ put $U=\lfloor A/p^i\rfloor$ and $U_{(j)}=U\bmod p^j$. Telescoping,
+$F(U)=F(a_i)\prod_{j=1}^{l-1-i}F(U_{(j+1)})/F(U_{(j)})$, so for an integer $m$
+\begin{equation}
+ F(U)^m=F(a_i)^m\prod_{j=1}^{l-1-i}\bigl(1+e_{i,j}(A;m)\bigr),\qquad
+ e_{i,j}(A;m)=\Bigl(\frac{F(U_{(j+1)})}{F(U_{(j)})}\Bigr)^m-1 .\label{eq:incr}
+\end{equation}
+By Lemma~\ref{lem:F}(i), $e_{i,j}(A;m)\in p^j\Zp$, and it depends only on the digits
+$a_i,\dots,a_{i+j}$. Its span is the set of the $j$ boundaries $i+1,\dots,i+j$.
+
+Consider a product $\Phi=\prod_\sigma A_\sigma!^{m_\sigma}$ over finitely many slots
+$\sigma$, with integers $m_\sigma$ and $0\le A_\sigma<p^l$. Put
+$\kappa_h=\sum_\sigma m_\sigma\lfloor A_\sigma/p^h\rfloor$, so that
+$\sum_\sigma m_\sigma N(A_\sigma)=\sum_{h=1}^{l-1}\kappa_h$. Lemma~\ref{lem:F}(ii) and
+\eqref{eq:incr} give
+\begin{equation}
+ \Phi=(-p)^{\sum_h\kappa_h}\prod_{\sigma}\prod_{i<l}F(a_{\sigma,i})^{m_\sigma}
+ \sum_{E}\ \prod_{(\sigma,i,j)\in E}e_{i,j}(A_\sigma;m_\sigma), \label{eq:expand}
+\end{equation}
+where $E$ runs over the sets of triples with $i\ge0$, $j\ge1$, $i+j\le l-1$. Call the
+summand for $E$ the term $\Phi(E)$. If every $\kappa_h\ge0$ then
+\begin{equation}
+ \nu_p(\Phi(E))\ge\sum_h\kappa_h+\sum_{(\sigma,i,j)\in E}j\ \ge\ |M|,\qquad
+ M=\{h:\kappa_h>0\}\cup\bigcup_{(\sigma,i,j)\in E}\operatorname{span}(\sigma,i,j). \label{eq:marked}
+\end{equation}
+We call $M$ the set of marked boundaries of the term.
+
+\subsection{The block decomposition}
+A word of length $l$ is a sequence $B=((x_0,y_0),\dots,(x_{l-1},y_{l-1}))$ of pairs of
+base $p$ digits, read from the units position up. It represents $X_B=\sum x_ip^i$ and
+$Y_B=\sum y_ip^i$. Fix $t\ge0$ and put $Z(B)=Z_t(X_B,Y_B)$. A composition of $B$ is a
+splitting into consecutive nonempty subwords. Since the one part composition occurs
+once, there are unique integers $W(B)$, defined by induction on the length, with
+\begin{equation}
+ Z(B)=\sum_{B=C_1C_2\cdots C_q}\ \prod_{m=1}^{q}W(C_m) . \label{eq:blocks}
+\end{equation}
+
+\begin{theorem}\label{thm:blocks}
+For every odd prime $p$, every $t\ge0$ and every word $B$, $p^{|B|-1}\mid W(B)$.
+\end{theorem}
+
+\begin{proof}
+Let $X=X_B$, $Y=Y_B$, $l=|B|$. Writing $d_i=z_{i-1}-z_i$ for $i\le t$ and
+$d_{t+1}=z_t$, the chains in $Z_t(X,Y)$ correspond to tuples
+$d=(d_1,\dots,d_{t+1})$ of nonnegative integers with sum $X$ and $c_t\le Y$, where
+$c_i=d_1+\dots+d_i$, and the weight of a chain is
+\[
+ \tau(d)=\frac{X!}{d_1!\cdots d_{t+1}!}\prod_{i=1}^{t}\frac{Y!}{c_i!\,(Y-c_i)!} .
+\]
+This is a product as in \eqref{eq:expand} with slots $X$, $d_i$, $Y$ (exponent $t$),
+$c_i$ and $Y-c_i$, all below $p^l$, and
+\[
+ \kappa_h(d)=\Bigl(\Bigl\lfloor\frac X{p^h}\Bigr\rfloor-\sum_i\Bigl\lfloor\frac{d_i}{p^h}\Bigr\rfloor\Bigr)
+ +\sum_{i=1}^{t}\Bigl(\Bigl\lfloor\frac Y{p^h}\Bigr\rfloor-\Bigl\lfloor\frac{c_i}{p^h}\Bigr\rfloor
+ -\Bigl\lfloor\frac{Y-c_i}{p^h}\Bigr\rfloor\Bigr)\ \ge0 .
+\]
+The first bracket counts the carries across boundary $h$ in adding the $d_i$, the others
+the borrows in subtracting $c_i$ from $Y$. Expanding each $\tau(d)$ by \eqref{eq:expand}
+writes $Z(B)$ as the sum of the terms $\tau(d,E)$. Let $V(B)$ be the sum of those terms
+whose marked set is the set of all $l-1$ boundaries. By \eqref{eq:marked},
+$\nu_p(V(B))\ge l-1$. We show that $Z(B)=\sum\prod_mV(C_m)$ over all compositions;
+then $V=W$ by uniqueness in \eqref{eq:blocks}, which proves the theorem.
+
+Split at a boundary $h$: let $B'$ consist of the positions below $h$ and $B''$ of the
+others, with values $X',Y'$ and $X'',Y''$, so $X=X'+p^hX''$ and $Y=Y'+p^hY''$. We claim
+that $(d,E)\mapsto((d',E'),(d'',E''))$, with $d'_i=d_i\bmod p^h$ and
+$d''_i=\lfloor d_i/p^h\rfloor$, is a bijection from the terms of $B$ in which $h$ is
+unmarked onto the pairs of a term of $B'$ and a term of $B''$; that
+$\tau(d,E)=\tau'(d',E')\tau''(d'',E'')$; and that the marked set of $(d,E)$ is the union
+of that of $(d',E')$ and the shift by $h$ of that of $(d'',E'')$.
+
+Suppose $\kappa_h(d)=0$, so every bracket vanishes. Then $\sum d''_i=X''$, hence
+$\sum d'_i=X'<p^h$, so the partial sums satisfy $c'_i=c_i\bmod p^h$ and
+$c''_i=\lfloor c_i/p^h\rfloor$. No borrow at $h$ means $c'_i\le Y'$, and then
+$c''_i\le Y''$. So $d'$ and $d''$ are admissible tuples for $B'$ and $B''$. Conversely
+admissible $d',d''$ give $d=d'+p^hd''$, which is admissible and has
+$\kappa_h(d)=0$. Every slot argument $A$ of $d$ equals $A'+p^hA''$ with $0\le A'<p^h$,
+where $A'$ and $A''$ are the corresponding slot arguments of $d'$ and $d''$; for
+$Y-c_i$ this uses $0\le Y'-c'_i$. Hence the digits of $A$ below $h$ are those of $A'$
+and the others are those of $A''$. For $h_1<h$, $\lfloor A/p^{h_1}\rfloor=
+\lfloor A'/p^{h_1}\rfloor+p^{h-h_1}A''$, and the terms $p^{h-h_1}A''$ cancel in
+$\kappa_{h_1}$ because $X''=\sum d''_i$ and $Y''=c''_i+(Y''-c''_i)$; so
+$\kappa_{h_1}(d)=\kappa'_{h_1}(d')$. For $h_1>h$, $\lfloor A/p^{h_1}\rfloor=\lfloor
+A''/p^{h_1-h}\rfloor$, so $\kappa_{h_1}(d)=\kappa''_{h_1-h}(d'')$. A triple
+$(\sigma,i,j)$ whose span avoids $h$ has either $i+j\le h-1$ or $i\ge h$; then
+$e_{i,j}(A_\sigma)$ depends only on digits of $A'_\sigma$, respectively $A''_\sigma$, and
+equals the corresponding increment for $B'$, respectively $B''$ (with $i$ replaced by
+$i-h$). Since $h$ is unmarked, $E$ contains no triple whose span contains $h$, so $E$
+splits as $E'\cup E''$, and every such pair arises. The factors $F(a_{\sigma,i})$ and
+the powers of $-p$ split in the same way. This proves the claim.
+
+Applying the claim at every unmarked boundary of a term, the terms of $B$ are grouped
+by the composition cut at their unmarked boundaries, and the terms with a given
+composition $C_1\cdots C_q$ correspond bijectively, with multiplicative weights, to
+tuples of terms of the $C_m$ in which every boundary is marked. Summing gives
+$Z(B)=\sum\prod_mV(C_m)$.
+\end{proof}
+
+\begin{lemma}\label{lem:runs}
+Let $p=7$, $s\equiv1\pmod3$ with $s\ge4$, and $t=s-2$. Let $B$ be the word of $l\ge1$
+copies of $(1,2)$. Then $7^{l}\mid Z(B)$ and $7^{l}\mid W(B)$.
+\end{lemma}
+
+\begin{proof}
+Here $X=X_B=(7^l-1)/6$ and $Y=Y_B=2X$. By Proposition~\ref{prop:chain},
+$Z(B)=H_s(X)=(-1)^XR(B)/\binom{2X}{X}$ with
+$R(B)=\sum_{j=0}^{Y}(-1)^j\binom Yj^s$, and $\binom{2X}X$ is prime to $7$ because
+$X+X$ has no carries. We show $7^l\mid R(B)$.
+
+The term $(-1)^j\binom Yj^s$ is a product as in \eqref{eq:expand} with slots $Y$,
+$j$, $Y-j$ and exponents $s,-s,-s$, times the sign $(-1)^j=\prod_i(-1)^{j_i}$, which
+factors over the digits $j_i$ of $j$ because $p$ is odd. Here $\kappa_h(j)=s$ if
+subtracting $j$ from $Y$ borrows across $h$ and $\kappa_h(j)=0$ otherwise. The proof of
+Theorem~\ref{thm:blocks}, with the single index $j$ in place of $d$, shows that
+$R(B)=\sum\prod_mV_R(C_m)$ over all compositions, where $V_R(C)$ is the sum of the terms
+for the word $C$ (a word of $|C|$ digits $2$) in which every boundary is marked. It is
+therefore enough to show $7^{h}\mid V_R(C)$ for the word $C$ of $h$ digits $2$.
+
+For $h=1$, $V_R(C)=\sum_{J=0}^{2}(-1)^J\binom2J^s=2-2^s\equiv0\pmod7$, since
+$2^3\equiv1$. Let $h\ge2$. A term with a borrow has valuation at least
+$s+(h-2)\ge h$ by \eqref{eq:marked}, since the other boundaries are marked. A term
+without borrows whose triples have spans that overlap has valuation at least $h$,
+since the spans cover all $h-1$ boundaries. The remaining terms have no borrow, so every
+digit of $j$ lies in $\{0,1,2\}$, and their triples have disjoint spans covering the
+boundaries; exactly one triple $(\sigma^*,i^*,a)$ has a span containing the top boundary
+$h-1$, and $i^*+a=h-1$. Fix such a set $E$ and the digits $j_0,\dots,j_{h-2}$, and let
+the top digit $J=j_{h-1}$ run over $\{0,1,2\}$. All three choices give terms of this
+kind. Only three factors depend on $J$: the sign $(-1)^J$; the top unit factors
+$F(2)^sF(J)^{-s}F(2-J)^{-s}=\binom 2J^s$; and the increment of the top triple. The
+other increments have total span $h-1-a$, so their product lies in $p^{h-1-a}\Zp$.
+The top increment is $e_{i^*,a}(A_{\sigma^*};m)$ with $U_{(a)}$ fixed and
+$U_{(a+1)}=U_{(a)}+up^a$, where $u=2$, $J$ or $2-J$ is the top digit of
+$A_{\sigma^*}=Y$, $j$ or $Y-j$. By Lemma~\ref{lem:F}(iii) it is
+$mu\theta p^a$ modulo $p^{a+1}$, an affine function of $J$ times $p^a$. So the sum of
+the three terms is congruent modulo $p^{h}$ to a multiple of
+$p^{h-1}\sum_{J=0}^{2}(-1)^J\binom 2J^s(\mu+\rho J)$ with $\mu,\rho\in\Zp$. Since
+$\sum_J(-1)^J\binom2J^s=\sum_JJ(-1)^J\binom2J^s=2-2^s\equiv0\pmod 7$, this is
+$0$ modulo $p^h$. Hence $7^h\mid V_R(C)$, and $7^l\mid R(B)$.
+
+Finally $7^l\mid Z(B)$ for every $l$, and \eqref{eq:blocks} for $B$ is
+$Z(B)=W(B)+\sum\prod W(C_m)$ over compositions with at least two parts, all of whose
+parts are shorter runs. By induction on $l$ each such product is divisible by $7^l$,
+hence so is $W(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}(a)]
+Let $p\in\{7,13\}$, $s=3r+1$ with $r\ge1$, and $t=s-2$. Let $B$ be the word of
+$(n,2n)$ in base $p$, of length $l$ with $2n<p^l$, so $Z(B)=H_s(n)$. Consider a
+composition $C_1\cdots C_q$ in \eqref{eq:blocks} and a part $C$ with $\delta(C)$
+distinguished positions. If $C$ has an ordinary position, then
+$\nu_p(W(C))\ge|C|-1\ge\delta(C)$ by Theorem~\ref{thm:blocks}. Otherwise all positions
+of $C$ are distinguished. For $p=13$ this forces $|C|=1$, because a digit $1$ never sends
+a carry and so the next position cannot be $(1,1)$; then $W(C)=Z_t(1,3)$ is divisible by
+$13$ by \eqref{eq:one}. For $p=7$, $C$ is a run of copies of $(1,2)$ and
+Lemma~\ref{lem:runs} gives $\nu_7(W(C))\ge|C|$. In all cases
+$\nu_p(W(C))\ge\delta(C)$, so every product in \eqref{eq:blocks} is divisible by
+$p^{\delta_p(n)}$.
+\end{proof}
+
+\subsection{Exceeding the corrected divisor}
+
+Let $p\in\{7,13\}$, and put $(u_7,c_7)=(0,3)$, $(u_{13},c_{13})=(7,1)$. For $0\le a<p$ with $a\ne c_p$ let $w_a$ be the word of
+length $4$ with the base $p$ digits $u_p,1,a,0$, units position first, paired with the digits of the double of
+\[
+ m_a=u_p+p+ap^2 .
+\]
+The word is complete: $2m_a<p^4$. Its first and last positions are ordinary. For $p=13$ the digit $7$ sends a
+carry into the digit $1$. So the second position is distinguished in both cases, and the third only for $p=7$, $a=1$.
+Hence $\delta(w_a)=1$, except that $\delta(w_1)=2$ for $p=7$. Let
+$h_a=\nu_p\binom{2m_a}{m_a}$, by Kummer's theorem the number of carries when $m_a$ is doubled. It is $1$ if $2a\ge p$ and $0$ otherwise, plus $1$ for $p=13$. In all
+cases $h_a+\delta(w_a)+1\le4$.
+
+\begin{lemma}\label{lem:words}
+For every $s\equiv1\pmod 3$ with $s\ge4$ there is $a\ne c_p$ with $p^{\delta(w_a)+1}\mid H_s(m_a)$. One may take $a=4$ if $p\mid s$, and
+$a\equiv c_p(1-s^{-1})\pmod p$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The second choice is never $c_p$. Let $P=p(p-1)$ and write $s=s_0+jP$ with $4\le s_0<4+P$ and $j\ge0$. The choice of $a$ depends only on $s_0$.
+For every integer $z$ we have $z^{s}\equiv z^{s_0}+j(z^{s_0+P}-z^{s_0})\pmod{p^4}$. If $p\mid z$ all terms vanish since $s_0\ge4$. Otherwise
+$z^P\equiv1\pmod{p^2}$, and the terms of $(1+(z^P-1))^j$ after the linear one vanish modulo $p^4$. Summing over the binomial
+coefficients, $S_s(m_a)\equiv S_{s_0}(m_a)+j(S_{s_0+P}(m_a)-S_{s_0}(m_a))$ modulo $p^4$. An exact computation shows that
+$p^{h_a+\delta(w_a)+1}$ divides $S_{s_0}(m_a)$ and $S_{s_0+P}(m_a)$ for the chosen $a$ and each of the $(p-1)p/3$ values of $s_0$. These are $28$ sums for $p=7$ and
+$104$ sums for $p=13$, with binomial coefficients $\binom{2m_a}{i}$, $2m_a\le4096$. Division by $\binom{2m_a}{m_a}$ removes exactly $h_a$ factors $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}(e)]
+Let $V$ be the concatenation of the $p-1$ words $w_a$, $a\ne c_p$, in increasing order of $a$. Let $n$ have as its low digits $2d$ copies of $V$, then
+a digit $0$, and arbitrary digits above. No word sends a carry to the next one, so the pairs of $(n,2n)$ in these positions are those of the words. Fix
+$s=3r+1$ with $r\ge1$. We show $p^{\delta_p(n)+d}\mid H_s(n)$.
+
+Consider the joins between consecutive words, including the join after the last word. The two positions next to a join are ordinary, and
+different joins have disjoint pairs of positions. If a part $C$ of a composition crosses $j\ge1$ joins, it contains at least $2j$ ordinary
+positions, so by Theorem~\ref{thm:blocks}
+\[
+ \nu_p(W(C))\ge|C|-1\ge\delta(C)+2j-1\ge\delta(C)+j .
+\]
+A part that crosses no join has $\nu_p(W(C))\ge\delta(C)$ by the proof of Theorem~\ref{thm:second}(a).
+
+Group the compositions in \eqref{eq:blocks} by the set $J$ of joins that they cross. Call a copy of $V$ free for $J$ if no join inside it or at one of its
+ends belongs to $J$. At most $2|J|$ copies are not free. In the group of $J$ the compositions restrict to a free copy in all ways that cut it at the joins between its words.
+By \eqref{eq:blocks} the sum over these restrictions is $\prod_aH_s(m_a)$, which by Lemma~\ref{lem:words} and Theorem~\ref{thm:second}(a) is divisible by
+$p^{\delta(V)+1}$. So the group sum is a product of such factors, one for each free copy, and of a sum over compositions of the remaining positions, each term of which has valuation at least the number of distinguished positions there plus
+$|J|$. Its valuation is at least
+\[
+ \delta_p(n)+|J|+\max(0,2d-2|J|)\ \ge\ \delta_p(n)+d .
+\]
+This holds for every group, hence for $H_s(n)$. For $p=7$ the digit $3=c_7$ does not occur in $V$. Choosing the higher digits different from $3$ as well gives $\bs(n)=\beta(n)$.
+\end{proof}
+
+\subsection{The power of three}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first}(a)]
+Let $p=3$. The possible pairs $(x_i,y_i)$ are $(0,0)$, $(0,1)$, $(1,2)$, $(1,0)$,
+$(2,1)$ and $(2,2)$.
+Call a position distinguished if $(x_i,y_i)=(2,1)$, that is $x_i=2$ with incoming
+carry $0$. A $0$ absorbs a carry, a $1$ passes it on, and a $2$ creates one, so the
+distinguished positions are the lowest $2$s of the maximal nonzero blocks that contain
+a $2$. They number $\alpha(n)$, no two are adjacent, and the position above a
+distinguished one receives a carry, so it is one of $(0,1),(1,0),(2,2)$.
+
+For $s=3r$ and $t=s-2$, a chain from $2$ with $y=1$ can drop at most once, by $1$, with
+weight $\binom21\binom11=2$, so $Z_t(2,1)=1+2t\equiv0\pmod3$. A part $C$ of length at
+least $2$ has $\delta(C)\le\lceil|C|/2\rceil\le|C|-1\le\nu_3(W(C))$ by
+Theorem~\ref{thm:blocks}. Hence $3^{\alpha(n)}\mid H_{3r}(n)$ as in the previous proof.
+
+Now let $s=6$, $t=4$. Table~\ref{tab:three} lists the needed values. A part $C$ contributes
+to $H_6(n)$ modulo $3^{\alpha(n)+1}$, after the factor $3^{\delta(C)}$ is taken out, only
+if $\nu_3(W(C))=\delta(C)$. Parts of length at least $4$ have
+$\delta(C)\le|C|-2<\nu_3(W(C))$. Parts of length $3$ have $\delta(C)\le2$; with
+$\delta(C)\le1$ the bound $|C|-1=2$ is too large, and the only word with $\delta(C)=2$
+is $(2,1),(0,1),(2,1)$, whose weight is divisible by $27$. Parts of length $2$ without
+a distinguished position have positive valuation. In a part of length $2$ with the
+distinguished position on top, the lower position sends no carry, so it is $(0,0)$,
+$(0,1)$ or $(1,2)$, and $9\mid W$ by the table. A distinguished singleton has $W=9$. What remains are
+the ordinary singletons, whose weights $1,1,31,1,109$ are $1$ modulo $3$, and the pairs
+consisting of a distinguished position and the position above it, whose weights are
+$3$ times a number that is $1$ modulo $3$. There is exactly one composition of the
+word of $n$ made of such parts: each distinguished position is paired with the position
+above it, and these pairs are disjoint because distinguished positions are not adjacent.
+Hence $H_6(n)\equiv3^{\alpha(n)}\pmod{3^{\alpha(n)+1}}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}\toprule
+word, units position first&$X$&$Y$&$W\bmod27$&$\nu_3(W)$\\\midrule
+$(0,0)$; $(0,1)$; $(1,2)$; $(1,0)$; $(2,1)$; $(2,2)$&&&$Z_4=1,1,31,1,9,109$&\\
+$(2,1),(0,1)$&2&4&3&1\\
+$(2,1),(1,0)$&5&1&12&1\\
+$(2,1),(2,2)$&8&7&12&1\\
+$(0,0),(2,1)$&6&3&0&4\\
+$(0,1),(2,1)$&6&4&0&3\\
+$(1,2),(2,1)$&7&5&0&4\\
+$(2,1),(0,1),(2,1)$&20&13&0&4\\\bottomrule
+\end{tabular}
+\caption{Block weights for $p=3$ and $t=4$. For a word of length $1$, $W=Z_4$. For
+longer words $W$ is computed from \eqref{eq:blocks}; for example
+$W((2,1),(0,1))=Z_4(2,4)-Z_4(2,1)Z_4(0,1)=6411-9=6402$.}
+\label{tab:three}
+\end{table}
+
+\section{Other primes}\label{sec:primes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}(d) and Theorem~\ref{thm:first}(b)]
+Let $j\in\{0,1\}$. If $p\equiv2\pmod 3$, then $3$ is prime to $p(p-1)$, so there is
+$s\ge3$ with $s\equiv j\pmod3$ and $s\equiv2\pmod{p(p-1)}$. By Lemma~\ref{lem:period}
+all local factors of $H_s(n)$ are $1$ modulo $p$, so $p\nmid H_s(n)$ by
+Theorem~\ref{thm:digits}. For the remaining primes in the statements,
+Table~\ref{tab:primes} gives an exponent $s\equiv j\pmod3$, $s\ge3$, for which
+$\ell_s(x,b)\not\equiv0\pmod p$ for all $2p$ pairs $(x,b)$; this is a finite
+computation of $T_s(x,b)$ modulo $p^{e+1}$ by Lemma~\ref{lem:period}. Then
+$p\nmid H_s(n)$ for every $n$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l*{11}{r}}\toprule
+$p$&3&7&13&19&31&37&43&61&67&73&79\\
+$s\equiv0$&&6&6&18&30&6&6&24&18&6&42\\
+$s\equiv1$&4&&&34&28&22&82&22&16&&10\\\midrule
+$p$&97&103&109&127&139&151&157&163&181&193&199\\
+$s\equiv0$&90&102&42&126&66&12&48&12&18&18&84\\
+$s\equiv1$&4&4&4&76&4&22&136&100&40&10&4\\\bottomrule
+\end{tabular}
+\caption{Exponents $s$ (the first one found, $s\equiv0$ or $1$ modulo $3$) at which every
+local factor is a unit modulo $p$. At $7$, $13$ and $73$ no exponent $s\equiv1\pmod3$ has
+this property, by Theorem~\ref{thm:second}.}
+\label{tab:primes}
+\end{table}
+
+\section{Verification}\label{sec:verify}
+
+Every finite computation used in the proofs is carried out with exact integers by two
+programs in this folder, written separately and sharing no code. Both use only the
+Python standard library and each runs in under half a minute; \texttt{./verify.sh} runs both and
+compares the output of the first with the committed transcript \texttt{expected.log}.
+
+\texttt{verify.py} checks the digit statistics against the examples of \cite{GJZ};
+computes $S_4(74)$, $\binom{148}{74}$ and $H_4(74)$ exactly; computes the local factors
+of Example~\ref{ex:74}; produces Table~\ref{tab:s10} and checks that the distinguished
+factors vanish for $s=4,7,\dots,199$; performs the $26$ exact sums of Table~\ref{tab:73};
+computes which of the $146$ pairs cover each column in full and enumerates the
+seven digit witnesses of the minimality proof; computes the block weights of
+Table~\ref{tab:three}; performs the $132$ sums of Lemma~\ref{lem:words}; and checks every exponent of Table~\ref{tab:primes}. As sanity
+checks that no proof relies on, it also confirms the digit factorization, the corrected
+divisibility, Lemma~\ref{lem:runs} and Theorem~\ref{thm:first}(a) for small $n$, and it computes four valuations at numbers made of two
+words $w_a$; for instance $\bs(487606)=2$ and $\nu_7(H_4(487606))=4$.
+
+\texttt{second.py} recomputes $H_4(74)$ from a Pascal row, reads the digit statistics with
+regular expressions, recomputes the local factors at $7$, $13$ and $73$ as $(M^t\mathbf
+1)_0$ for the local chain matrices $M_{ac}=\binom{x-a}{c-a}\binom yc$ over $\mathbb F_p$,
+checks directly that the seven local factors of $n_0$ vanish on all $1752$ classes of
+$s\equiv1\pmod3$ modulo $5256$, checks the alternative in Lemma~\ref{lem:period} for all
+$146$ pairs at $73$ on all $1752$ classes, finds the minimal witness by a depth first
+search over digit strings, recomputes the ternary block weights from the multinomial
+form of the chain sum, rechecks Table~\ref{tab:primes} from Pascal rows modulo $p^2$, and finds for every class of exponents a word $w_a$ as in
+Lemma~\ref{lem:words} by trying all of them.
+
+The theorem \texttt{second\_equality\_false} in \texttt{lean/GJZ/Second.lean} is a
+proof in Lean~4, with Mathlib, that the second equality is false. The file defines $S_s(n)$ as a sum over the integers
+$k\in[-n,n]$, defines $\beta$ and $\gamma$ from the base $7$ and base $13$ digit lists
+of Mathlib's \texttt{Nat.digits}, and states the second equality as: for every $n\ge1$,
+the number $\binom{2n}n7^{\beta(n)}13^{\gamma(n)}$ divides $S_{3r+1}(n)$ for every
+$r\ge1$, and every common divisor of these sums divides it. The theorem is the negation of
+this statement. The kernel evaluates $S_4(74)$ modulo $7\binom{148}{74}$. The proof uses
+only the three standard axioms of Lean and Mathlib (propositional extensionality, choice and
+quotient soundness).
+The other results of this paper are not formalized.
+
+\section{Open questions}\label{sec:open}
+
+1. Is there a formula for $\nu_7(G_1(n))$ and $\nu_{13}(G_1(n))$ in terms of the digits of $n$? By Theorem
+\ref{thm:second} they are at least $\bs(n)$ and $\gamma(n)$, with equality whenever the right side is $0$, and the differences
+are unbounded. For every $n<400$ an exact computation gives $G_1(n)=7^{\bs(n)}13^{\gamma(n)}$, so the smallest $n$ with a
+difference is at least $400$.
+
+2. Which primes divide $G_1(n)$ for some $n$? Below $200$ the answer is $7$, $13$ and
+$73$. A prime $p\equiv1\pmod3$ can only qualify if no single exponent $s\equiv1\pmod3$
+makes all $2p$ local factors units, as happens at $7$, $13$ and $73$.
+
+3. Is $G_0(n)=3^{\alpha(n)}$ for every $n$? By Theorem~\ref{thm:first} this holds unless
+some prime $p\equiv1\pmod3$, $p>200$, divides $G_0(n)$. A single exponent
+$s\equiv0\pmod3$ making all local factors units at $p$ excludes $p$ for all $n$;
+such exponents exist for every $p\equiv1\pmod 3$ below $200$, but we have no argument
+that they exist for all $p$.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex and Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+Status of the main result: candidate solution, the failure of the second equality at n = 74 is proved in Lean 4; the other results have written proofs with finite checks by two separate programs, and the first equality is open at large primes.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} proves the negation of the second equality of Conjecture~5.4 by $n=74$, with no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. All other results are proved in the text. Their finite computations are exact and were done by two separate programs.
+
+\noindent\textbf{Publication record.}
+Published: 17 December 2026, 07:04 UTC (23:04 PST).
+Original manuscript completed: 17 December 2026, 07:04 UTC (23:04 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/gjz-gcd-equalities}{\texttt{problems/gjz-gcd-equalities}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{Calkin}
+N.~J. Calkin, Factors of sums of powers of binomial coefficients, Acta Arith. \textbf{86} (1998), 17--26.
+
+\bibitem{CP}
+H.-Q. Cao and H. Pan, \href{https://arxiv.org/abs/0903.3767}{Factors of alternating binomial sums},
+Adv. in Appl. Math. \textbf{45} (2010), 96--107; arXiv:0903.3767, Theorem 1.1.
+
+\bibitem{GJZ}
+V.~J.~W. Guo, F. Jouhet and J. Zeng, \href{https://arxiv.org/abs/math/0511635}{Factors of alternating sums of
+products of binomial and $q$-binomial coefficients}, Acta Arith. \textbf{127} (2007), 17--31;
+arXiv:math/0511635, Conjecture 5.4 on
+\href{https://arxiv.org/pdf/math/0511635\#page=13}{page 13} and the definitions on
+\href{https://arxiv.org/pdf/math/0511635\#page=12}{page 12}.
+
+\bibitem{MV}
+A. Mellit and M. Vlasenko, \href{https://arxiv.org/abs/1306.5811}{Dwork's congruences for the constant
+terms of powers of a Laurent polynomial}, Int. J. Number Theory \textbf{12} (2016), 313--321;
+arXiv:1306.5811.
+\end{thebibliography}
+\end{document}

@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T07:01:59Z` (`2026-12-16T23:01:59-08:00`)
+Last updated: `2026-12-17T07:04:26Z` (`2026-12-16T23:04:26-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 62 PDFs from LaTeX source, re-verify all 9 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 63 PDFs from LaTeX source, re-verify all 10 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (9 Papers)
+## 2. Lean 4.33.1 Formalizations (10 Papers)
 
-All 9 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 10 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -36,6 +36,7 @@ All 9 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `so
 | [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | [problems/guo-zeng-parity/lean](problems/guo-zeng-parity/lean/) | Mathlib `0df444a360ea` | Guo-Zeng Conjecture 6.2: first criterion, corrected second criterion, divisibility, and the counterexamples n = 6 and n = 42 |
 | [Weighted voter model with several options](problems/graph-hunt-2/weighted-voter/weighted-voter.pdf) | [problems/graph-hunt-2/weighted-voter/lean](problems/graph-hunt-2/weighted-voter/lean/) | Mathlib `0df444a360ea` | Weighted voter model on the triangle with rates 1, 4, 5: the error probability is 47/217, above the conjectured bound 1/9 |
 | [Chung's gcd conjecture for binomial coefficients](problems/chung-gcd-band/chung-gcd-band.pdf) | [problems/chung-gcd-band/lean](problems/chung-gcd-band/lean/) | Mathlib `0df444a360ea` | Negation of Arxiv.2612.11603.gcdCoprimeBand_odd, with the gcd over the indexed band and over the set of values |
+| [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | [problems/gjz-gcd-equalities/lean](problems/gjz-gcd-equalities/lean/) | Mathlib `0df444a360ea` | GJZ.second_equality_false, the negation of the second equality over all n and r, with the digit statistics defined from Nat.digits |
 
 ### Running the standalone Lean project
 
@@ -44,7 +45,7 @@ cd problems/arithmetic-search/lean
 lake build
 ```
 
-### Running the 8 Mathlib-backed Lean projects
+### Running the 9 Mathlib-backed Lean projects
 
 Each Mathlib-backed project pins Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` in `lakefile.toml` and ships a `verify.sh` script that compiles every module from source with `-DwarningAsError=true` against a prebuilt `.lake/packages` tree:
 
@@ -54,9 +55,9 @@ cd problems/chen-wang-boolean/lean
 lake exe cache get
 lake build
 
-# Option B: recheck all 8 projects against an existing prebuilt packages directory
+# Option B: recheck all 9 projects against an existing prebuilt packages directory
 PACKAGES=/path/to/.lake/packages
-for proj in   problems/chen-wang-boolean/lean   problems/graph-search/lean   problems/graph-hunt-2/triplet-sombor/lean   problems/graph-hunt-2/mostar/lean   problems/graph-hunt-2/euler-diameter/lean   problems/guo-zeng-parity/lean   problems/graph-hunt-2/weighted-voter/lean   problems/chung-gcd-band/lean
+for proj in   problems/chen-wang-boolean/lean   problems/graph-search/lean   problems/graph-hunt-2/triplet-sombor/lean   problems/graph-hunt-2/mostar/lean   problems/graph-hunt-2/euler-diameter/lean   problems/guo-zeng-parity/lean   problems/graph-hunt-2/weighted-voter/lean   problems/chung-gcd-band/lean   problems/gjz-gcd-equalities/lean
 do
   bash "$proj/verify.sh" "$PACKAGES"
 done
@@ -113,4 +114,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 62 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 63 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

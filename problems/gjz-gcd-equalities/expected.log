@@ -1,0 +1,96 @@
+Guo, Jouhet and Zeng, Conjecture 5.4: verification transcript
+
+[1] Digit statistics against the examples printed on page 12 of the source
+  alpha(185) = 2
+  alpha(1640) = 4
+  beta(2480) = 1
+  beta(400) = 4
+  gamma(3296) = 1
+  gamma(97110800) = 4
+  first n with alpha(n) = 4 is 1640, first n with beta(n) = 4 is 400: confirmed
+  gamma(n) = number of 13-ary ones with incoming carry 1, and beta*(n) <= beta(n), for n < 200000
+
+[2] The refutation at n = 74
+  C(148,74) = 23362265873332749085315221863910685052043000
+  H_4(74) = S_4(74)/C(148,74) = 677456925474577805761824344586828941546945402123957025727297238349219570649500117100317826011596484205046860879
+  H_4(74) mod 7 = 5 ; beta(74) = 1 ; gamma(74) = 0
+  S_4(74) mod 7*C(148,74) = 5*C(148,74), so the predicted 7*C(148,74) does not divide S_4(74)
+  local factors: ell_4(4,0) = H_4(4) = 79459, ell_4(3,1) = 6637, ell_4(1,1) = 13
+  n = 75: beta = 1, H_4(n) mod 7 = 6
+  n = 76: beta = 1, H_4(n) mod 7 = 1
+  n < 400: beta(n) != beta*(n) exactly for n in [74, 75, 76]
+  n < 400: gcd(H_4,...,H_{3R+1}) = 7^beta 13^gamma for some R <= 5 except at n in [74, 75, 76]
+  at these n the gcd of H_4, ..., H_22 is 7^beta* 13^gamma, so this holds for every n < 400
+  n < 400: gcd(H_3,...,H_{3R}) = 3^alpha for some R <= 6 at every n
+  n = 74(1 + 7^4 + ... + 7^(4(m-1))): beta = m, beta* = 0, digits (4,0),(3,1),(1,1),(0,0) repeated, m <= 5
+
+[3] Digit factorization modulo p and the local formulas (numerical sanity check)
+  H_s(n) = prod ell_s(x_i,b_i) mod p for p <= 13, n < 70, 2 <= s <= 7: failures 0
+  Z_t(x,2x+b) = ell_{t+2}(x,b) for x < 7, t < 5: failures 0
+  ell_2 = 1 and ell_{2+p(p-1)} = 1 mod p for all digit pairs, 3 <= p <= 23: failures 0
+
+[4] Exponent s = 10 at p = 7 and p = 13 (Theorem 2(b))
+  p = 7, carry 0: ell_10(x,0) mod 7 for x = 0..6: [1, 0, 5, 1, 5, 6, 1]
+  p = 7, carry 1: ell_10(x,1) mod 7 for x = 0..6: [1, 6, 5, 1, 2, 6, 1]
+  zero entries: [(1, 0)]
+  p = 13, carry 0: ell_10(x,0) mod 13 for x = 0..12: [1, 4, 11, 6, 1, 4, 1, 5, 1, 2, 9, 7, 12]
+  p = 13, carry 1: ell_10(x,1) mod 13 for x = 0..12: [1, 0, 6, 9, 6, 2, 1, 8, 9, 9, 11, 3, 1]
+  zero entries: [(1, 1)]
+  the distinguished factor (y^(s-1)-1)/(y-1) vanishes for s = 4, 7, ..., 199
+
+[5] The prime 73
+  n0 = 164157502843 ; base-73 digits with incoming carries, units digit first: [(48, 0), (35, 1), (20, 0), (40, 0), (13, 1), (6, 0), (1, 0)]
+  (x,b) = (48,0), nu_73(D) = 1, exponents [40] and s+72
+  (x,b) = (35,1), nu_73(D) = 0, exponents [7, 13, 16, 19, 25, 31, 34, 37, 43, 49, 52, 55, 61, 67, 73]
+  (x,b) = (20,0), nu_73(D) = 0, exponents [58]
+  (x,b) = (40,0), nu_73(D) = 1, exponents [4] and s+72
+  (x,b) = (13,1), nu_73(D) = 0, exponents [70]
+  (x,b) = ( 6,0), nu_73(D) = 0, exponents [22]
+  (x,b) = ( 1,0), nu_73(D) = 0, exponents [10, 28, 46, 64]
+  26 exact sums; the exponents listed are exactly 4, 7, ..., 73
+  residue  4 mod 72 is covered in full only by the pairs [(32, 1), (40, 0)]
+  residue 10 mod 72 is covered in full only by the pairs [(1, 0)]
+  residue 16 mod 72 is covered in full only by the pairs [(18, 0), (35, 1)]
+  residue 22 mod 72 is covered in full only by the pairs [(6, 0), (28, 0), (33, 1)]
+  residue 40 mod 72 is covered in full only by the pairs [(48, 0)]
+  residue 58 mod 72 is covered in full only by the pairs [(20, 0), (30, 0)]
+  residue 70 mod 72 is covered in full only by the pairs [(13, 1), (33, 0), (49, 0)]
+  these seven sets are pairwise disjoint, so a witness below 73^72 has at least 7 digits
+  seven-digit witnesses: 3648; the smallest is 164157502843
+
+[6] The ternary table at t = 4 (exponent s = 6)
+  Z_4(0, 0) = 1
+  Z_4(0, 1) = 1
+  Z_4(1, 2) = 31
+  Z_4(1, 0) = 1
+  Z_4(2, 1) = 9
+  Z_4(2, 2) = 109
+  word [(2, 1), (0, 1)]: X = 2, Y = 4, Z_4 mod 27 = 12, W mod 27 = 3, nu_3(W) = 1
+  word [(2, 1), (1, 0)]: X = 5, Y = 1, Z_4 mod 27 = 21, W mod 27 = 12, nu_3(W) = 1
+  word [(2, 1), (2, 2)]: X = 8, Y = 7, Z_4 mod 27 = 21, W mod 27 = 12, nu_3(W) = 1
+  word [(0, 0), (2, 1)]: X = 6, Y = 3, Z_4 mod 27 = 9, W mod 27 = 0, nu_3(W) = 4
+  word [(0, 1), (2, 1)]: X = 6, Y = 4, Z_4 mod 27 = 9, W mod 27 = 0, nu_3(W) = 3
+  word [(1, 2), (2, 1)]: X = 7, Y = 5, Z_4 mod 27 = 9, W mod 27 = 0, nu_3(W) = 4
+  word [(2, 1), (0, 1), (2, 1)]: X = 20, Y = 13, Z_4 mod 27 = 0, W mod 27 = 0, nu_3(W) = 4
+
+[6b] Extra factors of 7 and 13 beyond the corrected divisor (Theorem 2(e))
+  p = 7: 28 sums divisible as required, rows of binomial coefficients up to 602
+  p = 13: 104 sums divisible as required, rows of binomial coefficients up to 4096
+  two words a = 4, 4: n = 487606, beta*(n) = 2, nu_7(H_4(n)) = 4
+  two words a = 2, 5: n = 605157, beta*(n) = 2, nu_7(H_10(n)) = 3
+  two words a = 4, 2: n = 252308, beta*(n) = 2, nu_7(H_7(n)) = 4
+  two words a = 6, 2: n = 252406, beta*(n) = 2, nu_7(H_13(n)) = 4
+
+[7] Primes p = 1 mod 3 below 200: one exponent with every local factor a unit
+  exponents 3r : 7:6 13:6 19:18 31:30 37:6 43:6 61:24 67:18 73:6 79:42 97:90 103:102 109:42 127:126 139:66 151:12 157:48 163:12 181:18 193:18 199:84
+  exponents 3r+1: 3:4 19:34 31:28 37:22 43:82 61:22 67:16 79:10 97:4 103:4 109:4 127:76 139:4 151:22 157:136 163:100 181:40 193:10 199:4
+  each listed exponent gives a unit local factor for all 2p pairs (x,b)
+
+[8] Sanity checks of the theorems for small n (not used in any proof)
+  p^delta_p(n) divides H_s(n), p in {7,13}, s in {4,7,10,13}, n < 300: failures 0
+  7^l divides H_s((1...1)_7) for l <= 4, s in {4,7,10,13}: failures 0
+  H_6(n) = 3^alpha(n) mod 3^(alpha(n)+1) and 3^alpha(n) | H_3r(n), r <= 4, n < 300: failures 0
+  H_{2+hp(p-1)}(n) = 1 mod p for p <= 13, h <= 3, n < 120: failures 0
+
+FAILURES: 0
+ALL CHECKS PASSED
