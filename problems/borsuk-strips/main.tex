@@ -1,0 +1,437 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9.28in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Borsuk partitions with two side strips},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Borsuk partitions with two side strips}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\linespread{0.97}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Borsuk partitions with two side strips\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+
+\begin{abstract}
+Every bounded set of positive diameter in $\R^9$ can be partitioned
+into at most 88 subsets of strictly smaller diameter. We give further
+bounds through dimension 22. We use NerimoZ's two contacts of a
+minimum enclosing ball. We partition opposite side strips using spherical
+covers of different sizes. In dimension nine the count is one cap, two strips
+with one and eight parts, and 78 parts in the central region.
+\end{abstract}
+
+\section{Bounds}
+
+Let $b(d)$ be the smallest integer such that every bounded set of
+positive diameter in $\R^d$ has a partition into that many or fewer sets
+of strictly smaller diameter. We may take compact closures and use
+covers, assigning ties to the first available class after restricting to
+the original set. The diameter is a supremum throughout.
+
+\begin{theorem}\label{results}
+The indicated upper bounds for $b(d)$ hold.
+\[
+\begin{array}{c|rrrrrrr}
+d&9&10&11&12&13&14&15\\ \hline
+b(d)\text{ at most}&88&155&295&564&1101&2031&3629\\[4pt]
+d&16&17&18&19&20&21&22\\ \hline
+b(d)\text{ at most}&6412&11665&21794&41355&78827&155041&281281
+\end{array}
+\]
+\end{theorem}
+
+For comparison, Tolmachev~\cite{Tol} gave $b(9)\le157$,
+$b(10)\le289$ and $b(17)\le24337$. OpenAI~\cite{OAI} proved
+$b(9)\ge11$. This work concerns the gap between upper and lower
+bounds. It does not address whether $b(d)=d+1$ for $4\le d\le8$.
+
+For $0\le\mu\le1$, let $K(m,\mu)$ be the least number of closed
+subsets covering $S^{m-1}$ in which any two points in a common set
+have inner product at least $-\mu$. Write $N_m=K(m,0)$. Cone each
+cell to the origin, including zero in all cones. A shared cone
+bounds the inner product of $X,Y$ below by $-\mu\norm X\norm Y$.
+Using products of cones in orthogonal subspaces multiplies the
+counts and preserves the largest $\mu$, by Cauchy--Schwarz.
+
+NerimoZ~\cite{N} proved $b(d)\le N_{d-2}+3$ in dimensions four
+through eight. We retain the contact plane and the nonobtuse
+central cones. The additional costs on the two sides will now be
+$K(d-2,\mu)$ and $K(d-2,\nu)$, possibly different. This permits
+the vertical cuts to move inward when the original three caps
+would leave too much in the central region. Tanaka~\cite{Tan}
+partitioned the upper cap in a one-contact construction.
+
+\section{Two types of spherical partition}
+
+\begin{lemma}\label{nonobtuse}
+For $m\ge7$ we have $N_m\le 2m+2^{m-1}$.
+\end{lemma}
+\begin{proof}
+Use the $2m$ signed coordinate caps $\pm x_i\ge1/\sqrt2$ on the
+unit sphere. These are nonobtuse by Cauchy--Schwarz on the
+remaining coordinates. When every $|x_i|\le1/\sqrt2$, take an
+even sign word (an even number of negative signs), choosing the
+actual signs if even and otherwise reversing one minimum absolute
+coordinate. Allow either sign at zero and every tied choice. For
+each word this gives a closed set by a finite union of weak
+inequalities. These labels are those of Tolmachev's weighted
+configurations~\cite{Tol}. NerimoZ~\cite[Section~5]{N} used a
+different parity rule in dimension six.
+
+Multiply each vector coordinatewise by the shared word.
+At most one coordinate is negative and, if so, its absolute value
+is minimal. Scale each resulting vector to have largest entry one.
+The squared norm is at least two. If only the first vector has a
+negative entry, say $-a$ at $j$, its product with the other vector
+$y$ is at least $a(\sum_{i\ne j}y_i-y_j)\ge0$, since
+$\sum_{i\ne j}y_i^2\ge2-y_j^2\ge y_j^2$.
+
+If both have a negative entry, the rearrangement inequality reduces
+the problem to
+\[
+       x=(-a,x_1,\ldots,x_{m-2},1),\qquad
+       y=(1,y_1,\ldots,y_{m-2},-b)
+\]
+with $a\le x_i\le1$ and $b\le y_i\le1$. Put $c=\sqrt{m-1}$ and
+$E_x=\sum_i(x_i-a)$. Then
+\[
+ (1+a)E_x\ge\sum_i(x_i^2-a^2)\ge1-c^2a^2 .
+\]
+Thus $E_x\ge1-ca$, since this is automatic for $ca\ge1$ and
+$(1+ca)/(1+a)\ge1$ otherwise. The same holds for $E_y$.
+Consequently
+\[
+ x\cdot y\ge-a-b+(m-2)ab+bE_x+aE_y
+          \ge ab(m-2-2\sqrt{m-1})\ge0 .
+\]
+\end{proof}
+
+Use $C_0=1$. For $m\ge1$ define $C_m$ to be the minimum of
+$2^m$, the value $2m+2^{m-1}$ when $m\ge6$, and all products
+$C_u C_{m-u}$ with $1\le u<m$. By orthants, Lemma~\ref{nonobtuse},
+the $N_6\le44$ theorem of~\cite[Section~5]{N}, and products,
+we have $N_m\le C_m$.
+
+\begin{lemma}\label{simplex}
+Write $\mu_0=1$, $L_m(0)=1$. For $k\ge1$, write
+$\mu_k=k/(k+2)$ and $L_m(k)=(k+1)^q(e+1)$ where $m=qk+e$,
+$0\le e<k$. Then $K(m,\mu_k)\le L_m(k)$.
+\end{lemma}
+\begin{proof}
+The zero index is immediate. In a block of dimension $l\le k$,
+$l\ge1$, represent the space by the sum-zero hyperplane in
+$\R^{l+1}$. Use a maximizing coordinate as the label. For a fixed
+label, every vector is the orthogonal projection of a nonpositive
+vector whose labeled coordinate vanishes, by subtracting the maximum.
+On that coordinate hyperplane the squared norm $Q$ after projection
+satisfies $\norm z^2/(l+1)\le Q(z)\le\norm z^2$ by Cauchy--Schwarz.
+For two such lifts $v,w$ of unit vectors,
+\[
+ (l+1)Q(v+w)\ge\norm{v+w}^2\ge\norm{v-w}^2\ge Q(v-w).
+\]
+Expanding gives a lower bound $-l/(l+2)$ on the projected inner
+product, as in the simplex argument of~\cite{Tan}. Take products
+over the full blocks and any remainder.
+\end{proof}
+
+\section{The contact plane}
+
+Normalize the minimum enclosing ball of the compact set $A$ to have
+radius one and center zero. Its contacts are the points of $A$ on
+the unit sphere. The origin belongs to their convex hull. Otherwise
+strict separation would permit a small translation reducing all
+contact distances, uniformly also on a neighborhood of the contacts,
+while the remaining compact set has slack. By Carath\'eodory's
+theorem at most $d+1$ contacts suffice to average to zero with
+positive weights. Taking the inner product with a contact of largest
+weight $\lambda$ shows that some other contact has inner product
+at most $-\lambda/(1-\lambda)\le-1/d$ with it.
+
+Write $D^2=2+2\alpha$ for the squared diameter and let
+$m=d-2$. We use one external result of NerimoZ~\cite[Sections~3--4
+and Appendix~A]{N}. If two contacts are at distance $D$, then
+$N_m+2$ parts suffice for this input in every dimension $d\ge4$.
+This covers $\alpha=1$ as well. It avoids assuming a strict
+inequality in the case of equality between contacts.
+
+Henceforth choose contacts of inner product $-a$ with
+$1/d\le a<\alpha<1$. In orthonormal coordinates they are
+$(r,\pm s,0)$ where
+\[
+ r=\sqrt{(1-a)/2},\qquad s=\sqrt{(1+a)/2},\qquad
+ T=\sqrt{(1-\alpha)/2}<r.
+\]
+Use $x=(z,t,X)$ and $y=(w,b,Y)$ with horizontal vectors
+$X,Y\in\R^m$, and write $e_x=(1-\norm{x}^2)/2$, similarly $e_y$.
+Distances to the contacts and expansion of the distance give
+\begin{align}
+ s|t|&\le\alpha+rz+e_x,\label{contact}\\
+ (D^2-\norm{x-y}^2)/2
+ &=\alpha+e_x+e_y+zw+tb+X\cdot Y.\label{deficit}
+\end{align}
+Choose $H$ strictly between $T$ and $r$. The cap $z\ge H$ is
+one part since its points lie in a ball of radius $\sqrt{1-H^2}$
+about $(H,0,0)$, and $2\sqrt{1-H^2}<D$.
+
+In $z\le H$ take a positive and a negative strip, respectively
+$t\ge h_+$ and $-t\ge h_-$. In the central region
+$-h_-\le t\le h_+$ use $N_m$ horizontal cones.
+All these classes are compact. It suffices to exclude distance $D$
+in each class.
+
+If $\alpha>1/3$, one may take $T<h_+=h_-<\min(s,\sqrt\alpha)$,
+making each strip one cap. Indeed the central region has
+$\alpha+zw+tb>0$ when $zw\ge0$. If $z<0$ we have, by~\eqref{contact},
+\begin{equation}\label{negative}
+ \alpha+e_x+e_y+zw-|t|\,|b|
+ \ge (s-|b|)|t|+z(w-r)+e_y>0 .
+\end{equation}
+This also deals with $w<0$ by interchange. We now treat the range
+$1/d\le\alpha\le1/3$.
+
+\section{The strip criterion}
+
+For each sign choose an allowance $\mu$ in $[1/2,1]$, independently
+of the other sign. Define, for that sign,
+\begin{equation}\label{cut}
+ B=\frac{\mu-\alpha}{1+\mu},\qquad
+ P=\sqrt{B-\alpha^2},\qquad
+ u=\max(0,sP-r\alpha),\qquad h=(\alpha+ru)/s .
+\end{equation}
+These square roots exist since
+$B-\alpha^2=(1+\alpha)(\mu/(1+\mu)-\alpha)\ge0$.
+If $u>0$ then $h=s\alpha+rP$ and $u^2+h^2=B\le T^2$.
+If $u=0$, $sP\le r\alpha$ gives $h^2\ge B$.
+In both cases $u<r$ and $h<s$, the latter following for $u=0$
+from $\alpha\le1/3<s^2$.
+
+\begin{proposition}\label{criterion}
+Suppose the two choices satisfy
+\begin{equation}\label{test}
+                      h_+h_-<\alpha+u_+u_-.
+\end{equation}
+Then $A$ admits at most $1+N_m+K(m,\mu_+)+K(m,\mu_-)$ parts.
+\end{proposition}
+\begin{proof}
+Increase both heights $h$ slightly and set $u=(sh-\alpha)/r$
+again. By continuity $h<s$, $0\le u<r$ and~\eqref{test} persist,
+and now $B'=u^2+h^2>B$.
+
+\paragraph{Within one strip.}
+Use $K(m,\mu)$ horizontal cones. Each point satisfies
+$e_x\ge r(u-z)$ by~\eqref{contact}, and hence
+$2e_x+z^2\ge u^2$. Indeed this is immediate for $z\ge u$,
+and for $z<u$ use $2r\ge u+z$. Thus $\norm X^2\le1-B'$.
+For any $0\le v\le r$ we also have $e_x+zv\ge uv$.
+Consequently $e_x+e_y+zw\ge u^2$: when $w\ge0$ apply the last
+inequality first with $v=w$, then at $y$ with $v=u$.
+Interchange the points if needed. When both $z,w<0$, already
+$e_x\ge ru\ge u^2$. In a common cone~\eqref{deficit} is at least
+\[
+               \alpha+B'-\mu(1-B')>0 .
+\]
+
+\paragraph{Central region.}
+Equation~\eqref{negative} handles negative $z$ or $w$.
+For $z,w\ge0$ only opposite signs of $t,b$ need attention,
+say $t>0>b$. Set
+\[
+ f_\pm(z)=\min\{h_\pm,(\alpha+rz)/s\}.
+\]
+Replacing $|t|,|b|$ by their minima with $f_+(z),f_-(w)$ decreases
+their product by at most $e_x+e_y$. Indeed the two excesses are
+bounded by $e_x/s,e_y/s$, and both factors are less than $s$.
+Thus it suffices to show $f_+(z)f_-(w)<\alpha+zw$.
+We may clip $z,w$ at $u_+,u_-$ as the left side then stays
+fixed and the right side cannot increase. On the resulting
+rectangle the difference is separately affine. At the corner
+$(u_+,u_-)$ use~\eqref{test}. At corners with one argument zero,
+one factor is $\alpha/s$ and the other is less than $s$.
+This proves strictness in all classes.
+\end{proof}
+
+\section{A univariate test}
+
+At fixed $\alpha$, as $a$ increases in $[1/d,\alpha)$, each $u$
+in~\eqref{cut} is nondecreasing and each $h$ is nonincreasing.
+Indeed, for $u=0$ the height is $\alpha/s$, and once $u>0$
+it is $\sqrt{B-u^2}$. It therefore suffices to test~\eqref{test}
+at $a=1/d$. If either $u$ is zero the inequality follows from
+$h=\alpha/s$ on that side and $h<s$ on the other.
+
+Use indices $i,j$ from Lemma~\ref{simplex} for the two allowances.
+Write $P,Q$ for their radicals in~\eqref{cut}. When both $u$ are
+positive, expansion of~\eqref{test} at $a=1/d$ gives
+\begin{equation}\label{radical}
+       \alpha-a\alpha^2+aPQ>\sqrt{1-a^2}\,\alpha(P+Q).
+\end{equation}
+The left side is positive. Subtracting the square of the right
+side from the square of the left gives $U+VPQ$ with
+\begin{align*}
+ U&=(\alpha-a\alpha^2)^2+a^2P^2Q^2
+          -(1-a^2)\alpha^2(P^2+Q^2),\\
+ V&=2\alpha(a-\alpha).
+\end{align*}
+Thus it suffices to show $U>0$ and $W=U^2-V^2P^2Q^2>0$.
+These are polynomial inequalities of degree at most four and
+eight respectively.
+
+\paragraph{Dimension nine.}
+Use $i=0$ and $j=7$, so $P^2=(1+\alpha)(1/2-\alpha)$ and
+$Q^2=(1+\alpha)(7/16-\alpha)$. For a polynomial $F$ of degree
+at most $n$ put
+\[
+  [F]_{l,r,n}(t)=(1+t)^nF((l+rt)/(1+t)).
+\]
+Strictly positive coefficients imply $F>0$ on $[l,r]$, the leading
+coefficient giving $F(r)$. With $l=1/9$, $r=1/3$, the coefficients
+in ascending order of $52488[U]_{l,r,4}$ are
+\[
+ (225,1490,4401,6228,3348),
+\]
+and those of $306110016[W]_{l,r,8}$ are
+\[
+ \begin{gathered}
+ (5625,74500,349750,698540,725201,1355064,\\
+ 3025656,3016224,1038096).
+ \end{gathered}
+\]
+This proves~\eqref{radical} throughout the required interval.
+Proposition~\ref{criterion} now gives $1+78+1+8=88$.
+No computer calculation is needed beyond checking these two
+polynomial expansions.
+
+\newpage
+\paragraph{All rows.}
+Use $[l,r]=[1/d,1/3]$, testing $U,W$ by the same coefficient rule.
+If either test fails bisect the interval and repeat on both halves.
+The accompanying \texttt{verify.py} carries this out with rational
+arithmetic. For $F=\sum f_p\alpha^p$ it adds
+$f_p\binom{p}{q}l^{p-q}r^q\binom{n-p}{k}$ to the coefficient of
+$t^{q+k}$ for $0\le q\le p$ and $0\le k\le n-p$.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$d$ & $i$ & $j$ & $C_m$ & $L_m(i)$ & $L_m(j)$ & Total & Intervals & Depth\\
+\midrule
+9&0&7&78&1&8&88&1&0\\
+10&0&8&144&1&9&155&2&1\\
+11&9&9&274&10&10&295&2&1\\
+12&9&10&532&20&11&564&3&2\\
+13&6&11&1046&42&12&1101&3&2\\
+14&6&8&1936&49&45&2031&3&2\\
+15&6&6&3432&98&98&3629&3&2\\
+16&5&6&6084&180&147&6412&3&2\\
+17&5&5&11232&216&216&11665&3&2\\
+18&4&5&20736&625&432&21794&3&2\\
+19&4&5&39456&1250&648&41355&5&4\\
+20&4&4&75076&1875&1875&78827&3&2\\
+21&3&5&145768&8192&1080&155041&3&2\\
+22&3&5&267696&12288&1296&281281&4&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 41 terminal intervals pass both tests. The total in each row
+includes the single cap in addition to the three displayed counts.
+It also dominates $N_m+2$ for the diametral contact case. This proves
+Theorem~\ref{results}.\hfill$\square$
+
+\small
+\paragraph{Scope of verification.}
+Lean verifies the scalar test in dimension nine and two inequalities in the geometric argument. The full theorem uses the inputs of~\cite{N} specified above and is not formalized.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:41 UTC (09:41 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/borsuk-strips}{\texttt{problems/borsuk-strips}}.
+
+\begin{thebibliography}{9}
+\bibitem{N}NerimoZ (nayun),
+\href{https://github.com/NerimoZ/borsuk-two-contacts/blob/600b85e3ec883ebe7966b2624caccee198c6cb90/two-contacts.pdf}
+{\emph{Two contacts and Borsuk upper bounds in dimensions five through eight}},
+research preprint, 13 December 2026. The
+\href{https://github.com/NerimoZ/borsuk-two-contacts/blob/600b85e3ec883ebe7966b2624caccee198c6cb90/two_contacts.tex}{source}
+is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+We adapt the contact-plane reduction and change the side cuts.
+\bibitem{OAI}OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf}
+{\emph{A nine-dimensional counterexample to Borsuk's covering assertion}},
+preprint, September 2026.
+\bibitem{Tan}T. Tanaka,
+\href{https://hexagonmath.org/2612.00805v1}
+{\emph{An 86-part Borsuk cover in eight dimensions}},
+Hexagon 2612.00805v1, December 2026.
+\bibitem{Tol}A. Tolmachev,
+\href{https://arxiv.org/abs/2611.16775}
+{\emph{Novel upper bounds for Borsuk numbers from contact points and spherical partitions}},
+arXiv:2611.16775, November 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,479 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Extending witnesses in union-closed families},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Extending witnesses in union-closed families}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\lx}{\lambda}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Extending witnesses in union-closed families\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $\alpha$ be the infimum of the maximum membership fraction
+over all finite union-closed families with nonempty union.
+For a block of points compare the number of rows containing the
+whole block with the number missing it entirely. We prove that
+one can add a point to any proper block and keep this ratio at
+least $\alpha/(1-\alpha)$ times its previous value capped at one.
+The factor is sharp even when the original ratio is strictly below one.
+The proof uses Cartesian powers to combine conditional distributions
+from several traces. It also gives a bound on the second largest
+membership fraction and determines the infimum of the sum of the
+two largest. An elementary finite argument proves that Frankl's
+conjecture implies the full assertion of Bouchard's Question~2.5
+with nested witnesses. Together with the converse of Gen\c c,
+this gives equivalence. Neither yes-or-no question is settled here.
+\end{abstract}
+
+\section{Adding one point}
+Let $\cF$ be a finite family of distinct finite sets, called rows.
+Assume $U=\bigcup\cF$ is nonempty, and $A\cup C\in\cF$ whenever
+$A,C\in\cF$. Thus $U\in\cF$. We allow the empty row.
+Write $p_i$ for the fraction of rows containing $i$ and define
+\[
+ \alpha=\inf_{\cF}\max_{i\in U}p_i,\qquad
+ \rho=\frac{\alpha}{1-\alpha}.
+\]
+We have $(3-\sqrt5)/2\le\alpha\le1/2$ by \cite{A} and the power
+set example. The lower bound quoted here is convenient and is
+not intended as the latest numerical estimate. Frankl's conjecture
+says $\alpha=1/2$.
+
+For $B\subseteq U$ put
+\[
+ a(B)=|\{A\in\cF:A\cap B=\varnothing\}|,\qquad
+ b(B)=|\{A\in\cF:B\subseteq A\}|,\qquad r(B)=b(B)/a(B).
+\]
+The ratio is infinite when $a(B)=0$, as $b(B)\ge1$.
+Write $B+i=B\cup\{i\}$. A witness means a set $B$ with $r(B)\ge1$.
+Bouchard \cite{B} writes $\mathrm{UC}_x$ for the existence
+of such a witness of size $|U|-x+1$. The singleton case is Frankl's
+conclusion. His Question~2.5 asks whether a family with a singleton
+witness has witnesses of all larger sizes.
+
+\begin{theorem}\label{add}
+For every proper subset $B$ of $U$ there is $i\in U\setminus B$
+such that
+\[
+ r(B+i)\ \ge\ \rho\min\{1,r(B)\}.
+\]
+The factor $\rho$ is best possible even for any prescribed positive
+size of $B$ with $b(B)<a(B)$.
+\end{theorem}
+
+Starting at the empty set, we get an ordering of $U$ such that
+its first $k$ points have ratio at least $\rho^k$ for every $k$.
+For example, $\rho\ge(\sqrt5-1)/2$ by the bound quoted above.
+Every improvement of the universal frequency estimate carries over
+automatically. Starting with an arbitrary witness gives a ratio at
+least $\rho^j$ after $j$ additions.
+
+We first treat the exact half threshold by a separate finite argument.
+Then we give the construction needed for the quantitative theorem.
+
+\section{A finite reduction for Bouchard's question}
+
+\begin{theorem}\label{finite}
+Let $\varnothing\ne B\subsetneq U$ be a witness and put $a=a(B)$.
+If there is no witness $B+i$ for $i\in U\setminus B$, then $a\ge2$
+and $\cF$ contains a union-closed counterexample to Frankl's
+conjecture of size $2a-1<|\cF|$.
+\end{theorem}
+
+\begin{proof}
+If $a\le1$, the row $U$ ensures every extension works. Otherwise
+keep all $a$ rows avoiding $B$, and the $a-1$ largest rows containing
+$B$, breaking ties arbitrarily. This is possible since $b(B)\ge a$.
+The two lists are disjoint. A union of two retained rows is retained.
+Indeed it avoids $B$ if both do, and otherwise it contains a retained
+row of the second list and belongs to that list by size.
+The resulting family has $2a-1$ rows, of which only $a-1$ contain
+any particular point of $B$. For $i\notin B$ at most
+\[
+ a-a(B+i)+b(B+i)
+\]
+of these rows contain $i$. If this is less than $a$ for every $i$
+outside $B$, we have the claimed counterexample. The retained family
+has at least three rows, so its union is nonempty.
+\end{proof}
+
+It follows, for example, that verification of Frankl's conjecture
+through size $m$ gives the full implication of Question~2.5 through
+size $m+1$. In fact every nonempty witness in such a family can
+be extended one step at a time through all larger sizes.
+
+\begin{corollary}\label{equiv}
+The following assertions are equivalent, quantified over all the
+families above.
+\begin{enumerate}
+\item Frankl's conjecture holds.
+\item Each nonempty proper witness has a one-point extension which
+is a witness.
+\item Bouchard's Question~2.5 has an affirmative answer.
+\item For $|U|\ge2$, a singleton witness implies some two-point witness.
+\end{enumerate}
+For each fixed $s\ge1$, restricting the second assertion to
+witnesses of size $s$ also gives an equivalent statement.
+\end{corollary}
+
+\begin{proof}
+The first implication is Theorem~\ref{finite}. The next two follow
+by iteration and specialization. For the fourth to first we recall
+the doubling argument of Gen\c c \cite[Theorem 3.2]{G}.
+Given a counterexample, adjoin a new independent point by taking the
+product with its power set. Its frequency is $1/2$ and all old
+frequencies are below $1/2$. Two points are a witness precisely when
+their fractions sum to at least one, by inclusion-exclusion. This
+contradicts the fourth assertion. For fixed $s$, take instead the
+product with the power set on $s$ new points. Their whole block is
+a witness with equal counts, but no old point extends it.
+\end{proof}
+
+The fixed-size statement here prescribes the initial witness.
+Merely asking for some witness of size $s+1$ is a different condition.
+
+\section{Combining distributions on traces}
+
+For families on a common ground set let
+$\cA\vee\mathcal C=\{A\cup C:A\in\cA,\ C\in\mathcal C\}$.
+Products always use disjoint copies of the coordinates.
+We shall need arbitrarily many labels whose frequencies come
+close to $\alpha$.
+
+\begin{lemma}\label{labels}
+For every $\varepsilon>0$ and every sufficiently large integer $t$
+there is a union-closed family of $t$ rows containing the empty set,
+all of whose frequencies are at most $\alpha+\varepsilon$.
+\end{lemma}
+\begin{proof}
+We include the product argument of \cite{L} with the empty row
+retained. Choose a family of size $q\ge2$ and maximum fraction
+$u<\alpha+\varepsilon/2$, adjoining the empty row if necessary.
+Take a fixed power with $Q=q^h$ rows, $h$ large enough that
+$u(Q/(Q-1))^2<\alpha+\varepsilon$.
+The original power and its version with the empty row removed have
+sizes $Q,Q-1$ and maximum fractions at most $uQ/(Q-1)$.
+
+Put $m=\lceil\log_Q(t-1)\rceil$. For large $t$ one has
+$(Q-1)^m<t-1\le Q^m$. By replacing factors in a product of $m$
+copies one at a time, obtain a size $M$ with
+$t-1\le M<(t-1)Q/(Q-1)$. Adjoin the empty row if absent.
+If the new family has fewer than $t$ rows, then $M=t-1$ and
+the empty row was already present. In that case add one row
+consisting of the full ground set and one new point. If the
+family has too many rows, delete inclusion-minimal nonempty
+rows until exactly $t$ remain. These operations preserve union
+closure, since a union yielding a nonempty minimal row must use it.
+The final maximum fraction is at most
+$u(Q/(Q-1))^2+1/t$, as required.
+\end{proof}
+
+Fix a proper set $S\subsetneq U$. Its traces are the distinct
+intersections $T=A\cap S$ for $A\in\cF$. Write $V=U\setminus S$ and
+\[
+ \cA_T=\{A\setminus S:A\in\cF,\ A\cap S=T\},\quad
+ m_T=|\cA_T|,\quad
+ N_T(i)=|\{X\in\cA_T:i\in X\}|\quad(i\in V).
+\]
+Traces are closed under union, and
+$\cA_T\vee\cA_R\subseteq\cA_{T\cup R}$.
+
+\begin{theorem}\label{strict}
+Suppose $m_T>m_R$ whenever $T\subsetneq R$ are traces.
+For every probability vector $(\lambda_T)$ on the traces,
+\[
+ \max_{i\in V}\sum_T\lambda_T\frac{N_T(i)}{m_T}\ \ge\ \alpha .
+\]
+Equivalently there is one probability vector $(w_i)_{i\in V}$ such
+that $\sum_i w_i N_T(i)\ge\alpha m_T$ simultaneously for every trace.
+\end{theorem}
+
+\begin{proof}
+We work more generally with a finite list $\cA_T$ of nonempty
+families indexed by sets $T$ closed under union, satisfying the
+same mixed union condition and strict size inequalities. We require
+that some row on $V$ is nonempty. This covers the given traces.
+The second formulation follows from the first by the finite minimax
+theorem applied to the matrix with entries $N_T(i)/m_T$.
+
+It suffices by continuity to take every $\lambda_T>0$. Write
+$\delta=\min_T\lambda_T$, and fix $\varepsilon>0$ so small that
+$(1-\delta/2)(\alpha+\varepsilon)<\alpha$.
+List the distinct sizes as $M=m_1>m_2>\dots>m_l$.
+We use an integer $n$ tending to infinity.
+For each trace $T$ of size class $j$ (so $m_T=m_j$), we will
+take the product of $\cA_T^n$ with a label family $\mathcal L_T$
+of size
+\[
+ (1+o(1))\,C_n\lambda_T(M/m_j)^n .
+\]
+All powers use the same $n$ copies of $V$. Labels use fresh
+coordinates. They must meet two requirements. At any smaller
+size $m_{j'}<m_j$, every label block used at size $m_j$ is freely
+available. Within one size class incomparable traces may require
+different proportions. We assign them separate blocks.
+
+If the largest class has just one trace $T_*$, set $C_n=1/\lambda_{T_*}$
+and give it no labels beyond the empty row. Otherwise set $C_n=n$
+and give each trace $T$ in the largest class its own private block
+of $\lfloor n\lambda_T\rfloor$ labels.
+Every block below is a family as in Lemma~\ref{labels}, and blocks
+have disjoint supports. A trace not using a block sets it to the
+empty row. Let $P_1$ be the product of the sizes of all blocks so
+far, with empty product one.
+
+Process each subsequent class $j=2,\ldots,l$. All its traces use
+all earlier blocks, one new common block with
+\[
+ Q_j=\left\lfloor
+ \frac{C_n(M/m_j)^n}{nP_{j-1}}
+ \right\rfloor
+\]
+labels, and one new private block of $\lfloor n\lambda_T\rfloor$
+labels for that trace only. Let $P_j$ be the product of the sizes
+of all blocks through class $j$, including every private one.
+For each $j$, $P_j$ is at most $(M/m_j)^n$ times a polynomial in
+$n$, by induction from the formula for $Q_j$. Consequently all
+$Q_j$ tend to infinity exponentially, since $m_{j-1}>m_j$.
+The other nontrivial blocks also tend to infinity. Taking independent
+products of the indicated blocks yields $\mathcal L_T$ of the
+required asymptotic sizes.
+
+Form the ordinary family
+\[
+ \mathcal H_n=\bigcup_T \big(\cA_T^n\times\mathcal L_T\big).
+\]
+It is union-closed. Within one component use union closure of that
+component. For distinct traces $T,R$ the join $T\cup R$ has
+strictly smaller size parameter than either operand it strictly
+contains. Its label blocks therefore include every block used by
+either operand, including when the join equals one operand. Each
+block contains the empty row and is union-closed.
+
+The component indexed by $T$ has size asymptotic to
+$C_n\lambda_T M^n$. Pairwise overlaps contribute $o(C_n M^n)$.
+For components of unequal size parameters, bound their intersection
+by the smaller number of possible words times the smaller number
+of labels. This gives an exponentially vanishing relative bound.
+For equal size parameters one private block must be empty, costing a
+factor tending to zero. Hence the uniform law on $\mathcal H_n$
+differs by $o(1)$ in total variation from the mixture of the uniform
+component laws with weights $\lambda_T$.
+
+Every label point is absent from at least one component of the
+largest class. On every component its fraction is at most
+$\alpha+\varepsilon$. Thus for large $n$ its overall fraction
+is less than $\alpha$, uniformly in the point. Some point in
+a copy of $V$ must therefore reach $\alpha$, by definition of
+that constant. In each copy the fraction at $i$ is
+$\sum_T\lambda_T N_T(i)/m_T+o(1)$, uniformly. Taking the maximum
+and passing to the limit gives the result.
+\end{proof}
+
+For instance, taking $\lambda_T=m_T/|\cF|$ gives an outside point
+of fraction at least $\alpha$. If $S$ consisted of the $k-1$ most
+frequent points, this bounds the $k$th fraction under the stated
+size condition.
+
+\section{Chains with arbitrary sizes}
+
+\begin{theorem}\label{chain}
+Take any chain of traces $T_1\subsetneq\cdots\subsetneq T_l$,
+possibly omitting other traces. Assume $\cA_{T_1}$ contains a
+nonempty row. Put
+\[
+ d_j=\min_{h\le j} m_{T_h}.
+\]
+There are nonnegative weights $w_i$ on $V$ summing to one such that
+\[
+ \sum_{i\in V}w_i N_{T_j}(i)\ \ge\ \alpha d_j
+ \qquad(1\le j\le l).
+\]
+\end{theorem}
+\begin{proof}
+In each section keep its $d_j$ largest rows by cardinality, breaking
+ties arbitrarily. Denote the resulting families by $\mathcal D_j$.
+Their sizes are nonincreasing. They still satisfy
+$\mathcal D_h\vee\mathcal D_j\subseteq\mathcal D_j$ for $h\le j$,
+because the union contains the operand in section $j$.
+
+First suppose all $d_j\ge2$. For an integer $q$ sufficiently large
+take the $q$th power of each $\mathcal D_j$ and keep the
+$d_j^q-(j-1)$ largest rows. The same argument preserves the mixed
+union condition. The new sizes decrease strictly, and the first
+section still has a nonempty row. Apply the general form of
+Theorem~\ref{strict} in its mixture formulation. For every fixed
+probability vector on the sections the largest mixed frequency is
+at least $\alpha$. Deleting $j-1$ rows changes each frequency by
+at most $(j-1)/d_j^q$ by total variation. In the untrimmed powers
+the frequencies in each copy are just those of the $\mathcal D_j$.
+Letting $q\to\infty$ and applying minimax yields weights achieving
+at least $\alpha$ of the retained rows in every section.
+
+If sizes reach one, each singleton section consists of a row
+containing the supports of all earlier retained sections, by mixed
+union closure. For the initial segment of sizes at least two use
+the preceding proof, moving any weight outside its union to a point
+of that union. These weights give value one on every later singleton.
+If all sections are singletons choose a point in the first retained
+row, which is nonempty. Restoring the discarded rows cannot decrease
+any weighted count. This proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{add}]
+The empty block is immediate from the definition of $\alpha$.
+If $a=a(B)\le1$, use the full row. Otherwise put $b=b(B)$
+and $d=\min(a,b)$. Take $S=B$ and the two traces
+$\varnothing,B$. Write $a_i,b_i$ for the numbers of their rows
+containing $i\in U\setminus B$. The first section has a nonempty
+row since $a\ge2$. By Theorem~\ref{chain} the same weights
+give averages at least $\alpha$ to both $a_i/a$ and $b_i/d$.
+Thus some $i$ satisfies
+\[
+ \alpha\frac{a_i}{a}+(1-\alpha)\frac{b_i}{d}\ \ge\ \alpha.
+\]
+Since $a(B+i)=a-a_i$ and $b(B+i)=b_i$, this proves the inequality.
+
+For sharpness let $\mathcal G$ have maximum fraction $u<1$
+arbitrarily close to $\alpha$ and at least two rows. On disjoint
+copies take $\mathcal X=\mathcal G^n$ of size $a$, and let
+$\mathcal Y$ be $\mathcal X$ minus one inclusion-minimal row.
+Adjoin a fixed disjoint block $B$ of the prescribed size to every
+row of $\mathcal Y$ and take these rows together with $\mathcal X$.
+This family is union-closed since $\mathcal X\vee\mathcal Y
+\subseteq\mathcal Y$. Here $b=a-1$, and every outside point gives
+\[
+ \frac{r(B+i)}{r(B)}
+ \le \frac{u}{1-u}\frac{a}{a-1}.
+\]
+Let $n\to\infty$ and then $u\to\alpha$.
+\end{proof}
+
+\section{The two largest frequencies}
+
+\begin{corollary}\label{two}
+For $|U|\ge2$ let $p_1\ge p_2$ denote the two largest membership
+fractions, counting points separately. Then
+\[
+ p_2\ge\alpha\min\{1,2(1-p_1)\},\qquad
+ \inf_{\cF:\,|U|\ge2}(p_1+p_2)=2\alpha.
+\]
+The first bound is sharp at $p_1=1/2$.
+\end{corollary}
+\begin{proof}
+Take $B$ to be a most frequent singleton. With the notation
+above, the average of $a_i+b_i$ under the weights of
+Theorem~\ref{chain} is at least $\alpha(a+\min(a,b))$.
+This proves the first assertion when $a\ge2$. For $a=1$ the
+required count is at most $2\alpha\le1$, and $a=0$ is trivial.
+If $p_1\le1/2$, both fractions are at least $\alpha$.
+Otherwise their sum is at least
+$2\alpha+(1-2\alpha)p_1\ge2\alpha$.
+For the matching infimum take two independent copies of any
+family approaching $\alpha$.
+If $\alpha<1/2$, taking instead a product with a free point gives
+$p_1=1/2$ and $p_2$ approaching $\alpha$. If $\alpha=1/2$ take
+a power set on two points.
+\end{proof}
+
+\section*{Relation to other work and scope}
+Hu, Shi and Zhou \cite{H} give a bound for lifting frequencies from
+the family formed by deleting a point. Here the trace sizes enter
+and a single distribution works across a chain. Peng
+\cite[Section 9]{P} uses products and types for the equivalence
+between a frequency threshold and a coupling assertion, including
+laws increasing with inclusion on a union-closed support. The trace
+mixtures above need not have that monotonicity. The argument uses
+ordinary families with auxiliary coordinates.
+The power construction and the simultaneous-weight assertions
+are written proofs. The accompanying Lean file checks
+Theorem~\ref{finite} in implication form and its iteration.
+
+The full Frankl conjecture remains open here.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:40 UTC (09:40 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/frankl-extension}{\texttt{problems/frankl-extension}}.
+
+\begin{thebibliography}{9}
+\bibitem{A} R. Alweiss, B. Huang and M. Sellke,
+\href{https://arxiv.org/abs/2211.11731}{Improved lower bound for
+Frankl's union-closed sets conjecture}, Electron. J. Combin. 31
+(2024), P3.35.
+\bibitem{B} C. Bouchard,
+\href{https://arxiv.org/pdf/2310.02482v2}{Conjectures on union-closed
+families of sets}, Graduate J. Math. 9 (2024), 51--59.
+Numbering follows arXiv v2.
+\bibitem{G} E. U. Gen\c c,
+\href{https://aixiv.online/abs/2611.03403}{Three formally verified
+results on open problems surrounding Frankl's union-closed sets
+conjecture}, aiXiv 2611.03403 (2026), preprint.
+\bibitem{H} Z.-C. Hu, Y.-D. Shi and Q.-Q. Zhou,
+\href{https://arxiv.org/abs/2507.11008}{A lemma on a finite union-closed
+family of finite sets and its applications}, arXiv:2507.11008.
+\bibitem{L} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/renaud-compact}{Extremal union-closed families need not be compact},
+Open Conjectures preprint (17 December 2026).
+\bibitem{P} X. Peng,
+\href{https://hexagonmath.org/2612.00255v1}{Frequent elements in
+union-closed families via random prefixes and coupled unions},
+Hexagon 2612.00255v1 (2026), preprint.
+\end{thebibliography}
+\end{document}

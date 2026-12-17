@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T17:41:42Z` (`2026-12-17T09:41:42-08:00`)
+Last updated: `2026-12-17T17:47:59Z` (`2026-12-17T09:47:59-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 140 PDFs from LaTeX source, re-verify all 33 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 147 PDFs from LaTeX source, re-verify all 39 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (33 Papers)
+## 2. Lean 4.33.1 Formalizations (39 Papers)
 
-All 33 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 39 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -60,6 +60,25 @@ All 33 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | [problems/erdos470-i/carries/lean](problems/erdos470-i/carries/lean/) | Mathlib `0df444a360ea` | The stabilization theorem for every positive base and fresh prime, the four special tests and the example showing the cutoff can be attained. |
 | [Prime triples and the arithmetic derivative](problems/prime-triples/prime-triples.pdf) | [problems/prime-triples/lean](problems/prime-triples/lean/) | Mathlib `0df444a360ea` | Lean checks the change of variables, collision and residue identities, a local identity and the implication from unbounded triples to the derivative statement. The analytic existence proof remains on paper. |
 | [Parity tests and dissociated columns](problems/davenport-codes/davenport-codes.pdf) | [problems/davenport-codes/lean](problems/davenport-codes/lean/) | Mathlib `0df444a360ea` | Lean proves the binary syndrome bound with factor (2m + 1)ᵠ and dissociation of the seven columns. The group algebra, sharper dimension estimate and orbit classification are outside Lean. |
+| [Small prime factors of cyclotomic values at primes in an arbitrary set](problems/cyclotomic-prime-factors/cyclotomic-prime-factors.pdf) | [problems/cyclotomic-prime-factors/lean](problems/cyclotomic-prime-factors/lean/) | Mathlib `0df444a360ea` | Lean checks a finite weighted second moment and absorption under explicit assumptions. It does not establish the analytic inputs or the threshold. |
+| [Extending witnesses in union-closed families](problems/frankl-extension/frankl-extension.pdf) | [problems/frankl-extension/lean](problems/frankl-extension/lean/) | Mathlib `0df444a360ea` | Lean proves the one-point witness extension and iteration assuming Frankl’s conclusion for smaller families. The quantitative results are on paper. |
+| [Borsuk partitions with two side strips](problems/borsuk-strips/borsuk-strips.pdf) | [problems/borsuk-strips/lean](problems/borsuk-strips/lean/) | Mathlib `0df444a360ea` | Lean checks the scalar inequality for dimension nine and two scalar steps for the side strips and central region. The geometric reduction remains on paper. |
+| [Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/erdos-moser-nine.pdf) | [problems/erdos-moser-nine/lean](problems/erdos-moser-nine/lean/) | Mathlib `0df444a360ea` | Lean checks the polynomial reduction under stated hypotheses. The shift and counting arguments remain on paper. |
+| [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | [problems/ternary-prime-values/lean](problems/ternary-prime-values/lean/) | Mathlib `0df444a360ea` | Lean checks the two polynomial transformations, inverse map identities, translations and modular identities. No analytic or density assertion is formalized. |
+| [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | [problems/hadwiger-absorption/lean](problems/hadwiger-absorption/lean/) | Mathlib `0df444a360ea` | Lean checks four finite implications of the spanning and counting hypotheses. It does not verify illumination of the geometric bodies. |
+
+### Checking papers 141, 142, 143, 144, 146, 147 in Lean
+
+Each project pins Mathlib. The scripts elevate warnings to errors and print the axiom dependencies. Compare their output with the corresponding checked.txt.
+
+~~~sh
+(cd problems/cyclotomic-prime-factors/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/frankl-extension/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/borsuk-strips/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/erdos-moser-nine/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/ternary-prime-values/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/hadwiger-absorption/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+~~~
 
 ### Checking papers 136, 137 in Lean
 
@@ -458,6 +477,30 @@ sh problems/erdos-straus-packets/verify.sh
 | [139. Counting counterexamples to the Giuga primality test](problems/giuga-rankin/) | Checks reduced exponent arithmetic, recovery by congruences and a partition identity. No nonexistence assertion follows. |
 | [140. An interval test for unit fractions without gcds](problems/erdos-straus-packets/) | Compares the modular iteration, candidate lists and final marks with direct search. The tests still use grouped divisibility. |
 
+### Preprints 141–147
+
+Run from the repository root with Python 3.11 or later and assertions enabled.
+
+~~~sh
+sh problems/cyclotomic-prime-factors/verify.sh
+sh problems/frankl-extension/verify.sh
+sh problems/borsuk-strips/verify.sh
+sh problems/erdos-moser-nine/verify.sh
+sh problems/collatz-inverse-cost/verify.sh
+sh problems/ternary-prime-values/verify.sh
+sh problems/hadwiger-absorption/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [141. Small prime factors of cyclotomic values at primes in an arbitrary set](problems/cyclotomic-prime-factors/) | Tests residue counts, overlaps, random sieve weights and Bonferroni bounds. The analytic estimates and the threshold proof are on paper. |
+| [142. Extending witnesses in union-closed families](problems/frankl-extension/) | Checks witness extensions, mixed traces and chains through dimension four. The limiting and minimax arguments are written proofs. |
+| [143. Borsuk partitions with two side strips](problems/borsuk-strips/) | Verifies the arithmetic for fourteen dimensions on 41 intervals. The geometric argument uses prior contact and covering results. |
+| [144. Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/) | Tests finite numerical inequalities and polynomial reductions. The argument uses the reciprocal bound from preprint 120. |
+| [145. Prescribed gap statistics in Collatz inverse trees](problems/collatz-inverse-cost/) | Tests finite words and inverse trees. The entropy, limit and stationarity proofs are on paper. |
+| [146. Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/) | Tests finite model identities, local factors and small representations. The limiting argument remains on paper. |
+| [147. Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/) | Checks 428 residual orders with exact arithmetic using the method of paper 121. The reduction depends on that paper. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -475,4 +518,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 140 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 147 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T17:41:42Z` (`17 December 2026, 17:41 UTC` / `09:41 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 140 public preprints (1096 pages total), 33 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T17:47:59Z` (`17 December 2026, 17:47 UTC` / `09:47 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 147 public preprints (1148 pages total), 39 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -22,15 +22,15 @@
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 18 papers
+- **Extremal Graph Theory and Graph Complexity:** 19 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
-- **Convex Geometry:** 9 papers
-- **Diophantine Equations:** 15 papers
-- **Extremal and Additive Number Theory:** 11 papers
+- **Convex Geometry:** 11 papers
+- **Diophantine Equations:** 17 papers
+- **Extremal and Additive Number Theory:** 13 papers
 
 ## Lean 4.33.1 Formalizations
 
-All 33 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 39 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -67,8 +67,14 @@ All 33 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | [`problems/erdos470-i/carries/lean`](problems/erdos470-i/carries/lean/) | The stabilization theorem for every positive base and fresh prime, the four special tests and the example showing the cutoff can be attained. |
 | [Prime triples and the arithmetic derivative](problems/prime-triples/prime-triples.pdf) | [`problems/prime-triples/lean`](problems/prime-triples/lean/) | Lean checks the change of variables, collision and residue identities, a local identity and the implication from unbounded triples to the derivative statement. The analytic existence proof remains on paper. |
 | [Parity tests and dissociated columns](problems/davenport-codes/davenport-codes.pdf) | [`problems/davenport-codes/lean`](problems/davenport-codes/lean/) | Lean proves the binary syndrome bound with factor (2m + 1)ᵠ and dissociation of the seven columns. The group algebra, sharper dimension estimate and orbit classification are outside Lean. |
+| [Small prime factors of cyclotomic values at primes in an arbitrary set](problems/cyclotomic-prime-factors/cyclotomic-prime-factors.pdf) | [`problems/cyclotomic-prime-factors/lean`](problems/cyclotomic-prime-factors/lean/) | Lean checks a finite weighted second moment and absorption under explicit assumptions. It does not establish the analytic inputs or the threshold. |
+| [Extending witnesses in union-closed families](problems/frankl-extension/frankl-extension.pdf) | [`problems/frankl-extension/lean`](problems/frankl-extension/lean/) | Lean proves the one-point witness extension and iteration assuming Frankl’s conclusion for smaller families. The quantitative results are on paper. |
+| [Borsuk partitions with two side strips](problems/borsuk-strips/borsuk-strips.pdf) | [`problems/borsuk-strips/lean`](problems/borsuk-strips/lean/) | Lean checks the scalar inequality for dimension nine and two scalar steps for the side strips and central region. The geometric reduction remains on paper. |
+| [Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/erdos-moser-nine.pdf) | [`problems/erdos-moser-nine/lean`](problems/erdos-moser-nine/lean/) | Lean checks the polynomial reduction under stated hypotheses. The shift and counting arguments remain on paper. |
+| [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | [`problems/ternary-prime-values/lean`](problems/ternary-prime-values/lean/) | Lean checks the two polynomial transformations, inverse map identities, translations and modular identities. No analytic or density assertion is formalized. |
+| [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | [`problems/hadwiger-absorption/lean`](problems/hadwiger-absorption/lean/) | Lean checks four finite implications of the spanning and counting hypotheses. It does not verify illumination of the geometric bodies. |
 
-## Published Papers (140 Preprints)
+## Published Papers (147 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -214,6 +220,13 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 138 | [A converse for Pomerance’s counting conjecture](problems/carmichael-converse/carmichael-converse.pdf) | Pomerance’s proposed count forces many shifted primes smooth apart from one common factor. The converse assumes GRH for Dirichlet L-functions | [Code & checks](problems/carmichael-converse/) | 4 | `2026-12-17 17:41:42Z` | `2026-12-17 17:36:51Z` |
 | 139 | [Counting counterexamples to the Giuga primality test](problems/giuga-rankin/giuga-rankin.pdf) | An implicit exponent retaining the fourth iterated logarithm and higher orders for a family of Giuga congruences with residue −1 | [Code & checks](problems/giuga-rankin/) | 4 | `2026-12-17 17:41:42Z` | `2026-12-17 17:38:06Z` |
 | 140 | [An interval test for unit fractions without gcds](problems/erdos-straus-packets/erdos-straus-packets.pdf) | Quasi-linear interval tests for unit fractions using groups of primes and rows, without gcd computations or smooth and rough splits | [Code & checks](problems/erdos-straus-packets/) | 5 | `2026-12-17 17:41:42Z` | `2026-12-17 17:32:12Z` |
+| 141 | [Small prime factors of cyclotomic values at primes in an arbitrary set](problems/cyclotomic-prime-factors/cyclotomic-prime-factors.pdf) | A sharp threshold for simultaneous small prime factors outside a prescribed set, with an unconditional reciprocal-mass bound for primes of odd perfect numbers | [Code & checks](problems/cyclotomic-prime-factors/) | 8 | `2026-12-17 17:47:59Z` | `2026-12-17 17:37:41Z` |
+| 142 | [Extending witnesses in union-closed families](problems/frankl-extension/frankl-extension.pdf) | Equivalence of Bouchard’s Question 2.5 and Frankl’s conjecture. A sharp constant for extending nested witnesses and bounds on the second largest frequency | [Code & checks](problems/frankl-extension/) | 6 | `2026-12-17 17:47:59Z` | `2026-12-17 17:40:45Z` |
+| 143 | [Borsuk partitions with two side strips](problems/borsuk-strips/borsuk-strips.pdf) | Covering bounds for Borsuk’s problem, including 88 sets in dimension nine and 155 in dimension ten | [Code & checks](problems/borsuk-strips/) | 5 | `2026-12-17 17:47:59Z` | `2026-12-17 17:41:54Z` |
+| 144 | [Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/erdos-moser-nine.pdf) | At least nine distinct primes dividing (m²−1)(4m²−1) must be absent from the exponent k in any solution with k ≥ 2 | [Code & checks](problems/erdos-moser-nine/) | 5 | `2026-12-17 17:47:59Z` | `2026-12-17 17:45:16Z` |
+| 145 | [Prescribed gap statistics in Collatz inverse trees](problems/collatz-inverse-cost/collatz-inverse-cost.pdf) | Prescribed stationary gap statistics for inverse paths and a lower count of slow terminating orbits in ternary residue classes | [Code & checks](problems/collatz-inverse-cost/) | 14 | `2026-12-17 17:47:59Z` | `2026-12-17 17:43:54Z` |
+| 146 | [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | Almost every admissible N is pq + pr + qr for three distinct comparable primes. A positive proportion of outputs have largest prime factor above Xᶿ for each θ < 2 | [Code & checks](problems/ternary-prime-values/) | 10 | `2026-12-17 17:47:59Z` | `2026-12-17 17:46:33Z` |
+| 147 | [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | Any counterexample in this class must have a simple restriction with cheap repairs for every deletion and a large additive subset | [Code & checks](problems/hadwiger-absorption/) | 4 | `2026-12-17 17:47:59Z` | `2026-12-17 17:46:16Z` |
 
 ## Supporting Shared Verification Directories
 

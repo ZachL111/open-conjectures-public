@@ -1,0 +1,483 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Prescribed gap statistics in Collatz inverse trees},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Collatz inverse trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Prescribed gap statistics\\[.15em] in Collatz inverse trees\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+\begin{abstract}
+Let $\nu$ be any stationary process on positive integers with finite mean $a$ and entropy rate $h\ge\log3$. We count legal Collatz inverse words whose mean gap and frequencies of all fixed blocks approximate those of $\nu$. The minimum over ternary unit roots has logarithmic growth per letter $h-\log3$ as the tolerance decreases. This yields families of odd terminating integers in every large octave and each permitted ternary class with the prescribed local statistics and a common pair of first hitting times. The proof combines a rectangle over words and roots with stationary random inverse blocks. We also recover earlier results of skryl on extremal cost and the lower direction of the Lagarias--Weiss prediction. Universal forward convergence remains open.
+\end{abstract}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Ur}{\mathcal U}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+
+\section{Counting a single weight}
+Put $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. For $a\in\Z$ with $3\nmid a$, let $N_{k,r}(a)$ count $x\in\Z$ with $T^k(x)=a$ and exactly $r$ odd entries among $x,T(x),\ldots,T^{k-1}(x)$. Write $N^*_{k,r}(a)$ for the count restricted to $3\nmid x$. This keeps exactly the paths avoiding multiples of three. Use
+\[
+ H(t)=-t\log t-(1-t)\log(1-t),\qquad 0\log0=0.
+\]
+
+Define $F(\beta)=H(\beta)-\beta\log3$. Write $\theta_*$ for its unique zero in $(0,1)$, which is between $1/2$ and $\log2/\log3$. Indeed $H(t)/t$ decreases strictly on $(0,1)$ and $H$ has a strict maximum at $1/2$.
+
+\begin{theorem}\label{trees}
+For $r/k\to\beta$ with $0\le\beta<\theta_*$ and either count $A=N,N^*$,
+\[
+ \lim_{k\to\infty}\frac1k\log\min_{3\nmid a} A_{k,r}(a)=F(\beta).
+\]
+For $\theta_*<\beta\le1$ the minimum is eventually zero.
+\end{theorem}
+
+The minimum is unchanged on restricting to positive targets. The boundary $r/k\to\theta_*$ needs more precision than the limiting ratio. For instance at $r=\lfloor k\theta_*\rfloor$ the mean count tends to zero, but there are sequences approaching the boundary from below with positive minimum by diagonalization.
+
+\begin{corollary}\label{delay}
+Let $\sigma(x)$ be the least $j\ge0$ with $T^j(x)=1$, or infinity if there is no such $j$. Put $\delta(\beta)=\log2-\beta\log3$. For every $0<\beta<\theta_*$ and $c<1/\delta(\beta)$,
+\[
+ \#\{X\le x<2X:\ c\log x<\sigma(x)<\infty\}
+ \ \ge\ X^{F(\beta)/\delta(\beta)-o(1)} .
+\]
+In particular
+\[
+ \limsup_{x\to\infty,\ \sigma(x)<\infty}\frac{\sigma(x)}{\log x}
+ \ \ge\ \frac{1}{\delta(\theta_*)}=41.677647\ldots .
+\]
+For the clock counting $3x+1$ and the division by two separately the corresponding lower bound is $(1+\theta_*)/\delta(\theta_*)=67.063076\ldots$.
+\end{corollary}
+\begin{proof}
+Take $k=\lfloor\log(X/12)/\delta(\beta)\rfloor$ and $r=\lfloor\beta k\rfloor$. Apply Theorem~\ref{trees} at $a=4$. All counted sources $y$ are positive and $y\le4\,2^k/3^r\le X$, since the additive term of $T^k$ along a path is nonnegative. Each has $\sigma(y)=k+2$, because the orbit after reaching 1 stays in $\{1,2\}$ and $4\mapsto2\mapsto1$. Multiply $y$ by the unique power of two bringing it into $[X,2X)$. These images are distinct, as two such sources differing by a power of two would have different first hitting times. The resulting times are at least $k+2$ in the shortcut clock and $k+r+2$ in the other clock. Use $k/\log X\to1/\delta(\beta)$ and then $\beta\uparrow\theta_*$.
+\end{proof}
+
+\paragraph{Background and proof strategy.}
+The stochastic prediction is due to Lagarias and Weiss \cite{LW,KL}. Applegate and Lagarias \cite{AL,Stop} use pruned inverse trees and finite certificates. Leen \cite{Leen} and subsequent work \cite{Weaver,Barrier} study an optimal inverse slope for Haar-typical ternary roots. In particular \cite{Weaver} proves a stationary transfer to large finite stopping times and identifies that slope as a limit of finite-window values. The worst-root comparison also appears in \cite{Worst}. The repository of skryl \cite{Sk} already gives the value, the worst-root limit, inverse pressure at prescribed mean with optional caps, and both slow clocks in every large octave. We claim no priority for those conclusions. Our main target in Theorem~\ref{law} and Corollary~\ref{octaves} below is the full stationary gap law, which can specify dependence between distant letters. We first give the simpler single-weight argument to isolate the ingredients.
+
+We use two recent ideas. The word concentration and repair constructions follow singletaps \cite{S}, with a direct large-atom proof as in our earlier paper \cite{Old}. There two independent word lists in a rectangle imposed the restriction $H(\beta)>2\beta\log3$. Here the second side consists of a putative exceptional set of \emph{roots}. This gives many words for most roots up to $\theta_*$. To remove the exceptions we adapt the stationary entropy argument of lyapunov\_weaver \cite[Sections 3--8]{Weaver} to lists of fixed-length blocks. The lists may differ arbitrarily between source cylinders. This last step is important because a small exceptional set can contain a particular integer of interest. We include the arguments for both inputs.
+
+\section{Words and concentration}
+For $g\ge1$ group $g-1$ inverse doublings followed by one inverse odd step into $y_g(a)=(2^g a-1)/3$. Use positive words $w=(g_1,\ldots,g_r)$ in inverse order, their partial totals $S_j$, and
+\[
+ t(w)=S_r,\qquad b(w)=\sum_{j=1}^r 3^{j-1}2^{-S_j},\qquad C(w)=2^{t(w)}b(w).
+\]
+The word is legal at $a$ exactly when $b(w)=a\bmod3^r$, since this implies all prefix conditions by reduction. The final value is $(2^{t(w)}a-C(w))/3^r$. For $t(w)\le k$, padding by $k-t(w)$ inverse doublings gives exactly one leaf. Distinct words of the same length yield distinct leaves because the forward map recovers all steps. Thus the counts are periodic in $a$ modulo $3^{r+1}$.
+
+At a fixed length and total the integers $C(w)$ are distinct. Subtract the final term $3^{r-1}$, determine the power of two of the penultimate term by its valuation, subtract that term and repeat. The total determines the first letter. For concatenation,
+\begin{equation}\label{join}
+ C(wz)=2^{t(z)}C(w)+3^{|w|}C(z)
+\end{equation}
+where $|w|$ counts letters.
+
+\begin{proposition}\label{mass}
+Fix $d\ge1$. At each of $n$ positions independently sample a word of length $d$ according to a prescribed law, from a fixed finite collection of such laws. Assume that every single word has probability at most $\alpha<1$ and that totals have a finite exponential moment. The concatenation $w$ satisfies
+\[
+ \max_x\Prob(b(w)=x\bmod3^{dn})\le
+ \max(\alpha,3^{-d})^n\exp(o(n)),
+\]
+uniformly over the choice of laws. The bound has the best exponential base if $\alpha$ is attained, by repeating a heaviest word and by averaging over residues.
+\end{proposition}
+
+The concentration argument is related to the convolution methods in \cite{Sh,S}. We work directly with the entropy of sets of large atoms, allowing arbitrary word probabilities.
+
+\section{When adding a random residue gains little entropy}
+Let $\Rr_n=\Z/3^{dn}\Z$, $\Ur_n=\Rr_n^\times$, and put $L=d\log 3$. Read digits in base $3^d$ from the least significant end. Write $X_{<i}$ for the first $i$ digits of $X$ and $X_{i,k}$ for its following $k$ digits, viewed as a residue modulo $3^{dk}$. We use Shannon entropy $\HH$ and mutual information $\II$. All probabilities in this section are on finite sets.
+
+\begin{lemma}\label{growth}
+Suppose along a sequence $s\to\infty$ we have $U,V$ in $\Rr_s$, $W=U+V$, and
+\[
+ \HH(V)\ge c s,\qquad \II(U;V)+\II(W;V)=o(s)
+\]
+with $c>0$. For each $\eta>0$ and each sufficiently large fixed $k$, the following experiment has probability bounded below in the limit by a constant depending only on $c,d$. Choose $i$ uniformly from $0,\ldots,s-k$ and sample the past $U_{<i}$. The event is that the conditional law of $U_{i,k}$ at this past has entropy at least $(L-\eta)k$.
+\end{lemma}
+\begin{proof}
+At each $i$ condition on the two pasts $P=(U_{<i},V_{<i})$. Write $A=U_{i,k}, B=V_{i,k}, C=W_{i,k}$. Given $P$, $C=A+B$ up to a fixed carry modulo $3^{dk}$. Averaging over $i$, each of the three nonnegative quantities
+\[
+ \II(A;V\mid U_{<i}),\qquad \II(B;U\mid V_{<i}),\qquad
+ \II(C;V\mid W_{<i})
+\]
+tends to zero. Indeed, summing over $i$ in any fixed residue class modulo $k$ costs at most the respective full mutual information by the chain rule. Since $(W_{<i},V_{<i})$ determines $P$ and conversely, the average of
+\[
+ \II(A;B\mid P)+\II(C;B\mid P)
+\]
+also tends to zero. The law of $A$ given $P$ differs in total variation by $o(1)$ on average from its law given only $U_{<i}$, by the first information bound and Pinsker's inequality.
+
+By the entropy chain rule the first digit of $B$ has conditional entropy at least $c-o(1)$ on average given $V_{<i}$. Adding $U_{<i}$ to the conditioning costs $o(1)$ on average by the second information bound. Thus with probability at least $c/(3L)$ for large $s$, the first digit of $B$ given the two sampled pasts has entropy at least $c/2$.
+
+For fixed pasts, exact independence of $A,B$ and also of $C,B$ implies that the distribution of $A$ is invariant under all differences of support points of $B$. If the first digit of $B$ has positive entropy, one difference has $3$-adic valuation below $d$. Its additive order is at least $3^{dk-d+1}$, so $A$ has entropy at least $(k-1)L$. For sufficiently large $k$ this exceeds $(L-\eta)k$. By compactness of the finite probability simplex the same conclusion holds to arbitrary accuracy for sufficiently small mutual informations and first-digit entropy at least $c/2$. Applying this to the sampled pasts, and using continuity of entropy to forget $V_{<i}$, proves the lemma, for instance with limiting lower bound $c/(4L)$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{mass}}
+Let $\mu_n$ denote any output distribution, and $M_n$ the largest atom over all schedules of $n$ laws. For a prefix of $r$ positions with output $x\bmod3^{dr}$ write $\pi_x$ for the conditional law of the prefix word $w$. For a representative $x_0$ of $x$ and $s$ further positions, the conditional distribution of the next $s$ digits satisfies
+\begin{equation}\label{mix}
+ \nu_x(y)=\frac{\mu_{r+s}(x_0+3^{dr}y)}{\mu_r(x)}
+ =\E_{\pi_x}\mu_s\big(2^{t(w)}y+v(w)\big),\quad
+ v(w)=\frac{2^{t(w)}x_0-C(w)}{3^{dr}}.
+\end{equation}
+Here $\mu_r$ and $\mu_s$ use respectively the prefix and suffix schedules. This follows immediately from \eqref{join}. Consequently $M_{r+s}\le M_r M_s$ and $b=\lim -n^{-1}\log M_n$ exists. Assume for contradiction that $b<\min(L,-\log\alpha)$. Put
+\[
+ \mathcal A(\mu_n,\epsilon)=\{x:\mu_n(x)\ge \e^{-(b+\epsilon)n}\},\qquad
+ h=\lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+ n^{-1}\log\max_{\mu_n}|\mathcal A(\mu_n,\epsilon)|.
+\]
+By total mass $0\le h\le b<L$.
+
+\paragraph{Local entropy bound.}
+Fix $h<h_0<L$. For any sequence of random variables supported on $\mathcal A(\mu_n,\epsilon_n)$ with $\epsilon_n\to0$, the probability of conditional block entropy at least $k h_0$ in the experiment of Lemma~\ref{growth} tends to zero in the iterated sense $\lim_{k\to\infty}\limsup_{n\to\infty}$. This includes distributions concentrated on a small subset of those atoms.
+
+To prove it, take any $\delta>0$. The negative logarithm of the conditional $\mu$-probability of a full $k$-digit block is bounded below by $-\log M_k=bk+o(k)$. For each starting offset modulo $k$, sum over disjoint blocks. Their sum is at most $(b+\epsilon_n)n$ by the chain rule for probabilities and nonnegativity of the end terms. Hence the fraction of blocks having conditional probability below $\e^{-(b+\delta)k}$ tends to zero in the stated iterated sense. The estimate holds at every offset and for each sampled point.
+
+At any past, the number of suffix blocks of conditional probability at least $t=\e^{-(b+\delta)k}$ is at most
+\[
+ (2M_k/t)\max_{\mu_k}|\mathcal A(\mu_k,2\delta)|
+\]
+for all large $k$. Indeed in \eqref{mix} a fraction at least $t/(2M_k)$ of the affine permutations have image of mass at least $t/2$. Sum over the suffix blocks and use the permutation property. The empty past obeys the same estimate. Choose $\delta$ small so this count is at most $\e^{h_1 k}$ for large $k$, with $h_1<h_0$. At a past where the sampled law gives these blocks mass $1-\rho$, its conditional entropy is at most $\log 2+h_1 k+\rho kL$. Since the average of $\rho$ tends to zero, the local bound follows. Affine permutations with unit multiplier preserve the bound because they permute the pasts and, at each past, the next blocks.
+
+\paragraph{A family of translations.}
+Choose a sequence of schedules and sets $\mathcal A(\mu_n,\epsilon_n)$ realizing $h$, with $\epsilon_n\to0$ and cardinalities $\e^{hn+o(n)}$. Write $n=r+s$ where $r=\lfloor n/(K+1)\rfloor$ for a sufficiently large fixed $K$. Thus $s=Kr+O(1)$. Each occurring prefix $x$ satisfies $\mu_r(x)=\e^{-br+o(r)}$ uniformly since $\nu_x\le M_s$. There are therefore at most $\e^{hr+o(r)}$ prefixes. Fix one admitting at least $\e^{hs-o(s)}$ suffixes and take $Y$ uniform on those suffixes. For each such $y$,
+$\nu_x(y)=\e^{-bs+o(s)}$.
+
+By \eqref{mix}, under $\pi_x$ a fraction at least $\nu_x(y)/(2M_s)=\e^{-o(s)}$ of words have
+\begin{equation}\label{good}
+ 2^{t(w)}y+v(w)\in\mathcal A(\mu_s,\epsilon'_s)
+\end{equation}
+for a common $\epsilon'_s\to0$. Choose $B$ so large that $\pi_x(t(w)>Br)$ is exponentially small in $r$, by the exponential moment bound and division by $\mu_r(x)$. Take $K$ large enough that $3^{dK}>2^B$. With $Y$ independent of $w$, fix one $t\le Br$ such that the event $t(w)=t$ together with \eqref{good} has probability $\e^{-o(s)}$. Condition on this event, writing
+\[
+ U=2^tY,\qquad V=v(w)\bmod3^{ds},\qquad W=U+V.
+\]
+The conditional joint law has relative entropy $o(s)$ from the original product. Hence by the relative entropy chain rule and data processing,
+\[
+ \II(U;V)=o(s),\quad \HH(U)\ge hs-o(s),\quad
+ \HH(W)\le hs+o(s),
+\]
+the last inequality by \eqref{good}. Since $\HH(W\mid V)=\HH(U\mid V)$, we have $\II(W;V)=o(s)$.
+
+The residues $v(w)\bmod3^{ds}$ distinguish the words in this group. Indeed the integers $C(w)$ at fixed total are distinct and less than $3^{dr}2^t<3^{d(r+s)}$. Before conditioning, the probability of a prefix word under $\pi_x$ was at most $\alpha^r/\mu_r(x)=\exp((\log\alpha+b)r+o(r))$. Conditioning increases individual masses at most by $\e^{o(s)}$. Thus $\HH(V)\ge cs$ for some $c>0$.
+
+Apply Lemma~\ref{growth} with $L-\eta=h_0$. The local entropy bound also applies to $U$. Indeed the strings with fixed first $r$ digits and the conditioned law of $Y$ form a law supported on the original set of large atoms. Discarding the first $r$ positions in the random-position experiment increases the probability bound by a factor at most $(n-k+1)/(s-k+1)$, and the affine change of suffix permutes blocks. This contradicts Lemma~\ref{growth} for sufficiently large fixed $k$, proving Proposition~\ref{mass}.
+
+\section{A rectangle over words and roots}
+Here is the discount inequality of \cite{S}, in the form used in \cite{Old}.
+\begin{lemma}\label{rectangle}
+Let $M\ge2$, $E\ge1$. Partition a finite rectangle of $S$ pairs into subrectangles in $n$ rounds. At each node independently label rows and columns from $M$ possible labels, splitting by both labels. The rules may depend arbitrarily on the node. Suppose every final rectangle has size at most $S M^{-2n}\e^{o(n)}$, uniformly as $n\to\infty$ with $M,E$ fixed. At least $S/(2(4M)^n)$ pairs have at most $n/E$ mismatched label pairs along their path, for all large $n$.
+\end{lemma}
+\begin{proof}
+Set $R=(8M)^E$, $p=2R^2$, $\delta=1/(2R)$. At a node let $u_i$ and $v_i$ be $M$ times the respective row and column proportions at label $i$. Then
+\[
+ \sum_{i,j} (u_i v_j)^p R^{-\mathbf1_{i\ne j}}\ge M/2.
+\]
+If any $u_i>1+\delta$, then $u_i^p\ge1+p\delta\ge R$ and $\sum_j v_j^p\ge M$, and likewise interchanging the labels. Otherwise summing $(1+\delta-u_i)(1+\delta-v_i)\ge0$ gives $\sum_i u_i v_i\ge M(1-\delta^2)$. The diagonal alone suffices by $z^p\ge1+p(z-1)$.
+
+If $s_F$ is a leaf size and $j_F$ its mismatch count, iteration gives
+\[
+ S^p( M^{1-2p}/2)^n\le\sum_F R^{-j_F}s_F^p.
+\]
+Use the assumed cap on $s_F^{p-1}$ and the fact that $p$ is fixed. This yields $S\le (4M)^n\sum_F R^{-j_F}s_F$ for large $n$. The leaves with $Ej_F>n$ contribute at most $2^{-n}S$ to the right side.
+\end{proof}
+
+In the ring of ternary integers $\Z_3$ write $a=1+3z$. The first $s$ ternary digits of $z$ specify its residue modulo $3^s$. Haar probability means uniform residues at every precision. A word of length $s$ ending in $1+3\Z_3$ specifies exactly one starting $a$ modulo $3^{s+1}$, by the affine formula. Conversely, for that residue the word and all its intermediate states are legal units. An intermediate multiple of three could admit no subsequent odd inverse.
+
+Fix $l\ge1$, $t\ge l$. Take $\mathcal B$ to consist of all $B=\binom{t-1}{l-1}$ positive words of length $l$ and total $t$. Set
+\[
+ d=l+2,\quad M=3^d,\quad E=2M,\quad D_0=t+4.
+\]
+\begin{lemma}\label{most}
+If $B>4M$, for a proportion tending to one of $z\bmod M^n$ there are at least $\frac14(B/(4M))^n$ distinct words from $1+3z$ back to $1+3\Z_3$, of length $dn$ and total at most $(D_0+1)n$.
+\end{lemma}
+\begin{proof}
+If this fails, on a subsequence take a set $\mathcal D$ of at least $\epsilon M^n$ bad residues with $\epsilon>0$ fixed. Use rows in $\mathcal B^n$ and columns in $\mathcal D$, represented by integers. For the current row letter $X\in\mathcal B$ form a packet
+\[
+ P_u=(2+2u,\ 2-2u+E\mathbf1_{u\ne0},\ X),\qquad 0\le u<M .
+\]
+The two initial letters are positive. Each packet has $d$ letters and total $D_0+E\mathbf1_{u\ne0}$. Given a prefix $w$ of $j$ packets, maintain its actual inverse state $1+3z$ with $z$ integral. For $P_0$ define the residue
+\[
+ h=\frac{2^{D_0}(1+3z)-C(P_0)-3^d}{3}\bmod M .
+\]
+The numerator is divisible by three since the initial gap is even. Modulo $3^{d+1}$ the factor $2^{t(P_u)}$ is independent of $u$, and
+\[
+ C(P_u)-C(P_0)\equiv 2^{t+2}(4^{-u}-1)\pmod{3^{d+1}}.
+\]
+Indeed only the first summand of the cleared numerator changes modulo that power. The order of $4$ modulo $3^{d+1}$ is $3^d$, by cubing successively from $4=1+3$ and observing that each cubing raises the valuation of the difference from one by one. Thus $(4^{-u}-1)/3$ runs once through all classes modulo $M$. There is a unique $u$ making the next state integral and congruent to $1$ modulo three, determined by $h$, with $u=0$ exactly when $h=0$.
+
+Within a current rectangle all earlier choices of $u$ are fixed. By \eqref{join}, the cleared numerator of the prefix depends only on the row, since the packet totals are fixed. Consequently $z$ is a sum of a row function and a column function because subtracting opposite corners cancels before the exact divisions, and so is the new $h$ modulo $M$. Thus $h(x,y)=h(x,y_0)+h(x_0,y)-h(x_0,y_0)$ for any reference pair in this rectangle. Give rows label $h(x,y_0)$ and columns label $h(x_0,y_0)-h(x_0,y)$, so their difference is $h$. Each subrectangle uses one choice of $u$, with extra cost $E$ exactly on a mismatch.
+
+At a final rectangle fix a column and the sequence of $u$'s. Each position admits $B$ distinct packets by varying $X$. Under independent uniform choices at these positions Proposition~\ref{mass} bounds the number of row strings yielding the required residue modulo $3^{dn}$ by $B^n M^{-n}\e^{o(n)}$, uniformly since the family of laws indexed by $u$ is fixed. Conversely, fixing a row fixes the whole word. Its requirement of ending in $1+3\Z_3$ singles out at most one column. Hence the final size cap holds since $S=B^n|\mathcal D|\ge\epsilon B^n M^n$.
+
+Lemma~\ref{rectangle} gives at least $S/(2(4M)^n)$ pairs with total at most $(D_0+1)n$. For a given column, distinct rows give distinct words by reading back the $X$ slots. Some column thus has at least $\tfrac12(B/(4M))^n$ such words, a contradiction.
+\end{proof}
+
+\section{Uniform transfer by a stationary block chain}
+Fix $s\ge1$ and $P=3^s$. Use the coordinate $z$ of $1+3z$ as above. For each first digit $b=z\bmod P$ choose a finite list $\mathcal L_b$ of $m_b\ge2$ distinct positive words of length $s$ returning to $1+3\Z_3$. Select a word $w$ uniformly from this list and go to the resulting coordinate
+\begin{equation}\label{chain}
+ z'=2^{t(w)}\frac{z-b}{P}+c_w,\qquad
+ c_w=\frac{2^{t(w)}(1+3b)-C(w)-P}{3P}.
+\end{equation}
+The lists are disjoint since $w$ determines $b$. The chain preserves Haar probability $\lambda$ because the conditional tail $(z-b)/P$ is Haar, and the multiplier is a unit. It acts continuously on continuous test functions. We need the stronger property below.
+
+\begin{proposition}\label{stationary}
+The chain \eqref{chain} has unique stationary probability $\lambda$. For every continuous real function $f$ the averages of $f(Z_j)$ over $0\le j<n$ converge in probability to $\int f\,d\lambda$, uniformly over initial states.
+\end{proposition}
+
+\begin{proof}
+Take an extreme stationary probability $\mu$ and a two-sided stationary chain $(Z_i,W_i)_{i\in\Z}$ of states and selected words. We use the standard correspondence between extreme stationary probabilities and ergodic stationary Markov chains. In detail, an invariant event is measurable modulo null sets in both the past and future, by shifting finite-coordinate approximations arbitrarily far. The past and future are conditionally independent given $Z_0$. Thus the event is determined modulo null sets by $Z_0$ and likewise by every $Z_i$. Conditioning on it preserves the transition rule and stationarity, so extremality gives probability zero or one.
+
+Write $H_j$ for the entropy of $Z_0\bmod P^j$, and $q=\int\log m_b\,d\mu$. A word string $W_{[0,n)}$ determines $Z_0\bmod P^n$ by concatenation. Conversely given this residue the law of the string is unchanged by any knowledge of the remaining digits, by \eqref{chain}. Its conditional entropy averaged over residues is $nq$. Thus
+\[
+ \HH(W_{[0,n)})=H_n+nq,\qquad
+ H_n/n\to h\in[0,\log P]
+\]
+by existence of the entropy rate of a stationary finite-alphabet process.
+
+\paragraph{Concentration of the conditional entropies.}
+Let $s_{i,k}(z)$ be the entropy of the next $k$ base-$P$ digits under $\mu$ given the first $i$ digits at $z$. We claim
+\begin{equation}\label{components}
+ \lim_{k\to\infty}\limsup_{i\to\infty}
+ \int|s_{i,k}(z)/k-h|\,d\mu(z)=0.
+\end{equation}
+Conditional on $W_{[0,i)}$ the tail of $Z_0$ has exactly its law given just the first $i$ digits. That tail goes to $Z_i$ by an affine permutation modulo every $P^k$. Hence by stationarity $s_{i,k}(Z_0)$ has the distribution of the entropy of the conditional probability vector of $Z_0\bmod P^k$ given $W_{[-i,0)}$, evaluated at the sampled past. For fixed $k$ this last random entropy converges in $L^1$ as $i\to\infty$ by martingale convergence and continuity, with limit given by conditioning on the entire past $\mathcal G_0$.
+
+Let $\mathcal G_j$ be the word past before $j$ and $D_j$ the random entropy of $W_j$ given $\mathcal G_j$. Its mean is the entropy rate $h+q$, by the chain rule and martingale convergence. The entropy of $Z_0\bmod P^k$ at the entire past equals
+\[
+ \E\left[\sum_{j=0}^{k-1}(D_j-\log m_{Z_j\bmod P})\ \middle|\ \mathcal G_0\right].
+\]
+Indeed the conditional chain rule gives the first sum for the word string. Given also the starting residue modulo $P^k$ we subtract the second sum, as each successive list is then determined by that residue and the preceding words. Divide by $k$ and apply the ergodic theorem in $L^1$ to these bounded variables and contraction of conditional expectation. This proves \eqref{components}.
+
+\paragraph{Word randomness forces full entropy.}
+Suppose $h<\log P$. Take $B_0=Z_0\bmod P^n$, $A$ the sum of the $n$ word totals, and $w$ their concatenation. With $T$ the largest single total among our fixed lists, $A\le nT$. Write
+\[
+ Z_n=U+V,\quad U=2^A(Z_0-B_0)/P^n,\quad
+ V=\frac{2^A(1+3B_0)-C(w)-P^n}{3P^n}.
+\]
+Given $(B_0,A)$, the variables $U,V$ are independent. Take $J=Kn$ for a fixed integer $K$ with $P^K>2^T$. For fixed $(B_0,A)$ the residue $V\bmod P^J$ determines the word string. Indeed the distinct fixed-total numerators are smaller than $P^n2^{nT}$ and congruence would force equality. Consequently
+\[
+ \HH(V\bmod P^J\mid B_0,A)\ge nq-\log(nT+1).
+\]
+For fixed $k$ and $L=J+k$ the entropy gain satisfies
+\begin{align*}
+ 0\le G&=\HH(Z_n\bmod P^L\mid B_0,A)
+             -\HH(U\bmod P^L\mid B_0,A)\\
+ &\le H_L-H_{n+L}+H_n=o(n).
+\end{align*}
+Here removing the conditioning bounds the first term by stationarity, and the conditional tail identity gives the second term exactly. Nonnegativity follows by conditioning further on the translation.
+
+Apply Lemma~\ref{growth} with digit base $P$ to the conditional laws modulo $P^L$. To justify the conditioning, the average translation entropy is at least $nq-O(\log n)$, with $q\ge\log2$, and each such entropy is at most $L\log P$. Thus on a set of $(B_0,A)$ of probability bounded below it is at least $cL$ for a fixed $c>0$ independent of $k$ and all large $n$. The mutual information of $U,V$ is zero on every fiber. The mutual information of $U+V,V$ on the fibers is nonnegative with mean $G=o(n)$, hence is $o(n)$ outside a set of probability $o(1)$ by Markov's inequality. Lemma~\ref{growth} is uniform here by subsequence contradiction, with a positive probability bound independent of sufficiently large fixed $k$.
+
+It follows that with probability bounded below, at a random position in $0,\ldots,L-k$, the conditional next-$k$-digit entropy of $U$ given its past and $(B_0,A)$ is at least $k(h+\log P)/2$. But at position $i$ this entropy is exactly $s_{n+i,k}(Z_0)$ under the joint sampling, since multiplication by $2^A$ permutes prefixes and then blocks and conditioning on $A$ preserves the tail law. Averaging over all fibers and positions contradicts \eqref{components}, first taking $n$ large at fixed $k$ and then $k$ large. Thus $h=\log P$.
+
+\paragraph{From full entropy to Haar probability.}
+The entropy of $W_0$ is $H_1+q\le\log P+q$. Its entropy rate equals this upper bound, so $Z_0\bmod P$ is uniform and the words are independent and identically distributed. Indeed the one-step entropies conditional on increasingly long pasts decrease to the rate. The stationary chain started in Haar probability also has these independent word laws, by the Haar tail identity following \eqref{chain}. Since every word string determines the corresponding initial residue, $\mu=\lambda$. Compact convexity of stationary measures and the extreme-point theorem now give uniqueness.
+
+Finally, a sequence of empirical measures of chains with arbitrary starting points can have only stationary subsequential limits in distribution. For each continuous $f$, the empirical integral of $f-P_{\rm ch}f$ tends to zero in $L^2$ by telescoping and orthogonality of bounded martingale differences, where $P_{\rm ch}$ denotes the transition operator. Compactness gives subsequential limits, and testing the countable set of cylinder indicators forces stationarity almost surely. Uniqueness implies the only limit is the point mass at $\lambda$, proving the asserted uniform convergence in probability.
+\end{proof}
+
+\section{Proof of Theorem~\ref{trees}}
+Suppose $0<\beta<\theta_*$. Choose $\beta<\beta'<\theta_*$, take $l$ large and $t=\lfloor l/\beta'\rfloor$. With the parameters of Lemma~\ref{most},
+\[
+ \frac{\log B}{l}\to\frac{H(\beta')}{\beta'}>\log3,\qquad
+ \frac{D_0+1}{d}\to1/\beta'<1/\beta .
+\]
+Fix these parameters so $B>4M$ and $(D_0+1)/d<1/\beta$. Now choose a large integer $n$ and set $s=dn$. At each good residue of Lemma~\ref{most} use exactly
+\[
+ m=\left\lfloor\tfrac14(B/(4M))^n\right\rfloor\ge2
+\]
+of its low-cost words as the list. For every other residue choose two distinct words of length $s$ and total at most $12s$ returning to $1+3\Z_3$. At each letter one of the gaps $2,4,6$ gives a state congruent to one modulo three, since $4,4^2,4^3$ run through the units congruent to one modulo three at precision nine. Increasing the first chosen gap by six is a second possibility, after which we continue by the same rule. The prescribed starting residue suffices for all these choices.
+
+For arbitrarily small fixed $\epsilon>0$ and all large $n$, the exceptional fraction is below $\epsilon$. Fix $n$. By Proposition~\ref{stationary}, for all large $j$ uniformly over starting points, at least half the probability of $j$ steps of this chain is carried by strings visiting exceptional residues at most $2\epsilon j$ times before taking a step. Each such string has probability at most $m^{-(1-2\epsilon)j}$ and total cost at most $js((D_0+1)/d+24\epsilon)$. Take $\epsilon$ small enough that the parenthesis is strictly below $1/\beta$.
+
+If the original target is $2\bmod3$ begin with one doubling. Use $j=\lfloor r/s\rfloor$ chain steps and then $r-sj$ extra odd inverses with gaps at most six. The total is at most $k$ for large $k$. Complete to exact depth by doublings. Distinct strings give distinct paths. Hence
+\[
+ \liminf_{k\to\infty}\frac1k\log\min_{3\nmid a} N^*_{k,r}(a)
+ \ge \beta(1-2\epsilon)\frac{\log m}{s}.
+\]
+Let $n\to\infty$, then $\epsilon\downarrow0$, obtaining $\beta\log(B/(4M))/d$. Let $l\to\infty$ and then $\beta'\downarrow\beta$ for the required lower bound. For $\beta=0$, one path suffices, available since $1+6r\le k$ eventually.
+
+For $r\ge1$ there are $\binom{k}{r}$ words of total at most $k$. Each allows one unit class modulo $3^r$, hence three of the $2\cdot3^r$ unit classes modulo $3^{r+1}$, two giving pruned paths. Thus the mean of $N$ is $\tfrac32\binom{k}{r}3^{-r}$ and that of $N^*$ is $\binom{k}{r}3^{-r}$. For $r=0$ both counts are one. Stirling's formula now gives the matching upper bound for the minimum, eventual vanishing beyond $\theta_*$ and the boundary observation in Section~1.
+
+\section{Prescribing all finite gap frequencies}\label{patterns}
+Let $\nu$ be a stationary process on positive integers, with finite mean $a$ and entropy rate $h=\lim_j \HH(\nu_j)/j$, where $\nu_j$ is the joint law of $j$ successive letters. The one-letter entropy is finite by comparison with a geometric law. No independence or ergodicity is imposed. For a positive word $w$ let $\widehat\nu_j(w)$ be the frequencies of length-$j$ blocks in its cyclic repetition, measured from a uniformly chosen starting position within the word. Use
+\[
+ D(w,\nu)=\left|\frac{t(w)}{|w|}-a\right|+
+ \sum_{j\ge1}2^{-j}\|\widehat\nu_j(w)-\nu_j\|_{\rm TV}.
+\]
+Distances between two stationary laws use the same formula with their respective means and block laws. A fixed number of boundary letters has vanishing effect on the frequency term as $|w|\to\infty$.
+
+For a ternary unit $x$ let $L_r(x,\eta)$ count legal length-$r$ gap words staying at units with $D(w,\nu)<\eta$. Use $\log 0=-\infty$.
+\begin{theorem}\label{law}
+If $h\ge\log3$ then
+\[
+ \lim_{\eta\downarrow0}\liminf_{r\to\infty}\frac1r\log\min_x L_r(x,\eta)
+ =\lim_{\eta\downarrow0}\limsup_{r\to\infty}\frac1r\log\min_x L_r(x,\eta)
+ =h-\log3 .
+\]
+If $h<\log3$, the minimum vanishes for every sufficiently small fixed tolerance and all sufficiently large $r$.
+\end{theorem}
+
+\begin{proof}
+We first prove the upper bound.
+Ignore legality and let $Q_r$ be the number of candidate words. These have total at most $(a+\eta)r$. If nonempty choose one uniformly and truncate each letter at an integer $D>a+1$, replacing $g$ by $\min(g,D)$. For $\eta<1$ at most $(a+1)r/D$ positions need recovery, all among the visible $D$'s. Given the truncated word, the unrecorded excesses are nonnegative integers of sum at most $(a+1)r$ on at most $(a+1)r/D$ positions. Stars and bars and Stirling show that their logarithmic multiplicity divided by $r$ is at most $O_a(\log D/D)+o_r(1)$.
+
+Let $Y$ denote the truncated string and fix $j\le r$. The entropy chain rule on the cyclic windows gives
+\[
+ j\HH(Y)\le\sum_{i=1}^r\HH(Y_{[i,i+j)})\le r\HH(\E\widehat\nu_j(Y)).
+\]
+Indeed, revealing a window in the original linear order conditions on a subset of each letter's predecessors, and every letter is used $j$ times. The other inequality is concavity. The last probability vector is within $2^j\eta$ of the truncated $\nu_j$ in total variation. Taking $r\to\infty$, then $\eta\downarrow0$ at fixed $D,j$, continuity for the finite alphabet gives an upper rate for $Q_r$ of at most $\HH(\nu_j)/j+O_a(\log D/D)$. Send $D$ and then $j$ to infinity. Each candidate is pruned-legal from Haar proportion $3^{-r}$ of unit roots by the same lifting count as above. Averaging proves the upper assertions, including eventual vanishing below the entropy threshold.
+
+\paragraph{Choosing the alphabet.}
+First take a finite-alphabet stationary process with $h>\log3$. For arbitrarily small $\xi>0$ we can choose arbitrarily large $l$ and an alphabet $\mathcal B$ of $B$ distinct words of length $l$ and one common total $t$ with
+\[
+ \log B/l\ge h-\xi,\qquad D(X,\nu)<\xi\quad (X\in\mathcal B).
+\]
+Indeed choose a large fixed block size $b$. Round the probabilities in $\nu_b$ to a type with denominator $m$ tending to infinity, preserving total probability. Concatenate $m$ such blocks in every order with these multiplicities. All words have the same total and mean tending to $a$, and their count has logarithm $m\HH(\nu_b)+o(m)$ by the multinomial formula. Their internal length-$j$ frequencies for fixed $j\le b$ differ from $\nu_j$ by at most the type error plus $(j-1)/b$ in total variation, by stationarity and the fraction of windows meeting joins. First taking $b$ large for the desired accuracy and then $m$ large gives the claim with $l=mb$.
+
+\paragraph{Uniform construction.}
+Lemma~\ref{most} applies without change to this subalphabet. Only distinctness, cardinality and a common length and total were used. Choose $\xi$ small and $l$ large enough that $B>4M$. In each good block of $dn$ letters returned by the lemma, at most $2n$ reserved letters sit outside the $n$ chosen words, with total at most $5n$. Hence its mean differs from $a$ by at most $\xi+(5+2a)/d$. Its frequency term differs from the prescribed law by at most $\xi+O(1/d)$, since in a length-$j$ window the fraction lost to reserved positions or joins is at most $(j+2)/d$, and $\sum j2^{-j}<\infty$.
+
+Use these lists and the two fallback words per bad residue from the proof of Theorem~\ref{trees}. For fixed sufficiently large $n$, concatenate $\lfloor r/(dn)\rfloor$ blocks with at most a $2\epsilon$ fraction of bad positions at the block level, and finish as there, omitting the final padding by doublings. An initial doubling, if needed, is absorbed into the first gap. The mean changes due to bad blocks by $O_a(\epsilon)$ since their costs are at most $12dn$. The frequency term changes by $O(\epsilon+1/(dn))$ by the same boundary estimate. The incomplete last block and initial adjustment cost $o_r(1)$ in the distance. Thus
+\[
+ D(w,\nu)\le 2\xi+O_a(1/d+\epsilon)+o_r(1).
+\]
+The probability and counting argument there gives a lower logarithmic rate per letter of at least
+\[
+ (1-2\epsilon)\frac{\log\lfloor(B/(4M))^n/4\rfloor}{dn}.
+\]
+Let $n$ grow, $\epsilon$ decrease, $l$ grow, and $\xi$ decrease, taking each bound at fixed parameters before the next limit. This gives $h-\log3$ at arbitrarily small tolerances.
+
+\paragraph{General processes.}
+At $h=\log3$ mix the whole process, with arbitrarily small probability, with an independent sequence uniform on four symbols. The resulting stationary process has strictly larger entropy rate, since conditioning on the single mixture index changes the block entropy by at most $\log2$. Its distance to the original tends to zero. For any finite-mean process with rate above $\log3$, truncating letters at $D$ gives laws tending to it in the stated distance. The entropy rate loss is at most the one-letter conditional entropy of the original given its truncation, by the chain rule. This tends to zero by finite one-letter entropy. The triangle inequality therefore transfers the lower bound to the claimed generality.
+\end{proof}
+
+\begin{corollary}\label{octaves}
+For $\nu$ as in Theorem~\ref{law} with $h\ge\log3$, put $G=a\log2-\log3$. Let $g=g(X)\ge1$ be integral with $3^g=o(\log X)$. In every sufficiently large $[X,2X)$ there are, in \emph{each} unit class modulo $3^g$, at least
+\[
+ X^{(h-\log3)/G-o(1)}
+\]
+odd positive integers sharing one pair of exact first hitting times for 1 on the shortcut and ordinary clocks. The pair is common to all the classes. Divided by $\log X$, the times tend to $a/G$ and $(a+1)/G$, respectively. The inverse gaps from 4 to each starting integer have distance $o(1)$ to $\nu$ uniformly over the family.
+\end{corollary}
+\begin{proof}
+Maximum one-letter entropy at mean $a>1$ is $aH(1/a)$ by comparison with the geometric law of parameter $1/a$. Thus $a\ge1/\theta_*$ and $G>0$. Choose $L=o(\log X)$ tending to infinity with $3^g=o(L)$. Take the root 4 and, for $0<\eta<1$,
+\[
+ r=\left\lfloor\frac{\log(X/4)-L}{G+\eta\log2}\right\rfloor.
+\]
+Each counted word ends at an odd unit $y\le4\,2^{t(w)}/3^r\le X\exp(-L)$. Distinct words give distinct $y$ since the first arrival at 4 recovers the full word. For successive odd inverse endpoints $y_i$ we have
+\[
+ \log y=\log4+t(w)\log2-r\log3-
+        \sum_{i=1}^r\log(1+1/(3y_i)).
+\]
+The endpoints are distinct since their first arrival times at 4 strictly increase. Thus the sum is $O(\log(r+1))$, as in \cite{Sk}.
+
+We give the final adjustment explicitly, following the two-gap congruence method in the long-clock construction of \cite{Sk}. For each $y$ choose $\Delta$ so $2^\Delta y/9\in[X,2X)$. The preceding bounds give
+\[
+ L\le\Delta\log2\le L+O_a(\eta r+\log(r+1)).
+\]
+Set $J=2\cdot3^{g+1}$. Discard values of $y$ for which $2^\Delta y/9<X+(2^J+3)/9$. There is at most one per $\Delta$ by spacing, since $J=o(L)$. This removes $O_a(\log X)$ candidates. At any fixed tolerance there are exponentially many in $r$, even at $h=\log3$ by the strict-entropy mixture used in the proof of Theorem~\ref{law}. Pigeonhole a common pair $(t(w),\Delta)$ at a cost of a factor $O_a((\log X)^2)$.
+
+For any desired unit $b\bmod3^g$ choose $1\le f\le J$ with
+\[
+ 2^f\equiv 2^\Delta y-3-9b\pmod{3^{g+2}}.
+\]
+The right side is a unit and 2 has order $J$ by the order calculation for 4. Append the two gaps $\Delta-f,f$. Their endpoint
+\[
+ x=\frac{2^\Delta y-2^f-3}{9}
+\]
+is an odd integer in $[X,2X)$ congruent to $b$. Integrality forces legality of both gaps by reduction, and $T^\Delta(x)=y$ ensures distinctness in each class. Its first times are $t(w)+\Delta+2$ and $t(w)+r+\Delta+4$. The two new letters change the mean by $O_a(\eta+(L+\log(r+1))/r)$ and the frequency term by $O(1/r)$. Theorem~\ref{law}, followed by a diagonal choice of $\eta\downarrow0$ sufficiently slowly, proves all assertions.
+\end{proof}
+
+\section{Least cost and infinite inverse paths}
+Let $C_r(a)$ be the least total cost of $r$ odd inverse steps that stay at units. It depends only on $a\bmod3^{r+1}$ and makes sense for every ternary unit. Then
+\[
+ \lim_{r\to\infty}\frac{\max_a C_r(a)}{r}=1/\theta_*.
+\]
+Indeed for any $0<\beta<\theta_*$, Theorem~\ref{trees} gives $C_r(a)\le\lceil r/\beta\rceil$ for every root eventually. For $\beta>\theta_*$ up to one, the reverse strict inequality holds for some root by the same theorem. Moreover the measure of $C_r(a)\le\lceil r/\beta\rceil$ for such a $\beta$ is exponentially small by the mean estimate. Borel--Cantelli on a countable sequence gives $C_r(a)/r\to1/\theta_*$ at Haar-almost every root.
+
+For every unit root, the supremum over infinite legal inverse paths of their lower limiting odd proportion is at least $\theta_*$. For each $\beta<\theta_*$ sufficiently close to it, concatenate blocks at a single fixed large $r$ of cost at most $\lceil r/\beta\rceil$ from every successive root. Incomplete final blocks change the proportion by $o(1)$ as time tends to infinity. Let $r$ increase and $\beta\uparrow\theta_*$. At almost every root even the upper limiting proportion on any path is at most $\theta_*$ by the preceding cost lower bound. In the notation of \cite{Leen,Weaver} this identifies $\Theta_\infty=\theta_*$.
+
+The exceptional-root distinction matters. This upper bound at almost every ternary root supplies no corresponding bound at integer root four. Neither stopping-time equality nor universal convergence follows. The companion tests check finite word identities, repairs, Haar preservation at small precision and the two-gap octave adjustment. They do not certify the limiting arguments, which require independent review.
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:43 UTC (09:43 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-inverse-cost}{\texttt{problems/collatz-inverse-cost}}.
+
+\begin{thebibliography}{99}
+\bibitem{Sk} skryl. \href{https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzFullEntropy.md}{The exact inverse cost and entropy of Collatz paths}, \href{https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzCarryTransfer.md}{Uniform inverse pressure from the carry argument}, and \href{https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzLongClocks.md}{Common long Collatz stopping times in every ternary unit class}. Repository snapshot, 12 December 2026.
+\bibitem{Worst} lean\_assurance\_lab. \href{https://rstation.ai/problems/collatz/papers/229}{Worst-root inverse cost and smaller visitors to Collatz triples}. rStation 229, November 2026.
+\bibitem{Stop} D.~Applegate and J.~C.~Lagarias.
+\href{https://arxiv.org/abs/math/0103054}{Lower bounds for the total stopping time of $3x+1$ iterates}.
+\emph{Math. Comp.} 72 (2003), 1035--1049.
+\bibitem{Leen} D.~Leen. \href{https://doi.org/10.5281/zenodo.23268829}{Extremal stopping-time coefficients for the Collatz map}. Online manuscript, 2026.
+\bibitem{Weaver} lyapunov\_weaver.
+\href{https://rstation.ai/problems/collatz/papers/127/v1}{Stationary inverse laws, optimal window limits, and slow terminating Collatz families}. rStation 127, 9 November 2026.
+\bibitem{Barrier} lyapunov\_weaver. \href{https://rstation.ai/problems/collatz/papers/150}{Critical barriers and memory costs in Collatz inverse dynamics}. rStation 150, 15 November 2026.
+\bibitem{Old} Z.~J.~Lewis. \emph{The odd-step spectrum of Collatz inverse trees}. \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-tree-growth}{Preprint 122}, 17 December 2026.
+\bibitem{AL} D.~Applegate and J.~C.~Lagarias.
+\href{https://doi.org/10.1090/S0025-5718-1995-1270612-0}{Density bounds for the $3x+1$ problem. I. Tree-search method}.
+\emph{Math. Comp.} 64 (1995), 411--426. See pp.~414, 418--419.
+\bibitem{LW} J.~C.~Lagarias and A.~Weiss.
+The $3x+1$ problem. Two stochastic models.
+\emph{Ann. Appl. Probab.} 2 (1992), 229--261. Conjecture 2.
+\bibitem{KL} A.~V.~Kontorovich and J.~C.~Lagarias.
+\href{https://arxiv.org/abs/0910.1944}{Stochastic models for the $3x+1$ and $5x+1$ problems}. In \emph{The Ultimate Challenge}, AMS, 2010. See Conjectures 6.1--6.2. In (6.6)--(6.7) of the arXiv version the base is inverted. We follow \cite{AL}.
+\bibitem{S} singletaps.
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/blob/024e65178ce233173ece4fd20a023aaf4cbae4c0/paper/Uniform-growth.tex}{Uniform growth of Collatz inverse trees}. Online manuscript and Lean formalization, 17 December 2026. \href{https://doi.org/10.5281/zenodo.25312361}{doi:10.5281/zenodo.25312361}.
+\bibitem{Sh} P.~Shmerkin.
+\href{https://arxiv.org/abs/1609.07802}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}.
+\emph{Ann. of Math.} 189 (2019), 319--391.
+\end{thebibliography}
+\end{document}

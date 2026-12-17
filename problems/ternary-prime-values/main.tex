@@ -1,0 +1,765 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Almost all values of a ternary quadratic form over primes},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A ternary form over primes}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Si}{\mathcal S}
+\newcommand{\lam}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vp}{\varphi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Almost all values of a ternary\\[.15em]
+quadratic form over primes\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+
+\begin{abstract}
+Fouvry and Shparlinski conjectured that every sufficiently large
+integer $N$ congruent to $3$ modulo $4$ and to $0$ or $2$ modulo
+$3$ is of the form $pq+pr+qr$ with prime variables. We propose a
+proof for almost all such $N$. We also obtain the Dickman law for
+the largest prime factor, resolving their conjecture after
+Corollary 1.6 if the argument is correct. We replace the three prime weights
+in turn by nonnegative sieve weights. A divisor of the sum of the
+other two variables permits this replacement in mean absolute
+error over $N$. A quadratic circle method argument evaluates
+the sieve model in mean square. This gives the density assertion
+without an estimate for any prescribed $N$.
+\end{abstract}
+
+\section{The question}
+
+Set $F(x,y,z)=xy+xz+yz$. Call $N$ admissible if
+\[
+ N\equiv 3\pmod4,\qquad N\equiv0\ \text{or}\ 2\pmod3.
+\]
+These are necessary congruences if all three primes exceed three,
+as seen by testing odd residues and units modulo three.
+Fouvry and Shparlinski~\cite[Introduction]{FS} conjectured that all
+sufficiently large admissible integers are represented.
+Their Corollary~1.3 gives many triples of primes with almost-prime
+output. In a companion paper~\cite{PT} we treat prime outputs.
+Here we address the question of representing a typical integer.
+
+\begin{theorem}\label{thm}
+Except for $o(Y)$ integers, every admissible $1\le N\le Y$ has
+a representation $N=pq+pr+qr$ by distinct primes, each in
+$(\sqrt N/3,\sqrt N)$.
+\end{theorem}
+
+\begin{theorem}\label{dick}
+Let $p,q,r$ be independent uniform primes in $(X,2X]$, and $P^+$
+the largest prime factor. For every fixed $\theta>0$,
+\[
+ \Pr\{P^+(F(p,q,r))\le X^\theta\}\longrightarrow \rho(2/\theta),
+\]
+where $\rho$ is the Dickman function. In particular for
+$1<\theta<2$ the limiting proportion with $P^+>X^\theta$ is
+$\log(2/\theta)$.
+\end{theorem}
+
+Thus a positive proportion have $P^+>X^\theta$ for every
+$\theta<2$, as conjectured in~\cite[p.~292, after Corollary 1.6]{FS}.
+The same holds with the primes required to be distinct, since
+coincidences have probability tending to zero. Fouvry and Shparlinski
+gave a threshold $1.10028\ldots$ and Irving~\cite[Theorem 1.2]{I}
+improved it to $1.188\ldots$ following an improvement by Baker.
+
+\paragraph{Strategy.}
+Write $I=(X,2X]$, $L=\log X$, and $\lam(x)=(\log x)\ind_{x\ {\rm prime}}$.
+We first compare counts on $I^3$ using the prime weights and
+using a product of local weights for primes up to $L^B$.
+We can make the sum over $N$ of the absolute errors arbitrarily
+small compared with $X^3$ by fixing $B$ sufficiently large and then
+taking $X$ large. For this step we exploit the symmetry of $F$
+and the identity
+\[
+ F(iM+u,jM-u,z)=M((i+j)z+(j-i)u+ijM)-u^2.
+\]
+The sum $i+j$ here is a divisor of the sum of two variables.
+Only a small proportion of pairs have no such divisor between two
+suitable powers of $L$.
+
+For the local weights we use instead the identity
+\[
+ 4F(x,y,z)=(x+y+2z)^2-(x-y)^2-(2z)^2.
+\]
+A short inclusion-exclusion expansion and an expansion of divisibility
+conditions into additive characters leave three separate quadratic
+sums. In the resulting mean square approximation, keeping only a
+fixed set of small primes in the singular series costs a
+power of the reciprocal cutoff. The finite product on admissible integers is bounded below by a
+fixed negative power of the logarithm of the cutoff. This suffices to
+pass from mean estimates to representations.
+
+\section{A positive model for primes}
+
+We use the classical Siegel--Walfisz and prime exponential sum
+bounds, stated together in~\cite[Theorems 5.3 and 5.4]{ZK}.
+For fixed $U,V>0$, $m\le L^U$, $(h,m)=1$ and any interval $J$
+within $I$,
+\begin{equation}\label{sw}
+ \sum_{\substack{v\in J\\v\equiv h\ (m)}}\lam(v)
+ =|J|/\vp(m)+O_{U,V}(XL^{-V}).
+\end{equation}
+For reduced $h/m$ with $|\alpha-h/m|\le m^{-2}$,
+\begin{equation}\label{vin}
+ \sum_{v\in J}\lam(v)\ee(\alpha v)
+ \ll (X/\sqrt m+X^{4/5}+\sqrt{Xm})L^4 ,
+\end{equation}
+where $\ee(t)=\exp(2\pi i t)$. Both follow by subtracting endpoint
+estimates and removing proper prime powers, which cost
+$O(\sqrt X L^2)$.
+
+For fixed $B>1$ put
+\[
+ w=L^B,\quad W=\prod_{\ell\le w}\ell,\quad
+ c=\frac W{\vp(W)},\quad R(v)=c\ind_{(v,W)=1}.
+\]
+Products indexed by $\ell$ are over primes. By Mertens' theorem
+$c\ll_B\log L$. For a periodic function $f$ on $\Z$, write
+$\langle f\rangle$ for its mean over a period. Use the same notation
+for products of independent variables, with the average taken
+over a full period in each variable.
+
+\begin{lemma}\label{rough}
+For $A>0$ fixed take $B>2A+20$. The estimates below are uniform
+over intervals $J\subset I$.
+\begin{align}
+ \sup_{\alpha\in\R}\left|\sum_{v\in J}(\lam(v)-R(v))
+                     \ee(\alpha v)\right|&\ll_{A,B} XL^{-A},\label{fourier}\\
+ \sum_{v\in J}|\lam(v)-R(v)|^4&\ll_B XL^4 .\label{fourth}
+\end{align}
+For $m\le w$, the estimate~\eqref{sw} holds also with $R$ in
+place of $\lam$, to any fixed logarithmic saving.
+\end{lemma}
+\begin{proof}
+Let $K_0=\lceil(\log L)^2\rceil$ and set
+\[
+ P(v)=c\sum_{\substack{d\mid W,\ d\mid v\\ \omega(d)\le K_0}}\mu(d).
+\]
+Here $\omega$ counts distinct prime factors. There are at most
+$w^{K_0}=X^{o(1)}$ possible $d$. For any fixed $V>0$,
+\begin{equation}\label{tail}
+ \sum_{\substack{d\mid W\\\omega(d)>K_0}}1/d
+ \le \sum_{j>K_0}\frac{(\sum_{\ell\le w}1/\ell)^j}{j!}
+ \ll_{B,V} L^{-V}.
+\end{equation}
+This follows from Mertens' theorem and $j!\ge(j/e)^j$.
+Thus $\langle|R-P|\rangle\ll_{B,V}L^{-V}$, and
+$\sum_{v\in I}|R(v)-P(v)|\ll_{B,V}XL^{-V}$ by bounding the
+number of multiples of $d$ up to $2X$ by $2X/d$.
+For $m\le w$, averaging $P$ in one residue class on $J$ agrees
+with its periodic mean times $|J|$ up to $O(cw^{K_0})$ since
+each divisor gives at most one class modulo $[d,m]$.
+For $R$ the periodic mean with that indicator is $1/\vp(m)$
+on units and zero on nonunits by the Chinese remainder theorem,
+since all primes of $m$ divide $W$. This proves the progression
+statement.
+
+Choose a reduced $h/m$ by Dirichlet approximation with
+$m\le H_0=\lfloor X/w\rfloor$ and
+$|\alpha-h/m|\le1/(mH_0)$. For $m\le w$, use partial summation
+of the progression estimates for both weights, losing at most
+$O(m(1+X/(mH_0)))$ and choosing $V$ sufficiently large.
+Both weights vanish on nonunits. This proves~\eqref{fourier}
+in that case. For $m>w$, equation~\eqref{vin} suffices for $\lam$.
+For $R$ use $P$ and bound its exponential sum by
+\[
+ c\sum_{d\le w^{K_0}}\min(2X/d,1/\|d\alpha\|),
+\]
+where $\|t\|$ is distance to the nearest integer and $1/0=+\infty$.
+In any block of $\lfloor m/2\rfloor$ consecutive $d$ the points
+$d\alpha$ modulo one have separation at least $1/(2m)$,
+by $|\alpha-h/m|\le m^{-2}$. The first block starting at one
+is separated also from zero. Its contribution before the factor
+$c$ is $O(m\log(2m))$. In each later block indexed by $j\ge1$,
+the closest point costs $O(X/(jm))$ and the rest cost
+$O(m\log(2m))$. In total the bound is
+$O(c(X/m+w^{K_0}+m)L)$, sufficient by the range of $m$.
+Finally~\eqref{fourth} is immediate from pointwise bounds.
+\end{proof}
+
+\section{A mean absolute transfer}
+
+For $f_1,f_2,f_3$ on $I\cap\Z$ and a fixed continuous function
+$\Psi$ on $[1,2]^3$ write
+\[
+ T_\Psi(f_1,f_2,f_3;N)
+ =\sum_{\substack{x,y,z\in I\\ F(x,y,z)=N}}
+   f_1(x)f_2(y)f_3(z)\Psi(x/X,y/X,z/X).
+\]
+\begin{proposition}\label{transfer}
+Given $\varepsilon>0$ and $\Psi$ as above, one can take a fixed
+$B$ sufficiently large so that for all sufficiently large $X$
+\[
+ \sum_N |T_\Psi(\lam,\lam,\lam;N)-T_\Psi(R,R,R;N)|
+     \le\varepsilon X^3 .
+\]
+\end{proposition}
+\begin{proof}
+By uniform continuity approximate $\Psi$ uniformly by a fixed
+linear combination of indicators of boxes. Since both weights
+are nonnegative of total mass $X+o(X)$, the cost is at most
+$(2+o(1))X^3$ times the uniform error. It therefore suffices
+to prove the assertion for a fixed box. By telescoping and
+symmetry we may estimate
+\begin{equation}\label{object}
+ \sum_{x,y\in I} b(x,y)
+ \sum_{z\in J} E(z) f(F(x,y,z)),\qquad E=\lam-R,
+\end{equation}
+where $J\subset I$ is an interval, $|f|\le1$ and $b$ is the
+product of two weights each equal to $\lam$ or $R$, restricted
+to the two other intervals. The arbitrary real $f$ includes the
+signs needed for absolute values.
+
+Fix $D>100$, $A=4D+100$ and $B>2A+20$. Call a pair good when
+$x+y$ has a divisor $a$ in $[L^{100},L^D]$. For either choice
+of the two weights, normalized by $X^2$ on the full $I^2$, the
+bad pairs have mass at most
+\begin{equation}\label{bad}
+ \frac{1}{\log(D/100)}+o_D(1)
+\end{equation}
+when $B$ is fixed as a function of $D$. Indeed the mass of
+$m\mid x+y$ for each $m\le L^{2D}$ is $1/\vp(m)+O_D(L^{-2D-10})$
+by~\eqref{sw} and Lemma~\ref{rough} with sufficiently large
+logarithmic saving. Both variables are units modulo $m$ wherever
+their weights are nonzero. For the count of prime divisors of
+$x+y$ in the window, Mertens' theorem gives mean
+$\eta+o_D(1)$ with $\eta=\log(D/100)$. Its second factorial
+moment is $\eta^2+o_D(1)$ by using $m$ equal to products of
+two distinct primes there. Its mean square deviation from $\eta$
+is thus $\eta+o_D(1)$. On bad pairs the deviation has modulus
+$\eta$, giving~\eqref{bad}. Since $\sum_I|E|\le (2+o(1))X$,
+their cost in~\eqref{object} can be made arbitrarily small
+compared to $X^3$.
+
+For completeness we prove the bound on good pairs following
+the method of~\cite[Proposition 4]{PT}. Assign just one such divisor
+to each good sum, say the least, and split into doubling intervals
+$H\le a<2H$, $L^{100}\le H\le L^D$. For each interval write
+\[
+ M=(x+y)/a,\quad x=iM+u,\quad y=jM-u,\quad
+ 0\le u<M,\quad a=i+j,\quad s=j-i .
+\]
+Here $M\asymp X/H$, and $i,j\ge0$. We have $F=Mn-u^2$ with
+$n=az+su+ijM$ and $0<n\ll HX$.
+Let $b_{ij}(u)$ denote $b(iM+u,jM-u)$ at fixed $M$, extended
+by zero when the pair or assigned divisor is outside the range
+or $i+j$ is not the assigned divisor. Put
+\[
+ Z(M,u,n)=\sum_{i,j}b_{ij}(u)
+       \sum_{\substack{z\in J\\az+su+ijM=n}}E(z),
+\]
+where $i+j$ runs over the doubling interval. Cauchy--Schwarz
+in $(M,u,n)$ bounds the square of the contribution by
+\[
+ \ll \frac{X^3}{H}\sum_{M,u,n}|Z(M,u,n)|^2 .
+\]
+In the second moment sum over all integer $n$ and expand.
+The relation is
+\[
+ az-a'z'+(s-s')u=(i'j'-ij)M .
+\]
+When $s\ne s'$, fix $M,i,j,i',j'$ and use orthogonality on
+$\R/\Z$. The sum of the products of weights over solutions is
+bounded in modulus by
+\[
+ \left\|\sum_{z\in J}E(z)\ee(z\alpha)\right\|_\infty
+ \left(\sum_{z\in J}|E(z)|^2\right)^{1/2}
+ \left(\sum_{u<M,\ u\ge0}|b_{ij}(u)b_{i'j'}(u)|^2\right)^{1/2}
+ \ll XL^{-A} X^{1/2}M^{1/2} L^5.
+\]
+This uses Parseval on the last two factors with nonzero
+integer dilations $-a'$ and $s-s'$. Summing the bound over
+$O((X/H)H^4)$ choices gives $O(X^3 H^{5/2}L^{5-A})$.
+
+When $s=s'$, for fixed $M,u$ and four indices there are
+$O(X(a,a')/H)$ solutions since $z$ is in one class modulo
+$a'/(a,a')$ if solutions exist. Both projections to $z,z'$
+are injective. Even the pointwise bound $O(L^6)$ on the product
+of all weights suffices here. Since $a,s$ determine $i,j$,
+there are $O(H)$ shared slopes and
+\[
+ \sum_{H\le a,a'<2H}(a,a')\le
+       \sum_{v\le2H}v(2H/v)^2\ll H^2 L .
+\]
+Including $O((X/H)^2)$ choices of $M,u$ gives $O(X^3L^7)$
+for this part of the second moment. These two bounds give a
+total $o_D(X^3)$ in~\eqref{object} from good pairs even after
+summing over the $O_D(\log L)$ intervals. Choosing $D$ sufficiently
+large for each of the finitely many boxes and using~\eqref{bad}
+finishes the proof.
+\end{proof}
+
+\section{Mean square analysis of the model}
+
+We take a particular smooth nonnegative function $\Psi$ supported
+strictly inside $(1,2)^3$. Put
+\[
+ U=x+y+2z,\quad V=x-y,\quad Z=2z.
+\]
+Take $\Psi(x,y,z)=\psi_1(U)\psi_2(V)\psi_3(Z)$ with the
+$\psi_i$ smooth, nonnegative and supported within $1/20$ of
+$6,0,3$ respectively, each positive at the indicated center.
+Since $x=(U-Z+V)/2$, $y=(U-Z-V)/2$ and $z=Z/2$, the support
+condition holds. Set
+\[
+ J(t)=\int_{\R^3}\Psi(\mathbf v)\ee(tF(\mathbf v))\,\dd\mathbf v,
+ \qquad
+ \mathcal J(\xi)=\int_\R J(t)\ee(-t\xi)\,\dd t.
+\]
+In the integral for $J$ we can change the third coordinate to
+$\xi=F(\mathbf v)$, with derivative $v_1+v_2$ bounded below.
+Thus $J$ is the Fourier transform with positive sign of a smooth
+compactly supported density, and decays faster than every power.
+Fourier inversion gives
+\[
+ \mathcal J(\xi)=\int_{[1,2]^2}
+ \frac{\Psi(v_1,v_2,(\xi-v_1v_2)/(v_1+v_2))}{v_1+v_2}
+ \,\dd v_1\,\dd v_2.
+\]
+In particular there exist fixed $6<\alpha_0<27/4<\alpha_1<7$
+and $c_0>0$ with $\mathcal J(\xi)\ge c_0$ throughout
+$[\alpha_0,\alpha_1]$.
+
+Use $P$ from the proof of Lemma~\ref{rough}. We shall work with
+$T_\Psi(P,P,P;N)$, abbreviated $T_P(N)$. This switch from $R$
+costs $o_B(X^3)$ in sum of absolute errors by~\eqref{tail} and
+telescoping, as both weights have absolute sum $O_B(X)$.
+For reduced $a/q$ modulo one and $G=P$ or $R$, define
+\[
+ B_G(q,a)=\left\langle G(x)G(y)G(z)\ee(aF(x,y,z)/q)\right\rangle .
+\]
+For $q=1$ take $a=0$. Define
+\[
+ \Sigma(K,N)=\sum_{q\le K}\sum_{a\ (q)}^\prime
+                       B_R(q,a)\ee(-aN/q),
+\]
+where a prime on a sum indicates reduced residues.
+
+\begin{proposition}\label{ms}
+For each fixed $B>1$,
+\[
+ \sum_{1\le N\le 12X^2}
+ \left|T_P(N)-X\mathcal J(N/X^2)\Sigma(L,N)\right|^2=o_B(X^4).
+\]
+\end{proposition}
+\begin{proof}
+Write $Q=X^{1/20}$, and call an arc major if it is given by
+$\gamma=a/q+\beta$ modulo one with $(a,q)=1$, $q\le Q$,
+$|\beta|\le 2Q/X^2$. These arcs are disjoint for large $X$.
+Put
+\[
+ S(\gamma)=\sum_{\mathbf v=(x,y,z)\in\Z^3}
+  P(x)P(y)P(z)\Psi(\mathbf v/X)\ee(\gamma F(\mathbf v)).
+\]
+The Fourier coefficient at $N$ equals $T_P(N)$.
+
+\paragraph{Minor arcs.}
+Expand the three divisor sums. There are $X^{o(1)}$ terms
+including their coefficients in absolute value. For each set
+of divisibility conditions $d_1\mid x,d_2\mid y,d_3\mid z$,
+the transformed lattice consists exactly of the integer $U,V,Z$
+with
+\[
+ 2d_1\mid U-Z+V,\qquad 2d_2\mid U-Z-V,\qquad 2d_3\mid Z .
+\]
+Express the three indicators by their finite Fourier expansions,
+whose coefficients have total absolute value one in each case.
+The identity $4F=U^2-V^2-Z^2$ now leaves products of three sums
+of the form
+\[
+ A_i(\gamma,\theta)=
+ \sum_{v\in\Z}\psi_i(v/X)
+      \ee(\pm\gamma v^2/4+\theta v),
+\]
+with arbitrary real linear frequencies $\theta$.
+Each product is integrated on $0\le\gamma\le1$.
+
+On the minor arcs,
+\begin{equation}\label{weyl}
+ |A_i(\gamma,\theta)|\ll X L^{1/2} Q^{-1/2}
+\end{equation}
+uniformly in $\theta$. To see this, Dirichlet approximation
+gives reduced $a/q$ with $q\le\lfloor X^2/Q\rfloor$ and
+$|\gamma-a/q|\le 1/(q\lfloor X^2/Q\rfloor)$, whence $q>Q$.
+Thus $\gamma/2$ is within $2/m^2$ of a reduced fraction of
+denominator $m$ between $q$ and $2q$.
+Squaring the sum and grouping by the difference $h$ of two
+indices gives, by geometric summation and partial summation
+of the smooth factors,
+\[
+ |A_i|^2\ll X+
+     \sum_{1\le h\le C X}\min(X,1/\|h\gamma/2\|)
+ \ll X+(X/m+1)(X+m\log(2m)).
+\]
+For the last step split into blocks of length $\lfloor m/4\rfloor$,
+on which the points have spacing at least $1/(2m)$.
+The range $Q<m\le 2X^2/Q$ proves~\eqref{weyl}.
+
+Also $\int_0^1 |A_i(\gamma,\theta)|^4\,\dd\gamma\ll X^{2+o(1)}$.
+Extend the integral to a full period of length four and use
+orthogonality. The number of quadruples of size $O(X)$ with
+$v_1^2-v_2^2=v_3^2-v_4^2$ is $O(X^{2+o(1)})$, by factoring the
+difference, using the elementary divisor bound for a nonzero
+difference and counting the zero case directly.
+Use~\eqref{weyl} on one sum and Cauchy--Schwarz with the two
+fourth moments on the other sums. By the triangle inequality
+in $L^2$ this gives
+\[
+ \int_{\rm minor}|S(\gamma)|^2\,\dd\gamma
+       \ll X^{4+o(1)}Q^{-1}=o(X^4).
+\]
+
+\paragraph{Major arcs.}
+For $\gamma=a/q+\beta$ on a major arc we have
+\begin{equation}\label{major}
+ S(\gamma)=X^3 J(X^2\beta)B_P(q,a)
+       +O(X^{2+o(1)}Q^2).
+\end{equation}
+Indeed each triple of divisor terms has periodic part of period
+$m=[d_1,d_2,d_3,q]\le QX^{o(1)}$ in each coordinate.
+On each residue class the remaining sum is a Riemann sum for
+the integral. The function on the original scale is bounded,
+supported in a box of side $O(X)$, with first derivatives
+$O((1+X^2|\beta|)/X)$. Comparing with cells of side $m$ gives
+error $O((X/m)^2(1+X^2|\beta|))$ per class. Summing $m^3$
+classes and then the $X^{o(1)}$ terms yields~\eqref{major}.
+Since the arcs have total measure $O(Q^3/X^2)$, the squared
+error integral is $O(X^{2+o(1)}Q^7)=o(X^4)$.
+
+Integrating the main term gives the coefficients
+\begin{equation}\label{coeff}
+ X\mathcal J(N/X^2)
+     \sum_{q\le Q}\sum_{a\ (q)}^\prime B_P(q,a)\ee(-aN/q)
+\end{equation}
+up to a negligible error. Indeed extending the integral in
+$t=X^2\beta$ from $[-2Q,2Q]$ to $\R$ has error smaller
+than every fixed reciprocal power of $Q$, since $J$ decays
+rapidly and $|B_P(q,a)|\le\langle|P|\rangle^3=O(1)$.
+Bessel's inequality and the two integral estimates just obtained
+give mean square error $o(X^4)$ on replacing $T_P(N)$ by
+\eqref{coeff} over the specified range of $N$.
+
+\paragraph{Reducing the denominators.}
+The complete quadratic average with any linear twist satisfies
+\begin{equation}\label{gauss}
+ \left|q^{-3}\sum_{\mathbf v\ (q)}
+  \ee((aF(\mathbf v)+\mathbf h\cdot\mathbf v)/q)\right|
+ \le \sqrt2\, q^{-3/2}\qquad ((a,q)=1).
+\end{equation}
+On squaring and translating, only differences $\mathbf t$
+whose three pair sums vanish modulo $q$ survive the inner
+linear sum. There are at most two, since all coordinates
+are equal and twice each is zero modulo $q$.
+
+For fixed $d_1,d_2,d_3$ in the divisor expansion, split
+$d_i=d_i'd_i''$ into factors supported on primes of $q$ and
+factors coprime to $q$, respectively.
+The latter impose a factor $1/(d_1''d_2''d_3'')$ in the
+periodic mean by the Chinese remainder theorem.
+Each $d_i'$ divides $q$ since it is squarefree, so the other
+conditions are included by linear twists in~\eqref{gauss}
+with total coefficient norm one. Thus
+\[
+ |B_P(q,a)|\le \sqrt2\, q^{-3/2} c^3
+  \left(2^{\omega(q)}\prod_{\ell\le w}(1+1/\ell)\right)^3
+ \ll_{B} q^{-3/2+1/8}(\log L)^6 .
+\]
+Here $8^{\omega(q)}\ll q^{1/8}$ follows by absorbing finitely
+many small primes. This bound is useful even though the
+truncation of the divisor expansion destroys multiplicativity.
+
+For any coefficients $b_{q,a}$ on reduced fractions with $q\le Q$,
+\begin{equation}\label{ls}
+ \sum_{1\le N\le12 X^2}
+   \left|\sum_{q\le Q}\sum_{a\ (q)}^\prime b_{q,a}\ee(-aN/q)\right|^2
+ \ll X^2 \sum_{q\le Q}\sum_{a\ (q)}^\prime |b_{q,a}|^2.
+\end{equation}
+For example, expand the square and use geometric summation.
+In each row the sum of off-diagonal bounds is $O(Q^2\log(2Q))$
+by spacing $Q^{-2}$, and $2|uv|\le |u|^2+|v|^2$ suffices.
+Since
+$\sum_{q>L}^{Q}\sum_a^\prime |B_P(q,a)|^2
+\ll_B(\log L)^{12}L^{-3/4}=o_B(1)$, we can discard this range
+in~\eqref{coeff} by~\eqref{ls}. For $q\le L$,
+$|B_P(q,a)-B_R(q,a)|\ll_{B,V} L^{-V}$ for every fixed $V$,
+by~\eqref{tail}, telescoping and independence of the three
+coordinates in the full period. Replacing $P$ by $R$ there
+proves Proposition~\ref{ms}.
+\end{proof}
+
+\section{Local densities and positivity}
+
+For $K\ge5$ fixed and $\ell$ prime let $e_2=3$ and
+$e_\ell=1$ for odd $\ell$. Put
+\[
+ D_\ell(N)=\frac{\ell^{e_\ell}}{\vp(\ell^{e_\ell})^3}
+  \#\{(x,y,z)\bmod \ell^{e_\ell}:
+    \ell\nmid xyz,\ F(x,y,z)\equiv N\bmod\ell^{e_\ell}\},
+\]
+and put $D_{\le K}(N)=\prod_{\ell\le K}D_\ell(N)$.
+We claim that with absolute constants $c_1,C>0$,
+\begin{align}
+ D_{\le K}(N)&\ge c_1(\log(2K))^{-C}
+      &&\text{for all admissible }N,\label{positive}\\
+ \sum_{1\le N\le12X^2}|\Sigma(L,N)-D_{\le K}(N)|^2
+   &\ll X^2 K^{-3/4}
+      &&\text{for all sufficiently large }X.\label{localtail}
+\end{align}
+The latter implied constant is independent of $K$ and $B$.
+
+To see~\eqref{positive}, the triples $(1,1,1)$ and $(1,1,3)$
+realize the residues $3$ and $7$ modulo eight. Modulo three the
+admissible residues $0,2$ are realized by $(1,1,1)$ and
+$(1,1,2)$. For odd $\ell\ge5$ choose any two nonzero residues
+$x,y$ with $x+y\ne0$ and $xy\ne N$. They determine exactly one
+nonzero $z$. This gives at least $(\ell-1)(\ell-3)$ triples, so
+$D_\ell(N)\ge \ell(\ell-3)/(\ell-1)^2$. Mertens' theorem gives
+the desired uniform lower bound.
+
+For~\eqref{localtail}, when $q\le L$, the coefficient $B_R(q,a)$
+is the average of $\ee(aF/q)$ over three independent units
+modulo $q$, since $w>L$ and the factors in $R$ are normalized.
+It satisfies
+\[
+ |B_R(q,a)|\le
+   \sqrt2\,q^{-3/2}\left(2^{\omega(q)}q/\vp(q)\right)^3
+       \ll q^{-3/2+1/8}.
+\]
+Indeed expand unit restrictions by inclusion-exclusion then use
+linear twists in~\eqref{gauss}. The product of the local factors
+at primes of $q$ in parentheses cubed is $O(q^{1/8})$ after
+absorbing a fixed finite set of primes.
+Further, if $\ell^j\mid q$ with $j\ge2$ and $\ell$ odd, this
+coefficient vanishes. By the Chinese remainder theorem it
+suffices to consider a prime power modulus $\ell^j$.
+Average over translations by $\ell^{j-1}$ times arbitrary
+vectors. This preserves units and the quadratic term in the
+increment vanishes modulo $\ell^j$. The linear terms require all
+three pair sums to vanish modulo $\ell$, impossible for units.
+For $2^j$ with $j\ge4$, translation by $2^{j-2}$ times arbitrary
+vectors similarly requires all pair sums to vanish modulo four,
+also impossible.
+
+Take $m=8\prod_{2<\ell\le K}\ell$. For $X$ large enough that
+$m\le L$, orthogonality and the Chinese remainder theorem give
+\[
+ D_{\le K}(N)=
+   \sum_{q\mid m}\sum_{a\ (q)}^\prime B_R(q,a)\ee(-aN/q).
+\]
+In detail, $m$ times the probability that $F\equiv N\pmod m$
+under the independent unit measure is the product on the left.
+Expand that congruence in additive characters and group by
+reduced denominator. By the vanishing just proved, each remaining
+nonzero term of $\Sigma(L,N)$ has $q>K$. Hence~\eqref{ls}
+and $\sum_{q>K}q\cdot q^{-3+1/4}\ll K^{-3/4}$ prove
+\eqref{localtail}.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Restrict first to $N\in[\alpha_0X^2,\alpha_1X^2]$. For
+admissible $N$, the quantity $X\mathcal J(N/X^2)D_{\le K}(N)$
+is at least $b_K X$, where $b_K=c_0c_1(\log(2K))^{-C}$.
+By Proposition~\ref{ms},~\eqref{localtail} and boundedness
+of $\mathcal J$, the number of these $N$ for which
+$T_P(N)<b_K X/2$ is
+\[
+ \ll b_K^{-2} X^2 K^{-3/4}+o_{B,K}(X^2).
+\]
+The first implied constant is independent of $B,K$.
+By Proposition~\ref{transfer} and~\eqref{tail}, choosing $B$
+sufficiently large in terms of $\varepsilon$ makes the sum
+of the absolute differences between $T_P(N)$ and the prime
+counts at most $2\varepsilon X^3$ for large $X$.
+Thus at most $4\varepsilon X^2/b_K$ additional $N$ can have
+zero prime count. Choose $K$ large first, then $\varepsilon$
+small and $B$ large, and finally let $X$ tend to infinity.
+Since $b_K^{-2}K^{-3/4}\to0$, the exceptions number $o(X^2)$.
+Values represented with a repeated prime in this box number
+$O((X/L)^2)$ by counting pairs. Discard them too.
+Every prime in $I$ is between $\sqrt N/3$ and $\sqrt N$
+on this range since $6<\alpha_0<\alpha_1<7$.
+
+Lastly cover $[\delta Y,Y]$ for fixed $0<\delta<1$ by finitely
+many such intervals, using the successive upper endpoints
+$Y(\alpha_0/\alpha_1)^j$. The exception count is $o_\delta(Y)$
+there and at most $\delta Y$ below it. Sending $\delta$ to zero
+proves the theorem.
+\end{proof}
+
+\section{The largest prime factor}
+
+\begin{proof}[Proof of Theorem~\ref{dick}]
+For this part allow any smooth $\Psi$ supported strictly inside
+$(1,2)^3$ that is a product of three smooth compactly supported
+functions in the coordinates $U,V,Z$. The estimates for $J$ and
+$\mathcal J$ and Proposition~\ref{ms} continue to hold verbatim.
+No positivity interval for $\mathcal J$ is needed here. In
+particular $\int_\R\mathcal J=\int_{\R^3}\Psi$.
+Write $T_\lam(N)=T_\Psi(\lam,\lam,\lam;N)$.
+For any $|f(N)|\le1$, the preceding estimates yield
+\begin{equation}\label{test}
+ \limsup_{X\to\infty}
+ \left|X^{-3}\sum_N f(N)T_\lam(N)-
+ X^{-2}\sum_{N\ge1}f(N)\mathcal J(N/X^2)D_{\le K}(N)\right|
+ \ll_\Psi K^{-3/8}.
+\end{equation}
+Indeed use Proposition~\ref{transfer} with any $\varepsilon>0$,
+then~\eqref{tail} and Proposition~\ref{ms}, converting the
+mean square error to a mean absolute error by Cauchy--Schwarz.
+Apply~\eqref{localtail} in the same way. The resulting bound
+$\varepsilon+O_\Psi(K^{-3/8})$ is independent of $B$ after taking
+the limit superior, and the expression on the left no longer
+contains $B$. Send $\varepsilon$ to zero.
+
+Set $f(N)=\ind_{P^+(N)\le X^\theta}$ on the support in question.
+For $K$ fixed, $D_{\le K}$ has period
+$m=8\prod_{2<\ell\le K}\ell$ and mean one by its probability
+interpretation. For every positive integer $d$ coprime to $m$,
+\[
+ \sum_{N\ge1,\ d\mid N}\mathcal J(N/X^2)D_{\le K}(N)
+ =\frac{X^2}{d}\int_{\R^3}\Psi+O_{\Psi,K}(1).
+\]
+This follows by periodicity in $N/d$ and partial summation,
+using bounded total variation of $\mathcal J$.
+
+On $N\le12X^2$, inclusion-exclusion for the primes exceeding
+$X^\theta$ involves products $d$ of at most $\lfloor 2/\theta\rfloor$
+distinct such primes for all sufficiently large $X$. Each $d$
+is coprime to $m$, and the number of such $d\le12X^2$ is
+$O_\theta(X^2/L)$. Indeed after fixing the first $j-1$ primes
+with product $e$, the prime number theorem bounds the number of
+choices of the last prime by $O_\theta(X^2/(eL))$ whenever any
+are possible. The sum of $1/e$ is bounded by Mertens' theorem on
+$(X^\theta,12X^2]$. Therefore the total normalized error is $o(1)$
+for fixed $K$. For products of exactly $j$ of these primes the
+sum of $1/d$ tends to
+\[
+ \frac{1}{j!}
+ \int_{\substack{t_i\ge\theta\\ \sum_i t_i\le2}}
+      \prod_{i=1}^j\frac{\dd t_i}{t_i}.
+\]
+In fact the prime reciprocal measure in $t=\log\ell/L$ converges
+on compact positive intervals to $\dd t/t$ by Mertens' theorem.
+Take product measures and note that repeated primes cost $o(1)$
+and the moving boundary at $2+\log(12)/L$ has limiting measure
+zero. Use value one for $j=0$.
+
+The alternating sum is precisely $\rho(2/\theta)$. For clarity,
+let $I_j(u)$ be the integral without $1/j!$ with lower bounds
+one and sum at most $u$, after rescaling by $\theta$, and let
+$I_0(u)=1$ for $u\ge0$. Differentiating on the boundary of
+the simplex and using $u=\sum_i t_i$ there gives
+$uI_j'(u)=jI_{j-1}(u-1)$ for $u>1$, $j\ge1$ away from integers.
+Thus the continuous sum $\sum_{j\ge0}(-1)^j I_j(u)/j!$ equals
+one for $0\le u\le1$ and satisfies $u\rho'(u)=-\rho(u-1)$
+on successive intervals, which characterizes the Dickman function.
+
+Consequently the second term in~\eqref{test} tends to
+$\rho(2/\theta)\int\Psi$ for every fixed $K$. Let $K$ tend to
+infinity. This proves the claimed limit with the smooth weight
+and logarithms. To obtain the full box, approximate a continuous
+cutoff supported in its interior uniformly by finite linear
+combinations of the above products. For instance use a smooth
+partition of unity on a fine rectangular grid in $U,V,Z$ and
+sample the cutoff at one point of each cell. Products meeting
+its support lie in the open box for sufficiently fine mesh.
+The resulting error after normalization is bounded by the uniform
+error times $1+o(1)$ by the prime number theorem. The omitted
+boundary layer can have arbitrarily small fixed thickness, and
+its normalized prime weight is bounded by a constant times this
+thickness in the limit by the same theorem. Thus the limit for
+the full box is $\rho(2/\theta)$. Each triple has logarithmic
+weight $(1+o(1))L^3$ uniformly, which proves the probability
+assertion. For $1<\theta<2$ only $j=0,1$ contribute.
+\end{proof}
+
+\paragraph{Limits and verification.}
+This is a density result. It cannot exclude an infinite
+exceptional subset, and it gives no control on an individual
+target. In particular it does not by itself give infinitely
+many prime targets, since primes have density zero. The Lean checks cover algebraic identities and the translation
+kernel. Python checks small instances of the lattice conditions,
+complete sums and local densities. The analytic proof is unformalized.
+OpenAI Codex developed this draft, which awaits independent review.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:46 UTC (09:46 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/ternary-prime-values}{\texttt{problems/ternary-prime-values}}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{FS}
+\'E.~Fouvry and I.~E.~Shparlinski,
+\href{https://doi.org/10.4064/aa150-3-5}{On a ternary quadratic form over primes},
+Acta Arith. \textbf{150} (2011), 285--314.
+\bibitem{I}
+A.~J.~Irving, \href{https://arxiv.org/abs/1301.6372}{Average bounds for Kloosterman sums over primes},
+arXiv:1301.6372.
+\bibitem{PT}
+Z.~J.~Lewis,
+\emph{Prime triples and the arithmetic derivative},
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/prime-triples}{preprint 136} (2026). The transfer argument is
+reproduced here with positive weights.
+\bibitem{ZK}
+P.~Zorin-Kranich,
+\href{https://arxiv.org/abs/1403.4085}{Variation estimates for averages along primes and polynomials},
+J. Funct. Anal. \textbf{268} (2015), 210--238.
+\end{thebibliography}
+\end{document}

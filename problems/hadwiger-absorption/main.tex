@@ -1,0 +1,311 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9.32in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Absorption and spanning in signed polymatroids},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Absorption and spanning in signed polymatroids}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\linespread{0.97}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Absorption and spanning in signed polymatroids\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+
+\begin{abstract}
+We reduce a potential failure of the paired illumination bound
+for arbitrary positive singleton values to a simple restriction with
+two properties. Every deletion can be repaired by reinstating fewer
+than half its coordinates. Nevertheless a large set of coordinates
+can simultaneously attain their singleton bounds. We obtain this
+reduction by splitting off absorbed coordinates, testing deletion
+by minimum spanning cardinality and repeating the finite part of the
+equal-singleton argument with a weaker degree restriction.
+\end{abstract}
+
+\section{A necessary configuration for failure}
+
+Let $f$ be nondecreasing and submodular on the subsets of a finite
+nonempty set $V$, with $f(\varnothing)=0$ and $a_i=f(\{i\})>0$.
+Write
+\[
+ K_f=\{x\in\R^V:\ \sum_{i\in A}|x_i|\le f(A)\quad(A\subseteq V)\}.
+\]
+A family of directions illuminates the body if each boundary point
+enters its interior after a sufficiently small positive step in one
+of the directions. We seek a family in opposite pairs with at most
+$2^d$ individual directions for $d=|V|$, saving two if $d\ge3$ and
+the body is not a parallelotope. Call this the paired bound.
+
+Say that $i$ absorbs $j\ne i$ if $f(\{i,j\})=a_i$.
+A restriction is simple if there is no absorption.
+For $T\subseteq U\subseteq V$ define
+\[
+ k_U(T)=\min\{|S|:S\subseteq T,\ f((U\setminus T)\cup S)=f(U)\}.
+\]
+Call $H$ additive if $f(H)=\sum_{i\in H}a_i$.
+
+\begin{theorem}\label{result}
+If the paired bound fails for $K_f$, there is a simple restriction
+to some $U$ with $n=|U|\ge5$ for which both assertions hold.
+\begin{enumerate}
+\item $2k_U(T)<|T|$ for every nonempty $T\subseteq U$.
+\item There is an additive $H\subseteq U$ with
+$2|H|\ge n$, or with $2|H|+2\ge n$ and $f(H)<f(U)$.
+\end{enumerate}
+\end{theorem}
+
+This is a sufficient test for the paired bound by contraposition.
+For example it suffices that in every simple restriction $U$ of
+size at least five every additive set have size at most $k_U(U)$,
+with strict inequality for those failing to span $U$.
+The statement uses the reductions and probability bounds in
+the companion manuscript~\cite{P}. No spread condition on the
+$a_i$ is needed.
+
+\section{Absorption}
+
+For any $A$, $f(A)$ is attained as a sum of absolute coordinates on
+$A$ by taking successive increments along an order starting with $A$.
+Here and below these are the greedy vectors of~\cite[Section~2]{P}.
+The argument by diminishing marginals and summation by parts there
+uses only positivity of the singletons. The coordinate projection
+onto $U$ is the restriction body, since zero extension is feasible.
+
+A parallelotope of this form must be a product on disjoint blocks
+of intervals and two-dimensional balls $|x_i|+|x_j|\le c$.
+Indeed the facet normals of a parallelotope lie on $d$ independent
+lines. A defining inequality on a support of size $s$ producing a
+facet gives $2^{s-1}$ such lines under sign changes, spanning the
+$s$-dimensional coordinate space on that support. Thus $s\le2$,
+and the supports of distinct such families must be disjoint.
+Conversely all these products are parallelotopes, and the function
+is the sum of the block radii over blocks met, by attainment. A
+simple parallelotope is therefore a box.
+
+\begin{lemma}\label{absorb}
+If $i$ absorbs $j$, the paired bound follows from that for the
+restrictions to $V\setminus\{j\}$ and $V\setminus\{i,j\}$,
+together with the cubical projection theorem of Sun and
+Vritsiou~\cite[Theorem~2]{SV}.
+\end{lemma}
+\begin{proof}
+We may suppose $d\ge5$, using~\cite[Theorem~1]{SV} in dimensions
+three and four. In dimension two the interval and box bounds
+extend to $f(\{1,2\})\le a_1+a_2$ by the split below with a
+single empty vector in dimension zero in the absorption case.
+For simple pairs all vertices have both coordinates nonzero, so
+the four sign directions suffice.
+
+Call $A$ tight at $x$ if $\sum_{l\in A}|x_l|=f(A)$.
+For $x_j=0$, append a zero at $j$ to the directions of the first
+restriction. Tight inequalities containing $j$ remain tight
+after deleting it by monotonicity. The other coordinates in
+each such inequality are nonempty since $a_j>0$. The appended
+directions thus work.
+
+For $x_j\ne0$, every tight set containing $i$ contains $j$,
+since adding $j$ to a set containing $i$ costs zero by diminishing
+marginals. Use the directions of the second restriction, put zero
+at $i$, and append both signs of a common magnitude at $j$ larger
+than every sum of absolute remaining direction components. Choose
+the sign opposite $x_j$. This strictly decreases every tight
+inequality involving $j$, and the restriction directions handle
+all other tight inequalities. At an interior projection any
+restriction direction suffices. Only finitely many inequalities
+occur, so all slack inequalities persist for sufficiently small
+steps. The union is paired and costs at most
+$2^{d-1}+2\cdot2^{d-2}=2^d$.
+
+A saving in the first restriction suffices. Otherwise it may be
+a parallelotope. For each of its paired blocks $k,l$ replace those
+coordinates by $x_k+x_l,x_k-x_l$. The entire body stays unconditional
+in the new coordinates. Indeed $f(\{k,l\})=a_k=a_l$ makes either
+coordinate redundant in the presence of the other, so all constraints
+meeting the block may be imposed on the whole block. Its sum of
+absolute values becomes the maximum of the two new absolute values.
+The projection omitting $j$ is now a box. After diagonal normalization,
+Theorem~2 of~\cite{SV} yields the strict paired bound unless the
+original body was a parallelotope.
+\end{proof}
+
+\section{Minimum spanning cardinality}
+
+Take a restriction of minimum size failing the paired bound, relabel
+it $V$ and put $d=|V|$. By Lemma~\ref{absorb} and the low-dimensional
+results, $d\ge5$ and $f$ is simple. Write $k=k_V$ and
+$m(t)=\lfloor(t-1)/2\rfloor$ for $t\ge1$. Suppose $k(X)>m(|X|)$
+for an inclusion-minimal nonempty $X$.
+
+\begin{lemma}
+For any unsigned greedy vector $x$ and tight $A$ with
+$W=A\cap X\ne\varnothing$, more than half of $W$ is positive,
+except possibly for a tie when $W=X$ and $|X|$ is even.
+\end{lemma}
+\begin{proof}
+Let $P=\{i\in W:x_i>0\}$. Removing $W\setminus P$ from $A$
+preserves its value by tightness and monotonicity. Thus adding
+$W\setminus P$ to $(V\setminus X)\cup P$ costs zero by submodularity.
+The same holds after adjoining a minimum completion for $X\setminus W$,
+so
+\[
+                 k(X)\le |P|+k(X\setminus W).
+\]
+For $W=X$ use $k(\varnothing)=0$. Otherwise
+$|P|>m(|X|)-m(|X|-|W|)\ge\lfloor|W|/2\rfloor$.
+\end{proof}
+
+The rest of the deletion proof of~\cite[Section~3]{P} applies.
+For clarity, each direction on $X$ has weights two, adjusting
+a distinguished weight by the product of its signs when $|X|$ is
+even. Matching the positive entries gives strict decrease in every
+tight inequality meeting $X$, since in a tie one zero sign can
+choose the favorable adjustment. Append a sufficiently small
+multiple of each direction of the complementary restriction.
+When this gives no strict saving, the complementary restriction
+is a box or has dimension at most two. All its nonempty tight sets
+consist entirely of positives by simplicity. The sign choices
+omitting the constant pair in the last paragraph of that section
+use only this fact, the majority counts and the existence of a
+partial coordinate at a zero-free nonbox greedy vector. The last
+fact follows since $f(V)<\sum a_i$. The two-coordinate tie there
+still satisfies $x(X)\le\max_{i\in X}a_i<f(X)$.
+Thus a deletion would contradict minimality, proving assertion 1.
+
+\section{The remaining orders}
+
+Suppose assertion 2 fails. For any unsigned greedy vector $x$ let
+$H,P,Z$ now denote the full, partial and zero entries, of sizes
+$h,p,r$ respectively. Full means $x_i=a_i$. Then $H$ is additive,
+and $p>0$ implies $f(H)<f(V)$ since $x(V)=f(V)$. Consequently
+\[
+                     d\ge2h+1,\qquad p>0\Longrightarrow d\ge2h+3.
+\]
+As in~\cite[Section~2]{P} the tight sets are the ideals of a partial
+order with minimal elements $H$ and with every zero maximal.
+Simplicity implies that a zero has at least two positive predecessors,
+since a tight set with just one positive entry and a zero would
+force absorption.
+
+Every positive entry has at least two strict successors. Indeed
+take its principal upper set $T$. Its complement is tight, so
+$f(V)-f(V\setminus T)=x(T)>0$. Assertion 1 gives $|T|\ge3$.
+Thus a partial entry has at least two zero successors by passing to
+a maximal positive successor or to itself. A full entry with a
+partial successor has at least \emph{three} strict successors.
+This last bound replaces four in the companion proof.
+
+The random-order estimates of~\cite[Sections~4--6]{P} now apply.
+Specifically, the exponential estimate for $d\ge32$ uses only
+$d\ge2h+1$ and the minimum ideal sizes two for partials and three
+for zeros. The finite calculation for $3\le d\le31$ uses the same
+two size inequalities displayed above, and the same incidence and
+ancestor tests. The parent degree test in the final order enumeration
+is weakened to three. The accompanying exact verifier checks
+226 profiles after screening. Of these 43 need the two-level
+recursion and 15 need the partial-order enumeration, now covering
+428 orders. The largest refined ratio is below $0.989$.
+Hence the sum of the expected missed signed pairs is less than one,
+as in the companion proof. This contradicts failure and proves
+Theorem~\ref{result}.\hfill$\square$
+
+\paragraph{A remaining obstruction.}
+Take 97 ordinary elements of weight one and three special elements
+of weight 96. Set $f(A)=\min(97,\sum_{i\in A}w_i)$. This is simple.
+Deleting any two elements leaves full value. Deleting three or four
+leaves at least one element and needs at most one reinstatement,
+using a special element if needed. Every larger deletion needs
+at most two. Thus assertion 1 holds, yet the ordinary elements
+form an additive spanning set of size 97. For the greedy order
+putting them first, every zero requires all 97 positives in its
+least tight set. Each signing would have eight trials with success
+probability $97/100$ before omitting the constant pair. The
+expected number of misses on this vector alone is at least
+$2^{96}(3/100)^8>1$ for independent orders. This example
+illustrates the limitation of that random argument. Its body is
+itself a box with a single sum constraint, within the laminar class
+of~\cite{M}. The paired bound for all signed polymatroids remains
+unresolved here.
+
+\paragraph{Scope.} The reduction relies on the proof of preprint 121. Lean checks four integer implications. The main geometric argument remains outside Lean.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:46 UTC (09:46 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-absorption}{\texttt{problems/hadwiger-absorption}}.
+
+\begin{thebibliography}{9}
+\bibitem{M}Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-matroids}
+{\emph{Illumination of symmetrized matroid bodies}}, December 2026.
+\bibitem{P}Z.~J.~Lewis, \emph{The paired bound for signed
+polymatroids}, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-signed}{preprint 121 and its exact verifier}, December 2026.
+\bibitem{SV}W. R. Sun and B.-H. Vritsiou, \emph{Illuminating
+$1$-unconditional convex bodies in $\R^3$ and $\R^4$, and certain
+cases in higher dimensions},
+\href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\end{thebibliography}
+\end{document}

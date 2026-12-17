@@ -1,0 +1,249 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Nine missing primes in the Erdős–Moser equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Nine missing primes}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lp}{\operatorname{lpf}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Nine missing primes in the Erd\H{o}s--Moser equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+\begin{abstract}
+A nontrivial solution of the Erd\H{o}s--Moser equation must have at least nine distinct prime factors of $(m^2-1)(4m^2-1)$ absent from the exponent $k$. If one of the four linear factors contributes only one such prime, the total is at least eleven. The argument uses the reciprocal-square obstruction of an earlier paper and a new bound linking a prime in any shift to the shared factors of $k$ and all four shifts. It requires no irrationality measure and leaves the existence question open.
+\end{abstract}
+
+\section{The four shifts}
+Throughout, $m,k$ are positive integers satisfying
+\[
+ 1^k+\cdots+(m-1)^k=m^k,\qquad k\ge2 .
+\]
+Define $n_i,c_i$ by
+\[
+\begin{array}{c|cccc}
+ i&1&2&3&4\\\hline
+ n_i&m-1&(m+1)/2&2m-1&2m+1\\
+ c_i&1&1&2&4
+\end{array}
+\]
+and put
+\[
+ U_i=\gcd(n_i,k),\qquad V_i=n_i/U_i,\qquad
+ t_i=\omega(V_i),\qquad U=\prod_{i=1}^4 U_i.
+\]
+Here $\omega$ counts distinct prime factors.
+\begin{theorem}\label{thm}
+At least nine distinct primes dividing $(m^2-1)(4m^2-1)$ do not divide $k$. If some $t_i=1$, at least eleven such primes occur.
+\end{theorem}
+Theorem~2 of \cite{Prev} gives at least one missing prime in each shift, and at least two in each for sufficiently large solutions by a rational approximation theorem. We use only its elementary part. We also obtain the following restriction, which makes it expensive for all four $U_i$ to be large.
+\begin{theorem}\label{link}
+Every prime $q\mid m-1$ satisfies
+\[
+ q^9 U\le 768 m^5 .
+\]
+The same bound with $768$ replaced by $10^5$ holds for primes $q\mid (m+1)/2$. Proposition~\ref{remaining} proves the version with $10^9$ for the other two shifts.
+\end{theorem}
+
+We record the inputs. Moser's theorem as in \cite[Section 2]{Moree} gives $m>10^{10^6}$, $m\equiv3\bmod 8$, even $k$, squarefreeness of $n_i$ and $q-1\mid k$ for each prime $q\mid n_i$. In particular the primes of $V_i$ are exactly those of $n_i$ missing from $k$. They are all odd. We have $6\mid k$ by \cite{MTU}, and distinct shifts can share only $2$ and $3$, each occurring at most twice. Hence
+\begin{equation}\label{capacity}
+ \#\{q\text{ prime}:q\mid(m^2-1)(4m^2-1),\ q\nmid k\}=\sum_i t_i,
+ \qquad U\mid6k,\qquad U\le6m.
+\end{equation}
+Indeed the least common multiple of the $U_i$ divides $k$ and their product differs by at most a factor dividing $6$. The elementary integral comparison $m^k<\int_0^m x^k\,dx$ gives $k<m$.
+
+For any odd prime $q\mid n_i$ we have
+\begin{equation}\label{local}
+ n_i/q\equiv-c_i\bmod q .
+\end{equation}
+This is the classical local congruence, also derived in \cite[Section 2]{Prev}. The other input, from \cite[Theorem 2]{Prev}, is
+\begin{equation}\label{cube}
+ t_i\ge1,\qquad t_i=1\ \Longrightarrow\ V_i\le10 n_i^{1/3}.
+\end{equation}
+
+\section{A polynomial congruence}
+\begin{proof}[Proof of Theorem~\ref{link}]
+For $q=2$ the result follows from \eqref{capacity}. For odd $q\mid n_i$, $i\in\{1,2\}$, write $n_i=a q^2-q$, with $a$ a positive integer by \eqref{local}. If $a=1$ then $q-1\mid k$ forces $V_i\mid q$, and \eqref{cube} gives $q\le10(q(q-1))^{1/3}$, impossible by the size of $m$. Thus $a\ge2$.
+
+Let $b=a$ for $i=1$ and $b=2a-3$ for $i=2$. In the second case $n_i$ is even, so $a$ is odd and $a\ge3$. In both cases
+\[
+ m\equiv b\pmod{q-1},\qquad 2\le b\le2a.
+\]
+Set $F(X)=(X^2-1)(4X^2-1)$. Since $U\mid F(m)$ and $q-1\mid k$, the integer $W=6k/U$ satisfies
+\[
+ q-1\mid WU,\qquad (q-1)\mid W F(b).
+\]
+The latter follows by multiplying $WU$ by $F(m)/U$ and reducing modulo $q-1$. As $F(b)>0$ this gives
+\[
+ q\le2W F(b)<8W b^4,\qquad a=(n_i+q)/q^2\le 2m/q^2.
+\]
+For $i=1$, using $b=a$ gives $q^9<128Wm^4$. Multiplication by $U$ proves the first bound. For $i=2$ the extra factor is at most $16$, which suffices.
+\end{proof}
+
+\section{Two exceptional factorizations}
+The remaining shifts require more care. First, $m\equiv3\bmod 16$ follows directly by reducing the original equation modulo $8$, since $k\ge 4$ is even and the $(m-1)/2$ odd summands each contribute one. For any $U'\mid m-1$ or $U'\mid(m+1)/2$ with $U'\mid k$, write $n=U'V$ for that shift. If $r$ is an odd prime factor of $U'$ and $y=U'/r$, the stronger local congruence of \cite[Section 2]{Prev} gives
+\begin{equation}\label{strong}
+ Vy\equiv-1-r\pmod{r^2}.
+\end{equation}
+This follows by counting units modulo $r^2$, since $r(r-1)\mid k$.
+
+\begin{lemma}\label{exceptions}
+Neither $2m-1=3q^2-2q$ nor $2m+1=3q^2-4q$ can hold with $q$ prime.
+\end{lemma}
+\begin{proof}
+In either case $q$ is large by the lower bound for $m$, and $q-1\mid k$.
+
+In the first case take
+\[
+ n=m-1,\qquad U'=q-1,\qquad V=(3U'+4)/2.
+\]
+Squarefreeness of $n$ forces $q\equiv3\bmod4$. If $q\equiv3\bmod8$, both $q+1$ and $3q-5$ are exactly divisible by $4$, contrary to $2(m-3)=(q+1)(3q-5)$ and $m\equiv3\bmod16$. Thus $U'\equiv6\bmod8$. For each odd $r\mid U'$, \eqref{strong} implies
+\[
+ 3r y^2+4y\equiv-2-2r\pmod{r^2}.
+\]
+First $y\equiv-1/2\bmod r$, then $y\equiv-1/2-11r/16\bmod r^2$. Squaring and using $U'=ry$ gives
+\[
+ 8y^2+11U'-2\equiv0\pmod{r^2}.
+\]
+It follows that
+\[
+ 8\sum_{r\mid U'}r^{-2}+11/U'-2/(U')^2
+\]
+is an even integer. Indeed its numerator over $(U')^2$ vanishes modulo every odd prime square dividing $(U')^2$, since the other summands vanish. It also vanishes modulo $8$ since $U'\equiv6\bmod8$. This is impossible since the term at $2$ contributes two and the entire expression is below four. Here and below the sums are over primes. For the upper bound use
+$\sum_{r>2}1/r^2<17/72$, obtained by summing $1/(j^2-1)$ over odd integers $j\ge3$ and replacing the first term by $1/9$.
+
+In the second case take $n=(m+1)/2=(q-1)(3q-1)/4$. If $q\equiv1\bmod4$, put $U'=(q-1)/2$ and $V=(3q-1)/2=3U'+1$. The reciprocal-square identity of \cite[Lemma 3]{Prev} with $A=3,b=c=1$ gives
+\[
+ \sum_{r\mid U'}r^{-2}+8/U'-1/(U')^2\in\mathbb Z,
+\]
+which lies strictly between zero and one. If $q\equiv3\bmod4$, instead take $U'=q-1$, $V=(3U'+2)/4$. From \eqref{strong} for odd $r\mid U'$ we get $3ry^2+2y\equiv-4-4r\bmod r^2$, so $y\equiv-2-8r\bmod r^2$. This gives $y^2+16U'-4\equiv0\bmod r^2$. Consequently
+\[
+ \sum_{\substack{r\mid U'\\r>2}}r^{-2}+16/U'-4/(U')^2\in\mathbb Z .
+\]
+Indeed the numerator over $(U')^2$ also vanishes modulo $4$, since $U'/r$ is even for each odd $r\mid U'$. This too lies strictly between zero and one.
+\end{proof}
+
+\begin{proposition}\label{remaining}
+Every prime $q\mid(2m-1)(2m+1)$ satisfies $q^9U\le10^9m^5$.
+\end{proposition}
+\begin{proof}
+Write $n_i=a q^2-c_i q$ by \eqref{local}, where $i=3$ or $4$. As $n_i$ is odd, $a$ is odd. Then $2m\equiv b\bmod(q-1)$ with $b=a-1$ for $i=3$ and $b=a-5$ for $i=4$. Put $G(X)=(X^2-1)(X^2-4)$, so $G(2m)=4F(m)$. Since $b$ is even, $G(b)$ is positive unless $b=\pm2$. These cases require $a=3$, excluded by Lemma~\ref{exceptions}, or $i=4$ and $a=7$. But $7q^2-4q\equiv3\bmod8$ and $2m+1\equiv7\bmod8$.
+
+As before $q-1\mid WG(b)$, where $W=6k/U$. Since $|b|\le4a$ we have $G(b)\le(16a^2+4)^2\le400a^4$. Now $a q^2\le 15m$ by $q\le n_i\le3m$, giving
+$q^9 U\le800\cdot6\cdot15^4m^5$ as required.
+\end{proof}
+
+\section{The count}
+\begin{lemma}\label{growth}
+Fix a shift, write $t=t_i$, and list $p_1<\cdots<p_t$ for the prime divisors of $V_i$. Then
+\[
+ U_i\ge \frac{n_i^{\,2^{-t}}}{t+4}.
+\]
+When $t=2$ we have $p_1\le6U_i$.
+\end{lemma}
+\begin{proof}
+Put $A_s=U_i p_1\cdots p_s$ and $B_s=n_i/A_s$. For $0\le s<t$, \eqref{local} shows that
+\[
+ A_s\sum_{\ell>s}\frac1{p_\ell}+\frac{c_i}{B_s}
+\]
+is a positive integer. Indeed on multiplying by $B_s$ the numerator vanishes modulo each prime of the squarefree number $B_s$. Hence
+$p_{s+1}\le (t+4)A_s$. Iterating $A_{s+1}\le(t+4)A_s^2$ gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Suppose first that $t_i=1$ and the total is at most ten. By \eqref{cube}, $U_i\ge (m/2)^{2/3}/10$. The remaining three counts have sum at most nine, so by convexity
+$\sum_{j\ne i}2^{-t_j}\ge 3/8$. Each count is at most seven. From Lemma~\ref{growth},
+\[
+ 6m\ge U\ge \frac{(m/2)^{2/3+3/8}}{10\cdot11^3},
+\]
+contradicting $m>10^{10^6}$ since $2/3+3/8=25/24$.
+
+Otherwise each $t_i\ge2$. A total below nine would force $t_i=2$ for all four shifts. Lemma~\ref{growth} now gives
+\[
+ U_i\ge (m/2)^{1/4}/6,\qquad U\ge m/(2\cdot 6^4),\qquad
+ U_1\le 6m\cdot 6^3(2/m)^{3/4}<3000m^{1/4}.
+\]
+Write $V_1=pq$ with $p<q$. Since $p\le6U_1$,
+\[
+ q=\frac{m-1}{U_1p}\ge\frac{m}{12U_1^2}>10^{-9}m^{1/2}.
+\]
+But Theorem~\ref{link} gives $q^9\le 768\cdot2\cdot6^4m^4<10^7m^4$, again a contradiction.
+\end{proof}
+
+\paragraph{Limit of this estimate.}
+If the four counts are $2,2,2,3$ in any order, write $Q_i$ for the largest missing prime in shift $i$. The proof of Lemma~\ref{growth} gives $n_i\ll Q_i U_i^{2^{t_i-1}}$. Since $Q_i\ll (m^5/U)^{1/9}$, multiplying the resulting lower bounds for the $U_i$ gives
+\[
+ U\gg (m^4U)^{7/36},\qquad U\gg m^{28/29}.
+\]
+This leaves room below $6m$. In particular, in this case $6k/U\ll m^{1/29}$.
+
+\paragraph{Scope and verification.}
+The argument permits a distribution of missing primes with counts $2,2,2,3$ and does not eliminate solutions. The accompanying script checks the finite estimates and polynomial reductions. The Lean theorem \texttt{MoserLink.first\_shift} proves $q^9 U\le768m^5$ from the explicit polynomial, divisibility and size hypotheses in the first shift. The other shifts, local inputs and count are outside this formalization.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:45 UTC (09:45 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-nine}{\texttt{problems/erdos-moser-nine}}.
+
+\begin{thebibliography}{9}
+\bibitem{Prev} Z.~J. Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-reciprocals}{Reciprocal squares and primes missing from the Erd\H{o}s--Moser exponent}.
+Preprint, 17 December 2026.
+\bibitem{Moree} P. Moree.
+\href{https://arxiv.org/abs/1011.2940}{Moser's mathemagical work on the equation $1^k+2^k+\cdots+(m-1)^k=m^k$}. arXiv:1011.2940.
+\bibitem{MTU} P. Moree, H. J. J. te Riele and J. Urbanowicz.
+\href{https://ir.cwi.nl/pub/1498/1498D.pdf}{Divisibility properties of integers $x,k$ satisfying $1^k+\cdots+(x-1)^k=x^k$}.
+\emph{Math. Comp.} 63 (1994), 799--815.
+\end{thebibliography}
+\end{document}

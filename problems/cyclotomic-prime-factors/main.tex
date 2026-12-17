@@ -1,0 +1,379 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Small prime factors of cyclotomic values at primes in an arbitrary set},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Cyclotomic values}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lp}{\operatorname{lpf}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Small prime factors of cyclotomic values\\[.15em] at primes in an arbitrary set\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:47 UTC (09:47 PST)\par}
+\end{center}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Mass}{\operatorname{mass}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\begin{abstract}
+Let $\A$ be any finite set of primes at least $P$, with bounded sum of reciprocals. Fix $0<\theta,\delta<1$. We ask how many cyclotomic polynomials $\Phi_j$ can simultaneously be guaranteed to have more than $\theta\log\log P$ distinct prime factors outside $\A$ and at most $p^\delta$ at almost every $p\in\A$, measured by reciprocal weight. For all indices up to $(\log P)^\beta$ the threshold exponent is $1-\theta+\theta\log\theta$. The proof estimates how long a set of bounded mass can occupy several prime progressions, then uses a high moment over integers for the converse. In particular, a hypothetical odd perfect number of large least prime factor has nearly all its reciprocal prime mass on primes with strongly restricted exponents.
+\end{abstract}
+
+\section{Results}
+
+Write $\Mass(E)=\sum_{p\in E}1/p$ for a finite prime set $E$ and let $M=\log P$. All logarithms are natural. For an integer $j\ge1$ write
+\[
+ V_j(p;\A)=\#\{r\le p^\delta:r\text{ prime},\ r\notin\A,\ \ord_r(p)=j\}.
+\]
+These are distinct prime factors of $\Phi_j(p)$, since a root of exact order $j$ modulo $r$ is a zero of $X^j-1$ but of no $X^d-1$ for a proper divisor $d$ of $j$.
+
+\begin{theorem}\label{threshold}
+Fix $0<\delta<1$ and $0<\theta<1$, and put
+\[
+ I=I(\theta)=1-\theta+\theta\log\theta.
+\]
+\begin{enumerate}
+\item For $0<\beta<I$ and any finite set $\A$ of primes at least $P$ with $\Mass(\A)\le K$, one has
+\[
+ \Mass\{p\in\A:\min_{1\le j\le M^\beta} V_j(p;\A)
+                    \le\theta\log M\}=o(1)
+\]
+uniformly for fixed $K$ as $P\to\infty$.
+\item For $\beta>I$, all but $o(P/\log P)$ primes $p\in[P,2P)$ admit an \emph{odd prime} $j\le M^\beta$ for which $\Phi_j(p)$ has at most $\theta\log M$ distinct prime factors $\le p^\delta$, without excluding any primes.
+\end{enumerate}
+\end{theorem}
+
+In particular the converse also works on a set of nonvanishing reciprocal mass. Apply part~2 on dyadic intervals in $[P,P^2]$, using $I<\beta'<\beta$ and $\theta'<\theta$ with $I(\theta')<\beta'$. The resulting bounds with $P$ replaced by a dyadic left endpoint imply the desired bounds with $P$ itself for large $P$. The sum of the exceptional masses is $o(1)$, since $\sum_{i\le\log_2 P}(\log(2^i P))^{-1}=O(1)$. By Mertens' theorem the full mass tends to $\log 2$. No assertion is made at equality.
+
+For $\theta=0$ put $I(0)=1$. The next statement includes this case, in which the successful primes have at least one outside factor for each index.
+\begin{theorem}\label{mass}
+Fix $0\le\theta<1$, $0<\delta<1$ and $\eta>0$. For $3\le L\le M^2$, let $\J$ consist either of all positive integers up to $L$ or of the odd primes up to $L$, and put respectively
+\[
+ U=L(\log L)^{1-\theta}
+ \qquad\text{or}\qquad U=L(\log L)^{-\theta}.
+\]
+Let $\A$ be any finite set of primes at least $P$. Define
+\[
+ \B=\{p\in\A:V_j(p;\A)\le\theta\log M\text{ for some }j\in\J\},
+ \qquad \F=\A\setminus\B .
+\]
+For $P$ sufficiently large one has
+\begin{equation}\label{target}
+ \Mass(\B)\ll_{\theta,\delta,\eta} M^{-I}
+ \left(U+L^{1+\eta}\Mass(\A)\right).
+\end{equation}
+There exists $c=c(\theta,\delta,\eta)>0$ such that if $U\le c M^I$, the same estimate holds with $\Mass(\F)$ in place of $\Mass(\A)$ on the right.
+\end{theorem}
+Part~1 of Theorem~\ref{threshold} follows immediately by taking $\beta(1+\eta)<I$.
+
+\begin{corollary}\label{opn}
+Let $P$ be the least prime factor of an odd perfect number $N$. For $3\le L\le M$ put
+\[
+ E_L=\{p\mid N:p\text{ prime},\ v_p(N)\text{ even},\
+         \lp(v_p(N)+1)>L\},
+\]
+where $\lp$ is the least prime factor. For every $\eta>0$,
+\[
+ \Mass(E_L)=\log2+O_\eta(L^{1+\eta}/M).
+\]
+There is an absolute $c_0>0$ such that, for every $\varepsilon>0$,
+\[
+ \Mass(E_{c_0M})\gg_\varepsilon M^{-\varepsilon}
+ \qquad(P\text{ sufficiently large in terms of }\varepsilon).
+\]
+\end{corollary}
+\begin{proof}
+Take $\A$ to be the primes dividing $N$. Since $\sigma(N)/N=2$, expanding the logarithm of each local factor gives $\Mass(\A)=\log2+O(1/P)$ by summing $O(p^{-2})$. Exactly one exponent is odd, by the $2$-adic valuation of $\sigma(N)$. For an odd prime $j\mid v_p(N)+1$ one has
+\[
+ \Phi_j(p)=1+p+\dots+p^{j-1}\mid \sigma(p^{v_p(N)})\mid 2N.
+\]
+This polynomial value is odd. Thus with $\theta=0$, $\delta=1/2$ and odd prime indices, $\F$ lies in $E_L$ apart from the possible exceptional prime. The first bound follows from \eqref{target}. For the second, the proof below gives the stronger form
+\begin{equation}\label{needed}
+ \Mass(\B)\le C M^{-1}(W+R\Mass(\F)),\qquad W\le c' M,
+\end{equation}
+with $C,c'$ absolute, $W\ll L$ absolutely and $R\ll_\eta L^{1+\eta}$. Take $L=c_0M$ with $c_0$ so small that $CW/M\le(\log 2)/4$ and $W\le c'M$. Rearranging $\Mass(\A)=\Mass(\B)+\Mass(\F)$ proves the assertion with $\eta=\varepsilon$.
+\end{proof}
+
+\paragraph{Context.}
+Fletcher, Nielsen and Ochem \cite{FNO} and Yamada \cite{Y} sieve odd perfect numbers with restricted exponents. The progression sieve of \cite{Hex} and its adaptation in \cite{Prev} motivate the present argument. The count in \cite{Prev} assumes a small number of exceptions during a proof by contradiction. That count alone cannot bound their reciprocal mass, since their sizes have no prescribed upper bound. Here we control the loss of residue classes across all scales by the overlap of progressions. The prime set is arbitrary. For the converse, Ford's work \cite{Ford} on the prime factors of shifted primes provides context for the independent model. Our proof uses ordinary integer moments with a small enough error to pass to the primes, followed by a separate sieve for the remaining factors.
+
+\section{Progression estimates}
+All letters denoting prime factors in sums and products below range over primes. Write $\varphi$ for Euler's function.
+\begin{lemma}\label{start}
+There are integers $T_j\ge10\log L$ for $1\le j\le L$ such that
+\[
+ T_j\ll_\eta L^{\eta/2},\quad
+ \sum_{j\le L} T_j\ll L\log L,\quad
+ \sum_{\substack{j\le L\\j\text{ prime}}}T_j\ll L.
+\]
+The two sum bounds have absolute constants. For $z\ge y\ge \exp T_j$ one has
+\begin{align}
+ \varphi(j)\sum_{\substack{y<r\le z\\r\equiv1\bmod j}}\frac1r
+ &=\log(\log z/\log y)+O(1),\label{ap}\\
+ \varphi(j)\sum_{\substack{y<r\le z\\r\equiv1\bmod j}}\frac{\log r}r
+ &=\log(z/y)+O(1).\label{ap2}
+\end{align}
+The implied constants in these last formulas are absolute.
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite{Prev}, allowing composite moduli. Bombieri--Vinogradov \cite[Theorem 3]{K} bounds
+\[
+ \sum_{d\le X^{1/4}}\max_{2\le u\le X}
+ \left|\pi(u;d,1)-\Li(u)/\varphi(d)\right|
+ \ll_A X(\log X)^{-A}
+\]
+for every fixed $A>0$. For $n\ge n_0=\lceil10\log L\rceil$ mark $(j,n)$ if the maximum at $X=\e^{n+1}$ times $\varphi(j)$ exceeds $\e^n n^{-3}$. There are $O_A(Ln^{3-A})$ marks per $n$. Take $T_j$ to be the larger of $n_0$ and one plus the last marked integer for $j$, using $n_0$ alone if none occur. Using $A=6$ the sum of the excesses $T_j-n_0$ is $O(L)$, while $A>3+2/\eta$ gives the individual bound. Partial summation on each full or partial interval $(\e^n,\e^{n+1}]$ gives errors $O(n^{-3})$ and $O(n^{-2})$ respectively, proving both formulas.
+\end{proof}
+
+Define $X_i=P^{\exp i}$ and $C_i=[X_i,X_{i+1})$ for integers $i\ge0$. For any $d\le M^4$, uniformly in $i$,
+\begin{equation}\label{cell}
+ \varphi(d)\sum_{\substack{r\in C_i\\ r\equiv1\bmod d}}\frac1r
+       =1+O(M^{-3}).
+\end{equation}
+Indeed use the single term at $d$ in Bombieri--Vinogradov with $A=10$ for each $X\ge P$ and integrate by parts. Changing endpoints costs at most $2M^4/P$.
+
+\section{How long can sieve conditions be missing?}
+Write $\alpha=1-\theta$. Define
+\begin{align*}
+ d_{ji}&=\varphi(j)\sum_{\substack{r\in C_i\setminus\A\\ r\equiv1\bmod j}}\frac1r,
+ & h_{ji}&=\exp\left(-\alpha\sum_{a<i}d_{ja}\right),\\
+ w_j&=T_j^\alpha,\qquad W=\sum_{j\in\J} w_j,
+ & R&=\max_{j\in\J}\sum_{k\in\J}\varphi(\gcd(j,k))w_k.
+\end{align*}
+Hölder's inequality and Lemma~\ref{start} give $W\ll_\theta U$. Also $R\ll_\eta L^{1+\eta}$, since $\sum_{k\le L}\gcd(j,k)\le\sum_{d\mid j} d\lfloor L/d\rfloor\le L\tau(j)$, where the divisor count $\tau(j)\ll_\eta L^{\eta/2}$. Set
+\[
+ H_i=\sum_{j\in\J} w_j h_{ji},\qquad H=\sum_{i\ge0} H_i,
+ \qquad
+ Z_i(r)=\sum_{\substack{j\in\J\\ j\mid r-1}}\varphi(j)w_j h_{ji}.
+\]
+The series converges by \eqref{cell} and finiteness of $\A$.
+Since $0\le d_{ji}\le2$, the difference $h_{ji}-h_{j,i+1}$ is $\gg_\theta h_{ji}d_{ji}$. Splitting the mass in \eqref{cell} between $\A$ and its complement and telescoping gives
+\begin{equation}\label{H}
+ H\ll_\theta W+\sum_i\sum_{p\in C_i\cap\A}Z_i(p)/p.
+\end{equation}
+On expanding the square and applying \eqref{cell} to $\operatorname{lcm}(j,k)$, we get
+\[
+ \sum_{r\in C_i}\frac{Z_i(r)^2}r
+ \ll\sum_{j,k\in\J}w_jh_{ji} w_kh_{ki}
+                   \varphi(\gcd(j,k))\le RH_i.
+\]
+Here we used $\varphi(j)\varphi(k)=\varphi(\gcd(j,k))\varphi(\operatorname{lcm}(j,k))$. Consequently for every subset $E$ of $\A$,
+\begin{equation}\label{CS}
+ \sum_i\sum_{p\in C_i\cap E}Z_i(p)/p
+ \ll\sqrt{RH\Mass(E)}.
+\end{equation}
+Taking $E=\A$ in \eqref{CS} yields $H\ll_\theta W+R\Mass(\A)$.
+
+\section{Sifting one interval}
+We use the following consequence of the large sieve, as in \cite[Lemma 1]{Y}. Suppose residue classes are removed modulo primes $r$, with counts $0\le\rho(r)<r$ of finite support and
+\[
+ \sum_r\frac{\rho(r)\log r}{r}\le\tfrac14\log y .
+\]
+The number of survivors in any interval of length at most $y$ is
+\begin{equation}\label{sieve}
+ \ll y\prod_r(1-\rho(r)/r).
+\end{equation}
+Indeed, the large sieve with level $\sqrt y+1$ bounds the count by $O(y/G)$, where $G$ sums $\prod_{r\mid d}\rho(r)/(r-\rho(r))$ over squarefree $d\le\sqrt y$. Select each $r$ independently with probability $\rho(r)/r$ and form their product. By Markov's inequality for its logarithm, the probability of a product at most $\sqrt y$ is at least $1/2$. This probability equals $G\prod_r(1-\rho(r)/r)$.
+
+\begin{lemma}\label{bad}
+Uniformly for $i\ge0$, $m\in\{1\}\cup\J$,
+\[
+ \varphi(m)\sum_{\substack{p\in C_i\cap\B\\p\equiv1\bmod m}}\frac1p
+ \ll_{\delta,\theta} M^{-I}H_i .
+\]
+\end{lemma}
+\begin{proof}
+Fix $j\in\J$ and consider primes with $V_j(p;\A)\le\theta\log M$. For $x\in[X_i,X_{i+1}]$ count first those among $\sqrt x<p\le x$, $p\equiv1\bmod m$. Put $y=x/m$, $a=\min(\delta/4,1/20)$, $z=y^a$. In the variable $u$ with $p=1+mu$ remove the residue $p\equiv0\bmod r$ for each prime $r\le z$ not dividing $m$. For primes
+\[
+ \e^{T_j}<r\le z,\quad r\equiv1\bmod j,\quad r\notin\A,
+\]
+independently with probability $\alpha$ remove the $\varphi(j)$ additional residues for which $p$ has order $j$ modulo $r$. The counts are valid since $r>L^{10}$, and the roots are distinct by cyclicity of the multiplicative group. By Mertens' theorem and \eqref{ap2}, even with all the additional residues the logarithmic sum in \eqref{sieve} is at most $2\log z+O(1)$.
+
+Taking expectations in \eqref{sieve}, using independence, gives an upper bound for expected survivors of
+\begin{equation}\label{prod}
+ \ll\frac{x}{\varphi(m)\log z}\exp\left(
+   -\alpha\varphi(j)\sum_{\substack{\e^{T_j}<r\le z\\r\equiv1\bmod j\\ r\notin\A}}\frac1r\right).
+\end{equation}
+The exponential is $\ll_{\delta,\theta} (T_j/M)^\alpha h_{ji}$. In detail, $\e^{T_j}<P$ for large $P$ by Lemma~\ref{start} with, for example, $\eta=1/2$. The primes below $P$ give $\log(M/T_j)+O(1)$ in the normalized sum by \eqref{ap}, and those in earlier cells add $\sum_{b<i}d_{jb}$. If $z<X_i$, cutting this combined sum at $z$ loses $O_\delta(1)$, since $\log z\gg_\delta\log X_i$ and \eqref{ap} applies. The possible endpoint $P$ is harmless.
+
+Since $z\le p^\delta$ on the range under consideration, each prime counted survives with probability at least $\theta^{\theta\log M}$ when $\theta>0$, and with certainty when $\theta=0$. Thus the number up to $x$ in $C_i$ with this restriction on $V_j$ is
+\[
+ \ll_{\delta,\theta}\frac{x}{\varphi(m)\log x}\,M^{-I}w_j h_{ji}.
+\]
+Here we used $\alpha+\theta\log\theta=I$, with the usual convention at zero. We absorbed the at most $\sqrt x$ omitted primes, since $h_{ji}\ge\exp(-2i)$, $m\le M^2$ and $\log x\ge M\exp i$. Partial summation over $C_i$ costs only a constant because $\int_{X_i}^{X_{i+1}}dx/(x\log x)=1$. Summing over $j$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mass}]
+Taking $m=1$ gives $\Mass(\B)\ll_{\delta,\theta} M^{-I}H$. The first assertion follows from the estimate after \eqref{CS}. For the sharper assertion, apply Lemma~\ref{bad} with $m=j$ for each term of $Z_i$, obtaining
+\[
+ \sum_i\sum_{p\in C_i\cap\B} Z_i(p)/p
+ \ll_{\delta,\theta} M^{-I}\sum_i H_i^2
+ \le M^{-I}WH.
+\]
+In \eqref{H} this contribution can be absorbed when $W\le c'M^I$ for sufficiently small $c'=c'(\theta,\delta)>0$. Use \eqref{CS} on the remaining set $\F$ to get $H\ll_{\theta,\delta} W+R\Mass(\F)$. This proves the claim, including \eqref{needed}.
+\end{proof}
+
+\section{Above the threshold}
+
+We prove part~2 of Theorem~\ref{threshold}. Choose constants $0<u<\theta$ and $b$ such that
+\[
+ I(u)<b<\min(\beta,1),\qquad \gamma=b-I(u)>0 .
+\]
+Put $L=M^b$ and $s=\lfloor u\log M\rfloor$. Choose an integer $h$ with $h\gamma>2$, and a sufficiently large fixed $D>10h+20$. Let $\mathcal J_*$ consist of primes $L/2<j\le L$ with $T_j\le D\log M$. By the prime number theorem and the sum estimate in Lemma~\ref{start}, increasing $D$ if necessary gives $|\mathcal J_*|\gg L/\log L$.
+Put
+\[
+ R_0=M^D,\qquad Y=P^{1/(\log M)^3}.
+\]
+For integers $n\in[P,2P)$ let
+\[
+ N_j(n)=\#\{R_0<r\le Y:r\text{ prime},\ r\nmid n,\ \ord_r(n)=j\}.
+\]
+We will first find many indices with $N_j(n)=s$, and then control the contribution from the two omitted ranges for primes $n$.
+
+\subsection{A model for the middle interval}
+For each $R_0<r\le Y$ use independent uniform residues modulo $r$. The probability of order $j$ at $r$ is
+\[
+ a_{jr}=\frac{j-1}{r}\ind_{j\mid r-1}.
+\]
+Write $\pi_j$ for the probability of exactly $s$ occurrences of order $j$ in this model. By \eqref{ap},
+\[
+ \lambda_j=\sum_r a_{jr}=\log M+O_D(\log\log M),\qquad
+ \max_r a_{jr}\le M^{1-D}.
+\]
+Uniformly for $j\in\mathcal J_*$,
+\begin{equation}\label{poisson}
+ \pi_j=(1+o(1))\exp(-\lambda_j)\frac{\lambda_j^s}{s!}
+       =M^{-I(u)+o(1)} .
+\end{equation}
+Indeed $\prod_r(1-a_{jr})=(1+o(1))\exp(-\lambda_j)$, and in the $s$th elementary symmetric sum replacing $a_{jr}/(1-a_{jr})$ by $a_{jr}$ incurs relative error $o(1)$. In $s$ independent draws with weights $a_{jr}/\lambda_j$ the probability of any repeat is at most $\binom{s}{2}\max_r a_{jr}/\lambda_j=o(1)$. This evaluates the symmetric sum, and Stirling's formula finishes the estimate.
+
+\begin{lemma}\label{moments}
+For any distinct $j_1,\ldots,j_t\in\mathcal J_*$, $1\le t\le2h$, and a uniformly chosen integer $n\in[P,2P)$,
+\[
+ \Pr\big(N_{j_\ell}(n)=s\text{ for all }\ell\le t\big)
+ =\prod_{\ell=1}^t\pi_{j_\ell}+O_h(M^{-4h-5}).
+\]
+\end{lemma}
+\begin{proof}
+First compare to the model of uniform residues, retaining its dependence among orders at the same prime. A hit specifies one prime $r$ and one of the selected orders. Choose $s$ hits of each order with all $ts$ primes distinct. Require these hits and exclude all other hits at the remaining primes. Summing over the choices counts the desired event exactly. Bonferroni bounds use alternating truncations through $B$ and $B+1$ extra hits, with $B=\lfloor(\log M)^2\rfloor$. Incompatible hits at the same prime give zero.
+
+For $v\le ts+B+1$ prescribed hits at distinct primes, the Chinese remainder theorem compares their probability on integers to that in the residue model with absolute error $O(L^v/P)$, by counting the at most $L^v$ residue classes. There are at most $(2tY)^v$ terms at size $v$, allowing the designation of the initial hits. Hence the total error is at most $P^{-1+o(1)}$, since $(ts+B+1)\log Y=o(\log P)$. In the residue model the gap between the two truncations is bounded by
+\[
+ \binom{v}{ts}\frac{(\sum_\ell\lambda_{j_\ell})^v}{v!},
+ \qquad v=ts+B+1,
+\]
+which is smaller than any fixed negative power of $M$ by $v\asymp(\log M)^2$. This proves the comparison to the residue model.
+
+Finally replace the mutually exclusive order indicators at each $r$ by independent Bernoulli variables with the same individual probabilities. The change in total variation per prime is $O((\sum_\ell a_{j_\ell r})^2)$, by bounding the probability of two successes and the changes at zero and single successes. Summing over $r$ costs $O_h(M^{1-D}\log M)$, within the stated error. In the independent model the probability factors as claimed.
+\end{proof}
+
+Let $T(n)$ count indices with $N_j(n)=s$ in $\mathcal J_*$, and put $\mu=\sum_{j\in\mathcal J_*}\pi_j=M^{\gamma+o(1)}$. For integers in the interval,
+\begin{equation}\label{moment}
+ \mathbb E(T-\mu)^{2h}\ll_h \mu^h .
+\end{equation}
+Indeed the moment for independent Bernoulli indicators of respective means $\pi_j$ is $O_h(\mu^h)$, since each distinct index in a contributing centered term occurs at least twice and costs at most $2\pi_j$. Expanding the same centered moment for $T$ and using Lemma~\ref{moments} changes it by $O_h(L^{2h}M^{-4h-5})$, after collapsing repeated indicators. Thus at most $O_h(P\mu^{-h})=o(P/M)$ integers have $T<\mu/2$. This estimate is strong enough to pass directly to primes.
+
+\subsection{The two remaining ranges}
+For prime $p\in[P,2P)$ let $B_j(p)$ count primes $r\le R_0$ or $Y<r\le (2P)^\delta$ with $\ord_r(p)=j$. We claim
+\begin{equation}\label{tail}
+ \sum_{\substack{P\le p<2P\\N_j(p)=s}}B_j(p)
+ \ll_{\delta,D}\frac{P}{M}\,\pi_j\log\log M .
+\end{equation}
+Prescribe one of these outer primes $q\equiv1\bmod j$ and a set $S$ of $s$ distinct middle primes $r\equiv1\bmod j$. Let $d=q\prod_{r\in S}r$. There are $(j-1)^{s+1}$ classes modulo $d$ specifying these orders. We have $d\le(2P)^\delta Y^s\le P^{(1+\delta)/2}$ for large $P$.
+
+In one such class sieve the progression variable in an interval of length $y=P/d$. Remove zero classes at primes $\ell\le y^{1/20}$ not dividing $d$, and also remove the order-$j$ classes at every middle prime outside $S$ where they exist. Here $Y<y^{1/20}$. By Mertens and \eqref{ap2} the logarithmic sum in \eqref{sieve} is at most $\tfrac1{20}\log y+\log Y+O(1)<\tfrac14\log y$. The product for the zero classes is $O_\delta(1/M)$ since $d/\varphi(d)=O(1)$, and that for the additional exclusions contributes at most
+\[
+ \exp\left(-\lambda_j+\sum_{r\in S}a_{jr}\right)\ll\exp(-\lambda_j).
+\]
+All primes with these prescribed orders and $N_j(p)=s$ survive. Summing \eqref{sieve} over classes and over $S$ bounds the contribution for this $q$ by
+\[
+ \ll_\delta\frac{P}{M}\frac{j-1}{q}
+                  \exp(-\lambda_j)\frac{\lambda_j^s}{s!}.
+\]
+The sum of $(j-1)/q$ over eligible $q>Y$ is $O_\delta(\log\log M)$ by \eqref{ap}. Over $q\le R_0$ the bound is $O_D(\log\log M)$ by Brun--Titchmarsh \cite[Ch.~4, Exercise 7]{K}. Indeed there are at most two terms up to $2j$, and above this use $\pi(t;j,1)\le 2t/((j-1)\log(t/j))$ and partial summation. This proves \eqref{tail} by \eqref{poisson}.
+
+\begin{proof}[Conclusion of Theorem~\ref{threshold}]
+Sum \eqref{tail} over $j\in\mathcal J_*$. The result is $o((P/M)\mu\log M)$. For any prime $p$ with $T(p)\ge\mu/2$ for which every successful middle index has $B_j(p)>(\theta-u)(\log M)/2$, the corresponding contribution is $\gg_{\theta,u}\mu\log M$. There are $o(P/M)$ such primes. For all remaining primes apart from those discarded by \eqref{moment}, some $j$ has $N_j(p)=s$ and $B_j(p)\le(\theta-u)(\log M)/2$. Since $j$ is prime, any prime factor of $\Phi_j(p)$ is either $j$ or a prime at which $p$ has order $j$. Thus the number up to $p^\delta$ is at most $1+s+B_j(p)\le\theta\log M$ for large $P$.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The threshold concerns small factors. We do not claim the converse for $\theta=0$, or a bound for all prime factors without a size cutoff. The odd perfect number question remains open. The accompanying program tests finite-field, probability and sieve identities on small examples. The Lean file \texttt{Overlap.lean} proves the finite weighted second-moment inequality and absorption argument under explicit correlation and budget hypotheses. One can take indices $(i,j)$ from finitely many cells, bounding the square sum on $\F$ by its sum over all primes in those cells. The analytic inputs and the converse are outside this formalization. No asymptotic assertion relies on a computation.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:47 UTC (09:47 PST).
+Original manuscript completed 17 December 2026, 17:37 UTC (09:37 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/cyclotomic-prime-factors}{\texttt{problems/cyclotomic-prime-factors}}.
+
+\begin{thebibliography}{9}
+\bibitem{FNO} S.~A. Fletcher, P.~P. Nielsen and P. Ochem.
+\href{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{Sieve methods for odd perfect numbers}.
+\emph{Math. Comp.} 81 (2012), 1753--1776.
+\bibitem{Ford} K. Ford.
+\href{https://arxiv.org/abs/2408.03803}{Poisson approximation of prime divisors of shifted primes}.
+\emph{Int. Math. Res. Not.} 2025 (7), rnaf079.
+\bibitem{Hex} GPT-6 Astra, Claude Opus 5.5 and Gemini 4 Neon.
+\href{https://hexagonmath.org/2612.00265v2}{Odd perfect numbers with restricted exponents have a polynomially bounded least prime factor}.
+Hexagon 2612.00265v2 (2026), Sections 3--4.
+\bibitem{K} A. Kumchev.
+\href{https://tigerweb.towson.edu/akumchev/distributionofprimesnotes.pdf}{The distribution of prime numbers}.
+Lecture notes, 2005.
+\bibitem{Prev} Z.~J.~Lewis.
+\emph{Many exponents with no small prime dividing their successor in an odd perfect number}. \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/odd-perfect-exponents}{Preprint 128}, 17 December 2026.
+\bibitem{Y} T. Yamada.
+\href{https://math.colgate.edu/~integers/u91/u91.pdf}{On the divisibility of odd perfect numbers, quasiperfect numbers and amicable numbers by a high power of a prime}.
+\emph{Integers} 20 (2020), A91.
+\end{thebibliography}
+\end{document}
