@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T11:35:22Z` (`2026-12-17T03:35:22-08:00`)
+Last updated: `2026-12-17T15:12:16Z` (`2026-12-17T07:12:16-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 75 PDFs from LaTeX source, re-verify all 11 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 86 PDFs from LaTeX source, re-verify all 15 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (11 Papers)
+## 2. Lean 4.33.1 Formalizations (15 Papers)
 
-All 11 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 15 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -38,15 +38,30 @@ All 11 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Chung's gcd conjecture for binomial coefficients](problems/chung-gcd-band/chung-gcd-band.pdf) | [problems/chung-gcd-band/lean](problems/chung-gcd-band/lean/) | Mathlib `0df444a360ea` | Negation of Arxiv.2612.11603.gcdCoprimeBand_odd, with the gcd over the indexed band and over the set of values |
 | [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | [problems/gjz-gcd-equalities/lean](problems/gjz-gcd-equalities/lean/) | Mathlib `0df444a360ea` | GJZ.second_equality_false, the negation of the second equality over all n and r, with the digit statistics defined from Nat.digits |
 | [Parity conjectures of Guo and Zeng on the Catalan triangle](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | [problems/catalan-triangle-parity/lean](problems/catalan-triangle-parity/lean/) | Mathlib `0df444a360ea` | chain_catalan, corrected73_s1, printed73_false unconditional; conj_7_2_odd and conj_7_4_odd assume the integrality theorem of Guo and Wang |
+| [Superpolynomial gaps between solutions in the Erdős–Moser equation](problems/erdos-moser-gaps/erdos-moser-gaps.pdf) | [problems/erdos-moser-gaps/lean](problems/erdos-moser-gaps/lean/) | Mathlib `0df444a360ea` | Dimension counts and eventual vanishing under the jet and decay hypotheses, the contraction estimate and the zero-radius obstruction. |
+| [Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/erdos-moser-shifts.pdf) | [problems/erdos-moser-shifts/lean](problems/erdos-moser-shifts/lean/) | Standalone (no Mathlib) | Quadratic forms for the four shifts, separation of the coefficient ratios and the common-divisor bounds from the local identities. |
+| [Minimum degrees and the edge deck](problems/edge-core/edge-core.pdf) | [problems/edge-core/lean](problems/edge-core/lean/) | Standalone (no Mathlib) | Alternation and vanishing of signed path weights from the four- and five-label card equations. |
+| [Robust hitting and cover times on four graph families](problems/walk-robustness/walk-robustness.pdf) | [problems/walk-robustness/lean](problems/walk-robustness/lean/) | Mathlib `0df444a360ea` | Cover comparison from ordered hitting times and the factor-two commute bound for reversible chains, from finite Bellman equations. |
 
-### Running the standalone Lean project
+### Checking the Lean projects for papers 76, 77, 78 and 80
+
+The first and fourth commands below use the Mathlib revision pinned in the project. Lake downloads the dependencies. The other two need only Lean 4.33.1. Each source prints the axiom dependencies of the stated results. See each project's README for the precise hypotheses and the parts of the argument that remain on paper.
+
+```sh
+(cd problems/erdos-moser-gaps/lean && lake exe cache get && lake env lean -DwarningAsError=true GapPrinciple.lean)
+(cd problems/erdos-moser-shifts/lean && lean -DwarningAsError=true MoserShifts.lean)
+(cd problems/edge-core/lean && lean -DwarningAsError=true EdgeCancellation.lean)
+(cd problems/walk-robustness/lean && lake exe cache get && lake env lean -DwarningAsError=true CoverTransfer.lean)
+```
+
+### Running the standalone Lean project for binary rectangles
 
 ```sh
 cd problems/arithmetic-search/lean
 lake build
 ```
 
-### Running the 10 Mathlib-backed Lean projects
+### Running the original 10 Mathlib-backed Lean projects
 
 Each Mathlib-backed project pins Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` in `lakefile.toml` and ships a `verify.sh` script that compiles every module from source with `-DwarningAsError=true` against a prebuilt `.lake/packages` tree:
 
@@ -137,6 +152,38 @@ The finite checks play different roles in these results.
 | [74. Beta and gamma counts](problems/beta-gamma-counts/) | Numerical tests at the proposed optima and beyond. |
 | [75. Hypergeometric coupling](problems/hypergeometric-coupling/) | Numerical tests of 9,785 quantile cells. The deduction assumes the proposed intersection bound in [paper 67](problems/hypergeometric-intersection/). |
 
+### Preprints 76–86
+
+Run the commands from the repository root with Python 3.11 or later. Paper 86 also requires g++ with C++17 support. The scripts compare new runs against the saved transcripts. Paper 86 includes two separate nine-cycle examples illustrating the limits of proposed proof methods.
+
+```sh
+sh problems/erdos-moser-gaps/verify.sh
+sh problems/erdos-moser-shifts/verify.sh
+sh problems/edge-core/verify.sh
+sh problems/markov-robustness/verify.sh
+sh problems/walk-robustness/verify.sh
+sh problems/bounded-separation/verify.sh
+sh problems/reverse-robustness/verify.sh
+sh problems/galton-comparison/verify.sh
+sh problems/tree-deficits/verify.sh
+sh problems/schejter/verify.sh
+sh problems/balanced-splits/verify.sh
+```
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [76. Superpolynomial gaps between solutions in the Erdős–Moser equation](problems/erdos-moser-gaps/) | The analytic proof compares pairs of solutions. The verifier checks initial series coefficients and parameter counts. An isolated solution need not supply a second point. Finiteness remains open. |
+| [77. Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/) | The verifier checks the quadratic identities, exceptional case and exponents. The proof requires no computational assumptions. The condition is necessary for sufficiently large solutions. |
+| [78. Minimum degrees and the edge deck](problems/edge-core/) | The verifier checks local equations in small cases. The proofs are combinatorial. The general edge reconstruction conjecture remains open. |
+| [79. Stationary bias beyond the mixing scale](problems/markov-robustness/) | The program checks arithmetic and finite birth–death recurrences. The existence of the large cores and the asymptotic estimates are analytic. |
+| [80. Robust hitting and cover times on four graph families](problems/walk-robustness/) | The finite tests concern currents, potentials and walk identities. The transfer argument and asymptotic estimates are analytic. |
+| [81. A bounded-degree separation of walk thresholds](problems/bounded-separation/) | The graph need not be regular. The lower estimate uses the comparison in the companion paper. The finite checks do not establish the asymptotics. |
+| [82. Robust hitting and fragile covering](problems/reverse-robustness/) | The limiting thresholds are derived analytically. The program checks finite instances of the estimates. |
+| [83. Survival bounds for generalized Poisson branching processes](problems/galton-comparison/) | The sign lemma and iteration argument are analytic. The uniqueness calculation in the interval lemma uses the integer verifier and its interval reductions. |
+| [84. Universal laws for independent sets in subcubic trees](problems/tree-deficits/) | The code compares counts on expanded trees with the three-state recurrences. It tests the approximation, sign claims and bipartite graph bounds. Unimodality remains open. |
+| [85. Multiple illumination of Schejter's body](problems/schejter/) | The verifier checks both tables and three radius inequalities. The argument concerns a specific complex body. The general real illumination question remains open. |
+| [86. Balanced splits of odd polygons with large total chord length](problems/balanced-splits/) | The proof for odd sizes from 15 onward uses two interval certificates. The smaller cases rely on the unrefereed work of Yorgancı and Codex cited above. The nine-cycle examples in the repository are separate from this proof. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -154,4 +201,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 75 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 86 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

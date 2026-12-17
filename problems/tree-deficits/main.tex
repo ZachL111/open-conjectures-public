@@ -1,0 +1,506 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Universal laws for independent sets in subcubic trees},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Independent sets in subcubic trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Universal laws for independent sets\\[.15em] in subcubic trees\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\begin{abstract}
+Choose an independent set of a tree with probability proportional to a
+common activity raised to its size. We show that the difference between
+the maximum size and the sampled size can approximate any probability
+law on the nonnegative integers, even in trees of maximum degree three
+with a perfect matching. For laws on $\{0,\ldots,k\}$, the worst-case
+order needed for total variation error $\epsilon$ is
+$\Theta(k\log(k/\epsilon))$. An equivalent polynomial construction
+prescribes the last coefficients up to geometric rescaling. In particular,
+one may prescribe either strict log-concavity or its strict reverse at
+each of the last $k$ internal indices, with arbitrarily large ratios.
+A block of $r$ consecutive failures by a factor $H\ge2$ requires
+$\Theta(r^3\log H)$ vertices in trees, against $\Theta(r^2\log H)$
+in general graphs. This answers a question of Knowledge Sense.
+\end{abstract}
+
+\section{Statements and context}
+
+Let $a_s$ count the independent sets of size $s$ in a finite tree $T$
+and let $\alpha$ be its independence number. Write
+\[
+ I_T(x)=\sum_{s=0}^{\alpha}a_s x^s,\qquad
+ C_T(z)=z^\alpha I_T(1/z)=\sum_{j=0}^{\alpha} a_{\alpha-j}z^j.
+\]
+With the hard-core law at activity $\lambda>0$, a set $S$ has
+probability $\lambda^{|S|}/I_T(\lambda)$ if independent and zero
+otherwise. The \emph{deficit} $J=\alpha-|S|$ has probability
+generating function $C_T(z/\lambda)/C_T(1/\lambda)$.
+
+\begin{theorem}\label{tv}
+For $k\ge2$ and $0<\epsilon\le1/8$, let $N(k,\epsilon)$ be the least
+integer such that every law on $\{0,\ldots,k\}$ can be approximated
+within total variation distance $\epsilon$ by the deficit on a tree
+with at most $N(k,\epsilon)$ vertices, maximum degree at most three and
+a perfect matching, for some common activity. Then
+\[
+ N(k,\epsilon)=\Theta\big(k\log(k/\epsilon)\big)
+\]
+with absolute constants. The upper bound holds with the same activity
+for all target laws at a given $k,\epsilon$.
+\end{theorem}
+
+Taking finite truncations shows that every probability law on the
+nonnegative integers is a total variation limit. Activities here grow
+with the precision. Throughout, logarithms are to base two and total
+variation is half the $\ell^1$ distance.
+
+\begin{theorem}\label{poly}
+The locally uniform limits on $\mathbb C$ of
+$C_T(z/\lambda)/C_T(0)$, for trees as in Theorem~\ref{tv} and
+$\lambda\to\infty$, are exactly the entire functions with nonnegative
+Taylor coefficients and constant term one.
+\end{theorem}
+
+\newpage
+\begin{corollary}\label{curv}
+For any integer $r\ge1$ the vectors
+\[
+ \left(\frac{a_{\alpha-j-1}a_{\alpha-j+1}}{a_{\alpha-j}^2}\right)_{j=1}^r
+\]
+from these trees with $\alpha>r$ are dense in $(0,\infty)^r$.
+Given a real $H\ge1$, one may prescribe independently at each offset
+$j$ either a ratio above $H$ or a ratio below $1/H$ on the same tree,
+using $O(r^3\log(2H))$ vertices.
+For $H\ge2$ this bound is sharp in the worst case. Any tree with
+$r$ consecutive ratios above $H$ anywhere in the sequence has
+$\Omega(r^3\log H)$ vertices.
+\end{corollary}
+
+\begin{theorem}\label{graphs}
+For $H\ge2$, the least order of a graph with all $r$ terminal
+ratios above $H$ is $\Theta(r^2\log H)$. The upper bound allows
+any mixture as in Corollary~\ref{curv}, using bipartite graphs
+with a perfect matching.
+\end{theorem}
+
+The GitHub manuscript of Knowledge Sense \cite[Section 9.1]{KS}
+asks whether $O(r^3\log(H+1))$ vertices suffice for strong terminal
+failures in subcubic trees, and leaves open the optimal exponents
+for graphs and subcubic trees. It gives an $O(r^5+r^4\log(H+1))$
+construction and a general $\Omega(r^2\log H)$ lower bound for $H\ge2$.
+Corollary~\ref{curv} and Theorem~\ref{graphs} answer these questions.
+
+Galvin \cite{G} obtained individual failures at arbitrary offsets.
+Fan \cite[Theorems 1.2 and 1.3]{F} established individual failures
+and simultaneous odd offsets with a perfect matching. His closing
+discussion leaves arbitrary prescribed sets untreated. Consecutive
+failures without a prescribed factor have several solutions, e.g.\
+\cite{O}. Our construction prescribes both signs and imposes no
+restriction outside the terminal window. It gives no failure of unimodality.
+
+\section{Encoding independent sets}
+
+Start with an oriented tree. Replace each vertex $v$ by a matching
+edge $v^+v^-$, and each arrow $v\to w$ by the edge $v^+w^-$.
+The result is connected with one fewer edge than vertices, hence a
+tree. The matching is perfect. Both indegree and outdegree in our
+oriented trees are at most two, so the resulting trees are subcubic.
+If there are $m$ pairs, then $\alpha=m$, by the matching bound and the
+independent set of all plus endpoints.
+
+Use the three states $+,-,0$ of a pair according to which endpoint
+was chosen, with $0$ meaning neither. Only the transition $+\to-$
+is forbidden along an arrow. Give state $0$ weight $t$ and both others
+weight one. The sum of products of weights over compatible states is
+$C_T(t)$. This is the matching construction used by Fan
+\cite[Sections 2 and 6]{F}.
+
+\subsection*{A tree with a prescribed integer count}
+
+In an outward rooted tree with at most two children per vertex let
+$F(t)$ denote its weight sum, and $G(t)$ the sum with root minus
+forbidden. For the empty tree put $F=G=1$. Otherwise $G(0)=1$ since
+root plus forces every vertex plus, so $F(0)=1+\prod_i F_i(0)$ with
+the product over the branches.
+
+Realize $F(0)=M$ on at most $3\log M$ vertices as follows.
+Use the empty tree for one and a single vertex for two. For odd
+$M\ge3$ give the root branches of counts $2$ and $(M-1)/2$, omitting
+empty branches. For even $M\ge4$ give it one branch of count $M-1$.
+In at most three new vertices the remaining count drops by half or
+more, proving the bound. Write $F_M,G_M$ for these polynomials.
+
+An arrow from an external vertex to the root contributes $G_M$ when
+the external state is plus and $F_M$ otherwise. With all arrows
+reversed, including the external one, exchange the names of plus and
+minus. The restricted polynomial then applies to external state minus.
+
+\begin{lemma}\label{error}
+If the rooted tree has $n$ vertices, then for real $t\ge0$,
+\[
+ 0\le G_M(t)-1\le F_M(t)-M\le M\big(\exp(n^2 t)-1\big).
+\]
+\end{lemma}
+\begin{proof}
+Deleting one vertex $v$ increases the number of fully occupied
+assignments by a factor at most $n$. To see this, write $P$ for the
+product of the counts below the children of $v$, with an empty product
+equal to one. As a function of the count $x$ of the subtree at $v$, the
+full count is $A+Bx$. Each step to an ancestor composes with
+$x\mapsto 1+bx$, with $b\ge1$ the product of the other branch counts.
+Starting with $A=0,B=1$, each step increases $A/B$ by at most one.
+Hence $A/B\le n-1$. Before deletion the count is $A+B(1+P)$, and
+afterwards it is $(A+B)P$, proving the factor bound. The same reasoning
+works within any component after previous deletions. The coefficient of
+$t^j$ is the sum over the $\binom nj$ choices of vacant vertices of the
+full counts after deleting them, so $F_M(t)\le M(1+nt)^n$. Finally all
+positive-degree coefficients of $G_M$ are bounded by those of $F_M$.
+\end{proof}
+
+\section{A chain prescribing the coefficients}
+
+Fix $c_0=1$ and any $c_1,\ldots,c_k>0$. Put $b_i=c_i/c_{i-1}$,
+$R=(\max c_i)/(\min c_i)$ including index zero, and let $Q\ge R$
+be a large integer. Set
+\[
+                 A=Q^2,\qquad B_i=\lceil Qb_i\rceil,\qquad
+                 t=z/Q^3.
+\]
+Our oriented tree has a path $y_1\to\cdots\to y_k$ and arrows
+$x_i\to y_i$. At each $x_i$ attach two incoming trees of count $A$
+and one outgoing tree of count $A$, as described above. At $y_i$
+attach one outgoing tree of count $B_i$. These are separate trees for
+each occurrence. The indegrees and outdegrees are at most two,
+including at attachment roots. Since $B_i\le Q^2$, the order of the
+resulting matched tree is at most
+\begin{equation}\label{size}
+                     2k(2+4N),\qquad N=6\log Q .
+\end{equation}
+
+Normalize the three weights at $x_i$ by dividing by $A^2$:
+\[
+ U_+=F_A^2G_A/A^2,\qquad U_-=G_A^2F_A/A^2,\qquad
+ U_0=tF_A^3/A^2,\qquad U=U_++U_-+U_0 .
+\]
+Arguments $t$ are suppressed. The weights for the three states of
+$y_i$, including $x_i$ and the attachments, become
+\[
+ W_i^+=G_{B_i}U,\qquad W_i^-=F_{B_i}(U_-+U_0),\qquad
+ W_i^0=tF_{B_i}U .
+\]
+The sum over compatible strings of the products of these weights is
+\[
+                    P_Q(z)=A^{-2k} C_T(z/Q^3).
+\]
+For fixed $k,c_i$, the weights converge locally uniformly as
+$Q\to\infty$ to $1,b_i z,0$, respectively. Indeed, on $|z|\le D$
+Lemma~\ref{error} and nonnegative coefficients give
+$F_M(t)=M+O_D(N^2/Q)$ and $G_M(t)=1+O_D(N^2/Q)$ for all the trees
+used. Thus $U_+\to1$, $U_-=O(Q^{-2})$ and $Q U_0\to z$.
+
+Without zeros, a compatible string on the path is a prefix of minuses
+followed by pluses. The contribution of a prefix of length $j$ tends
+to $b_1\cdots b_j z^j=c_j z^j$. It follows that
+\begin{equation}\label{limit}
+                  P_Q(z)\longrightarrow\sum_{j=0}^k c_j z^j
+\end{equation}
+locally uniformly, and $P_Q(0)\to1$. This proves the approximation
+asserted in Theorem~\ref{poly} for polynomials with positive coefficients.
+Any entire function in the statement is obtained by truncating its Taylor
+series on growing closed disks, perturbing zero coefficients above
+degree zero by sufficiently small positive amounts, then using
+\eqref{limit} on each disk. The reverse inclusion follows by convergence
+of coefficients under locally uniform convergence. This proves
+Theorem~\ref{poly}.
+
+\section{Sharp order of the required tree size}
+
+\begin{proof}[Proof of Theorem~\ref{tv}]
+Given the target law, mix in weight $\epsilon/2$ of the uniform law on
+$\{0,\ldots,k\}$. Denote the resulting probabilities by $p_i$ and set
+$c_i=p_i/p_0$, $S=\sum c_i=1/p_0$. Choose
+\[
+ D=2(k+1)/\epsilon\ge48,\qquad Q=\lceil D^6\rceil,\qquad
+ \lambda=Q^3,\qquad \eta=2N^2/Q.
+\]
+In particular $R\le D$ and $N\le42\log D$. We bound $P_Q$ at $z=1$.
+Since $N^2/Q^3\le1$, Lemma~\ref{error} implies
+$F_M\le M(1+\eta)$ and $G_M\le1+\eta$ there. With
+$B_i\le Q b_i(1+R/Q)$, substitution gives
+\begin{equation}\label{bound}
+ W_i^+\le e^\rho,\qquad W_i^-\le b_i e^\rho,\qquad
+ W_i^0\le(R/Q^2)e^\rho,\qquad \rho=4\eta+3R/Q .
+\end{equation}
+Indeed $U_+,U_-,U_0$ are bounded by $(1+\eta)^3$ times
+$1,Q^{-2},Q^{-1}$, respectively, and $1+s\le e^s$.
+
+For fixed positions of $d$ zeros the path splits into $d+1$ segments,
+possibly empty. In the first segment the products of $b_i$ along all
+possible minus prefixes sum to at most $S$. In any later segment the
+product for a single prefix is a ratio of two $c_i$, at most $R$.
+Summing over prefixes costs at most $(k+1)R$ per later segment.
+Using \eqref{bound} and then summing over the sets of zero positions,
+\[
+ P_Q(1)\le S e^{k\rho}\left(1+\frac{(k+1)R^2}{Q^2}\right)^k
+             \le S e^{\epsilon/2}.
+\]
+For the last inequality, since $\log D\le D$,
+\[
+ \rho+\frac{(k+1)R^2}{Q^2}
+ \le \frac{14112}{D^4}+\frac3{D^5}+\frac1{D^9}
+ \le \frac1D,\qquad k/D\le\epsilon/2 .
+\]
+Coefficientwise, $W_i^+\ge1$ and $W_i^-\ge b_i z$, the latter by
+taking the term at $x_i$ with that pair empty and all attachments full.
+Hence $P_Q$ dominates $\sum c_i z^i$ coefficientwise. After normalization
+its coefficient law is a mixture containing the smoothed law with
+weight at least $S/P_Q(1)\ge e^{-\epsilon/2}$. This costs at most
+$\epsilon/2$ in total variation. Smoothing costs at most $\epsilon/2$
+more. Equation~\eqref{size} gives the asserted upper bound.
+
+\newpage
+For the lower bound put equal mass at zero and $k$. In any approximating
+tree on $2m$ vertices the deficit law $\pi$ has
+$\pi_0,\pi_k\ge3/8$ and $\pi_1\le\epsilon$. In particular $m\ge k$.
+Every maximum independent set gives $m$ sets of size $m-1$ by removing
+one vertex. Each has at most two extensions, at the unique empty pair.
+Thus
+\[
+ \epsilon\ge\pi_1\ge\frac{m\pi_0}{2\lambda},
+ \qquad
+ 3^m\ge a_{m-k}=a_m\lambda^k\pi_k/\pi_0
+       \ge \frac38\left(\frac{3k}{16\epsilon}\right)^k .
+\]
+Taking logarithms and using $m\ge k$ gives
+$m=\Omega(k\log(k/\epsilon))$, as claimed.
+\end{proof}
+
+\section{Prescribing terminal inequalities}
+
+\begin{proof}[Density and upper bound in Corollary~\ref{curv}]
+Deficit probabilities have exactly the same adjacent ratios as the
+reversed counts, since both normalization and geometric rescaling
+cancel. Given desired ratios $h_1,\ldots,h_r>0$, take $c_0=c_1=1$
+and $c_{j+1}=h_j c_j^2/c_{j-1}$. Approximate the law proportional to
+these $c_i$ by Theorem~\ref{tv} with $k=r+1$. Continuity proves density.
+
+For quantitative control take $h_j=4H$ or $1/(4H)$ as specified.
+Then $|\log c_i|\le\binom i2\log(4H)$ by summing second differences.
+For the normalized target $p$ choose $\epsilon=\min_i p_i/4$.
+This is at most $1/8$, and $\log(1/\epsilon)=O(r^2\log(2H))$.
+Each probability is approximated within one quarter of its value, so
+each ratio changes by a factor at most $(5/3)^2<4$ in either direction.
+The order bound follows from Theorem~\ref{tv}.
+\end{proof}
+
+\subsection*{A lower bound for a block anywhere in a tree}
+
+\begin{lemma}\label{swap}
+Let $c_j=a_{s-j}$ for $0\le j\le k$, where $24\le k\le s\le\alpha$
+in any tree on $n$ vertices. Put $L=\lfloor k/3\rfloor$. Then
+\[
+ c_0 c_k\le 8nk\max c_{i+a}c_{k-i+b},
+\]
+where the maximum is over $L-1\le i\le 2L-3$ and $a,b\in\{0,1\}$.
+\end{lemma}
+
+\begin{proof}
+Root the tree and order each vertex's children once and for all.
+For independent sets $A,B$ of sizes $s,s-k$, respectively, give each
+vertex signed weight $\one_A-\one_B$. The total is $k$. Choose a deepest
+vertex $v$ whose rooted subtree has weight at least $L$, breaking ties
+by a fixed ordering. Each child subtree has weight at most $L-1$ and
+their sum is at least $L-1$. Take the shortest prefix of child subtrees
+whose union $X$ has weight $i\ge L-1$. The weight before the last
+addition was at most $L-2$, so $i\le 2L-3$ even with signed weights.
+
+Swap $A$ and $B$ on $X$ and erase $v$ from both. The results are
+independent since only $v$ can join $X$ to its complement. Their sizes
+are $s-i-a$ and $s-k+i-b$, where $a=\one_A(v)$ and $b=\one_B(v)$.
+Record $v$, the prefix length, $i,a,b$. These data and the new
+sets recover the original pair. There are fewer than $2n$ choices
+of a vertex and a prefix, counting the empty prefix at each vertex,
+and at most $4k$ choices of the remaining data. For each record the
+number of outputs is at most $c_{i+a}c_{k-i+b}$.
+\end{proof}
+
+\newpage
+\begin{proof}[Lower bound in Corollary~\ref{curv}]
+Take $k=r+1$ and choose $s$ so that $c_{j-1}c_{j+1}>H c_j^2$ for
+$1\le j<k$. Put $w=\log H\ge1$, $f_j=\log c_j$ and
+$\Delta_j=f_j-f_{j-1}$. Then $\Delta_{j+1}-\Delta_j>w$, hence
+\[
+ f_0+f_k-f_i-f_{k-i}
+ =\sum_{j=1}^i(\Delta_{k-i+j}-\Delta_j)\ge i(k-i)w .
+\]
+For $k\ge24$ use Lemma~\ref{swap} with a maximizing triple $i,a,b$.
+Both $i,k-i$ are at least $k/4$, and both $i+1,k-i+1$ are at most
+$\ell=k-L+2$. Thus
+\[
+ k^2 w/16\le\log(8nk)+2\max(0,\Delta_\ell).
+\]
+If $n<k^3w$, the logarithmic term is $o(k^2w)$ as $k\to\infty$,
+uniformly for $w\ge1$. Thus $\Delta_\ell=\Omega(k^2w)$ for large
+$k$. Since $k-\ell=L-2\ge k/6$ and $1\le c_j\le2^n$,
+\[
+ n\ge f_k\ge f_\ell+(k-\ell)\Delta_\ell=\Omega(k^3w).
+\]
+For bounded $k$ use $H<c_0c_2/c_1^2\le4^n$. This proves the bound
+for all trees, with no matching or degree assumption.
+\end{proof}
+
+\section{The graph bound}
+
+\begin{proof}[Proof of Theorem~\ref{graphs}]
+For the lower bound from \cite{KS}, use the same second-difference
+estimate with $i=\lfloor k/2\rfloor$. As $0\le f_j\le n$, this gives
+$2n\ge\lfloor k^2/4\rfloor\log H$ even without a terminal restriction.
+
+For the upper bound put $k=r+1$ and $h=\lceil4H\rceil$. Set
+$b_1=h^r$ and $b_{i+1}=h^{\pm1}b_i$ with the prescribed signs.
+Thus $1\le b_i\le\beta=h^{2r}$, and $c_j=\prod_{i=1}^j b_i$
+is nondecreasing. Choose $Q=\beta^{16}$. Use the same construction
+as in Section 3 but include the arrow $y_i\to y_j$ for \emph{every}
+$i<j$. The expanded graph is bipartite with a perfect matching, so
+its independence number is still the number of pairs. Its order is
+$O(k\log Q)=O(r^2\log H)$. Every compatible string on the $y_i$,
+after deleting its zeros, has all minus signs before all plus signs.
+
+Use the normalized polynomial $P_Q$ as before. At each minus sign
+split $W_i^-$ into $F_{B_i}U_0$ and $F_{B_i}U_-$. Call the first
+choice selected. At $z=1$, use $\eta=2N^2/Q$ and
+$\rho=4\eta+3\beta/Q$. Since $B_i=Qb_i$ exactly, the calculation
+of \eqref{bound} gives these upper bounds, each multiplied by $e^\rho$:
+\[
+ \begin{array}{c|cccc}
+    & + & 0 & \text{selected minus} & \text{other minus}\\ \hline
+   &1 & \beta/Q^2 & b_i & b_i/Q
+ \end{array}
+\]
+The bound uses only $b_i\le\beta$, without requiring $Q\ge c_k$.
+For a string with $l$ selected minuses, $d$ other minuses and $q$
+zeros, the contribution starts at degree at least $l$. Its product
+of $b_i$ factors is at most $c_{l+d+q}\le c_l\beta^{d+q}$ since
+every minus occurs within the first $l+d+q$ positions.
+
+Define $D(P)=\sum_{j\ge0}[z^j]P/c_{\min(j,k)}$. For a summand
+starting at degree $l$ with nonnegative coefficients, $D$ is at most
+its value at one divided by $c_l$. Once the $d$ other minuses and
+$q$ zeros are located there is at most one choice for each $l$.
+Thus
+\[
+ D(P_Q)\le(k+1)e^{k\rho}
+     (1+\beta/Q+\beta^2/Q^2)^k < k+2 .
+\]
+Indeed $N=96\log\beta$, $\beta\ge16$ and $k\le\beta$ give
+$\rho+\beta/Q+\beta^2/Q^2\le\beta^{-4}$, and
+$e^{k/\beta^4}\le1+2k/\beta^4$. The coefficientwise lower bound
+$P_Q\ge\sum_{j=0}^k c_j z^j$ still holds by using the first $j$
+positions as selected minuses. The lower polynomial contributes
+$k+1$ to $D$, so $c_j\le[z^j]P_Q<2c_j$ for all $j\le k$.
+Adjacent ratios change by factors strictly between $1/4$ and $4$,
+as needed.
+\end{proof}
+
+\section*{An example}
+
+Take $k=4$, $(c_0,\ldots,c_4)=(1,1,8,8,64)$ and $Q=64$ in
+Section 3. This gives $A=4096$ and $(B_1,B_2,B_3,B_4)=(64,512,64,512)$.
+The resulting tree has $680$ vertices and independence number $340$.
+Write $R_j=a_{339-j}a_{341-j}/a_{340-j}^2$. Integer counting gives
+\[
+ 3.81<R_1<3.82,\qquad 0.26<R_2<0.27,\qquad 3.27<R_3<3.28 .
+\]
+Thus the last three tests fail, hold and fail, respectively, all by
+a factor greater than two. The small choice of $Q$ works by direct
+calculation. The general bounds are sufficient for arbitrary targets.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The code compares counts on expanded trees with the three-state recurrences. It tests the approximation, sign claims and bipartite graph bounds. Unimodality remains open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:19 UTC (04:19 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/tree-deficits}{\texttt{problems/tree-deficits}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{F}
+H. Fan. \href{https://arxiv.org/abs/2610.18340}{Prescribed and simultaneous
+failures of log-concavity in trees with perfect matchings}.
+arXiv:2610.18340 (2026), especially Sections 6--7 and the closing discussion on pp.~17--18.
+\bibitem{G}
+D. Galvin. \href{https://arxiv.org/abs/2502.10654}{Trees with non log-concave
+independent set sequences}. arXiv:2502.10654v2 (2026).
+\bibitem{KS}
+Knowledge Sense. \href{https://github.com/KnowledgeSense/math/tree/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Strong-Terminal-Failures-of-Log-Concavity-in-Independence-Polynomials-of-Subcubic-Trees-October-12-2026}{Strong terminal failures of log-concavity in independence polynomials
+of subcubic trees}. GitHub manuscript dated 12 October 2026, Section 9.1.
+\bibitem{O}
+The Omega Institute. \href{https://www.trureturing.org/research/bautista-ramos-guillen-galvan-gomez-salgado-2026-consecutive-violations/}{Arbitrarily long blocks of log-concavity violations in trees}.
+Public proof record, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

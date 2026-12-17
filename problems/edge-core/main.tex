@@ -1,0 +1,495 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.1in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Minimum degrees and the edge deck},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.975}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Minimum degrees and the edge deck}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Minimum degrees and the edge deck\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\begin{abstract}
+Delete the isolates of a finite simple graph, then delete all
+vertices of minimum degree $d$ in one step. We show that in a
+counterexample to Harary's edge reconstruction conjecture the graph
+left by this operation has an irregular component. At least one
+deleted vertex of degree $d$ must have had a neighbor whose remaining
+degree exceeds $d$. We also obtain restrictions on which remaining
+degrees can occur near the deleted vertices. These are partial results.
+The argument uses a local cancellation from recent work on GitHub and
+a sequence of edge replacements along paths.
+
+\end{abstract}
+\section{The restrictions}
+
+An edge card deletes one edge and retains every vertex. The deck is
+the multiset of card isomorphism classes. Harary's conjecture states
+that this deck determines every finite simple graph with at least
+four edges up to isomorphism. Consider a hypothetical pair of
+nonisomorphic graphs with the same edge deck and at least four edges.
+Remove the original isolates. In either remaining graph $G$, put
+\[
+ d=\delta(G),\quad L=\{x:d_G(x)=d\},\quad K=G-L,
+ \quad k(v)=d_K(v),\quad s(v)=|N_G(v)\cap L|\,(v\in K).
+\]
+The removal of $L$ is simultaneous, without iterating. Write
+$T=\{v\in K:k(v)=d\}$ and $W=\{v\in K:k(v)>d\}$.
+We call vertices of $L$ low and refer to $K$ as the remaining graph.
+\begin{theorem}\label{result}
+In either member of the pair, $L$ is independent and $k(v)\ge d$
+on $K$. Moreover,
+\begin{enumerate}
+\item there is an edge between $L$ and $W$,
+\item some connected component of $K$ has unequal vertex degrees,
+\item if $a\in T$ has a neighbor $b\in W$ with $k(b)\ge d+2$,
+then some vertex of $W$ of degree $k(b)-1$ in $K$ has a low neighbor,
+\item if $d\ge2$ and every vertex with a low neighbor has the same
+remaining degree $r\ge d+2$, then $K$ has a degree outside
+$\{d+1,r\}$.
+\end{enumerate}
+\end{theorem}
+
+The first sentence comes from the GitHub notes \cite{layers}.
+Our proposed contributions are the numbered assertions.
+In particular, a graph with at least four edges is edge reconstructible
+if deleting isolates and then its lowest degree class leaves a union of
+regular components, which may have different degrees.
+Assertion 1 excludes the whole case called $q=0$ in \cite{layers}.
+For example, if all neighbors of low vertices lose precisely their
+degree excess over $d$ on removing $L$, the conjectured conclusion holds.
+
+\section{Local facts about the edge deck}
+We use the standard reductions collected in \cite[Section 2]{cog}.
+After removing isolates the two graphs remain nonisomorphic, connected,
+with identical degree sequences, edge decks and vertex decks. In
+particular, if $d\ge2$ neither can have a cut vertex, by Bondy's
+theorem on separable graphs without pendant vertices \cite{bondy}.
+Stars with possible isolates are recognized by pairwise intersection
+of edges. In other cases the degree sequence can also be obtained
+by counting proper stars of each size in the cards. Subtracting a
+card's degree histogram from the original recovers the two original
+endpoint degrees. Hence the numbers of edges between any two degree
+classes agree.
+
+On a common vertex set give each copy of the first type weight its
+automorphism group order and each copy of the second type the negative
+of that order. Give every other graph weight zero. Write $f$ for
+these signed weights and call a nonzero graph supported.
+For each labeled graph $C$ with one edge fewer,
+\begin{equation}\label{card}
+ \sum_{uv\notin E(C)} f(C+uv)=0,
+\end{equation}
+summing over unordered distinct pairs. Each unsigned side counts
+isomorphisms of cards to $C$. Thus after deleting an edge we can
+complete to the opposite type using another edge. We use this
+operation repeatedly, computing $L,K,T,W$ anew after each completion.
+
+We recall the needed local arguments from \cite{layers}, including
+its files \texttt{CORE.md} and \texttt{REDUCTION.md}, so that the
+exact hypotheses are explicit.
+\begin{lemma}\label{basic}
+The low vertices are independent, and $k\ge d$ throughout $K$.
+When removing $xy$ with $x$ low and $d_G(y)=j\ge d+2$, any
+different supported completion adds $xz$ with
+\[
+ d_G(z)=j-1,\qquad s(z)=s(y)-1,\qquad k(z)=k(y).
+\]
+The set $L$ and graph $K$ stay fixed.
+\end{lemma}
+\begin{proof}
+Deleting an edge between low vertices would uniquely determine
+the two ends by their deficient degrees. A vertex $y$ of degree
+$d+1$ cannot have two low neighbors $x,z$. Deleting $xy$ forces
+the opposite completion to add $xz$ by independence, and deleting
+$zy$ likewise forces $zx$. These two completions have the same type.
+But in the first, $z$ has low neighbors $x,y$. Deleting $zy$
+there forces the second as the opposite type, a contradiction.
+For larger degrees $d+t$, if $y$ has at least $t+1$ low neighbors,
+delete one of those incidences. The opposite completion joins the
+deficient vertex to a different nonlow vertex, leaving $y$ of
+degree $d+t-1$ with at least $t$ low neighbors. Induction rules
+this out. For the displayed rule, the endpoint degrees force
+$z$ to have degree $j-1$, keeping the low set unchanged.
+Counting edges between degrees $d$ and $j$ gives the formula for $s$.
+\end{proof}
+
+In particular, if a vertex of $W$ has low neighbors, any one of
+these attachments can be moved to another vertex of $W$ of the same
+remaining degree. Thus both types then have the same $K$ up to
+isomorphism. More precisely, the marked graph formed by erasing
+all edges between $L$ and $W$ and marking $L$ agrees up to
+isomorphism in the two types. The multiset of remaining degrees
+of the $W$ ends of the erased edges also agrees.
+
+Call vertices of $T$ with one low neighbor single and the others
+multiple. Every vertex of $T$ has at least one low neighbor.
+\begin{lemma}\label{local}
+There are no edges between multiples. Adjacent singles have distinct
+low neighbors and with them form a path. For fixed exterior, all
+orders of the four path vertices are supported, the signs alternating
+with permutation parity. A single adjacent to a multiple shares its
+low neighbor with that multiple, which has exactly two low neighbors.
+\end{lemma}
+\begin{proof}
+Deleting an edge joining multiples would keep $L$ fixed in every
+completion, so both ends must recover their missing edge by $k\ge d$.
+If singles $b,c$ are adjacent and have the same low neighbor $a$,
+deleting $bc$ leaves $ab,ac$ on vertices of current degree $d$.
+A different completion must promote $a$, giving it two low neighbors
+at degree $d+1$. Thus the low neighbors are distinct and the four
+vertices induce a path.
+
+Write $F(abce)$ for the weight of this path, keeping the exterior
+fixed. All four have $d-1$ outside neighbors, none low. Deleting
+$ab$ forces a different completion to use $ae$, since otherwise
+$c$ has two low neighbors. Thus rotation changes the sign.
+This identity extends to zero weights by cycling through all rotations.
+Deleting $bc$ requires one promoted vertex on each remaining edge.
+Equation~\eqref{card} gives
+\[
+ F(abce)+F(bace)+F(abec)+F(baec)=0.
+\]
+Reversal and rotation identify the outer two values and the inner
+two. Hence swapping the first pair changes the sign. This swap and
+rotation generate all orders.
+
+Here is a finite linear version of the five-vertex cancellation
+in \cite{layers}. If a single and an adjacent multiple have no shared
+low neighbor, move low attachments from the multiple using
+Lemma~\ref{basic} until two remain. While there are at least three,
+the receiving vertex cannot be the single. The resulting five
+vertices have $d-1$ outside neighbors each, none low. For any order
+$a,b,c,e,z$ of their labels let $P(b,c,e)$ be the weight when
+the internal edges are $ab,bz,bc,ce$.
+Deleting $bc$ gives $P(b,c,e)=-P(b,e,c)$, since $b$ needs the
+new edge and one of $c,e$ must be promoted. Deleting $bz$ gives
+\begin{equation}\label{five}
+ P(b,c,e)+P(c,b,a)=\operatorname{sgn}(a,b,c,e,z) g_z
+\end{equation}
+for some numbers $g_z$. Indeed the deficient $z$ can rejoin either
+internal vertex $b,c$ or a fixed list of external candidates of
+degree $d+1$. Each external completion leaves a path whose weight
+alternates on its four labels if supported anywhere. This yields
+\eqref{five} by summing, including zero weights.
+
+For clarity, fix $b,c$, exchange $a,e$ and add. Putting
+$u_i=P(b,c,i)+P(c,b,i)$ gives $u_a+u_e=0$ for every pair among
+the remaining three labels, hence all $u_i=0$.
+Now the left side of \eqref{five} is a difference
+$P(b,c,e)-P(b,c,a)$. Cycle $a,e,z$ and sum to get
+$g_a+g_e+g_z=0$ on every triple. Thus all $g_z$ vanish.
+Then $P(b,c,e)$ is independent of $e$ and antisymmetric in $c,e$,
+so it vanishes, a contradiction.
+Finally, if the multiple shares the low neighbor and has at least
+three low neighbors, move the shared attachment. This gives the
+forbidden unshared case.
+\end{proof}
+
+\begin{lemma}\label{degree}
+A single has at most one single neighbor. A multiple has at most
+two neighbors in $T$, at most one per low neighbor. There is no
+component of $K$ regular of degree $d$.
+\end{lemma}
+\begin{proof}
+If a single has two single neighbors, take the path of
+Lemma~\ref{local} using one neighbor. The other neighbor either
+has a low neighbor off that path, or sees its own low neighbor
+on the path. In either case choose path endpoints to give it two
+low neighbors, impossible at degree $d+1$.
+
+If a multiple $v$ has a neighbor in $T$ it has exactly two low
+neighbors $x,z$. Its neighbors in $T$ are singles attached to $x$
+or $z$. If two are attached to $x$, moving $vx$ makes $v$ single
+and neither can receive the edge, a contradiction. Similarly for $z$.
+Thus no component of $K$ can be $d$-regular for $d\ge3$, since
+a component consisting entirely of singles has maximum degree one.
+
+If $d=2$, a regular component of degree two must contain a multiple
+$v$ with single neighbors $b,c$ attached to $x,z$ respectively.
+Moving $vx$ must promote $c$ to a multiple, since otherwise $v,c$
+are adjacent singles sharing $z$. If $b$ has another neighbor in
+$T$ besides $v,c$, that neighbor cannot be a multiple since $x$
+is already adjacent to $v,b$. But a single would survive the move,
+leaving $b$ with two single neighbors. Thus $b,c$ are adjacent.
+These five vertices now form an entire component of $G$.
+Reversing the sign by swapping the first two positions of
+$x b c z$ is impossible, since $v$ sees all four.
+When $d=1$, removing the leaves leaves a connected graph. A
+degree-one regular component would give just an edge in $K$ with
+two singles by Lemma~\ref{local} and degree one in $K$,
+or a multiple with one single neighbor. In the latter case a
+shared low neighbor is impossible at degree one. The former case
+has only three edges in all.
+\end{proof}
+
+\section{Moving the minimum degree along a path}
+
+We first prove assertion 3 of Theorem~\ref{result}. For an edge
+$ab$ as there, reduce $s(a)$ to one by Lemma~\ref{basic}, then
+reduce $s(b)$ to zero. Each move has its receiver in the same
+remaining degree class as its donor, so the two operations do not
+interfere. Delete the unique low attachment $xa$ of $a$.
+The opposite completion joins $x$ to another low vertex, say $z$.
+Now $a$ becomes low and $z$ ceases to be low. Since $b$ had no low
+neighbor, $z$ was not adjacent to $b$. Thus $b$ has one low
+neighbor in the new graph and remaining degree $k(b)-1>d$.
+The invariance following Lemma~\ref{basic} gives assertion 3.
+
+Assume henceforth in this section that there is no edge from $L$ to
+$W$. This holds throughout both types. In particular, for each
+nonlow vertex $v$ of full degree $d+j$, its low neighbor count
+is either zero or $j$. We use two consequences.
+\begin{enumerate}
+\item If a single $a$ with low neighbor $x$ becomes low by the
+replacement just used, every old neighbor of $a$ in $W$ becomes
+a single. Indeed it gains one low neighbor and loses none.
+A multiple not adjacent to $a$ stays multiple, since losing exactly
+one of at least two low neighbors is impossible.
+\item An exterior vertex meeting the alternating path of
+Lemma~\ref{local} sees either one position or all four. It cannot itself
+be low. Its number of low neighbors outside the path is fixed as
+the order changes. Seeing two or three positions would allow two
+different positive counts of low neighbors. In the one-position
+case the two counts differ by one, so they must be zero and one.
+In that case the vertex has degree $d+1$.
+\end{enumerate}
+
+Every $W$-vertex adjacent to $T$ therefore has full degree $d+1$.
+Indeed first make its neighbor single and apply the first consequence.
+The same degree holds everywhere in $W$. Otherwise take a shortest
+path in $K$ from $T$ to a vertex of $W$ of higher degree, minimizing
+over all supported graphs. Such a path exists by connectedness, as
+no vertex of $W$ meets $L$. Make its first vertex single, then low.
+The next vertex becomes single and the last vertex is unchanged,
+contradicting minimality.
+
+\begin{lemma}\label{separate}
+For any multiple $v$, every component of $G[W]$ meeting $N(v)$
+has $v$ as its only neighbor in $T$.
+\end{lemma}
+\begin{proof}
+First, no neighbor $a$ of $v$ in $T$ shares a neighbor of $W$
+with $v$. Indeed $a$ is single with low neighbor $x$ shared by
+$v$, whose other low neighbor is $z$. Move $vx$. The resulting
+path $xavz$ has the same purported common neighbor adjacent to
+exactly its two middle vertices, contrary to consequence 2.
+
+If the lemma fails, choose a shortest path
+$v,w_1,\ldots,w_r,a$ with all $w_i\in W$ and $a\in T$ distinct
+from $v$, minimizing across supported graphs. Make $a$ single by
+moving its excess attachments. As long as its count exceeds one
+it cannot be adjacent to $v$. No move can decrease the count at
+$v$, so $v$ remains multiple. If $a$ now neighbors $v$, the
+preceding paragraph gives $r\ge2$. Use the path $xavz$ obtained
+by moving $vx$ as above. Its receiver has degree $d+2$ after the
+move and sees $x$, so by consequence 2 sees all four positions.
+In particular this receiver was adjacent to $v$ before the move.
+Call it $c$. The original graph thus has a path $xacz$ with
+the multiple $v$ seeing all four positions. To see this explicitly,
+after the move $c$ meets $x,a,v,z$, of which only $x$ is a new
+neighbor. Restore $vx$ in place of $xc$.
+
+Permute $xacz$ to make $a$ low, keeping $v$ multiple. The vertex
+$w_r$ sees $a$ and cannot also see $c$, by consequence 2 applied
+to $xacz$. It becomes single. No $w_i$ for $i<r$ meets any of
+these four positions by minimality and the absence of low neighbors.
+This shortens the path. If $a$ does not neighbor $v$, instead make
+$a$ low by the first consequence. Again $w_r$ becomes single and
+$v$ stays multiple. For $r=1$ the new adjacent single and multiple
+do not share the single's low neighbor, contrary to
+Lemma~\ref{local}. For $r\ge2$ this shortens the path, as required.
+\end{proof}
+
+If a multiple $v$ has a neighbor in $W$, the component in
+Lemma~\ref{separate} attaches only at $v$. For $d\ge2$ this gives
+a cut vertex, impossible by Bondy's theorem. For $d=1$ all vertices
+of the component have full degree two, so the number of edges
+leaving it is even, whereas $v$ has only one neighbor in $K$.
+If $v$ has no neighbor in $W$, choose $a$ adjacent to $v$ in $T$.
+Then $a$ is single. As in the preceding proof,
+moving their shared low attachment forces another neighbor $c$ in
+$T$ and the five-vertex configuration. By Lemma~\ref{degree}
+there are exactly two such neighbors. Thus $d=2$ and the five
+vertices have no exterior neighbors, again contradicting alternation.
+
+There are now no multiples and all vertices outside $L$ have
+degree $d+1$. Such graphs are edge reconstructible by
+Myrvold, Ellingham and Hoffman \cite{bidegree}. This proves assertion 1.
+
+\section{Regular components}
+
+Suppose every component of $K$ is regular. The same holds for the
+other graph by assertion 1 and the move rule. By Lemma~\ref{degree}
+each remaining degree is at least $d+1$. If a component has degree
+$k\ge d+2$, delete any edge in it. The low set cannot change.
+Unless the edge is restored, some endpoint retains remaining degree
+$k-1$ but has a neighbor of remaining degree at least $k$. This
+contradicts componentwise regularity. Thus $K$ is regular of degree
+$d+1$. If $d=1$, then $K$ is a cycle, giving a unicyclic graph,
+which is reconstructible \cite{unicycle}. Take $d\ge2$.
+
+We finish both assertion 2 and assertion 4 together. Let $d\ge2$
+and assume all remaining degrees are in $\{d+1,r\}$, $r\ge d+1$,
+with the following condition on low neighbors.
+\[
+ s(u)>0\ \Longrightarrow\ k(u)=r\quad (u\in K).
+\]
+These conditions hold in both types by the move rule. Call the
+vertices with $s>0$ active. They are exactly the vertices of
+full degree above $r$, and their counts are $s(u)=d_G(u)-r$.
+Consequently the count at any vertex of $K$ is determined by its
+full degree. Active vertices are independent. Indeed, deleting an
+edge between two of them would keep $L$ fixed and force both ends
+to be restored since their low counts stay fixed and positive.
+
+\smallskip
+\noindent\emph{An active neighbor.}
+Suppose a vertex $b$ of full degree $d+1$ has an active neighbor
+$a$ with $s(a)=t$. Delete $ab$. If the low set stays fixed, $b$
+must gain an edge to avoid remaining degree $d$, and $a$ must
+regain degree $r$ in $K$ since it is active. So an opposite
+completion must make $b$ low, promoting some $z\in L$.
+The new edge is $zc$, with $c$ of degree $r+t-1$ in the card.
+The promoted $z$ has no low neighbor.
+
+If $c=a$, then $a$ originally misses $z$, and each vertex of $K$
+other than $a,b$ sees $b,z$ identically in the original graph.
+Indeed its full degree and thus low count stay fixed. Neither $b$
+nor $z$ had any low neighbor. Exchanging $b,z$ takes one type to
+the other, impossible. Hence $c\ne a$. The count of low neighbors
+at $a$ drops from $t$ to $t-1$, that at $c$ rises from $t-1$ to
+$t$, and all other surviving vertices of $K$ keep their counts.
+Thus
+\[
+ a\in N_G(z),\qquad c\in N_K(b),\qquad
+ N_G(z)=N_K(b)\setminus\{c\},\qquad s(c)=t-1 .
+\]
+All neighbors of $b$ in $K$ except possibly $c$ are active.
+
+Choose $a$ of smallest positive count among the neighbors of $b$.
+The equation $s(c)=t-1$ forces $t=1$ and $c$ is the unique
+inactive neighbor of $b$ in $K$. Any other active neighbor with
+count greater than one would instead force all those neighbors
+active. Thus the $d$ active neighbors of $b$ share the same unique
+low neighbor $z$. In both types every vertex of full degree $d+1$
+has either zero or $d$ active neighbors.
+
+Choose two distinct active neighbors $a,a'$ of $b$. Move $za$
+by Lemma~\ref{basic}. This leaves $K$ fixed, makes $a$ inactive
+and activates the receiver. Since $b$ would otherwise have
+$d-1>0$ active neighbors, the receiver must be $c$. Similarly
+moving $za'$ from the original graph must use $c$. Both resulting
+graphs have the opposite type. But in the first, moving $za'$
+must now use $a$, giving precisely the second graph, a contradiction.
+
+\smallskip
+\noindent\emph{Shortest distance.}
+No vertex of full degree $d+1$ has an active neighbor.
+When $r=d+1$ this is impossible, since active vertices have
+neighbors in $K$ and form an independent set. When $r>d+1$ there
+must be a vertex of full degree $d+1$. Otherwise $K$ is regular
+of degree $r\ge d+2$, already excluded by deleting an edge.
+
+Choose a shortest path in $K$ from such a vertex $b$ to the active
+set, minimizing over both types. Every component of $K$ meets the
+active set by connectedness. The path has length at least two and
+the next vertex $v$ has full degree $r$.
+Delete $bv$. The opposite completion cannot leave $b$ low.
+Indeed all its $d$ surviving neighbors were inactive and had full
+degree at most $r$. Neither endpoint of the added edge can attain
+degree above $r$, so none could become active. The low set therefore
+stays fixed and $b$ must receive the new edge. Then $v$ loses one
+degree, forcing $r-1=d+1$ by the remaining degree list. But $v$
+retains the shorter path to the active set, a contradiction.
+This completes the proof of Theorem~\ref{result}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The verifier checks local equations in small cases. The proofs are combinatorial. The general edge reconstruction conjecture remains open. Lean 4.33.1 verifies the signed path cancellations under the four- and five-label card equations.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:20 UTC (04:20 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/edge-core}{\texttt{problems/edge-core}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{layers} \texttt{1337isnot1337},
+\href{https://github.com/1337isnot1337/solved-conjectures/tree/66011b0f6f3f049f730395861fbfef963a824fca/results/edge-reconstruction}{Minimum degrees and four-vertex paths in edge reconstruction},
+with accompanying notes, GitHub, accessed December 17, 2026.
+\bibitem{cog} Cogentic,
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf}{Unconditional Edge Reconstruction of Simple Graphs of Linear Density},
+Google Research, November 25, 2026.
+\bibitem{bondy} J. A. Bondy,
+\href{https://msp.org/pjm/1969/31-2/pjm-v31-n2-p02-s.pdf}{On Ulam's conjecture for separable graphs},
+Pacific J. Math. \textbf{31} (1969).
+\bibitem{bidegree} W. J. Myrvold, M. N. Ellingham and D. G. Hoffman,
+\href{https://doi.org/10.1002/jgt.3190110304}{Bidegreed graphs are edge reconstructible},
+J. Graph Theory \textbf{11} (1987), 281--302.
+\bibitem{unicycle} E. Arjomandi and D. G. Corneil,
+\href{https://doi.org/10.4153/CMB-1974-106-9}{Unicyclic graphs satisfy Harary's conjecture},
+Canad. Math. Bull. \textbf{17} (1974), 593--595.
+\end{thebibliography}
+\end{document}

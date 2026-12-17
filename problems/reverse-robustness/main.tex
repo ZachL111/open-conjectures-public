@@ -1,0 +1,323 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Robust hitting and fragile covering},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Robust hitting and fragile covering}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Robust hitting and fragile covering\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hit}{t_{\rm hit}}
+\newcommand{\cov}{t_{\rm cov}}
+\begin{abstract}
+For the standard adversary of Zuckerman we give graphs with hitting
+robustness bounded away from zero and cover robustness tending to zero.
+Earlier counterexamples to Conjecture 1.17 separate the two quantities
+in the other direction. Our examples attach wide layered graphs to a
+clique and add just one leaf. We determine both limiting robustness
+thresholds, with the appropriate scaling, for every fixed budget.
+\end{abstract}
+
+\section{The converse comparison}
+
+Let $P$ be ordinary simple random walk on a finite connected simple
+graph. At each step, conditional on the entire history ending at $x$,
+the standard adversary of Zuckerman~\cite{Z} can choose a stochastic row
+satisfying
+\[
+ (1-\eps)P(x,z)\le Q(x,z)\le(1+\eps)P(x,z),\qquad 0\le\eps<1.
+\]
+Let $\hit^+(\eps)$ be the worst expected time to hit a distinct target,
+over starts, targets and policies. Let $\cov^+(\eps)$ denote the worst
+expected time to visit all vertices, counting the initial vertex.
+Write $\hit,\cov$ for the ordinary quantities at zero. For each
+$i\in\{\mathrm{hit},\mathrm{cov}\}$ put
+\[
+ \rho_i(C)=\sup\{\eps:t_i^+(\eps)\le C t_i\}.
+\]
+Including positive returns in the robust hitting maximum adds at most
+one step by conditioning on the first move, immaterial to our estimates.
+
+Conjecture 1.17 of \cite{Z} proposes comparability up to constants.
+Evidence Press~\cite{EP} gives a counterexample with cover robustness
+bounded away from zero and hitting robustness tending to zero. The
+EDGE manuscripts~\cite{E} include separations in this direction with
+bounded degrees. The second open question in the research release
+\cite{EP} asks whether cover robustness always dominates a constant
+times hitting robustness. We give a negative answer using graphs of
+unbounded degree.
+
+For an integer $D\ge3$ take $d=10^D$, $N=2^{d^2}$ and start with a
+clique on $N$ roots. Attach to each root a private arm of $D$ layers,
+each with $d$ vertices. Join the root to every vertex in its first
+layer, and make consecutive layers complete bipartite. Add one leaf
+adjacent to a single distinguished root. Denote the number of edges by
+\[
+ m=\binom N2+N\bigl(d+(D-1)d^2\bigr)+1\sim N^2/2 .
+\]
+
+\begin{theorem}\label{main}
+As $D\to\infty$, $\hit\sim 2m$ and for each fixed $a\ge0$,
+\[
+ \cov^+(a/D)\sim \frac{2m\log N}{d}(1+e^{2a}).
+\]
+For every fixed $C>1$,
+\[
+ \lim_{D\to\infty}\rho_{\rm hit}(C)=\min\{1-C^{-1/2},9/11\},\qquad
+ \lim_{D\to\infty}D\rho_{\rm cov}(C)=\tfrac12\log(2C-1).
+\]
+\end{theorem}
+In particular, the ratio of hitting to cover robustness has order
+$\log\log |V|$. The single leaf determines the ordinary worst hitting
+time. Covering is dominated by the many targets far along different arms.
+
+\section{Stationary probabilities and hitting times}
+
+For a single target the worst expected hitting time is attained by
+fixed admissible rows. Indeed, for each fixed finite graph a prescribed
+path to the target has a uniformly positive chance in each block of
+$|V|$ steps. Thus the truncated optimal hitting values increase to finite
+limits, and their first-step recursions pass to the limit. Compactness
+gives maximizing rows there. Iterating the maximizing equations until
+hitting the target proves attainment, since the uniform geometric tail
+makes the terminal error vanish.
+
+Fix $0<\eps_*<9/11$ and a transition matrix $Q$ with $\eps\le\eps_*$. Let $\nu$ be its
+stationary law. Put
+\[
+ r=\frac{1+\eps}{1-\eps},\quad
+ g(x)=\frac{\nu(x)}{\deg(x)},\quad
+ p_{xz}=\deg(x)Q(x,z)\in[1-\eps,1+\eps]\quad(x\sim z).
+\]
+Stationary flow across each cut balances. For the cut consisting of
+a root and all its attachments this says
+\[
+ g(x)\sum_{z\ne x}p_{xz}=\sum_{z\ne x}g(z)p_{zx},
+\]
+where both sums are over the other roots. Thus every root value is
+between $r^{-1}$ and $r$ times the mean over all roots, by first
+comparing to the mean over the other roots. The leaf value is within
+a factor $r$ of the distinguished root value.
+
+The cut separating the suffix of an arm beginning at layer $i$ from
+the rest shows that the mean $g$ on layer $i$ is within a factor $r$
+of the preceding layer mean, counting the root as layer zero. This uses
+the complete bipartite edges across the cut. At a vertex in layer $i$,
+stationarity bounds $g$ between $r^{-1}$ and $r$ times its neighbors'
+mean, a weighted average of adjacent layer means. Consequently each
+individual value is within a factor $r^{i+2}$ of its root's value.
+
+The sum of degrees away from the roots is $O(NDd^2)$, and even after
+multiplication by $r^{D+3}$ this is $o(m)$ uniformly for $\eps\le\eps_*$.
+Since $\sum_x\deg(x)g(x)=1$ and every root has degree $N(1+o(1))$,
+the mean over the roots is $(1+o(1))/(2m)$. A sharper lower bound at each root is $(1-\eps-o(1))/(2m)$. Indeed,
+in the clique cut equation the sum on the left multiplying $g(x)$
+is $N-1+O(d)$ by row stochasticity, and omitting one root on the right
+changes the sum of root values by only a relative $O(1/N)$.
+Thus each
+directed stationary edge flow satisfies
+\begin{equation}\label{flow}
+ \nu(x)Q(x,z)\ge\frac{(1-o(1))(1-\eps)}{2m}
+ \begin{cases}
+ r^{-1}&\text{clique edges},\\
+ (1-\eps)&\text{leaf edge},\\
+ r^{-i-3}&\text{arm edges entering layer $i$ from layer $i-1$}.
+ \end{cases}
+\end{equation}
+The leaf edge has equal stationary flow both ways. The last line also applies to both orientations.
+
+We recall why such a bound controls hitting even for nonreversible
+$Q$. Give each undirected edge a conductance $c_{xz}$ bounded by both
+directed stationary flows. The mean commute between $x$ and $y$ is
+at most the resistance with these conductances. In fact let $v$ be
+one at $x$, zero at $y$ and $Q$-harmonic elsewhere. With $\tau_x^+$
+the first positive return,
+\[
+ \nu(x)\Pr_x^Q(\tau_y<\tau_x^+)
+ =\langle v,(I-Q)v\rangle_\nu
+ =\tfrac12\sum_{w,z}\nu(w)Q(w,z)(v(w)-v(z))^2 .
+\]
+This is at least the minimum unit-voltage energy for $c$. The reciprocal
+of the left side is the mean commute, by repeating excursions from $x$ of mean length
+$1/\nu(x)$ up to and including the first one that visits $y$.
+For reversible $Q$ with $c_{xz}=\nu(x)Q(x,z)$ equality holds by the
+Dirichlet principle.
+
+Reaching any prescribed root from any start costs $o(m/d)$ uniformly
+under all policies. From inside an arm, following a prescribed route to
+its root in at most $D$ steps has probability at least $(12d)^{-D}$.
+A leaf returns immediately. Each visit to a wrong root has probability
+at least $1/(8N)$ of going directly to the desired root. Thus blocks of
+$D+1$ steps give the crude bound $8N(D+1)(12d)^D=o(m/d)$.
+
+Now start at a root and aim at a specified vertex in its own arm.
+Use the unit-current variational principle with \eqref{flow}.
+For a target at layer $j\ge2$ distribute the current uniformly to the
+first layer, split it uniformly over every intermediate cut, and use
+the $d$ edges into the target at the final cut. For a first-layer
+target distribute to the first layer, then to the second, then back
+to the target. Any opposite flows cancel and only reduce energy.
+The resulting hitting bound from the root is
+\begin{equation}\label{arm}
+ \frac{(1+o(1))\,2m}{1-\eps}
+ \left(\frac{r^4}d+\frac{D r^{D+3}}{d^2}+\frac{r^{D+3}}d\right).
+\end{equation}
+This is $o(m)$ uniformly since $r\le(1+\eps_*)/(1-\eps_*)<10$.
+The leaf edge gives a bound $(1+o(1))2m/(1-\eps)^2$ from its root.
+
+To attain this last bound, from each ordinary root give the step to the
+distinguished root multiplier $1-\eps$, redistributing the removed
+probability uniformly among the other $N-2$ clique edges. From the
+distinguished root give the leaf step multiplier $1-\eps$, redistributing
+uniformly among its $N-1$ clique edges. Leave every other transition
+unchanged. All multipliers are admissible. In the clique cut equation
+at the distinguished root the incoming multipliers are exactly $1-\eps$,
+so its $g$ is $(1-\eps+o(1))/(2m)$. Hence the stationary probability
+of the leaf is $(1-\eps)^2(1+o(1))/(2m)$. A return from the leaf takes
+one forced step and the time back from the root. The mean return time
+is the reciprocal stationary probability. This proves
+\[
+ \hit^+(\eps)\sim 2m/(1-\eps)^2\qquad(0\le\eps\le\eps_*),
+\]
+including $\hit\sim2m$. We handle the cutoff $9/11$ below.
+
+\section{Covering the arms}
+
+For $\eps=a/D$ we have $r^D\to e^{2a}$. From any start, every nonleaf
+target has worst expected hitting time at most
+\[
+ B_D=(1+o(1))\frac{2m}d(1+e^{2a})
+\]
+by \eqref{arm} and the cost of reaching its root. The expected time to
+cover $s$ such targets is at most $B_D H_s$, where
+$H_s=\sum_{j=1}^s 1/j$. To see this, run any policy and independently
+order the targets uniformly at random. At the moment the first $j-1$
+have all been visited, the conditional expected extra time for target
+$j$ is at most $B_D$ if still missing and zero otherwise. The probability
+it is still missing is $1/j$, by conditioning on the whole trajectory
+and the unordered first $j$ targets. For $j=1$ use the bound $B_D$
+directly. Since $\log(N(1+Dd))\sim\log N$, and a final visit to the
+leaf costs $O(m)=o(B_D\log N)$, this proves the upper bound.
+
+For the lower bound use reversible edge weights. Keep weight one in the
+clique and on the leaf edge. Give the cut into layer $i$ weight
+$r^{-\max(0,i-2)}$ per edge. At the first layer and every root the
+incident weights are equal. At an intermediate layer from the second
+onward there are $d$ edges in each direction with weights in ratio $r$.
+Normalization gives the allowed multipliers $1\pm\eps$. At the final
+layer all weights coincide. The sum of weights is $(1+o(1))m$.
+
+Choose one final-layer target in each nondistinguished arm. Any unit
+flow between two targets crosses the first cut and the edges incident
+to the target in each of the two arms. These four cuts are disjoint.
+Cauchy--Schwarz bounds the resistance below by
+$2(1+r^{D-2})/d$. By symmetry the two directed mean hitting times are
+equal, so each is at least
+\[
+ (1-o(1))\frac{2m}d(1+r^{D-2}).
+\]
+The same lower bound on hitting applies for every fixed
+$9/11<\eps<1$. The weight sum is still asymptotic to $m$ because of
+the clique. Now $r>10$, so $r^{D-2}/d$ diverges. Thus the robust hitting
+ratio diverges above $9/11$ and tends to $(1-\eps)^{-2}$ below it.
+Monotonicity gives the asserted hitting threshold, without requiring
+a limit at equality.
+
+Returning to $\eps=a/D$, the random-order argument gives the corresponding lower bound
+times $H_{N-1}-1$, since from $j=2$ onward the previous completion
+point is a distinct target and the walk is Markov. This proves the
+claimed equivalent for $\cov^+(a/D)$. Dividing by its value at $a=0$
+gives the strictly increasing limiting ratio $(1+e^{2a})/2$.
+Bracketing any $C>1$ by two nearby values of this function and using
+monotonicity in $\eps$ completes the proof.\hfill$\square$
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The limiting thresholds are derived analytically. The program checks finite instances of the estimates.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:24 UTC (04:24 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/reverse-robustness}{\texttt{problems/reverse-robustness}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{Z} D. Zuckerman, \emph{Markov Chain Robustness},
+ITCS 2026, LIPIcs 362, 118, 1--22.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.118}{Proceedings}.
+\bibitem{EP} Evidence Press,
+\href{https://evidencepress.org/releases/cover-time-robustness-separation/}
+{Cover-time robustness can stay positive while hitting-time robustness vanishes},
+research release, 4 November 2026.
+\href{https://doi.org/10.5281/zenodo.23934558}{Archived manuscript}.
+\bibitem{E} EDGE, \href{https://github.com/LUOLINGc325/EDGE-Public/blob/4f75565f8866404e125c7fa130d5987599e8f70e/papers/bounded-degree-cover-hitting-separation/paper.en.md}
+{Hitting and cover-time robustness separate on bounded-degree graphs},
+research manuscript, 26 November 2026, and
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/4f75565f8866404e125c7fa130d5987599e8f70e/papers/bounded-degree-cover-hitting-separation/supplement.research-extension.md}
+{supplement}, 27 November 2026.
+\end{thebibliography}
+\end{document}

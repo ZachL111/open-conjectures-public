@@ -1,0 +1,382 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Stationary bias beyond the mixing scale},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Stationary bias beyond the mixing scale}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Stationary bias beyond the mixing scale\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\newcommand{\mix}{t_{\rm mix}}
+\newcommand{\upm}{t_{\rm up}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\begin{abstract}
+We give a proposed counterexample to Zuckerman's Conjecture 1.18
+on stationary probabilities of biased random walks. On graphs of bounded
+degree, a fixed bias rule can multiply the probability of a rare event
+by $\exp(\Omega(a^2 u))$, where $a=\eps\sqrt{\mix}$ tends to zero and
+$u$ is the logarithm of the inverse event probability. We can have
+$a^2u\to\infty$, contradicting the proposed $O(a\sqrt u)$ bound on the
+logarithmic increase. We prove an upper bound of order
+$a\sqrt{1+u}+a^2u$ for arbitrary history-dependent adversaries at bounded
+degree. The example uses a binary tree with long edges and periodic
+connections to a rapidly mixing graph.
+\end{abstract}
+
+\section{The question}
+
+Take simple random walk $P$ on a finite connected nonbipartite simple
+graph of maximum degree $d$, with stationary law $\pi$ proportional
+to degree. Let $\mix$ be the first time at which the worst total variation
+distance from $\pi$ is at most $1/4$. A strong $\eps$-adversary, after
+any history ending at $x$, uses the next-step law
+\[
+ (1-\eps)P(x,\cdot)+\eps B(x,\cdot)
+\]
+where $B$ is any law supported on the neighbors of $x$. We write
+$\pi^+_\eps(S)$ for the upper occupation frequency of $S$ optimized
+over such policies, as in \cite[Definition 1.1]{Z}. Bounds for arbitrary
+policies are understood almost surely for each policy. For fixed
+irreducible kernels we use their stationary probabilities.
+
+Theorem 1.2 of \cite{Z} uses an upper pointwise mixing time $\upm$.
+Conjecture 1.18 of that paper asks to substitute $\mix$. In particular,
+with $\alpha=1/4$ this would imply for $p=\pi(S)\le3/4$ and $u=\ln(1/p)$
+\begin{equation}\label{proposed}
+ \ln\frac{\pi^+_\eps(S)}p\le\ln(5/4)+2\eps\sqrt{2d\mix u}.
+\end{equation}
+The distinction between total variation and pointwise control is
+essential even if one allows arbitrary absolute constants in this
+display.
+
+\begin{theorem}\label{lower}
+For each integer $R\ge20$ and each sufficiently large multiple $h$ of
+$R$ with $h\ge R^2$, there are a graph of maximum degree at most 257,
+a single vertex $o$, and a fixed strong $\eps$-adversary with stationary
+law $\nu$ such that
+\[
+ \eps=2/(Rh),\quad \mix=O(Rh^2),\quad
+ \ln(1/\pi(o))=h\ln2+O(\ln h),\quad
+ \ln\frac{\nu(o)}{\pi(o)}\ge h/R-O(\ln h).
+\]
+All constants and the lower threshold on $h$ are absolute.
+\end{theorem}
+
+Taking $h=R^2$ gives growth at least linear in $R$ against
+$O(\sqrt R)$ in \eqref{proposed}. Holding $R$ fixed instead shows
+that even $\pi^+_\eps(S)=O(p^{1-o(1)})$ can fail with
+$\eps\sqrt{d\mix}$ bounded by any prescribed positive constant.
+Both statements concern the proposed substitution only.
+
+\begin{theorem}\label{upper}
+For every strong adversary, with $b=d\eps\sqrt{\mix}$ and $p>0$,
+\[
+ \ln\frac{\pi^+_\eps(S)}{p}
+ \le C\big(b\sqrt{1+u}+b^2u\big)
+\]
+for an absolute $C$. Thus for bounded degrees the quadratic term is
+necessary in order of magnitude in the large-deviation regime.
+We do not claim the optimal dependence on $d$.
+\end{theorem}
+
+\section{The core and the tree}
+
+Let $D=256$. Set $N=2^h h^{200}$ and choose a simple $D$-regular
+graph on $N$ vertices whose walk matrix $K$ has all eigenvalues
+apart from the constant mode in $[-1/2,1/2]$. Existence for large $h$
+follows from Friedman's theorem \cite{F,B}. In particular
+\[
+ |K^t(x,y)-1/N|\le 2^{-t}.
+\]
+Let $m=\lceil4\log_2 h\rceil$. Greedy selection gives at least
+$2^{h+1}$ vertices at pairwise distances greater than $2m$, since
+a radius-$2m$ ball has at most $2D^{2m}=O(h^{64})$ vertices.
+Use a subset as ports.
+
+Take a full rooted binary tree of height $h$, with root $o$ at level
+zero. Replace every edge by a path of length $L=h$. From every
+original vertex at a level divisible by $R$, including the root
+and every leaf, run a path of length $L$ to its own port. All new
+path interiors are disjoint. The resulting graph is simple and
+nonbipartite. Write $C$ for the core of $N$ vertices and $U$ for the
+set of used ports. There are $O(2^h L)$ edges outside the core, so
+the distance between $\pi$ and the uniform law on $C$ tends to zero
+and $\pi(o)=\Theta(1/N)$.
+
+\begin{lemma}\label{core}
+Put $T=\lceil 4\log_2 N\rceil$. Starting at any core vertex, the
+walk in the whole graph at time $T$ is within $1/16$ of $\pi$ for
+large $h$. Moreover, from any $x$ in $C$ the probability to stay in
+$C$ through time $T$ and end at a given $y$ in $C$ is at least $1/(2N)$.
+\end{lemma}
+
+\begin{proof}
+For $0\le i\le m$ the $i$-step core walk can reach at most one
+port from any start, so $K^i(x,U)\le 2^{-i}+1/N$. At later times,
+conditioning $m$ steps before the end gives the bound $2^{-m}+1/N$.
+Consequently $\sum_{i=0}^T K^i(x,U)\le3$ uniformly for large $h$.
+Run the core walk and at every port toss a coin of success probability
+$1/(D+1)$ to decide whether to leave instead. The chance of leaving
+is at most $3/(D+1)$. This coupling and the spectral estimate prove
+the total variation assertion.
+
+For a fixed endpoint $y$ the mass lost by the coin tosses is at most
+\[
+ \frac1{D+1}\sum_{i=0}^{T-1}\sum_{z\in U}K^i(x,z)K^{T-i}(z,y).
+\]
+For $i\le T/2$ bound the second factor by $2/N$ and sum the first.
+For $i>T/2$ reverse the roles using symmetry. The loss is at most
+$12/((D+1)N)$, while $K^T(x,y)\ge1/N-2^{-T}$.
+\end{proof}
+
+\section{Bias and passage times}
+
+In the interior of each stretched tree edge choose the neighbor
+toward the root for the controlled step. Everywhere else use $B=P$.
+Write $Q$ for this kernel. It is irreducible, and even satisfies the
+entrywise relative bounds $(1-\eps)P\le Q\le(1+\eps)P$.
+Consider successive visits to \emph{different} original tree vertices
+or the core, stopping at first entry into the core. Departures returning
+to the same original vertex are retried. At an original vertex the
+probabilities of taking the different incident paths in this embedded
+chain, with $\eta=(1-\eps)/(1+\eps)$, are proportional to
+\[
+ a=\frac{1-\eta}{1-\eta^L}\ \text{toward the parent},\qquad
+ a\eta^{L-1}\ \text{toward each child},\qquad
+ 1/L\ \text{toward a port}.
+\]
+Indeed the first step is uniform and these are the gambler's ruin
+probabilities of reaching the other end from distance one. They follow
+by solving the two-point recurrence with solutions $1,\eta^i$ in the
+inward coordinate. For $P$ all three weights are $1/L$.
+
+For $R\ge20$,
+\[
+ \frac1L\le a\le\frac{2}{L},\qquad
+ r:=\frac{\eta^{-(L-1)}}2\le\frac23 .
+\]
+To see this, $-\ln\eta\le 2\eps/(1-\eps)$ gives
+$-(L-1)\ln\eta\le 4/(R(1-\eps))<\ln(4/3)$, and
+$1/a=\sum_{i=0}^{L-1}\eta^i$.
+
+\begin{lemma}\label{hit}
+Under either kernel the expected time to reach $C$, from any start,
+is at most $A R L^2$ for an absolute $A$.
+\end{lemma}
+
+\begin{proof}
+The expected exit time from a path interior started at coordinate $i$
+is at most $2i(L-i)$. Until absorption, the expected decrease of
+$i(L-i)$ in one step is at least $1-\eps L\ge1/2$.
+A trial from a tree vertex thus takes at most $1+2(L-1)$ steps
+in expectation. Its success probability is at least $1/(2L)$,
+so each embedded step takes $O(L^2)$ steps in expectation by renewal.
+An initial path interior costs $O(L^2)$ as well.
+
+At a level divisible by $R$ the chance of exit on the next embedded
+step is at least $1/7$. Otherwise, between such levels, the ratio
+of inward to outward probabilities is $r$ for $Q$ and $1/2$ for $P$,
+so the depth increases in expectation by at least $1/5$ per step.
+Stopping the depth process when either boundary of the interval of
+$R$ levels is reached gives an expected at most $5R$ steps by summing
+this drift up to each truncated stopping time. The expected number of
+exit attempts is at most seven. This proves the assertion by conditioning
+at each visit.
+\end{proof}
+
+By Markov's inequality the walk $P$ has reached $C$ by
+$\lceil 16 A R L^2\rceil$ with probability at least $15/16$.
+Allowing $T$ additional steps gives distance at most $1/8$ by
+Lemma~\ref{core}, the strong Markov property and contraction of total
+variation. This proves the mixing estimate in Theorem~\ref{lower}.
+
+\section{Occupying the root}
+
+Write $M=\lceil2 A R L^2\rceil$. By Lemma~\ref{hit}, from stationarity
+under $Q$ the chance of a visit to $C$ during times $0,\ldots,M$ is at
+least $1/2$. Hence $\nu(C)\ge1/(2(M+1))$ by a union bound. The paths
+staying in $C$ have the same probabilities under both kernels, so
+Lemma~\ref{core} gives
+\[
+ \nu(y)\ge \nu(C)/(2N)\qquad(y\in C).
+\]
+From a leaf port the chance to step out of $C$ and reach its leaf before
+returning is $1/((D+1)L)$. At any positive level divisible by $R$,
+the next embedded step goes to the parent with probability at least
+$1/4$. From there the probability to hit the next inward multiple of
+$R$ before returning to the starting level is
+\[
+ \frac{r^{R-1}(1-r)}{1-r^R}\ge r^R/2 .
+\]
+Using these events in successive intervals gives a probability at least
+$(r^R/8)^{h/R}$ of reaching the root before the core, starting at a leaf.
+
+Under stationarity, the probability per unit time of beginning a
+successful excursion from one of the $2^h$ leaf ports is bounded above
+by $\nu(o)$. Indeed in a window of length $n$ every such excursion
+starting in the window has a distinct root visit in the window, except
+possibly the last excursion. Take expectations, divide by $n$ and let
+$n\to\infty$. Thus
+\[
+ \nu(o)\ge \frac{2^h\nu(C)}{2N(D+1)L}
+             \left(\frac{r^R}{8}\right)^{h/R}.
+\]
+Since $-\ln\eta\ge2\eps$, we have
+$R\ln(2r)-\ln 8\ge 4(1-1/L)-\ln 8>1$. Taking logarithms proves
+Theorem~\ref{lower}. The periodic exit levels let an unbiased walk
+reach the core quickly. The bias compounds across many levels before
+each new chance of exit.
+
+\section{An upper bound using total variation mixing}
+
+We prove Theorem~\ref{upper}. It suffices to bound every stationary
+law $\nu$ of every fixed admissible kernel $Q$. Indeed for an adaptive
+rule, write $Q_i(X_i,\cdot)$ for the conditional transition law at
+time $i$. For each ordered pair $x,y$ the difference
+\[
+ \sum_{i<n}\one_{\{X_i=x\}}\big(\one_{\{X_{i+1}=y\}}-Q_i(x,y)\big)
+\]
+is $o(n)$ almost surely by the bounded-increment martingale inequality
+and Borel--Cantelli. Along a convergent subsequence of empirical
+occupations take a further subsequence on which the mean conditional
+row used at each state converges, using any admissible row if the
+state was never visited. The limiting rows are admissible by convexity
+and compactness. Counting arrivals and departures gives stationarity
+of the limiting occupation law. Apply this to a subsequence realizing
+the limsup.
+
+Put $t=\mix$ and $k=2t$. Reversibility gives a minorization
+$P^k(x,y)\ge\pi(y)/2$. In fact write
+$f_x(z)=P^t(x,z)/\pi(z)$. Then
+\[
+ P^k(x,y)/\pi(y)=\pi(f_x f_y)
+ \ge 1-\pi((1-f_x)_+)-\pi((1-f_y)_+)\ge1/2.
+\]
+Hence $P^k=(\Pi+H)/2$ with $\Pi(x,\cdot)=\pi$ and $H$ a
+$\pi$-stationary kernel. For $s\ge2$ let $p_s=s/(s-1)$.
+Jensen's inequality shows that $P^k$ contracts every centered function
+in $L^{p_s}(\pi)$ by at least a factor two.
+
+Here is the perturbation estimate we need. There is an absolute $C_0$
+such that, for $b\sqrt{s}\le1$ and $d\eps\le1/2$,
+\begin{equation}\label{pert}
+ \|(Q^k-P^k)g\|_{p_s}\le C_0 b\sqrt{s}\,\|g\|_{p_s}.
+\end{equation}
+Let $W$ be the likelihood ratio of the first $k$ steps under $Q$ to
+those under $P$, from an arbitrary fixed state. Its factors $1+Z_i$
+have conditional mean one under $P$ and $|Z_i|\le d\eps$.
+Writing $Y=\sum_i Z_i$, we have $Y-2b^2\le\ln W\le Y$ since
+$\ln(1+z)\ge z-z^2$ in this range. The conditional Hoeffding bound gives
+$\E e^{\lambda Y}\le e^{\lambda^2 b^2}$ for real $\lambda$.
+It follows that $\|Y\|_{2s}=O(b\sqrt{s})$ by integrating the tail
+$2e^{-x^2/(4b^2)}$, and $\|W\|_{2s}\le e^{2sb^2}$.
+The case $b=0$ is trivial. From
+$|W-1|\le(1+W)|\ln W|$ and H\"older's inequality we obtain
+$\|W-1\|_s\le C_0 b\sqrt s$ uniformly in the start. A second application
+of H\"older gives the pointwise bound
+$C_0 b\sqrt{s}\,(P^k|g|^{p_s})^{1/p_s}$, proving \eqref{pert} by
+stationarity of $\pi$.
+
+For any $g$ put $v=\sum_{j\ge0}(P^k)^j(g-\pi g)$, so that
+$\|v\|_{p_s}\le4\|g\|_{p_s}$. Since $\nu Q^k=\nu$, we have
+\[
+ |(\nu-\pi)g|=|\nu(Q^k-P^k)v|
+ \le 4C_0 b\sqrt s\,\|d\nu/d\pi\|_s\,\|g\|_{p_s}.
+\]
+Duality and the triangle inequality give
+$\|d\nu/d\pi-1\|_s\le8C_0 b\sqrt{s}$ whenever $b\sqrt{s}\le c$
+for a sufficiently small absolute $c>0$. Taking $g=\one_S$ yields
+\[
+ \nu(S)/p\le1+8C_0 b\sqrt{s}\,e^{u/s}.
+\]
+If $2b^2\le c^2$, use $s=\min(\max(2,u),c^2/b^2)$.
+For $u\le c^2/b^2$ the logarithm is $O(b\sqrt{1+u})$,
+and above that threshold it is $O(b^2 u)$. For larger $b$ the
+trivial bound $\ln(1/p)=u$ suffices. This proves Theorem~\ref{upper}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The program checks arithmetic and finite birth--death recurrences. The existence of the large cores and the asymptotic estimates are analytic.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:12 UTC (04:12 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/markov-robustness}{\texttt{problems/markov-robustness}}.
+
+\begin{thebibliography}{9}
+\bibitem{Z} D. Zuckerman, \emph{Markov Chain Robustness},
+ITCS 2026, LIPIcs 362, 118, 1--22.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.118}{Proceedings}.
+\bibitem{F} J. Friedman, \emph{A proof of Alon's second eigenvalue
+conjecture and related problems}, Mem. Amer. Math. Soc. 195 (2008),
+no. 910. \href{https://arxiv.org/abs/cs/0405020}{Preprint}.
+\bibitem{B} C. Bordenave, \emph{A new proof of Friedman's second
+eigenvalue theorem and its extension to random lifts}.
+\href{https://arxiv.org/abs/1502.04482}{Preprint}.
+\end{thebibliography}
+\end{document}

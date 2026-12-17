@@ -1,0 +1,187 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.85in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Pairs of large prime divisors in the Erdős–Moser equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The Erdős--Moser equation}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Pairs of large prime divisors\\[.15em] in the Erdős--Moser equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\begin{abstract}
+For a hypothetical large solution to the Erdős--Moser equation we bound the product of two distinct primes dividing $(m^2-1)(4m^2-1)$. Moser's congruences give a separate bound of order $\sqrt m$ for each prime. We propose the joint bound $pq<m^{199/200}$ for all sufficiently large solutions. The argument combines the congruences with rational and quadratic approximation to $\log 2$.
+\end{abstract}
+
+\section{Statement}
+Let $k\ge2$ and $m\ge2$ be integers satisfying
+\begin{equation}\label{equation}
+ 1^k+\cdots+(m-1)^k=m^k,\qquad
+ \mathcal M=(m-1)(m+1)(2m-1)(2m+1).
+\end{equation}
+The Erdős--Moser conjecture asserts that there are no such solutions. The following necessary condition concerns one solution at a time.
+\begin{theorem}
+For all sufficiently large $m$ satisfying \eqref{equation}, any two distinct prime divisors $p,q$ of $\mathcal M$ satisfy $pq<m^{199/200}$. In particular at most one such prime can exceed $m^{199/400}$.
+\end{theorem}
+There is no restriction on which two factors supply the primes. The proof does not give a practical threshold for $m$. It neither rules out solutions with many small prime divisors in the four factors nor settles the conjecture.
+
+\paragraph{Inputs.} We use Moser's congruences as recorded in \cite[Section 2]{Moree}. They give $m\equiv3\bmod8$. If an odd prime $p$ divides $s m+d$ in this table, then
+\begin{equation}\label{local}
+ p-1\mid k,\qquad (sm+d)/p\equiv-c\pmod p .
+\end{equation}
+\begin{center}
+\begin{tabular}{ccrr}
+\toprule
+Factor & $s$ & $d$ & $c$\\
+\midrule
+$m-1$ &1&$-1$&1\\
+$m+1$ &1&1&2\\
+$2m-1$&2&$-1$&2\\
+$2m+1$&2&1&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\lambda=\log 2$. Gallot, Moree and Zudilin \cite[Theorem 1]{GMZ} give $k=\lambda m+O(1)$. For rationals $r/s$ and real quadratic irrationals $\xi$ we use the bounds
+\begin{equation}\label{measures}
+ |\lambda-r/s|\gg s^{-18/5},\qquad
+ |\lambda-\xi|\gg H(\xi)^{-16}
+\end{equation}
+for $s>0$, where height denotes the largest absolute coefficient of the primitive minimal polynomial. These follow from Marcovecchio \cite[Theorems 1.1 and 1.2]{Marc}. Bounded heights are absorbed in the constants because $\lambda$ is transcendental.
+
+\section{The quadratic expression for a shift}
+By \eqref{local}, the integer
+\[
+ b=\frac{sm+d+cp}{p^2}
+\]
+is positive. Consequently $p^2\le 2m+1+4p$, giving $p\ll\sqrt m$ for every prime in the problem. Put $u=p-1$. Expanding gives
+\begin{equation}\label{shift}
+ m=A u^2+B u+M,\qquad
+ A=b/s,\quad B=(2b-c)/s,\quad M=(b-c-d)/s .
+\end{equation}
+The coefficients $B,M$ are integers. Indeed, when $s=2$, the integer $b$ is odd since $d$ is odd and $c$ even. Also $M$ is odd, since $m$ is odd and $2\mid u$. In particular $m\equiv M\bmod u$.
+
+Assume for contradiction that there are arbitrarily large solutions with distinct $p_1,p_2$ and
+\[
+ p_1p_2\ge m^{1-\epsilon},\qquad \epsilon=1/200.
+\]
+Each $p_i\gg m^{1/2-\epsilon}$, so we can take both odd. Use subscripts on the parameters in \eqref{shift}. We have
+\begin{equation}\label{bounds}
+ b_i\ll m/p_i^2\ll m^{2\epsilon},\qquad
+ b_1b_2\ll m^{2\epsilon},\qquad
+ |B_i|+|M_i|\ll b_i .
+\end{equation}
+Set $g=\gcd(u_1,u_2)$. The common multiple $k$ of $u_1,u_2$ has the form $t u_1 u_2/g$ with $t$ a positive integer. We split according to whether the two residues $M_i$ in \eqref{shift} are equal as integers.
+
+\section{Unequal residues}
+If $M_1\ne M_2$, then $g$ divides the nonzero difference, so $g\ll m^{2\epsilon}$. Consider
+\[
+ \xi=\frac{t}{g\sqrt{A_1 A_2}}=\frac{k}{u_1 u_2\sqrt{A_1 A_2}} .
+\]
+Since $A_i u_i^2=m(1+O(1/p_i))$ by \eqref{shift} and \eqref{bounds},
+\[
+ |\lambda-\xi|\ll m^{-1/2+\epsilon}.
+\]
+On the other hand $g^2 b_1 b_2 \xi^2=s_1s_2 t^2$. The two integer coefficients are both $O(m^{6\epsilon})$ by \eqref{bounds} and boundedness of $\xi$. If $\xi$ is irrational its height is therefore $O(m^{6\epsilon})$. If $\xi$ is rational, its reduced denominator is at most $g^2 b_1 b_2$ by the rational root theorem. In either case \eqref{measures} gives
+\[
+ |\lambda-\xi|\gg m^{-96\epsilon}.
+\]
+This is impossible for large $m$ since $96\epsilon=0.48<0.495=1/2-\epsilon$.
+
+\section{Equal residues}
+Suppose $M_1=M_2=M$, and write $u_i=g v_i$. Subtract the two identities \eqref{shift} and divide by $g$. Then
+\[
+ g\mid 2B_1 v_1-2B_2 v_2 .
+\]
+We check that the difference cannot vanish. If the primes use the same row, $M$ fixes $b$, and $bp^2-cp=sm+d$ has only one positive root. For distinct rows, vanishing would imply $B_1 v_1=B_2 v_2$ and $A_1 v_1^2=A_2 v_2^2$. The ratios $B_i^2/A_i$ would be equal. In table order these ratios are
+\[
+ 4M-4+\frac1M,\quad 4M+4+\frac4{M+3},\quad
+ 4M-2+\frac1{M+1/2},\quad 4M+2+\frac4{M+5/2}.
+\]
+For $M\ge1$ they increase strictly in the order first, third, fourth, second. For negative odd $M$, positivity of $b$ leaves only $M=-1$ and the second and fourth rows, with distinct ratios $2$ and $2/3$.
+
+Thus
+\[
+ g^2\ll |B_1|u_1+|B_2|u_2
+ \ll m^{1/2+\epsilon},\qquad
+ L=\operatorname{lcm}(u_1,u_2)\gg m^{3/4-3\epsilon/2}.
+\]
+Both $k$ and $m-M$ are multiples of $L$. Hence $k/(m-M)$ has reduced denominator $O(m^{1/4+3\epsilon/2})$, while
+\[
+ \left|\lambda-\frac{k}{m-M}\right|\ll m^{-1+2\epsilon}.
+\]
+This contradicts the rational estimate of \eqref{measures} since $(18/5)(1/4+3\epsilon/2)=0.927<0.99=1-2\epsilon$. The two cases exhaust the possibilities and prove the theorem.\qed
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The verifier checks the quadratic identities, exceptional case and exponents. The proof requires no computational assumptions. The condition is necessary for sufficiently large solutions. Lean 4.33.1 verifies the conversion to quadratic forms and the common-divisor estimates under the local identities.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:19 UTC (04:19 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-shifts}{\texttt{problems/erdos-moser-shifts}}.
+
+\begin{thebibliography}{9}
+\bibitem{GMZ} Y. Gallot, P. Moree and W. Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation $1^k+2^k+\cdots+(m-1)^k=m^k$ revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\bibitem{Marc} R. Marcovecchio.
+\href{https://doi.org/10.4064/aa139-2-5}{The Rhin--Viola method for $\log 2$}.
+\emph{Acta Arith.} 139 (2009), 147--184.
+\bibitem{Moree} P. Moree.
+\href{https://arxiv.org/abs/1011.2940}{Moser's mathemagical work on the equation $1^k+2^k+\cdots+(m-1)^k=m^k$}. arXiv:1011.2940.
+\end{thebibliography}
+\end{document}

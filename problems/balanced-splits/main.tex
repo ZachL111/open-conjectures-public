@@ -1,0 +1,460 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Balanced splits of odd polygons with large total chord length},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Balanced splits of odd polygons}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pos}[1]{[#1]_+}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Balanced splits of odd polygons\\[2pt] with large total chord length\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof of Tomar's balanced split conjecture for
+every odd polygon with at least fifteen vertices. The split works even when
+the penalty for crossing pairs is extended to every pair in the far block.
+A coupling of oriented edges controls the first Fourier coefficient of the
+edge sequence. This gives a projection in which one half of the polygon
+has large mean depth relative to its transverse width. A two-point
+inequality then bounds the total variation of the differences of distances
+to the two cap endpoints. Together with the cases of five through thirteen
+vertices reported by Yorganc{\i} and Codex, the result covers all sizes.
+\end{abstract}
+
+\section{Statement and scope}
+
+Write $n=2m+1$. The labels of a convex planar polygon occur in boundary
+order, allowing repetitions and convex-order limits. Let $S$ be its
+perimeter and $D$ the sum of all unordered pairwise distances. We assume
+\begin{equation}\label{eq:high}
+ (4m-1)D\ \ge\ n m^2 S .
+\end{equation}
+Tomar's class $H_m$ uses strict inequality \cite{tomar}.
+A split selects $m$ consecutive vertices $a_1,\ldots,a_m$. The remaining
+$m+1$ vertices form the cap. Write $u$ for the vertex just before $a_1$
+and $v$ for the one just after $a_m$. Let $L$ be the length of the chain
+$u,a_1,\ldots,a_m,v$. Put
+\[
+ r_i=|a_i-u|,\quad s_i=|a_i-v|,\quad g_i=r_i-s_i,\quad
+ D_A=\sum_{i<j}|a_i-a_j|,\quad G=\sum_{i<j}|g_i-g_j|.
+\]
+Here and below the last two sums concern the selected vertices only.
+\begin{theorem}\label{th:main}
+For every $m\ge7$, a polygon satisfying \eqref{eq:high} has a split with
+\begin{equation}\label{eq:score}
+ m^2L-m\sum_i(r_i+s_i)-D_A-\frac{m-1}{m}G\ \ge\ 0.
+\end{equation}
+Consequently the same split has $E_{\rm bal}\ge0$ for every assignment
+of equidistant vertices in Tomar's Conjecture 10.6.
+\end{theorem}
+
+To identify the score, recall the metric form in \cite[Appendix B.1]{yc}.
+Normalize invariant line measure so that lines meeting a segment have
+measure twice its length. Write each distance as half the integral of its
+separation indicator. For a line separating $j$ selected vertices from
+all the others, the first three terms of \eqref{eq:score} have integrand
+$2m^2-2mj-j(m-j)=(m-j)(2m-j)$ with the factor $1/2$ outside.
+If the line splits both blocks, it crosses the selected chain once and
+separates $u$ from $v$. Its integrand is $-j(m-j)$, where $j$ counts
+selected vertices on either side. All remaining lines contribute zero.
+This follows from the two boundary crossings for almost every line
+through the polygon, also in convex-order limits. These are exactly
+Tomar's integrands for $I/2$. His penalty uses only pairs assigned to
+opposite nearer endpoints. Such a pair contributes
+$|g_i|+|g_j|=|g_i-g_j|$, including ties. Thus \eqref{eq:score} suffices.
+
+Yorganc{\i} and Codex \cite{yc} report the balanced conclusion for
+$2\le m\le6$ and $m\ge27$, in addition to their results on the marked
+chord problem. We use the idea of selecting a block by a median projection
+and supply the full proof for $m\ge7$ below. The conclusion for all
+$m\ge2$ relies separately on the first five cases of that unrefereed
+manuscript. Our argument does not require the marked chord theorem,
+Tomar's proposed comparison inequalities, or any tensor hypotheses.
+It gives no value for the Shannon capacity of an odd cycle.
+
+\paragraph{Reduction.}
+For $i<j$, the triangle inequality along the chain gives
+$L\ge r_i+|a_i-a_j|+s_j$. Hence
+\[
+ 2L-r_i-r_j-s_i-s_j\ge 2|a_i-a_j|-|g_i-g_j|.
+\]
+Summing shows $(m-1)(mL-\sum_i(r_i+s_i))\ge2D_A-G$.
+Substituting into \eqref{eq:score}, we see that it suffices to find a split with
+\begin{equation}\label{eq:target}
+ G\le c_m D_A,\qquad c_m=\frac{m(m+1)}{m^2+(m-1)^2}.
+\end{equation}
+
+\section{A projection with large mean depth}
+
+Normalize $S=2$, the zero case being immediate. Write the oriented edges
+as $\ell_i u_i$, with unit vectors $u_i$ arbitrary on zero-length edges,
+and give label $i$ mass $\mu_i=\ell_i/2$. Use $\E$ for expectation under
+$\mu$. Closure gives $\E u=0$. On ordered edge pairs set
+\[
+ \rho_{ij}=\mu_i\mu_j(1-u_i\cdot u_j).
+\]
+Both marginals are $\mu$. Let $d$ be cyclic index distance and put
+$\tau=\pi-2\pi d/n$.
+
+\begin{lemma}\label{lem:cost}
+The mean squared angular discrepancy satisfies
+\[
+ \E_\rho\frac{\tau^2}{2}\ \le\
+ \eta_m:=\frac{\pi^2(2m-1)}{2(4m-1)(2m+1)} .
+\]
+\end{lemma}
+\begin{proof}
+For each cyclic arc of $h$ edges, $1\le h\le m$, write $l$ for its length
+and $b$ for its chord. Since $l+b\le2$, the slack $l-b$ is at least
+$(l^2-b^2)/2$, the sum of $\ell_i\ell_j(1-u_i\cdot u_j)$ over unordered
+pairs of edges in that arc. A pair at distance $d$ is counted
+$(m-d)(m-d+1)/2$ times. Every chord occurs once. Consequently
+\[
+ \frac{m(m-1)}{4m-1}\ \ge\ m(m+1)-D
+ =\sum_{\rm arcs}(l-b)\ \ge\
+ \E_\rho[(m-d)(m-d+1)] .
+\]
+The first inequality uses \eqref{eq:high}. Adding $1/4$ to both sides
+and multiplying by $2\pi^2/n^2$ proves the claim.
+\end{proof}
+
+Take unit vectors $z_i=(\cos\theta_i,\sin\theta_i)$ equally spaced on
+the circle in index order. By orthogonal changes of coordinates in the
+two planes, arrange that $\E u z^{\mathsf T}$ is diagonal with entries
+$a\ge b\ge0$. This allows reversal of the order of the phases.
+Put $v_0=\E u_y^2$, $w=\E\sin^2\theta$ and $H=\E|u_y|$. We write $v_0$
+to distinguish this moment from the cap endpoint $v$. The vertical span
+of the polygon is at most $H$, half its total vertical variation.
+Define the remainder
+\[
+ R=\E_\rho\left[\tau^2/2-(1-\cos\tau)\right]\ge0.
+\]
+The identity $\cos\tau=-z_i\cdot z_j$ gives
+\begin{equation}\label{eq:energy}
+ \eta_m\ge 1+|\E z|^2-a^2-b^2+R
+ \ge v_0+w-2v_0w+R,\qquad
+ a^2\ge 1-\eta_m-v_0w+R .
+\end{equation}
+Indeed $a^2\le(1-v_0)(1-w)$ and $b^2\le v_0w$ by Cauchy--Schwarz.
+For $m\ge7$, $\eta_m<0.16$. If $v_0,w$ straddle $1/2$, their expression
+$v_0+w-2v_0w$ is at least $1/2$. If both exceed $1/2$, then
+$b^2\le a^2\le1/4$, also impossible. Thus
+$0\le v_0,w\le\eta_m$.
+
+\begin{lemma}\label{lem:res}
+With $T=3w/2$ and $[x]_+=\max(x,0)$ one has
+\begin{equation}\label{eq:res}
+ R\ge\frac45\left[
+ \left[H(1-T)-\sqrt{T(v_0-H^2)}\right]_+^2
+ -\frac{13}4 w^2\right]_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $q=\sin^2(\tau/2)$,
+\[
+ \tau^2/2-2q=2\arcsin^2\sqrt q-2q\ge \tfrac85 q^3 .
+\]
+Indeed $2\arcsin^2 x=\sum_{j\ge1}4^jx^{2j}/(j^2\binom{2j}j)$,
+as follows by equating coefficients in
+$(1-x^2)y''-xy'=4$, then taking limits at $1$.
+Keep terms through $j=8$, subtract the first and divide by $q^3$
+for $q>0$. The resulting sum of positive multiples of $q^{-1},1,q,\ldots,q^5$
+is convex. Its tangent at $79/100$ exceeds $8/5$ at both endpoints
+as checked by rational arithmetic in \texttt{strip.py}.
+
+Put $f=|\cos\theta|^3$ and $\sigma=\operatorname{sgn}(\cos\theta)$.
+Since $q=(1+z_i\cdot z_j)/2\ge\cos\theta_i\cos\theta_j$,
+$q^3\ge f_i f_j(1+\sigma_i\sigma_j)/2$. Integration gives
+\[
+ \tfrac54 R\ge(\E f)^2-|\E fu|^2+
+                   (\E\sigma f)^2-|\E\sigma f u|^2 .
+\]
+Closure and $1-f\le(3/2)\sin^2\theta$ give $|\E fu|\le T$.
+The off-diagonal identity $\E u_y\cos\theta=0$ gives
+$|\E \sigma f u_y|=|\E u_y\cos\theta\sin^2\theta|\le w$.
+The triangle inequality on vectors $(\sigma f u_x,f|u_y|)$ gives
+$(\E f)^2-(\E\sigma f u_x)^2\ge(\E f|u_y|)^2$.
+Finally the variance of $f$ is at most $\E(1-f)^2\le T$.
+Cauchy--Schwarz on the centered variables yields
+$\E f|u_y|\ge H(1-T)-\sqrt{T(v_0-H^2)}$, proving \eqref{eq:res}.
+\end{proof}
+
+Let $x_i$ be horizontal vertex coordinates, indexed so that edge $i$
+starts at vertex $i$. Write $x_*$ for their median and
+\[
+ B=\frac{1}{2m}\sum_i |x_i-x_*| .
+\]
+The constants in the next two lemmas are terminating decimals and
+stand for exact rationals. The entry $\lambda$ is $1/(m-1)$ in the
+first three rows and zero elsewhere.
+\begin{center}
+\begin{tabular}{rccccc r}
+\toprule
+$m$ & $K$ & $c$ & $P$ & $q$ & $\lambda$ & Pair boxes\\
+\midrule
+7      &1.58&.658&.25&1.52&$1/6$&11,711,043\\
+8      &1.64&.637&.24&1.57&$1/7$&9,813,489\\
+9      &1.71&.620&.24&1.65&$1/8$&3,229,851\\
+10     &1.87&.607&.22&1.70&0&280,571\\
+11--12 &1.93&.588&.21&1.76&0&285,727\\
+13--15 &2.04&.570&.20&1.84&0&122,205\\
+$\ge16$&2.28&.500&.17&2.10&0&162,001\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:strip}
+In the coordinates obtained from $\E uz^{\mathsf T}$, one has $B\ge KH$.
+\end{lemma}
+\begin{proof}
+Use the periodic triangular wave $\psi(\theta)=1-2|\theta|/\pi$ on
+$[-\pi,\pi]$. Adjacent values differ by at most $4/n$. Summation by
+parts yields
+\[
+ 2\E\psi u_x=\sum_i(\psi(\theta_{i-1})-\psi(\theta_i))(x_i-x_*)
+ \le (8m/n)B .
+\]
+For $s=|\sin\theta|$ we have
+\begin{equation}\label{eq:triangle}
+ |\psi(\theta)-\cos\theta|\le(2/\pi)s-.45s^2.
+\end{equation}
+By symmetry take $0\le\theta\le\pi/2$, where $\cos\theta\ge\psi(\theta)$
+by concavity. The difference between right and left sides vanishes
+at zero. Its derivative is
+$\sin\theta(1-.9\cos\theta-(2/\pi)\tan(\theta/2))$.
+After multiplication by $1+t^2$ for $t=\tan(\theta/2)$ the bracket is
+at least $.1+(1.9-.637)t^2-.637t>0$, since $t\le1$ and $2/\pi<.637$.
+
+Set $J(t)=.637t-.45t^2$. Cauchy--Schwarz gives
+$\E|u_x|s\le\sqrt{(1-v_0)w}$ and
+$\E|u_x|s^2\ge(\E|u_x|s)^2$. Since $J$ increases on $[0,1/2]$,
+\begin{equation}\label{eq:wave}
+ (4m/n)B\ge a-J\left(\sqrt{(1-v_0)w}\right).
+\end{equation}
+
+Here is the entire remaining numerical argument, implemented in
+\texttt{strip.py}. Suppose $B<KH$. For $7\le m\le15$, put
+$r=4mK/n$ and replace $\eta_m$ by the upper bound $\eta$ obtained
+using $355/113$ for $\pi$. For every $m\ge16$ use the row for $16$,
+with $r=2K$ and the upper bound on $\eta_{16}$, since $\eta_m$
+decreases for $m\ge7$. The check covers
+$(v_0,w)\in[0,\eta]^2$ by successive bisection of a longest side.
+
+On a box $[v_-,v_+]\times[w_-,w_+]$, let
+$b_*=v_-+w_--2v_-w_-$, a lower bound for $v_0+w-2v_0w$.
+Start with $R_*=0$. Perform five rounds of the following bounds,
+each valid when $R\ge R_*$.
+Equations \eqref{eq:energy} and \eqref{eq:wave} force
+\[
+ H>H_*=
+ \frac{\sqrt{1-\eta-v_+w_++R_*}
+       -J(\sqrt{(1-v_-)w_+})}{r}.
+\]
+This lower bound is positive in every box tested. If $H_*^2>v_+$,
+we obtain a contradiction. Otherwise replace $R_*$ by the right side
+of \eqref{eq:res} with $H_*,v_+,w_+$ in place of $H,v_0,w$.
+Monotonicity makes this a valid lower bound. A box is also excluded
+when $b_*+R_*\ge\eta$, since the rational upper estimate of $\eta_m$
+is strict. The script uses rational arithmetic, with square roots
+rounded outwards on the mesh $10^{-9}$. For rows indexed by
+$m=7,8,\ldots,16$ the numbers of visited boxes, including internal
+nodes, are respectively
+\[
+ 699,\ 125,\ 67,\ 117,\ 77,\ 37,\ 41,\ 23,\ 17,\ 61 .
+\]
+All boxes are excluded.
+\end{proof}
+
+\section{A two-point estimate}
+
+In this section coordinates are scaled to a horizontal strip of height
+one. For a point $a=(X,h)$ put $A=[K-X]_+$ and for $b=(Y,k)$ put
+$B'=[K-Y]_+$. For $w$ in the strip write
+$F(w)=|a-w|-|b-w|$.
+
+\begin{lemma}\label{lem:pair}
+Suppose $X\ge Y\ge0$, and $u,v$ are in the strip at horizontal
+coordinates at most zero. For $d=|a-b|$ one has
+\begin{equation}\label{eq:pair}
+ |F(u)-F(v)|-cd\ \le\
+ P\left(A(K-Y)+B'(K-X)+\lambda(A^2+(B')^2)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At depth $x>0$, the angle subtended by $u,v$ is at most
+$2\arctan(1/(2x))$. Indeed the upward and downward slopes are bounded
+in magnitude by the corresponding available heights divided by $x$,
+and $\arctan$ is concave on the positive half-line. Thus the gradient
+of the difference of distances to $u,v$ has norm at most
+$1/\sqrt{x^2+1/4}$. Along $[a,b]$ this gives, for $Y>0$,
+\[
+ |F(u)-F(v)|\le d/\sqrt{Y^2+1/4}.
+\]
+In each row $c\ge1/\sqrt{q^2+1/4}+P(K-q)$. For $Y\ge q$ the gradient
+bound therefore suffices. The right side of \eqref{eq:pair} can be
+negative only when $Y<K<X$, where it is at least $-P(K-q)d$.
+
+For $Y\le q$ and $X\ge12$, write $p=X-Y$. The difference between an
+actual distance and its horizontal component is between zero and
+one, and at most $1/(2X)$ for the distance from $a$.
+Thus $p-1\le F(w)\le p+1/(2X)$ for every eligible $w$.
+The two inequalities
+\[
+ c>PK,\quad c(12-q)-1-1/24\ge PK(12-K)
+\]
+give $1+1/(2X)-c(X-q)\le-PK(X-K)$ as required. These exterior
+checks are included in \texttt{strip.py}.
+
+It remains to treat $0\le X\le12$ and $0\le Y\le q$.
+Reflecting vertically if necessary, suppose $0\le h\le k\le1$ and
+write $\zeta=k-h$. With $w=(-t,s)$, $t\ge0$, let
+\[
+ F_0=\sqrt{X^2+h^2}-\sqrt{Y^2+k^2},\qquad
+ F_1=\sqrt{X^2+(1-h)^2}-\sqrt{Y^2+(1-k)^2}.
+\]
+Always $F\le d$. For $s\le h$, $F$ is nondecreasing in both $s$ and
+$t$, by comparing the two slopes $(h-s)/(X+t)$ and $(k-s)/(Y+t)$.
+For $h\le s\le k$ it is nondecreasing in $s$. Thus $F\ge F_0$ for
+$s\le k$. At zero denominators use continuity.
+
+If $\zeta X>p(1-h)$, then for $s\ge k$ one has
+$(s-h)(Y+t)\ge(s-k)(X+t)$. Consequently $F$ increases with $s$
+and decreases with $t$ on this part of the domain. We obtain
+$F_0\le F\le F_1$ everywhere. In the other case, $s\ge k$ gives
+\[
+ F\ge \sqrt{X^2+1}-\sqrt{Y^2+1}=:F_2 .
+\]
+Indeed replace both vertical differences by the larger one, then
+increase this common difference to one and decrease $t$ to zero.
+Each step lowers the difference of distances. In this case
+$d\le\sqrt{p^2+1}$ and, for $X>0$,
+$d\le p\sqrt{1+1/X^2}$.
+
+The remaining four-variable comparison is verified in \texttt{pair.cpp}.
+It bisects a longest side of each unresolved box in $(X,Y,h,k)$.
+Discard a box if $Y>X$ or $h>k$ throughout. Use the smaller of the
+gradient estimate, when available, and the following upper bounds
+on $|F(u)-F(v)|-cd$.
+\begin{itemize}
+\item If $\zeta X>p(1-h)$ throughout, use
+$\min((1-c)d,F_1-cd)-F_0$.
+\item Otherwise use the larger of $(1-c)d-F_0$ and
+$(1-c)d-F_2$. In the second expression the upper bound on $d$
+from the preceding paragraph is adequate, since that expression is
+needed only where $\zeta X\le p(1-h)$.
+\end{itemize}
+Each expression uses outward interval endpoints. In particular for
+$B'(K-X)$ use the smallest possible $K-X$, and use the largest
+possible $B'$ if that factor is negative. Inputs are scaled by $10^8$
+and comparisons by $10^{16}$. Integer square roots are certified by
+squaring consecutive integers. A unit is subtracted after signed
+integer division in the lower bound to allow truncation toward zero.
+The table gives the number of boxes visited in each row, including
+internal nodes. The computation excludes every box without exhausting
+the grid.
+\end{proof}
+
+\section{The split}
+
+\begin{proof}[Proof of Theorem \ref{th:main}]
+Of the $m$ leftmost and $m$ rightmost labels, at least one group has
+mean absolute deviation from the median at least $B$.
+Either group can be chosen consecutively, since the projection along
+the boundary is monotone on each of the two chains between its extrema.
+Ties can be resolved by taking a limit of strictly convex polygons with
+distinct projections and a fixed choice of the two groups. Reflect the
+axis as necessary so the chosen group is to the right, and translate
+the median to zero. If $H=0$, both cap endpoints are to the left or at
+zero on the same line, so $g_i$ is constant throughout the chosen
+group and \eqref{eq:target} holds.
+
+Otherwise scale coordinates by $1/H$, placing the polygon in the
+unit strip. With $X_i$ the new abscissas of the selected vertices,
+Lemma \ref{lem:strip} gives $\sum_i X_i\ge mK$.
+Set $A_i=[K-X_i]_+$. Apply Lemma \ref{lem:pair} to each pair,
+interchanging the two points as necessary. Its left sides sum to
+$G-cD_A$. The right sides sum to
+\[
+ P\left[\left(mK-\sum_i X_i\right)\sum_i A_i
+       +\big((m-1)\lambda-1\big)\sum_i A_i^2\right]\le0 .
+\]
+Here $\sum_i A_i(K-X_i)=\sum_i A_i^2$ accounts for the omitted
+diagonal. Retaining this term permits the positive $\lambda$ in the
+first three rows. Since $c\le c_m$ in every row, \eqref{eq:target}
+follows. Rescaling preserves all the required inequalities.
+\end{proof}
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The proof for odd sizes from 15 onward uses two interval certificates. The smaller cases rely on the unrefereed work of Yorganc{\i} and Codex cited above. The nine-cycle examples in the repository are separate from this proof.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:29 UTC (04:29 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/balanced-splits}{\texttt{problems/balanced-splits}}.
+
+\begin{thebibliography}{9}
+\bibitem{tomar}
+T.~S.~Tomar,
+\emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5\#page=57}{preprint 2612.00226v5},
+Section 10, especially Conjecture 10.6.
+
+\bibitem{yc}
+\.I.~B.~Yorganc{\i} and Codex,
+\emph{Marked chord inequalities for odd polygons and sharp CAT(0)
+bounds for cycle complements}, version 5, 17 December 2026.
+\href{https://github.com/isobed18/dots-maths/blob/6868586ba093a2ce5231b28ac2983bd91e551117/papers/odd-cycle-complements/manuscript.md}{GitHub manuscript},
+Theorems 2a--2c and
+\href{https://github.com/isobed18/dots-maths/blob/6868586ba093a2ce5231b28ac2983bd91e551117/papers/odd-cycle-complements/appendix-b-analytic.md}{Appendix B}.
+\end{thebibliography}
+\end{document}

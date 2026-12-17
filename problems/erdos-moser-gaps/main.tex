@@ -1,0 +1,352 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.1in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Superpolynomial gaps between solutions in the Erdős–Moser equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.975}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The Erdős--Moser equation}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Superpolynomial gaps between solutions\\[.15em] in the Erdős--Moser equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\begin{abstract}
+For every fixed $B>1$ we propose that only finitely many pairs of solutions to the Erdős--Moser equation can have bases $m<n\le m^B$. The argument applies to a fixed rational multiple of the final power and to a fixed step in the sum. It would give $o(\log\log X)$ possible bases below $X$. The proof uses two auxiliary polynomial arguments. The first forces a formal relation between two scales. The second forces that relation to be algebraic in the coordinates of the first point. An analytic contraction then contradicts factorial growth of the derivative of a formal power series. A finite precision version gives a computable threshold for each rational $B>1$. The result permits infinitely many widely separated solutions.
+\end{abstract}
+
+\section{The gap problem}
+The Erdős--Moser conjecture predicts that
+\[
+ 1^k+2^k+\cdots+(m-1)^k=m^k
+\]
+has only the positive integer solution $(m,k)=(3,1)$. Bounds on the first possible further solution, including the continued-fraction method of Gallot, Moree and Zudilin \cite{GMZ}, address the initial range. We ask how far apart two further solutions would have to lie.
+
+Fix a positive rational $a$ and a positive integer $h$. Consider positive integers $m,k$ satisfying
+\begin{equation}\label{eq}
+ \sum_{\substack{1\le b<m\\ b\equiv m\pmod h}} b^k=a m^k .
+\end{equation}
+Taking $h=a=1$ gives the original problem. For the progression setting and recent real-root and continued-fraction estimates see also \cite{MR1,MR2}.
+\begin{theorem}\label{main}
+For each fixed $B>1$ there are only finitely many ordered pairs of solutions $(m,k),(n,l)$ of \eqref{eq} with $m<n\le m^B$.
+\end{theorem}
+
+\begin{corollary}
+The number of solutions with $m\le X$ is $o(\log\log X)$. If the bases form an infinite sequence $m_1<m_2<\cdots$, then
+\[
+ \frac{\log m_{i+1}}{\log m_i}\longrightarrow\infty.
+\]
+\end{corollary}
+\begin{proof}
+For fixed $m$ the sum after division by $m^k$ is strictly decreasing in $k$ whenever nonempty. Thus each base occurs at most once. By the theorem, consecutive values of $\log\log m$ eventually differ by at least $\log B$, for every fixed $B>1$. Taking $B$ arbitrarily large proves the count.
+\end{proof}
+
+In Section~7 we give an algorithm for the threshold and extend the result to small normalized discrepancies. The method leaves open finiteness of all solutions. In particular the original conjecture remains open. We use the transcendence of logarithms of positive algebraic numbers other than $1$ and the formal Weierstrass preparation and Newton--Puiseux theorems in characteristic zero. The proof is independent of any finite search.
+
+\section{A parameter in the expansion at infinity}
+
+Write $x=h/m$, $u=kx$, $z_0=a/(a+1)$ and $\lambda=-\log z_0$. In particular $\lambda$ is transcendental by the Hermite--Lindemann theorem. Define
+\[
+ M_s=\sum_{j\ge1}j^s z_0^j\in\mathbb Q,\qquad
+ J_j(x)=-\frac{\log(1-jx)}x=\sum_{s\ge0}\frac{j^{s+1}}{s+1}x^s .
+\]
+The moment formula follows by repeated application of $z\,d/dz$ to $z/(1-z)$ at $z=z_0$. In particular $M_0=a$ and $M_1>0$.
+
+Let $T$ be an indeterminate. Define
+\begin{equation}\label{formal}
+ F(x,T)=\sum_{s\ge0}f_s(T)x^s,\qquad
+ f_0(T)=T,\qquad
+ \sum_{j\ge1}z_0^j\exp\bigl(jT-F(x,T)J_j(x)\bigr)=a .
+\end{equation}
+Each exponent has zero constant term in $x$. Thus exponentiation is formal, and each coefficient before summation is a polynomial in $j,T$ times $z_0^j$. At order $s\ge1$ the coefficient contributed by $f_s$ is $-M_1 f_s$. This proves existence and uniqueness recursively, with $f_s\in\mathbb Q[T]$ of degree at most $s$. Indeed the coefficient of order $i\ge1$ in the exponent, once the new unknown is set to zero, has degree at most $i$, and multiplication adds the orders. We also have $F(x,0)=0$ by uniqueness.
+
+\begin{lemma}\label{asymptotic}
+For every fixed $N\ge0$, along solutions as $m\to\infty$,
+\[
+ u=\sum_{s=0}^N f_s(\lambda)x^s+O_N(x^{N+1}).
+\]
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq} is $\sum_{1\le j<1/x}\exp(-uJ_j(x))=a$. For fixed $u>0$ the sum tends to $1/(e^u-1)$ by domination by $e^{-ju}$. Monotonicity traps the real root near $\lambda$. On this neighborhood the absolute derivative in $u$ is bounded below by the contribution from $j=1$.
+
+Put $U(x)=\sum_{s=0}^N f_s(\lambda)x^s$. For $0\le t\le x$ small we have $U(t)\ge\lambda/2$. When $jx\le1/2$, differentiation of the series for $J_j$ gives $|J_j^{(i)}(t)|\le C_i j^{i+1}$. Consequently the $(N+1)$st derivative of $\exp(-U(t)J_j(t))$ is bounded by a fixed polynomial in $j$ times $e^{-j\lambda/2}$. Taylor's theorem therefore gives a total remainder $O_N(x^{N+1})$. For $jx>1/2$ the actual terms and all the corresponding Taylor coefficients, including those beyond the cutoff, have exponentially small summed tails. The retained coefficients sum to $a$ at order zero and zero through order $N$ by \eqref{formal}. The derivative bound transfers the residual to the root.
+\end{proof}
+
+We need both an elementary separation and a stronger obstruction to convergence. Differentiating \eqref{formal} coefficientwise at $T=0$ yields
+\begin{equation}\label{derivative}
+ F_T(x,0)=
+ \frac{M_1}{\displaystyle\sum_{s\ge0}\frac{M_{s+1}}{s+1}x^s}.
+\end{equation}
+The denominator has radius of convergence zero. Its $s$th coefficient is at least $(s+1)^s z_0^{s+1}$ by the single term $j=s+1$. Hence the reciprocal also has radius zero.
+
+\begin{lemma}\label{nonalgebraic}
+The series $F$ is transcendental over $\mathbb Q(T,x)$. There is no open complex disk about $\lambda$ on which $|f_s(T)|\le C^{s+1}$ for all $s$ and any fixed $C$.
+\end{lemma}
+\begin{proof}
+If a polynomial relation for $F$ held, substitute $F=T(F/T)$ and clear denominators. Divide out the common power of $T$ from the resulting polynomial in $x,T,F/T$. Setting $T=0$ gives a nonzero polynomial relation for $F_T(x,0)$. Algebraic formal series over $\mathbb C(x)$ converge near zero, contradicting \eqref{derivative}. For the second assertion, apply Cauchy's estimate for Taylor coefficients about $\lambda$ on a smaller disk. Since $\deg f_s\le s$ for $s\ge1$, evaluating the differentiated Taylor polynomial at $0$ gives $|f_s'(0)|\le C_1^{s+1}$ for a fixed $C_1$. This again contradicts \eqref{derivative}.
+\end{proof}
+
+\begin{lemma}\label{separation}
+There is a $\rho<1$ such that $m/n\le\rho$ for all pairs of sufficiently large distinct solution bases $m<n$.
+\end{lemma}
+\begin{proof}
+The linear coefficient of \eqref{formal} gives $f_1(T)=-bT$ with $b=M_2/(2M_1)=(2a+1)/2$. Also
+\[
+ f_2'(0)=b^2-M_3/(3M_1)=-a^2-a-1/12
+\]
+by \eqref{derivative}. Transcendence gives $f_2(\lambda)\ne0$. Thus for some $C\ne0,C'$ we have
+\[
+ \frac{k}{m/h-b}=\lambda+\frac{C}{m^2}+\frac{C'}{m^3}+O(m^{-4}).
+\]
+Indeed $C=h^2 f_2(\lambda)$. The displayed values at distinct sufficiently large integer bases are distinct. The explicit part is eventually strictly monotone with successive differences of size asymptotic to $2|C|/m^3$, which dominate the errors. If $n/m\to1$, multiplying the difference by $(m/h-b)(n/h-b)$ gives a nonzero rational with bounded denominator tending to zero, impossible.
+\end{proof}
+
+\section{An auxiliary polynomial in four integer coordinates}
+Suppose contrary to Theorem~\ref{main} that infinitely many pairs have $m<n\le m^B$. Take a sequence with $m\to\infty$. Write $y=h/n$ and $v=ly$. With a fixed integer $A>B+1$ we have eventually
+\begin{equation}\label{range}
+ x^A\le y\le\rho x .
+\end{equation}
+The four integer coordinates are $h/x,u/x,h/y,v/y$.
+
+\begin{lemma}\label{poly}
+Some nonzero $P\in\mathbb Q[X_1,X_2,X_3,X_4]$ vanishes on the four integer coordinates eventually along this sequence.
+\end{lemma}
+\begin{proof}
+Use all monomials of total degree at most $d$. In each one substitute
+\[
+ h/x,\ F(x,T)/x,\ h/y,\ F(y,T)/y .
+\]
+In the resulting double Laurent series the exponents $i,j$ of $x^iy^j$ are at least $-d$. Impose the vanishing of the polynomial coefficient in $T$ at every position with $i+j\le0$ if $j\ge0$, or $i+Aj\le0$ if $j<0$. These are the only positions that need not decay in \eqref{range}. There are $O_A(d^2)$ such positions. Each coefficient has degree $O_A(d)$ by \eqref{formal}, so the required rational linear equations number $O_A(d^3)$. There are $\binom{d+4}{4}$ unknowns. Take a nonzero solution for fixed sufficiently large $d$ and clear its denominators.
+
+On the actual coordinates the resulting integer tends to zero. Indeed Lemma~\ref{asymptotic} permits truncation in both variables past order $(A+1)d+1$ with error $o(1)$ even after the divisions by $x,y$. The surviving finite terms tend to zero by construction. Thus the integer is eventually zero.
+\end{proof}
+
+Put $K=\mathbb Q(T)$ and consider the formal series
+\begin{equation}\label{R}
+ R(x,y)=x^dy^d P\bigl(h/x,F(x,T)/x,h/y,F(y,T)/y\bigr)\in K[[x,y]] .
+\end{equation}
+It is nonzero. The monomials in $h/x,F(x,T)/x$ are linearly independent over $K$ by Lemma~\ref{nonalgebraic}, and likewise in $y$. Their products in separate variables are independent, as one sees by taking a finite full-rank coefficient minor in the $x$ variable and then comparing the $y$ series. Moreover the coefficient at $x^iy^j$ is a polynomial in $T$ of degree at most $C(1+i+j)$ for a fixed $C$.
+
+\section{Extracting one formal branch}
+
+Identify $K$ with $\mathbb Q(\lambda)$ via $T\mapsto\lambda$ and fix an embedding of its algebraic closure in $\mathbb C$. Every nonzero algebraic element remains nonzero under this embedding. Evaluation of formal series below means evaluation of their individual coefficients.
+
+\begin{lemma}\label{branch}
+On a subsequence there are $e\ge1$ and a nonzero $\psi(t)\in t\overline K[[t]]$ such that, with $t=x^{1/e}>0$,
+\[
+ R(t^e,\psi(t))=0,\qquad
+ y=\sum_{j=1}^N\psi_j t^j+O_N(t^{N+1})
+ \quad\text{for every fixed }N .
+\]
+Here $\psi_j$ means the embedded coefficient in the real-variable estimate. If $f$ is the order of $\psi$ then $f\ge e$, and if $f=e$ the embedded leading coefficient is positive and at most $\rho$.
+\end{lemma}
+\begin{proof}
+Remove the largest common power of $x$ from $R$. The resulting series at $x=0$ is a nonzero series in $y$. Formal Weierstrass preparation followed by Newton--Puiseux gives, for some $e$,
+\[
+ R(t^e,y)=t^b W(t,y)\prod_{i=1}^s(y-\psi_i(t)),
+\]
+where $W$ is a unit and $\psi_i\in t\overline K[[t]]$. Repetitions and identically zero roots are allowed. The exact identity in Lemma~\ref{poly} and Lemma~\ref{asymptotic} imply that every finite truncation of $R(t^e,y)$ through total degree $J$ evaluates to $O_J(t^{J+1})$, since $y=O(t)$. This uses only expansions to fixed finite order. Truncate the factorization at the same order. The unit tends to a nonzero constant. Hence $s>0$, and the product of the $s$ differences using roots truncated at order $J$ is $O_J(t^{J+1-b})$.
+
+For each $N$, choosing $J$ so that $J+1-b\ge s(N+1)$ shows that some root truncated at $N$ approximates $y$ to $O_N(t^{N+1})$. To make the choice simultaneous, take $N$ beyond all orders of first difference among distinct roots. Then their truncations are separated by more than the permitted errors for small $t$. Select a subsequence on which the root at that order is fixed. For every higher fixed order a different root is impossible by the same separation. Finally $y\ge t^{eA}$ rules out the zero root, and the remaining assertions follow from \eqref{range}.
+\end{proof}
+
+\section{The second dimension count}
+For a finite-dimensional rational vector space $V\subset\overline K$ containing $1$, let $V^n$ denote the rational span of products of $n$ elements of $V$, with $V^0=\mathbb Q$. The powers are nested. We will use
+\begin{equation}\label{linear}
+ \dim_{\mathbb Q}V^n=O_V(n+1).
+\end{equation}
+Indeed, a basis of $V$ lies in a finite extension of $\mathbb Q(T)$. In a fixed field basis containing $1$, the multiplication matrices of the generators have rational-function entries with a common polynomial denominator $D(T)$. Products of length $n$ give entries with denominator $D(T)^n$ and numerator degrees $O_V(n)$. This proves \eqref{linear}.
+
+\begin{lemma}\label{complexity}
+For some $V$ as above and some integer $C$ we have $\psi_j\in V^{Cj}$ for $j\ge1$.
+\end{lemma}
+\begin{proof}
+Differentiate $R(t^e,y)$ in $y$ one fewer time than the multiplicity of the selected root. The resulting series $G(t,y)$ has $\psi$ as a simple root over $\overline K((t))$. Its coefficients at $t^iy^j$ still have degree $O(i+j+1)$ in $T$. Put $\nu=\operatorname{ord}_t G_y(t,\psi)$ and choose $N>\nu$. With $H$ the truncation of $\psi$ below order $N$, form
+\[
+ L(t,w)=t^{-N-\nu}G(t,H(t)+t^N w).
+\]
+Taylor expansion about $\psi$ shows that there are no negative powers of $t$, and $L(0,w)=c(w-\psi_N)$ for $c\ne0$. Indeed terms quadratic and higher have order at least $2N>N+\nu$. Since $H(0)=0$, each coefficient in $t$ is a polynomial in $w$.
+
+Choose $V$ containing $1,T,c^{-1}$ and the first $N$ coefficients of $\psi$. The equation for $Z=(\psi-H)/t^N-\psi_N$ is
+\[
+ Z=\sum_{r\ge1}t^r P_r(Z).
+\]
+All coefficients of $P_r$ lie in $V^{C r}$ for one fixed $C$. To see this, only terms $t^iy^j$ with $i+j\le r+N+\nu$ before the substitution can contribute. Their degrees in $T$ are linear in that bound, and the substitution uses at most $j$ coefficients of $H$ or $\psi_N$ and one factor $c^{-1}$. Induction now gives $[t^j]Z\in V^{Cj}$ because in each term the orders of the factors sum to $j-r$. Enlarging $C$ if necessary proves the claim.
+\end{proof}
+
+\begin{lemma}\label{alg}
+Both $\psi(t)$ and $F(\psi(t),T)$ are algebraic over
+$\mathbb Q(t^e,F(t^e,T))$.
+\end{lemma}
+\begin{proof}
+Consider the four Laurent series
+\begin{equation}\label{four}
+ h/t^e,\qquad F(t^e,T)/t^e,\qquad h/\psi,\qquad F(\psi,T)/\psi .
+\end{equation}
+They are asymptotic expansions of the four actual integer coordinates to every fixed order on the chosen subsequence. The divisions are valid since $\psi$ has finite order and nonzero leading coefficient.
+
+After multiplying each series by $t^f$, its coefficient of order $j\ge0$ belongs to $V^{C(j+1)}$ with $V,C$ enlarged once. For substitution into $F$ this follows from $\deg f_i\le i$ for $i\ge1$ and Lemma~\ref{complexity}. For the reciprocal include the inverse leading coefficient of $\psi$ in $V$ and use the geometric series for $(\psi/t^f)^{-1}$. A product of terms of positive orders adding to $j$ uses at most $j$ such terms, so the bound remains linear.
+
+A polynomial of degree at most $d$ in \eqref{four} has pole order at most $fd$. Each coefficient from order $-fd$ through $0$ lies in $V^{C'(d+1)}$, by adding the bounds for the factors of each monomial. Thus vanishing through order zero costs $O(d^2)$ rational linear conditions by \eqref{linear}. If any three of \eqref{four} were algebraically independent over $\mathbb Q$, their $\binom{d+3}{3}$ monomials of degree at most $d$ would give, for large fixed $d$, a nonzero Laurent series of strictly positive order represented by a polynomial with integer coefficients. Its value on the actual sequence would be an integer asymptotic to a nonzero constant times a positive power of $t$. This is impossible.
+
+The first two series in \eqref{four} are algebraically independent over $\mathbb Q$ by Lemma~\ref{nonalgebraic}. The other two must therefore be algebraic over the field of the first two. Taking quotients gives the assertion.
+\end{proof}
+
+The ground field in Lemma~\ref{alg} is essential. It contains the two coordinates of the first point. We did not adjoin $T$ to that field when counting the linear conditions.
+
+\section{An algebraic correspondence forces convergence}
+
+We turn the preceding algebraicity into a contradiction. For clarity we first specify the change of parameter. The finitely many generators in Lemma~\ref{complexity} belong to one finite extension of $\mathbb Q(T)$. Each element of that field determines an analytic germ in $T$ near $\lambda$, taking the embedded value there. Indeed one may use a primitive element and the simple-root implicit function theorem, since nonzero rational functions of $T$ have neither zeros nor poles at $\lambda$. The embedding specifies the desired simple root. Nonzero field elements have nonzero values there. This allows formal composition in $t$ with coefficients that are analytic germs, without assuming convergence in $t$.
+
+Since $F(0,T)=T$, there is a formal inverse $T=\Lambda(t,U)$ to $U=F(t^e,T)$ in the parameter, with $\Lambda(0,U)=U$. Its coefficients are found recursively by matching powers of $t$. For an algebraic coefficient function of $T$, substitution of $\Lambda$ means formal Taylor expansion about $U$. This change of parameter is invertible on formal series with germ coefficients. Apply it to the two series in Lemma~\ref{alg}, writing their images as $Y(t,U)$ and $W(t,U)$ respectively. Both satisfy nonzero polynomial equations over $\mathbb Q(t,U)$, since their field of definition transforms from $\mathbb Q(t^e,F(t^e,T))$ to $\mathbb Q(t^e,U)$.
+
+\begin{lemma}\label{convergent}
+The series $Y,W$ are jointly analytic near $(0,\lambda)$.
+\end{lemma}
+\begin{proof}
+For either series $Z$, take a polynomial $P(t,U,Z)$ over $\mathbb Q$ obtained from its separable minimal polynomial by clearing denominators. Then $P_Z(t,U,Z)$ is a nonzero series, of some finite order $\nu$ in $t$. Its first nonzero coefficient is an algebraic function of $U$ with nonzero value at $\lambda$. Indeed the coefficient functions after substitution remain algebraic, by implicit differentiation and finite Taylor expansion at each order. As in Lemma~\ref{complexity}, truncate $Z$ below some order $N>\nu$, substitute the truncation plus $t^N w$, and divide by $t^{N+\nu}$. The resulting equation is analytic in $t,U,w$ near $(0,\lambda,Z_N(\lambda))$, with nonzero derivative in $w$ there. The analytic implicit function theorem gives an analytic branch. Uniqueness of its formal coefficients gives exactly the series under consideration.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Write
+\[
+ Y(t,U)=t^f C(t,U),\qquad W(t,U)=U+t P(t,U)
+\]
+with $C,P$ analytic near $(0,\lambda)$. If $f=e$, Lemma~\ref{branch} gives $|C(0,\lambda)|<1$. Putting $B(t,T)=F(t^e,T)$ and reversing the change of parameter gives the formal identity
+\begin{equation}\label{fixed}
+ B-T=-tP(t,B)+\sum_{j\ge1} f_j(T)\,t^{fj}C(t,B)^j .
+\end{equation}
+The crucial fact is that the same coefficient functions $f_j$ occur on the two sides.
+
+Here are details of the contraction. Use the coefficient norm $\|G\|_r=\sum |G_i|r^i$ on series in $t$. It is submultiplicative and decreases upon truncation. Choose a small complex disk about $\lambda$, a number $\delta>0$, a bound $M$ and a sufficiently small $r>0$ so that for every $T$ in the disk and every polynomial $H$ with $\|H\|_r\le\delta$,
+\[
+ \|P(t,T+H)\|_r\le M,\qquad
+ r^{f-e}\|C(t,T+H)\|_r\le\theta<1,\qquad
+ rM\le(1-\theta)\delta .
+\]
+Indeed, majorize the Taylor expansions at $(0,\lambda)$ by absolute coefficients evaluated at $(r,|T-\lambda|+\delta)$. For $f=e$ the constant term of $C$ has modulus less than one, and for $f>e$ the factor $r^{f-e}$ suffices. All finite-order identities of germs used in \eqref{fixed} hold throughout a common small disk by analytic continuation of their analytic coefficients.
+
+Let $H_N=\sum_{j=1}^N f_j(T)t^{ej}$ and set $S_N=\|H_N\|_r$. Suppose $S_{N-1}\le\delta$, beginning with $S_0=0$. Through order $eN$ on the right of \eqref{fixed} we may replace $B$ by $T+H_{N-1}$ since each occurrence is multiplied by a positive power of $t$. Terms with $j>N$ do not contribute. Consequently
+\[
+ S_N\le rM+\sum_{j=1}^N |f_j(T)|r^{ej}\theta^j
+ \le rM+\theta S_N.
+\]
+Thus $S_N\le\delta$ for all $N$, uniformly in the disk. This forces $|f_N(T)|\le\delta r^{-eN}$ there, contradicting Lemma~\ref{nonalgebraic}.
+\end{proof}
+
+\section{A finite precision version}
+
+Define the normalized discrepancy at positive integers $m,k$ by
+\[
+ E(m,k)=\left|\sum_{1\le j<m/h}(1-jh/m)^k-a\right|.
+\]
+The method gives a stronger conclusion about very close approximations to the equation.
+
+\begin{theorem}\label{effective}
+Given $a,h$ as above and a rational $B>1$, there is a terminating algorithm producing positive integers $M,D$ such that
+\[
+ M\le m<n\le m^B
+ \quad\Longrightarrow\quad
+ E(m,k)>m^{-D}\ \text{or}\ E(n,l)>n^{-D}
+\]
+for all positive integers $k,l$.
+\end{theorem}
+\begin{proof}
+We use real quantifier elimination to establish computability. The finite systems are too large to suggest this as a practical numerical search.
+
+First, for every $j\ge0$ there are computable positive rationals $C_j,\epsilon_j$ such that
+\begin{equation}\label{close}
+ \left|u-\sum_{i=0}^j f_i(\lambda)x^i\right|
+ \le C_j x^{j+1}
+ \quad\text{if }0<x\le\epsilon_j,\quad E(m,k)\le m^{-j-1}.
+\end{equation}
+Here $u=kx$ and $x=h/m$. We detail how to obtain such constants. Bound $\lambda$ strictly between positive rationals $b_1,b_2$. Shrink $x$ so the truncation lies in $[b_1,b_2]$. In Lemma~\ref{asymptotic} one may bound the derivatives of $J_s$ for $sx\le 1/2$ by $2^{i+1}i!s^{i+1}$ at order $i$, from the integral $J_s(x)=\int_0^s(1-vx)^{-1}dv$. Repeated product differentiation now supplies explicit polynomial majorants times $\eta^s$ for all needed terms, where $\eta$ is rational with $e^{-b_1}<\eta<1$. For the tail $sx>1/2$ multiply the majorant by $(2sx)^{j+1}\ge1$. Summing uses only rational geometric moments and gives an explicit residual bound times $x^{j+1}$.
+
+At the two endpoints $b_1,b_2$ the same estimates with constant exponents and order zero give errors $O(x)$ with computed bounds from the limiting geometric sums. Those sums lie strictly on opposite sides of $a$. Shrink $x$ again so the stated discrepancy traps $u$ in this interval. For $x\le1/2$ the derivative contribution from the first term is at least $e^{-2b_2}$. Taking a positive rational lower bound and using $m^{-j-1}\le x^{j+1}$ gives \eqref{close}.
+
+Second, the separation in Lemma~\ref{separation} holds with computable rational $\rho<1$ and a computable starting bound when $E(m,k)\le m^{-4}$ and $E(n,l)\le n^{-4}$. Use \eqref{close} at $j=3$ to compute a bound for the $O(m^{-4})$ error and a positive lower bound for $|C|$. The strict monotonicity test then applies effectively. In the product-of-differences argument the leading absolute bound for $m/n\ge\rho$ is $|C|(\rho^{-1}-\rho)/h^2$, with a computably bounded $O(1/m)$ remainder for $\rho\ge1/2$. Choose $\rho$ sufficiently close to one and then $m$ large enough to put the bound below the reciprocal of a common denominator of $1/h$ and $b$.
+
+Choose an integer $A>B+1$. For each integer $H\ge4$, ask whether real variables $x,y,u,v$ satisfy the following finite conditions.
+\begin{enumerate}
+\item $0<x<1/H$ and $x^A\le y\le\rho x$.
+\item The inequalities on the left of \eqref{close} hold with their right-hand error bounds for $(x,u)$ and $(y,v)$ at every $0\le j\le H$.
+\item For every polynomial $P$ in four variables of total degree at most $H$ with integer coefficients of absolute value at most $H$, its value at $(h/x,u/x,h/y,v/y)$ is either zero or of absolute value at least one.
+\end{enumerate}
+This is a semialgebraic test after clearing positive denominators. The field $\mathbb Q(\lambda)$ is computably ordered. Reduce equality to polynomial identity using transcendence, and evaluate nonzero signs by interval refinement. Thus real quantifier elimination decides each test.
+
+If every test succeeded, choose one real witness for each $H$. These witnesses give the expansions to every fixed order along a sequence tending to zero. Every fixed integer polynomial eventually satisfies condition 3. These are exactly the properties used from Section~3 onward. In particular, in both dimension counts a polynomial tending to zero must eventually vanish. The argument through \eqref{fixed} would give the same contradiction. Hence a search terminates at some infeasible $H$.
+
+Take $D=H+1$ and $M$ so large that the separation estimate and all the required cutoffs in \eqref{close} hold, $h/M<1/H$, and $h/n\ge(h/m)^A$ whenever $M\le m<n\le m^B$. Any pair violating the conclusion would be a real witness for this infeasible test, since its four coordinates are integers.
+\end{proof}
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The analytic proof compares pairs of solutions. The verifier checks initial series coefficients and parameter counts. An isolated solution need not supply a second point. Finiteness remains open. Lean 4.33.1 verifies the dimension and vanishing arguments given the coefficient and decay hypotheses, the contraction bound and the zero-radius obstruction.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:19 UTC (04:19 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-gaps}{\texttt{problems/erdos-moser-gaps}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{GMZ} Y. Gallot, P. Moree and W. Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation $1^k+2^k+\cdots+(m-1)^k=m^k$ revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\bibitem{MR1} E. Mehdi-Nezhad and A. M. Rahimi.
+\href{https://arxiv.org/abs/2610.39315}{Uniform estimates for the Erdős--Moser equation and its analogue in arithmetic progressions}. Preprint (2026).
+\bibitem{MR2} E. Mehdi-Nezhad and A. M. Rahimi.
+\href{https://arxiv.org/abs/2611.28637}{A two-sided continued-fraction criterion for the Erdős--Moser equation and Erdős's 1949 problem}. Preprint (2026).
+\end{thebibliography}
+\end{document}

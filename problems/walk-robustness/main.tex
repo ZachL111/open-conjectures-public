@@ -1,0 +1,608 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Robust hitting and cover times on four graph families},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Robust hitting and cover times on four graph families}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Robust hitting and cover times on four graph families\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hit}{t_{\rm hit}}
+\newcommand{\cov}{t_{\rm cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{abstract}
+We give a pathwise transfer from bounds on all directed mean hitting
+times to cover time, valid for adaptive walks. A consequence is a
+comparison theorem for reversible chains under pointwise commute-time
+domination with sharp factor two even on simple graphs.
+We address the examples in Section 1.10 of Zuckerman's
+\emph{Markov Chain Robustness}. For boxes and tori of fixed dimension
+at least two, hypercubes and complete balanced trees, the proposed
+thresholds for both hitting and cover time are of order the reciprocal
+diameter. We control the stationary distribution of a perturbed walk
+by the sum of absolute currents in an electrical network. This argument
+allows nonreversible perturbations. In the other direction a reversible
+change of edge weights suppresses many well-separated targets at once.
+\end{abstract}
+
+\section{Results}
+
+Let $P$ be simple random walk on a finite connected simple graph $G$
+with $n$ vertices and $m$ edges. A standard $\eps$-adversary can choose
+the next row $Q(x,\cdot)$ after seeing the full history ending at $x$,
+subject to
+\[
+ (1-\eps)P(x,y)\le Q(x,y)\le (1+\eps)P(x,y)
+\]
+for every $y$. Let $\hit^+(\eps)$ be the supremum of the expected time
+to hit one target over starting vertices, targets distinct from the start
+and all such policies. For $\cov^+(\eps)$ the stopping rule is to have
+visited every vertex. Without the superscript these quantities refer
+to the original walk. Following \cite[Definitions 1.9 and 1.14]{Z},
+write $\rho_i(C)=\sup\{\eps\in[0,1): t_i^+(\eps)\le C t_i\}$
+for $i$ equal to hit or cov.
+
+\begin{theorem}\label{families}
+In each of the following families, for every fixed
+$C>1$ both $\rho_{\rm hit}(C)$ and $\rho_{\rm cov}(C)$ are
+$\Theta(1/\diam G)$.
+\begin{itemize}
+\item The grid $P_L^{\square d}$ or the torus $C_L^{\square d}$,
+for fixed $d\ge2$ and $L\to\infty$.
+\item The $k$-dimensional hypercube, as $k\to\infty$.
+\item The complete $b$-ary tree of height $h$, for fixed $b\ge2$
+and $h\to\infty$.
+\end{itemize}
+Constants may depend on the fixed family parameters and on $C$.
+\end{theorem}
+
+These families are suggested in \cite[Section 1.10]{Z}.
+The tree lower bound for hitting robustness and the transfer to cover
+robustness when $\cov\asymp\hit\log n$ already appear in
+\cite[Theorems 1.11 and 1.15]{Z}. The tree case below includes an
+attack giving the reverse bounds for both quantities. Our result
+concerns these graph families only. A diameter bound for general
+graphs has counterexamples \cite{I}. We do not address mixing thresholds.
+
+\section{From hitting times to cover times}
+
+\begin{lemma}[Transfer without loss in the factor]\label{transfer}
+Let $P$ be any finite irreducible Markov chain with stationary law
+$\pi$, and write $h_y(x)$ for the ordinary mean time to hit $y$ from $x$,
+counting time zero, and $h_y^+(x)$ for its supremum over admissible
+policies. Assume that after any history the continuation is an
+admissible policy from the current state. If $h_y^+(x)\le C h_y(x)$ for every ordered pair of distinct
+vertices, then from every starting point the expected time to cover
+any specified subset under any policy is at most $C$ times its
+ordinary expectation.
+\end{lemma}
+
+\begin{proof}
+Let $H_S(x)$ be the ordinary expected time to visit all of $S$,
+including time zero, and put $H_\varnothing=0$. For $S\ne\varnothing$
+define
+\[
+ a_y(S)=\pi(y)\bigl[1-(I-P)H_S(y)\bigr].
+\]
+These weights sum to one by stationarity and vanish off $S$ by the
+first-step equations. For $y\in S$ we have
+\[
+ a_y(S)=\pi(y)\left[\mathbf 1_{\{|S|=1\}}+
+       P(H_S-H_{S\setminus\{y\}})(y)\right].
+\]
+Indeed $H_S(y)=H_{S\setminus\{y\}}(y)$, and we apply the first-step
+equation to the latter when the smaller set is nonempty. Thus the
+weights are nonnegative. Moreover $a_y(S)$ increases weakly as $S$
+shrinks while retaining $y$. To see this, with $\tau_z$ the first
+visit to $z$ and the empty maximum taken as zero, write
+\[
+ H_S(x)-H_{S\setminus\{y\}}(x)
+ =\mathbb E_x^P\left[\left(\tau_y-
+        \max_{z\in S\setminus\{y\}}\tau_z\right)_+\right].
+\]
+Since $(I-P)h_y=1-\mathbf 1_{\{y\}}/\pi(y)$, the difference
+$H_S-\sum_y a_y(S)h_y$ is harmonic and therefore constant.
+
+Here is a pathwise identity. Fix a set $A$ to cover and a starting
+point $x_0$. On a path $(x_t)$ let $S_t=A\setminus\{x_0,\ldots,x_t\}$
+and let $T$ be the first time $S_T=\varnothing$. Put
+$\sigma_y=\min\{t:x_t=y\}$ for $y\in A$. For $0\le t<\sigma_y$ set
+\[
+ b_{t,y}=a_y(S_t)-a_y(S_{t-1})\ge0,
+ \qquad\text{taking the subtracted term as zero at }t=0.
+\]
+For $t<T$, since $H_{S_t}(x_{t+1})=H_{S_{t+1}}(x_{t+1})$,
+\[
+ H_{S_t}(x_t)-H_{S_{t+1}}(x_{t+1})
+ =\sum_{y\in S_t}a_y(S_t)\bigl[h_y(x_t)-h_y(x_{t+1})\bigr].
+\]
+Expand $a_y(S_t)=\sum_{s=0}^t b_{s,y}$ and sum over $t<T$.
+Each increment contributes until time $\sigma_y$, when $h_y$ vanishes.
+Doing the same with $\sum_{y\in S_t}a_y(S_t)=1$ gives the two identities
+\[
+ H_A(x_0)=\sum_{y\in A}\sum_{s<\sigma_y} b_{s,y}h_y(x_s),
+ \qquad T=\sum_{y\in A}\sum_{s<\sigma_y} b_{s,y}(\sigma_y-s).
+\]
+Under any admissible policy $T$ is almost surely finite by the
+single-target bounds. On $\{s<\sigma_y\}$ the increment $b_{s,y}$ is
+known from the history through time $s$, and the conditional expectation
+of $\sigma_y-s$ is at most $C h_y(x_s)$. Taking expectations in the
+second identity, using nonnegativity to interchange sums, gives the
+claim by the first identity.
+\end{proof}
+
+\begin{theorem}[Commute-time comparison]\label{two}
+Let $P,Q$ be finite irreducible reversible chains on the same state
+space, allowing holding probabilities. If the commute times satisfy
+$\kappa_Q(x,y)\le L\kappa_P(x,y)$ on all pairs, then
+\[
+ \cov(Q)\le 2L\cov(P).
+\]
+The constant two is best possible even for simple unweighted graphs. The same upper
+bound applies to the expected time under $Q$ to cover and then return
+to the starting point, from any start.
+\end{theorem}
+\begin{proof}
+Fix the start $x$ and apply the preceding identities to a $Q$-path
+covering all states, using weights from $P$. Write $z=x_T$. For either
+reversible chain $B$ write
+\[
+ h^B_y(v)=\tfrac12\kappa_B(v,y)+F_B(y)-F_B(v)
+\]
+by Tetali's formula (proved below, with the potential scaled by half
+the volume). Use conductances $c_{uv}=\pi_B(u)B(u,v)$, counting a holding loop once toward the weighted degree. Then the volume equals one. The total weighted sum of the potential differences over
+the issued increments is $F_B(z)-F_B(x)$. Indeed, expand each difference
+along the path until its target is reached. The total weight in effect
+at every step is one. Adding a final term from $z$ to $x$ cancels the
+potential. Hence pathwise
+\[
+ \sum_{y,s<\sigma_y} b_{s,y}h^Q_y(x_s)+h^Q_x(z)
+ \le L\left(H_V^P(x)+h^P_x(z)\right)
+ \le 2L\cov(P).
+\]
+Conditioning at each issue time shows that the left side has expectation
+equal to the cover-and-return mean under $Q$. This proves the result.
+
+Sharpness already holds for simple unweighted graphs, even if $Q$
+is obtained by adding edges to $P$. For an integer $s$ use two stars
+with $s$ leaves each, joining the centers by a path of
+$r=\lceil\sqrt s\rceil$ edges to form $P$'s graph. For $Q$ add all
+edges among the leaves of the first star. Write $m_P,m_Q$ for the edge
+counts. Rayleigh monotonicity gives the comparison with $L=m_Q/m_P$,
+since resistances cannot increase and commute time is twice the edge
+count times resistance. For $P$ either crossing from center to center
+has mean $m_P r$ by symmetry. From any start, first reaching a center
+takes $O(r^2+1)$ steps in expectation by the path recurrence. Cover
+its own leaves, return to that center, cross, and cover the other
+leaves. Each round of collecting leaves from its center costs
+$O(m_P\log s)$ by Matthews' bound applied to that set, since the
+mean times between leaves of the same star are $2m_P$ by symmetry
+and the center-to-leaf mean is $2m_P-1$. Hence
+$\cov(P)=(1+o(1))m_Pr$.
+For $Q$, the mean time from the first center to the second is
+\[
+ \sum_{j=1}^r \big(s(s+1)+2j-1\big)=s(s+1)r+r^2
+   =(2-o(1))m_Qr ,
+\]
+by summing the starting-side degree totals across the successive
+bridges. This hitting time is a lower bound for $\cov(Q)$.
+Thus $\cov(Q)/(L\cov(P))\to2$.
+\end{proof}
+
+This gives an explicit constant in the comparison of
+Ding, Lee and Peres \cite[Theorem 1.6]{DLP} and a proof that does
+not use the Gaussian free field. Lemma~\ref{transfer} requires bounds
+for each ordered pair separately. A single bound on the maximum
+hitting time does not supply that hypothesis.
+
+\section{A criterion using the absolute current}
+
+Write $\cL$ for the combinatorial Laplacian and $\pi(x)=\deg(x)/(2m)$.
+Use unit conductances, let $R_0(x,y)$ be the effective resistance and
+let $R_*=\max_{x,y}R_0(x,y)$. Define
+\[
+ J=\max_y\sum_{\{x,z\}\in E}|g_y(x)-g_y(z)|,\qquad
+ \cL g_y=\delta_y-\pi.
+\]
+Potential differences are unique. Here the sink is distributed
+according to the ordinary stationary law.
+
+\begin{proposition}\label{general}
+If $\eps\le1/2$ and $\eps J\le1/8$, then
+$\hit^+(\eps)\le6mR_*$ and $\cov^+(\eps)=O(mR_*\log n)$.
+\end{proposition}
+
+\begin{proof}
+First fix admissible rows and write $\nu$ for their stationary law.
+For $f=\nu/\pi$ we have
+\[
+ f(y)-1=\sum_x f(x)\cL g_y(x)
+ =2m\nu(I-P)g_y=2m\nu(Q-P)g_y.
+\]
+Subtract $g_y(x)$ in each row on the right and use the relative bound
+to obtain $|f(y)-1|\le 2\eps J\|f\|_\infty$. Hence
+$\|f\|_\infty\le4/3$ and $\min f\ge2/3$.
+
+For distinct $x,y$ let $v$ equal one at $x$, zero at $y$, and be
+$Q$-harmonic elsewhere. Then
+\[
+ \nu(x)\Pr_x^Q(H_y<H_x^+)
+ =\langle v,(I-Q)v\rangle_\nu
+ =\tfrac12\sum_{a,z}\nu(a)Q(a,z)(v(a)-v(z))^2
+ \ge\frac1{6mR_0(x,y)}.
+\]
+Here $H_x^+$ is the first positive return. The last step uses
+$\nu(a)Q(a,z)\ge1/(6m)$ on directed edges and the unit-voltage
+minimum-energy principle. The reciprocal of the left side is the
+commute time. Indeed one repeats excursions from $x$, with mean length
+$1/\nu(x)$, through the first one hitting $y$, and uses the strong
+Markov property there. This also proves the ordinary identity
+$H(x,y)+H(y,x)=2mR_0(x,y)$ for mean hitting times, since the ordinary
+harmonic potential minimizes the energy.
+
+For a single target the supremum is attained by fixed rows. To see
+this, values are uniformly finite because a prescribed path to the
+target of length at most $n-1$ has a uniformly positive chance in
+every block. The optimal finite-horizon values for truncated hitting
+times increase to the supremum. Their one-step recursion passes to
+the limit in finite dimension. Choose maximizing rows in the limiting
+recursion by compactness. Iteration until hitting the target, using
+the uniform tail bound, gives the claimed attainment. This proves the
+first assertion for arbitrary history dependence. For the second,
+conditional on any history, each missing target has chance at least
+$1/2$ to be hit in the next $\lceil 12mR_*\rceil$ steps. A union bound
+over targets and summation of $\min(1,n2^{-j})$ over blocks suffices.
+\end{proof}
+
+\begin{lemma}\label{flows}
+On trees $J\le\diam G$. On a Cartesian product of paths or cycles
+of orders $L_1,\ldots,L_k$ at least two, $J\le\sum_i L_i$.
+\end{lemma}
+
+\begin{proof}
+On a tree average the unit flows on paths from the source to sinks
+drawn from $\pi$. For the product first use the uniform sink. The
+potential for this problem is
+\[
+ g_y^0=\int_0^\infty\left(e^{-t\cL}\delta_y-\one/n\right)\,dt,
+\]
+by diagonalization. The heat kernel is a product because the coordinate
+Laplacians commute. In the sum of absolute edge differences in one
+direction the other coordinate probabilities sum to one. Thus we need
+only bound the time integral of the sum of absolute edge differences
+of the one-dimensional heat kernel.
+
+On a cycle of order $l$ the heat kernel started at zero decreases
+weakly with cyclic distance at each time. Indeed differences of
+successive radial values solve a linear differential system with
+nonnegative off-diagonal entries, by subtracting adjacent heat
+equations with reflection at the endpoints. At the source the
+derivative is twice the first neighbor value minus twice the source
+value. At the opposite endpoint the inward difference has rate two
+for even $l$ and one for odd $l$. The difference vector thus stays
+nonnegative by the matrix exponential after a diagonal shift.
+The absolute sum is twice the difference between the source value
+and its antipodal minimum. Its integral is the resistance between
+those two points, by symmetry and the potential formula above, at most
+$l/4$ by parallel paths. On a path of order $l$ fold a cycle of
+order $2l$ by pairing $i$ with $2l-1-i$ in zero-based indices.
+Summing the probabilities in each pair gives exactly the path heat
+equation including the endpoints. The edge variation cannot increase,
+so its integral is at most $l/2$. Finally $g_y^0-\sum_z\pi(z)g_z^0$
+solves the desired problem. The triangle inequality gives the lemma.
+\end{proof}
+
+\section{A simultaneous attack on many targets}
+
+We record a criterion for the opposite direction. Suppose $D=\diam G$
+tends to infinity. Let $\phi$ be a nonnegative 1-Lipschitz function on
+vertices, zero on a region containing $\Omega(m)$ edges. Suppose there
+are $n^{\Omega(1)}$ target vertices with the following property.
+For each distinct pair there is a unit-voltage test function separating
+them, with unit-conductance energy at most $A/R_*$ and all its nonzero
+edge differences on edges with both endpoints satisfying $\phi\ge cD$.
+Here $c>0$ and $A$ are fixed.
+\begin{lemma}\label{attack}
+Under these conditions $\hit=\Theta(mR_*)$ and
+$\cov=\Theta(mR_*\log n)$. For every fixed $C>1$, both robustnesses
+are $O_C(1/D)$.
+\end{lemma}
+\begin{proof}
+Give an edge $\{x,z\}$ conductance
+\[
+ w_{xz}=\exp\big(-K(\phi(x)+\phi(z))/D\big)
+\]
+for fixed $K\ge0$. The sum of all conductances is $\Theta(m)$
+uniformly in $K$. At each vertex the incident weights differ by a
+factor at most $e^{2K/D}$, so the reversible walk lies in the allowed
+interval for $\eps=e^{2K/D}-1$. For large $D$ this is less than one.
+The test functions and the Dirichlet principle give pairwise
+resistances at least $e^{2cK}R_*/A$. They are also at most $e^{2K}R_*$
+by comparison since $\phi\le D$.
+
+For completeness, let $\mu$ be the new stationary law, $V$ the sum of
+weighted degrees and $R_w$ the weighted resistance. Put
+$F(x)=\sum_z\mu(z)R_w(x,z)$. The mean hitting time is
+\[
+ H_w(x,y)=\tfrac V2\big(R_w(x,y)+F(y)-F(x)\big).
+\]
+This is Tetali's formula \cite{T}. It follows by writing
+$R_w(x,y)=M_{xx}+M_{yy}-2M_{xy}$ for the weighted Laplacian
+pseudoinverse $M$. The right side then vanishes at $y$ and applying
+the weighted Laplacian in $x$ gives $V(\mu-\delta_y)$, exactly the
+hitting-time equations. Partition the range of $F$ on the targets
+into intervals of width $e^{2cK}R_*/(2A)$. The number needed depends
+on $K$ and the fixed constants only. A largest class retains
+$n^{\Omega(1)}$ targets, with log size at least half the original log
+size for large $n$ at fixed $K$. All distinct ordered hitting times
+there are $\Omega(e^{2cK}mR_*)$, with constant independent of $K$.
+Matthews' lower bound on this subset \cite{M} gives cover time
+$\Omega(e^{2cK}mR_*\log n)$. Use $K=0$ and Proposition~\ref{general}
+at zero for the ordinary estimates. Then take $K$ sufficiently large
+depending on $C$ to obtain the attack.
+\end{proof}
+
+\section{Applying the criteria}
+
+Write $D=\diam G$. By Lemma~\ref{flows}, $J=O(D)$ in each family.
+We check the assumptions of Lemma~\ref{attack}.
+
+\paragraph{Grids and tori.}
+Use $\phi$ equal to distance from the slab with first coordinate
+between $0$ and $\lfloor L/4\rfloor$, numbering from zero. This
+slab contains a positive fraction of the edges. Choose targets from
+a subbox with all coordinates between $L/2$ and $5L/8$, on a mesh
+of spacing $\lceil 4\sqrt L\rceil$. There are $\Omega(L^{d/2})$
+targets. Throughout the balls of radius $\lfloor\sqrt L\rfloor$
+around them, $\phi=\Omega(L)$. We use
+\[
+ R_*=
+ \begin{cases}
+ O(\log L)&d=2,\\
+ O(1)&d\ge3.
+ \end{cases}
+\]
+Indeed a path factor has orthonormal cosine modes proportional to
+$\cos(\pi j(x+1/2)/L)$, $0\le j<L$, with eigenvalues
+$2-2\cos(\pi j/L)$. A cycle has the Fourier modes and eigenvalues
+$2-2\cos(2\pi j/L)$ with frequencies represented by least absolute
+residues. The tensor products have squared amplitudes at most $2^d/L^d$
+and nonzero eigenvalues bounded below by a constant times
+$\|j\|_2^2/L^2$. The pseudoinverse expression for resistance thus gives
+$O_d(L^{2-d}\sum_{s=1}^L s^{d-3})$ by grouping frequencies by
+$\|j\|_\infty=s$.
+
+In dimensions at least three use the indicator of one target as the
+test function. In dimension two put $a=\lfloor\sqrt L\rfloor$ and
+take a function of distance from the first target, one at zero, dropping
+by $1/(s H_a)$ from distance $s-1$ to $s$ for $1\le s\le a$, then
+zero. Here $H_a=\sum_{s=1}^a 1/s$. At most $O(s)$ edges cross each
+such shell. The energy is $O(1/\log L)$, as required.
+
+\paragraph{Hypercubes.}
+Take $\phi(x)=(k/2-|x|)_+$, where $|x|$ denotes Hamming weight. A
+positive fraction of edges have both endpoints of weight at least
+$k/2$, by symmetry and the $O(k^{-1/2})$ bound for the largest
+binomial point probability. Use every vertex of weight
+$\lfloor k/4\rfloor$ as a target. There are exponentially many and
+their incident edges lie in $\phi=\Omega(k)$. The indicator test has
+energy $k$. The orthonormal Walsh characters have squared amplitude
+$2^{-k}$ and eigenvalue $2j$ at weight $j$. Therefore
+\[
+ R_*\le 2^{1-k}\sum_{j=1}^k\binom kj/j=O(1/k),
+\]
+using $1/j\le2/(j+1)$.
+
+\paragraph{Balanced trees.}
+Fix one child of the root. Set $\phi$ equal to depth on its subtree
+and zero elsewhere. All other root branches together contain a
+positive fraction of the edges. Pick one descendant leaf for each
+vertex in the chosen branch at depth $\lfloor h/2\rfloor$. There are
+$b^{\lfloor h/2\rfloor-1}$ targets. To distinguish a leaf from the
+others, take a linear voltage drop from one at that leaf to zero at
+its ancestor of depth $\lfloor h/2\rfloor$. Extend constantly on
+each component branching off this path. Every nonzero drop has both
+endpoints at depth at least $\lfloor h/2\rfloor$ in the chosen subtree.
+The energy is at most $2/h$ and $R_*=2h$.
+
+\section{Small relative errors for all starting pairs}
+
+We now obtain the lower robustness bounds for \emph{every} fixed
+$C>1$. Write $h_y(x)$ for the ordinary mean and $h_y^Q(x)$ for a
+fixed admissible kernel. Under the assumptions of
+Proposition~\ref{general},
+\begin{equation}\label{relative}
+ |h_y^Q(x)-h_y(x)|\le16\eps J m R_0(x,y).
+\end{equation}
+Indeed $h_y=2m(g_y(y)-g_y)$ by the first-step equations, so
+$\sum_z\pi(z)|(Q-P)h_y(z)|\le 2\eps J$.
+The expected occupation vector through a trip from $x$ to $y$ and
+back to $x$, excluding the final time, is the mean commute time
+times $\nu$. This follows by counting departures and arrivals, which
+agree in expectation, and normalizing. Telescoping $h_y$ up to the
+first hit of $y$ bounds the absolute error by the expected sum of
+$|(Q-P)h_y|$ before that hit. Extend the nonnegative sum through the
+trip back. Use the commute bound $6mR_0(x,y)$ from its proof above and
+$\nu/\pi\le4/3$ to obtain \eqref{relative}.
+
+For tori and hypercubes an automorphism exchanges any two vertices,
+so $h_y(x)=mR_0(x,y)$. For trees the following independent proof
+gives relative comparison. A fixed $Q$ is reversible, by assigning
+positive weights along edges recursively so that
+$w_{uz}=s_u Q(u,z)=s_z Q(z,u)$, starting with $s_o=\deg(o)$ at a
+root. Then $s_u/\deg(u)$ changes by a factor between
+$(1-\eps)/(1+\eps)$ and its reciprocal at each edge. Thus all edge
+weights lie between $e^{-O(\eps D)}$ and $e^{O(\eps D)}$ where
+$D=\diam G$ and $\eps\le1/2$. The mean time across an oriented edge
+$uz$ is the sum of weighted degrees on the $u$ side of the cut divided
+by $w_{uz}$, by summing the hitting equations on that side. Adding
+along the unique path gives the same relative control for every pair.
+
+\begin{lemma}\label{box}
+On the grid in Theorem~\ref{families} there is $c_d>0$ with
+$h_y(x)\ge c_d mR_0(x,y)$ for all distinct $x,y$.
+\end{lemma}
+\begin{proof}
+First $h_y(x)\ge c'_d m$. The minimum off $y$ occurs at a neighbor
+by the first-step equations, and $\sum_{z\sim y} h_y(z)=2m-\deg(y)$.
+Any two neighbors are linked avoiding $y$ by at most four steps,
+using an adjacent square for perpendicular directions and a parallel
+detour for opposite ones. Hence the minimum neighbor value is at least
+$(2d)^{-4}$ times the largest. This suffices when $d\ge3$ by the
+resistance estimate above.
+
+For $d=2$ let $\mathcal T$ be the torus of side $N=2L$ and fold
+each coordinate as in Lemma~\ref{flows}. Regard $x,y$ as points of
+the initial $L$ by $L$ cell and let $W$ be the four preimages of $y$.
+Write $R$ for torus resistance. Heat kernel folding gives
+\[
+ g_y^0(y)-g_y^0(x)=\tfrac12\sum_{w\in W}(R(x,w)-R(y,w)).
+\]
+Indeed summing the torus heat kernels with sources in $W$ at a fixed
+lift gives the box kernel by symmetry and folding. On the torus
+$g_w^0(w)-g_w^0(z)=R(z,w)/2$ by translation and reflection.
+
+Uniformly in shortest coordinate lifts of the displacement $v$, we have
+\[
+ R(0,v)=\pi_{\rm circ}^{-1}\ln(1+\|v\|_\infty)+O(1)
+\]
+where $\pi_{\rm circ}$ denotes the circle constant. Here are details
+with $\pi$ denoting that constant in the Fourier expressions.
+Put $r=\|v\|_\infty\ge1$. The resistance formula from the frequency
+basis gives
+\[
+ R(0,v)=\frac1{2\pi^2}\sum_{j\ne0}
+       \frac{1-\cos(2\pi j\cdot v/N)}{\|j\|_2^2}+O(1)
+\]
+over centered frequency representatives. Replacing
+$4\sum_i\sin^2(\pi j_i/N)$ by $4\pi^2\|j\|_2^2/N^2$ in the denominator
+costs $O(1/N^2)$ per summand after normalization, by Taylor's bound
+and the uniform lower bound on the eigenvalues. Frequencies
+$\|j\|_\infty\le N/r$ contribute $O(1)$ by $1-\cos u\le u^2/2$.
+On each successive dyadic shell $s<\|j\|_\infty\le2s$, the cosine
+sum with weight $\|j\|_2^{-2}$ is $O(N/(rs))$. Indeed sum along a
+coordinate with displacement of magnitude $r$. Partial exponential
+sums are $O(N/r)$, there are $O(s)$ slices and on each the weight
+has size and total variation $O(s^{-2})$. These bounds sum to $O(1)$.
+The remaining constant terms sum before normalization to
+$2\pi\ln r+O(1)$ by comparing with the planar integral of
+$\|z\|_2^{-2}$ over the square annulus. The unit-cell errors are
+$O(\|j\|_2^{-3})$, summable, and changing the outer scale by a fixed
+factor costs $O(1)$.
+
+For each $w\in W$ the torus distance in the maximum norm from $x$
+to $y$ is at most that from $x$ to $w$, by folding. Hence the distance
+from $y$ to $w$ is at most twice the latter and each term other than
+$w=y$ is bounded below by $-O(1)$. Furthermore
+$R(x,y)\ge R_0(x,y)/4$ by lifting a unit-voltage function from the
+box, multiplying its energy by four. Replacing the uniform sink by
+the degree law in the box changes the potential difference by at most
+$O(\ln L/L)$ since the laws differ in total variation by $O(1/L)$
+and $g_z^0$ has oscillation at most $R_*$ by averaging two-point
+potentials. Thus $h_y(x)/(2m)\ge R_0(x,y)/8-O(1)$. Combine this
+with the positive uniform lower bound to finish the proof.
+\end{proof}
+
+For every fixed $C>1$ choose a sufficiently small constant $c>0$.
+For $\eps\le c/D$, the preceding comparisons and the fixed-row
+reduction in Proposition~\ref{general} give $h_y^+(x)\le C h_y(x)$
+for all distinct pairs in all four families. Lemma~\ref{transfer}
+gives the identical factor for cover times. Together with
+Lemma~\ref{attack} this proves Theorem~\ref{families}.
+\hfill$\square$
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The finite tests concern currents, potentials and walk identities. The transfer argument and asymptotic estimates are analytic. Lean 4.33.1 verifies the ordered-pair comparison and the factor-two bound for reversible chains from finite Bellman equations.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:26 UTC (04:26 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/walk-robustness}{\texttt{problems/walk-robustness}}.
+
+\begin{thebibliography}{9}
+\bibitem{Z} D. Zuckerman, \emph{Markov Chain Robustness},
+ITCS 2026, LIPIcs 362, 118, 1--22.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.118}{Proceedings}.
+\bibitem{DLP} J. Ding, J. R. Lee and Y. Peres, \emph{Cover times,
+blanket times, and majorizing measures}, Ann. of Math. 175
+(2012), 1409--1471. \href{https://annals.math.princeton.edu/2012/175-3/p08}{Article}.
+\bibitem{T} P. Tetali, \emph{Random walks and the effective resistance
+of networks}, J. Theoret. Probab. 4 (1991), 101--109.
+\bibitem{M} D. Aldous and J. Fill, \emph{Reversible Markov Chains
+and Random Walks on Graphs},
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch6.S6.html}
+{Section 6.6.1, Matthews' method}.
+\bibitem{I} \emph{Small diameter does not control hitting-time robustness},
+Evidence Press, 22 October 2026.
+\href{https://evidencepress.org/releases/diameter-hitting-time-robustness/}
+{Release and manuscript}.
+\end{thebibliography}
+\end{document}

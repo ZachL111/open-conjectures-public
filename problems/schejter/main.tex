@@ -1,0 +1,396 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Multiple illumination of Schejter's body},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Multiple illumination of Schejter's body}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Multiple illumination of Schejter's body\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\begin{abstract}
+Schejter constructed the convex hull of three complex discs to disprove
+a fractional illumination conjecture and bounded its ordinary illumination
+number between five and six. We show that six directions are necessary.
+For multiplicity $m\ge2$ the exact answer is $\lfloor9m/2\rfloor+1$.
+We also give fourteen directions illuminating the product of this body
+with a disc, attaining Schejter's lower bound. The proof couples endpoints
+on the three generating circles and uses an exact finite covering check.
+\end{abstract}
+
+\section{The body and the statements}
+
+For a convex body $L$, say that $u$ illuminates $x\in\partial L$ if
+$x+tu\in\operatorname{int}L$ for some $t>0$. Write $I_m(L)$ for the
+least length of a list of directions illuminating every boundary point
+at least $m$ times~\cite{Sri}, and $I=I_1$. A finite list can always be
+perturbed to have distinct directions. Indeed, the illumination relation
+is open, and a finite subcover of the boundary by neighborhoods with
+$m$ specified witnesses allows simultaneous small perturbations.
+
+Write $D\subset\mathbb C$ for the closed unit disc, $\omega=e^{2\pi i/3}$,
+and
+\[
+ v_j=(\omega^j,\omega^{-j}),\qquad C_j=\{e^{i\theta}v_j:\theta\in\R\},
+ \qquad K=\operatorname{conv}\bigcup_{j=0}^2 C_j.
+\]
+Rotem, Schejter and Slomka~\cite{RSS} proposed two complex analogues of
+Hadwiger's illumination conjecture. Schejter~\cite{Sch} showed that
+$K$ has fractional illumination number $9/2$ and that $K\times D^r$
+violates the proposed ordinary bound for $r\ge2$. In particular, he gave
+$5\le I(K)\le6$ and $I(K\times D)\ge14$.
+
+\begin{theorem}\label{thm:main}
+For the above body,
+\[
+ I(K)=6,\qquad I_m(K)=\lfloor9m/2\rfloor+1\quad(m\ge2),
+ \qquad I(K\times D)=14 .
+\]
+\end{theorem}
+
+These values concern one body and one product. They leave the general
+real illumination problem open. The product in complex dimension three
+requires fewer directions than the fifteen for $D^3$~\cite{RSS}.
+
+It suffices to illuminate the generating circles, or $C_j\times\partial D$
+in the product. A boundary point is a convex combination of generators.
+Any direction illuminating a generator with positive coefficient also
+illuminates that point, by taking the corresponding fraction of the
+step. In a product a direction works precisely when it works in each
+boundary coordinate, since steps can be decreased.
+
+\section{Obstructions on three circles}
+
+For this section measure angles in units of $\pi/3$ so the period is six.
+The following refinement of the upper arcs in~\cite[Lemma 2]{Sch} is
+useful.
+
+\begin{lemma}\label{lem:pair}
+For each direction, all points it illuminates on the three circles
+lie in a pair of open arcs on distinct circles with antipodal angular
+centers. Their lengths lie in $[1,3]$ and sum to four.
+If their starting angles in the positive orientation are
+$s$ and $s'$, their ends are respectively $s'-1$ and $s-1$ modulo six.
+\end{lemma}
+
+\begin{proof}
+If either component of $u$ is zero, no generator is illuminated, as
+$K\subset D^2$. Otherwise let $\alpha,\beta$ be the arguments of
+$-u_1,-u_2$. At circle $j$ both coordinates must move inward, so the
+angle lies in the intersection of open semicircles centered at
+$\alpha-2j,\beta+2j$. The circular separation is
+$\rho(\beta-\alpha,2j)$. Moreover, the complex functional
+$z\mapsto u_2z_1-u_1z_2$ is constant on every line parallel to $u$.
+Its maximum modulus on $K$ is attained on each circle whose separation
+is largest, by expanding the squared modulus. None of these circles
+can be illuminated.
+
+Choose the two consecutive sites $2j,2(j+1)$ whose closed short arc
+contains $\beta-\alpha$, using indices modulo three. The omitted site
+is farthest, possibly tied. Take lifts with
+$\beta-\alpha=2j+\eta$, $0\le\eta\le2$.
+On the first circle the semicircle centers have representatives
+$\alpha-2j,\alpha-2j+\eta$. On the second the corresponding pair is
+$\alpha-2j-2,\alpha-2j-2+\eta-2$.
+Their midpoints differ by three. The lengths of the intersections
+are $3-\eta$ and $1+\eta$. This proves the endpoint identities as well.
+\end{proof}
+
+If $N$ directions illuminate with multiplicity $m$, the enclosing arcs
+must cover each of the three circles at least $m$ times. Their total
+length is strictly greater than $18m$. In fact at the start of any
+arc at least $m$ other open arcs are present, giving excess on a
+nonempty interval. Thus $4N>18m$.
+
+\begin{proposition}\label{prop:five}
+Five directions cannot illuminate $K$.
+\end{proposition}
+
+\begin{proof}
+Suppose five pairs from Lemma~\ref{lem:pair} suffice. Each circle needs
+at least three arcs since two open semicircles cannot cover a circle.
+The incidence counts are therefore $3,3,4$. Call the circles $A,B,C$
+in this order. The pair counts between $AB,AC,BC$ are $1,2,2$.
+
+On each circle choose an inclusion-minimal subcover and let $P$ send
+each of its arcs to the next one in cyclic order of starts. Let $P$ fix any arc
+left out. In a minimal subcover starts are distinct, and the end of
+each arc lies strictly past the next start. Indeed, lifting the ordered
+starts periodically to the line, the ends are strictly ordered as well
+by noncontainment. Each next start must be covered from the left.
+Let $\delta_i$ be the length of arc $i$ less the forward gap to its
+successor start, taking gap zero for a fixed arc. We have
+\[
+ \delta_i>0,\qquad \sum_i\delta_i=20-18=2.
+\]
+Write $i^*$ for the partner of $i$ and put $T(i)=P(i^*)$.
+By the endpoint identities,
+\[
+ s_i-s_{T(i)}\equiv1+\delta_{i^*}\pmod6 .
+\]
+A cycle of length $l$ consumes at least $1+\lfloor l/6\rfloor$
+turns, summing the positive increments on the right. The total
+available is $(10+2)/6=2$ turns. On a ten-cycle $T^4(i)$ cannot equal $i^*$,
+since four distinct increments sum to a number strictly between four and six
+whereas paired starts differ by a number in $[2,4]$ modulo six.
+
+Here is the complete check. Number the pairs $(0,1),(2,3),(4,5),
+(6,7),(8,9)$. Relabel the parallel pairs so the cycles on $A,B$
+are $(0,2,4),(1,6,8)$. On $C$ either four arcs or three are used.
+In the table a string gives the cyclic order, any omitted
+index is fixed, and a witness is an index $i$ with $T^4(i)=i^*$.
+Each length list without a witness exceeds the two-turn budget.
+\begin{center}\small
+\begin{tabular}{ccc@{\qquad}ccc}
+\toprule
+Order & Lengths & Witness & Order & Lengths & Witness\\
+\midrule
+3579 & 6,4 & --- & 357 & 10 & 2\\
+3597 & 8,2 & --- & 359 & 10 & 3\\
+3759 & 3,7 & --- & 375 & 3,5,2 & ---\\
+3795 & 8,2 & --- & 379 & 10 & 6\\
+3957 & 7,3 & --- & 395 & 5,3,2 & ---\\
+3975 & 3,3,2,2 & --- & 397 & 3,5,2 & ---\\
+ & & & 579 & 10 & 7\\
+ & & & 597 & 3,5,2 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+This exhausts the possibilities.
+\end{proof}
+
+\section{Constructing pairs of arcs}
+
+Return to radians. The upper arcs of Lemma~\ref{lem:pair} need not be
+attained. To construct directions we use the following smaller arcs.
+
+\begin{lemma}\label{lem:lens}
+For $a>0$ put
+\[
+ R(a)=\begin{cases}
+ \arccos(1/(1+a))&a\le1,\\
+ \arctan((2a+1)/\sqrt3)&a\ge1 .
+ \end{cases}
+\]
+If $j\ne k$, the direction $e^{i\alpha}(-a v_j+v_k)$ illuminates open
+arcs centered at $\alpha,\alpha+\pi$ on $C_j,C_k$, respectively, of
+radii $R(a),R(1/a)$.
+\end{lemma}
+
+\begin{proof}
+For a complex linear functional $f$ norming $v_j$, meaning $f(v_j)=1$
+and $|f|\le1$ on $K$, put $z=f(v_k)$. As $\sum v_j=0$ we have
+$|z|\le1$ and $|z+1|\le1$. The real parts of such $f$ are precisely
+the real height-one supporting functionals at $v_j$, since $K$ is
+invariant under scalar rotations. A direction making all of them
+strictly negative illuminates, by compactness of the polar and the
+positive slack away from the norming face.
+
+For $0\le t\le\pi/2$ the maximum of $\operatorname{Re}(e^{-it}z)$ on
+the two-disc intersection is
+\[
+ h(t)=
+ \begin{cases}
+ 1-\cos t & 0\le t\le\pi/3,\\
+ -\frac12\cos t+\frac{\sqrt3}2\sin t & \pi/3\le t\le\pi/2 .
+ \end{cases}
+\]
+In the first case the supporting point $-1+e^{it}$ belongs to both
+discs. In the second the support direction lies between the two
+outward normals at $-1/2+i\sqrt3/2$. Reflection gives the answer at
+negative angles. Thus $a\cos t>h(t)$ for $0\le t<R(a)$, proving
+the first assertion. Interchanging $j,k$ gives the second.
+\end{proof}
+
+For Schejter's upper bound take $a=1$. Use centers $0,\pi/2$
+on each of the pairs $(0,1)$, $(1,2)$ and $(2,0)$. Each circle
+gets four arcs of radius $\pi/3$ at quarter turns. Together with
+Proposition~\ref{prop:five} this proves $I(K)=6$.
+
+\begin{lemma}\label{lem:gap}
+Given two different circles and a nonempty open interval $J$ on the
+first, three directions cover both circles apart from a possible gap
+contained in $J$ on the first.
+\end{lemma}
+
+\begin{proof}
+Start with three pairs of equal arcs of radius $\pi/3$, whose centers
+on the first circle are $\alpha_i=\alpha_0+2\pi i/3$, $i=0,1,2$.
+Their starts on the first circle are $p_i=\alpha_i-\pi/3$ and on the
+second $q_i=p_i+\pi$. Arrange $p_0\in J$. Indices are cyclic.
+We perturb the starts to first order by
+\[
+ (A_0,A_1,A_2)=(5,1,3),\qquad (B_0,B_1,B_2)=(2,4,0).
+\]
+Indeed, $R$ is differentiable at one with $R'(1)=1/(2\sqrt3)$.
+For small $\varepsilon>0$ change the $i$th center to
+$\alpha_i+(A_i+B_i)\varepsilon/2$ and take
+$a_i=1+\sqrt3(B_i-A_i)\varepsilon$.
+By Lemma~\ref{lem:lens}, on the first circle the start and end
+move by $A_i\varepsilon+o(\varepsilon)$ and
+$B_i\varepsilon+o(\varepsilon)$ respectively. On the second these
+coefficients are interchanged. Since $A_i>B_{i+1}$ for every $i$,
+the second circle has strict overlaps. On the first, $B_i>A_{i+1}$
+except for $i=2$. The only possible gap lies arbitrarily close to
+$p_0$ and is in $J$ for sufficiently small $\varepsilon$.
+\end{proof}
+
+Ten directions suffice for multiplicity two. Take one equal pair of
+arcs on $C_0,C_1$. Apply Lemma~\ref{lem:gap} to the three unordered
+pairs. Place the two gaps from $(0,1),(0,2)$ on disjoint intervals
+inside the extra arc on $C_0$, and the gap from $(1,2)$ inside the
+extra arc on $C_1$. This covers every point twice.
+
+More generally any finite $m$-fold illumination of the circles has a
+nonempty open interval of multiplicity at least $m+1$ on each circle.
+Otherwise the multiplicity would be constant $m$ and each nonempty
+illuminated set would be both open and closed, impossible by the
+semicircle restriction. To increase multiplicity by two, add three
+directions per pair using Lemma~\ref{lem:gap} with pairs $(0,1),(1,2),
+(2,0)$, placing each gap in such an interval on its first circle.
+This costs nine directions, the exact increment of the lower bound.
+
+\section{A fourteen-direction certificate}
+
+For every point on one of the circles, at least three projected
+directions are required to illuminate its entire fibre in $K\times D$,
+since two open semicircles do not cover $\partial D$. Consequently
+$I(K\times D)\ge I_3(K)\ge14$ by the length bound. We attain both
+inequalities simultaneously.
+
+In the table one row $(j,k,c,l,b)$ gives the direction
+\[
+ \left(e^{i c\pi/84}(-a v_j+v_k),\ -e^{i b\pi/14}\right),
+ \qquad a=\sec(l\pi/84)-1.
+\]
+The minus sign on the final component makes $b\pi/14$ the center
+of the illuminated semicircle. The two halves of the table are
+separate lists.
+\begin{center}
+\begin{tabular}{ccrrr@{\hspace{3em}}ccrrr}
+\toprule
+$j$&$k$&$c$&$l$&$b$&$j$&$k$&$c$&$l$&$b$\\
+\midrule
+0&1&25&25&0 &1&0&91&25&16\\
+1&0&163&25&1 &0&1&61&25&17\\
+0&1&127&19&24 &0&2&103&19&22\\
+1&2&40&22&6 &2&0&19&25&9\\
+2&1&10&22&7 &0&2&151&19&26\\
+2&1&76&22&13 &2&0&127&25&4\\
+1&2&46&22&19 &2&0&67&25&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $l=19,22,25$ use $h_l=7,3,1$ respectively. On the two circles
+we use open radii
+\[
+ r=l\pi/84,\qquad q=(56-l-h_l/5)\pi/84.
+\]
+The first equals $R(a)$. Since $a<1$, the second is below $R(1/a)$
+precisely when
+\[
+ (1+\cos r)\cos q-\sqrt3(1-\cos r)\sin q>0.
+\]
+All three expressions exceed $1/200$. The accompanying integer and
+rational check uses Machin's identity for $\pi$, the degree-ten
+cosine lower bound and degree-nine sine upper bound at upper estimates
+for both angles, and $\sqrt3<1733/1000$. The alternating remainders have
+the required signs for these angles in $(0,3/2)$.
+
+In units of $1/840$ turn the first two arcs have centers $5c,5c+420$
+and radii $5l,5(56-l)-h_l$. In units of $1/28$ turn the last semicircle
+has center $b$ and radius seven. All endpoints are integers. For each
+of the $3\cdot840\cdot28=70\,560$ choices of a circle and two integer
+positions, the verifier finds a row with both circular distances
+strictly less than the respective radii. The same row covers the
+half-open unit square starting at those positions, since its endpoints
+are integral. This covers the continuous product.
+
+Thus $I(K\times D)=I_3(K)=14$. The increment of nine applied to the
+two- and three-fold constructions proves Theorem~\ref{thm:main}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The verifier checks both tables and three radius inequalities. The argument concerns a specific complex body. The general real illumination question remains open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:19 UTC (04:19 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/schejter}{\texttt{problems/schejter}}.
+
+\begin{thebibliography}{9}
+\bibitem{RSS}L. Rotem, A. Schejter and B.~A. Slomka,
+\emph{The complex illumination problem}, Combinatorica \textbf{46}
+(2026), Paper 3. \href{https://arxiv.org/abs/2410.12021}{arXiv:2410.12021}.
+\bibitem{Sch}A. Schejter, \emph{Counterexamples to the complex
+illumination conjectures}, \href{https://arxiv.org/abs/2612.09159v2}
+{arXiv:2612.09159v2} (2026).
+\bibitem{Sri}K. Sriamorn, \emph{On the multiple illumination numbers
+of convex bodies}, \href{https://arxiv.org/abs/2306.13517}
+{arXiv:2306.13517} (2023).
+\end{thebibliography}
+\end{document}

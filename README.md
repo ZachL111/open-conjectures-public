@@ -9,24 +9,25 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T11:35:22Z` (`17 December 2026, 11:35 UTC` / `03:35 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 75 public preprints (694 pages total), 11 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T15:12:16Z` (`17 December 2026, 15:12 UTC` / `07:12 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 86 public preprints (756 pages total), 15 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
-- **q-Series, Unimodality, and Enumerative Combinatorics:** 20 papers
+- **Finite-State Clocks, Word Probabilities, and Markov Chains:** 20 papers
+- **q-Series, Unimodality, and Enumerative Combinatorics:** 21 papers
+- **Probability and Statistical Physics:** 13 papers
+- **Extremal Graph Theory and Graph Complexity:** 5 papers
 - **Extremal Graph Theory and Topological Indices:** 10 papers
-- **Extremal Graph Theory and Graph Complexity:** 4 papers
-- **Finite-State Clocks, Word Probabilities, and Markov Chains:** 16 papers
-- **Probability and Statistical Physics:** 12 papers
-- **Convex Geometry:** 1 paper
+- **Convex Geometry:** 3 papers
+- **Diophantine Equations:** 2 papers
 
 ## Lean 4.33.1 Formalizations
 
-Eleven papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+Fifteen papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -41,8 +42,12 @@ Eleven papers in this collection include kernel-checked Lean 4.33.1 formalizatio
 | [Chung's gcd conjecture for binomial coefficients](problems/chung-gcd-band/chung-gcd-band.pdf) | [`problems/chung-gcd-band/lean`](problems/chung-gcd-band/lean/) | Lean 4.33.1 (Mathlib): negation of the conjecture at n = 4782975 |
 | [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | [`problems/gjz-gcd-equalities/lean`](problems/gjz-gcd-equalities/lean/) | Lean 4.33.1 (Mathlib): negation of the second equality, by n = 74 |
 | [Parity conjectures of Guo and Zeng on the Catalan triangle](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | [`problems/catalan-triangle-parity/lean`](problems/catalan-triangle-parity/lean/) | Lean 4.33.1 (Mathlib): failure of 7.3 and corrected form for s = 1; 7.2 and 7.4 for odd n given the Guo and Wang divisibility |
+| [Superpolynomial gaps between solutions in the Erdős–Moser equation](problems/erdos-moser-gaps/erdos-moser-gaps.pdf) | [`problems/erdos-moser-gaps/lean`](problems/erdos-moser-gaps/lean/) | Dimension counts and eventual vanishing under the jet and decay hypotheses, the contraction estimate and the zero-radius obstruction. |
+| [Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/erdos-moser-shifts.pdf) | [`problems/erdos-moser-shifts/lean`](problems/erdos-moser-shifts/lean/) | Quadratic forms for the four shifts, separation of the coefficient ratios and the common-divisor bounds from the local identities. |
+| [Minimum degrees and the edge deck](problems/edge-core/edge-core.pdf) | [`problems/edge-core/lean`](problems/edge-core/lean/) | Alternation and vanishing of signed path weights from the four- and five-label card equations. |
+| [Robust hitting and cover times on four graph families](problems/walk-robustness/walk-robustness.pdf) | [`problems/walk-robustness/lean`](problems/walk-robustness/lean/) | Cover comparison from ordered hitting times and the factor-two commute bound for reversible chains, from finite Bellman equations. |
 
-## Published Papers (75 Preprints)
+## Published Papers (86 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -123,6 +128,17 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 73 | [Negative dependence in random forests with vertex weights](problems/vertex-forests/vertex-forests.pdf) | Partial result for containment events under vertex-product weights and negative association on certain matchings. The general graph question remains open | [Code & checks](problems/vertex-forests/) | 6 | `2026-12-17 11:35:22Z` | `2026-12-17 11:06:46Z` |
 | 74 | [Sharp counts for comparing beta and gamma probabilities](problems/beta-gamma-counts/beta-gamma-counts.pdf) | Proposed optimal counts in signed likelihood comparisons for negative binomial and gamma laws | [Code & checks](problems/beta-gamma-counts/) | 5 | `2026-12-17 11:35:22Z` | `2026-12-17 11:00:42Z` |
 | 75 | [Sharp quadratic coefficients for the hypergeometric quantile coupling](problems/hypergeometric-coupling/hypergeometric-coupling.pdf) | Conditional on the intersection inequality in paper 67, the proposed best quadratic coefficients are 1/6 and 1/4 | [Code & checks](problems/hypergeometric-coupling/) | 4 | `2026-12-17 11:35:22Z` | `2026-12-17 10:59:06Z` |
+| 76 | [Superpolynomial gaps between solutions in the Erdős–Moser equation](problems/erdos-moser-gaps/erdos-moser-gaps.pdf) | Proposed superpolynomial gaps between sufficiently large solution bases. The estimate allows infinitely many solutions | [Code & checks](problems/erdos-moser-gaps/) | 8 | `2026-12-17 15:12:16Z` | `2026-12-17 12:19:05Z` |
+| 77 | [Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/erdos-moser-shifts.pdf) | A joint size restriction on two distinct prime divisors of the four Moser shifts for sufficiently large solutions | [Code & checks](problems/erdos-moser-shifts/) | 3 | `2026-12-17 15:12:16Z` | `2026-12-17 12:19:07Z` |
+| 78 | [Minimum degrees and the edge deck](problems/edge-core/edge-core.pdf) | Three sufficient conditions for edge reconstruction, including a zero case in a marked-graph argument | [Code & checks](problems/edge-core/) | 6 | `2026-12-17 15:12:16Z` | `2026-12-17 12:20:33Z` |
+| 79 | [Stationary bias beyond the mixing scale](problems/markov-robustness/markov-robustness.pdf) | Proposed bounded-degree counterexample to Zuckerman’s Conjecture 1.18 and a replacement bound for adaptive policies | [Code & checks](problems/markov-robustness/) | 5 | `2026-12-17 15:12:16Z` | `2026-12-17 12:12:12Z` |
+| 80 | [Robust hitting and cover times on four graph families](problems/walk-robustness/walk-robustness.pdf) | Comparison of hitting and cover times with a sharp factor of two for commute times. Threshold orders for four graph families | [Code & checks](problems/walk-robustness/) | 8 | `2026-12-17 15:12:16Z` | `2026-12-17 12:26:09Z` |
+| 81 | [A bounded-degree separation of walk thresholds](problems/bounded-separation/bounded-separation.pdf) | Hitting tolerates more bias than cover by a factor of order log log n at maximum degree 42. The lower estimate uses paper 80 | [Code & checks](problems/bounded-separation/) | 4 | `2026-12-17 15:12:16Z` | `2026-12-17 12:26:40Z` |
+| 82 | [Robust hitting and fragile covering](problems/reverse-robustness/reverse-robustness.pdf) | An example with positive limiting hitting tolerance and vanishing cover tolerance as degrees grow | [Code & checks](problems/reverse-robustness/) | 4 | `2026-12-17 15:12:16Z` | `2026-12-17 12:24:54Z` |
+| 83 | [Survival bounds for generalized Poisson branching processes](problems/galton-comparison/galton-comparison.pdf) | Proposed survival bounds for Bürger’s generalized Poisson process and a correction concerning eventual reversal | [Code & checks](problems/galton-comparison/) | 6 | `2026-12-17 15:12:16Z` | `2026-12-17 12:13:38Z` |
+| 84 | [Universal laws for independent sets in subcubic trees](problems/tree-deficits/tree-deficits.pdf) | Orders of growth for consecutive failures of strong log-concavity in trees and graphs, with a universality construction | [Code & checks](problems/tree-deficits/) | 7 | `2026-12-17 15:12:16Z` | `2026-12-17 12:19:08Z` |
+| 85 | [Multiple illumination of Schejter's body](problems/schejter/schejter.pdf) | Ordinary and multiple illumination numbers for a specific complex body, including a product with the disc | [Code & checks](problems/schejter/) | 5 | `2026-12-17 15:12:16Z` | `2026-12-17 12:19:08Z` |
+| 86 | [Balanced splits of odd polygons with large total chord length](problems/balanced-splits/balanced-splits.pdf) | Proposed proof of Tomar 10.6 for odd sizes from 15 onward. Smaller cases rely on the Yorgancı–Codex preprint | [Code & checks](problems/balanced-splits/) | 6 | `2026-12-17 15:12:16Z` | `2026-12-17 12:29:08Z` |
 
 ## Supporting Shared Verification Directories
 

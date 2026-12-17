@@ -1,0 +1,364 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.1in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A bounded-degree separation of walk thresholds},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.975}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A bounded-degree separation of walk thresholds}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A bounded-degree separation of walk thresholds\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:12 UTC (07:12 PST)\par}
+\end{center}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hit}{t_{\rm hit}}
+\newcommand{\cov}{t_{\rm cov}}
+\newcommand{\rh}{\rho_{\rm hit}}
+\newcommand{\rc}{\rho_{\rm cov}}
+\newcommand{\cL}{\mathcal L}
+
+\begin{abstract}
+We propose a negative answer to the converse robustness question for
+adversarial random walks. On simple graphs of maximum degree at most
+42, for every fixed slowdown factor above one the threshold for
+slowing the worst hitting time exceeds the threshold for slowing the
+cover time by a factor of order $\log\log n$. The construction uses a product of
+two expanders, with paths on the first factor and one additional path
+on the product. It reverses the direction of the previously reported
+separations. The small-error estimate for cover time uses the
+pointwise transfer lemma from a companion preprint.
+\end{abstract}
+
+\section{Question and result}
+
+After every history ending at $v$ a standard $\eps$-adversary
+chooses the next row between $(1-\eps)P(v,\cdot)$ and
+$(1+\eps)P(v,\cdot)$ entrywise, where $P$ is simple random walk.
+Write $\hit,\cov$ for the worst mean hitting and cover times, and
+$\hit^+(\eps),\cov^+(\eps)$ for their suprema over policies.
+The starting point and the single target for hitting are arbitrary
+and distinct. For $i$ equal to hit or cov and fixed $C>1$, set
+$\rho_i(C)=\sup\{\eps\in[0,1):t_i^+(\eps)\le Ct_i\}$.
+Zuckerman \cite[Conjecture 1.17]{Z} asked whether the thresholds
+are comparable. Examples with $\rc/\rh\to\infty$ have been reported
+in \cite{I,E}, including bounded-degree examples. Both sources leave
+a converse comparison open. We study $\rh/\rc$.
+
+\begin{theorem}
+There are finite connected simple graphs on $n\to\infty$ vertices
+of maximum degree at most $42$ on which, for every fixed $C>1$,
+\[
+ \rh(C)=\Theta_C(1/\ln n),\qquad
+ \rc(C)=\Theta_C(1/(\ln n\ln\ln n)).
+\]
+\end{theorem}
+
+Let $N$ tend to infinity, $J=\lceil\ln N\rceil$ and
+$D=\lceil J\ln J\rceil$. Take simple $20$-regular graphs $A,F$ of
+orders $N,D$ with absolute nontrivial walk eigenvalues at most
+$1/2$. These exist for large orders by Friedman's theorem
+\cite{F}, since $2\sqrt{19}<10$.
+Choose $M=\lfloor N/D^2\rfloor$ distinct vertices of $A$. Form $B$
+by adjoining to each chosen vertex a separate path of length $D$. The product $G_0=B\square F$ is called the bulk. Attach to one
+vertex $r$ of $A\square F$ a single path of length $J$, called the
+tail, to obtain $G$. Put $n=|V(G)|$, $m=|E(G)|$. Both are
+$\Theta(ND)$, and $J\sim\ln n$. The depth of a bulk vertex is the
+depth of its $B$-coordinate along an attached path.
+
+\section{Ordinary resistance and times}
+
+Write $R$ for resistance with unit edge conductances. Any two distinct
+bulk points have $R=\Theta(1)$. Indeed the degree bound gives a
+constant lower bound. The resistance diameter of either expander
+is bounded by the spectral gap of its Laplacian via the pseudoinverse
+formula. To move a unit of current from one bulk point to another,
+spread it uniformly on the first copy of $F$, transport it uniformly
+over parallel copies of $B$, then collect it in the destination copy
+of $F$. The middle part has energy at most $(2D+O(1))/D$ by the
+resistance bound on $A$ and the two paths. The other two have bounded
+energy by averaging unit flows on $F$. Adding the flows costs at most
+three times the sum of their energies. The same construction gives
+a layer-by-layer estimate: the uniform flow up or down a single path
+uses energy $1/D$ between consecutive depths.
+
+It follows that
+\[
+ \hit=(1+o(1))\,2mJ,\qquad \cov=\Theta(mJ).
+\]
+For hitting, the commute upper bound is $2m(J+O(1))$, and the trip
+back from the tip to $r$ has mean $J^2$, by the one-dimensional
+recurrence. For cover, from a bulk start all bulk targets are covered
+in mean $O(m\ln n)$ by the ordinary commute bound on those pairs
+and the geometric block argument. This argument conditions on the
+current state. If the walk is in the tail it first takes at most
+$J^2$ additional steps in expectation to reach $r$, so the same
+block size of order $m$ works. It then suffices to visit the tip.
+The hitting lower bound applies also to cover time.
+
+\section{Hitting tolerance}
+
+For a single target it suffices to consider fixed admissible kernels
+$Q$. This is the finite-state maximizing-row argument in
+\cite[Section 1.4]{Z} or \cite[Proposition 4]{W}.
+Let $\nu$ be the stationary law of $Q$, and define
+$g(v)=\nu(v)/\deg_G(v)$ and $q=(1+\eps)/(1-\eps)$. For adjacent
+sets separated by a cut, total flux across the cut balances. In
+particular the two directional sums of $g$ on the cut, counting
+each edge once on each side, are within a factor $q$ of each other.
+
+For $b\in B$ put $s_b=D^{-1}\sum_{u\in F} g(b,u)$.
+Across an attached edge of $B$ the two means are within factor $q$
+by the cut rule. At a vertex of $A$ take the entire corresponding
+column, including its attached path times $F$ and, if necessary, the
+tail. Its boundary consists only of edges lifting edges of $A$.
+Thus $s$ on $A$ is within factor $q$ of its neighbor average at
+each vertex. Iterating $k=\lceil4\log_2 N\rceil$ times and using
+$|P_A^k(x,y)-1/N|\le2^{-k}$ shows
+\[
+ s_b=\bar s\,\exp(O(\eps J)+o(1))\quad(b\in A),\qquad
+ \bar s=N^{-1}\sum_{b\in A}s_b,
+\]
+for $\eps\le1/2$. In an exponential with an $O$ term we mean
+two-sided bounds.
+
+We also need a uniform estimate \emph{within} each copy of $F$.
+At each bulk vertex $v$ the value $g(v)$ and the average over bulk
+neighbors are within factor $q$. At $r$ this follows by canceling
+the bridge flux to the tail. Therefore
+$|(\cL_{G_0}g)(v)|\le K\eps g(v)$ for an absolute constant $K$.
+For the continuous-time heat operator this gives
+\[
+ e^{-K\eps t}g\le e^{-t\cL_{G_0}}g\le e^{K\eps t}g
+\]
+by positivity and differentiation. Take $t=4\ln D$. The kernel
+factors into the two coordinate kernels, and that of $F$ differs
+entrywise from $1/D$ by at most $e^{-10t}$ by its gap.
+The smoothed values at a common $B$-coordinate therefore have ratios
+$1+o(1)$, regardless of the kernel on $B$. Consequently
+\[
+ g(b,u)=s_b\exp(O(\eps\ln D)+o(1)).
+\]
+
+Take $\eps=c/J$ for a small fixed $c>0$. At depth $i$,
+$g$ lies between $\bar s q^{-i}\exp(-O(c)-o(1))$ and
+$\bar s q^i\exp(O(c)+o(1))$. On the tail it is
+$\bar s\exp(O(c)+o(1))$ by the bridge rule. Only $O(1/D)$ of the total degree lies outside $A\square F$,
+because only $M$ paths were attached to $A$ before forming the
+product. Since $q^D\le\exp(3cD/J)=O(J^{3c})$,
+normalization gives $2m\bar s=\exp(O(c)+o(1))$ when $3c<1$.
+
+The symmetrized conductance of any edge $xy$ is
+$(\nu(x)Q(x,y)+\nu(y)Q(y,x))/2$. It is at least
+$(2m)^{-1}\exp(-O(c)-o(1))$ on the tail and at least this quantity
+times $q^{-D}$ in the bulk. The commute time of $Q$ is bounded
+above by resistance for these symmetric conductances, as follows
+from testing the Dirichlet minimum with the $Q$-harmonic potential
+between the endpoints \cite[Proposition 4]{W}. Thus the worst
+hitting time is at most
+\[
+ 2m\exp(O(c)+o(1))\,(J+O(q^D)).
+\]
+Indeed the unit flows use at most $J$ tail edges and bounded energy
+in the bulk. Taking $c$ sufficiently small for $C$ gives
+$\rh(C)=\Omega_C(1/J)$.
+
+For the reverse bound assign unit conductances in the bulk and
+$e^{-Ki/J}$ to the $i$th tail edge for fixed positive $K$.
+The incident conductance ratio is at most $e^{K/J}$, so the resulting
+kernel is admissible at $\eps=e^{K/J}-1$. The trip from $r$ to the tip
+has mean at least $(2m-2J)\lfloor J/2\rfloor e^{K/2}$ by summing
+the cut-edge formula over the last half. On a bridge this formula
+is the total weighted degree on the starting side divided by the
+bridge conductance, by summing the hitting equations. Taking $K$
+large gives $\rh(C)=O_C(1/J)$.
+
+\section{Slowing down cover}
+
+Give vertices the depth function $i$ defined above, zero on the tail,
+and assign the edge $xy$ conductance
+$\exp(-K(i(x)+i(y))/D)$ with fixed $K>0$. The row ratios are at most
+$e^{2K/D}$, so $\eps=e^{2K/D}-1$ suffices. Choose one vertex at depth
+$D$ for each of the $M$ paths. All its incident edges have conductance
+at most $e^{-K}$. By testing the unit voltage supported at one
+target, pairwise resistance among targets is at least $e^K/42$.
+It is at most $O(e^{2K})$ by the ordinary bulk bound. To compare
+directed hitting times, apply Tetali's formula to these targets.
+Their mean weighted resistance to a stationary point differs by at
+most $O(e^{2K})$ between targets, by the resistance triangle inequality.
+Binning these means into intervals of length $e^K/84$ leaves a
+class of size at least $M/O_K(1)$ in which every ordered hitting time
+is at least $c_0 m e^K$ for absolute $c_0>0$, since the total
+conductance in the core is $\Theta(m)$ independently of $K$.
+As $\ln M\sim J$, Matthews' lower bound gives a cover time at least
+$c_1mJe^K$ for all sufficiently large $N$ at fixed $K$, with
+$c_1>0$ independent of $K$. This proves $\rc(C)=O_C(1/D)$.
+Together with the hitting lower bound, this already disproves the
+converse comparison without using the cover transfer lemma.
+
+\section{A matching lower bound for cover tolerance}
+
+For unit conductances let $W$ be the maximum over point sources
+of the absolute current summed over all unoriented edges, with
+unit injection at the source and sinks according to ordinary stationary
+measure. We show $W=O(D)$ by bounding the same sum between two
+arbitrary points, then averaging the sinks. Tail segments cost at
+most $J$. In the bulk the following decomposition is into electrical
+flows, all gradients, so it computes the actual current.
+
+First take a source $(b,u)$ and distribute it uniformly on the
+fiber at $b$. A potential is
+\[
+ \int_0^\infty (e^{-t\cL_B}\delta_b)\otimes
+ (e^{-t\cL_F}\delta_u-\one/D)\,dt.
+\]
+Indeed differentiating the integrand and integrating proves the
+Laplacian equation. The sum of absolute edge differences is bounded
+by the maximum degree times the $\ell^1$ norm of the potential.
+The integral of the $\ell^1$ norm of the integrand is at most
+$\int_0^\infty\min(2,\sqrt D e^{-10t})dt=O(\ln D)$ by the gap on
+$F$. The destination has the same bound. Between uniform fibers,
+lift the electrical unit flow on $B$ equally to all copies.
+Its potential is constant across each fiber, scaled by $1/D$.
+Its absolute edge sum equals that on $B$. This last sum costs at most
+$2D$ on the paths and $O(\ln N)$ in $A$, using the identical heat
+argument in $A$ for each endpoint against the uniform measure.
+The unused paths carry no current. This proves the claim.
+
+For $\eps W\le1/8$ and $\eps\le1/2$, the estimates in
+\cite[Proposition 4 and the small-error estimate]{W} give, for
+any fixed admissible kernel $Q$,
+\[
+ |\nu/\pi-1|\le(8/3)\eps W,\qquad
+ |h_y^Q(x)-h_y(x)|\le16\eps W mR(x,y).
+\]
+Here $\pi$ is the ordinary stationary law and $h_y(x)$ is the
+ordinary mean time to reach $y$ from $x$. To recall the argument,
+apply stationarity to the potential for the given source to bound
+the first error by $2\eps W\|\nu/\pi\|_\infty$. For the second,
+sum the perturbation of $h_y$ along the walk up to the hit. The
+absolute error is bounded by the sum of the absolute perturbations
+through the trip back, whose expected occupation measure is the
+commute time times $\nu$. The ordinary stationary mean of
+$|(Q-P)h_y|$ is at most $2\eps W$ by the potential equation.
+
+For distinct bulk points $x,y$ we have $h_y(x)=\Omega(m)$.
+The smallest value in the bulk off $y$ occurs at a bulk neighbor.
+Indeed the tail can only delay a hit from its attachment, and an
+interior minimum away from the neighbors contradicts the first-step
+equation. The sum over all neighbors is $2m-\deg_G(y)$, of which at
+most $2J-1$ comes from a tail neighbor when $y=r$. Any two bulk
+neighbors of $y$ can be joined in at most four steps avoiding $y$,
+by using a square when their directions are in different factors
+and a detour through the other factor otherwise. Their hitting
+times are within factor $42^4$ by the first-step equations. This
+proves the lower bound. Hence the displayed additive error gives
+a relative error $O(\eps D)$ for bulk pairs.
+
+For passage across a single tail edge use the bridge formula in its
+stationary form. Even for nonreversible $Q$ the mean crossing time
+from the initial endpoint is the stationary mass of the initial side
+divided by the outgoing stationary flux on that edge. This follows
+by multiplying the hitting equations by $\nu$ and summing over the
+initial side, since the two directed bridge fluxes agree. Both numerator
+and denominator are within factors $1+O(\eps D)$ of the ordinary
+values when $\eps D$ is sufficiently small. Decomposing passages that
+involve the tail into successive crossings and a bulk passage if
+needed gives the relative estimate for every pair. The fixed-row
+reduction therefore gives it against all policies. By the pointwise
+transfer lemma \cite[Lemma 2]{W}, $\cov^+(\eps)\le
+(1+O(\eps D))\cov$. This gives $\rc(C)=\Omega_C(1/D)$ and
+completes the proof.\hfill$\square$
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The graph need not be regular. The lower estimate uses the comparison in the companion paper. The finite checks do not establish the asymptotics.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:12 UTC (07:12 PST).
+Original manuscript completed 17 December 2026, 12:26 UTC (04:26 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/bounded-separation}{\texttt{problems/bounded-separation}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{Z} D. Zuckerman, \emph{Markov Chain Robustness},
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.118}{ITCS 2026}.
+\bibitem{I} Evidence Press,
+\href{https://evidencepress.org/releases/cover-time-robustness-separation/}
+{\emph{Cover-time robustness can stay positive while hitting-time
+robustness vanishes}}.
+\bibitem{E} EDGE, \emph{Hitting and cover-time robustness separate on
+bounded-degree graphs}, November 2026.
+\href{https://github.com/LUOLINGc325/EDGE-Public/tree/4f75565f8866404e125c7fa130d5987599e8f70e/papers/bounded-degree-cover-hitting-separation}{Manuscript and supplement}.
+\bibitem{F} J. Friedman, \emph{A proof of Alon's second eigenvalue
+conjecture and related problems}, \href{https://arxiv.org/abs/cs/0405020}{preprint}.
+\bibitem{W} Z.~J.~Lewis, \emph{Robust hitting and cover times on
+four graph families}, companion preprint, 17 December 2026.
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/walk-robustness/walk-robustness.pdf}{Paper 80}.
+\bibitem{T} P. Tetali, \emph{Random walks and the effective resistance
+of networks}, J. Theoret. Probab. 4 (1991), 101--109.
+\bibitem{M} D. Aldous and J. Fill, \emph{Reversible Markov Chains
+and Random Walks on Graphs},
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch6.S6.html}
+{Section 6.6.1}.
+\end{thebibliography}
+\end{document}
