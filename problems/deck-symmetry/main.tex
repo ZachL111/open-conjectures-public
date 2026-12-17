@@ -1,0 +1,734 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Alternating groups and graph reconstruction},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Alternating groups and graph reconstruction}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Alternating groups and graph reconstruction\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\orb}{\operatorname{Orb}}
+\begin{abstract}
+A multiset of more than $10a^{3/2}$ subsets of an $a$-set is
+determined up to permutations of the ground set by its single
+deletions, taken up to independent permutations. Thus a 2-connected
+bipartite graph with part sizes $a\le b$ is vertex reconstructible
+when $b>10a^{3/2}$. We give related criteria for vertex and edge
+reconstruction when deleting $a$ specified vertices leaves many
+components. The proof uses a signed array on the positions of large
+multiplicities. A collision would require a large permutation group
+on those positions. We show that a sufficiently large alternating
+group there forces the full symmetric group, using Babai's
+unaffected stabilizer theorem. The resulting extra symmetries
+contradict the equations for the array.
+\end{abstract}
+
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ee}{\mathrm{e}}
+\section{Results}
+All graphs are finite, simple and undirected. A deck records isomorphism
+classes with multiplicities. A vertex card deletes a vertex and all
+incident edges. An edge card deletes just an edge. In each claim of
+graph reconstruction the competitor may be any graph with the same
+deck.
+
+\begin{theorem}\label{headline}
+A multiset of $b>10a^{3/2}$ subsets of an $a$-element set, $a\ge2$,
+is determined up to permutation of that set by the multiset of
+orbits of its single-occurrence deletions. In particular, every
+2-connected bipartite graph with part sizes $2\le a\le b$ and
+$b>10a^{3/2}$ is vertex reconstructible.
+\end{theorem}
+
+The focus is the exponent. For small $a$ the quadratic estimates in
+\cite{components} give better constants. The group action setting for
+multiset reconstruction includes work of Radcliffe and Scott \cite{RS}.
+The proofs below use the signed polynomial and component reductions
+of \cite{Cog,Dug,components}. We include the steps needed here.
+Our contribution is the use of the symmetry group on the positions
+above \emph{each} multiplicity cutoff and a lifting lemma on those
+positions. The method also works when the ground set carries a graph
+and fixed vertex colors.
+
+A group $L$ is a \emph{section} of a group $K$ if a subgroup of $K$
+surjects onto $L$. Put
+\[
+ m_a=\max(5,\lceil2\sqrt a\rceil-4).
+\]
+Call a graph $C$ admissible for $a$ if $\Alt(m_a)$ is not a section
+of $\Aut(C)$. This excludes all larger alternating sections too, by
+taking a preimage of the smaller alternating group.
+
+\begin{theorem}\label{graph}
+Let $A$ be a proper set of $a\ge2$ vertices of $G$, and let
+$B=V(G)\setminus A$.
+\begin{enumerate}
+\item For the vertex deck assume $|d_G(u)-d_G(v)|\ge2$ for all
+$u\in A$, $v\in B$. Count all components of $G[B]$.
+\item For the edge deck assume $G$ has at least four edges and
+$A=\{v:d_G(v)\ge D\}$ for some integer $D$. Count just the
+components of $G[B]$ containing edges. In this case impose
+one further condition. Either each isolated vertex of $G[B]$
+has at most $\sqrt a$ neighbors in $A$, or
+\begin{equation}\label{D}
+ D+6a\log_2 a\le 2^{\sqrt a-2}/a .
+\end{equation}
+\end{enumerate}
+In either case, if more than $10a^{3/2}$ components are counted and
+all counted components are admissible for $a$, the corresponding
+deck determines $G$.
+\end{theorem}
+
+It suffices that each counted component have at most $\sqrt a$
+vertices, since its automorphism group then has order below
+$m_a!/2$. All asymmetric components qualify regardless of size.
+For $a\ge100$ we also give the following sufficient condition:
+each counted component has maximum degree at most $\sqrt a$ and
+order at most $2^{\sqrt a-4}$. Thus for the edge deck, if
+$D-1\le\sqrt a$, checking only the order bound and the component
+count suffices. For $a\ge4096$, condition \eqref{D} allows every
+$D\le 2^{\sqrt a/2}$, by comparing $2^{\sqrt a/2}$ with
+$8a$ and $6a\log_2 a$ at 4096 and then comparing logarithmic
+derivatives. Both general reconstruction conjectures remain open
+in this approach.
+
+\section{Three group-theoretic inputs}
+We recall the precise results used below. We write $\Alt(T)$
+for all even permutations of $T$, extending them by the identity
+when a larger domain is understood.
+
+\begin{enumerate}
+\item If $d\ge10$, $4l\le d$, and $K\le\Alt(T)$ has index below
+$\binom dl$ on a set $T$ of size $d$, then there is a $K$-invariant
+$S\subseteq T$ of size below $l$ with $\Alt(T\setminus S)\le K$.
+This is the small-index theorem \cite[Sec.~5.2]{DM}, in the range
+treated in \cite{Pok}. The set $S$ is unique since its complement
+is the unique orbit larger than $d/2$.
+\item A permutation group on $n$ letters containing no three-cycle
+has order at most $n^{n/2}$ for $n\ge1$ by Bochert's base bound,
+in the form given in \cite{Pok}. More generally, the orbits of the
+subgroup generated by all three-cycles in a group are permuted by
+the group, and on each nonsingleton orbit the whole alternating group
+is present, fixing the rest pointwise. This is the three-cycle
+decomposition in \cite{Pok}.
+\item Suppose a permutation group $K$ on a set of $N$ points has
+a surjection $\phi:K\to\Alt(T)$, with $|T|>\max(8,2+\log_2 N)$.
+A point $x$ is called unaffected when $\phi(K_x)=\Alt(T)$, where
+$K_x$ is the point stabilizer. Babai's unaffected stabilizer
+theorem \cite[Thm.~8.3.5]{Bab} says that the pointwise stabilizer
+of \emph{all} unaffected points still surjects onto $\Alt(T)$.
+\end{enumerate}
+
+The last result lets one fix many points at once. We also use it
+with a smaller alternating group, taking the full preimage of
+$\Alt(T')$ for $T'\subseteq T$. A point whose original stabilizer
+image contains $\Alt(T')$ is unaffected for this new surjection.
+
+\begin{lemma}\label{bounded}
+For $a\ge100$, a connected graph $C$ of maximum degree at most
+$\sqrt a$ and order at most $2^{\sqrt a-4}$ is admissible.
+\end{lemma}
+\begin{proof}
+Write $d=m_a$ and $l=\lfloor d/4\rfloor$. Suppose $K\le\Aut(C)$
+surjects onto $\Alt(d)$. The image of a point stabilizer in $K$
+has index at most $|V(C)|$. This is less than
+$\binom dl\ge(d/l)^l\ge 2^{2l}$ since $2l>\sqrt a-4$.
+By the first input the stabilizer has an alternating section
+of degree at least $d-l+1>\sqrt a+1$.
+
+This is impossible. The stabilizer of a vertex has a normal series
+obtained by fixing successively larger balls about it. Each factor
+embeds in a product of symmetric groups of degree at most $\sqrt a$,
+by acting on the neighbor sets of the vertices already fixed.
+Connectivity ends the series at the identity. A nonabelian simple
+section of a group with a normal subgroup must occur in the normal
+subgroup or the quotient. Indeed, in the subgroup surjecting onto
+the simple group, the intersection with the normal subgroup has
+image trivial or full. Applying this observation also to products
+shows that the proposed section would have to occur in one small
+symmetric group, contrary to order.
+\end{proof}
+
+\section{Lifting even permutations of types}
+
+Fix a possibly vertex-colored graph $J$ on a set $A$ of size $a$.
+We allow one further decoration of $J$, a nonnegative integer
+function $\lambda$ on subsets of $A$, which its automorphisms must
+preserve. Take $\lambda=0$ when no such data are specified.
+A type is a connected graph $C$ in which each vertex $v$ is labelled
+by a subset $L(v)$ of $A$, taken up to isomorphism preserving the
+labels exactly. Permutations of $A$ act on types by relabelling.
+The underlying graph disregards these labels. Take a set $R$ of
+distinct types, each also assigned a color. In applications one
+class of types will have variable multiplicities; the colors of
+the others record their fixed multiplicities.
+
+\begin{lemma}\label{lift}
+Suppose $a\ge100$, $a+|R|\le a^2$, and all underlying graphs in
+$R$ are admissible for $a$. Let $T\subseteq R$, $d=|T|\ge2\sqrt a$.
+Assume $|R|<\binom d3$ and suppose every even permutation of $T$ is induced by a color-preserving
+automorphism of $J$ preserving $R$ and its colors. Denote by $K$
+the group of all such automorphisms acting evenly on $T$.
+Suppose each subset $L\subseteq A$ with $\lambda(L)>0$ satisfies
+at least one of these conditions:
+\begin{enumerate}
+\item $L$ occurs as a vertex label in a type of $R$;
+\item $|L|\le\sqrt a$;
+\item the $K$-orbit of $L$ has size less than $2^{\sqrt a-2}$.
+\end{enumerate}
+Then every permutation of $T$ is induced by an automorphism of $J$
+preserving $R$ and its colors.
+\end{lemma}
+\begin{proof}
+Write $\phi:K\to\Alt(T)$ for the given surjection. The group $K$ acts faithfully on the
+disjoint union $A\sqcup R$ of size $N\le a^2$. For each point
+$x$ of this union consider $\phi(K_x)$. Its index is at most the
+size of the orbit of $x$. For $x\in A$ this is at most
+$a<\binom d2$, and for $x\in R$ it is below $\binom d3$.
+The first group input gives a set $S_x\subseteq T$, of size at most
+one for $A$ and at most two for $R$, invariant under $\phi(K_x)$,
+such that
+\[
+ \Alt(T\setminus S_x)\le\phi(K_x).
+\]
+By uniqueness $S_{g x}=\phi(g)S_x$. For $x\in T$, $S_x=\{x\}$.
+Write $A_*$ for the points of $A$ with empty set, and
+$A_i$ for those with set $\{i\}$, $i\in T$. The $A_i$ have a common
+size $p\le a/d$.
+
+Fix distinct $i,j\in T$. Choose a set $W$ of
+$w_0=\max(\lfloor\sqrt a\rfloor,\lfloor d/4\rfloor)$ indices
+outside $i,j$. Apply Babai's theorem to the preimage of
+$\Alt(T\setminus W)$ acting on $A$ alone. Indeed
+$d-w_0\ge\sqrt a>\max(8,2+\log_2 a,p)$ for $a\ge100$.
+The points of $A_*$ are unaffected. So is every point in a block
+$A_w$, $w\in W$: its orbit has size at most $p<d-w_0$ and
+the alternating group of degree $d-w_0$ has no proper subgroup
+of such small index by the first input with $l=1$.
+Consequently some $g\in K$ interchanges $i,j$, fixes $W$ pointwise
+on $T$, and fixes $A_*$ and all $A_w$, $w\in W$, pointwise on $A$.
+For instance, prescribe the interchange times a disjoint transposition
+outside $W$.
+
+Define $\tau$ on $A$ to agree with $g$ on $A_i\cup A_j$ and be
+the identity elsewhere. The same restrictions on $A_i\cup A_j$
+can be attained with $W$ replaced by \emph{any} $w_0$ indices
+outside $i,j$. Indeed the preimage of $\Alt(T\setminus\{i,j\})$
+still surjects after fixing $A_i\cup A_j$ pointwise, by the same
+argument. Conjugate $g$ by an element of this stabilizer carrying
+$W$ to the desired set. The conjugate still fixes $A_*$ pointwise.
+This shows that $\tau$ preserves edges and vertex colors on $J$:
+on any pair of points of $A$ it agrees with some such conjugate.
+
+It remains to show that $\tau$ acts correctly on the types. Fix
+$x\in R$ and put $S=S_x\cup\{i,j\}$, of size at most four.
+Choose a set of indices as above containing $S\setminus\{i,j\}$ and
+one more point $w\notin S$. Denote the conjugate by $g'$,
+and let $x'=g'x$. Then $S_{x'}\subseteq S$. On $A_*$, the
+blocks indexed by $S$ and the block $A_w$, $g'$ agrees with
+$\tau$. Realize $g'$ by an isomorphism $f$ between the underlying
+graphs of $x$ and $x'$ carrying labels by $g'$. We claim that
+the same $f$ carries labels by $\tau$.
+
+To see this, take the preimage of $\Alt(T\setminus S)$. Here
+$d-4>\max(8,2+\log_2 N)$ still holds for $a\ge100$.
+Both $x,x'$ are unaffected, so the subgroup fixing both types
+still maps onto $\Alt(T\setminus S)$. We may even require that the
+labels on each of the two types be fixed individually as sets.
+Indeed take the group of lifts of these elements to automorphisms
+of the two underlying graphs, carrying labels accordingly. This
+is a group of triples with first coordinate in $K$ and the two
+other coordinates in the respective automorphism groups.
+It still maps onto $\Alt(T\setminus S)$. The kernel of the map
+to the last two coordinates has full image on $T\setminus S$:
+otherwise simplicity would make $\Alt(T\setminus S)$ a section of
+their product, hence of one of them by the simple-section observation
+above. This contradicts admissibility since $d-|S|\ge m_a$.
+
+Now any $y\in A_l$ with $l\notin S$ can be moved into $A_w$
+by a permutation fixing all labels on $x,x'$ as sets. On $A_w$
+the incidence of $y$ with any label on $x$ and that of $y$ with
+the corresponding label on $x'$ agree after this move, since
+$g'$ fixes $A_w$ pointwise. Thus the incidences already agree
+before it. As $\tau$ fixes all these $y$, this proves the claim.
+Consequently $\tau x=x'$ has the required color. The argument
+holds separately for every $x$ and hence $\tau$ preserves $R$
+and its colors. On $T$ it induces exactly the transposition
+$(i\,j)$, since for $x\in T\setminus\{i,j\}$ the chosen set
+contains $x$.
+
+It remains to check $\lambda$. For labels in the first case the
+argument with $f$ gave $\tau L=g'L$, as desired. In the second case
+let $U$ consist of the indices other than $i,j$ whose blocks meet $L$.
+As $|U|\le\sqrt a$ the conjugation argument gives a member
+of $K$ agreeing with $\tau$ on $L$.
+
+In the third case, use the small-index theorem on $\phi(K_L)$
+with $l=\lfloor d/4\rfloor$, since
+$\binom dl\ge 2^{2l}>2^{\sqrt a-2}$. Obtain a support $S_L$ of
+size less than $d/4$, defined as for the types. Put
+$S=S_L\cup\{i,j\}$. 
+Choose $g'$ agreeing with $\tau$ on blocks in $S$, on $A_*$
+and on one additional block outside $S$. Then $L$ and $g'L$ are
+unaffected for the preimage of $\Alt(T\setminus S)$ acting on
+$A$ and the orbit of $L$. This domain has size at most
+$a+2^{\sqrt a-2}\le 2^{\sqrt a}$, and
+$d-|S|>3\sqrt a/2-2\ge 2+\sqrt a$. By Babai we can fix both
+subsets setwise while moving any exterior block to the additional
+fixed one. As before their incidences therefore agree on every
+exterior block, giving $\tau L=g'L$. This proves preservation of
+$\lambda$ on its positive support, hence everywhere by bijectivity.
+\end{proof}
+
+\section{A signed array and its symmetries}
+
+Let $X$ be any finite $\Aut(J)$-invariant set of types as above,
+with no extra colors on $X$. Write $\Gamma=\Aut(J)$, preserving
+both the colors and $\lambda$ on $J$. Let $\mu\in\mathbb N^X$ record a multiset of
+size $b$. Its deck lists the $\Gamma$-orbit of
+$\mu-\mathbf e_x$ exactly $\mu_x$ times for each $\mu_x>0$.
+Suppose $\mu,\nu$ give a collision, meaning equality of decks and
+distinct original orbits, with $b\ge3$. We develop bounds on $b$
+when the occupied types are admissible.
+
+\paragraph{Lowering equations.}
+The common deck determines the histogram $r_j=|\{x:\mu_x=j\}|$,
+including zeros. Indeed the card average of
+$\sum_x\binom{\mu_x}{j}$, evaluated on the cards, is $1-j/b$
+times its original value. The case of just one positive position
+is recognized from $j=2$, and otherwise the moments for $0\le j<b$
+suffice by triangular inversion. Write $h$ for the largest multiplicity.
+In commuting indeterminates $z_x$ form
+\[
+ P=\sum_{\gamma\in\Gamma}(z^{\gamma\mu}-z^{\gamma\nu}).
+\]
+Then $\sum_x\partial_xP=0$ by deck equality. Conversely the identity
+implies equal decks since distinct orbits have disjoint monomial
+supports and the group sum of each monomial depends only on its
+orbit.
+
+View the coefficient array $F$ of $P$ as a vector in the real space
+with all words in $0,\ldots,h$ on $X$ as orthonormal basis.
+For $u<v$ let $E_{uv}$ replace one $v$ by $u$ and sum over all
+choices. The histogram after a single differentiation identifies
+which letter was decreased. Dividing that part by the decreased
+letter's original value yields $E_{v-1,v}F=0$. The commutator
+$[E_{uv},E_{vw}]=E_{uw}$ for $u<v<w$ gives $E_{uv}F=0$ for all
+$u<v$. This uses cancellation on different positions and the
+matrix-unit calculation on one position.
+
+\begin{lemma}\label{words}
+Let $F$ be any nonzero vector on words with a single histogram
+$(r_0,\ldots,r_h)$ satisfying these lowering equations. Then
+$r_0\ge\cdots\ge r_h$, and
+\[
+ |\supp F|\ge\prod_{j=0}^h(j+1)^{r_j}.
+\]
+If $F$ is invariant under all permutations of some set of positions
+then that set has at most $r_0$ members.
+\end{lemma}
+\begin{proof}
+We include the support argument of \cite{components}.
+For $E=E_{uv}$, the commutator $EE^*-E^*E$ counts letters $u$
+minus letters $v$. Its inner product on $F$ gives
+$(r_u-r_v)\|F\|^2=\|E^*F\|^2\ge0$.
+Assume $h>0$ occurs, and let $I$ be the positions at which $h$
+occurs somewhere in the support. Restrict $E_{uh}$ to these
+positions. It still kills $F$, so the same calculation shows that,
+with weights $|F_w|^2$, the average number of letters $u$ in $I$
+is at least $r_h$ for each $u<h$. Thus $|I|\ge(h+1)r_h$.
+In each position of $I$ restrict to the nonzero slice with that
+letter $h$, erasing the position. The slice still satisfies the
+equations, since no lowering produces $h$. Induction on length
+gives the claimed bound divided by $h+1$ for each slice. Summing
+counts every supported word $r_h$ times. The all-zero case starts
+the induction.
+
+For the last assertion, evaluate the array as a multilinear form,
+one vector per position, a letter selecting that coordinate of its
+vector. The equations imply invariance under simultaneously replacing
+coordinate $v$ by coordinate $v$ plus a scalar times coordinate $u$
+in every vector, for $u<v$: on words this substitution acts by
+$\exp(tE_{uv})$. In the given set of positions use a common vector
+whose coordinate indexed by zero is nonzero. By such substitutions we can set
+all its other coordinates to zero. If there are more than $r_0$
+such positions the value vanishes, since no word has that many
+zero letters. Thus the polynomial with these vectors equal vanishes
+identically. By symmetry this forces $F=0$: collecting terms in the
+common vector multiplies each coefficient by the number of distinct
+rearrangements on those positions. This is a contradiction.
+\end{proof}
+
+In our collision the support consists of two orbits. Hence
+\begin{equation}\label{global}
+ 2^{\sum_{j\ge1}r_j}\ \le\ \prod_{j=1}^h(j+1)^{r_j}
+ \ \le\ 2a!.
+\end{equation}
+Also $(h+1)!\le 2a!$ by monotonicity, so $h<a$.
+In particular
+\[
+ b\le a^2,
+\]
+since $\log(j+1)/j\ge\log a/a$ for $1\le j<a$ and $2a!\le a^a$
+for $a\ge2$. This already suffices for $a\le100$.
+
+\paragraph{Restriction at a cutoff.}
+Now let $a\ge100$ and assume each type in
+$R=\{x:\mu_x>0\}$ has admissible underlying graph.
+For $\lceil\sqrt a\rceil\le j\le h$ put
+\[
+ I=\{x:\mu_x\ge j\},\qquad n=n_j=|I|,\qquad k=r_j .
+\]
+By \eqref{global}, $(\sqrt a)^n\le a^a$, so $n\le2a$.
+Hold the word fixed at $\mu$ off $I$, varying its letters on $I$.
+The resulting nonzero slice has letters $j,\ldots,h$ with histogram
+$r_j,\ldots,r_h$. Lowerings between these letters cannot change a
+position outside $I$ to a prescribed smaller letter there.
+Thus the slice satisfies Lemma~\ref{words} after subtracting $j$
+from the alphabet.
+
+Let $H\le\Sym(I)$ be induced by elements of $\Gamma$ preserving $I$
+and the multiplicities off $I$. The slice is $H$-invariant and its
+support consists of at most two $H$-orbits: any group element taking
+one supported word of the slice to another necessarily preserves
+$I$ and all exterior multiplicities. Consequently
+\begin{equation}\label{local}
+ 2|H|\ \ge\ \prod_{l=j}^h(l-j+1)^{r_l}
+ \ \ge\ \frac{n!}{k^n}\ \ge\ \left(\frac{n}{\ee k}\right)^n .
+\end{equation}
+Indeed in the product each integer occurs at most $k$ times, so
+the $s$th smallest factor is at least $s/k$.
+
+If $H$ contains $\Alt(T)$ supported on $T\subseteq I$ with
+$d=|T|\ge2\sqrt a$, give the types in $R$ colors as follows.
+Mark $T$ with one color, individualize $I\setminus T$ by separate
+colors, and color $R\setminus I$ by its positive multiplicities,
+using disjoint palettes. Assume henceforth that the three-way
+condition on $\lambda$ in Lemma~\ref{lift} holds for these groups
+$K$. This is automatic when $\lambda=0$, and we will check it
+separately for the edge deck. Lemma~\ref{lift} applies: by
+\eqref{global}, $|R|\le a\log_2 a$, which for $a\ge100$ gives
+$a+|R|\le a^2$ and $|R|<\binom d3$. For the latter, the ratio
+$\log_2 a/\sqrt a$ decreases from a value below $0.7$, whereas
+$\binom d3\ge (2\sqrt a-2)^3/6>0.9a^{3/2}$.
+The lemma now gives $\Sym(T)\le H$ supported on $T$.
+By the final assertion of Lemma~\ref{words}, $d\le k$.
+
+\section{Bounding the size of the multiset}
+
+We prove $n_j\le 4\sqrt a\,r_j$ for every
+$j\ge\lceil\sqrt a\rceil$. This is immediate if $n_j=0$ or
+$k\ge 2\sqrt a$, since $n_j\le2a$. Assume otherwise. In the
+three-cycle decomposition of $H$, all nonsingleton blocks now
+have sizes $3\le d<2\sqrt a$ by the preceding paragraph.
+If $u$ positions remain outside these blocks, the subgroup fixing
+every nonsingleton block pointwise has order at most $u^{u/2}$
+(interpreted as one for $u=0$), by the second group input.
+For $v_d$ blocks of size $d$ the action on their union has order
+at most $(d!)^{v_d}v_d!$. Thus
+\[
+ |H|\le u^{u/2}\prod_{d:\,v_d>0}(d!)^{v_d}v_d!
+ \le (\sqrt{2a})^n .
+\]
+To justify the last step, the contribution per position in the
+$d$-blocks is bounded by
+\[
+ (d!)^{1/d}v_d^{1/d}\le
+ \frac{d+1}{2}\left(\frac{2a}d\right)^{1/d}\le\sqrt{2a}.
+\]
+The logarithm of the middle expression has derivative of the sign
+of $d^2/(d+1)-1-\log(2a/d)$, an increasing function. It is thus
+enough to check $d=3$ and $d=2\sqrt a$. At $3$ divide by $\sqrt a$
+to get $2(2/3)^{1/3}a^{-1/6}<1$ for $a\ge100$. At $2\sqrt a$
+the corresponding ratio is at most
+$(1+1/20)10^{1/20}<\sqrt2$, since $(\log x)/x$ decreases for
+$x\ge10$.
+
+For $n\ge20$, \eqref{local} gives
+$n\le 2^{1/20}\ee\sqrt{2a}\,k<4\sqrt a\,k$.
+For $n<20$ the bound is immediate. Finally set
+$j_0=\lceil\sqrt a\rceil$. Then
+\[
+ b=\sum_{l<j_0}l r_l+(j_0-1)n_{j_0}+
+ \sum_{j\ge j_0}n_j.
+\]
+For the first two terms together use
+$\min(l,j_0-1)\le 2\sqrt a\log(l+1)/\log a$ for $l\ge1$,
+by monotonicity of $x/\log(x+1)$ and comparison with $\sqrt a$.
+By \eqref{global} they contribute at most $2a^{3/2}$.
+The last sum is at most $4\sqrt a\, n_{j_0}\le8a^{3/2}$.
+Thus a collision requires $b\le10a^{3/2}$.
+
+\section{Returning to graphs}
+
+Taking $J$ edgeless with $\lambda=0$ and all underlying graphs
+single vertices proves the multiset assertion of
+Theorem~\ref{headline}. In the bipartite case every vertex card is
+connected and bipartite. A mate must be connected, and if it were
+nonbipartite any odd cycle would span, with no chord since that
+would yield a shorter odd cycle. The mate would be an odd cycle.
+This is impossible since the deck determines the degree list:
+the sum of the card edge counts divided by the order minus two
+gives the original edge count, hence each missing degree.
+The original graph would then also be a cycle of odd order.
+
+Each connected bipartite card has unique parts up to exchange.
+The largest part seen is $b$, giving both part sizes, and $b\ge a+2$.
+The cards whose largest part has size $b-1$ therefore give precisely
+the single-deletion deck of the multiset of neighborhoods on the
+$a$-set. This proves Theorem~\ref{headline}.
+
+\subsection{Deleting within a component}
+For Theorem~\ref{graph} use $J=G[A]$ and label each vertex of $B$
+by its neighborhood in $A$. Count the indicated components of $G[B]$
+as a multiset of types, taking $X$ to contain all possible counted
+types on at most $|B|$ vertices. Write $\lambda=0$ for the vertex
+case. In the edge case take $\lambda(L)$ to count all vertices
+of $B$ with label $L$, including those isolated in $G[B]$.
+
+We recall the component reduction of \cite{Cog,components}. Suppose
+two multisets of types have the same multiplicities of underlying
+graphs, called shapes. Assume their decks from deleting a vertex
+or edge within a counted component agree up to $\Gamma=\Aut(J)$,
+with any uncounted pieces discarded. Then their ordinary multiset
+decks agree. Indeed use the polynomial $P$ above and for a type $x$
+write $R_x$ for the sum, over allowed deletions in that component,
+of the monomials for the counted pieces left from it. Use one for
+an empty product. Equivariance gives
+\[
+ \sum_x R_x\partial_x P=0.
+\]
+Grade by the count of each shape. There is precisely one decreased
+shape count, identifying the input shape $Q$, and the increases
+record the multiset of replacement shapes $M$. Each new shape is
+smaller in vertex count for vertex deletion, in edge count for
+edge deletion. Thus the identity holds separately at each $Q,M$.
+
+Write $D_Q=\sum_{x:\,\mathrm{shape}(x)=Q}\partial_x$.
+In order of increasing size prove $D_QP=0$. Pick any replacement
+pattern $M$ possible from $Q$, of multiplicities $m_S$. On the
+corresponding part of the identity apply $\prod_S D_S^{m_S}$.
+All derivatives hitting $\partial_x P$ vanish by induction.
+Those hitting only the restricted $R_x$ yield the number of
+deletions of $Q$ giving $M$, times $\prod_S m_S!$, independent of
+the labels. This positive factor times $D_QP$ is zero. Summing
+over $Q$ proves the reduction.
+
+\paragraph{Vertex deck.}
+The degree gap identifies $A,B$ among surviving vertices on
+every card, since a degree can fall by at most one. Each mate has
+the same degree list, so use the same degree classes for $A$.
+Deletion in $A$ displays $G[B]$ and hence all shapes, while
+deletion in $B$ displays $J$ and the required deck up to
+$\Gamma$. Thus a nonisomorphic mate gives a collision: matching
+the type multisets up to $\Gamma$ would extend to an isomorphism.
+The size bound now proves the vertex assertion.
+
+\paragraph{Edge deck.}
+The deck determines all ordinary subgraph counts for graphs with
+fewer than $m=|E(G)|$ edges, by summing their counts in the cards
+and dividing by $m$ minus their edge count. This includes stars,
+giving all binomial moments of the degree list through order $m-1$
+(the order and degree sum give the first two). A star of size $m$
+with possible isolates is recognized by the absence of a disjoint
+pair of edges, since $m\ge4$ and a pairwise intersecting family
+without a common vertex has size at most three. Otherwise all
+degrees are below $m$, and triangular inversion gives the list.
+
+Cards deleting within $B$ are precisely those retaining
+$\sum_v\max(0,d_G(v)-D+1)$. Their high sets stay fixed.
+Match one such card to identify $J$ including $\lambda$.
+These cards also give the edge deck of $G[B]$. Its counted shapes
+are determined. Indeed with $m_B$ edges and at least three counted
+components, $G[B]$ has no connected subgraph of $m_B-1$ edges.
+A mate with one counted component would contain one, by removing
+a cycle edge or trimming a leaf. So every counted component of
+either graph has fewer than $m_B$ edges. Recover these components
+in decreasing edge order from ordinary connected subgraph counts
+by subtracting the contributions of larger components.
+
+Every matched card of this kind induces a permutation in $\Gamma$.
+Matching the original counted types up to $\Gamma$ would recover
+the other labels by subtraction from $\lambda$, giving an isomorphism.
+Thus a nonisomorphic mate yields a collision by the component
+reduction. The first alternative on isolates in Theorem~\ref{graph}
+immediately ensures the condition on $\lambda$ in Lemma~\ref{lift}.
+We finish by treating \eqref{D}.
+
+\subsection{Large orbits of isolated labels}
+
+We give a second edge-deck criterion, using the induced-embedding
+polynomial of \cite{Cog}. In this argument the high set is held
+at a single threshold.
+
+\begin{lemma}\label{remove}
+Suppose there is a nonisomorphic edge-deck mate in the setting of
+the edge assertion of Theorem~\ref{graph}, without assuming either
+condition on isolates or the component hypotheses. Suppose $W$
+consists of vertices isolated in $G[B]$, with pairwise distinct
+nonempty labels, and $G-W$ still has high set $A$ at threshold
+$D$. Then $|W|\le5a\log_2 a$.
+\end{lemma}
+\begin{proof}
+Strip original isolates from both graphs, as permitted by the
+degree lists. The threshold is positive since $B$ is nonempty.
+The resulting graphs, still called $G,H$, have equal vertex decks:
+on one fewer vertex than their order all subgraphs have fewer
+than $m$ edges, since neither graph has isolates. The ordinary
+counts from the edge deck yield induced counts on that order by
+subtracting strictly larger edge sets in descending order.
+
+Write $L=G-W$, $q=|W|$. Assume $q\ge1$. For $Y=G,H$ form the
+polynomial
+\[
+ P_Y=\sum_{f:L\hookrightarrow Y} z^{r(f)}
+\]
+over induced embeddings. Its variables are indexed by subsets of
+$A$. For each vertex omitted from the image, count its neighborhood
+in $f(A)$ pulled back to $A$; $r(f)$ is the vector of these counts.
+Then $P=P_G-P_H$ is killed by $\sum_i\partial_i$: marking an
+omitted vertex and forgetting it gives the sum over vertex cards.
+
+Every embedding sends $A$ bijectively to the high set of $Y$, by
+degrees and cardinality. The number of edges within the low set
+is known from the edge deck by the threshold test, and all those
+edges remain in $L$. Thus every omitted vertex is isolated within
+the low set. The inclusion gives a squarefree monomial $z^{r^0}$
+in $P_G$ missing from $P_H$, since any matching embedding would
+extend to an isomorphism by matching the omitted vertices.
+
+For a fixed restriction $f|_A$ into $G$, let $e_i$ count retained
+isolated low vertices of $L$ with label $i$ and put $u_i=e_i+r_i(f)$.
+Then $(u_i)$ is a permutation of the full isolated-label vector of
+$G$. If the restriction extends, the number of embeddings with it is
+\[
+ C\prod_i\frac{u_i!}{r_i(f)!}.
+\]
+The factor $C$ counts matches of nontrivial low components and is
+constant over extending restrictions by composition with automorphisms
+of that labelled part of $L$. The product is maximized at the inclusion,
+since its numerator is constant and all target exponents are zero or
+one. There are at most $a!$ restrictions. Equal total masses of $P_G,P_H$
+follow by summing the derivative identity, so
+$\|P\|_1\le2a![z^{r^0}]P$.
+
+Translation invariance $P(z+t\mathbf1)=P(z)$ follows from the
+derivative identity. Consequently summing any polynomial in $r$
+of degree below $q$ against the coefficients of $P$ gives zero,
+by expanding in products of binomial coefficients and taking
+coefficients of $z^u t^{q-|u|}$ for $|u|<q$. Thus the functional
+$\prod_{i:r_i^0=1}(r_i-1/2)$ extracts $[z^{r^0}]P$ since its top
+term does. Its absolute value is at most $(\sqrt3/2)^q$: for
+nonnegative integers $s$,
+$|s-1/2|\le(\sqrt3/2)(\sqrt3)^{s-1}$, directly through $s=2$
+and then by ratios, and the exponents sum to $q$.
+We get $(2/\sqrt3)^q\le2a!\le a^a$. As
+$(2/\sqrt3)^5>2$, this proves the lemma.
+\end{proof}
+
+Under \eqref{D}, take any $K$ occurring in the application of
+Lemma~\ref{lift}. Suppose a positive label absent from the counted
+types has a $K$-orbit of size $M\ge2^{\sqrt a-2}$. The entire
+orbit is absent from those types and occurs on isolated vertices
+of $G[B]$, since $K$ preserves $R$ and $\lambda$. Its labels are
+nonempty. Each point of $A$ used by this orbit belongs to at least
+$M/a$ of its labels. Indeed in that point's orbit each label has
+the same positive intersection size, so the assertion follows by
+double counting. Choose $\lfloor5a\log_2 a\rfloor+1$ distinct labels
+there and one isolated low vertex for each. These choices exist by
+\eqref{D}. Their removal leaves every high vertex high since
+$M/a\ge D+6a\log_2 a$. This contradicts Lemma~\ref{remove}.
+The condition on $\lambda$ is now proved and so is
+Theorem~\ref{graph}.
+
+\section*{Scope}
+The asymptotic improvement here concerns particular separators and
+bipartite graphs. It does not prove reconstruction of all bipartite
+graphs or either unrestricted reconstruction conjecture.
+The proofs use the cited permutation group theorems, including
+Babai's result with its classification-dependent input. They do
+not depend on finite enumeration.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:05 UTC (09:05 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/deck-symmetry}{\texttt{problems/deck-symmetry}}.
+
+\begin{thebibliography}{9}
+\bibitem{Bab} L. Babai,
+\href{https://arxiv.org/abs/1512.03547}{Graph Isomorphism in
+Quasipolynomial Time}, arXiv:1512.03547.
+\bibitem{DM} J. D. Dixon and B. Mortimer,
+\href{https://doi.org/10.1007/978-1-4612-0731-3}{Permutation Groups},
+Springer, 1996.
+\bibitem{Pok} S. Pokutta,
+\href{https://lemmata.iol.berlin/small-index-subgroups/}{Subgroups
+of small index in the symmetric and alternating groups},
+Lemmata Repository, 2 December 2026.
+\bibitem{RS} A. J. Radcliffe and A. D. Scott,
+\href{https://doi.org/10.1007/s00373-006-0675-y}{Reconstructing
+under group actions}, Graphs Combin. \textbf{22} (2006).
+\bibitem{Cog} Cogentic,
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf}{Unconditional Edge Reconstruction of Simple Graphs of Linear Density},
+Google Research manuscript, 25 November 2026.
+\bibitem{Dug} Dugongue,
+\href{https://github.com/Dugongue/MathProofs/blob/192307d9a80fbdb705dfec7c7cfdc3a71d76225b/AtlasExtensions/Decks.md}{Repeated neighborhoods in an edge deck},
+GitHub research note.
+\bibitem{components} Z.~J.~Lewis,
+\emph{Multisets and components in graph reconstruction},
+companion manuscript, 17 December 2026.
+\end{thebibliography}
+\end{document}

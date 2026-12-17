@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T17:17:15Z` (`17 December 2026, 17:17 UTC` / `09:17 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 121 public preprints (962 pages total), 26 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T17:29:56Z` (`17 December 2026, 17:29 UTC` / `09:29 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 129 public preprints (1020 pages total), 27 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -20,15 +20,15 @@
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 14 papers
+- **Extremal Graph Theory and Graph Complexity:** 17 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
-- **Convex Geometry:** 8 papers
-- **Diophantine Equations:** 11 papers
-- **Extremal and Additive Number Theory:** 5 papers
+- **Convex Geometry:** 9 papers
+- **Diophantine Equations:** 14 papers
+- **Extremal and Additive Number Theory:** 6 papers
 
 ## Lean 4.33.1 Formalizations
 
-Twenty-six papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+Twenty-seven papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -58,8 +58,9 @@ Twenty-six papers in this collection include kernel-checked Lean 4.33.1 formaliz
 | [Extremal union-closed families need not be compact](problems/renaud-compact/renaud-compact.pdf) | [`problems/renaud-compact/lean`](problems/renaud-compact/lean/) | Universal lower bounds on maximum frequency at sizes five and six in the respective conventions, both witnesses and the order-embedding obstruction. The asymptotic results are written proofs. |
 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | [`problems/erdos-moser-reciprocals/lean`](problems/erdos-moser-reciprocals/lean/) | The full bound m ≥ p² + 2p + 4 directly from the equation for positive m and k, p an odd prime and p−1 dividing k. The additional residue conditions, shift bounds and analytic estimates remain on paper. |
 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | [`problems/hadwiger-signed/lean`](problems/hadwiger-signed/lean/) | Three counting implications for the deletion and upper-set tests. The geometric induction, order estimates and rational certificate are outside Lean. |
+| [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | [`problems/borsuk-eleven/lean`](problems/borsuk-eleven/lean/) | Lean checks the inner-product bounds for the three generator lists and the scalar implication in the spectrum lemma. The geometric argument and the cited lower bound are outside Lean. |
 
-## Published Papers (121 Preprints)
+## Published Papers (129 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -186,6 +187,14 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 119 | [Prime gaps in complementary divisors of signed Giuga numbers](problems/giuga-scales/giuga-scales.pdf) | A logarithmic saving with exponent 1/22 for each sign, improving 1/250 in paper 113. The uniform estimate still separates prime pairs | [Code & checks](problems/giuga-scales/) | 5 | `2026-12-17 17:17:15Z` | `2026-12-17 17:11:59Z` |
 | 120 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | The lower bound m ≥ p² + 2p + 4 for odd primes with p−1 dividing the exponent, plus a small prime missing from the exponent in each classical shift | [Code & checks](problems/erdos-moser-reciprocals/) | 4 | `2026-12-17 17:17:15Z` | `2026-12-17 17:17:15Z` |
 | 121 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | At most 2ᵈ⁻¹ opposite pairs in every dimension for signed polymatroids with equal singleton values. Strict saving outside parallelotopes for d ≥ 3 | [Code & checks](problems/hadwiger-signed/) | 7 | `2026-12-17 17:17:15Z` | `2026-12-17 17:14:30Z` |
+| 122 | [The odd-step spectrum of Collatz inverse trees](problems/collatz-tree-growth/collatz-tree-growth.pdf) | Exact exponential rates for maximal inverse-tree counts with prescribed odd-step proportions and a uniform range for fixed targets | [Code & checks](problems/collatz-tree-growth/) | 8 | `2026-12-17 17:29:56Z` | `2026-12-17 17:17:13Z` |
+| 123 | [Goldbach and twin-prime alternatives at a fixed distribution level](problems/goldbach-twin-level/goldbach-twin-level.pdf) | A prime or restricted semiprime under a fixed distribution hypothesis, with an unconditional construction limiting the method | [Code & checks](problems/goldbach-twin-level/) | 10 | `2026-12-17 17:29:56Z` | `2026-12-17 17:08:01Z` |
+| 124 | [Alternating groups and graph reconstruction](problems/deck-symmetry/deck-symmetry.pdf) | Vertex reconstruction for 2-connected bipartite graphs with part sizes a ≤ b and b > 10a³ᐟ², via multiset reconstruction | [Code & checks](problems/deck-symmetry/) | 10 | `2026-12-17 17:29:56Z` | `2026-12-17 17:05:03Z` |
+| 125 | [Clique covers and unique maximum codes in the nine-cycle cube](problems/c9-cliques/c9-cliques.pdf) | 643 is the largest alphabet in the nine-cycle cube with an 81-clique cover and a unique maximum code of size 81. There are 27 extremal orbits | [Code & checks](problems/c9-cliques/) | 6 | `2026-12-17 17:29:56Z` | `2026-12-17 17:16:42Z` |
+| 126 | [Quasi-linear interval tests for unit fractions](problems/erdos-straus-profile/erdos-straus-profile.pdf) | Quasi-linear interval tests for fixed m ≥ 4 using grouped divisibility, a smooth and rough split, and direct witness tests | [Code & checks](problems/erdos-straus-profile/) | 5 | `2026-12-17 17:29:56Z` | `2026-12-17 17:11:29Z` |
+| 127 | [Sharp stability for dense union-closed families](problems/frankl-stability/frankl-stability.pdf) | Sharp order of the minimum frequency excess in terms of density and dimension from slightly below 17/48 upwards | [Code & checks](problems/frankl-stability/) | 10 | `2026-12-17 17:29:56Z` | `2026-12-17 17:18:56Z` |
+| 128 | [Many exponents with no small prime dividing their successor in an odd perfect number](problems/odd-perfect-exponents/odd-perfect-exponents.pdf) | Many exponents have successors avoiding small prime factors as the least prime divisor tends to infinity | [Code & checks](problems/odd-perfect-exponents/) | 5 | `2026-12-17 17:29:56Z` | `2026-12-17 17:08:03Z` |
+| 129 | [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | Sharp universal Borsuk number eleven for bounded orthogonally invariant families of fixed-trace real symmetric matrices of order four | [Code & checks](problems/borsuk-eleven/) | 4 | `2026-12-17 17:29:56Z` | `2026-12-17 17:19:14Z` |
 
 ## Supporting Shared Verification Directories
 

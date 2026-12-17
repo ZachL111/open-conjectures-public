@@ -1,0 +1,205 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Quasi-linear interval tests for unit fractions},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Quasi-linear interval tests}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Quasi-linear interval tests\\[.15em] for unit fractions\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+\begin{abstract}
+For fixed $m\ge4$ we decide for every prime $N<p\le2N$ whether $m/p$ is the sum of three unit fractions, in deterministic $N(\log N)^{O_m(1)}$ bit time on a random-access machine. The Type I pass uses a dictionary of all candidate divisors. Its keys record coarse divisibility information about groups of two or three primes. No row is split into prime factors to generate candidates. After one gcd on a product of all rows, the key computations use whole-number divisibility tests. We specify which information is obtained, since the phrase \emph{without integer factorization} in Dahan's question admits different readings.
+\end{abstract}
+\newcommand{\soft}{\widetilde O_m}
+\section{The question and the model}
+For integers $N\ge m\ge4$ consider
+\begin{equation}\label{es}
+ \frac{m}{p}=\frac1x+\frac1y+\frac1z,\qquad
+ N<p\le 2N,\quad p\text{ prime},\quad x,y,z\in\Z_{>0}.
+\end{equation}
+Type I means that exactly one denominator is divisible by $p$, Type II that exactly two are. Clearing denominators and $m>3$ rule out the other possibilities. We write $\soft(X)$ for $O_m(X(\log(2N))^{O_m(1)})$. We charge large-integer operations by their bit complexity, using standard quasi-linear multiplication, division and fast gcd \cite{BZ}. Random-access indices cost at most a logarithmic factor.
+
+\begin{theorem}\label{main}
+There is a deterministic algorithm using $\soft(N)$ bit time and space to mark each type of \eqref{es} separately. Its Type I search has the following properties.
+\begin{enumerate}
+\item It determines all candidate pairs $(M,e)$ before any individual test $e\mid M$, where $M=mu^2d+1$, $ud\le N$. It generates these candidates without a list of prime divisors of any row $M$ or any candidate $e$.
+\item The only gcd used for candidate generation is one gcd of an aggregate product with a power of a primorial modulo that product. The remaining information about each row used for this search consists of Boolean divisibility tests against common integers.
+\item The final filter checks $e\mid M$ and processes progressions directly. No successful divisor test is used to generate another candidate.
+\end{enumerate}
+\end{theorem}
+
+Dahan \cite[Section 7]{D} asks for a quasi-linear Type I pass without integer factorization when $m=4$. Theorem~\ref{main} provides such a pass in the sense of avoiding prime factorization and selective batch extraction of prime divisors as intermediate data. A recent online draft \cite{Nano} gives quasi-linear enumeration for $m=4$ via selective batch factorization. We allow a prime sieve, an aggregate split into smooth and rough parts, and direct tests of candidate divisors, some of which themselves are primes. If the intended prohibition includes even the aggregate split or learning any grouped prime information, we leave that reading open. The decision procedure gives no proof of universal solvability.
+
+\section{Two congruences}
+We use Pomerance and Weingartner \cite[Corollaries 2.2, 2.4 and Lemma 7.4]{PW}. All parameters are positive integers. For Type I a necessary and sufficient condition is
+\begin{equation}\label{one}
+ p\equiv-f\pmod{mud},\qquad f\mid M=mu^2d+1,\qquad ud\le N.
+\end{equation}
+Indeed their choice ensures $mud\le2p+1\le4N+1$. For Type II the corresponding criterion is
+\begin{equation}\label{two}
+ p\equiv-e\pmod{muv},\qquad e\mid u+v,\quad u\le v,\quad uv\le N.
+\end{equation}
+For the range use $muv\le p+e\le p+2uv$ and exchange $u,v$ if needed.
+
+For \eqref{one} take $B=\lfloor\sqrt{mN^2+1}\rfloor$. It suffices to test $1\le e\le B$ and keep $e\mid M$, $e^2\le M$. For each such $e$ mark the progressions
+\[
+ p\equiv-e\quad\text{or}\quad p\equiv-e^{-1}\pmod{mud}.
+\]
+Indeed $M\equiv1\bmod mud$, so the inverse exists and represents the complementary divisor. Thus the final filter needs no cofactor extraction.
+The prime sieve and progression arrays are routine. For \eqref{two} simply loop over $u\le v$ with $uv\le N$ and read the divisors of $u+v$ from lists built by a multiples sieve through $2N$. We justify all marking costs in Section~\ref{avg}.
+
+\section{A dictionary of grouped divisibility data}
+Here the input rows can be arbitrary positive integers at most $mN^2+1$, in number $\soft(N)$. Keep the row indices distinct even when values agree. The dictionary contains every integer $e=1,\ldots,B$. Set $H=\lceil\log_2(mN^2+2)\rceil$. Sieve primes through $B$ and group consecutive primes in pairs, taking one triple at the end if needed. No group is a singleton. Label the groups consecutively starting at zero using binary strings of the same length $J=\lceil\log_2 B\rceil$.
+
+For each depth $j=0,\ldots,J$, partition the primes by the first $j$ bits of their group's label. For a class $b$ define, for analysis,
+\[
+ h_b(z)=\max_{p\in b}v_p(z)
+\]
+with empty maximum zero. No individual valuation is needed. Define the key at depth $j$ to encode the sets
+\[
+ S_l(z)=\{b:h_b(z)\ge l\},\quad 1\le l\le H,
+\]
+where $b$ is identified with its $j$-bit prefix integer. Each set has size at most $H$.
+
+\begin{lemma}\label{keys}
+All keys for the rows and dictionary can be computed in $\soft(N)$ bit time. Key equality and containment at any one depth are exactly equality and coordinatewise comparison of the maxima.
+\end{lemma}
+\begin{proof}
+Use the first $HJ+1$ primes $\ell$ as test moduli. They are of polylogarithmic size by standard prime estimates, and can be sieved in polylogarithmic time. For each $l,\ell$ store a bit at each $i=0,\ldots,\ell-1$ saying whether $S_l(z)$ meets $i\bmod\ell$. Coordinatewise containment of the bit arrays is equivalent to the intended containment. Indeed for $b\in S_l(z)\setminus S_l(z')$, the product of $|b-b'|$ over $b'\in S_l(z')$ has at most $HJ$ distinct prime divisors, so some $\ell$ separates $b$ from the entire other set. This is a standard group testing construction \cite{EGH}.
+
+Let $A$ be the product of all input rows and $P$ the product of all primes through $B$. Let $K$ be the bit length of $A$, and compute
+\[
+ Q=A/\gcd(A,P^K\bmod A)
+\]
+using binary powering. This removes every prime at most $B$ from the aggregate, retaining every larger prime power with full multiplicity. This is the sole aggregate split. If $A=1$ take $Q=1$ directly.
+
+For each position of the key, write $R$ for the product of primes through $B$ whose class prefix at the given depth is $i\bmod\ell$. Form
+\begin{equation}\label{probe}
+ C=Q(P/R)^H R^{l-1}.
+\end{equation}
+The bit for $z$ is one precisely when $z\nmid C$. This applies to both rows and dictionary, since all prime factors of dictionary entries are at most $B$. It is essential that the exponent in \eqref{probe} is $l-1$ for every member of the selected classes.
+
+The number of probes is polylogarithmic. The products, powers and moduli have $\soft(N)$ bits and the aggregate powering costs only logarithmically many modular multiplications. For each $C$ use a balanced product tree on the list of all $z$ and propagate remainders down the tree, as in \cite{Bern}. Each node is reduced from the remainder at its parent. At a given level the sum of operand lengths is $\soft(N)$, and the depth is logarithmic. This computes every requested zero-remainder bit, even with repeated or noncoprime inputs. At no point are the remainders subjected to individual gcd tests.
+\end{proof}
+
+\begin{lemma}\label{search}
+For a row $M$, given all keys, we can report a superset of all its divisors up to $B$ in $\soft(\tau(M)^3)$ time, after $\soft(N)$ shared preprocessing. Here $\tau$ counts positive divisors.
+\end{lemma}
+\begin{proof}
+Sort dictionary entries into a prefix tree by their sequences of keys from depth zero to depth $J$. At depth zero there are at most $H+1$ nodes. From a row, start there and retain nodes whose key is contained in the row key at the same depth, examining the children of each retained node. Every divisor survives. Since a parent's maxima are the maxima over its children classes, a key at any depth determines all earlier keys.
+
+At one depth let $h_b=h_b(M)$. There are at most
+\[
+ \prod_b(1+h_b)\le \tau(M)
+\]
+retained nodes. For a retained node with maxima $k_b\le h_b$, the two next maxima in each class have maximum $k_b$, giving at most $\prod_b(2k_b+1)\le\tau(M)^2$ children, including children later rejected. Finally, over \emph{all} matched leaves, dictionary entries have only primes through $B$, with exponents at most $h_b$ in the corresponding groups of size at most three. Their number is at most $\prod_b(1+h_b)^3\le\tau(M)^3$. These products are counting arguments only. Traversal uses key comparisons and scans the stored integers at surviving leaves.
+\end{proof}
+
+The keys are deliberately coarse. For instance, at the last level replacing one prime by its partner leaves the key of a single prime unchanged, and a product of the two primes has that same key. No finer splitting of these groups is made. The search does not require identifying which members of any group divide the row before the final test.
+
+
+\section{Paying for all candidates and marks}\label{avg}
+\begin{lemma}\label{moment}
+On any dyadic box $U\le u<2U$, $D\le d<2D$ with $U,D\le N$,
+\[
+ \sum_{u,d}\tau(mu^2d+1)^3=\soft(UD).
+\]
+The same estimate holds with $u+d$ as the argument.
+\end{lemma}
+\begin{proof}
+Let $W=\max(U,D)$. For $W=1$ the claim is immediate. The argument $n$ of $\tau$ is at most $W^{C_m}$ for some fixed integer $C_m$ and all $W\ge2$. Set aside prime factors larger than $W$, counted with multiplicity. There are at most $C_m$ of these. Collect the remaining prime factors in any order into consecutive groups of product at most $W$, starting a new group only when the next prime would make the product too large. The products of any two successive groups multiply to more than $W$. There are therefore at most $2C_m+1$ groups. Submultiplicativity gives
+\[
+ \tau(n)^3\ \le\ 2^{3C_m}\sum_{\substack{a\mid n\\a\le W}}\tau(a)^{6C_m+3}.
+\]
+The decomposition is used only to prove this inequality.
+
+For fixed $a\le W$ and fixed shorter coordinate, the longer coordinate lies in at most $2\tau(a)$ residue classes modulo $a$ when $a\mid n$. For a linear congruence this is immediate since solvability forces the coefficient to be invertible for $mu^2d+1$ as a function of $d$. For a quadratic one, $md$ must be invertible and we need square roots of a unit. If a root exists divide by it to reduce to square roots of $1$. There are at most two at each odd prime power and four at a power of two, by factoring $(x-1)(x+1)$ and using $\gcd(x-1,x+1)\mid2$. Apply the Chinese remainder theorem. Thus at most $4UD\,\tau(a)/a$ pairs contribute for this $a$.
+
+For any fixed $j$, $\sum_{a\le W}\tau(a)^j/a\ll_j(\log(2W))^{O_j(1)}$. To see this, set $\sigma=1+1/\log W$ and dominate the sum by $\mathrm e\sum_{a\ge1}\tau(a)^j/a^\sigma$, where $\mathrm e=\exp(1)$. Each Euler factor is $1+2^jp^{-\sigma}+O_j(p^{-2\sigma})$, so the product is $\ll_j\zeta(\sigma)^{2^j}$ and $\zeta(\sigma)\le1+\log W$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+There are $O(N\log N)$ rows. Use the dictionary and traverse it for each row. Lemmas~\ref{keys}--\ref{moment} give total cost $\soft(N)$, including rejected dictionary entries, after summing over boxes with $UD\le N$. Even if all pairs are stored before filtering they need only $\soft(N)$ bits. A successful Type I test uses $O_m(1+N/(UD))$ progression entries including setup, at a polylogarithmic bit cost each. Multiplying the moment bound by this factor gives $\soft(N)$ per box. For Type II the same argument applies with $d$ renamed $v$ and $u+v$ as the argument. The multiples sieve takes $\soft(N)$ operations by the harmonic sum. Finally retain the prime positions by the sieve of Eratosthenes.
+\end{proof}
+
+\paragraph{Limitations.}
+This estimate has large logarithmic powers. It gives no reason to prefer these operations at a particular finite scale. The finite verifier compares the actual grouped tests and final marks against exhaustive checks. It uses Python integer arithmetic and is not a benchmark for the bit bound.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:11 UTC (09:11 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-profile}{\texttt{problems/erdos-straus-profile}}.
+
+\begin{thebibliography}{9}
+\bibitem{D} B.~Dahan.
+\href{https://arxiv.org/abs/2608.24035v2}{Sieve dimension and search depth for the Erdős--Straus conjecture, $n\equiv1\pmod{24}$}. 2026, Section 7, p.~45.
+\bibitem{PW} C.~Pomerance and A.~Weingartner.
+\href{https://math.dartmouth.edu/~carlp/ESS-ExceptionsV8.pdf}{Exceptions to the Erdős--Straus--Schinzel conjecture}. Author manuscript.
+\bibitem{Nano} Nano-AI repository.
+\href{https://github.com/Nano-AI/erdos-straus/blob/52d6a9f45ddc15d69f196591eac1a9c38b583b56/article/interval-sieve.tex}{A quasi-linear interval sieve for the Erdős--Straus equation}. Draft, 14 December 2026.
+\bibitem{EGH} D.~Eppstein, M.~T.~Goodrich and D.~S.~Hirschberg.
+\href{https://ics.uci.edu/~goodrich/pubs/C-107.pdf}{Improved combinatorial group testing for real-world problem sizes}.
+\bibitem{Bern} D.~J.~Bernstein.
+\href{https://swc-math.github.io/aws/2006/06BernsteinNotes.pdf}{Integer factorization}. Arizona Winter School notes, 2006.
+\bibitem{BZ} R.~P.~Brent and P.~Zimmermann.
+\href{https://doi.org/10.1017/CBO9780511921698}{Modern Computer Arithmetic}. Cambridge University Press, 2010.
+\end{thebibliography}
+\end{document}

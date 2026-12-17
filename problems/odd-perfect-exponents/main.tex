@@ -1,0 +1,246 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Many exponents with no small prime dividing their successor in an odd perfect number},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Exponent restrictions}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lp}{\operatorname{lpf}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Many exponents with no small prime\\[.15em] dividing their successor in an odd perfect number\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $P$ be the least prime factor of an odd perfect number $N$. For every fixed $0<\varepsilon<1$, if $P$ is sufficiently large, at least $P^{2-\varepsilon}$ distinct primes $p\mid N$ have $v_p(N)+1$ free of prime factors below $c_\varepsilon\log P$. For a fixed cutoff the lower bound improves to a constant times $P^2/\log P$. We extend a recent sieve for restricted exponents by allowing many unrestricted exceptions and averaging the starting points of the progression estimates with the Bombieri--Vinogradov theorem. We obtain no absolute bound on $P$.
+\end{abstract}
+
+\section{Statement}
+Write $a_p=v_p(N)$ for each prime divisor $p$ of a hypothetical odd perfect number $N$, so that $\sigma(N)=2N$. Exactly one exponent is odd, since precisely the odd exponents contribute even factors in the factorization of $\sigma(N)$ and $v_2(2N)=1$. Call the corresponding prime special. For $L\ge3$ put
+\[
+ \E_L=\{p\mid N:p\text{ prime},\ a_p\text{ even},\
+            \lp(a_p+1)>L\},
+\]
+where $\lp$ denotes the least prime factor. In particular $|\E_3|$ is a lower bound on the number of distinct prime factors occurring to even exponents greater than two.
+
+\begin{theorem}\label{main}
+There exist absolute constants $C>0$, $c>0$ and $P_0$ such that for every odd perfect number with least prime factor $P\ge P_0$ and every $3\le L\le c\log P$,
+\[
+ |\E_L|\ \ge\ \frac{P^2}{\log P}\exp(-CL).
+\]
+\end{theorem}
+\begin{corollary}
+For fixed $L$, one has $|\E_L|\gg_L P^2/\log P$ for sufficiently large $P$. For every fixed $0<\varepsilon<1$ there is $c_\varepsilon>0$ such that $|\E_{c_\varepsilon\log P}|\ge P^{2-\varepsilon}$ once $P$ is sufficiently large in terms of $\varepsilon$.
+\end{corollary}
+\begin{proof}
+For the second assertion choose $0<c_\varepsilon<\min(c,\varepsilon/(2C))$.
+\end{proof}
+
+Fletcher, Nielsen and Ochem \cite{FNO} and Yamada \cite{Y} developed sieves for odd perfect numbers with restricted exponents, including a fixed number of exceptions. A recent preprint \cite{Hex} bounds $P$ when every nonspecial $a_p+1$ has a divisor in a prescribed finite set of primes. Its method controls the loss of sieve conditions by bounding the reciprocal mass in each progression separately. We use this idea and its first-crossing argument. Our estimate allows the number of exceptions to grow almost quadratically in $P$. For the interval of exponent primes through $L$, we use classical distribution estimates averaged over moduli. No hypothesis on zeros of Dirichlet $L$-functions enters the proof.
+
+\section{Averaging where the sieve begins}
+Let $\J$ consist of the odd primes $j\le L$. We use the classical Bombieri--Vinogradov theorem in the following weaker range \cite[Theorem 3]{K}:
+\begin{equation}\label{BV}
+ \sum_{d\le X^{1/4}}
+ \max_{2\le t\le X}\left|\pi(t;d,1)-\frac{\Li(t)}{\varphi(d)}\right|
+ \ll \frac{X}{(\log X)^6}.
+\end{equation}
+Here $\pi(t;d,1)$ counts primes at most $t$ congruent to $1\bmod d$, and $\Li(t)=\int_2^t ds/\log s$. All implicit constants below are absolute.
+
+\begin{lemma}\label{start}
+There exist integers $T_j\ge10\log L$, $j\in\J$, such that $\sum_j T_j\ll L$ and for every $z\ge e^{T_j}$,
+\begin{align}
+ (j-1)\!\!\!\!\sum_{\substack{e^{T_j}<r\le z\\r\equiv1\bmod j}}\frac1r
+ &=\log\left(\frac{\log z}{T_j}\right)+O(1),\label{harm}\\
+ (j-1)\!\!\!\!\sum_{\substack{e^{T_j}<r\le z\\r\equiv1\bmod j}}\frac{\log r}{r}
+ &=\log z-T_j+O(1).\label{weighted}
+\end{align}
+The sums here and below are over primes $r$.
+\end{lemma}
+\begin{proof}
+Take $n_0=\lceil10\log L\rceil$. For integers $n\ge n_0$ call $(j,n)$ bad if
+\[
+ (j-1)\max_{2\le t\le e^{n+1}}
+ \left|\pi(t;j,1)-\frac{\Li(t)}{j-1}\right|>e^n n^{-3}.
+\]
+Since $L\le e^{n/10}$, equation \eqref{BV} shows that for each $n$ at most $O(L/n^3)$ primes $j$ give a bad pair. There are only finitely many such pairs. Let $T_j=n_0$ if none occur at $j$, and otherwise take one more than the largest bad $n$. Then
+\[
+ \sum_{j\in\J} T_j\le n_0\pi(L)+
+ \sum_{n\ge n_0}(n+1)O(L/n^3)\ll L .
+\]
+For $n\ge T_j$, partial summation over $(e^n,u]$, $u\le e^{n+1}$, replaces the prime sums weighted by $j-1$ with the integrals of $1/(t\log t)$ and $1/t$ respectively. The errors are $O(n^{-3})$ and $O(n^{-2})$, since the two weights are decreasing and bounded at the left endpoint by $e^{-n}$ and $ne^{-n}$. Summing gives both estimates.
+\end{proof}
+
+\section{Sifting inside a progression}
+Assume $3\le L\le\log P$, with $P$ sufficiently large. Assign each nonspecial prime outside $\E_L$ to one $j\in\J$ dividing $a_p+1$, obtaining disjoint classes $\Q_j$. For $p\in\Q_j$,
+\[
+ 1+p+\cdots+p^{j-1}\mid\sigma(p^{a_p})\mid2N.
+\]
+Thus $p$ avoids all residues of order $j$ modulo each prime $r\equiv1\bmod j$ with $r\nmid N$. These $r$ are odd and there are $j-1$ such residues modulo each. Also $p\not\equiv1\bmod j$ since $j<P$.
+
+For $m\in\{1\}\cup\J$ define
+\[
+ S_m(x)=\sum_{\substack{r\mid N,\,r\le x\\r\equiv1\bmod m}}\frac1r,\qquad
+ A_{jm}(x)=\#\{p\in\Q_j:p\le x,\ p\equiv1\bmod m\}.
+\]
+For $m=1$ there is no progression restriction.
+\begin{lemma}\label{sieve}
+If $x\ge P$ and $(j-1)S_j(t)\le3$ for every $t<x$, then for each $m\in\{1\}\cup\J$,
+\begin{equation}\label{count}
+ A_{jm}(x)\ll\sqrt{x}+\frac{T_jx}{m(\log x)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $y=x/m$, $z=y^{1/20}$ and $w=y^{1/2}$. Sieve the progression $1\bmod m$ by writing $p=1+mu$. Use primes $r\le z$ other than $m$. Remove the residue $p\equiv0\bmod r$ and also the order-$j$ residues when $r>e^{T_j}$, $r\equiv1\bmod j$, and $r\nmid N$. Denote the count removed by $\rho(r)$. Here $\rho(r)<r$, and each class gives one residue of $u$. Only primes $p\le z$ can have been removed from $\Q_j$.
+
+For the moment use full counts $\rho_0(r)$, including order classes even if $r\mid N$, and including $r=m$ if prime and $\le z$. By Lemma~\ref{start} and Mertens' estimates,
+\[
+ \sum_{r\le z}\frac{\rho_0(r)\log r}{r}\le2\log z+O(1),
+ \qquad
+ \prod_{r\le z}\left(1-\frac{\rho_0(r)}r\right)
+ \ll \frac{T_j}{(\log z)^2}.
+\]
+For the product, use $(1-\rho_0/r)\le(1-1/r)\exp(-(\rho_0-1)/r)$ and \eqref{harm}. If $z<e^{T_j}$ the bound follows from the zero classes alone. Deleting the factor at $m$ costs at most $2$ since $m\le L<e^{T_j}$. At deleted order classes the ratio is
+\[
+ \frac{1-1/r}{1-j/r}=1+\frac{j-1}{r-j}.
+\]
+Their product is at most $\exp(2(j-1)S_j(z))\le e^6$ since $r\mid N$ gives $r\ge P>2L$ and $z<x$. Hence the same bounds hold with the actual counts, setting the omitted count to zero.
+
+Use the large sieve in the form of \cite[Lemma 1]{Y}. With no further excluded residues up to level $w$, the number surviving in an interval of length $O(y)$ is
+\[
+ \ll\frac{y+w^2}{G},\qquad
+ G=\sum_{\substack{d\le w,\ d\ {\rm squarefree}\\r\mid d\Rightarrow r\le z}}
+       \prod_{r\mid d}\frac{\rho(r)}{r-\rho(r)}.
+\]
+To bound $G$, include each $r\le z$ independently with probability $\rho(r)/r$ in a random product $D$. Its expected logarithm is at most $2\log z+O(1)$. Since $\log w=10\log z$, Markov's inequality gives
+\[
+ \tfrac12\le\Pr(D\le w)
+ =G\prod_{r\le z}(1-\rho(r)/r)\ll G\,T_j/(\log z)^2 .
+\]
+Adding back at most $z$ primes proves \eqref{count}, as $\log y\asymp\log x$ uniformly.
+\end{proof}
+
+\section{Allowing many exceptions}
+We may suppose $|\E_L|\le P^2$, since otherwise Theorem~\ref{main} is immediate. Let $F$ be $\E_L$ together with the special prime. Uniformly over $m\in\J$ we have
+\begin{equation}\label{free}
+ (m-1)\sum_{\substack{p\in F\\p\equiv1\bmod m}}\frac1p
+ \le\log3+o(1)\qquad(P\to\infty).
+\end{equation}
+Indeed, for $P\le p\le P^3$ include all primes in the progression. The single term $d=m$ in \eqref{BV} at each $P\le X\le P^3$ gives error $O(X/(\log X)^6)$ for its prime counting function, since $m\le\log P$. Partial summation gives $\log3/(m-1)+O((\log P)^{-5})$ for this interval, including a possible left endpoint at cost $1/P$. Above $P^3$ there are at most $P^2+1$ exceptions, so their weighted contribution in \eqref{free} is $O((\log P)/P)$.
+
+Suppose there exists a first prime $v\mid N$ where $(m-1)S_m(v)\ge3$ for some $m\in\J$. For all $P\le x\le v$ and every $j\in\J$, Lemma~\ref{sieve} applies. Partial summation gives, also for $m=1$,
+\[
+ \sum_{\substack{p\in\Q_j,\,p\le v\\p\equiv1\bmod m}}\frac1p
+ =\frac{A_{jm}(v)}v+\int_P^v \frac{A_{jm}(x)}{x^2}\,dx
+ \ll \frac1{\sqrt P}+\frac{T_j}{m\log P}.
+\]
+Together with Lemma~\ref{start} and \eqref{free}, this gives
+\[
+ 3\le (m-1)S_m(v)\le\log3+o(1)
+       +O\left(\frac{L^2}{\sqrt P}+\frac L{\log P}\right).
+\]
+For $L\le c\log P$ with $c$ sufficiently small and $P$ sufficiently large this is impossible. Thus $(m-1)S_m(x)<3$ for every $x$ and $m\in\J$. Taking $m=1$ in the partial summation and letting $v$ tend to infinity yields
+\begin{equation}\label{small}
+ \sum_{j\in\J}\sum_{p\in\Q_j}\frac1p\ll L/\log P .
+\end{equation}
+The small constant $c$ and the implied constant here are absolute.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The product formula for $\sigma$ gives
+\[
+ \log2<\sum_{p\mid N}\log\frac{p}{p-1}
+ \le \sum_{p\mid N}\frac1p+O(P^{-1}),
+\]
+where the error comes from summing $1/(p(p-1))$ over all integers $p\ge P$. Thus \eqref{small}, and the special prime's contribution at most $1/P$, give an absolute constant $K$ with
+\[
+ \sum_{p\in\E_L}\frac1p\ge\log2-K L/\log P .
+\]
+Take $Z=P^2e^{-CL}$ with a large absolute constant $C$, decreasing $c$ if needed so $Cc\le1/2$. If $|\E_L|<Z/\log P$, the reciprocal sum above $Z$ is less than $1/\log P$. Since $Z\ge P^{3/2}$, Mertens' estimate gives
+\[
+ \sum_{p\in\E_L}\frac1p\le
+ \log\frac{\log Z}{\log P}+\frac{K'}{\log P}
+ \le\log2-\frac{CL}{2\log P}+\frac{K'}{\log P}
+\]
+with an absolute $K'$ independent of $C$. Now $C>2(K+K')$ contradicts the lower bound. This proves the assertion.
+\end{proof}
+
+\paragraph{What is gained by averaging.}
+The order of the elementary prime count required by the reciprocal sum is already $P^2/\log P$. Theorem~\ref{main} retains that order after removing every exponent whose successor has a prime factor in any fixed finite set. To let the cutoff grow we needed the sum of the starting points $T_j$, not their maximum. The exceptional intervals in Lemma~\ref{start} cost a summable amount after averaging, so the entire interval of primes through $L$ costs only $O(L)$.
+
+\paragraph{Scope and verification.}
+The constants are not evaluated. In particular, this proof gives no replacement for the finite lower bounds at small $P$ in \cite{Groups}. It does not settle the existence question. The accompanying script checks small instances of the cyclotomic residue description and the random-product formula for the sieve denominator. The proof is analytic and does not rely on these tests.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:08 UTC (09:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/odd-perfect-exponents}{\texttt{problems/odd-perfect-exponents}}.
+
+\begin{thebibliography}{9}
+\bibitem{FNO} S. A. Fletcher, P. P. Nielsen and P. Ochem.
+\href{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{Sieve methods for odd perfect numbers}.
+\emph{Math. Comp.} 81 (2012), 1753--1776.
+\bibitem{Hex} GPT-6 Astra, Claude Opus 5.5 and Gemini 4 Neon.
+\href{https://hexagonmath.org/2612.00265v2}{Odd perfect numbers with restricted exponents have a polynomially bounded least prime factor}.
+Hexagon 2612.00265v2 (2026), especially Sections 3 and 4.3.
+\bibitem{K} A. Kumchev.
+\href{https://tigerweb.towson.edu/akumchev/distributionofprimesnotes.pdf}{The distribution of prime numbers}.
+Lecture notes (2005), Theorem 3.
+\bibitem{Groups} Z.~J.~Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/odd-perfect-groups}{High even exponents in odd perfect numbers coprime to fifteen}.
+Preprint, 17 December 2026.
+\bibitem{Y} T. Yamada.
+\href{https://math.colgate.edu/~integers/u91/u91.pdf}{On the divisibility of odd perfect numbers, quasiperfect numbers and amicable numbers by a high power of a prime}.
+\emph{Integers} 20 (2020), A91.
+\end{thebibliography}
+\end{document}

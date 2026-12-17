@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T17:17:15Z` (`2026-12-17T09:17:15-08:00`)
+Last updated: `2026-12-17T17:29:56Z` (`2026-12-17T09:29:56-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 121 PDFs from LaTeX source, re-verify all 26 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 129 PDFs from LaTeX source, re-verify all 27 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (26 Papers)
+## 2. Lean 4.33.1 Formalizations (27 Papers)
 
-All 26 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 27 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -53,6 +53,15 @@ All 26 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Extremal union-closed families need not be compact](problems/renaud-compact/renaud-compact.pdf) | [problems/renaud-compact/lean](problems/renaud-compact/lean/) | Mathlib `0df444a360ea` | Universal lower bounds on maximum frequency at sizes five and six in the respective conventions, both witnesses and the order-embedding obstruction. The asymptotic results are written proofs. |
 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | [problems/erdos-moser-reciprocals/lean](problems/erdos-moser-reciprocals/lean/) | Mathlib `0df444a360ea` | The full bound m ≥ p² + 2p + 4 directly from the equation for positive m and k, p an odd prime and p−1 dividing k. The additional residue conditions, shift bounds and analytic estimates remain on paper. |
 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | [problems/hadwiger-signed/lean](problems/hadwiger-signed/lean/) | Mathlib `0df444a360ea` | Three counting implications for the deletion and upper-set tests. The geometric induction, order estimates and rational certificate are outside Lean. |
+| [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | [problems/borsuk-eleven/lean](problems/borsuk-eleven/lean/) | Mathlib `0df444a360ea` | Lean checks the inner-product bounds for the three generator lists and the scalar implication in the spectrum lemma. The geometric argument and the cited lower bound are outside Lean. |
+
+### Checking paper 129 in Lean
+
+This project pins Mathlib. The script elevates warnings to errors and prints the axiom dependencies. Compare its output with checked.txt.
+
+~~~sh
+(cd problems/borsuk-eleven/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+~~~
 
 ### Checking papers 118, 120 and 121 in Lean
 
@@ -359,6 +368,32 @@ sh problems/hadwiger-signed/verify.sh
 | [120. Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/) | Tests local identities and small residue classes. The statements for large solutions rely on rational approximation to log 2. |
 | [121. The paired bound for signed polymatroids](problems/hadwiger-signed/) | Checks the profile exclusions and remaining finite orders with rational arithmetic. The proof uses Sun and Vritsiou in low dimensions. |
 
+### Preprints 122–129
+
+Run from the repository root with Python 3.11 or later and assertions enabled. Paper 125 also requires g++ with C++17 support.
+
+~~~sh
+sh problems/collatz-tree-growth/verify.sh
+sh problems/goldbach-twin-level/verify.sh
+sh problems/deck-symmetry/verify.sh
+sh problems/c9-cliques/verify.sh
+sh problems/erdos-straus-profile/verify.sh
+sh problems/frankl-stability/verify.sh
+sh problems/odd-perfect-exponents/verify.sh
+sh problems/borsuk-eleven/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [122. The odd-step spectrum of Collatz inverse trees](problems/collatz-tree-growth/) | Checks the word formula on finite inverse trees and tests small correction steps. The limiting rates are written proofs. |
+| [123. Goldbach and twin-prime alternatives at a fixed distribution level](problems/goldbach-twin-level/) | Checks rational inequalities, Euler factors and a Chebyshev example. No verification of the assumed distribution level is claimed. |
+| [124. Alternating groups and graph reconstruction](problems/deck-symmetry/) | Tests small array counts, coefficient estimates and numerical inequalities. The reconstruction argument is a written proof. |
+| [125. Clique covers and unique maximum codes in the nine-cycle cube](problems/c9-cliques/) | Enumerates clique covers using C++17. Python tests the examples, plane transforms and representatives. The product argument is on paper. |
+| [126. Quasi-linear interval tests for unit fractions](problems/erdos-straus-profile/) | Compares the grouped tests and final marks with exhaustive finite checks. The bit bounds are analytic. |
+| [127. Sharp stability for dense union-closed families](problems/frankl-stability/) | Tests missing rows, restoration, shadow bounds, perturbations and exact-size constructions. The compactness argument uses paper 114. |
+| [128. Many exponents with no small prime dividing their successor in an odd perfect number](problems/odd-perfect-exponents/) | Tests cyclotomic residue classes and the sieve denominator on small examples. No explicit asymptotic threshold is claimed. |
+| [129. Eleven sets for real projective three-space](problems/borsuk-eleven/) | Enumerates extreme rays and tests inner products using integers. The spectrum reduction is a written proof with partial Lean checks. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -376,4 +411,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 121 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 129 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

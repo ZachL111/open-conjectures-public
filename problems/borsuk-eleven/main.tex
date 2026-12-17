@@ -1,0 +1,337 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9.32in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Eleven sets for real projective three-space},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Eleven sets for real projective three-space}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\linespread{0.97}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Eleven sets for real projective three-space\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+
+\begin{abstract}
+Every bounded orthogonally invariant set of real symmetric
+$4\times4$ matrices of fixed trace and positive diameter admits a
+partition into eleven sets of strictly smaller Frobenius diameter.
+The known Borsuk number of the rank-one projectors shows this is
+sharp. We also give a direct eleven-cell construction for those
+projectors. Lines in a common cell have absolute inner product at
+least $81/593$ for unit representatives.
+\end{abstract}
+
+\section{The invariant-family bound}
+
+For a bounded set $Y$ of positive diameter, let $b(Y)$ be the least
+number of subsets of strictly smaller diameter that cover it.
+This is also the least number of parts in a partition of this kind,
+by taking the first set containing each point. Put
+\[
+ X=\{uu^{\mathsf T}:u\in\R^4,\ \|u\|=1\}
+\]
+with the Frobenius metric $\|A-B\|_F^2=\tr((A-B)^2)$. The
+trace-one affine hyperplane in the real symmetric $4\times4$
+matrices has dimension nine. OpenAI~\cite[Theorem~1.1]{OAI}
+proved $b(X)>10$, disproving Borsuk's assertion in this dimension.
+After a numerical proposal by acprk~\cite{acprk}, the
+Erd\H{o}s Problem a Day project~\cite{EP} certified $b(X)=11$
+by exact vertex enumeration for a different cap cover. Its reported
+inner-product guarantee is $1/M-1\approx0.12584$, where
+$M\approx0.888222$. We give an elementary construction with
+$81/593>0.1365$ and extend the count to unions of orbits.
+
+\begin{theorem}\label{main}
+If $Y$ is any bounded set of real symmetric $4\times4$ matrices
+of fixed trace and positive diameter, invariant under orthogonal
+conjugation, then
+\[
+                       b(Y)\le b(X)=11.
+\]
+In particular $X$ can be covered by eleven compact sets of diameter
+at most $32\sqrt{674}/593$.
+\end{theorem}
+
+The argument extends an approach for matrices of order three~\cite{three}.
+The unrestricted question in $\R^9$ is outside the scope of the upper bound.
+
+\section{A cover by eleven cones}
+
+Write $z=(x,t)$ with $x\in\R^3$. Use the following eleven vectors
+$v$, one per row choice:
+\[
+\begin{array}{rcll}
+  N&:&(0,0,0,23),&\\
+  C&:&(15,\pm15,\pm15,0),&\text{independent signs},\\
+  E&:&(\pm21e_i,16),&1\le i\le3.
+\end{array}
+\]
+Here $e_i$ is a coordinate vector in $\R^3$. The lengths of the
+vectors matter. For the line of $z\ne0$, take all indices at which
+$|v\cdot z|$ is maximal. This gives a closed cover of real projective
+three-space. Its three competing scores are
+\[
+       23|t|,\qquad 15\sum_i |x_i|,\qquad
+       21\max_i |x_i|+16|t|.
+\]
+
+\begin{lemma}\label{cones}
+If $z,z'$ are unit vectors sharing a maximizing index, then
+$|z\cdot z'|\ge81/593$.
+\end{lemma}
+
+\begin{proof}
+Orient each vector so the chosen form is positive. The
+corresponding cone is defined by $v\cdot z\ge |w\cdot z|$ for
+all eleven $w$. It suffices to check one cone of each type by
+signed coordinate permutations in $x$. If the generating rays
+$u$ of a cone satisfy $u\cdot u'\ge c\|u\|\|u'\|$ for $c>0$,
+the same inequality holds for their nonnegative combinations
+by bilinearity and the triangle inequality.
+
+\paragraph{Pole.}
+For type $N$, the third score forces $|x_i|\le t/3$ for every
+$i$. This implies the remaining constraint. Hence the cone is
+generated by $(\pm1,\pm1,\pm1,3)$, with all eight sign choices.
+Each squared norm is $12$ and each pairwise inner product is
+at least $6$.
+
+\paragraph{Cube.}
+Choose $v=(15,15,15,0)$ and rescale to $\sum_i x_i=1$.
+The conditions reduce to
+\[
+ x_i\ge0,\qquad x_i\le \tfrac{15-16|t|}{21}.
+\]
+Indeed $|t|\le1/2$ follows by summing, so the pole constraint
+is redundant. For fixed $t$ the vertices of the section have
+at least two coordinates at a lower or upper bound.
+Writing $q=\frac{15-16|t|}{21}$, they are permutations of
+$(q,1-q,0)$ when $q\ge1/2$ and of $(q,q,1-2q)$ when
+$q\le1/2$. These formulas are affine between consecutive
+breakpoints $|t|=0,9/32,1/2$ on either side of zero.
+It follows by interpolation that the cone is generated by
+the permutations of the first three coordinates of
+\[
+        (5,2,0,0),\qquad(16,16,0,\pm9),\qquad(2,2,2,\pm3).
+\]
+
+\paragraph{Edge.}
+Choose $v=(21,0,0,16)$. The maximizing condition forces
+$x_1=\max_i|x_i|$ and $t\ge0$. The pole inequality gives
+$t\le3x_1$, so $x_1>0$ for nonzero $z$. Rescaling to $x_1=1$,
+we obtain
+\[
+  0\le t\le3,\qquad |x_2|,|x_3|\le1,\qquad
+                    |x_2|+|x_3|\le\tfrac{6+16t}{15}.
+\]
+The vertices of the section in $(x_2,x_3)$ are those of a
+diamond up to $t=9/16$, a square with corners cut off up to
+$t=3/2$, and a square thereafter. In the middle interval they
+are signed permutations of $(1,(16t-9)/15)$. Interpolating at
+$0,9/16,3/2,3$ gives generators
+\[
+ (5,2,0,0),\qquad (16,16,0,9),\qquad (2,2,2,3),\qquad(1,1,1,3)
+\]
+with all signed permutations of the second and third coordinates.
+
+\paragraph{Inner products.}
+The tables show the minimum inner products between generators,
+indexed by squared norm. For $C$, pair the first three coordinates
+in reverse size order and use opposite last signs. For $E$, give
+the two middle coordinates opposite signs and pair the magnitudes
+in the same order.
+\[
+\begin{array}{c|rrr}
+ C&29&593&21\\ \hline
+ 29&4&32&14\\
+ 593& &175&37\\
+21& & &3
+\end{array}
+\qquad\qquad
+\begin{array}{c|rrrr}
+ E&29&593&21&12\\ \hline
+ 29&21&48&6&3\\
+ 593& &81&27&27\\
+21& & &5&7\\
+12& & & &8
+\end{array}
+\]
+Dividing each entry by the square root of the product of its
+indices gives lower bounds $4/29$ and $81/593$ respectively. Equality
+in the second occurs for $(16,\pm16,0,9)$ with opposite signs.
+\end{proof}
+
+Since $\|zz^{\mathsf T}-z'z'^{\mathsf T}\|_F^2=2-2(z\cdot z')^2$
+for unit vectors, $\diam X=\sqrt2$ and the lemma gives eleven
+compact sets of diameter at most $\sqrt{2-2(81/593)^2}=32\sqrt{674}/593$.
+Together with~\cite{OAI} this proves the exact value of $b(X)$.
+
+\section{The invariant families}
+
+Take the closure of $Y$ and subtract its common trace times $I/4$.
+The result is compact and invariant, with the original diameter
+$D>0$. It suffices to cover this set, which we still denote by
+$Y$. Call two matrices in $Y$ at distance $D$ a diameter pair.
+Write $E_+(A)$ and $E_-(A)$ for the largest and smallest
+eigenspaces.
+
+In any diameter pair $A,B$, the value of $\tr(AB)$ is minimal
+over conjugates of $B$. Differentiating $\tr(Ae^{sH}Be^{-sH})$
+at zero for every skew-symmetric $H$ gives
+$\tr((BA-AB)H)=0$. Choosing $H=BA-AB$ shows that $A,B$ commute.
+In a common orthonormal eigenbasis, order the eigenvalues of $A$
+decreasingly. Those of $B$ can be arranged increasingly, since
+a strict inversion between the two required orders could be swapped
+to reduce the trace. In particular the largest eigenspaces are
+orthogonal when their dimensions sum to at most four.
+
+No diameter pair contains zero. For any nonzero traceless $A$,
+the inner product of its eigenvalue list with the reversed list
+is nonpositive by the rearrangement inequality, since the average
+over permutations is zero. Reversing the list therefore gives
+another matrix in $Y$ at distance at least $\sqrt2\|A\|_F$ from $A$.
+
+\begin{lemma}\label{top}
+If the largest eigenspaces of a diameter pair fail to be orthogonal,
+both matrices have spectrum
+$(a,a,a,-3a)$ for $a=D/\sqrt{32}$.
+\end{lemma}
+\begin{proof}
+After interchanging the matrices if necessary, the first has top
+multiplicity three, the second at least two. Their decreasing
+spectra are
+\[
+         (a,a,a,-3a),\qquad (b,b,c,-2b-c),
+                    \quad a>0,\quad -b\le c\le b .
+\]
+The respective squared distances to their own reversals are
+$U=32a^2$ and $V=2((3b+c)^2+(b-c)^2)$, both at most $D^2$.
+Expanding the squared distance in opposite eigenvalue order gives
+\[
+\begin{aligned}
+ D^2&=(a+2b+c)^2+(a-c)^2+(a-b)^2+(-3a-b)^2\\
+    &=\tfrac12(U+V)-4(a-b)^2 .
+\end{aligned}
+\]
+Thus $U=V=D^2$ and $a=b$. Substitution gives
+$(a+c)^2=4a^2$, hence $c=a$ since $c\ge-a$.
+\end{proof}
+
+Negation gives the corresponding statement at the bottom. These
+two failures cannot coexist in $Y$. Indeed, orthogonal invariance
+would then supply a matrix with spectrum as in Lemma~\ref{top}
+and also its negative. Their squared distance is $48a^2>D^2$.
+Consequently one sign $\eta$ works for the whole family, in the
+sense that $E_\eta(A)\perp E_\eta(B)$ for every diameter pair.
+
+For each of the eleven closed projective cells take all $A\in Y$
+for which $E_\eta(A)$ contains a line in that cell. These sets cover
+$Y$ and are compact. For the latter claim, pass to a convergent
+subsequence of unit eigenvectors and use continuity of the extreme
+eigenvalue. No set contains a diameter pair by Lemma~\ref{cones}.
+Its diameter is therefore strictly smaller than $D$ by compactness.
+This proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{A limit in order five.}
+Let $\alpha=(\sqrt{65}-3)/8$ and take the union of the orbits of
+$A=\alpha(I/5-uu^{\mathsf T})$ and $B=P/2-I/5$, where $u$ is a
+unit vector and $P$ is a rank-two orthogonal projector in $\R^5$.
+The squared diameters of the two orbits are $2\alpha^2<1$ and $1$,
+attained on orthogonal lines and orthogonal planes respectively.
+The mixed squared distance is
+$4\alpha^2/5-2\alpha/5+3/10+\alpha\|Pu\|^2
+=1-\alpha\|(I-P)u\|^2$.
+Indeed $\operatorname{tr}(AB)=\alpha(1/5-\|Pu\|^2/2)$.
+Mixed equality occurs precisely when $Pu=u$.
+Thus a mixed diameter pair has top multiplicities four and two,
+while a diameter pair in the second orbit has bottom multiplicities
+three and three. Neither extreme works throughout the union.
+
+\noindent Lean checks the generator inner products and the scalar implication in Lemma~\ref{top}. The geometry is proved in prose. The lower bound comes from~\cite{OAI}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:19 UTC (09:19 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/borsuk-eleven}{\texttt{problems/borsuk-eleven}}.
+
+\small\begin{thebibliography}{9}
+\bibitem{acprk}acprk,
+\href{https://github.com/acprk/openai-math-followups/blob/884a363738c1c91d1232698e6c35091ac023c34c/results/03-borsuk.md}
+{\emph{Borsuk numbers of projective-space projector sets (towards dimension 8)}},
+GitHub numerical note, October 2026.
+\bibitem{EP}Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/day/505-openai-borsuk-fails-in-dimension-nine-refereed}
+{\emph{Problem 505: Borsuk's conjecture fails in dimension nine}},
+20 October 2026.
+\bibitem{OAI}OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf}
+{\emph{A nine-dimensional counterexample to Borsuk's covering assertion}},
+preprint, September 2026.
+\bibitem{three}Z.~J.~Lewis, \emph{Borsuk partitions of
+Hermitian matrices}, companion preprint, December 2026.
+\end{thebibliography}
+\end{document}

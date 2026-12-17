@@ -1,0 +1,310 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The odd-step spectrum of Collatz inverse trees},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Collatz inverse trees}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The odd-step spectrum\\[.15em] of Collatz inverse trees\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+\begin{abstract}
+We count depth-$k$ inverse paths of the shortcut $3x+1$ map with exactly $r$ odd steps. If $r/k\to\beta$, the proposed logarithmic growth rate of the maximum over targets is $H(\beta)-\beta\log3$ up to $\beta=1/3$ and $(1-\beta)\log(3/2)$ thereafter. Here $H$ is binary entropy in natural units. We obtain the first rate uniformly at every target prime to three when $H(\beta)\ge 2\beta\log3$. This last result adapts the rectangle construction of singletaps for total tree growth. We give an entropy proof of the concentration estimates and distinguish the earlier total-count result from the exact-weight questions considered here.
+\end{abstract}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Ur}{\mathcal U}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+
+\section{Counting a single weight}
+Put $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. For $a\in\Z$ with $3\nmid a$, let $N_{k,r}(a)$ count $x\in\Z$ with $T^k(x)=a$ and exactly $r$ odd entries among $x,T(x),\ldots,T^{k-1}(x)$. Write $N^*_{k,r}(a)$ for the count restricted to $3\nmid x$. This keeps exactly the paths avoiding multiples of three. Use
+\[
+ H(t)=-t\log t-(1-t)\log(1-t),\qquad 0\log0=0.
+\]
+
+\begin{theorem}\label{trees}
+For every sequence $0\le r\le k$, $r/k\to\beta$, and either count $F=N,N^*$,
+\[
+ \lim_{k\to\infty}\frac1k\log\max_{3\nmid a} F_{k,r}(a)=
+ D(\beta):=\begin{cases}
+ H(\beta)-\beta\log3,&0\le\beta\le1/3,\\
+ (1-\beta)\log(3/2),&1/3\le\beta\le1.
+ \end{cases}
+\]
+The maximum can be restricted to positive targets. If $H(\beta)\ge2\beta\log3$, the same limit holds for the minimum over all targets prime to three.
+\end{theorem}
+
+The last range is $[0,\beta_0]$ where $\beta_0\approx0.26154$ is the positive root of $H(\beta_0)=2\beta_0\log3$. This follows from strict decrease of $H(t)/t$ for $0<t<1$. It contains $1/4$. The function $D$ has its unique maximum at $1/4$, of value $\log(4/3)$. In particular, among the inverse paths to any target prime to three, the proportion with $|r/k-1/4|\ge\delta$ is exponentially small for each fixed $\delta>0$, uniformly in the target. This follows by compactness, summing over at most $k+1$ weights and using the lower bound at $r=\lfloor k/4\rfloor$.
+
+\paragraph{Relation to earlier work.}
+The total counts summed over $r$ have rate $\log(4/3)$, the subject of Applegate and Lagarias's Conjectures B and C \cite{AL,LW,KL}. A prior manuscript by singletaps \cite{S} gives a proof with an accompanying Lean formalization. We do not claim those conjectures. We isolate the maximum at each exact weight, including the change of rate at $1/3$, and adapt the earlier argument to obtain the stated uniform result at prescribed weights. The minimum outside our stated range, the bounded-factor question C$'$ for totals and the Collatz conjecture are not settled here.
+
+\section{Words and concentration}
+For $g\ge1$ group $g-1$ inverse doublings followed by one inverse odd step into $y_g(a)=(2^g a-1)/3$. Use positive words $w=(g_1,\ldots,g_r)$ in inverse order, their partial totals $S_j$, and
+\[
+ t(w)=S_r,\qquad b(w)=\sum_{j=1}^r 3^{j-1}2^{-S_j},\qquad C(w)=2^{t(w)}b(w).
+\]
+The word is legal at $a$ exactly when $b(w)=a\bmod3^r$, since this implies all prefix conditions by reduction. The final value is $(2^{t(w)}a-C(w))/3^r$. For $t(w)\le k$, padding by $k-t(w)$ inverse doublings gives exactly one leaf. Distinct words of the same length yield distinct leaves because the forward map recovers all steps. Thus the counts are periodic in $a$ modulo $3^{r+1}$.
+
+At a fixed length and total the integers $C(w)$ are distinct. Subtract the final term $3^{r-1}$, determine the power of two of the penultimate term by its valuation, subtract that term and repeat. The total determines the first letter. For concatenation,
+\begin{equation}\label{join}
+ C(wz)=2^{t(z)}C(w)+3^{|w|}C(z)
+\end{equation}
+where $|w|$ counts letters.
+
+\begin{proposition}\label{mass}
+Fix $d\ge1$. At each of $n$ positions independently sample a word of length $d$ according to a prescribed law, from a fixed finite collection of such laws. Assume that every single word has probability at most $\alpha<1$ and that totals have a finite exponential moment. The concatenation $w$ satisfies
+\[
+ \max_x\Prob(b(w)=x\bmod3^{dn})\le
+ \max(\alpha,3^{-d})^n\exp(o(n)),
+\]
+uniformly over the choice of laws. The bound has the best exponential base if $\alpha$ is attained, by repeating a heaviest word and by averaging over residues.
+\end{proposition}
+
+The concentration argument is related to the convolution methods in \cite{Sh,S}. We work directly with the entropy of sets of large atoms, allowing arbitrary word probabilities.
+
+\section{When adding a random residue gains little entropy}
+Let $\Rr_n=\Z/3^{dn}\Z$, $\Ur_n=\Rr_n^\times$, and put $L=d\log 3$. Read digits in base $3^d$ from the least significant end. Write $X_{<i}$ for the first $i$ digits of $X$ and $X_{i,k}$ for its following $k$ digits, viewed as a residue modulo $3^{dk}$. We use Shannon entropy $\HH$ and mutual information $\II$. All probabilities in this section are on finite sets.
+
+\begin{lemma}\label{growth}
+Suppose along a sequence $s\to\infty$ we have $U,V$ in $\Rr_s$, $W=U+V$, and
+\[
+ \HH(V)\ge c s,\qquad \II(U;V)+\II(W;V)=o(s)
+\]
+with $c>0$. For each $\eta>0$ and each sufficiently large fixed $k$, the following experiment has probability bounded below in the limit by a constant depending only on $c,d$. Choose $i$ uniformly from $0,\ldots,s-k$ and sample the past $U_{<i}$. The event is that the conditional law of $U_{i,k}$ at this past has entropy at least $(L-\eta)k$.
+\end{lemma}
+\begin{proof}
+At each $i$ condition on the two pasts $P=(U_{<i},V_{<i})$. Write $A=U_{i,k}, B=V_{i,k}, C=W_{i,k}$. Given $P$, $C=A+B$ up to a fixed carry modulo $3^{dk}$. Averaging over $i$, each of the three nonnegative quantities
+\[
+ \II(A;V\mid U_{<i}),\qquad \II(B;U\mid V_{<i}),\qquad
+ \II(C;V\mid W_{<i})
+\]
+tends to zero. Indeed, summing over $i$ in any fixed residue class modulo $k$ costs at most the respective full mutual information by the chain rule. Since $(W_{<i},V_{<i})$ determines $P$ and conversely, the average of
+\[
+ \II(A;B\mid P)+\II(C;B\mid P)
+\]
+also tends to zero. The law of $A$ given $P$ differs in total variation by $o(1)$ on average from its law given only $U_{<i}$, by the first information bound and Pinsker's inequality.
+
+By the entropy chain rule the first digit of $B$ has conditional entropy at least $c-o(1)$ on average given $V_{<i}$. Adding $U_{<i}$ to the conditioning costs $o(1)$ on average by the second information bound. Thus with probability at least $c/(3L)$ for large $s$, the first digit of $B$ given the two sampled pasts has entropy at least $c/2$.
+
+For fixed pasts, exact independence of $A,B$ and also of $C,B$ implies that the distribution of $A$ is invariant under all differences of support points of $B$. If the first digit of $B$ has positive entropy, one difference has $3$-adic valuation below $d$. Its additive order is at least $3^{dk-d+1}$, so $A$ has entropy at least $(k-1)L$. For sufficiently large $k$ this exceeds $(L-\eta)k$. By compactness of the finite probability simplex the same conclusion holds to arbitrary accuracy for sufficiently small mutual informations and first-digit entropy at least $c/2$. Applying this to the sampled pasts, and using continuity of entropy to forget $V_{<i}$, proves the lemma, for instance with limiting lower bound $c/(4L)$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{mass}}
+Let $\mu_n$ denote any output distribution, and $M_n$ the largest atom over all schedules of $n$ laws. For a prefix of $r$ positions with output $x\bmod3^{dr}$ write $\pi_x$ for the conditional law of the prefix word $w$. For a representative $x_0$ of $x$ and $s$ further positions, the conditional distribution of the next $s$ digits satisfies
+\begin{equation}\label{mix}
+ \nu_x(y)=\frac{\mu_{r+s}(x_0+3^{dr}y)}{\mu_r(x)}
+ =\E_{\pi_x}\mu_s\big(2^{t(w)}y+v(w)\big),\quad
+ v(w)=\frac{2^{t(w)}x_0-C(w)}{3^{dr}}.
+\end{equation}
+Here $\mu_r$ and $\mu_s$ use respectively the prefix and suffix schedules. This follows immediately from \eqref{join}. Consequently $M_{r+s}\le M_r M_s$ and $b=\lim -n^{-1}\log M_n$ exists. Assume for contradiction that $b<\min(L,-\log\alpha)$. Put
+\[
+ \mathcal A(\mu_n,\epsilon)=\{x:\mu_n(x)\ge \e^{-(b+\epsilon)n}\},\qquad
+ h=\lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+ n^{-1}\log\max_{\mu_n}|\mathcal A(\mu_n,\epsilon)|.
+\]
+By total mass $0\le h\le b<L$.
+
+\paragraph{Local entropy bound.}
+Fix $h<h_0<L$. For any sequence of random variables supported on $\mathcal A(\mu_n,\epsilon_n)$ with $\epsilon_n\to0$, the probability of conditional block entropy at least $k h_0$ in the experiment of Lemma~\ref{growth} tends to zero in the iterated sense $\lim_{k\to\infty}\limsup_{n\to\infty}$. This includes distributions concentrated on a small subset of those atoms.
+
+To prove it, take any $\delta>0$. The negative logarithm of the conditional $\mu$-probability of a full $k$-digit block is bounded below by $-\log M_k=bk+o(k)$. For each starting offset modulo $k$, sum over disjoint blocks. Their sum is at most $(b+\epsilon_n)n$ by the chain rule for probabilities and nonnegativity of the end terms. Hence the fraction of blocks having conditional probability below $\e^{-(b+\delta)k}$ tends to zero in the stated iterated sense. The estimate holds at every offset and for each sampled point.
+
+At any past, the number of suffix blocks of conditional probability at least $t=\e^{-(b+\delta)k}$ is at most
+\[
+ (2M_k/t)\max_{\mu_k}|\mathcal A(\mu_k,2\delta)|
+\]
+for all large $k$. Indeed in \eqref{mix} a fraction at least $t/(2M_k)$ of the affine permutations have image of mass at least $t/2$. Sum over the suffix blocks and use the permutation property. The empty past obeys the same estimate. Choose $\delta$ small so this count is at most $\e^{h_1 k}$ for large $k$, with $h_1<h_0$. At a past where the sampled law gives these blocks mass $1-\rho$, its conditional entropy is at most $\log 2+h_1 k+\rho kL$. Since the average of $\rho$ tends to zero, the local bound follows. Affine permutations with unit multiplier preserve the bound because they permute the pasts and, at each past, the next blocks.
+
+\paragraph{A family of translations.}
+Choose a sequence of schedules and sets $\mathcal A(\mu_n,\epsilon_n)$ realizing $h$, with $\epsilon_n\to0$ and cardinalities $\e^{hn+o(n)}$. Write $n=r+s$ where $r=\lfloor n/(K+1)\rfloor$ for a sufficiently large fixed $K$. Thus $s=Kr+O(1)$. Each occurring prefix $x$ satisfies $\mu_r(x)=\e^{-br+o(r)}$ uniformly since $\nu_x\le M_s$. There are therefore at most $\e^{hr+o(r)}$ prefixes. Fix one admitting at least $\e^{hs-o(s)}$ suffixes and take $Y$ uniform on those suffixes. For each such $y$,
+$\nu_x(y)=\e^{-bs+o(s)}$.
+
+By \eqref{mix}, under $\pi_x$ a fraction at least $\nu_x(y)/(2M_s)=\e^{-o(s)}$ of words have
+\begin{equation}\label{good}
+ 2^{t(w)}y+v(w)\in\mathcal A(\mu_s,\epsilon'_s)
+\end{equation}
+for a common $\epsilon'_s\to0$. Choose $B$ so large that $\pi_x(t(w)>Br)$ is exponentially small in $r$, by the exponential moment bound and division by $\mu_r(x)$. Take $K$ large enough that $3^{dK}>2^B$. With $Y$ independent of $w$, fix one $t\le Br$ such that the event $t(w)=t$ together with \eqref{good} has probability $\e^{-o(s)}$. Condition on this event, writing
+\[
+ U=2^tY,\qquad V=v(w)\bmod3^{ds},\qquad W=U+V.
+\]
+The conditional joint law has relative entropy $o(s)$ from the original product. Hence by the relative entropy chain rule and data processing,
+\[
+ \II(U;V)=o(s),\quad \HH(U)\ge hs-o(s),\quad
+ \HH(W)\le hs+o(s),
+\]
+the last inequality by \eqref{good}. Since $\HH(W\mid V)=\HH(U\mid V)$, we have $\II(W;V)=o(s)$.
+
+The residues $v(w)\bmod3^{ds}$ distinguish the words in this group. Indeed the integers $C(w)$ at fixed total are distinct and less than $3^{dr}2^t<3^{d(r+s)}$. Before conditioning, the probability of a prefix word under $\pi_x$ was at most $\alpha^r/\mu_r(x)=\exp((\log\alpha+b)r+o(r))$. Conditioning increases individual masses at most by $\e^{o(s)}$. Thus $\HH(V)\ge cs$ for some $c>0$.
+
+Apply Lemma~\ref{growth} with $L-\eta=h_0$. The local entropy bound also applies to $U$. Indeed the strings with fixed first $r$ digits and the conditioned law of $Y$ form a law supported on the original set of large atoms. Discarding the first $r$ positions in the random-position experiment increases the probability bound by a factor at most $(n-k+1)/(s-k+1)$, and the affine change of suffix permutes blocks. This contradicts Lemma~\ref{growth} for sufficiently large fixed $k$, proving Proposition~\ref{mass}.
+
+\section{The maximum and the change of rate}
+Use $d=1$ with each gap having law $(1-q)q^{g-1}$, for fixed $2/3\le q<1$. Every word with $r$ gaps and total at most $k$ has probability at least $((1-q)/q)^r q^k$. Proposition~\ref{mass} gives, uniformly in the target,
+\[
+ N_{k,r}(a)\le q^{-k}\left(\frac{q}{3(1-q)}\right)^r\e^{o(k)}.
+\]
+For $0<\beta\le1/3$ take $q=1-\beta$, for $\beta\ge1/3$ take $q=2/3$, and at $\beta=0$ let $q\uparrow1$. These give $D(\beta)$.
+
+For $r\ge1$ there are $\binom{k}{r}$ words of total at most $k$. Each word allows two out of the $2\cdot3^r$ unit classes of $a$ modulo $3^{r+1}$ for a pruned leaf, since the unique legal residue modulo $3^r$ lifts to three residues giving the three possible final classes modulo three. Thus the maximum is at least $\binom{k}{r}3^{-r}$. This holds also for $r=0$ and gives the first branch by Stirling's formula.
+
+For $\beta>1/3$ let $j=\lfloor(3r-k)/2\rfloor$ for all large $k$. Use a suffix maximizing the pruned count at depth $k-j$ with $r-j$ odd steps, choosing a positive target $a'$ attaining it. To prepend $j$ odd inverses choose
+\[
+ a\equiv 2^{-j}\left(C(1,\ldots,1)+3^j a'\right)
+       \pmod{3^{r+1}},
+\]
+with $j$ ones and $a$ positive. The intermediate value is congruent to $a'$ modulo $3^{r-j+1}$. Thus all those suffixes remain legal and pruned. For $\beta<1$ the suffix ratio tends to $1/3$, so its rate per original step is
+\[
+ \tfrac32(1-\beta)D(1/3)=(1-\beta)\log(3/2).
+\]
+For $\beta=1$ existence of at least one pruned path by the same lifting or averaging suffices. This proves the maximum assertion.
+
+
+\section{An exact-weight lower bound at every root}
+We adapt the two-coordinate construction of singletaps \cite[Sections 5--7]{S}. The ingredients inherited from that work are adaptive partitions of a rectangle, two reserved letters for repairing a ternary congruence, and estimating each side after fixing the other. We vary the common gap sum and complete the exact odd-step count before adding the last doublings.
+
+\begin{lemma}\label{rectangle}
+Let $M\ge2$, $E\ge1$. Partition a finite rectangle of $S$ pairs into subrectangles in $n$ rounds. At each node independently label rows and columns from $M$ possible labels, splitting by both labels. The rules may depend arbitrarily on the node. Suppose every final rectangle has size at most $S M^{-2n}\e^{o(n)}$, uniformly as $n\to\infty$ with $M,E$ fixed. At least $S/(2(4M)^n)$ pairs have at most $n/E$ mismatched label pairs along their path, for all large $n$.
+\end{lemma}
+\begin{proof}
+Set $R=(8M)^E$, $p=2R^2$, $\delta=1/(2R)$. At a node let $u_i$ and $v_i$ be $M$ times the respective row and column proportions at label $i$. Then
+\[
+ \sum_{i,j} (u_i v_j)^p R^{-\mathbf1_{i\ne j}}\ge M/2.
+\]
+If any $u_i>1+\delta$, then $u_i^p\ge1+p\delta\ge R$ and $\sum_j v_j^p\ge M$, and likewise interchanging the labels. Otherwise summing $(1+\delta-u_i)(1+\delta-v_i)\ge0$ gives $\sum_i u_i v_i\ge M(1-\delta^2)$. The diagonal alone suffices by $z^p\ge1+p(z-1)$.
+
+If $s_F$ is a leaf size and $j_F$ its mismatch count, iteration gives
+\[
+ S^p( M^{1-2p}/2)^n\le\sum_F R^{-j_F}s_F^p.
+\]
+Use the assumed cap on $s_F^{p-1}$ and the fact that $p$ is fixed. This yields $S\le (4M)^n\sum_F R^{-j_F}s_F$ for large $n$. The leaves with $Ej_F>n$ contribute at most $2^{-n}S$ to the right side.
+\end{proof}
+
+Fix integers $l\ge1$, $t\ge l$ and let $\mathcal B$ consist of the $B=\binom{t-1}{l-1}$ positive words of length $l$ and total $t$. Put
+\[
+ d=2l+2,\quad M=3^d,\quad E=2M,\quad D_0=2t+4.
+\]
+Assume $B>M$. We claim that from every target $a\equiv1\bmod3$ there are at least $B^{2n}/(2(4M)^n)$ distinct pruned words with exactly $dn$ odd inverses and total at most $(D_0+1)n$, for sufficiently large $n$ independently of $a$.
+
+Use inputs in $\mathcal B^n\times\mathcal B^n$. At a round with input words $X,Y$ form a packet
+\[
+ P_u=(2+2u,\ 2-2u+E\mathbf1_{u\ne0},\ X,\ Y),\qquad 0\le u<M .
+\]
+The two initial letters are positive. Each packet has $d$ letters and total $D_0+E\mathbf1_{u\ne0}$. Given a prefix $w$ of $j$ packets, maintain its actual inverse state $1+3z$ with $z$ integral. For $P_0$ define the residue
+\[
+ h=\frac{2^{D_0}(1+3z)-C(P_0)-3^d}{3}\bmod M .
+\]
+The numerator is divisible by three since the initial gap is even. Modulo $3^{d+1}$ the factor $2^{t(P_u)}$ is independent of $u$, and
+\[
+ C(P_u)-C(P_0)\equiv 2^{2t+2}(4^{-u}-1)\pmod{3^{d+1}}.
+\]
+Indeed only the first summand of the cleared numerator changes modulo that power. The order of $4$ modulo $3^{d+1}$ is $3^d$, by cubing successively from $4=1+3$ and observing that each cubing raises the valuation of the difference from one by one. Thus $(4^{-u}-1)/3$ runs once through all classes modulo $M$. There is a unique $u$ making the next state integral and congruent to $1$ modulo three, determined by $h$, with $u=0$ exactly when $h=0$.
+
+Within a current rectangle all earlier choices of $u$ are fixed. By \eqref{join}, the cleared numerator of the prefix is a sum of a row function and a column function, since the packet totals are fixed. The same identity holds for $z$ because subtracting opposite corners cancels before the exact divisions, and holds for the new $h$ modulo $M$. Thus $h(x,y)=h(x,y_0)+h(x_0,y)-h(x_0,y_0)$ for any reference pair in this rectangle. Give rows label $h(x,y_0)$ and columns label $h(x_0,y_0)-h(x_0,y)$, so their difference is $h$. Each subrectangle uses one choice of $u$, with extra cost $E$ exactly on a mismatch.
+
+At a final rectangle fix a column and the sequence of $u$'s. Each position permits $B$ distinct packets by varying the row word, with only finitely many possible packet laws for these fixed parameters. Taking the uniform law on each set of packets, Proposition~\ref{mass} bounds the number of row sequences giving $b(w)=a\bmod3^{dn}$ by $B^n M^{-n}\e^{o(n)}$. This bounds the row side of the rectangle. Interchanging the two sides proves the required size cap in Lemma~\ref{rectangle}. Distinct input pairs can be read back from the packet positions. That lemma now proves the claim.
+
+\paragraph{Exact counts and arbitrary depths.}
+Suppose $H(\beta)>2\beta\log3$. Choose $\beta'>\beta$ sufficiently close that this strict inequality persists. Take $l$ large and $t=\lfloor l/\beta'\rfloor$, so
+\[
+ \frac{\log B}{l}\to\frac{H(\beta')}{\beta'}>2\log3,\qquad
+ \frac{D_0+1}{d}\to\frac1{\beta'}<\frac1\beta .
+\]
+Hence $B>M$ and $(D_0+1)/d<1/\beta$. Fix these parameters. If the target is $2\bmod3$, start with one doubling. Use $n=\lfloor r/d\rfloor$ packets and then $r-dn<d$ additional odd inverses. At each additional step choose a gap in $\{2,4,6\}$ giving the next state $1\bmod3$. Such a choice exists since $4,4^2,4^3$ run through all units congruent to one modulo three at precision nine. The total cost is at most $1+(D_0+1)n+6d\le k$ for large $k$. Complete to depth $k$ with doublings. This yields uniformly
+\[
+ \liminf \frac1k\log\min_{3\nmid a}N^*_{k,r}(a)
+ \ge \frac{\beta}{d}\big(2\log B-\log(4M)\big).
+\]
+Let $l\to\infty$, then $\beta'\downarrow\beta$, to obtain $H(\beta)-\beta\log3$ as required in the strict range.
+
+\paragraph{Endpoints.}
+Every unit admits one pruned odd inverse with gap at most four. Indeed there are two choices of the required parity among $1,2,3,4$, and at most one gives a multiple of three. Two such inverses can always be taken with combined gap at most seven. The only obstruction to the greedy choice is two successive fours. In this case the intermediate state $y_4$ has residue seven modulo nine, since the next gap two was forbidden. Replace the first four by six, making that state $4y_4+1\equiv2\pmod9$, and take gap one. This proves the claim.
+
+When $\beta=0$, $4r\le k$ eventually, so at least one pruned path exists. For $\beta=\beta_0$, note $1/\beta_0>7/2$, by evaluating $H(t)/t$ at $2/7$. Fix $0<\theta<1$. Choose $\beta'<\beta_0$ sufficiently close that $\theta/\beta'+(1-\theta)7/2<1/\beta_0$. Use the packet construction with $t=\lfloor l/\beta'\rfloor$ and $n=\lfloor\theta r/d\rfloor$, filling the remaining $r-dn$ odd steps by the two-step rule. The total cost is at most
+\[
+ (D_0+1)n+7(r-dn)/2+O(1)\le k
+\]
+for fixed sufficiently large $l$ and all large $k$. Sending $l\to\infty$ gives lower rate $\theta\beta_0(H(\beta')/\beta'-\log3)$. Send $\beta'\uparrow\beta_0$, then $\theta\uparrow1$. This completes Theorem~\ref{trees}.
+
+\paragraph{Scope and checks.}
+The script compares the word formula with direct inverse trees and checks the correction rule at small packet sizes. These tests do not establish the limiting estimates. This paper has no formal verification. Neither the concentration result nor the exact-weight spectrum rules out disjoint basins, divergent orbits or further cycles.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:17 UTC (09:17 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-tree-growth}{\texttt{problems/collatz-tree-growth}}.
+
+\begin{thebibliography}{9}
+\bibitem{AL} D.~Applegate and J.~C.~Lagarias.
+\href{https://doi.org/10.1090/S0025-5718-1995-1270612-0}{Density bounds for the $3x+1$ problem. I. Tree-search method}.
+\emph{Math. Comp.} 64 (1995), 411--426. See pp.~414, 418--419.
+\bibitem{LW} J.~C.~Lagarias and A.~Weiss.
+The $3x+1$ problem. Two stochastic models.
+\emph{Ann. Appl. Probab.} 2 (1992), 229--261. Conjecture 2.
+\bibitem{KL} A.~V.~Kontorovich and J.~C.~Lagarias.
+\href{https://arxiv.org/abs/0910.1944}{Stochastic models for the $3x+1$ and $5x+1$ problems}. In \emph{The Ultimate Challenge}, AMS, 2010. See Conjectures 6.1--6.2. In (6.6)--(6.7) of the arXiv version the base is inverted. We follow \cite{AL}.
+\bibitem{S} singletaps.
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/blob/024e65178ce233173ece4fd20a023aaf4cbae4c0/paper/Uniform-growth.tex}{Uniform growth of Collatz inverse trees}. Online manuscript and Lean formalization, 17 December 2026. \href{https://doi.org/10.5281/zenodo.25312361}{doi:10.5281/zenodo.25312361}.
+\bibitem{Sh} P.~Shmerkin.
+\href{https://arxiv.org/abs/1609.07802}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}.
+\emph{Ann. of Math.} 189 (2019), 319--391.
+\end{thebibliography}
+\end{document}

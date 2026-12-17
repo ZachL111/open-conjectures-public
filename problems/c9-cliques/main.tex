@@ -1,0 +1,398 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Clique covers and unique maximum codes in the nine-cycle cube},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Clique covers in the nine-cycle cube}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z/9\mathbb Z}
+\newcommand{\G}[1]{C_9^{\boxtimes #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Clique covers and unique maximum codes\\[2pt] in the nine-cycle cube\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+
+\begin{abstract}
+Among induced subgraphs of the third strong power of the nine-cycle
+that admit a cover by 81 cliques and have a unique independent set
+of size 81, the maximum order is 643. We give an explicit example
+and a computer-assisted classification of all 944,784 extremal
+alphabets in 27 symmetry classes. Their Shannon capacity is 81
+and all strong powers have unique maximum codes. A general
+product argument bounds the number of words outside the unique
+maximum by $80t(2t-1)$ at deficit $t$, independently of the number
+of factors. We classify the case $t=1$ and the more general case
+of separated missing positions. The unrestricted capacity of the
+nine-cycle remains open.
+\end{abstract}
+
+\section{The extremal question}
+
+Write $Z=\Z$. Words over $Z$ are close when in each coordinate
+they agree or are cyclic neighbors. A code has no two distinct
+close words. Thus a code in $Z^d$ is an independent set of
+$\G d$. For a graph $G$ write $\alpha(G)$ for its independence
+number. Its Shannon capacity \cite{Shannon} is
+$\Theta(G)=\sup_{k\ge1}\alpha(G^{\boxtimes k})^{1/k}$.
+Bohman, Holzman and Natarajan \cite[p.~4]{BHN} conjectured that
+$\Theta(C_9)=81^{1/3}$, equivalently $\Theta(\G3)=81$.
+The capacity of an induced subgraph of $\G3$ can be settled
+directly when it has an 81-word code and admits a cover by 81
+cliques, since both structures can be multiplied.
+
+We call $R\subseteq Z^3$ an alphabet and use the graph induced
+on it. We seek the largest alphabet for which this argument
+also determines a unique maximum code in every power. All covers
+here are ordinary vertex covers by cliques, with overlap allowed.
+A code of size 81 in the cube is called a plane. The full list is
+\begin{equation}\label{all}
+ z=ux+vy+c,\qquad c\in Z,\qquad \{|u|,|v|\}=\{2,4\},
+\end{equation}
+using representatives in $[-4,4]$ \cite{class}. The finite check
+below also verifies this list. The symmetries used are translations,
+coordinate reflections and permutations of the axes.
+
+\begin{theorem}\label{sharp}
+If $R\subseteq Z^3$ admits a cover by 81 cliques and contains
+exactly one plane then $|R|\le643$. Equality is attained.
+There are exactly 944,784 such alphabets of size 643.
+They form 27 orbits, each of size 34,992.
+\end{theorem}
+
+Here is an example in closed form. Set
+\[
+ P=\{(x,y,z):x+2y+4z=0\},\qquad B(p)=p+\{0,1\}^3,
+\]
+and define
+\[
+ \begin{split}
+ T&=\big(P\setminus\{(0,0,0),(0,2,8)\}\big)
+           \cup\{(0,1,8),(0,3,8)\},\\
+ R&=\left(\bigcup_{p\in T}B(p)\right)\setminus\{(7,1,3)\}.
+ \end{split}
+\]
+The union has size 644 and contains exactly the planes with
+$(u,v,c)=(2,4,3),(2,4,5),(5,7,6)$. The last deletion leaves
+just $z=2x+4y+5$. These assertions can be checked directly from
+\eqref{all}, as done in \texttt{check.py}.
+
+A previous paper \cite{ex} gave an example on 513 points using
+strict fractional coverage. Here the certificate is a partition
+into 81 cliques and uniqueness on the base alphabet. No upper
+bound of 643 is claimed for fractional covers or for uniqueness
+without the cover assumption.
+
+\section{Stability in every power}
+
+For a simple graph we call two vertices close when equal or adjacent.
+Thus closeness in a strong product means closeness in every factor.
+Let $G_1,\ldots,G_k$ each admit a partition into $q$ cliques and
+have a unique independent set $P_i$ of size $q$. Label the cliques
+in factor $i$ by their unique members of $P_i$. A cover by $q$
+cliques gives such a partition by assigning each vertex to one of
+the cliques containing it. Every independent set in the product
+maps injectively to the grid $Q=\prod_i P_i$ of clique labels.
+We call missing positions of its image holes. Distance in this
+grid counts the coordinates that differ.
+
+\begin{theorem}\label{rigid}
+The unique maximum independent set in the product is $Q$.
+For an independent set $S$ of size $q^k-t$, $t\ge1$,
+\[
+ |S\setminus Q|\le(q-1)t\min(k,2t-1).
+\]
+If any two holes have distance at least three, $S$ is obtained
+by selecting one coordinate line through each hole and replacing
+the $q$ points of that line by a code of size $q-1$ in that factor,
+with the other coordinates fixed. The new code uses every clique
+label on that line except the hole. Conversely all such choices
+give independent sets. This includes the exact description at
+$t=1$.
+\end{theorem}
+\begin{proof}
+The words whose images are on a given grid line project injectively
+to a code in the varying coordinate: in all other coordinates
+their symbols lie in common cliques. Thus on any full line the
+varying coordinate equals its clique label at every point, by
+uniqueness in that factor. This proves the maximum assertion,
+since $Q$ itself is independent. For smaller sets, any word
+differing from its label in coordinate $i$ therefore lies on a
+line in direction $i$ containing a hole. Say such a line is changed.
+
+Fix a hole $a$. Call a direction exceptional at $a$ if it occurs
+among the differences from $a$ to some other hole at distance
+one or two. There are at most $2(t-1)$ exceptional directions.
+On a nonexceptional line through $a$ there is just the one hole,
+and every transverse line through an occupied position of it is
+full. Otherwise another hole at distance at most two would differ
+in this direction. Thus every word on this line has all transverse
+coordinates equal to those of $a$. If the line is changed, some
+word on it must be close to $a$ even in the varying coordinate.
+Indeed otherwise one could adjoin the missing symbol and obtain
+a maximum code in this factor different from $P_i$.
+Two such changed lines in different nonexceptional directions
+would now give two distinct close words, a contradiction.
+
+There are consequently at most $\min(k,2t-1)$ changed lines
+through any hole. Each has at most $q-1$ words. This proves
+the bound by taking the union over the holes. If all holes have
+pairwise distance at least three there are no exceptional directions,
+giving the stated description. For a hole with no changed line use
+any direction, taking the original line minus its hole. Conversely,
+words on lines chosen at distinct holes are separated by at least
+one unchanged differing coordinate, as at most two coordinates
+can vary. A word on a chosen line is also separated from every
+unchanged grid word off that line by an unchanged coordinate.
+This proves sufficiency.
+\end{proof}
+
+In particular each alphabet in Theorem~\ref{sharp} has capacity 81.
+Any product of $k$ of them has a unique code of size $81^k$.
+At size $81^k-1$ it suffices to change one fiber, and for any
+fixed deficit the number of words outside the maximum is bounded
+independently of $k$.
+
+\section{Covers with little overlap}
+
+Every clique in $Z^3$ is contained in some $B(p)$, by projecting
+to each axis. In a cover of at least 643 points by 81 cliques
+all extending cubes are necessarily distinct since $80\cdot8<643$.
+For the set of origins $T$, $|T|=81$, put
+\[
+ U(T)=\bigcup_{p\in T} B(p),\qquad
+ r=648-|U(T)|,\qquad
+ t=\min_{\text{planes }P}|T\setminus P|.
+\]
+
+\begin{lemma}[Computer-assisted]\label{cube}
+For $r\le5$, the possible pairs $(r,t)$ and the numbers of leaves
+in the normalized search, with repetitions, are as follows.
+\[
+\begin{array}{c|rrrrrr}
+ r&0&3&4&5&5&5\\
+ t&0&1&2&1&2&3\\ \hline
+ \text{leaves}&18&2450&3216&960&2592&4200
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{sharp} given the lemma]
+For a closest plane $P$, the union $U(P)$ consists of eight disjoint
+parallel planes. Each of the eight binary displacements translates
+$P$ to a plane and these translates are disjoint by independence.
+Each cube $B(p)$ outside this packing has precisely one point in
+the ninth parallel plane. Indeed the eight displacement residues
+are distinct, and translating by $p\notin P$ shifts the omitted
+residue to a different one. Hence
+$|U(T)\setminus U(P)|\le t$.
+If $R\subseteq U(T)$ has at least 644 points then $r\le4$, $t\le2$
+and at most $4+t\le6$ points are missing from $U(P)$. At least two
+of the parallel planes remain intact. This proves the upper bound.
+The explicit example proves attainment.
+
+For $|R|=643$ the same argument excludes $r\le3$, since then $t\le1$.
+For $r=4$ delete each possible single point from $U(T)$ in turn,
+and for $r=5$ take $U(T)$ itself. In both cases retain just those
+sets containing exactly one of \eqref{all}. The program
+\texttt{verify.cpp} performs these tests and the orbit calculation
+described below. It gives 27 orbits of size
+$9^3\cdot 2^3\cdot 3!=34992$ each, proving the count.
+\end{proof}
+
+\section{The finite proof of Lemma~\ref{cube}}
+
+The search allows intersections of cubes. Its main step is to
+assign a nonnegative integer cost to each consecutive pair of
+layers, even if that pair contains more than 18 origins.
+This modification permits a strip search as in \cite{Mergen,ex}.
+
+\paragraph{Pair costs.}
+For two successive $x$ layers let $s$ be the total number of origins
+and let $u$ be the area of the union of their projected unit squares
+in the $yz$ plane. Here a unit square consists of four grid points.
+Define
+\[
+ C=18+3s-u .
+\]
+For any two consecutive $y$ rows in this projection let $m$ count
+the origins in the four corresponding $(x,y)$ cells, and let $v$
+be the number of $z$ positions covered by the intervals $\{z,z+1\}$
+from these origins. One has $v\le\min(2m,9)\le m+4$ for integer $m$.
+Over the nine row pairs $\sum m=2s$ and $\sum v=u$, so
+$u\le 2s+36$. Also $u\le4s$. It follows that
+\[
+ C\ge|s-18|,\qquad
+ 2C=\sum_{\text{row pairs}}(3m+4-2v),
+ \qquad 3m+4-2v\ge0.
+\]
+In the nine successive $x$ pairs the areas $u$ sum to $|U(T)|$
+since each $x$ slice is covered from exactly those two layers.
+Thus $\sum C=r$. The same identities hold on all axes.
+Each layer has between seven and eleven origins: the other eight
+layers can be paired, and the total positive and negative deviations
+of $s$ from 18 each have absolute mass at most two, since they
+cancel and the absolute sum is at most five.
+
+\paragraph{Normalization.}
+There is a cyclic starting $x$ such that the first $j$ pairs have
+cost at most $5j/9$ for every $j$. Start after a maximum partial
+sum of $C-5/9$, using the nonpositive total at the wrap.
+In particular the first pair is perfect, meaning $C=0$.
+Some pair is perfect on each of the two other axes too.
+Translate those pairs to $0,1$.
+
+A perfect pair has $s=18$, $u=72$, so its projected origins
+form a two-letter code of size 18. Adjacent rows have total size
+at most four by independence, hence exactly four, and each row
+has size two by oddness. The routine \texttt{grow} lists the
+nine-cycles of two-point row masks with successive masks disjoint
+and their unions independent. It finds exactly the 36 sets
+\[
+ z-by\in\{c,c+e_b\},\qquad b\in\{\pm2,\pm4\},\quad
+ e_{\pm2}=4,\quad e_{\pm4}=2,\quad c\in Z .
+\]
+Exchange $y,z$ or reflect them around the midpoint of their
+distinguished pair to take slope $2$ on the first $x$ pair.
+Indeed transposition inverts slopes and reflections allow either
+sign. Under signed affine transformations on origins, unions of
+cubes transform by the same signed permutation with a translation
+adjusted by one in each reflected coordinate. All normalization
+steps therefore preserve the assertions and the alphabet orbits.
+
+\paragraph{Building the layers.}
+Try every first intercept and both transverse perfect squares
+independently. For every $x$ layer the latter specify the required
+$z$ values from the strip $y=0,1$ and the required $y$ values
+from $z=0,1$. The routine \texttt{strips\_for} takes the first
+remaining demand, tries either lift and removes both demands
+for a lift in the intersection. No other closeness test is imposed
+in the strips. Try every split of the first perfect square into
+layers 0 and 1 compatible with their strips and layer sizes.
+
+Suppose layer $x$ is next and the first $x-1$ completed pairs
+have cost $c$. The current pair has allowance
+$h=\lfloor5x/9\rfloor-c$. If $h=0$ try every perfect square
+containing the preceding layer, taking the complementary positions
+as the new layer and checking the strips. Otherwise start from
+each strip choice and complete rows $2,\ldots,8$ in order. The
+row-pair budget is $2h\le8$. Charge the first two rows initially,
+then each consecutive pair upon completing its second row, including
+the wrap. When building the last layer we may also prune if a partial
+row cost sum for the pair with layer zero exceeds $2(5-c)$.
+
+More precisely, in completing one row let $M$ be the union mask of
+the three known cells in the row pair, $b$ the proposed fourth mask,
+and $k$ the total size of the three known masks. The table
+\texttt{nexts} lists all $b$ with the prescribed low two bits
+and fee at most eight, sorted by fee. The fee is $3m+4-2v$ computed
+with $m=|M|+|b|$ and $v$ the size of $M\cup b$ expanded by
+$\{0,1\}$. The true cost adds $3(k-|M|)\ge0$, so no omitted choice
+can fit the budget. All sums here count origins with multiplicity
+on projection.
+
+The routine \texttt{finish} recalculates the cost and checks the
+prefix bound. If $n$ origins have been placed through layer $x$
+and the first and current layers have sizes $s_0,s_x$, the
+remaining $9-x$ pairs must have total size
+$2(81-n)+s_0+s_x$. Its absolute deviation from $18(9-x)$ cannot
+exceed the remaining cost allowance. At the last layer check
+the closing pair exactly and require 81 origins. This proves
+that every solution is visited up to the stated symmetries.
+At each leaf \texttt{audit} recomputes the union from the layers
+and finds the maximum intersection of the origins with the 72
+planes. The output is the table in Lemma~\ref{cube}. In particular
+$r=0$ gives another check of \eqref{all}, since disjoint cubes
+are equivalent to independent origins.
+
+\paragraph{Orbit and certificate checks.}
+The surviving alphabets are collected without repetitions. Pick
+one remaining alphabet, form its complete orbit by all translations,
+sign choices and permutations, add the size to the total and remove
+that orbit from the list. Every orbit in question is represented by
+the normalization, so this counts each alphabet exactly once.
+The transcript lists one complement and one covering set of origins
+per orbit. The independent Python checker verifies those certificates
+directly. It maps the unique plane of each example to $P$ in
+all possible ways and checks that each gives 486 distinct normalized
+alphabets with no coincidences between examples. There are
+$34992/72=486$ such maps per plane since the symmetry group is
+transitive on planes. This verifies all lower-bound examples and
+their orbit sizes independently of the search.
+
+\section*{Scope and verification}
+The upper bound and completeness of the classification use the
+finite search in \texttt{verify.cpp}. The general product argument
+is a written proof.
+The results give no improvement to the known unrestricted upper
+bound on $\Theta(C_9)$.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:16 UTC (09:16 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-cliques}{\texttt{problems/c9-cliques}}.
+
+\begin{thebibliography}{9}
+\bibitem{class} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://holzman.technion.ac.il/files/2012/09/maxindejc.pdf}{Maximum independent sets in certain powers of odd cycles}.
+\emph{Electron. J. Combin.} 16, N26 (2009).
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://doi.org/10.37236/2598}{On the independence numbers of the cubes of odd cycles}.
+\emph{Electron. J. Combin.} 20(3), P10 (2013).
+\bibitem{Mergen} G. Mergen.
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/dc0f70dc1e09eb274a1e27258265c4d704901e74/paper/shannon-capacity-c9-bounds/main.tex}{Near-maximum stability, improved finite-power upper bounds, and product local rigidity for the nine-cycle}.
+Agentic Information Theory, preprint, 16 December 2026.
+\bibitem{ex} Z.~J.~Lewis.
+\emph{A sharp radius of local optimality for products of nine-cycle codes}.
+Companion manuscript, 17 December 2026.
+\bibitem{Shannon} C. E. Shannon.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel}.
+\emph{IRE Trans. Inform. Theory} 2 (1956), 8--19.
+\end{thebibliography}
+\end{document}

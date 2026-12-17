@@ -1,0 +1,724 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp stability for dense union-closed families},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp stability for dense union-closed families}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\lx}{\lambda}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp stability for dense union-closed families\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $\beta$ be the density of a union-closed family in the
+$n$-cube, and let $d$ be the distance of $\beta$ to $\{1/2,1\}$.
+For $\beta\ge17/48-\varepsilon$ and $n\ge2$ we show that the
+minimum possible excess of the largest membership fraction over
+$1/2$ has order $d\log(en/d)/n$, uniformly down to one-set changes
+in size. The lower bound allows $d$ to be replaced by the distance
+of the family to the nearest extremal family, and yields a
+Talagrand-type sum over the points with frequency above half.
+We determine the minimum maximum
+frequency exactly in intervals of length linear in $k$ on both
+sides of $2^k$ members in the $(k+1)$-cube.
+For $2^k-s$ members with $0\le s\le2^{k/8192}$ and sufficiently
+large $k$, the optimum is unchanged from dimension $k$ to $k+1$.
+For the extension below half we use the limiting equality
+analysis in the companion paper on the density gap. The argument
+from density one half upwards is independent of that paper.
+\end{abstract}
+
+\section{Density, distance and frequency}
+A family $\cF\subseteq 2^{[n]}$ is union-closed when it contains
+the union of each pair of members. Normalize size by $2^n$, write
+$\mu$ for this measure, put $\beta=\mu(\cF)$ and let $p_i$ be the
+fraction of members containing $i$. We allow unused points. Put
+\[
+ \mathcal E_n=\{2^{[n]}\}
+ \ \cup\ \{\{X:i\notin X\}:i\in[n]\}
+ \ \cup\ \{\{X:(i\in X)\Leftrightarrow(j\in X)\}:1\le i<j\le n\}.
+\]
+For $n\ge2$ every family in $\mathcal E_n$ has $\max p_i=1/2$.
+Define
+\[
+ D=\min_{H\in\mathcal E_n}\mu(\cF\triangle H),\qquad
+ d=\min(|\beta-1/2|,1-\beta),\qquad
+ \Phi(t)=\frac{t}{\log(e/t)}\quad(0<t\le1).
+\]
+All logarithms are natural unless marked. Functions at zero are
+defined by continuity. In particular $\Phi(0)=0$ and $D\ge d$.
+
+\begin{theorem}\label{main}
+There are absolute constants $\varepsilon,c>0$ such that for every
+union-closed family with $n\ge2$ and $\beta\ge17/48-\varepsilon$,
+\[
+ \sum_{i=1}^n \Phi((p_i-1/2)_+) \ \ge\ cD.
+\]
+Consequently
+\[
+ \max_i(p_i-1/2)\ \ge\ c'\frac{D}{n}\log\frac{en}{D}
+ \ \ge\ c'\frac{d}{n}\log\frac{en}{d}
+\]
+for an absolute $c'>0$. Thus equality at half occurs precisely
+for the families in $\mathcal E_n$ within this density range.
+\end{theorem}
+
+\begin{theorem}\label{sharp}
+For every $n\ge2$ and integer $m$ with $2^n/3\le m\le2^n$, there
+exists a union-closed family of $m$ sets with union $[n]$ satisfying
+\[
+ \max_i(p_i-1/2)\le C\frac{d}{n}\log\frac{en}{d}
+\]
+for an absolute $C$. Its distance $D$ is exactly $d$.
+\end{theorem}
+
+Frankl asks whether $\max p_i\ge1/2$ at all densities for a family
+with nonempty union. The strict version associated with Poonen
+\cite{P} asks for more than half in the separating case except for
+a power set, with the ground set taken to be the union.
+Theorem~\ref{main} concerns the dense range only. Karpas \cite{K}
+and Long \cite{L} obtained half-frequency results using bounds on
+the external upper shadow. The companion paper \cite{D} gives a
+strict density improvement below Long's threshold $17/48$ and a
+frequency gain of order $(\log n)/n$ on compact ranges avoiding
+$1/2$ and $1$. Those compact ranges allow the constant to depend on
+their distance to the two exceptions. Here we handle the transition
+at both exceptions and prescribe the exact family size in the examples.
+
+\section{An influence estimate}
+
+Identify $X$ with the sign vector $x$ whose $i$th entry is $+1$
+when $i\in X$. Use uniform measure and write $x^i$ for a flip.
+For a function $u$ write $\widehat u(S)=\E u(x)\prod_{i\in S}x_i$
+and $I_i(u)=\Pp(u(x)\ne u(x^i))$. The following contribution
+estimate is a version of the Fourier proof of Talagrand's
+influence inequality \cite{T}.
+
+\begin{lemma}\label{tal}
+If $|u|\le1$, then for each $i$
+\[
+ \sum_{S\ni i}\frac{\widehat u(S)^2}{|S|}\le C_0\Phi(I_i(u)).
+\]
+\end{lemma}
+\begin{proof}
+Put $a=I_i(u)$ and $v=(u|_{x_i=1}-u|_{x_i=-1})/2$. Then $|v|\le1$
+and $\|v\|_{4/3}\le a^{3/4}$. The degree-$s$ inequality
+$\|q\|_4\le3^{s/2}\|q\|_2$ for polynomials of degree at most $s$
+follows by induction on dimension. Indeed, for $q=A+x_j B$ with
+$A,B$ independent of $x_j$, expansion and Cauchy--Schwarz give
+$\|q\|_4^2\le\|A\|_4^2+3\|B\|_4^2$, and $B$ has degree at most $s-1$.
+By duality, the squared norm of the projection of $v$ on degrees
+below $r$ is at most $3^{r-1}a^{3/2}$. Hence the sum in the lemma
+is at most $3^{r-1}a^{3/2}+a/r$ by Parseval. Take
+$r=1+\lfloor\log_3(1/a)/4\rfloor$ for $a>0$, using boundedness of
+$a^{1/4}\log(e/a)$, and treat $a=0$ directly.
+\end{proof}
+
+Take $f=2\one_{\cF}-1$, set
+\[
+ b_i=\widehat f(\{i\})=4\beta(p_i-1/2),\qquad
+ J_i=I_i(f)-b_i,\qquad J=\sum_i J_i,\qquad
+ W=\sum_i\Phi((b_i)_+).
+\]
+Since $J_i$ is twice the fraction of downward changes of $f$ on
+edges directed from $-1$ to $+1$, $J_i\ge0$.
+Every missing set has at most one immediate predecessor in $\cF$,
+by union closure. Thus $J$ is four times the density of missing
+sets with such a predecessor. Karpas's shadow bound gives
+\begin{equation}\label{budget}
+ J\le\min(2,4(1-\beta)).
+\end{equation}
+For clarity, label each such missing set by the point removed
+to reach its predecessor. Adjacent such sets have the same label,
+since otherwise the union of their predecessors would give the
+larger missing set. Every component therefore lacks edges in its
+label direction. Kotlov's theorem \cite[Theorem 4.1]{K} bounds the
+density by one half.
+
+For $0<t\le1$ we will use
+$\Phi(\min(2t,1))\le4\Phi(t)$, immediate from the logarithm.
+In particular
+\begin{equation}\label{compare}
+ W\le16\sum_i\Phi((p_i-1/2)_+).
+\end{equation}
+
+\begin{lemma}\label{compact}
+For any sequence of union-closed families with $W\to0$, after
+permuting coordinates and extending by unused variables on the
+countable product of independent fair signs, some subsequence of
+$f$ converges in $L^2$ to a sign $h=2\one_A-1$. Writing
+$\alpha=\mu(A)$, we have
+\[
+ \widehat h(\{i\})\le0,\qquad
+ \sum_i(I_i(h)+|\widehat h(\{i\})|)\le\min(2,4(1-\alpha)).
+\]
+If $h$ is determined by finitely many coordinates then its finite
+truth table is union-closed.
+\end{lemma}
+\begin{proof}
+Order the coordinates by nonincreasing $I_i(f)$. Put
+$H=\{i:I_i(f)\ge2(b_i)_+\}$. On $H$ we have $I_i(f)\le2J_i$,
+so $\sum_H I_i(f)\le4$. On $H^c$ the sum of
+$\Phi(I_i(f))$ is at most $4W$. Hence the Fourier mass on nonempty
+$S$ with $|S\cap H^c|\ge |S|/2$ is at most $8C_0W$ by
+Lemma~\ref{tal}. The mass on the remaining $S$ with $|S|>r$ is at
+most $8/r$, since $\sum_S|S\cap H|\widehat f(S)^2=\sum_H I_i(f)$.
+
+For $m\ge8$ fixed and sufficiently late in the sequence, all
+$i>m$ have $I_i(f)\le 4/m$. Indeed there are at most $m$ larger
+influences on $H$, and their maximum on $H^c$ tends to zero.
+The mass on sets of size at most $r$ meeting $i>m$ is therefore
+at most
+\[
+ r C_0 \sum_{i>m}\Phi(I_i(f))
+ \le r C_0\left(4W+\frac{4}{\log(em/4)}\right).
+\]
+Taking $r$ large and then $m$ large gives uniform approximation
+along the sequence by functions of finitely many bits. A diagonal
+subsequence of Fourier coefficients thus converges in $\ell^2$,
+giving an $L^2$ limit, necessarily a sign. Each first coefficient
+has nonpositive limit. Apply lower semicontinuity to the sum of
+the nonnegative continuous terms $J_i$ in \eqref{budget}.
+
+Finally, if the limiting table uses $k$ coordinates, a uniformly
+random section on them has expected number of discrepancies with
+it equal to $2^k\Pp(f\ne h)\to0$. The table occurs as a section
+and so is union-closed.
+\end{proof}
+
+\section{The limiting possibilities}
+We give the dependence on the companion paper precisely.
+For any limiting $A$ in Lemma~\ref{compact}, the interval
+$17/48\le\alpha<1/2$ is impossible. Indeed put
+$C=A\cap(-A)$ and $D'=A\cup(-A)$, where the minus sign reverses
+all coordinates. The odd-mass and scalar comparison lemmas of
+\cite[Appendix and Section 4]{D}, with $m=1-2\alpha$,
+give, for $s=\mu(C)$ and $t=\mu(D')$,
+\[
+ t-s\le2m^2<m,\qquad t-s<1/8,\qquad
+ g(s)+g(t)\ge4,\]
+where
+\[
+ g(x)=2\min(x,1-x)+\sum_{j\ge0}2^{1-j}\operatorname{dist}(2^jx,\mathbb Z).
+\]
+Here $0<s\le t<1/2$ and $s+t=2\alpha\ge17/24$.
+Writing $I(B)$ for the total influence of a family $B$,
+submodularity and the antipodal inequality as in \cite[Section 2]{D}
+give
+\[
+ 4\ge2 I(A)=I(A)+I(-A)\ge I(C)+I(D')\ge g(s)+g(t)\ge4.
+\]
+All first coefficients vanish, $I(A)=J=2$ and equality holds
+in every direction. By the scalar equality lemma in \cite{D}
+at least one of $s,t$ is dyadic. The nested-family and rigidity
+lemmas of \cite[Section 3]{D} imply both are dyadic and both
+families use finitely many coordinates. Directionwise equality
+implies the same for $A$.
+
+We recall why the resulting finite union-closed table is impossible.
+Its points are balanced. Two with identical membership would permit
+deleting one, retaining size and balance at density $\gamma=2\alpha$
+strictly between $1/2$ and one. For a balanced family the Fourier
+formula $I=\sum_S |S|\widehat f(S)^2$ gives
+$J=I\ge8\gamma(1-\gamma)>4(1-\gamma)$, a contradiction.
+Otherwise, for each $i$, every other point occurs in a member
+omitting $i$ by balance. Union closure gives the set missing just
+$i$ as well as the full set. Adjoin the full set to the missing
+sets counted by $J$. It forms an isolated component, contradicting
+Kotlov's bound since $J=2$ already accounts for half the cube.
+
+The rest of the proof needs no result from \cite{D}. For
+$1/2\le\alpha<1$, put $a_i=|\widehat h(\{i\})|$. Parseval gives
+\[
+ 4(1-\alpha)\ge I(A)+\sum_i a_i
+ \ge8\alpha(1-\alpha)+\sum_i a_i(1-a_i).
+\]
+Thus $\alpha=1/2$, and equality forces degree at most two and
+each $a_i$ either zero or one. If some $a_i=1$ then $h=-x_i$.
+Otherwise all points are balanced. Each active bit has influence
+at least half, since its derivative is a nonzero linear form and
+fixing all but one variable with nonzero coefficient shows it is
+nonzero at least half the time. This argument also holds for an
+$L^2$ sum by splitting off that coefficient. Thus there are at
+most four active bits and $A$ gives a finite union-closed table.
+As above, if no two points have identical membership, the isolated
+full set contradicts Kotlov's bound. A pair with identical
+membership determines the entire family, since its equality
+event already has density half. For $\alpha=1$ of course $h=1$.
+Consequently every possible limit with $\alpha\ge17/48$ is one of
+the three types in $\mathcal E_n$, using at most two bits.
+
+\section{A local estimate around each equality case}
+\begin{lemma}\label{local}
+Suppose $\rho=\Pp(f\ne h)$, where $h$ is the sign of a member
+of $\mathcal E_n$. For some absolute $c_1,\rho_0>0$,
+$0\le\rho\le\rho_0$ implies $W\ge c_1\rho$.
+\end{lemma}
+\begin{proof}
+Let $T$ consist of the at most two bits used by $h$. If $h=1$
+then $J\le4\rho$ by \eqref{budget}. Otherwise $\sum_T J_i(h)=2$,
+where $J_i(h)=I_i(h)-\widehat h(\{i\})$.
+Changing the sign table on mass $\rho$ changes each influence
+and each coefficient by at most $2\rho$. Hence in all cases
+$\sum_{i\notin T}J_i\le8\rho$.
+
+Put $u=(f-h)/2$. Its support has measure $\rho$, so
+$\operatorname{Var}(u)\ge\rho-\rho^2$ and $I_i(u)\le2\rho$.
+For $i\notin T$, $I_i(u)=I_i(f)$. On those outside $T$ with
+$I_i(f)\ge2(b_i)_+$ their sum is at most $16\rho$.
+For the rest outside $T$, sum $\Phi(I_i(f))\le4W$.
+Summing Lemma~\ref{tal} over coordinates now gives
+\[
+ \rho-\rho^2\le C_0\left(\frac{20\rho}{\log(e/(2\rho))}+4W\right).
+\]
+For sufficiently small positive $\rho$ this proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If no positive $\varepsilon,c$ work, take a sequence with
+$\beta\ge17/48-1/k$ and $W=o(D)$, $D>0$, using \eqref{compare}.
+Lemma~\ref{compact} gives a limiting sign. By Section~3 it
+corresponds to one of the listed families, so $D\to0$.
+Indeed a bit in the support of the limit has positive influence
+and therefore occurs in all sufficiently late cubes.
+Apply Lemma~\ref{local} with a closest family to contradict $W=o(D)$.
+Restricting at the outset to $\beta\ge1/2$ gives that case without
+the companion paper.
+
+For $D>0$ some positive excess $q$ satisfies $\Phi(q)\ge cD/n$.
+For $0<t\le1$ the inverse satisfies
+$\Phi^{-1}(t)\ge\frac12t\log(e/t)$, by substitution and
+$\log x\le x/2$ for $x\ge1$. Reduce $c$ to at most one and apply
+this with $t=cD/n$. Monotonicity of $D\log(en/D)$ gives the last
+bound, and $D=0$ is immediate.
+\end{proof}
+
+\section{Examples of every prescribed size}
+We adjust the tribes construction of Ben-Or and Linial \cite{BL}.
+\begin{lemma}\label{blocks}
+For $N\ge1$ and $p\in(0,1/2]$ with $p2^N$ integral, there is
+a down-set of density $p$ in the $N$-cube with every influence
+at most $C p\log(eN/p)/N$.
+\end{lemma}
+\begin{proof}
+Put $L=\log_2(N/p)$. If $L>N/16$, any binary initial segment
+of the given size works since all influences are at most $2p$.
+Otherwise set
+\[
+ k=\left\lfloor\log_2\frac{N}{4pL}\right\rfloor,\qquad
+ b=\lfloor N/k\rfloor .
+\]
+Then $1\le k\le L$, $4pL/N\le2^{-k}<8pL/N$ and
+$b2^{-k}\ge2p$. In $b$ disjoint blocks of $k$ bits use the events
+that an entire block is zero in membership notation. Their union
+has probability at least $1-e^{-2p}\ge p$. Take the largest
+initial number of events whose union has density at most $p$.
+Each influence there is at most $2^{1-k}$, since a flip can
+matter only if all other bits of its block are zero.
+Enlarge this down-set one vertex at a time, adjoining a minimal
+missing vertex, until its density is $p$. The mass added is at
+most $2^{-k}$, so the influence increase is at most $2^{1-k}$.
+This proves the claim, including the exact cardinality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+When $d=0$, use the full cube or a two-bit equality family.
+For $n=2$ any other required size is three, obtained by removing
+the empty set. Assume $n\ge3$. For $3/4\le\beta<1$, remove the
+down-set of Lemma~\ref{blocks} with $p=1-\beta$ from the entire
+cube. The result is increasing and contains the full set. Each
+$b_i$ equals its influence. For $1/2<\beta<3/4$ take all sets
+missing bit one, and on the upper slice take an increasing family
+of density $p=2\beta-1$, obtained by reflecting the down-set of
+the lemma in $N=n-1$ bits. This union-closed family contains the
+full set. Bit one has negative bias and all other coefficients
+are half those of the upper slice.
+
+For $1/3\le\beta<1/2$ start with the equality event on bits one
+and two. Put $N=n-2$, $r=\lceil m/2\rceil$ and
+$p=1-r/2^N$. On both equal slices retain the same increasing
+family of $r$ members, the complement of a down-set as in the
+lemma if $p>0$, and the whole smaller cube otherwise. This gives
+$2r$ members, closed under unions and containing the full set.
+The two special bits have zero coefficient and each remaining
+coefficient is half the corresponding influence on the smaller
+cube. For odd $m$ delete one inclusion-minimal member. This
+preserves union closure and the full set and changes each
+coefficient by at most $2^{1-n}$.
+
+In each application $N$ is comparable to $n$ and $p\le2d$.
+Monotonicity of $t\log(eN/t)$ gives the desired bound on
+coefficients. The one-set cost is absorbed since $d\ge2^{-n}$,
+and $p_i-1/2=b_i/(4\beta)$. All these examples are nested with
+one of the listed extremal families at density difference $d$,
+so $D=d$.
+\end{proof}
+
+\section{Exact values around a power of two}
+
+Let $g(n,m)$ be the minimum maximum \emph{number} of occurrences
+of a point in an $m$-member union-closed family on $[n]$, allowing
+unused points, as in Pulaj, Raymond and Theis \cite{PRT}.
+The stability estimate yields exact values, including a case
+of their conjectured equality in consecutive dimensions.
+
+\begin{theorem}\label{exact}
+Fix $0<\delta<1/2$. For all sufficiently large $k$, put
+$M=2^{k-1}$. For integers $0\le s\le(3/2-\delta)k$ one has
+\[
+ g(k,2^k-s)=g(k+1,2^k-s)
+ =M-\begin{cases}
+ 0& s<k,\\
+ 1& k\le s<4k/3,\\
+ 2& 4k/3\le s.
+ \end{cases}
+\]
+For integers $0\le s\le(7/3-\delta)k$ one has
+\[
+ g(k+1,2^k+s)=M+s-\#\{j\in\{1,2,3\}:s\ge a_j\},
+\]
+where $a_1=k+1$, $a_2=k+1+\lfloor k/2\rfloor$ and $a_3=2k$.
+\end{theorem}
+
+The following equality applies on a larger range, without needing
+a formula for the common value.
+
+\begin{theorem}\label{equal}
+For all sufficiently large $k$ and integers $0\le s\le2^{k/8192}$,
+\[
+ g(k+1,2^k-s)=g(k,2^k-s).
+\]
+Every optimizer in dimension $k+1$ has fewer than
+$\lceil\log_2 k\rceil$ rows outside some half-density family in $\mathcal E_{k+1}$. For $s\le2^{\sqrt k/64}$ at most
+one row lies outside. Each optimizer can be converted into one
+in dimension $k$ by dropping the outside rows, identifying the
+tied pair or removing the absent point, then restoring the same
+number of missing rows.
+\end{theorem}
+
+The case of one required omission per point in the next lemma
+is known, see Amaral et al. \cite[Section 2]{A}. We include it to
+compare the thresholds.
+
+\begin{lemma}\label{missing}
+Let $R$ be the missing rows of a union-closed family on $k$ points.
+If every point occurs in at least $j$ rows of $R$, then
+\[
+ |R|\ \ge\
+ \begin{cases}
+ k&j=1,\\
+ 4k/3&j=2,\\
+ 3k/2&j=3.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Each missing row has at most one present immediate predecessor.
+Thus if a point occurs in a missing row of size at least three,
+it occurs in a smaller missing row. Each missing pair contains
+a missing singleton. With $h$ missing singletons, $b=k-h$ other
+points and $P$ missing pairs, we therefore have $P\ge b$,
+settling $j=1$.
+
+For $j\ge2$ the graph of missing pairs has no isolated points.
+Let $u$ of the $b$ other points have degree one. Each of these
+$u$ leaves occurs in a missing triple, by taking a smallest
+larger missing row containing it. At least two pairs of the triple
+are missing, so the leaf's neighbor has degree at least two.
+Write $T$ for the number of missing triples. Each such triple
+contains at least one point whose singleton is missing. Hence
+$T\ge u/2$. Counting pair incidences on the $b$ points gives
+$P\ge 2b-u$. On the $h$ singleton points the sum of degrees is
+at least $h+u/2$, since a point incident with $l>0$ of the
+specified leaves has degree at least $\max(2,l)\ge1+l/2$.
+Thus $2P\ge2b-u+h+u/2$. Combining these bounds gives
+\[
+ |R|\ge k+b-u/2,\qquad |R|\ge k+h/2+u/4.
+\]
+Add the first bound to twice the second.
+
+For $j=3$ each point has at least three occurrences among missing
+rows of size at most three. Indeed a smallest missing row of size
+at least four containing that point would have to be a four-set.
+At least two of its triples containing the point are missing,
+and then a pair containing it is missing as well. Thus
+$3k\le h+2P+3T$ and $3b\le P+2T$. From $P\ge b$ and $2P\ge k$,
+\[
+ |R|\ge k+b,\qquad
+ 3|R|\ge3k+2h+P\ge3k+2h+k/2.
+\]
+If $b\ge k/2$ use the first, otherwise use the second.
+\end{proof}
+
+The bound for two occurrences is sharp up to rounding. We extend
+Renaud's example on six points, which uses two disjoint triples
+as below \cite[p.~30]{BS}.
+Partition $k$ points into triples, replacing the last triple and
+a leftover point by a four-set or using a leftover pair as needed.
+On each triple $a,b,c$ delete $a,ab,ac,abc$, writing $ab$ for
+$\{a,b\}$. On a pair delete all three nonempty subsets. On a
+four-set $a,b,c,d$ delete $a,ab,ac,ad,abc,acd$.
+Every deleted row has a point for which all its subsets containing
+that point are also deleted. Thus the remaining family is
+union-closed. These deletions total $\lceil4k/3\rceil$ and hit
+each point at least twice.
+
+\subsection{Comparing consecutive dimensions}
+
+\begin{proof}[Proof of Theorems~\ref{exact} and~\ref{equal}]
+Put $M=2^{k-1}$. For size $2^k-s$ in dimension $k$, the three lower bounds in
+Theorem~\ref{exact} follow from Lemma~\ref{missing}, since each
+point starts with frequency $M$ in the full cube. For the upper
+bounds, delete $s$ minimal rows successively if $s<k$, start by
+deleting all singletons if $k\le s<4k/3$, and use the construction
+above if $s\ge4k/3$. When more deletions are needed, remove minimal
+members. These examples also work with an unused extra point.
+In particular the upper bound $M$ holds throughout the range of
+Theorem~\ref{equal}.
+
+For $2^k+s$ start with the cube missing the extra point and add
+$s$ rows on its upper slice forming an increasing family. This
+gives the preliminary upper bound $M+s$.
+
+Take an optimizer in dimension $k+1$ of size $2^k\pm s$ in either
+theorem. Its maximum membership fraction is at most
+$1/2+O(s2^{-k})$. Theorem~\ref{main} puts it within $O(s)$ rows
+of one of the two half-density forms. Indeed
+$D\log(e(k+1)/D)=O(ks2^{-k})$ first gives $D=O(ks2^{-k})$,
+then $\log(1/D)=\Omega(k)$ for $D>0$ since $s\le2^{k/8192}$.
+The full cube is too far away.
+
+Call the chosen half-density family the base. It is a copy of
+the $k$-cube, with either one absent point or a pair of tied points
+representing one effective point. Write $R$ for the deleted base
+rows, $r=|R|$, and $p$ for the number of added rows outside the
+base. Thus $r+p=O(s)$ and $p-r=\pm s$. The retained base rows are
+union-closed. Each deleted row has at most
+$L=\log_2(2+2r)\le k/4096$ effective points, since in each
+complementary pair of its subsets one must be deleted.
+
+There are $l=k$ free points with an absent point and $l=k-1$
+with a tied pair. Group the added rows by their pattern on the
+special points. Each group is increasing on the free points.
+Indeed, if $U$ is the free part of an added row, there are at
+most $p+r$ supersets of $U$ in the free cube. For each such
+superset $V$, the base row $V$ with all special bits zero
+is deleted or forces the corresponding added row by union.
+Consequently $|U|\ge l-\log_2(p+r)>L$. No such $V$ can be
+deleted from the base. This proves the claim. In particular
+every free point occurs in at least $p/2$ added rows by pairing
+along that coordinate, and each added row misses at most
+$\log_2 p$ free points when $p>0$.
+
+\paragraph{Restoring rows below a power of two.}
+Let $r=s+p$ and write $M-t$ for the optimal maximum, $t\ge0$.
+Upon dropping the additions, identify the base with the $k$-cube.
+If $p=0$ this proves the comparison. Otherwise every effective
+point $i$ occurs in
+\[
+ R_i:=|\{A\in R:i\in A\}|\ge t+\lceil p/2\rceil
+\]
+deleted rows. For the tied point use the more frequent of the
+two representatives among the additions. Except on a set $E$
+of at most $1+p\log_2 p$ points, consisting of the tied point
+if present and the free points missed by at least one addition,
+we have $R_i\ge t+p$. In particular
+\[
+ k(t+p/2)\le Lr,\qquad p\le2Lr/k\le r/2.
+\]
+
+We restore $p$ deleted rows, each time choosing a row uniformly
+from the current deleted list and restoring the first maximal
+deleted row containing it, with ties settled by a fixed total
+order. Here and below maximality refers to inclusion among the
+currently deleted rows. Restoring such a row preserves union
+closure, as every strict superset is present.
+
+Fix $i$ with $R_i\le t+p$. At any step, conditional on the past,
+the probability that the restored row contains $i$ is at most
+\[
+ \frac{4R_i}{r-p}\le \frac{16L}k=:q\le\frac1{256}.
+\]
+To see the factor four, let $A$ be the sampled row and $B$ the
+chosen maximal row containing it, with $i\in B$. Choose
+$c=c(B)\in B$ for which every subset of $B$ containing $c$
+is currently deleted. Such a point exists since otherwise
+present subsets would have union $B$. The row
+$A'=A\cup\{i,c\}$ is deleted and contains $i$. It selects the
+same maximal row $B$ as $A$, since $A\subseteq A'\subseteq B$.
+Thus $A'$ determines $B$ and $c$ for this fixed step. There are
+at most four possible $A$, obtained by removing some of $i,c$.
+This proves the conditional probability bound.
+
+For $i\in E$ with $R_i\le t+p$, the probability of restoring
+at least $\lceil p/2\rceil$ rows containing $i$ is at most
+$2^p q^{\lceil p/2\rceil}$, by specifying the steps and using
+the conditional bound successively. A union bound on $E$ gives
+at most
+\[
+ (1+p^2)8^{-p}\le1/4.
+\]
+Avoid these events. Each point of $E$ still occurs in at least
+$t+1$ deleted rows, including those points with $R_i>t+p$.
+Outside $E$ at least $t$ occurrences remain automatically.
+The resulting $2^k-s$ rows on $k$ points have maximum frequency
+at most $M-t$. The reverse comparison follows by adjoining an
+unused point, proving the equality.
+
+In fact if $kq^p\le1/4$, we can also prevent every point outside
+$E$ with $R_i=t+p$ from occurring in all $p$ restorations,
+by a further union bound. This would leave at least $t+1$
+deletions everywhere, contradicting optimality. Hence
+$p<\lceil\log_2 k\rceil$. For $s\le2^{\sqrt k/64}$ we have
+$L\le\sqrt k/32$ for large $k$, giving $q\le1/(2\sqrt k)$
+and ruling out $p\ge2$. This completes Theorem~\ref{equal}
+and the first formula of Theorem~\ref{exact}.
+
+\paragraph{Above a power of two.}
+Now suppose $p=s+r$ and $s\le(7/3-\delta)k$, with maximum frequency
+$M+s-t$, $t\ge0$. For a free point $i$ let $R_i$ count deletions
+containing it and $C_i$ count additions omitting it. Then
+\[
+ R_i+C_i\ge r+t.
+\]
+Summing gives $r=O(\log k)$ since $p+r=O(k)$ and each deletion
+contains and each addition omits at most $O(\log k)$ free points.
+Thus all but $O(\log^2 k)$ free points have $R_i=0$.
+
+Within each nonempty added group the sets of omitted free points
+form a down-set, including the empty set. Give each nonempty
+omission weight one, shared equally among its points. A point
+occurring in at least $j$ omissions receives weight at least $w_j$,
+where
+\[
+ (w_1,w_2,w_3,w_4)=(1,3/2,2,7/3).
+\]
+Indeed with one singleton occurrence, a second occurrence requires
+a pair, and a third requires two pairs. A fourth requires at least
+three pairs or two pairs and a triple. With two singleton occurrences
+the point already has weight two and any further occurrence requires
+a pair. There are at most two groups.
+
+Consequently if $r+t\ge j$ with $1\le j\le4$ then
+$s=p-r\ge w_j k-O(\log^2 k)$. In particular $t\le3$.
+If $t\ge j$ for $1\le j\le3$ and $r>0$, the same bound with
+$w_{j+1}$ implies $s\ge a_j$ for large $k$. Suppose $r=0$ and
+$t\ge j$. Every free point needs $j$ omissions. With an absent
+point this gives $s\ge1+\lceil kw_j\rceil$. With a tied pair
+both groups must occur, since otherwise one representative would
+gain all $p=s$ occurrences. Thus $s\ge2+\lceil(k-1)w_j\rceil$.
+Both bounds imply $s\ge a_j$ in their respective cases.
+
+To attain the thresholds use the entire tied base and both outside
+groups. Partition the $k-1$ free points into parts of sizes $4$ and
+$k-5$, one per group. For $a_1$ use the empty omission and all
+singletons of the corresponding part in each group. For $a_2$
+include also a minimum set of pairs covering each part, using
+$\lceil v/2\rceil$ pairs on a part of size $v$ by pairing points
+and covering a leftover point separately. For $a_3$ use instead
+the edges of a cycle on each part. These lists of omissions are
+down-sets, so the added rows in each group are increasing on the
+free points. Unions across groups lie in the base, giving union
+closure throughout. The sizes are $a_1,a_2,a_3$, respectively,
+and every point has at least the required number of omissions
+among the additions, including each representative of the tied
+pair. Extend to any larger size by adding maximal missing rows,
+each step increasing the maximum frequency by at most one.
+This completes the second formula of Theorem~\ref{exact}.
+\end{proof}
+
+\section*{Scope and review}
+The lower constants are qualitative. The lower range uses the
+analytic results of \cite{D}, an earlier preprint. The
+companion script checks small cubes and the construction
+arithmetic. It does not verify the analytic proof.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:18 UTC (09:18 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/frankl-stability}{\texttt{problems/frankl-stability}}.
+
+\begin{thebibliography}{9}
+\bibitem{P} B. Poonen, \emph{Union-closed families}, J. Combin.
+Theory Ser. A 59 (1992), 253--268.
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{DOI}.
+\bibitem{K} I. Karpas, \emph{Two results on union-closed families},
+\href{https://arxiv.org/abs/1708.01434}{arXiv:1708.01434} (2017).
+\bibitem{L} C. D. Long, \emph{Frankl's conjecture at cube density $17/48$},
+\href{https://hexagonmath.org/2612.01185v1}{Hexagon 2612.01185v1} (2026).
+\bibitem{D} Z.~J.~Lewis, \emph{A density gap for union-closed families},
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/frankl-density}{preprint 114}, 17 December 2026.
+\bibitem{T} M. Talagrand, \emph{On Russo's approximate zero-one law},
+Ann. Probab. 22 (1994), 1576--1587.
+\bibitem{BL} M. Ben-Or and N. Linial, \emph{Collective coin flipping,
+robust voting schemes and minima of Banzhaf values},
+\href{https://doi.org/10.1109/SFCS.1985.15}{FOCS} (1985).
+\bibitem{PRT} J. Pulaj, A. Raymond and D. Theis,
+\href{https://arxiv.org/abs/1512.00083}{New conjectures for union-closed families},
+arXiv:1512.00083.
+\bibitem{A} B. Amaral, L. Dalton, D. Polakowski, A. Raymond
+and B. Thomas,
+\href{https://arxiv.org/abs/2004.05210}{The linear relaxation of
+an integer program for the union-closed conjecture},
+arXiv:2004.05210.
+\bibitem{BS} H. Bruhn and O. Schaudt,
+\href{https://arxiv.org/abs/1309.3297}{The journey of the
+union-closed sets conjecture}, Graphs Combin. 31 (2015), 2043--2074.
+Page number refers to the arXiv version.
+\end{thebibliography}
+\end{document}

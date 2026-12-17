@@ -1,0 +1,714 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Goldbach and twin-prime alternatives at a fixed distribution level},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Goldbach and twin-prime alternatives}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Goldbach and twin-prime alternatives\\[.15em] at a fixed distribution level\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:29 UTC (09:29 PST)\par}
+\end{center}
+
+\begin{abstract}
+Suppose primes have level of distribution $1-\delta$ in the single residue
+class needed for the Goldbach or twin-prime problem, with $0<\delta\le1/4$.
+We obtain a prime or a product $rq$ of two primes as the partner of a prime.
+The exponent $\log r/\log x$ of the smaller factor may be restricted to
+any fixed finite union of intervals of total length $1.49\delta$ in
+$[.30\delta,1/2]$. At level $.999$ this gives $r\le q^{.0018}$.
+We use a quadratic divisor weight with roots at the distribution level
+and at the size of the integers being sifted. The linear sieve
+evaluates its principal contribution by cancellation on each simplex.
+Conversely, we construct sets with the required divisibility densities
+and no primes or semiprimes with smaller factor at most $x^{\delta^2/41}$.
+This obstruction is unconditional. The applications to actual primes
+are conditional and leave both classical conjectures open.
+\end{abstract}
+
+\section{What a fixed level forces}
+
+Put $L=\log x$, $\ell(t)=\log t/L$ and $I=(x/3,2x/3]$.
+Let $h$ be any nonzero even integer with $|h|\le x$. Write
+\[
+ g(d)=\frac{\ind_{(d,h)=1}}{\varphi(d)},\qquad
+ \Ss=\Ss(h)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+    \prod_{\substack{p\mid h\\p>2}}\frac{p-1}{p-2},
+\]
+where products indexed by $p$ run over primes. The parameter $h$ may vary
+with $x$. For sets $\A\subseteq I\cap\mathbb Z$ of integers coprime to $h$,
+put $A_d=\#\{n\in\A:d\mid n\}$. We say the following condition holds
+at level $\theta$ if for some $X\asymp x/L$ and every fixed $0<\nu<\theta$
+\begin{equation}\label{H}
+ \sum_{\substack{d\le x^\nu\\d\ {\rm squarefree}}}
+ |A_d-Xg(d)|\ll_\nu x/L^3 .
+ \tag{H$_\theta$}
+\end{equation}
+A family of sets as $x\to\infty$ is understood. Define $M=\Ss X/L$.
+
+\begin{theorem}\label{main}
+Fix $0<\delta\le1/4$ and put $\theta=1-\delta$, $\alpha=.30\delta$.
+Assume \eqref{H}. Let $B$ be a fixed finite union of intervals in
+$[\alpha,1/2]$. Write $P$ for the number of primes in $\A$ and
+\[
+ U(B)=\sum_{\substack{r<q\ {\rm primes},\ rq\in\A\\ \ell(r)\in B}}
+                    2\ell(r)\ell(q).
+\]
+Then
+\begin{equation}\label{mass}
+ \frac{\theta P+U(B)}{M}
+ \ \ge\ 4|B|-3.179\delta
+      -4\delta\log\frac{\theta-\alpha-|B|}{\theta-1/2} +o(1),
+\end{equation}
+where $|B|$ is length. If $|B|\ge1.49\delta$, then $\A$ contains
+at least $.008\delta M$ primes and semiprimes of the stated type in total,
+for sufficiently large $x$.
+\end{theorem}
+
+Indeed $\theta-\alpha-1.49\delta=1-2.79\delta<2(\theta-1/2)$,
+and $4(1.49)-3.179-4\log 2>.008$. All counting weights are at most one.
+
+\paragraph{The two applications.}
+For binary Goldbach take $x=h=N$ even and $n=N-p\in I$ with $p$ prime.
+For twin primes take $h=-2$ and $n=p+2\in I$ with $p$ prime.
+Discard the at most $O(L)$ primes $p\mid h$.
+In either case $d\mid n$ means $p\equiv h\bmod d$. Thus it suffices to
+assume a prime distribution estimate in this one class, using as $X$
+the integral of $dt/\log t$ over the corresponding prime interval.
+Removing the discarded primes costs $O(x^\nu L)$ in the error sum.
+The $m=1$ case of the first estimate in Li and Liu's
+$\mathrm{WEH}(\theta)$~\cite[\S1.3]{LL} suffices, by subtraction at
+the two endpoints. The same is true of the usual unweighted
+Elliott--Halberstam estimates up to every fixed exponent below $\theta$.
+
+\begin{corollary}\label{application}
+Under \eqref{H} for the corresponding family at $\theta=.999$,
+each of the equations
+\[
+ N=p+rq,\qquad p+2=rq
+\]
+has $\gg \Ss x/L^2$ solutions with $rq\in I$, $p,q$ prime and
+$r=1$ or a prime with $r\le q^{.0018}$. The first assertion is for
+every sufficiently large even $N$, the second for all sufficiently large $x$.
+\end{corollary}
+\begin{proof}
+Take $B=[.30\delta,1.79\delta]$. For $r>1$ we have
+$\log r/\log q\le .00179/(1-.00179+O(1/L))<.0018$ for large $x$.
+\end{proof}
+
+Li and Liu~\cite[Theorems 1.3 and 1.4]{LL} obtain $r\le q^{.4}$ at
+$\mathrm{WEH}(.999)$ in their formulations $(1+1.4)$ and $(1-1.4)$.
+Gaudin~\cite{Gaudin} reports $r\le q^{.2156}$ for Goldbach at the same
+level and gives a separate bound approaching the prime endpoint.
+Corollary~\ref{application} gives $(1+1.0018)$ and $(1-1.0018)$ under
+the indicated part of that hypothesis. This comparison concerns a
+\emph{fixed} exponent of distribution. Under hypotheses available at
+every exponent below one, Bombieri's asymptotic sieve and work of
+Debouzy already give prime and almost-prime results with substantial
+localization~\cite{Bombieri,FI,Debouzy}. Debouzy treats $p-2$.
+We do not assume any of their asymptotic formulas.
+
+\begin{theorem}\label{barrier}
+For every fixed $0<\delta\le1/4$ there are sets $\A$ as above
+with \eqref{H} at $\theta=1-\delta$ which contain no primes and
+no products $rq$ of two primes with $r\le x^{\delta^2/41}$.
+In fact, for any prescribed $X\asymp x/L$ one can arrange
+\[
+ \sum_{d\le x^\theta}|A_d-Xg(d)|\ll_{A,\delta} x/L^A
+ \qquad\text{for every fixed }A>0 .
+\]
+This includes nonsquarefree moduli. The threshold for $x$ may
+also depend on the constants in $X\asymp x/L$.
+\end{theorem}
+
+The construction uses artificial sets of integers. It explains why
+better bounds for divisibility counts alone, even with arbitrarily
+large logarithmic savings at a fixed level, cannot give either prime
+conjecture by treating the partners as an otherwise arbitrary set.
+Theorem~\ref{optimal} below shows that the quadratic scale of the
+obstruction is sharp within a particular class of Liouville perturbations.
+There remains a gap between the quadratic and linear scales for general sets.
+
+\section{Linear sieve and prime-factor densities}
+
+For $a>0$, define $H_{1,a}(u)=\ind_{u\ge a}/u$ for $u>0$ and zero
+for $u\le0$. Write
+\[
+ H_{k,a}=\frac1{k!}H_{1,a}^{*k}\quad(k\ge1),\qquad
+ H_{o,a}=\sum_{k\ {\rm odd}}H_{k,a},\qquad
+ H_{e,a}=\sum_{k\ge2\ {\rm even}}H_{k,a}.
+\]
+Here $*$ denotes additive convolution on the real line.
+The odd sum begins at one. Only finitely many terms contribute on
+any bounded interval. Put $H_a=H_{o,a}+H_{e,a}$.
+The measure $H_{k,a}(u)\,du$ is obtained by summing $k$ coordinates
+$t_i\ge a$ with measure $\prod_i(dt_i/t_i)/k!$.
+
+For squarefree $d$ with every prime factor at least $z=x^a$ and exactly
+$k\ge1$ prime factors, the measure of its exponent $\ell(d)$ with weight
+$g(d)$ tends on bounded intervals to $H_{k,a}(u)\,du$. This holds against
+bounded piecewise continuous tests with finitely many discontinuities.
+Indeed $\sum_{x^b\le p\le x^c}1/p\to\log(c/b)$ for $0<b<c$ by Mertens'
+theorem. Replacing $1/p$ by $1/(p-1)$, removing primes dividing $h$ and
+discarding repeated primes all cost $o(1)$, since $a$ is fixed and $h$
+has at most $O(1/a)$ prime factors of this size. Taking product measures
+and forgetting the order gives the assertion. In particular the total
+weight up to $x$ is bounded in terms of $a$. For $d=1$ use a unit mass at
+zero separately.
+
+We use the linear sieve of \cite[Theorem 11.12]{Opera}, as stated
+in \cite[Lemma 2.5]{Grimmelt}. For the convolution notation see
+\cite[(6)--(7)]{Tao}. We use the book for the proof, as recommended
+in the correction to the lecture notes. For a nonnegative sequence with
+local densities $g$, reference mass $Y$, level $x^v$ and sieving
+primes below $x^a$, the lower and upper main terms for $v>a$ are
+\begin{equation}\label{sieve}
+ \frac{\Ss Y}{L}\big(2H_{e,a}(v)+o(1)\big),
+ \qquad
+ \frac{\Ss Y}{L}\big(2H_{o,a}(v)+o(1)\big).
+\end{equation}
+One also subtracts or adds the sieve remainder described below.
+In the usual notation, $f(v/a)=2e^\gamma aH_{e,a}(v)$ and
+$F(v/a)=2e^\gamma aH_{o,a}(v)$ for $v>a$. The normalization follows from
+\[
+ \prod_{p<x^a}(1-g(p))\sim \frac{e^{-\gamma}\Ss}{a L}.
+\]
+The omitted factors of $h$ above the cutoff have negligible effect.
+For $a<v\le 2a$ the lower coefficient is zero, so the trivial
+lower bound suffices in this range.
+When $0<v\le a$ we use zero for the lower bound and $2/v$ for the
+upper coefficient in \eqref{sieve}. For the latter simply sieve up to
+$x^{v/2}$, using $F(2)=e^\gamma$.
+
+\paragraph{Uniformity and errors.}
+The dimension-one condition holds uniformly because
+$g(2)=0$, $0\le g(p)\le 1/(p-1)$ for odd primes and
+\[
+ \prod_{w\le p<y}(1-g(p))^{-1}
+ \le \frac{\log y}{\log w}\left(1+\frac{K}{\log w}\right)
+ \qquad(2\le w<y)
+\]
+for an absolute $K$ by Mertens' theorem. The same holds after
+omitting any sieve primes. In particular omitting one prime
+$r\ge x^\alpha$ changes the main term by $1+o(1)$.
+
+For a squarefree $d$ with $(d,h)=1$, count the multiples of $d$ in
+$\A$ having no prime factors below $x^a$ outside $d$. Use $Y=Xg(d)$.
+The linear sieve weights have absolute value at most one and are
+supported on squarefree products of the sieving primes, up to the
+specified level. Thus the error from the divisor counts is at most
+\begin{equation}\label{remainder}
+ \sum_{\substack{e\le x^v,\ e\ {\rm squarefree}\\
+        p\mid e\Rightarrow p<x^a,\ (e,dh)=1}} |A_{de}-Xg(de)|.
+\end{equation}
+This uses $g(de)=g(d)g(e)$ for $(d,e)=1$. If $v\le a$ the upper
+sieve only needs primes below $x^{v/2}$.
+
+When all primes in $d$ are at least $x^a$ and all those in $e$
+are below $x^a$, the split of $de$ is unique. When $d=r\ge x^\alpha$ is one prime and $e$ can have factors
+larger than $r$, we require $(e,r)=1$ and there are at most $1/\alpha$
+choices for $r$ in $re\le x$. Thus \eqref{H} makes the total of
+\eqref{remainder} $o(M)$ whenever $de\le x^\nu$ for fixed $\nu<\theta$.
+All applications below can be made with a finite grid of fixed
+positive levels and cutoffs. For variable $v$ in a compact subinterval
+of $(0,\infty)$, take a level just below $v$ on that grid and then
+send the mesh to zero. The extended coefficients in \eqref{sieve}
+are continuous at $v=a$ and on both sides. For an upper bound with cutoff $v/2$, round the level down
+and use half that rounded exponent as the new cutoff.
+
+We will need a simple numerical estimate
+\begin{equation}\label{smallF}
+ 2H_{o,a}(v)\le .565/a\qquad(v/a\ge6).
+\end{equation}
+To see it, $f(s)\le1$ by the usual linear sieve comparison with
+integers~\cite[after Theorem 2]{Tao}. Subtracting the differential
+equations for $F,f$ gives
+$F(s)-f(s)=2e^\gamma\rho(s-1)/s$ for $s>1$, with
+$\rho(u)=1$ for $0\le u\le1$ and $u\rho'(u)=-\rho(u-1)$ for $u>1$.
+The identity $u\rho(u)=\int_{u-1}^u\rho(t)\,dt$ for $u\ge1$
+gives positivity by a first-zero argument, then monotonicity and
+$\rho(u)\le1/\lfloor u\rfloor!$ by induction.
+Now $e^{-\gamma}+2/(6\cdot5!)<.565$.
+
+\section{The two roots of the divisor weight}
+
+Fix $a=\alpha$ and $z=x^a$. Write $P^-(n)$ for the least prime
+factor, with $P^-(1)=+\infty$. Define
+\[
+ W(u)=(1-u)(\theta-u),\qquad
+ T(n)=\sum_{\substack{d\mid n\\\ell(d)<\theta}}\mu(d)W(\ell(d)),
+ \qquad
+ S=\sum_{\substack{n\in\A\\P^-(n)\ge z}}T(n).
+\]
+In one direction we evaluate $S$ by sieving multiples of $d$.
+In the other we complete the divisor sum at the actual size of $n$.
+
+\begin{lemma}\label{lower}
+We have $S/M\ge 2\theta-4a-.650\delta+o(1)$.
+\end{lemma}
+
+\begin{proof}
+Initially retain only $\ell(d)\le\theta-\eta$ for a small fixed
+$0<\eta<\delta$. The discarded part, divided by $M$, has absolute
+value $O_\delta(\eta)$ for large $x$. In fact a rough $n\le x$
+has at most $2^{1/a}$ divisors and $W(u)=O(\eta)$ on this strip.
+The number of rough elements of $\A$ is $O_\delta(M)$ by \eqref{sieve}
+at any fixed level strictly between $a$ and $\theta$.
+
+Reverse the sums. For $u=\ell(d)$, $v=\theta-u$, use the lower
+sieve when $d$ has an even number of prime factors and the upper sieve
+when it has an odd number. Here $W(u)\ge0$. For fixed $\eta$ we use
+levels slightly below $v$, so the total exponent of the modulus is
+strictly below $\theta$ as required by \eqref{H}. Concretely we can
+reduce each $v$ by $\xi<\eta/2$ before applying the grid argument,
+then let $\xi\downarrow0$. Passing to the limiting densities and then
+letting $\eta\downarrow0$, the lower bound for $\liminf S/M$ is
+\begin{align}
+ &2W(0)H_{e,a}(\theta)\nonumber\\
+ &\quad+2\int_0^\theta W(u)\big[
+ H_{e,a}(u)H_{e,a}(\theta-u)
+ -H_{o,a}(u)H_{o,a}(\theta-u)\big]\,du \label{central}\\
+ &\quad-2\int_0^a (t+\delta)H_{o,a}(\theta-t)\,dt .\nonumber
+\end{align}
+The last term comes from the upper coefficient $2/t$ for $t<a$.
+The zero at $\theta$ makes $W(\theta-t)/t=t+\delta$ bounded. Since
+$(\theta-a)/a\ge 6$, \eqref{smallF} bounds this loss by
+$.565(\delta+a/2)<.650\delta$.
+
+For the first two lines of \eqref{central}, expand the convolutions.
+On the simplex $t_1+\dots+t_k=\theta$, $t_i\ge a$, with $k$ even and
+positive, the combined coefficient against
+$2\,dt_1\cdots dt_{k-1}/(k!\prod t_i)$ is
+\[
+ \sum_{D\subseteq\{1,\ldots,k\}}(-1)^{|D|}
+               W\left(\sum_{i\in D}t_i\right).
+\]
+Indeed a split into $j$ and $k-j$ coordinates supplies
+$\binom{k}{j}$ subsets, the atom at zero supplies $j=0$,
+and the full subset has weight $W(\theta)=0$. No odd $k$
+occurs because both parts have the same parity. The alternating sum
+annihilates every monomial missing a variable. Only $k=2$ survives,
+with coefficient $2t_1t_2$. Its integral is
+$2\int_a^{\theta-a}dt=2\theta-4a$.
+\end{proof}
+
+\begin{lemma}\label{upper}
+For the same $S$,
+\[
+ S\le \theta P+U([a,1/2])+(.529\delta+o(1))M .
+\]
+\end{lemma}
+
+\begin{proof}
+The rough integers here divisible by a prime square contribute
+$O_\delta(x/z)=o(M)$, by summing over possible square divisors
+and bounding the number of divisors of each rough integer.
+For squarefree rough $n$, put $b=\ell(n)=1+O(1/L)$.
+Completing the sum over all $d\mid n$ gives $\theta-W(b)$ for
+a prime, $2\ell(r)\ell(q)$ for $n=rq$, and zero for three or
+more factors. This is the same alternating-sum identity as above.
+In particular $W(b)=O(1/L)$, which uses the root at one.
+
+We must bound the sum over $\ell(d)\ge\theta$ that was added in
+completing $T$. Write $c=n/d$, $s=\ell(c)$. Then $0\le s\le\delta$
+and
+\[
+ |W(\ell(d))|\le s(\delta-s)+O(1/L).
+\]
+The $O(1/L)$ terms in this proof total $o(M)$ by the rough count
+and the bounded number of divisors. We may therefore drop $c=1$.
+For each remaining squarefree rough $c$ use the upper sieve for the
+rough multiples of $c$ at any fixed total exponent $\nu<\theta$
+sufficiently close to $\theta$. The residual exponent is $\nu-s$,
+and $(\theta-\delta)/a\ge20/3>6$. By \eqref{smallF} and the limiting
+density of $c$, the loss divided by $M$ is at most
+\begin{equation}\label{tail}
+ \frac{.565}{a}\int_a^\delta s(\delta-s)H_a(s)\,ds+o(1).
+\end{equation}
+
+Only one, two or three factors can occur in this integral.
+Multiplying a convolution by the sum of its coordinates gives
+$sH_{k,a}(s)=\int_{(k-1)a}^{s-a}H_{k-1,a}(t)\,dt$ for
+$k\ge2$ and $s\ge ka$. In particular
+\[
+ sH_{1,a}(s)=1,\qquad sH_{2,a}(s)=\log((s-a)/a)
+           \le (s-2a)/a
+\]
+on their respective supports.
+Using $t\ge2a$ in the integral for $k=3$ gives
+$sH_{3,a}(s)\le(s-3a)^2/(4a^2)\le1/36$ for $3a\le s\le\delta$.
+Thus the leading term in \eqref{tail} is at most
+\[
+ \frac{.565\delta}{.30}\left(
+ \frac{.70^2}{2}+\frac{.40^3}{6\cdot .30}
+                     +\frac{.10^2}{72}\right)<.529\delta.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Combining the two lemmas gives
+\[
+ \frac{\theta P+U([a,1/2])}{M}
+       \ge 2\theta-4a-1.179\delta+o(1).
+\]
+To remove $C=[a,1/2]\setminus B$, fix $r$ with $t=\ell(r)\in C$.
+A prime cofactor $q$ exceeds $x^{(\nu-t)/2}$ for any fixed
+$1/2<\nu<\theta$ and large $x$, since $rq>x/3$.
+On multiples of $r$ sieve the cofactor up to this bound, omitting $r$
+itself. At residual level $x^{\nu-t}$ the coefficient in
+\eqref{sieve} is $2/(\nu-t)$. The count is weighted by at most
+$2t(1-t)$, so summing by the prime density and letting $\nu\uparrow\theta$
+gives
+\[
+ \limsup \frac{U(C)}{M}\le4\int_C\frac{1-t}{\theta-t}\,dt
+   =4|C|+4\delta\int_C\frac{dt}{\theta-t}.
+\]
+The last integral is largest for a rightmost interval of length $|C|$.
+Substitution yields \eqref{mass}.
+\end{proof}
+
+\paragraph{Why the count stops at two factors.}
+The quadratic finite difference kills all higher dimensions. A
+linear polynomial would kill the semiprime term as well, but then
+the even-dimensional contribution in \eqref{central} would be zero.
+The two roots also serve different purposes. The root at one controls
+the actual completed sum, and the root at $\theta$ controls the upper
+sieve as its remaining level approaches zero.
+
+\section{An order-two estimate at the same level}
+
+The argument also gives a two-sided estimate for the second generalized
+von Mangoldt function, in the setting of Theorem~\ref{main}.
+This is a fixed-level version of a special case of the asymptotic sieve.
+
+\begin{proposition}\label{selberg}
+Write $\Lambda_2(n)=\sum_{d\mid n}\mu(d)\log^2(n/d)$. Under
+the hypotheses of Theorem~\ref{main},
+\[
+ -4.379\delta+o(1)\le
+ \frac{1}{ML^2}\sum_{n\in\A}\Lambda_2(n)-2
+ \le \delta\left(2.379+\frac{2}{\theta}
+                  +4\log\frac{\theta}{\theta-a}\right)+o(1),
+ \qquad a=.30\delta .
+\]
+At level $.999$ the absolute deviation is at most $.00439+o(1)$.
+\end{proposition}
+\begin{proof}
+For the upper estimate on $S$ interchange upper and lower sieves in
+Lemma~\ref{lower}. In \eqref{central} the terms are now
+$2W(0)H_{o,a}(\theta)$, the integral with
+$H_{e,a}(u)H_{o,a}(\theta-u)-H_{o,a}(u)H_{e,a}(\theta-u)$, and
+the positive correction $2\int_0^a(t+\delta)H_{e,a}(\theta-t)\,dt$.
+The correction costs at most $.650\delta$ by $f\le1$.
+The alternating sums now occur in odd dimensions. Only $k=1$
+survives, contributing $2W(0)/\theta=2$. The proof of
+Lemma~\ref{upper} bounded the absolute completion error. Thus
+\[
+ 2-4.379\delta+o(1)
+ \le \frac{\theta P+U([a,1/2])}{M}
+ \le 2+1.179\delta+o(1).
+\]
+The upper sieve to $x^{\nu/2}$, followed by $\nu\uparrow\theta$,
+gives $P/M\le2/\theta+o(1)$.
+
+For $0<b\le a$ the cofactor argument in Theorem~\ref{main} gives
+\begin{equation}\label{smallco}
+ \frac{U([0,b])}{M}\le 4\int_0^b\frac{1-t}{\theta-t}\,dt+o(1).
+\end{equation}
+The following details justify the endpoint zero. Omit $r$ from the
+cofactor sieve and allow the cofactor to have any power of $r$,
+provided all its other prime factors exceed the sieve cutoff.
+For odd $r\nmid h$ the main term can be bounded using
+$g(r)/(1-g(r))=1/(r-2)$ instead of $g(r)$. The difference from
+$1/r$ contributes $o(1)$ after weighting by $t=\ell(r)$, since
+$\sum_{r>2}\log r/(r(r-2))$ converges. Partial summation or
+$\sum_{r\le y}(\log r)/r=\log y+O(1)$ over primes gives the
+integral. Repetitions in the error sum cost a bounded factor because
+$\sum_{r\mid d}2\ell(r)\le2$ for $d\le x$. This proves
+\eqref{smallco} even for the enlarged count weighted by $2t(1-t)$.
+
+On primes the normalized weight $\Lambda_2(n)/L^2$ is $1+O(1/L)$,
+on $r^i q^j$ for distinct primes and $i,j\ge1$ it is $2\ell(r)\ell(q)$,
+and on three or more bases it is zero, by the quadratic difference
+identity. Proper prime powers contribute $o(M)$ by their count and
+bounded weights. The same holds for squarefull numbers since each
+is a square times a cube and $\sum_{v\ge1}\sqrt{x/v^3}\ll\sqrt x$.
+For $n=r^i q$, $i\ge2$, those with $r^i\ge x^b$ number at most
+$x^{1-b/4}\sum_{r,i\ge2}r^{-3i/4}=o(M)$, summing over prime $r$.
+Otherwise $r\le x^b$ and $q>x^{1-b}/3$, so the enlarged count
+in \eqref{smallco} applies. Letting $b\downarrow0$ shows that all
+repeated-factor terms together contribute $o(M)$.
+Consequently the desired sum divided by $ML^2$ equals
+$(P+U([0,1/2]))/M+o(1)$. Use \eqref{smallco} at $b=a$ and the
+preceding bounds for $P$ and $U([a,1/2])$.
+\end{proof}
+
+\section{An obstruction with the same divisibility densities}
+
+We prove Theorem~\ref{barrier}. Let
+$\lambda(n)=(-1)^{\Omega(n)}$ be the Liouville function, counting
+prime factors with multiplicity. The classical parity example
+$1+\lambda(n)$ vanishes on primes but doubles the weight on
+semiprimes. We change its sign selectively. Earlier examples
+concerning the asymptotic sieve include Ford's constructions~\cite{Ford}
+and the recent Liouville perturbations in~\cite{Aquila,Reichardt}.
+Our purpose here is to suppress semiprimes with a small factor at
+the same time as primes, while matching $g(d)$.
+
+\subsection{A bounded divisor sum}
+Put $\beta=\delta^2/41$ and $b_j=\beta4^{-j}$ for $j\ge0$.
+Let $k_j(n)$ count the distinct primes of $n$ in
+$(x^{b_j/4},x^{b_j}]$. Only finitely many intervals contain primes.
+For $n\le x$, $k_j(n)\le4/b_j$. With $T_m$ the Chebyshev polynomial
+$T_m(\cos u)=\cos(mu)$, put
+\[
+ m_j=\left\lceil\frac{\pi}{\sqrt{b_j}}\right\rceil,\qquad
+ Q_j(k)=T_{m_j}\big(1-(1-\cos(\pi/m_j))k\big),\qquad
+ W_*(n)=\prod_j Q_j(k_j(n)).
+\]
+Since $1-\cos(\pi/m_j)\le b_j/2$, all arguments lie in $[-1,1]$.
+Thus $|W_*(n)|\le1$, with $Q_j(0)=1$ and $Q_j(1)=-1$.
+On $I$ this makes $1+\lambda(n)W_*(n)$ zero for primes, and also
+for $n=rq$ with $r\le x^\beta$ prime and $q$ prime. Indeed then
+$q>x^\beta$ for large $x$.
+
+For each $d\le x$ and all $m\le x/d$ we have
+\begin{equation}\label{newton}
+ W_*(dm)=\sum_{\substack{e\mid m,\ (e,d)=1\\
+                   e\le x^\sigma,\ e\ {\rm squarefree}}} c_d(e),
+ \qquad
+ |c_d(e)|\le2^{\omega(e)},\qquad
+ \sigma=2\pi\sqrt\beta+4\beta/3<\delta ,
+\end{equation}
+where $\omega$ counts distinct prime factors.
+Indeed, expand each polynomial $Q_j(k_j(d)+k)$ in the Newton basis
+$\binom{k}{l}$, where $k$ counts the new prime divisors.
+The forward difference of order $l$ at $k_j(d)$ has absolute value
+at most $2^l$ whenever those $l$ new factors can occur, by the
+bound on $Q_j$. Each choice gives a squarefree divisor using at most
+$m_j$ primes from interval $j$. Its exponent is at most
+$\sum_j m_j b_j\le 2\pi\sqrt\beta+4\beta/3$. Terms impossible for
+$dm\le x$ may be set to zero. The last strict inequality in
+\eqref{newton} follows from $2\pi/\sqrt{41}+1/123<1$.
+
+\subsection{A multiplicative baseline}
+Define
+\[
+ B_h(n)=\Ss\,\ind_{(n,h)=1}
+            \prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2}.
+\]
+It is $O((1+\log L)^2)$ uniformly for $n\le x$ by Mertens' theorem
+up to $L^2$ and the trivial bound $O(L)$ for the number of larger
+prime divisors of $nh$.
+For $(d,h)=1$ we can write
+\[
+ B_h(dm)=B_h(d)\sum_{l\mid m}b_d(l),
+ \quad
+ b_d(p)=
+ \begin{cases}
+ -1 &p\mid h,\\
+ 0 &p\mid d,\\
+ 1/(p-2) &p\nmid dh ,
+ \end{cases}
+\]
+with $b_d$ multiplicative and supported on squarefree integers.
+The Euler products give
+\begin{equation}\label{base}
+ B_h(d)\sum_l \frac{b_d(l)}l=\frac{d}{\varphi(d)},\qquad
+ \sum_l\frac{|b_d(l)|}{l}\ll 1+\log L,\qquad
+ \sum_l\frac{|b_d(l)|}{\sqrt l}\ll_\varepsilon x^\varepsilon .
+\end{equation}
+For $d=1$ the local factors cancel those of $\Ss$.
+For $p\mid d$ the ratio $(p-1)/(p-2)$ divided by
+$1+1/(p(p-2))$ is $p/(p-1)$. In the last two sums the only
+non-absolutely-convergent family of local factors comes from $p\mid h$.
+For the last bound use $\prod_{p\mid h}(1+p^{-1/2})\le\tau(|h|)$
+and the elementary divisor bound.
+
+For $d\le x^\theta$ put $Y=x/d\ge x^\delta$.
+Summing over $m$ with $dm\in I$ now gives
+\begin{equation}\label{baseavg}
+ \sum_{dm\in I}B_h(dm)=\frac{x}{3}g(d)+O_{A,\delta}(Y/L^A)
+\end{equation}
+for every fixed $A>0$. In fact the count of multiples of $l$ has
+error $O(1)$ for $l\le Y$, and the tail of the main term costs
+$O(Y\sum_{l>Y}|b_d(l)|/l)$ before multiplication by $B_h(d)$.
+Together these errors are $O_\varepsilon(B_h(d)\sqrt Y\,x^\varepsilon)$
+by \eqref{base}. For $(d,h)>1$ both sides have zero main contribution.
+
+\subsection{Cancellation and selection}
+We claim, uniformly in these same $d$, that
+\begin{equation}\label{twist}
+ \sum_{dm\in I}B_h(dm)\lambda(dm)W_*(dm)\ll_{A,\delta} Y/L^A .
+\end{equation}
+We may assume $(d,h)=1$. Put $\eta=(\delta-\sigma)/2$.
+Truncate the baseline expansion at $l\le x^\eta$ \emph{before}
+expanding $W_*$. The discarded part costs at most
+$B_h(d)Yx^{-\eta/2}\sum_l |b_d(l)|/\sqrt l$, which suffices by
+\eqref{base}. For each remaining $l$, apply \eqref{newton} with
+$dl$ in place of $d$ to $m/l$. The inner sums, up to a sign, are
+\[
+  \sum_{Y/(3le)<j\le 2Y/(3le)}\lambda(j),\qquad
+  \frac{Y}{le}\ge x^\eta .
+\]
+The classical quantitative prime number theorem for the M\"obius function
+gives $\sum_{j\le y}\lambda(j)\ll_D y/(\log y)^D$ for every
+fixed $D>0$, by $\lambda(j)=\sum_{k^2\mid j}\mu(j/k^2)$ and
+splitting at $k=y^{1/4}$. Taking $D$ large proves \eqref{twist}
+since $\sum_{e\le x}2^{\omega(e)}/e\le(1+\log x)^2$, and the
+$l$-sum is controlled by \eqref{base}.
+
+Independently select each $n\in I\cap\mathbb Z$ with probability
+\[
+ \frac{3X}{x} B_h(n)\big(1+\lambda(n)W_*(n)\big).
+\]
+This lies in $[0,1]$ for large $x$ and excludes all the specified
+integers. By \eqref{baseavg} and \eqref{twist} the total discrepancy
+of expected counts is $O_{A,\delta}(x/L^A)$ for every $A$, after
+increasing the exponent inside the estimates. The expected sum of
+absolute fluctuations about those expectations is
+$\ll\sum_{d\le x^\theta}\sqrt{x/d}\ll x^{1-\delta/2}$ by the variance
+bound for independent indicators. Choose a realization with this
+sum no larger than its expectation. The same choice works for every
+fixed $A$, proving Theorem~\ref{barrier}.
+
+\section{The quadratic scale in one class of examples}
+
+\begin{theorem}\label{optimal}
+Fix $0<\delta\le1/10$. For all sufficiently large $x$, consider
+a nonnegative weight on $I\cap\mathbb Z$ of the form
+\[
+ B(n)\big(1+\lambda(n)V(n)\big),\qquad
+ V(n)=\sum_{\substack{e\mid n\\e\le x^\delta}}c_e ,
+\]
+where $B(n)>0$ whenever $(n,h)=1$. The real coefficients $c_e$
+may depend on $x,h$. The weight cannot vanish on all primes and
+on all products $rq$ of primes with $r\le x^{3\delta^2}$.
+\end{theorem}
+\begin{proof}
+Set $t=3\delta^2$ and choose a pool of primes
+$x^t/2<p\le x^t$ not dividing $h$. Let $K$ be the largest
+integer strictly less than $(1-2\delta)/t$. The pool contains
+more than $K$ elements for sufficiently large $x$.
+
+For any subset of at most $K$ pool primes let $d$ be its product.
+It can be completed into $I$ either by one prime or by two primes,
+all larger than $x^\delta$ and coprime to $h$. Indeed
+$x/d\ge x^{1-Kt}$ with $1-Kt>2\delta$, so use the prime number
+theorem in $(x/(3d),2x/(3d)]$ or take two primes between
+$\sqrt{x/(3d)}$ and $\sqrt{2x/(3d)}$. The completions have
+opposite Liouville signs and do not change $V(d)$, using the same
+divisor formula for $d$ itself. Thus $|V(d)|\le1$. If all the
+indicated weights vanished, the single-prime completions of $1$
+and of each pool prime would give $V(1)=1$ and $V(p)=-1$.
+
+Average $V(d)$ over subsets of size $k$.
+The resulting function on $\{0,\dots,K\}$ agrees with a polynomial
+$P(k)$ of degree at most
+\[
+ D=\left\lfloor\frac{\delta}{t-(\log 2)/L}\right\rfloor.
+\]
+In fact a fixed product of $j$ pool primes occurs with probability
+$\binom{k}{j}/\binom{m}{j}$ for a pool of size $m$ and can occur in
+the divisor sum only for $j\le D$.
+For sufficiently large $x$, $D\le\delta/t$, since the expression
+inside the floor decreases to this fixed limit. Also
+\[
+ K\ge(1-2\delta)/t-1>2(\delta/t)^2\ge2D^2
+\]
+by $1-6\delta-9\delta^2>0$.
+
+Let $Z$ be the supremum of $|P'|$ on $[0,K]$. Every point is within
+$1/2$ of a grid point, so $\sup|P|\le1+Z/2$. Markov's polynomial
+inequality gives $Z\le (2D^2/K)(1+Z/2)$ and hence $Z<2$.
+This contradicts $P(0)-P(1)=2$.
+\end{proof}
+
+Equation~\eqref{newton} with $d=1$ shows that the pre-selection weight
+of Theorem~\ref{barrier} belongs to this class. Thus the largest
+possible excluded exponent has order $\delta^2$ in this class as
+$\delta\to0$. The proof gives no converse for arbitrary sets
+satisfying \eqref{H}.
+
+\paragraph{Checks and scope.}
+The companion program certifies the numerical inequalities with rational
+arithmetic and checks finite instances of the divisor identities.
+The proof of the limiting estimates is mathematical and unformalized.
+No estimate here establishes \eqref{H} for either prime family in the
+stated range of levels.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:29 UTC (09:29 PST).
+Original manuscript completed 17 December 2026, 17:08 UTC (09:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/goldbach-twin-level}{\texttt{problems/goldbach-twin-level}}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Aquila} W. Aquila,
+\href{https://hexagonmath.org/2612.00985v1}{M\"obius and Liouville on prime complements in arithmetic progressions}, Hexagon 2612.00985v1 (2026).
+\bibitem{Bombieri} E. Bombieri,
+\href{https://media.accademiaxl.it/memorie/S5-VI-II-1975-1976/Bombieri243-269.pdf}{The asymptotic sieve}, Mem. Accad. Naz. dei XL (1976), 243--269.
+\bibitem{Debouzy} N. Debouzy,
+\href{https://arxiv.org/abs/1907.06393}{Twins almost prime under a Elliott-Halberstam's conjecture}, arXiv:1907.06393.
+\bibitem{Ford} K. Ford, \href{https://arxiv.org/abs/math/0401215}{On Bombieri's asymptotic sieve}, Trans. Amer. Math. Soc. 357 (2005), 1663--1674.
+\bibitem{FI} J. Friedlander and H. Iwaniec,
+\href{https://www.numdam.org/item/ASNSP_1978_4_5_4_719_0/}{On Bombieri's asymptotic sieve}, Ann. Scuola Norm. Sup. Pisa (4) 5 (1978), 719--756.
+\bibitem{Opera} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
+American Mathematical Society Colloquium Publications 57 (2010).
+\bibitem{Gaudin} F. Gaudin, \href{https://doi.org/10.5281/zenodo.24416482}{A phase transition in the conditional $(k,a)$-Goldbach problem}, Zenodo 24416482 (2026), comparison from the posted description.
+\bibitem{Grimmelt} L. Grimmelt,
+\href{https://arxiv.org/abs/1809.10008v2}{Vinogradov's theorem with Fouvry--Iwaniec primes}, arXiv:1809.10008v2.
+\bibitem{LL} J. Li and J. Liu, \href{https://arxiv.org/abs/2606.05224v2}{Theorem $(1+1.9)$ on the Goldbach conjecture}, arXiv:2606.05224v2.
+\bibitem{Reichardt} J. Reichardt, \href{https://hexagonmath.org/2612.01296v1}{M\"obius cancellation in Bombieri's asymptotic sieve}, Hexagon 2612.01296v1 (2026).
+\bibitem{Tao} T. Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{254A, Supplement 5. The linear sieve and Chen's theorem}, lecture notes (2015).
+\end{thebibliography}
+\end{document}
