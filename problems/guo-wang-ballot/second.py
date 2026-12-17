@@ -8,6 +8,8 @@ Phases tested: q^{f(k(k+1))} for several integer polynomials f, including j k(k+
 """
 import itertools
 
+if not __debug__:
+    raise RuntimeError("Run these checks with Python assertions enabled")
 
 def norm(p):
     while len(p) > 1 and p[-1] == 0:

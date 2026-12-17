@@ -13,6 +13,9 @@ None of this is needed for the proofs; it guards against slips in them.
 import itertools
 import sys
 
+if not __debug__:
+    raise RuntimeError("Run these checks with Python assertions enabled")
+
 if sys.version_info < (3, 9):
     raise SystemExit("Python 3.9 or later is required")
 
@@ -474,7 +477,8 @@ def part_p():
                     for alt in (0, 1):
                         assert check_all_j(*c79(n, rs, alt)), (n, rs, alt)
                         cnt += 1
-    print("  Conjecture 7.9: n <= 12, m <= 4, odd total power: %d cases hold" % cnt)
+    assert cnt == 432
+    print("  Conjecture 7.9: n <= 12, m <= 4, r_i = 1..3 (m <= 2) or 1..2 (m = 3, 4), odd total power: %d cases hold" % cnt)
     cnt = 0
     for m in range(1, 4):
         for ns in itertools.product(range(1, 7 if m < 3 else 5), repeat=m):

@@ -2,7 +2,7 @@
 
 [Paper (PDF)](guo-wang-ballot.pdf) · [Source (main.tex)](main.tex) · [Verification](verify.txt) · [Second check](second.txt) · [Audit](audit.md)
 
-**Verdict: proved in the manuscript, all three conjectures.** Checked internally on 16 December 2026 by three referees, see the [audit](audit.md). No earlier proof was found. Independent expert review is pending.
+**Verdict: proved in the manuscript, all three conjectures.** Checked internally on 16 December 2026 by three referees, see the [audit](audit.md). An [earlier model-generated proof on ProbXiv](https://probxiv.com/problems/factors-of-sums-and-alternating-sums-of-products-of-q-binomial) already covers Conjecture 7.9 for both original weights. We treat that case as a rediscovery. Independent expert review is pending.
 
 ## Question
 
@@ -18,6 +18,7 @@ Write $[n]=1+q+\dots+q^{n-1}$, let ${n\brack k}$ be the Gaussian binomial coeffi
 
 **All three are true**, and they remain true with $j\,k(k+1)$ replaced by $f(k(k+1))$ for any integer polynomial $f$.
 
+* **Earlier work on 7.9.** Comment 1 on ProbXiv (17 August 2026) applies $q$-Lucas and reflects the index in a block of length $d$ for $f(X)=jX$. The same reflection preserves any integer polynomial phase in $k(k+1)$. This paper gives a common residue criterion and applies it also to the four congruences of 7.7.
 * **7.9 and 7.7.** At a primitive $d$th root of unity, indices $k$ and $k^*\equiv-1-k \pmod d$ in the same block of length $d$ are paired. A ballot factor either vanishes at both, or (for a node with residue at least $d/2$) takes opposite values at them, while both weights agree. So the terms cancel when the total power is odd. A residue analysis shows that at every root of each modulus either some term-by-term vanishing condition or this cancellation applies. Four short tables handle 7.7, split by $\lfloor 6x\rfloor$ or $\lfloor 8x\rfloor$ with $x=(n\bmod d)/d$.
 * **7.10.** At each root of the modulus, the phase $q^{jk(k+1)}$ is interpolated as a polynomial in $q^{-k}[k][k+1]$. This reduces the claim to the authors' own Theorem 1.2 at $j=0$, plus a check at the possible double roots. Theorem 1.1 follows from Theorem 1.2 through $q^{-2k}[2k+1]^2=1+2(1+q)X_k+(1-q)^2X_k^2$ with $X_k=q^{-k}[k][k+1]$.
 
@@ -40,12 +41,10 @@ python3 -I second.py > actual2.txt
 diff -u second.txt actual2.txt
 ~~~
 
-[verify.py](verify.py) checks every finite residue statement used in the proofs over a range of orders $d$ (up to 700 for the 7.7 tables). It also checks the three conjectures as polynomial divisibilities for every $j\ge0$ at once, and runs negative controls that must fail. [second.py](second.py) shares no code with it. It uses $q$-Pascal recursion, the ratio form of the ballot numbers and full long division, at fixed weights including $f(X)=-3X$, $X^2-2X$ and $j>m$.
+[verify.py](verify.py) checks every finite residue statement used in the proofs over a range of orders $d$ (up to 700 for the 7.7 tables). For 7.9 the 432 cases use $1\le n\le12$, odd total exponent, both weights and $1\le r_i\le3$ when $m=1,2$ or $1\le r_i\le2$ when $m=3,4$. It checks the three conjectures as polynomial divisibilities for every $j\ge0$ at once, and runs negative controls that must fail. [second.py](second.py) shares no code with it. It uses $q$-Pascal recursion, the ratio form of the ballot numbers and full long division, at fixed weights including $f(X)=-3X$, $X^2-2X$ and $j>m$.
 
 Build the paper with
 
 ~~~sh
 tectonic -X compile main.tex
 ~~~
-
-The files `attempts.md`, `direct.py`, `residues.py` and their logs belong to the earlier draft. `direct.py` imports code from another folder and is superseded by the two programs above.
