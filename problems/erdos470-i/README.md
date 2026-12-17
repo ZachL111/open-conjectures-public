@@ -11,6 +11,7 @@ Write $\sigma(n)$ for the sum of all positive divisors and $E(n)=\sigma(n)-2n$. 
 | Question | Proposed result | Paper and verification |
 |---|---|---|
 | How large can the excess be? | $0<E(n)/n<19902/4998799<0.004$ for every odd weird number. | [Prime pairs](packing/), improving the [one percent bound](abundancy/) |
+| What if the number is primitive? | With $L=\log(2n/E)$ and $d=\omega(n)$, one has $d\log d\le(2+o(1))L$ and $\log n\le(1+o(1))L^2/\log L$. The least prime may stay fixed. | [Excess and distinct prime factors](excess/) |
 | How large must the three largest distinct primes be? | In decreasing order, at least 101, 67 and 37. There is no restriction on the exponents. | [Three largest prime factors, version 2](largest/) and [exclusion of 31](boundary/) |
 | What if the number is squarefree? | At least eleven distinct primes, or at least seventeen if 3 is absent. | [Squarefree case](squarefree/) |
 | Can a new prime power keep changing weirdness? | For $c>0$ and prime $q\nmid c$, the answer for $cq^a$ is constant once $a\ge\lfloor(\sigma(c)-1)/(q-1)\rfloor$. | [Stabilization](carries/) · [Lean theorem](carries/lean/) |
@@ -26,6 +27,8 @@ Let $B$ be a lower bound on the prime factors of $n$. These results hold for suf
 - When $\log(n/E(n))\le1.703B^2$, one common divisor suffices. A [shared factor of the divisor sums](shared/) also gives a uniqueness theorem for the ratio $\sigma(n)/n$ near 2 and a variant with prescribed small prime powers.
 
 ## Ways to search for an example
+
+**Three new primes.** Let $m$ be odd and deficient, $d=2m-\sigma(m)$ and $h(v)$ the sum of its positive divisors strictly below $v$. For sufficiently large $m$, the inequality $d+3h(v)<v$ at an integer $1\le v\le m^{1/10000}$ suffices to make $mpqr$ primitive weird for some distinct new odd primes. In particular, a least prime factor at least $d+4$ suffices. The [three-prime theorem](ternary/) also handles unequal cutoffs and proves a converse for its certificate. The prime existence step is unconditional. Finding an odd base that works remains open.
 
 **Excess two.** Any odd solution of $\sigma(n)=2n+2$ is weird. The only odd positive divisor below 2 is 1, which may be used only once. Such a solution would have at least twelve prime factors counted with multiplicity and its third largest distinct prime would be at least 37. The [multiplicity bounds](multiplicity/) also treat deficiency two. See the [earlier distinct-prime restrictions](bridges/).
 
@@ -44,7 +47,7 @@ An odd number with exactly eight distinct prime factors satisfying either row wo
 
 ## How to check the arguments
 
-The [repository verification guide](../../VERIFICATION.md) distinguishes nine Lean projects here. The [stabilization theorem](carries/lean/) is formalized in full. The [interval](largest/lean/), [pairing](packing/lean/), [square](squares/lean/), [last prime](fifteen/lean/), [prime costs](pressure/lean/), [unrestricted last exponents](boundary/lean/), [common factors](shared/lean/) and [rounded upper bounds](third/lean/) projects cover specific steps. The unrestricted index estimate uses [grp06's arguments and code](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). The large square computation uses an AVX-512F filter with explicit rounding margins and integer checks.
+The [repository verification guide](../../VERIFICATION.md) distinguishes ten Lean projects here. The [three-prime certificate](ternary/lean/) proves the integer test, leaving the analytic prime estimates to the paper. The [stabilization theorem](carries/lean/) is formalized in full. The [interval](largest/lean/), [pairing](packing/lean/), [square](squares/lean/), [last prime](fifteen/lean/), [prime costs](pressure/lean/), [unrestricted last exponents](boundary/lean/), [common factors](shared/lean/) and [rounded upper bounds](third/lean/) projects cover specific steps. The unrestricted index estimate uses [grp06's arguments and code](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). The large square computation uses an AVX-512F filter with explicit rounding margins and integer checks.
 
 Earlier methods in this collection include the [six-prime](arithmetic/) and [seven-prime](arithmetic/seven/) searches, [divisor cutoffs](columns/), [common divisors](structure/gcd/), [new primes](structure/three/), [offsets](structure/cluster/), [least-prime bounds](rough/) and special multiples [of three starting numbers](structure/), [with ten or more primes](structure/nine/) and [with an odd exponent at 13](odd-thirteen/).
 

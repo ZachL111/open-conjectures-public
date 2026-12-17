@@ -1,0 +1,673 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three primes at a divisor gap and the odd weird number problem},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Three primes at a divisor gap}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three primes at a divisor gap\\[3pt] and the odd weird number problem\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 21:16:15 UTC (13:16:15 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $m$ be a deficient integer, $d=2m-\sigma(m)$ and $h$ the
+sum of its divisors below $v$. If $m$ is sufficiently large and
+$d+3h<v\le m^{1/10000}$, we prove that three distinct new odd
+primes can be adjoined to make a weird number whose proper divisors
+are all deficient. In particular, when the least prime factor is
+at least $d+4$, there are $\gg m^2/((d+4)^5\log^3 m)$ distinct
+such extensions. We prove a more general criterion with three
+different cutoffs and a converse for a class of gap arguments with
+three or more new primes subject to a ratio condition. The prime existence step uses Fourier
+analysis on sums of three reciprocals. Finding even one suitable
+large odd base remains open.
+\end{abstract}
+
+\section{The question and the result}
+
+A positive integer $n$ is weird if $E(n)=\sigma(n)-2n>0$ and no
+subset of its distinct proper positive divisors sums to $n$.
+Here $\sigma$ sums all positive divisors. The question in
+Erd\H{o}s Problem 470(i) \cite{ep,be} is whether any odd weird number
+exists. We call an integer deficient if $\sigma(n)<2n$. Throughout
+this paper a primitive weird number is weird with all proper divisors
+deficient. The complement of a set of proper divisors of sum $n$
+has sum $E(n)$ and conversely.
+
+\begin{theorem}\label{intro}
+Let $m$ be sufficiently large and deficient. Set $S=\sigma(m)$,
+$d=2m-S$ and $h(v)=\sum_{a\mid m,\ a<v} a$. Suppose some positive
+integer $v\le m^{1/10000}$ satisfies either inequality
+\[
+ d+3h(v)<v,\qquad
+ d(2v+1)<(v-2h(v))(v+2).
+\]
+Then some three distinct odd primes $p,q,r$ coprime to $m$ make
+$mpqr$ primitive weird. In the first case the number of distinct
+extensions is
+\[
+ \gg \left(\frac{v-d-3h(v)}{v}\right)^3
+        \frac{m^2v}{d^3\log^3 m}.
+\]
+\end{theorem}
+
+For the second inequality it suffices that $2d+2h(v)\le v$.
+In particular the test admits a smaller coefficient of $h(v)$
+when the earlier divisors are the main cost.
+
+\begin{corollary}\label{least}
+Let $P$ be the least prime factor of a sufficiently large deficient
+integer $m$. If $0<d\le P-4$, there are
+$\gg m^2/((d+4)^5\log^3 m)$ distinct primitive weird extensions
+$mpqr$ as in Theorem~\ref{intro}. If no odd weird number exists,
+then every sufficiently large odd deficient integer has
+$d\ge P-3$.
+\end{corollary}
+\begin{proof}
+A prime $m$ has $d=P-1$. Otherwise $d<P\le\sqrt m$ gives
+$S/m>3/2$ for large $m$. The Euler product for $S/m$ is at most
+$\exp(\omega(m)/(P-1))$ with $\omega(m)$ the number of distinct
+prime factors. Thus $P\ll\log m$. Take $v=d+4\le P$, so $h(v)=1$
+and $v-d-3h(v)=1$. The lower bound follows from Theorem~\ref{intro}.
+\end{proof}
+
+For example, arbitrarily large odd $m$ with $\sigma(m)=2m-2$
+and $\gcd(m,15)=1$ would suffice. We do not prove that such
+integers exist. The lower bounds here are per admissible base.
+
+\subsection*{Relation to earlier constructions}
+
+Melfi \cite{mf} treats two new primes at an almost-perfect base
+($d=1$). See also the two-prime approaches in \cite{grp,windows}.
+Amato, Hasler, Melfi and Parton \cite[Theorem 3.1]{ahmp} use
+separated ranges for sums of divisors involving a single new
+prime. We use a gap among divisors involving two new primes,
+charging the entire mass of the layers below them.
+
+Regnier \cite{rg} gives, under Cram\'er's conjecture on prime gaps,
+a two-prime construction for large odd $m$ when $d<P-1$ and
+more generally at a step $v-h(v)>d$ subject to size conditions.
+Regnier's Run 207 also gives three polynomials whose simultaneous
+primality, together with a deficiency-two condition on their base,
+would produce an odd weird number. Our result pays for three
+copies of the small divisors in the equal-cutoff case. In return
+we prove the existence of the primes unconditionally for each
+sufficiently large base meeting the stated test. The proof uses
+one more prime variable to estimate a thin region by a Fourier
+integral. It gives no general way to meet the base condition.
+
+\section{An integer certificate and a criterion with unequal cutoffs}
+
+Write $p_1,p_2,p_3$ for distinct primes coprime to $m$,
+$T=p_1p_2p_3$, $E=E(mT)$ and $L=S(1+p_1+p_2+p_3)$. Direct expansion gives
+\begin{equation}\label{expansion}
+ E=L+T\left(S\sum_i\frac1{p_i}-d\right).
+\end{equation}
+
+\begin{lemma}\label{certificate}
+For integers $1\le v_i\le m$ put $h_i=h(v_i)$. If
+\begin{equation}\label{target}
+ L+\sum_i h_i T/p_i < E < \min\{T,v_1 T/p_1,v_2 T/p_2,v_3 T/p_3\},
+\end{equation}
+then $mT$ is primitive weird.
+\end{lemma}
+\begin{proof}
+Any sum paying $E$ can use no multiple of $T$. In the layer
+$(T/p_i)a$, $a\mid m$, it can use only $a<v_i$. All other layers
+together sum to $L$. Thus even using every divisor that fits
+would give less than $E$. Also $E>0$.
+
+If a proper divisor $mT/k$ were nondeficient, its divisors scaled
+by $k$ would sum to at least $2mT$. Consequently every divisor of
+$mT$ exceeding $E$ would have to be divisible by $k$. But $T$
+and the three $mT/p_i$ all exceed $E$ and have greatest common
+divisor one.
+\end{proof}
+
+For three cutoffs as in the lemma write
+\[
+ a=\min_i v_i,\quad V=\max_i v_i,\quad
+ A=\sum_i\frac1{v_i},\quad B=\sum_{i<j}\frac1{v_i v_j},\quad
+ H=\sum_i\frac{h_i}{v_i},\quad \rho=1-H-dB/A.
+\]
+When $\rho>0$ set
+\begin{equation}\label{scales}
+ X=\frac{SA-H-\rho/2}{d},\qquad Y=aX.
+\end{equation}
+
+\begin{theorem}\label{general}
+Suppose $m$ is deficient, $\rho>0$, $Y$ sufficiently large and
+\begin{equation}\label{conditions}
+ X\rho\ge1000,\qquad V/a\le Y^{1/1000},\qquad
+ \rho\ge Y^{-1/500}.
+\end{equation}
+Then at least
+\begin{equation}\label{count}
+ \gg \frac{\rho^3 a}{S(\log Y)^3}\prod_i(Xv_i)
+\end{equation}
+distinct primitive weird numbers $mT$ arise from triples of distinct
+odd primes coprime to $m$ with $|p_i/(Xv_i)-1|\le\rho/100$.
+For all sufficiently large $m$, the hypotheses on $X,Y$ and
+\eqref{conditions} hold whenever $\rho>0$ and $V\le m^{1/10000}$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{intro}]
+For $(v,v,v)$ we have $\rho=(v-d-3h(v))/v$ and $Y\asymp m/d$.
+This gives the first case and its count. For $(1,v,v)$ we have
+$H=2h(v)/v$ and $B/A=(2v+1)/(v(v+2))$. This gives the second case.
+\end{proof}
+
+We will use the following analytic estimate. All constants in the
+lower bounds are absolute. Logs are natural.
+
+\begin{proposition}\label{triples}
+Let $Y$ be sufficiently large. Suppose that $\min_i r_i=1$,
+$\max_i r_i\le Y^{1/1000}$, $P_i=Yr_i$ and
+\[
+ Y^{-0.005}\le\delta\le 1/100,\qquad
+ Y^{-1.005}\le\lambda\le\delta/100.
+\]
+Then at least $\gg\delta^2\lambda P_1P_2P_3/(\log Y)^3$
+ordered triples of distinct primes satisfy
+\begin{equation}\label{tube}
+ |p_i/P_i-1|\le\delta,\qquad
+ \left|\sum_i Y/p_i-\sum_i 1/r_i\right|<\lambda.
+\end{equation}
+One may exclude any prescribed set of at most $100\log Y$ primes.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{general} from Proposition~\ref{triples}]
+Since $B/A\ge1/V$, we have $d<V$. From $dX\le SA\le dX+1$
+and $1\le aA\le3$ we get $S\asymp dY$. Also $X\ge1000$ gives
+$a\le Y$, whence $m\le S\ll Y^{2.001}$. We can exclude all primes
+dividing $m$. Take
+\[
+ r_i=v_i/a,\qquad \delta=\rho/100,\qquad
+ \lambda=\frac{a\rho}{1000S}.
+\]
+These satisfy the proposition. Indeed $a/d\ge a/V\ge Y^{-0.001}$
+gives $\lambda\gg Y^{-1.003}$, and $dX\le SA\le 3S/a$ gives $a/S\le 3/(dX)\le 3/1000$, hence $\lambda/\delta=a/(10S)<1/100$. By
+\eqref{expansion}, \eqref{scales} and \eqref{tube},
+\begin{equation}\label{center}
+ \left|\frac{X(E-L)}T-H-\frac{\rho}{2}\right|<\frac{\rho}{1000}.
+\end{equation}
+The scaled contribution from the three cutoffs satisfies
+$X\sum_i h_i/p_i\le H/(1-\delta)\le H+0.02\rho$, giving
+the strict lower bound in \eqref{target}.
+
+For the upper bound we have
+\[
+ \frac{XL}{T}\le\frac{SB}{X}
+ \left((1-\delta)^{-2}+\frac{(1-\delta)^{-3}}{X\sum_i v_i}\right),
+ \qquad
+ \frac{SB}{X}=\frac{dB}{A}\left(1+\frac{H+\rho/2}{dX}\right).
+\]
+Since $1/X\le\rho/1000$, $H+\rho/2\le1$, $dB/A\le1$
+and $(1-\delta)^{-2}\le1+3\delta$, we obtain
+$XL/T\le dB/A+0.04\rho$. Thus $XE/T<1-0.45\rho$ by
+\eqref{center}, whereas $Xv_i/p_i\ge(1+\delta)^{-1}$ and
+$X\ge1000$. This proves \eqref{target}. The count follows from
+Lemma~\ref{certificate} since at most six permutations give the same product.
+
+Finally, if $V\le m^{1/10000}$, the rational number $\rho>0$
+is at least $1/(3V^5)$ by clearing the denominator
+$v_1v_2v_3\sum_{i<j}v_i v_j$. We have $X\gg m/V^2$ and $Y\ge X$.
+These inequalities give all the stated size conditions.
+\end{proof}
+
+\section{A prime exponential sum}
+
+Write $e(t)=\exp(2\pi i t)$. We give the exponential sum details
+to specify the uniformity needed in the thin region.
+
+\begin{lemma}\label{prime}
+Let $P$ be large, $J$ an interval in $[P/2,2P]$ and
+$P^{0.19}\le |u|\le P^{1.01}$. Then
+\[
+ \left|\sum_{p\in J,\ p\ {\rm prime}}(\log p)e(uP/p)\right|
+ \ll P^{0.98}.
+\]
+\end{lemma}
+\begin{proof}
+We recall two elementary estimates of van der Corput's method. If
+$|f''|\asymp\alpha>0$ on an interval of length at most $N$, $N\ge1$,
+then
+\begin{equation}\label{vd}
+ \left|\sum_n e(f(n))\right|\ll N\sqrt\alpha+1/\sqrt\alpha
+\end{equation}
+over the integers there. For $\alpha\ge 1/16$ the trivial estimate
+suffices. Otherwise remove the parts where $f'$ is within
+$\sqrt\alpha$ of an integer. By monotonicity there are
+$O(1+N\alpha)$ such parts, each of length $O(1/\sqrt\alpha)$.
+On each remaining piece the consecutive differences
+$f(n+1)-f(n)$ are monotone in a single unit interval and stay
+at least $\sqrt\alpha$ from its endpoints. Summing by parts using
+\[
+ e(f(n))=\frac{e(f(n+1))-e(f(n))}
+ {e(f(n+1)-f(n))-1}
+\]
+gives $O(1/\sqrt\alpha)$ there, including endpoints. Indeed
+$1/(e(x)-1)$ has that size and total variation on the reduced
+unit interval, by the cotangent formula. This proves \eqref{vd}.
+
+Also, for $|b_n|\le1$ supported on an interval of length $O(N)$ and
+$1\le H_0\le N$ an integer,
+\begin{equation}\label{diff}
+ \frac{|\sum_n b_n|^2}{N^2}\ll
+ \frac1{H_0}+\frac1{H_0}\sum_{j=1}^{H_0-1}
+       \frac{|\sum_n b_{n+j}\overline{b_n}|}{N}.
+\end{equation}
+This follows by averaging $H_0$ translates, applying Cauchy--Schwarz
+to the outer sum over $O(N)$ integers, and expanding the square.
+
+Replace the prime weight by the von Mangoldt function $\Lambda$,
+at a cost $O(P^{1/2}\log^2 P)$ for higher prime powers. Denote
+Dirichlet convolution by $*$ and the constant function by $\mathbf1$.
+Subscripts $\le$ and $>$ truncate at $P^{1/5}$. Use Vaughan's identity
+\[
+ \Lambda=\mu_{\le}*\log-\mu_{\le}*\mathbf1*\Lambda_{\le}
+       +\Lambda_{\le}+(\mu_{>}*\mathbf1)*\Lambda_{>}.
+\]
+It follows by expanding, since $\mathbf1*\Lambda=\log$ and
+$\mu*\mathbf1$ is the convolution identity. The third term
+vanishes on $J$.
+
+In the first two sums, combine the short factors into $m\le P^{2/5}$,
+with coefficients bounded by $1+\log(2P)$, using
+$\sum_{b\mid m}\Lambda(b)=\log m$. Put $N=P/m$.
+Over every subinterval of $mn\in J$, \eqref{vd} gives
+\[
+ \sum_n e(uP/(mn))\ll\sqrt{|u|}+N/\sqrt{|u|}
+       \ll NP^{-0.095}.
+\]
+Here $N\ge P^{0.6}$. A factor $\log n$ costs $O(\log P)$
+by partial summation. Summing over $m$ proves the required bound
+for these terms.
+
+Split the last sum into dyadic pieces and interchange the variables
+if necessary, giving
+\[
+ \sum_{n\asymp N} b_n\sum_{\substack{m\asymp M\\mn\in J}}
+       a_m e(uP/(mn)),\qquad
+ MN\asymp P,\quad N\ge M\gg P^{1/5}.
+\]
+Each coefficient is bounded by $\log(2P)$ or the divisor function
+$\tau$. Thus $\sum|a_m|^2\ll M\log^3 P$ and likewise for $b_n$.
+Indeed $\tau^2$ is bounded pointwise by the fourfold divisor function,
+whose sum up to $x$ is $O(x(1+\log x)^3)$ by summing over the
+first three divisors in an ordered factorization.
+
+Apply Cauchy--Schwarz in $n$ to remove $b_n$ and expand the inner
+square. Each pair $m,m'$ leaves an interval in $n$. The total
+absolute coefficient weight of pairs with $|m-m'|\le M/\sqrt{|u|}$
+is $\ll M(1+M/\sqrt{|u|})\log^3P$, by Cauchy--Schwarz at each shift.
+For these use the trivial $O(N)$ estimate. For every other pair
+the phase is $C/n$ with
+\[
+ |C|\asymp ZN,\qquad Z=|u|\,|m-m'|/M,\qquad
+ P^{0.095}\le Z\ll P^{1.01}\ll N^{2.02}.
+\]
+When $Z\le N^{3/2}$, \eqref{vd} bounds the sum divided by $N$ by
+$O(N^{-1/4}+Z^{-1/2})=O(P^{-0.0475})$.
+Otherwise apply \eqref{diff} with $H_0=\lfloor N^{1/4}\rfloor$.
+The second derivative of $C/(n+j)-C/n$ has absolute value
+$\asymp Zj/N^3$ on the common interval. By \eqref{vd} each
+correlation divided by $N$ is
+\[
+ \ll \sqrt{ZH_0/N^3}+\sqrt{N/Z}\ll N^{-1/4}.
+\]
+Hence in this range the original sum divided by $N$ is
+$O(N^{-1/8})=O(P^{-1/16})$.
+
+The total absolute coefficient weight of all pairs is
+$O(M^2\log^3 P)$. Consequently the squared bilinear sum is
+\[
+ \ll (MN)^2(\log P)^6
+     \left(M^{-1}+|u|^{-1/2}+P^{-0.0475}\right).
+\]
+Taking square roots and summing $O(\log^2 P)$ pieces gives
+$O(P^{0.98})$, as claimed.
+\end{proof}
+
+\section{Three reciprocals of primes}
+
+\begin{proof}[Proof of Proposition~\ref{triples}]
+Reorder indices so $r_3=1$. Write $J_i=[P_i(1-\delta),P_i(1+\delta)]$
+and
+\[
+ F_i(t)=\sum_{p\in J_i,\ p\ {\rm prime}}\log p\ e(tY/p),
+ \qquad I_i(t)=\int_{J_i} e(tY/x)\,dx,\qquad
+ c=\sum_i 1/r_i .
+\]
+Choose $0\le w\le1$ smooth with compact support in $(-1,1)$ and
+$w\ge1/2$ on $[-1/2,1/2]$. Use the Fourier transform
+$\widehat w(t)=\int_{\mathbb R} w(x)e(-tx)\,dx$.
+The count with log weights and the weight
+$w((\sum_i Y/p_i-c)/\lambda)$ equals
+\begin{equation}\label{fourier}
+ \lambda\int_{\mathbb R}\widehat w(\lambda t)e(-ct)
+                   F_1(t)F_2(t)F_3(t)\,dt .
+\end{equation}
+We compare this with the integral obtained by replacing the $F_i$
+by $I_i$. In the following estimates put $\Pi=P_1P_2P_3$.
+
+\paragraph{Frequencies away from zero.}
+Set $T_0=Y^{1/5}$ and $U=Y^{1.01}$.
+For $T_0/2\le |t|\le U$, Lemma~\ref{prime} gives
+$F_3(t)\ll Y^{0.98}$. For $R\ge1$ we also have
+\begin{equation}\label{means}
+ \int_{-R}^R |F_i(t)|^2\,dt
+ \ll\delta P_i(R+P_i r_i)(\log Y)^3.
+\end{equation}
+Indeed on expanding the square each diagonal integral is $2R$.
+For distinct $p,q$ the absolute integral is
+$\ll P_i^2/(Y|p-q|)$, and the harmonic sum costs a logarithm.
+Since $P_i r_i\le Y^{1.002}$, Cauchy--Schwarz and \eqref{means}
+give
+\[
+ \int_{T_0/2\le|t|\le U}|F_1F_2F_3|\,dt
+ \ll \delta\Pi Y^{-0.01}(\log Y)^3=o(\delta^2\Pi).
+\]
+For $R\ge U$, on $R\le|t|\le2R$ use
+$|F_3|\ll Y\log Y$ instead, giving
+$\ll \delta\Pi (R/Y)(\log Y)^4$ for the integral of the product
+in absolute value. Multiplication by
+$|\widehat w(\lambda t)|\ll(\lambda R)^{-10}$
+and dyadic summation give $o(\delta^2\Pi)$ since
+$\lambda U\ge Y^{0.005}$. For the continuous sums integration
+by parts gives $I_i(t)\ll P_i r_i/|t|$ for $t\ne0$. The integral
+of $|I_1 I_2 I_3|$ over $|t|\ge T_0/2$ is therefore
+$\ll \Pi Y^{0.002}/T_0^2=o(\delta^2\Pi)$.
+
+\paragraph{Frequencies near zero.}
+Let $\psi$ be smooth, supported on $[-1,1]$, equal to one on
+$[-1/2,1/2]$ and bounded between zero and one. We may insert
+$\psi(t/T_0)$ in both integrals with error $o(\delta^2\lambda\Pi)$.
+The resulting kernel
+\[
+ K(z)=\lambda\int_{\mathbb R}\widehat w(\lambda t)
+                         \psi(t/T_0)e(tz)\,dt
+\]
+satisfies, for $D=\max(\lambda,1/T_0)$,
+\begin{equation}\label{kernel}
+ |K(z)|+D|K'(z)|\ll (\lambda/D)(1+|z|/D)^{-2}.
+\end{equation}
+To see this, substitute $t=s/D$. For $D=1/T_0$ the integrand
+apart from the exponential is smooth on a fixed compact support
+with bounded derivatives after taking out $\lambda/D$.
+For $D=\lambda$ the factor $\widehat w(s)$ is rapidly decreasing
+with all its derivatives and $DT_0\ge1$. The same bounds hold
+with an extra factor $s$, so two integrations by parts suffice.
+
+Partition each $J_i$ into intervals of length $\asymp P_i^{3/4}$.
+The prime logarithmic weight of each interval equals its length
+times $1+o(1)$ uniformly by the prime number theorem in short
+intervals, for example \cite[Corollary 1.3]{gm} with fixed
+$\varepsilon=1/20$. The conversion from prime count to log weight
+uses $\log p=\log P_i+O(1)$ throughout. Endpoints can be assigned
+to either interval at cost $O(\log P_i)$ per endpoint.
+On each product box,
+\[
+ z=z(x_1,x_2,x_3)=\sum_i Y/x_i-c
+\]
+varies by $O(Y^{-1/4})=o(D)$. Hence \eqref{kernel} and the mean
+value theorem bound the error in replacing the prime sum of $K(z)$
+on that box by its integral by $o(1)$ times the integral of
+$(\lambda/D)(1+|z|/D)^{-2}$ on the box. Indeed one may first
+freeze the kernel at any point, since the majorant varies by a
+bounded factor across the box. The total of these integrals is
+$O(\delta^2\lambda\Pi)$, by first integrating in $x_3$, where
+$|\partial z/\partial x_3|\asymp 1/Y$. This proves the desired
+comparison with error $o(\delta^2\lambda\Pi)$.
+
+\paragraph{Volume and exclusions.}
+The continuous version of \eqref{fourier} is the integral of
+$w(z/\lambda)$ over the box by Fourier inversion. Restrict
+$x_1,x_2$ to $|x_i/P_i-1|\le\delta/100$. Their combined
+contribution to $z$ after subtracting $1/r_1+1/r_2$ has magnitude
+at most $\delta/30$. As $x_3$ runs through $J_3$, the term
+$Y/x_3-1$ runs across $[-\delta/2,\delta/2]$. Thus
+$|z|\le\lambda/2$ on an interval of length $\gg\lambda Y$.
+The volume with weight is $\gg\delta^2\lambda\Pi$. Dividing by an
+upper bound on the log weights gives the claimed order of magnitude
+as a lower bound for the count before exclusions.
+
+With two variables fixed the remaining integer has
+$O(1+\lambda Y^{1.002})$ choices by the derivative bound
+$Y/x_i^2\gg Y^{-1.002}$. Thus repetitions and prescribed exclusions
+together cost
+$O((\log Y)Y^{1.001}(1+\lambda Y^{1.002}))$ triples. This is
+$o(\delta^2\lambda\Pi/(\log Y)^3)$ under the stated hypotheses.
+\end{proof}
+
+\section{A converse for a class of gap arguments}\label{converse}
+
+For a nonempty finite list $\mathcal D$ of positive real numbers let
+$G(\mathcal D)$ be the largest distance between consecutive subset
+sums, including the empty sum. We use the elementary formula
+\begin{equation}\label{largest}
+ G(\mathcal D)=\max_{t\in\mathcal D}
+       \left(t-\sum_{b\in\mathcal D,\ b<t}b\right),
+\end{equation}
+where multiplicities count. A positive difference gives a gap,
+since no digit at least $t$ can occur in a smaller sum. Conversely
+adjoin the digits in increasing order. At each step the old subset
+sums and their translate by the new digit have the same internal
+gaps. If their ranges overlap, their union has no bigger gap.
+Otherwise the gap between ranges is the new digit minus the old
+total. Ties can only reduce this difference after the first copy.
+This proves \eqref{largest}. For the full list $\mathcal D$ of
+divisors of $m$ put $G=G(\mathcal D)$.
+
+Now take $k\ge3$ distinct new primes $p_i$ coprime to $m$,
+$T=\prod_i p_i$ and $z_i=S/p_i$ in nondecreasing order.
+The layers omitting just $p_i$ have digits $(T/p_i)\mathcal D$.
+Let $L$ be the total of all layers omitting two or more primes.
+Consider a relaxation of the divisor sum problem in which these
+lower layers may pay any real amount in $[0,L]$. We even discard
+the layer $T\mathcal D$. The following result limits proofs that
+the excess cannot be reached in this relaxation.
+
+\begin{theorem}\label{obstruction}
+Suppose $m$ is deficient, $E=E(mT)>0$, and
+\begin{equation}\label{ratios}
+ Gz_{i+1}\le S z_i\qquad(1\le i<k).
+\end{equation}
+If $E$ cannot be reached in the relaxation, there are divisors
+$v_1,\ldots,v_k$ of $m$, with repetitions allowed, satisfying
+\begin{equation}\label{necessary}
+ \sum_i\frac{h(v_i)}{v_i}
+   +d\,\frac{\sum_{i<j}1/(v_i v_j)}{\sum_i 1/v_i}<1 .
+\end{equation}
+Every three of them therefore satisfy $\rho>0$. In particular
+when $d\ge2$ the relaxation always reaches $E$ if
+\begin{equation}\label{barrier}
+ G\le(k-1)(1+d/2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a nonnegative vector $x$ of positive sum set
+$R(x)=\sum_{i<j}x_i x_j/\sum_i x_i$ and extend by $R(0)=0$.
+It is homogeneous of degree one. In any one coordinate $u$ with
+the others fixed, let $C$ be their sum and $D_0$ their pairwise
+product sum. For $C>0$,
+\[
+ R(x)=C-\frac{C^2-D_0}{u+C}.
+\]
+It follows that $R$ is nondecreasing and concave in each coordinate
+separately, also when $C=0$. Deleting coordinates can only decrease
+$R$, which proves the assertion about triples once \eqref{necessary}
+is established.
+
+Direct expansion gives
+\[
+ E=L+T\left(\sum_i z_i-d\right),\qquad
+ \frac{SL}{T}\ge\sum_{i<j}z_i z_j .
+\]
+Failure in the relaxation requires $E>L$, so $\sum_i z_i>d$.
+The total available including the one-omission layers is $E+dT$.
+Thus there must be a subset-sum gap wider than $SL/T$ in the
+pooled list of $z_i\mathcal D$, after rescaling by $S/T$.
+By \eqref{largest} some digit $t$ exceeds the sum of all strictly
+smaller digits by more than $\sum_{i<j} z_i z_j$.
+
+We have $t\le m z_1$. Otherwise take the first $i$ with
+$t\le m z_i$. The preceding copy supplies $S z_{i-1}$ below $t$,
+and copy $i$ supplies at least $t-G z_i$, by applying
+\eqref{largest} to its first digit at least $t$. This contradicts
+\eqref{ratios}. Hence for every $i$ we can let $v_i$ be the least
+divisor of $m$ at least $t/z_i$. Put $x_i=1/v_i$. Then $t x_i\le z_i$,
+so
+\[
+ t\sum_i h(v_i)x_i \le \sum_i z_i h(v_i),\qquad
+ td R(x)\le dR(z)\le\sum_{i<j} z_i z_j .
+\]
+Adding and using the gap at $t$ gives \eqref{necessary}.
+
+Finally suppose $d\ge2$ and $G\le g=(k-1)(1+d/2)$.
+For $x_i=1/v_i$ we have
+\[
+ h(v_i)x_i\ \ge\ f(x_i),\qquad
+ f(x)=\max\{1-gx,(1-x)/g\}.
+\]
+The first bound follows from \eqref{largest}. For $v_i>1$
+we have $h(v_i)x_i\ge x_i$, and $x\ge(1-x)/g$ for $x\ge1/(g+1)$.
+Below that point the first bound dominates. At $v_i=1$ the
+second bound is zero.
+
+The function $\sum_i f(x_i)+d R(x)$ is separately concave on each
+box cut out of $[0,1]^k$ by the breakpoints $b=1/(g+1)$.
+Its minimum occurs at a vector with entries $0,b,1$, by minimizing
+one coordinate at a time. A zero already costs one, and two ones
+give $dR(x)\ge d/2\ge1$. All $b$ gives
+$b(k+d(k-1)/2)=1$. For exactly one $1$ and the other entries $b$,
+put $r=k-1$, $h_0=d/2$ and $s=1/b=r(1+h_0)+1$.
+The value minus one, multiplied by $s(s+r)$, is
+\[
+ (h_0^2+h_0)r^2-(h_0+2)r-1\ge1
+\]
+since $r\ge2$ and $h_0\ge1$. This rules out \eqref{necessary}.
+\end{proof}
+
+\begin{corollary}\label{exact}
+For any three primes as in Lemma~\ref{certificate}, the inequalities
+\eqref{target} require $\rho>0$ for those very cutoffs, with no
+restriction on the ratios of the primes. Thus for sufficiently
+large deficient $m$ and $V\le m^{1/10000}$, the condition $\rho>0$
+is equivalent to the existence of a prime triple passing
+\eqref{target}.
+\end{corollary}
+\begin{proof}
+Take $t=\min_i z_i v_i$ and $x_i=1/v_i$. The lower inequality
+in \eqref{target} gives $\sum_i z_i>d$. As in the preceding proof,
+\[
+ t(H+dR(x))\le\sum_i z_i h_i + \sum_{i<j}z_i z_j
+ \le\sum_i z_i h_i + SL/T < SE/T < t.
+\]
+This proves necessity. The converse in the stated size range
+follows from the proof of Theorem~\ref{general}.
+\end{proof}
+
+For $d=2$ and $G\le4$, no number of comparable new primes
+$k\ge3$ can help in this relaxation when $m$ is large. For
+$k=3$ and the three equal cutoffs at the least prime $P$, the
+strict test is exactly $P>d+3$, or $P-1>d+2$. Theorem~\ref{obstruction}
+explains this constant when the largest gap is $P-1$.
+It does not say that a payment using real amounts can be made
+with actual divisors. It also leaves open constructions with two
+primes, widely separated primes, or a different obstruction.
+
+\section{Checks and scope}
+
+The accompanying Lean theorem \texttt{ThreePrimeGap.certificate}
+proves Lemma~\ref{certificate} over the natural numbers, including
+weirdness and deficiency of every proper divisor. Its parameters
+$u,v,w$ correspond to $v_1,v_3,v_2$ in that order.
+The prime estimates and the converse are proved in the text.
+The supplementary script \texttt{check.py} checks finite instances
+of the arithmetic and gap calculations. Run \texttt{sh verify.sh}
+to compare its output with \texttt{check.txt}. No theorem depends
+on a numerical search. The three positive controls use the list
+$1,m-3,m$ in place of the divisors of the prime $m=100003$.
+The actual products in these controls are deficient.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+The Lean project proves the integer certificate. The supply of primes, the asymptotic estimate and the converse rely on the written proofs.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 21:16:15 UTC (13:16:15 PST).\\
+Original manuscript completed 17 December 2026, 21:16:12 UTC (13:16:12 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/ternary}{\texttt{problems/erdos470-i/ternary}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T. F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470}, part I.
+\bibitem{be} S. J. Benkoski and P. Erd\H{o}s,
+\href{https://old.renyi.hu/~p_erdos/1974-24.pdf}{On weird and pseudoperfect numbers},
+Math. Comp. \textbf{28} (1974), 617--623.
+\bibitem{mf} G. Melfi,
+\href{https://doi.org/10.1016/j.jnt.2014.07.024}{On the conditional
+infiniteness of primitive weird numbers}, J. Number Theory
+\textbf{147} (2015), 508--514.
+\bibitem{grp} grp06,
+\href{https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/primitive/primitive.tex}
+{Manuscript on primitive weird numbers}, GitHub, revision 186acdf.
+\bibitem{windows} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/be92404197aa9f863445487692cbc33ea81b1ed9/problems/erdos470-i/windows}
+{Prime pairs for almost-perfect bases}, preprint, 2026.
+\bibitem{ahmp} G. Amato, M. F. Hasler, G. Melfi and M. Parton,
+\href{https://arxiv.org/abs/1803.00324}{Primitive weird numbers having
+more than three distinct prime factors}, Riv. Mat. Univ. Parma
+\textbf{7} (2016), 153--163.
+\bibitem{rg} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/tree/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/constructive}
+{Research notes on Erd\H{o}s Problem 470(i)}, GitHub,
+revision 7580fed, especially \texttt{unbounded195.md},
+\texttt{packing200.md} and \texttt{run207.md}.
+\bibitem{gm} L. Guth and J. Maynard,
+\href{https://arxiv.org/abs/2405.20552v2}{New large value estimates
+for Dirichlet polynomials}, arXiv:2405.20552v2, Corollary 1.3.
+\end{thebibliography}
+\end{document}

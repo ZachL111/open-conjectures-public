@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T19:07:04Z` (`2026-12-17T11:07:04-08:00`)
+Last updated: `2026-12-17T21:16:15Z` (`2026-12-17T13:16:15-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 178 PDFs from LaTeX source, re-verify all 59 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 180 PDFs from LaTeX source, re-verify all 60 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (59 Papers)
+## 2. Lean 4.33.1 Formalizations (60 Papers)
 
-All 59 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 60 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -86,6 +86,13 @@ All 59 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Alternating sections and reconstruction](problems/deck-lifting/deck-lifting.pdf) | [problems/deck-lifting/lean](problems/deck-lifting/lean/) | Mathlib `0df444a360ea` | The subgroup elimination induction assuming the stated support and transport properties. The permutation group and reconstruction arguments are on paper. |
 | [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | [problems/erdos-moser-three-pairs/lean](problems/erdos-moser-three-pairs/lean/) | Mathlib `0df444a360ea` | The completion identity, common-divisor congruence, polynomial identity, invariance under shear and a three-minor identity. The number theoretic estimates are written proofs. |
 | [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | [problems/hadwiger-stability/lean](problems/hadwiger-stability/lean/) | Mathlib `0df444a360ea` | The scaling inequality, two growth steps, explicit costs and two scalar code-size bounds. Geometry and the sampling proof remain on paper. |
+| [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [problems/erdos470-i/ternary/lean](problems/erdos470-i/ternary/lean/) | Mathlib `0df444a360ea` | The integer certificate using Mathlib’s definitions. The analytic existence step and the converse are outside Lean. |
+
+### Checking Lean for preprint 179
+
+~~~sh
+(cd problems/erdos470-i/ternary/lean && lake update && lake exe cache get && lake env sh verify.sh)
+~~~
 
 ### Checking papers 171, 172, 173, 175, 176, 177, 178 in Lean
 
@@ -652,6 +659,15 @@ sh problems/hadwiger-stability/verify.sh
 | [177. Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/) | Checks identities, local residues, the coefficient table, determinant examples and exponent comparisons. |
 | [178. Illumination and the largest additive set](problems/hadwiger-stability/) | Tests 373,760 cases of the priority rule, code bounds and numerical thresholds. |
 
+### Preprints 179–180
+
+Run `sh verify.sh` in each listed directory with Python 3.9 or newer. These finite checks are separate from the written proofs.
+
+| Paper | Checks |
+|---|---|
+| [179. Three primes at a divisor gap](problems/erdos470-i/ternary/) | Tests the divisor gap formula, the converse, 3,664 expansions and three synthetic positive controls. The actual products in these controls are deficient. |
+| [180. The excess of a primitive weird number](problems/erdos470-i/excess/) | Tests prefix ratios and sums, repeated primes, random stopping counts, phases and a small example of consecutive sums. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -669,4 +685,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 178 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 180 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

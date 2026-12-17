@@ -1,0 +1,625 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The excess of a primitive weird number and its distinct prime factors},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Excess and distinct prime factors}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The excess of a primitive weird number\\[3pt] and its distinct prime factors\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 21:16:15 UTC (13:16:15 PST)\par}
+\end{center}
+
+\begin{abstract}
+Write $E=\sigma(n)-2n$, $L=\log(2n/E)$ and $d=\omega(n)$.
+For primitive weird numbers we prove
+$d\log d\le (2+o(1))L$ and
+$\log n\le (1+o(1))L^2/\log L$.
+In particular $E/n$ is at most
+$\exp(-(1/\sqrt{2}-o(1))\sqrt{\log n\log\log n})$.
+We first treat primitive weird numbers with many distinct primes
+compared with the logarithm of their largest prime $Q$. In this
+range the excess is at most $8d^{16/5}Q^5$.
+A Fourier argument uses four groups of primes and short lists of
+divisors of an initial product to produce consecutive sums.
+A separate estimate for the total weight of small divisors extends
+these sums up to the excess. The argument permits arbitrary
+exponents and applies to both parities. It leaves open the question
+of Benkoski and Erd\H{o}s on the existence of odd weird numbers.
+\end{abstract}
+
+\section{The question}
+
+Benkoski and Erd\H{o}s \cite[p.~617]{BE} raised a question now
+listed as the first part of Erd\H{o}s problem 470 \cite{EP}.
+\begin{quote}
+Are there any odd weird numbers?
+\end{quote}
+Write $\sigma(n)=\sum_{a\mid n}a$ and $I(n)=\sigma(n)/n$.
+Call $n$ abundant if $I(n)>2$ and deficient if $I(n)<2$.
+An abundant integer is weird if no sum of distinct proper
+positive divisors equals $n$. Equivalently, no such sum equals
+$E=\sigma(n)-2n$, by taking the complement among the proper divisors.
+A weird number is primitive if it has no weird proper divisor.
+Every proper divisor of a primitive weird number is deficient.
+Indeed, a representation of any divisor by its proper divisors
+would scale to a representation of $n$, and an integer of
+index two is represented by all its proper divisors.
+A least odd weird number, if one exists, would therefore be primitive.
+
+We use natural logarithms. Let
+\[
+       d=\omega(n), \qquad Q=\max_{p\mid n}p,\qquad
+       X=\frac{2n}{E},\qquad L=\log X,
+\]
+where $p$ always denotes a prime. Order the distinct prime factors
+increasingly. By a prefix we mean the product of the full prime
+powers on an initial segment, allowing the empty product.
+Let $m_0$ be the shortest prefix reaching $Q$, and put
+\[
+           t=\omega(n/m_0)=d-\omega(m_0).
+\]
+We use the convention $0\log 0=0$.
+
+\begin{theorem}\label{mainresult}
+As $n$ tends to infinity through primitive weird numbers,
+\[
+ t\log t\le (1+o(1))L,\qquad d\log d\le (2+o(1))L,
+\]
+and
+\[
+ \log n\le (1+o(1))L\frac{\log Q}{\log\log Q}
+        \le (1+o(1))\frac{L^2}{\log L}
+        \quad\text{when }Q\to\infty.
+\]
+The bound $\log n\le (1+o(1))L^2/\log L$ holds in general.
+In particular
+\[
+ \frac{E}{n}\le
+ \exp\bigl(-(1/\sqrt{2}-o(1))\sqrt{\log n\log\log n}\bigr).
+\]
+\end{theorem}
+
+We first prove a bound using $Q$ and the prime count beyond $m_0$.
+\begin{theorem}\label{largesupport}
+For each $\epsilon>0$, every primitive weird number with
+$d$ sufficiently large in terms of $\epsilon$ satisfies
+\[
+     t\log t\ge(1+\epsilon)\log Q
+        \quad\Longrightarrow\quad E\le 8d^{16/5}Q^5 .
+\]
+In particular this bound on $E$ holds if
+$d\log d\ge(2+\epsilon)\log Q$ and $d$ is sufficiently large.
+\end{theorem}
+
+For comparison, Regnier \cite{R} studies the denominator
+$K=n/\gcd(n,E)$ of the reduced index, proving bounds including
+$d=O(\log K)$ for primitive odd weird numbers, with further
+savings under additional hypotheses. Since $X=2K/(E/\gcd(n,E))$,
+the size of the reduced numerator of $E/n$ matters here.
+Theorems~\ref{mainresult} and~\ref{largesupport} require no
+restriction on it. Earlier bounds in \cite{OC} use the
+least prime factor, which may stay fixed here.
+
+The proof uses the initial product estimates and cyclic products
+of \cite{R}, the random order argument in \cite{G}, and the
+Fourier method of \cite{G,OC}. The changes are as follows.
+For cyclic products we permit repeated primes, and an exceptional
+large jump is handled by a separate group of primes forced by
+abundance. In the Fourier step we multiply each product of four
+primes by a sequence of divisors whose consecutive ratios are
+controlled. This makes four choices of prime sufficient even
+when $Q$ is exponentially large in $d$. We then use other
+products of four primes to cover the loss in width near the
+starting interval.
+
+\section{Initial products}
+
+In the proof $n$ is abundant with all proper divisors deficient.
+We retain the notation for prefixes from Section~1.
+For $v\ge1$ define
+\[
+         F_v(y)=\sum_{\substack{a\mid v\\a\le y}}a .
+\]
+
+If $p^a$ is the full power of $p$ in $n$, then
+\[
+ E=p(\sigma(n/p)-2n/p)+\sigma(n/p^a)
+       <\sigma(n/p^a)<2n/p^a.
+\]
+Thus $p^a<X$, so that $Q<X$, $\log n\le dL$, and $L\to\infty$
+when $n\to\infty$.
+
+For a prefix $v$ with next prime $p$ we have
+\begin{equation}\label{sat}
+ \frac{1}{2v}\le1-\frac{\sigma(v)}{2v}
+     <1-\prod_{\substack{q\mid n\\q\ge p}}(1-1/q)
+     \le\sum_{\substack{q\mid n\\q\ge p}}\frac1q .
+\end{equation}
+Here and below $q$ in a sum or product over prime factors also
+denotes a prime. The first bound uses integer deficiency.
+The middle one follows from $I(n)>2$ and the geometric series
+bound for every remaining prime power. In particular $p<2dv$.
+
+We record a refinement. For any fixed $c>0$, uniformly for
+$p\ge cd$ as $d\to\infty$,
+\begin{equation}\label{refine}
+ \frac{\sigma(v)}{2v}=1-o(1),\qquad
+ \frac{p}{\sigma(v)}
+       \le(1+o(1))\sum_{\substack{q\mid n\\q\ge p}}\frac p q .
+\end{equation}
+Indeed the reciprocal sum in \eqref{sat} is $o(1)$.
+For fixed $A>1$ the primes in $[p,Ap]$ contribute $o(1)$ by
+$\pi(t)=o(t)$, and the others contribute at most $1/(Ac)$.
+To see the elementary estimate for $\pi(t)$, exclude multiples
+of each prime up to a fixed $M$. The density left is
+$\prod_{q\le M}(1-1/q)\le1/\sum_{j\le M}1/j$ by expanding the
+finite Euler product of geometric series. Now let $M$ increase.
+
+\begin{lemma}\label{prefix}
+Suppose a prefix $m$ satisfies
+$p\le B\sigma(v)$ for every prime $p$ of $m$ and preceding prefix
+$v$, with $B\ge1$. Then
+\[
+              F_m(y)\ge y/B \qquad (1\le y\le m).
+\]
+For any prefix $m$ one can take $B=2d$.
+Consecutive divisors of $m$ have ratio at most $2d$.
+\end{lemma}
+\begin{proof}
+Induct from the prefix $1$. On appending $p^a$ to $v$, take
+the least $j\ge0$ such that $y/p^j\le v$, so $j\le a$.
+If $y/p^j\ge1$, the divisors $p^j b$ with
+$b\mid v$ and $b\le y/p^j$ give the required sum.
+Otherwise $j\ge1$ and $y>p^{j-1}v$. The preceding layer has
+sum $p^{j-1}\sigma(v)\ge p^j/B>y/B$.
+The choice $B=2d$ follows from \eqref{sat}.
+For the ratio assertion, the divisors of $vp^a$ form the union
+of the divisor lists of $v$ scaled by $1,p,\ldots,p^a$.
+Each list has the asserted ratio bound by induction. The gap
+between the end of one list and the start of the next, if
+positive, has ratio $p/v<2d$. This proves the assertion.
+\end{proof}
+
+\section{A margin in the sum of smaller divisors}
+
+\begin{proposition}\label{margin}
+Fix $\epsilon>0$. There is a $\delta>0$ depending only on
+$\epsilon$ with the following property. If $d$ is sufficiently
+large and
+\begin{equation}\label{many}
+             t\log t\ge (1+\epsilon)\log Q ,
+\end{equation}
+then
+\[
+           F_n(y)\ge(1+\delta)y
+                  \qquad (4Q^2\le y\le 2n/Q).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $0<\eta<1/100$ such that $(1-10\eta)(1+\epsilon)>1$.
+For $j=\lfloor(1-9\eta)t\rfloor$, we have $j!>4Q$
+for all sufficiently large $d$. Indeed $t$ tends to infinity
+by \eqref{many} and $Q\ge d$, and
+$\log j!=(1-9\eta+o(1))t\log t$.
+Any $j$ distinct primes have product at least $j!$, whence
+\begin{equation}\label{short}
+     \omega(m_0)\le(1-9\eta)t,\qquad d\le 2t.
+\end{equation}
+Set $B_0=(1-2\eta)t$.
+
+\subsection*{All prefix ratios at most $B_0$}
+
+First suppose $p/\sigma(v)\le B_0$ for each prime of $m_0$
+with preceding prefix $v$. Set $m=m_0$ and $U=n/m$.
+Write $k=\omega(U)=t$.
+For $4Q^2\le y<U$, order the primes of $U$ around a circle.
+Starting at each prime, multiply by one prime at a time in this
+order, using all copies of a prime before moving on. Stop just
+before the product would exceed $y$. Call the resulting divisor
+$b$. We have $1\le y/b\le Q\le m$.
+
+The $k$ divisors so obtained are distinct. The starting prime
+is the unique prime with positive exponent in $b$ whose predecessor
+around the circle has less than its full exponent in $b$.
+Indeed at least one factor was taken and at least one copy is
+missing. Any positive exponent other than the first had its
+predecessor exhausted.
+
+For $U\le y\le 2n/Q$ take instead the $k$ choices $b=U/q$
+for $q\mid U$. Then $1\le y/b\le 2m$. In both cases
+the lists $b a$ with $a\mid m$ are disjoint by coprimality.
+Lemma~\ref{prefix} with $B=B_0$ gives
+\[
+        b F_m(y/b)\ge y/B_0
+\]
+for each list, including $y/b>m$ since then
+$F_m(y/b)\ge m\ge (y/b)/2$.
+The total is at least $ty/B_0\ge(1+\eta)y$.
+
+\subsection*{A prefix ratio larger than $B_0$}
+
+Let $p$ be the first such prime in $m_0$, and let $m$ be the
+prefix immediately preceding it. Thus
+\begin{equation}\label{jump}
+          B_0\sigma(m)<p<2dm.
+\end{equation}
+By \eqref{short} and \eqref{jump} we have $p>d/3$.
+Hence \eqref{refine} gives
+$\sum_{q\mid n,\ q\ge p} p/q>(1-2\eta-o(1))t$.
+Fix $A>4/\eta$ and put $P=\min(Ap,Q)$.
+The contribution of the primes above $P$ is at most
+$d/A\le 2t/A$.
+Consequently the number $k$ of primes of $n$ in $[p,P]$
+is at least $(1-3\eta)t$.
+Let $U$ be their product, each taken once.
+
+For each earlier prime $r$ in $m$ with preceding prefix $u$,
+\begin{equation}\label{earlier}
+            r/\sigma(u)\le(1-8\eta)t .
+\end{equation}
+This holds at once for $r<d/4$. For $r\ge d/4$, use
+\eqref{refine} with $r$ in place of $p$. There are at most
+$(1-9\eta)t$ terms from primes below $p$ by \eqref{short},
+each at most one.
+The others sum to at most $dr/p\le dm/p<3$ by \eqref{jump}.
+This proves \eqref{earlier} for large $d$.
+
+We claim first that
+\begin{equation}\label{local}
+     F_{mU}(x)\ge(1+\eta)x
+               \qquad (P^2\le x\le 2mU/P).
+\end{equation}
+If $x\ge U/p$, take $b=U/q$ for the $k$ primes of $U$.
+Then $1\le x/b\le 2m$. The same disjoint lists as before,
+now with $B=(1-8\eta)t$ in Lemma~\ref{prefix},
+give at least $kx/B\ge(1+\eta)x$.
+
+Suppose $U/p^2\le x\le U/p$. For each pair of distinct primes
+$q_i,q_j$ of $U$ take $b=U/(q_i q_j)$. Then
+$1\le x/b\le A^2p$. For every $1\le z\le A^2p$,
+\[
+            F_m(z)\ge z/(2A^2d).
+\]
+For $z\le m$ this follows from Lemma~\ref{prefix}, and for
+$z>m$ use $F_m(z)\ge m>p/(2d)$ by \eqref{jump}.
+The $\binom{k}{2}$ lists thus give \eqref{local} for large $d$.
+
+Finally, for $P^2\le x\le U/p^2$ use a uniform random permutation
+of the $k$ primes of $U$ and stop multiplying just before the
+product would exceed $x$. The stopping product $b$ uses at least
+two primes. It uses at most $k-2$, since even $U/P>U/p^2$
+for large $p$. A particular product of $j$ primes can occur with
+probability at most $1/\binom{k}{j}$, the probability that those
+primes come first. There are therefore at least $\binom{k}{2}$
+possible products. Each satisfies $1\le x/b\le P$, so the same
+estimate as for pairs proves \eqref{local}.
+
+\subsection*{Scaling to the full range}
+
+Put $V=n/(mU)$. The ratio of the endpoints in \eqref{local}
+is at least $Q$. Indeed
+\[
+       \frac{2mU}{P^3}\ge\frac{2p^{k-3}}{A^3}>Q
+\]
+for large $d$, using $p>(1-2\eta)t$, $k\ge(1-3\eta)t$
+and \eqref{many}. Along a chain of divisors $v$ from $1$ to $V$
+formed by multiplying one prime at a time, successive ratios
+are at most $Q$. Hence the intervals
+$[vP^2,2vmU/P]$ cover $[P^2,2n/P]$.
+
+Since $P\le Q$, this covers $[4Q^2,2n/Q]$.
+For any $y$ in the desired range use one such $v$ and apply
+\eqref{local} at $x=y/v$. Scaling its divisors by $v$ gives
+distinct divisors of $n$, even if $V$ and $U$ share primes.
+This proves the proposition with $\delta=\eta$.
+\end{proof}
+
+\section{Consecutive sums from four prime choices}
+
+Let $\|t\|$ denote the distance from $t$ to the nearest integer.
+We continue to assume \eqref{many}.
+
+\begin{lemma}\label{interval}
+Let $1\le R\le Q$ and $4R^5\le Y\le4Q^5$.
+Suppose $m$ is a prefix with $m\ge Y$ and we have four disjoint
+groups of $h=\lfloor d^{4/5}\rfloor$ primes each, all dividing
+$n$ outside $m$ and at most $R$.
+For $d$ sufficiently large one can select a list of distinct
+divisors of $n$ with total $S\le2d^{16/5}Y$ whose subset sums
+contain an integer interval of width at least $Y$.
+Each selected divisor is a product of a divisor of $m$ and
+exactly one prime from each of the four groups.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal V$ be the $N=h^4$ products $v$ obtained by
+choosing one prime per group. For each $v$ take a sequence of
+divisors $b_0=1,b_1,\ldots,b_j$ of $m$, choosing at each step
+the least divisor at least twice the previous one, and stopping
+before exceeding $Y/v$. By the ratio bound in Lemma~\ref{prefix},
+\[
+  2\le b_{i+1}/b_i\le 4d,\qquad
+             Y/(4dv)\le b_j\le Y/v.
+\]
+For the last bound, the next divisor of size at least $2b_j$
+either does not exist, in which case $m<2b_j$, or exceeds $Y/v$
+and is at most $4db_j$.
+Use all weights $v b_i$. They are distinct by factorization.
+Each is at most $Y$ and the sum $S$ is between $NY/(4d)$
+and $2NY$ by geometric summation.
+
+For $|\alpha|\le1/2$ put
+\[
+    H(\alpha)=\sum_{w}\|\alpha w\|^2,\qquad
+    H_0=d^{11/10},
+\]
+where $w$ runs over these weights. We show that
+\begin{equation}\label{phase}
+        H(\alpha)\le H_0\quad\Longrightarrow\quad
+                |\alpha|Y<1/3.
+\end{equation}
+Call $v$ bad if $\tau=\|\alpha v\|\ge v/(3Y)$.
+For a bad $v$ take the last $b_i$ with $b_i \tau\le 1/2$.
+If this is the last term, $b_i \tau\ge1/(12d)$.
+Otherwise the next term gives $b_i \tau>1/(8d)$.
+Thus this list contributes at least $1/(144d^2)$ to $H$.
+When $H\le H_0$ the number of bad $v$ is at most
+$144d^2H_0=o(N)$.
+
+Join two good choices if they differ in just one coordinate.
+For good $v$, its nearest integer $a_v$ to $\alpha v$ satisfies
+\[
+   |a_v-\alpha v|<v/(3Y)\le 1/(12R).
+\]
+On an edge with products $up$ and $uq$, the integer
+$q a_{up}-p a_{uq}$ has absolute value below one.
+Hence $a_v/v$ is constant on each connected component.
+To find a large component, start with two independent uniform
+choices of four primes and copy the second choice onto the
+first, one coordinate at a time. Each of the five visited
+vertices is uniform, so with probability $1-o(1)$ they are all
+good. The probability that the endpoints lie in the same good
+component is the sum of the squared component sizes divided
+by $N^2$, at most the largest component size divided by $N$.
+A component therefore has more than $N/2$ vertices.
+Their products have greatest common divisor one, since no
+prime occurs in more than $N/h$ products. The common ratio
+is an integer and lies within $1/(3Y)$ of $\alpha$.
+It must be zero. This proves \eqref{phase}.
+
+Select each weight independently with probability $1/2$.
+Expanding the characteristic function and integrating over a
+period gives the probability of obtaining the integer $z$ as
+\[
+ \int_{-1/2}^{1/2}
+   \cos\bigl(2\pi\alpha(S/2-z)\bigr)
+                \prod_w\cos(\pi\alpha w)\,d\alpha .
+\]
+Take $|z-S/2|\le 3Y/4$. On $H\le H_0$ the integrand is
+nonnegative by \eqref{phase}. On $|\alpha|\le 1/(100S)$
+it exceeds $1/2$, since $S\ge Y$ for large $d$,
+$\sum_w w^2\le S^2$, and $\cos t\ge1-t^2/2$.
+This small interval lies in $H\le H_0$.
+On $H>H_0$ the absolute value is at most $\exp(-2H_0)$
+by $|\cos(\pi t)|\le\exp(-2\|t\|^2)$, an immediate consequence
+of the chord bound for sine. As $\log S=O(d\log d)$ by
+\eqref{many}, we have $\exp(-2H_0)=o(1/S)$.
+The probability is positive throughout the specified range.
+Rounding the endpoints inwards gives width at least $Y$.
+\end{proof}
+
+\section{Reaching the excess}
+
+\begin{proposition}\label{finish}
+Assume \eqref{many} and let $\eta$ be as in the proof of
+Proposition~\ref{margin}. For sufficiently large $d$, a primitive
+weird number satisfies one of the following bounds, according to
+the number $s$ of its distinct prime factors exceeding $Q^{2/5}$.
+\[
+\begin{array}{ll}
+ s\le\eta d: & E\le 8d^{16/5}Q^2,\\[2pt]
+ s>\eta d:   & E\le 8d^{16/5}Q^5 .
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+If $s\le\eta d$, take $R=Q^{2/5}$ and $Y=4Q^2$.
+As in Proposition~\ref{margin},
+$j=\lfloor(1-9\eta)t\rfloor$ satisfies $j!>4Q$.
+After adjoining the next $j$ full prime powers to $m_0$
+the product exceeds $4Q^2$. Thus the shortest prefix $m$
+reaching $Y$ leaves at least $9\eta t\ge(9/2)\eta d$ primes
+outside it. At least $3\eta d$ of these are at most $R$.
+If $s>\eta d$, take $R=Q$ and $Y=4Q^5$.
+The shortest prefix $m$ reaching $Y$ includes at most thirteen
+primes exceeding $Q^{2/5}$, since thirteen of them already have
+product exceeding $4Q^5$ for large $Q$.
+This leaves at least $\eta d-13$ primes at most $R$ outside $m$.
+
+In either case we have the four groups in Lemma~\ref{interval}
+and a further set of at least $\eta d/4$ unused primes at most
+$R$ outside $m$, each at least $\eta d/4$.
+Indeed we discard the primes below $\eta d/4$ and use only
+$4\lfloor d^{4/5}\rfloor=o(d)$ for the four groups.
+
+Suppose $E>2d^{16/5}Y$. The list from Lemma~\ref{interval}
+has total $S<E<n$ and gives an interval $[a,b]$ with
+$0\le a\le b\le S$ and $b-a\ge Y$.
+For each $Y\le y\le E$ we claim that the divisors of $n$
+up to $y$ outside this list have total at least $y$.
+If $y\ge S/\delta$, this follows from
+Proposition~\ref{margin}, since $Y\ge4Q^2$ and $E<2n/Q$.
+
+If $Y\le y<S/\delta$, let $v$ run through all products of
+four distinct primes from the further set. They satisfy
+\[
+       (\eta d/4)^4\le v\le R^4,\qquad
+       1\le y/v\le\frac{2d^{16/5}Y}{\delta(\eta d/4)^4}
+                      \le Y\le m
+\]
+for sufficiently large $d$. The lists $v a'$ with $a'\mid m$
+are disjoint from one another and from the selected list in
+Lemma~\ref{interval}. In each list the terms up to $y$ have
+sum at least $y/(2d)$ by Lemma~\ref{prefix}.
+There are more than $2d$ lists, proving the claim.
+
+Now adjoin the remaining divisors up to $E$ in increasing
+order. A weight at most $Y$ always fits within the current
+width. Before a weight $w>Y$ the earlier added weights total
+at least $w$ by taking the left limit in the claim.
+Thus at every step the interval and its translate join,
+increasing the width by the added weight. The claim at $E$
+gives a final width at least $E$. Since $a<E$ the interval
+contains $E$, and all the divisors used are proper.
+This contradiction proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{mainresult} and~\ref{largesupport}]
+Proposition~\ref{finish} proves the first assertion of
+Theorem~\ref{largesupport}.
+For the second take $d\log d\ge(2+\epsilon)\log Q$.
+Choosing $\rho>0$ sufficiently small in terms of $\epsilon$ gives
+$\lfloor(1/2-\rho)d\rfloor!>Q$ for large $d$.
+Thus $t\ge(1/2+\rho)d$ and $t\log t\ge(1+\epsilon/3)\log Q$
+for large $d$. We can use the first assertion with $\epsilon/3$.
+
+Suppose now that along an unbounded sequence of primitive weird
+numbers we have $t\log t\ge(1+\epsilon)L$ for some fixed
+$\epsilon>0$. Then $t\to\infty$ and \eqref{many} holds since
+$Q<X$. By \eqref{short}, $d\le2t$, so for any fixed positive
+integer $j$,
+\[
+       (t-j)!/d^{16/5}>X^{1+\epsilon/2}
+\]
+for sufficiently large $t$, by taking logarithms.
+
+In the first case of Proposition~\ref{finish} the $t$ primes
+outside $m_0$ include $Q$. Since $m_0\ge Q$, we have
+$n\ge Q^2(t-1)!$. This gives
+\[
+          E=2n/X>2Q^2d^{16/5}X^{\epsilon/2}
+                         >8d^{16/5}Q^2 .
+\]
+In the second case at least thirteen prime factors exceed
+$Q^{2/5}$, so $n\ge Q^5(d-13)!\ge Q^5(t-13)!$.
+Again $E=2n/X$ exceeds the corresponding bound in
+Proposition~\ref{finish}. Both cases are impossible.
+We obtain $t\log t\le(1+o(1))L$, hence
+$t\le(1+o(1))L/\log L$. Since $m_0$ is the first prefix
+reaching $Q$, the factorial bound gives
+$\omega(m_0)\le(1+o(1))L/\log L$ as $Q<X$.
+Adding gives $d\log d\le(2+o(1))L$.
+
+The last factor adjoined to form $m_0$ is below $X$, so
+$m_0<QX$ and $n<QX^{t+1}$. This proves
+$\log n\le(1+o(1))L^2/\log L$. For the refinement involving
+$Q$, let $Q\to\infty$ and fix $\epsilon>0$.
+If $t\log t\ge(1+\epsilon)\log Q$, Theorem~\ref{largesupport}
+gives $n=XE/2\le4Xd^{16/5}Q^5$ and $\log n=O(L)$.
+Otherwise $t\le(1+\epsilon+o(1))\log Q/\log\log Q$, and again
+$\log n\le(t+2)L$. Let $\epsilon$ tend to zero.
+Finally $\log n\le(1+o(1))L^2/\log L$ gives
+$\log L\ge(1/2-o(1))\log\log n$ and then
+$L\ge(1/\sqrt{2}-o(1))\sqrt{\log n\log\log n}$.
+The last assertion follows from $E/n=2\exp(-L)$.
+\end{proof}
+
+\section{Scope and verification}
+
+The restrictions apply to any least odd weird number. They
+leave the small-excess range open. In particular, if $E=2$,
+the only positive odd divisor below $E$ is $1$, so an odd
+solution of $\sigma(n)=2n+2$ would indeed be weird.
+The results give no finite search limit for this equation or
+for Erd\H{o}s problem 470(i).
+
+The proof uses no computation. The accompanying
+\texttt{check.py} performs exact small tests of the divisor
+ratios and partial sums, cyclic products with repeated primes,
+random order stopping counts, and the elementary phase test
+in Lemma~\ref{interval}, along with a direct two-coordinate
+subset-sum example. Run \texttt{python3 -IB check.py}
+and compare the output with \texttt{check.txt}. These tests
+check the stated finite instances only.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+The finite checks illustrate the proof. The asymptotic bounds rely entirely on the written argument.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 21:16:15 UTC (13:16:15 PST).\\
+Original manuscript completed 17 December 2026, 21:16:12 UTC (13:16:12 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/excess}{\texttt{problems/erdos470-i/excess}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{BE} S.~J. Benkoski and P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{On weird
+and pseudoperfect numbers}, Math. Comp. \textbf{28}
+(1974), 617--623.
+
+\bibitem{EP} T.~F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s problem 470},
+accessed 17 December 2026.
+
+\bibitem{G} grp06,
+\href{https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound/cut.md}
+{Finding a cutoff from many distinct primes},
+research notes (2026), revision \texttt{186acdf}.
+
+\bibitem{OC} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/be92404197aa9f863445487692cbc33ea81b1ed9/problems/erdos470-i/rough}
+{An exponential bound on the excess of rough weird numbers},
+preprint (2026), especially Lemmas~6 and~7,
+revision \texttt{be92404}.
+
+\bibitem{R} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/tree/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot}
+{Research notes on Erd\H{o}s 470},
+revision \texttt{7580fed} (2026), especially
+\texttt{exchange.md}, \texttt{prefixrank.md},
+\texttt{cyclicunit.md}, \texttt{detstar.md}, and
+\texttt{starfourier.md}.
+\end{thebibliography}
+\end{document}
