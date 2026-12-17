@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T16:55:56Z` (`17 December 2026, 16:55 UTC` / `08:55 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 117 public preprints (941 pages total), 23 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T17:17:15Z` (`17 December 2026, 17:17 UTC` / `09:17 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 121 public preprints (962 pages total), 26 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -20,15 +20,15 @@
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 13 papers
+- **Extremal Graph Theory and Graph Complexity:** 14 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
-- **Convex Geometry:** 7 papers
-- **Diophantine Equations:** 10 papers
-- **Extremal and Additive Number Theory:** 4 papers
+- **Convex Geometry:** 8 papers
+- **Diophantine Equations:** 11 papers
+- **Extremal and Additive Number Theory:** 5 papers
 
 ## Lean 4.33.1 Formalizations
 
-Twenty-three papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+Twenty-six papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -55,8 +55,11 @@ Twenty-three papers in this collection include kernel-checked Lean 4.33.1 formal
 | [Primes in the Bernoulli denominator for the Erdős–Moser equation](problems/erdos-moser-denominator/erdos-moser-denominator.pdf) | [`problems/erdos-moser-denominator/lean`](problems/erdos-moser-denominator/lean/) | The denominator bound and the gap up to the first admissible value above equality, directly from the power sum. The growth and spacing estimates remain written arguments. |
 | [A sharp radius of local optimality for products of nine-cycle codes](problems/c9-exchanges/c9-exchanges.pdf) | [`problems/c9-exchanges/lean`](problems/c9-exchanges/lean/) | The weighted projection inequality and injectivity on each restricted projection. The finite searches and the classification of exchanges are outside Lean. |
 | [Borsuk partitions of Hermitian matrices](problems/borsuk-projectors/borsuk-projectors.pdf) | [`problems/borsuk-projectors/lean`](problems/borsuk-projectors/lean/) | The real inequalities in the three overlap estimates. The topology, choice of phases and matrix arguments remain on paper. |
+| [Extremal union-closed families need not be compact](problems/renaud-compact/renaud-compact.pdf) | [`problems/renaud-compact/lean`](problems/renaud-compact/lean/) | Universal lower bounds on maximum frequency at sizes five and six in the respective conventions, both witnesses and the order-embedding obstruction. The asymptotic results are written proofs. |
+| [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | [`problems/erdos-moser-reciprocals/lean`](problems/erdos-moser-reciprocals/lean/) | The full bound m ≥ p² + 2p + 4 directly from the equation for positive m and k, p an odd prime and p−1 dividing k. The additional residue conditions, shift bounds and analytic estimates remain on paper. |
+| [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | [`problems/hadwiger-signed/lean`](problems/hadwiger-signed/lean/) | Three counting implications for the deletion and upper-set tests. The geometric induction, order estimates and rational certificate are outside Lean. |
 
-## Published Papers (117 Preprints)
+## Published Papers (121 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -179,6 +182,10 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 115 | [Borsuk partitions of Hermitian matrices](problems/borsuk-projectors/borsuk-projectors.pdf) | Sharp bounds of six and nine for invariant unions in size three, extending the projector case proved over the complex numbers by Kang | [Code & checks](problems/borsuk-projectors/) | 5 | `2026-12-17 16:55:56Z` | `2026-12-17 16:08:53Z` |
 | 116 | [High even exponents in odd perfect numbers coprime to fifteen](problems/odd-perfect-groups/odd-perfect-groups.pdf) | At least ten distinct prime divisors with even exponent at least four if the number is coprime to 15 | [Code & checks](problems/odd-perfect-groups/) | 4 | `2026-12-17 16:55:56Z` | `2026-12-17 16:08:53Z` |
 | 117 | [A factorization-free batch test for the Erdős–Straus equation](problems/erdos-straus-forms/erdos-straus-forms.pdf) | Two interval algorithms without factorization. The faster theoretical cost has exponent 6/5 up to logarithmic factors | [Code & checks](problems/erdos-straus-forms/) | 6 | `2026-12-17 16:55:56Z` | `2026-12-17 16:10:59Z` |
+| 118 | [Extremal union-closed families need not be compact](problems/renaud-compact/renaud-compact.pdf) | Five nonempty sets disprove Renaud’s Conjecture 2B. Adding the empty set answers Bruhn and Schaudt’s Question 39 in the negative | [Code & checks](problems/renaud-compact/) | 5 | `2026-12-17 17:17:15Z` | `2026-12-17 17:07:02Z` |
+| 119 | [Prime gaps in complementary divisors of signed Giuga numbers](problems/giuga-scales/giuga-scales.pdf) | A logarithmic saving with exponent 1/22 for each sign, improving 1/250 in paper 113. The uniform estimate still separates prime pairs | [Code & checks](problems/giuga-scales/) | 5 | `2026-12-17 17:17:15Z` | `2026-12-17 17:11:59Z` |
+| 120 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | The lower bound m ≥ p² + 2p + 4 for odd primes with p−1 dividing the exponent, plus a small prime missing from the exponent in each classical shift | [Code & checks](problems/erdos-moser-reciprocals/) | 4 | `2026-12-17 17:17:15Z` | `2026-12-17 17:17:15Z` |
+| 121 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | At most 2ᵈ⁻¹ opposite pairs in every dimension for signed polymatroids with equal singleton values. Strict saving outside parallelotopes for d ≥ 3 | [Code & checks](problems/hadwiger-signed/) | 7 | `2026-12-17 17:17:15Z` | `2026-12-17 17:14:30Z` |
 
 ## Supporting Shared Verification Directories
 

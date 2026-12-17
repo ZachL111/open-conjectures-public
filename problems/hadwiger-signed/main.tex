@@ -1,0 +1,585 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.07in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The paired bound for signed polymatroids},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The paired bound for signed polymatroids}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\linespread{0.972}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The paired bound for signed polymatroids\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:17 UTC (09:17 PST)\par}
+\end{center}
+
+\begin{abstract}
+A signed polymatroid in dimension $d$ with equal positive singleton
+values admits an illuminating family of at most $2^{d-1}$ opposite
+pairs. For $d\ge3$ one pair can be saved unless the body is a
+parallelotope. We use a deletion test based on the number of positive
+coordinates in a tight set. When deletion stops, we compare the
+probability of missing a signed greedy vector with the probability
+that a uniform order generates its unsigned vector. The comparison
+uses two order inequalities and a finite calculation in rational
+arithmetic. It resolves the finite question in our earlier reduction.
+\end{abstract}
+
+\section{The paired illumination bound}
+
+Let $V$ have $d\ge1$ elements. Let $f:2^V\to\R$ be nondecreasing
+and submodular, with $f(\varnothing)=0$ and $f(\{i\})=1$ for all
+$i$. Equal positive singleton values reduce to this by scaling.
+Consider the convex body
+\[
+ K_f=\{x\in\R^V:\ \sum_{i\in A}|x_i|\le f(A)\quad
+                   (\varnothing\ne A\subseteq V)\}.
+\]
+A direction illuminates a boundary point if a small positive step
+in that direction leads into the interior. Let $I(K)$ be the least
+number of directions illuminating the boundary, and $J(K)$ the
+least number of opposite pairs doing so. The latter is the X-ray
+number for illumination by lines.
+
+\begin{theorem}\label{main}
+For every $f$ as above, $J(K_f)\le2^{d-1}$. If $d\ge3$ and $K_f$
+is not a parallelotope, then $J(K_f)\le2^{d-1}-1$.
+In all dimensions $I(K_f)=2^d$ holds exactly for parallelotopes.
+These occur precisely when $f(A)$ counts the blocks of a partition
+of $V$ into singletons and pairs that meet $A$.
+\end{theorem}
+
+The theorem proves the Hadwiger illumination bound and the
+opposite-pair strengthening in this class. The general conjecture
+and the case of arbitrary positive singleton values remain outside
+its scope. Sun and Vritsiou~\cite[Theorem~1]{SV} prove the strict
+paired bound in dimensions three and four for all $1$-unconditional
+bodies other than parallelotopes. We use that result for those
+dimensions.
+
+Our starting points are the signed orders for matroid bodies
+in SauersML~\cite{S}, the parity adjustment of~\cite{M}, and
+the reduction of~\cite{P} to dimensions three through seventeen.
+We strengthen the deletion criterion by rounding the threshold
+before testing it. For the remaining bodies, the main change is
+to allow different probabilities of failure at different vertices,
+weighted by the sizes of their sets of generating orders. Our
+finite calculation concerns sizes of principal ideals and a small
+number of residual partial orders. It does not enumerate
+submodular functions.
+
+\section{Greedy vectors and tight sets}
+
+For a permutation of $V$, let $x_i$ be the increment of $f$ when
+$i$ is added to the preceding prefix. Submodularity gives
+$0\le x_i\le1$ and $x(A):=\sum_{i\in A}x_i\le f(A)$ by diminishing
+marginals. The sign changes of these greedy vectors generate $K_f$
+by convex hull. Indeed, to maximize a linear functional order the
+coordinates by decreasing absolute coefficient and match the signs.
+The greedy vector attains every prefix bound, hence the maximum
+by summation by parts. An illuminating direction for a generator
+works at every convex combination giving it positive weight, by
+scaling the step by that weight.
+
+Fix $x$, unsigned for now. Call $A$ tight if $x(A)=f(A)$.
+The tight sets include the prefixes and are closed under union
+and intersection, by submodularity. Let $D_i$ be the least tight
+set containing $i$. Write $j\preceq i$ when $j\in D_i$.
+This is a partial order. Transitivity follows from minimality
+and antisymmetry from the generating permutation, since $D_i$
+is contained in the prefix ending at $i$. The tight sets are
+exactly the order ideals, by taking unions of $D_i$. Thus a
+permutation generates $x$ precisely when it is a linear extension.
+Write
+\[
+ L_x=\frac{\#\{\text{linear extensions of this order}\}}{d!}.
+ \qquad\text{Then}\qquad \sum_x L_x=1,
+\]
+where the sum runs over the distinct unsigned greedy vectors.
+
+Partition $V=H\sqcup P\sqcup Z$ according as $x_i=1$, $0<x_i<1$
+or $x_i=0$. Write $h,p,r$ for the sizes. The minimal elements
+are exactly $H$, so $h\ge1$. Every element of $Z$ is maximal:
+deleting a zero from a tight set preserves tightness by monotonicity.
+Call $f$ simple when $f(\{i,j\})>1$ for distinct $i,j$. Then
+$D_i$ for $i\in Z$ contains at least two positive coordinates,
+since otherwise $f(D_i)\le1$.
+
+With signs $\sigma_i$ on the positive coordinates of $x$,
+an illuminating direction $u$ must satisfy
+\begin{equation}\label{der}
+        \sum_{i\in A\setminus Z}\sigma_i u_i
+              +\sum_{i\in A\cap Z}|u_i|<0
+\end{equation}
+for every nonempty tight $A$. These conditions suffice by taking
+a sufficiently small step, since they are the right derivatives
+of the active inequalities and the remaining ones are slack.
+
+\section{Deletion and the strict bound}\label{split}
+
+We prove the theorem by induction. In dimension one it holds for an interval. Elements with $f(\{i,j\})=1$
+can be combined. Each has zero marginal in the presence of the
+other, by submodularity, and this relation with equality of
+elements included is an equivalence relation. Indeed if $i,j$
+and $j,k$ are related, the triple has value one. Deleting $j$
+and replacing the point coordinate at $i$ by $|x_i|+|x_j|$
+gives a map under which $K_f$ is the preimage of the restriction
+body. Every signed greedy vector uses at most one of these
+coordinates. Double the directions for the restriction by
+putting their $i$ component at either $i$ or $j$, with the other
+entry zero. Use the copy for the occupied coordinate and give the
+collapsed point its sign. If both are zero either copy works.
+Taking the absolute value in the collapsed coordinate preserves
+interiority by sign symmetry. This proves the lifting claim since
+the preimage of the interior is open.
+
+For simple $f$ each of the $2d$ coordinate bounds is a facet:
+at a signed coordinate vector the chosen bound is the only
+active inequality. Thus a simple body is a parallelotope only
+if it is the cube, equivalently $f(V)=d$. In dimension two a
+simple noncube is the square cut by $\sum |x_i|\le f(V)\in(1,2)$.
+The four sign directions illuminate it. Three directions suffice
+without pairing: for $0<\epsilon<1$, take $(-1,-\epsilon)$,
+$(1,-\epsilon)$ and $(0,1)$. The first two illuminate the vertices
+on the right and left edges respectively and between them the two
+top vertices. The last illuminates both bottom vertices.
+
+For a nonsimple function, retain one representative of each class.
+If this restriction is a cube, $f$ counts the classes met, and
+$K_f$ is a product of cross-polytopes. A factor of size $m\ge3$
+uses $2m<2^m$ directions in pairs, one per vertex. Smaller factors
+are intervals or parallelograms. Direction sets multiply under
+products, and any parallelotope needs $2^d$ directions as is clear
+on a cube. If the simple restriction is a noncube in dimension at
+least three, a strict paired saving lifts by doubling. If it is a
+two-dimensional noncube and $d\ge3$, keep one extra element from
+a repeated class. The resulting three-dimensional restriction is
+not a parallelotope: its two classes have sizes two and one, and
+the constraints are $s,t\le1$ and $s+t\le f(V)\in(1,2)$ where
+$s,t$ are the sums of absolute values on the classes. There are
+already six facets from $s,t\le1$, and the last bound cuts off
+corners of that prism. Apply~\cite[Theorem~1]{SV} and lift.
+This settles the nonsimple case once the simple assertion is proved.
+
+Assume now that $f$ is simple, $d\ge5$, and $K_f$ is not a cube.
+Put
+\[
+ g(T)=f(V)-f(V\setminus T),\qquad
+ m(t)=\lfloor(t-1)/2\rfloor\quad(t\ge1).
+\]
+First suppose some nonempty $X$ satisfies $g(X)>m(|X|)$, and
+choose such an $X$ inclusion-minimal. Write $b=|X|$ and $R=V\setminus X$.
+
+\begin{lemma}\label{maj}
+For every tight $A$ meeting $X$, write $W=A\cap X$.
+More than half the elements of $W$ are positive, except possibly
+when $W=X$ and $b$ is even. In that case at least half are positive.
+\end{lemma}
+\begin{proof}
+By tightness and diminishing marginals,
+\[
+ x(W)\ge f(A)-f(A\setminus X)\ge g(X)-g(X\setminus A).
+\]
+For $W=X$ this exceeds $m(b)$. Otherwise it exceeds
+$m(b)-m(b-|W|)\ge\lfloor |W|/2\rfloor$.
+The number of positive coordinates is an integer at least $x(W)$.
+\end{proof}
+
+Use signs $s_i=\pm1$ on $X$ and directions $-s_i w_i$, initially
+with weights two. When $b$ is even, add $\prod_{i\in X}s_i$
+to the weight of one fixed coordinate in $X$. The weights are
+unchanged by reversing all signs. Match the positive coordinates
+in $X$. A strict majority gives a margin of at least two before
+the adjustment and at least one after. In the possible tie,
+a free sign at a zero sets the parity to increase the distinguished
+weight if its point coordinate is positive or decrease it if zero.
+
+Combine every such direction with every direction for the
+restriction to $R$, scaled by a common small positive number.
+The restriction of the signed point is in the restriction body.
+Illuminating it if it is on the boundary, or using any direction
+otherwise, handles all tight sets disjoint from $X$. The strict
+inequalities on $X$ persist for small scale by finiteness.
+Use one empty vector if $R=\varnothing$. This gives the desired
+strict saving whenever the restriction admits a strict paired
+saving. By induction we need only handle a cube on $R$ or a
+restriction of dimension at most two.
+
+\paragraph{Saving a pair when the restriction has no saving.}
+In these cases every nonempty tight set contained in $R$ consists
+of positive coordinates. For a cube this follows from $f(A)=|A|$
+there. In dimension two it follows from simplicity.
+Use all sign vectors on $V$ except the two constant ones, with
+the following weights for some sufficiently small $\delta>0$.
+\begin{enumerate}
+\item Use the adjusted weights just defined on $X$ and weight
+$\delta$ on $R$.
+\item When $b=2$ and all signs on $R$ are equal, use unadjusted
+weights two on $X$.
+\item If exactly one sign differs from the others, at $j$, give
+$j$ weight $\delta^2$. If $j\in X$, use unadjusted weights two
+on the rest of $X$.
+\end{enumerate}
+Apply the rules in order, later weights overriding earlier ones.
+They respect reversal. Take $0<\delta<1/(2d)$, so contributions
+from $R$ cannot erase a unit margin on $X$.
+
+If there are no zeros and the signs are mixed, simply match them.
+If there are no zeros and the signs are constant, flip one partial
+coordinate $j$, which exists since the body is not a cube. Every
+tight set containing $j$ contains another coordinate, whose
+weight exceeds $\delta^2$. If there are zeros and the positive
+signs are constant, make just one zero the exception, choosing it
+in $X$ if possible. When it is in $X$ the reduced weight preserves
+every strict majority and breaks any tie favorably. Otherwise
+there are no zeros in $X$.
+
+It remains to consider mixed signs on the positives and at least
+one zero. We match all positives. If there is a strict majority
+in every $W$, complete the signs with at least two of each kind.
+This is possible since $d\ge5$. If there is a tie and $b\ge4$,
+at least two zero signs in $X$ are free. Prescribe their parity
+to resolve the tie and still obtain at least two signs of each
+kind overall. Indeed assign all but two free signs arbitrarily.
+The $d-2$ signs already assigned include both kinds, one occurring
+at least twice. The last two signs can attain either product while
+supplying a further copy of the less frequent sign.
+
+In the tie case $b=2$, one coordinate in $X$ is zero. If the signs
+on $R$ can be made mixed, do so and choose the zero sign in $X$
+to set the required parity. Any unique exception to otherwise
+constant signs must lie in $R$, so the adjustment in $X$ survives.
+Otherwise all coordinates in $R$ are positive with the same sign.
+The positive in $X$ has the other sign. Give both coordinates
+of $X$ that sign. Now both weights in $X$ are two. Every tight
+set containing $X$ must meet $R$, since $x(X)\le1<f(X)$.
+The contribution from $R$ therefore resolves the tie.
+This proves the strict saving in every deletion case.
+
+\section{Two inequalities for random orders}
+
+For a finite partially ordered set let $D_i$ denote the principal
+ideal of $i$ and $a_i=|D_i|$. A random order is a uniform permutation,
+without any requirement to respect the partial order.
+The first bound below is the dual of the Bj\"orner--Wachs
+inequality~\cite{BW}. We give a common proof.
+
+\begin{lemma}\label{hook}
+The probability of a linear extension is at least $\prod_i a_i^{-1}$.
+If $B$ contains no minimal element, the probability that no $i\in B$
+comes first in $D_i$ is at least
+\[
+                    \prod_{i\in B}(1-1/a_i).
+\]
+\end{lemma}
+\begin{proof}
+With $n$ elements we have
+\begin{equation}\label{paths}
+    \sum_{v\notin B}\ \prod_{\substack{i\in B\\ v\prec i}}
+               \left(1+\frac1{a_i-1}\right)\ \ge n .
+\end{equation}
+The constant terms in the expansion contribute $n-|B|$.
+Keep also the terms indexed by nonempty chains
+$v\prec i_1\prec\cdots\prec i_k$ with all $i_j\in B$.
+For each final element $i_k$ their weights sum to one. Starting
+at $i_k$, repeatedly choose a uniform strict predecessor until
+leaving $B$. The process stops, and the product of the factors
+$1/(a_{i_j}-1)$ is the probability of precisely that path.
+
+Induct on $n$, the empty case being immediate. For the linear
+extension bound let $B$ be all nonminimal elements. Conditioning
+on the first element $v\notin B$ reduces by one the sizes of
+the ideals of its strict successors. The inductive bound on
+the remaining order is therefore $\prod_i a_i^{-1}$ multiplied
+by the product in~\eqref{paths}. Averaging proves the first claim.
+For the second claim, if the first element is $v\notin B$, every
+constraint at a strict successor in $B$ is already satisfied.
+For every remaining constraint the ideal size is unchanged upon
+removing $v$. The inductive bound again gains exactly the product
+in~\eqref{paths}. Averaging gives the result.
+\end{proof}
+
+\section{The case without a deletion}
+
+We now assume that $g(T)\le m(|T|)$ for every nonempty $T$.
+For the order of a greedy vector $x$, every nonempty upper set $T$
+has tight complement. Thus
+\begin{equation}\label{density}
+                       x(T)=g(T)\le m(|T|).
+\end{equation}
+In particular $d\ge2h+1$, and if $p>0$ then $d\ge2h+3$.
+Every positive coordinate has at least two strict successors,
+by applying~\eqref{density} to its principal upper set. An element
+of $H$ with a partial successor has at least four strict successors.
+Every partial coordinate has at least two zero successors: apply
+the first assertion to a maximal partial coordinate above or equal
+to it. Also $r\ge2$, by taking a maximal positive coordinate, and
+$h+p\ge2$ by simplicity.
+
+Use all pairs of opposite full sign vectors except the constant
+pair. Independently assign a random order to each pair, the same
+for both members. For signs $s$ take $u_i=-s_iw_i$, with weights
+$2^{d-1},\ldots,2,1$ in that order. It suffices that the first
+element in every nonempty tight set be positive with matching
+sign, since its weight exceeds the sum of all later weights.
+The signs on $H$ must match. Given a mismatch set $B\subseteq P$,
+the test then succeeds precisely when no $i\in Z\cup B$ comes
+first in $D_i$. Necessity uses the tight set $D_i$ and sufficiency
+uses $D_i\subseteq A$ for every tight set $A$ containing $i$.
+
+Write $q_B$ for the success probability of this order test, or
+any lower bound on it in $(0,1)$. There are $2^{h+p-1}$ signed
+versions of $x$ up to reversal. For each, orient the sign pairs
+to match on $H$ whenever possible. Before the deletion of the
+constant pair each mismatch set $B$ has $2^r$ independent trials.
+The deletion removes one trial for exactly one signed version
+per $B$, since $H\ne\varnothing$. Consequently the expected
+number of missed versions is bounded by
+\begin{equation}\label{miss}
+ F(q)=\left(\prod_{B\subseteq P}(1-q_B)\right)^{2^r}
+        \left(2^{h+p-1}+\sum_{B\subseteq P}\frac{q_B}{1-q_B}\right).
+\end{equation}
+Indeed each affected version loses one factor $1-q_B$ from its
+failure bound. Different versions need not have independent
+failures. We will show $F(q)<L_x$ for each $x$. Since
+$\sum_x L_x=1$, this suffices by integrality of the number missed.
+
+\paragraph{First estimates.}
+Take $a_i=|D_i|$ as in Lemma~\ref{hook}. We may use
+\begin{align}
+ q_B&=\prod_{i\in Z\cup B}(1-1/a_i),&
+ L_x^{-1}&\le U:=\min\left\{\frac{d!}{h!r!},\prod_i a_i\right\}.
+ \label{basic}
+\end{align}
+Indeed placing all of $H$ first and all of $Z$ last in some
+linear extension permits arbitrary permutations inside those blocks.
+Put
+\[
+ \beta=2^r\sum_B q_B=
+   \prod_{i\in Z}(2-2/a_i)\prod_{i\in P}(2-1/a_i)
+ \ \ge\ (4/3)^r(3/2)^p.
+\]
+Each version loses at most one trial. From $1-q\le e^{-q}$
+we obtain $F(q)\le2^{h+p-1}e^{1-\beta}$.
+
+For $d\ge32$ put $b_d=(4/3)^{\lfloor d/2\rfloor+1}\le\beta$.
+We have $b_d>3d$ and
+$b_d-1>\log(2^{d-1}d!)$ for $d=32,33$, by direct calculation.
+Both persist in steps of two. Indeed $b_{d+2}-b_d=b_d/3>d$
+while $\log(4(d+1)(d+2))<d$ for $d\ge32$, for instance by
+$e^d>d^4/24$. This proves $UF(q)<1$ in this range.
+
+\section{Finite verification}
+
+Here are the details of the calculation for $3\le d\le31$.
+The accompanying \texttt{verify.py} uses integers and rational
+numbers throughout. A profile consists of $h,p,r$ and the two
+nondecreasing lists $u=(a_i:i\in P)$ and $v=(a_i:i\in Z)$.
+The entries of $u$ range from $2$ to $h+p$ and its $j$th entry
+is at most $h+j$, considering the first $j$ partial elements
+in a linear extension. The entries of $v$ range from $3$ to
+$h+p+1$. For $p>0$ impose
+\[
+                \sum_j(v_j-2)\ge2p,\qquad u_p<v_{r-1}.
+\]
+Each zero has at least one predecessor in $H$ and thus at most
+$v_j-2$ in $P$. Each partial element precedes at least two zeros
+and their ideals strictly contain its ideal. This proves both tests.
+
+For a positive integer $N$ let $\ell(N)$ be its binary length.
+Discard a profile whenever
+\begin{equation}\label{screen}
+             \beta-1\ge\tfrac7{10}\big(\ell(U)+h+p-1\big).
+\end{equation}
+This proves $UF(q)<1$ since $e^{7/10}>2$. We can perform the
+test early with $U=d!/(h!r!)$ and the lower bounds for the factors
+of $\beta$ on any unspecified entries. For the remaining profiles
+use~\eqref{basic} and evaluate $UF(q)$ directly. If this is below
+one, the profile is finished. Otherwise refine the bounds as follows.
+
+\subsection{No partial coordinates}
+
+The order has two levels, $h$ minimal elements and $r$ zeros,
+each zero having $v_j-1$ predecessors among the minimal elements.
+Compute lower bounds $L$ for the extension probability and $Q$
+for the success probability by the following recursion. In the
+extension test all predecessors must be earlier, and in the
+success test at least one must be earlier. The input is the number
+$h$ and the multiset of positive predecessor counts, with $m_k$
+copies of $k$. For the empty multiset return one.
+
+The first element must be one of the $h$ minimal elements.
+For each possible first element $i$ let $b_{ik}$ count its
+incidences with the dependents of size $k$. Then
+\[
+         0\le b_{ik}\le m_k,\qquad \sum_{i=1}^h b_{ik}=k m_k .
+\]
+After placing $i$ first, keep the $m_k-b_{ik}$ unaffected counts
+of size $k$. For $L$ also keep $b_{ik}$ counts of size $k-1$,
+dropping zeros. For $Q$ the affected tests disappear. Dropped
+elements have no remaining constraints and the induced order is
+uniform. Recurse with $h-1$ minimal elements and the new counts.
+Sum the $h$ answers and divide by $h+\sum_k m_k$. Minimize over
+all integer arrays satisfying the displayed conditions, separately
+for the two recursions. This gives lower bounds by induction,
+since the actual incidence counts are among the arrays considered.
+The verifier minimizes one row at a time, retaining the remaining
+column sums. It checks $F(Q)/L<1$ with a single entry $Q$
+in~\eqref{miss}.
+
+\subsection{Partial coordinates present}
+
+Every surviving profile with $p>0$ has $p\in\{1,2\}$ and every
+entry of $u$ equal to two, as checked in the verifier. Thus each
+partial has one parent in $H$. Up to relabeling the two parents
+when $p=2$ are either equal or distinct. For each zero enumerate
+all predecessor sets of its prescribed size in $H\cup P$, requiring
+that every included partial brings its parent. Order the masks of
+equal size nondecreasingly to avoid permutations of the zeros.
+Require at least two strict successors per positive element and
+at least four per parent, as proved using~\eqref{density}.
+These conditions need not characterize the realizable orders:
+extra orders only strengthen the test.
+
+For each remaining order count its linear extensions by summing
+recursively over the possible minimal first elements, deleting the
+chosen one. For each $B\subseteq P$ compute $q_B$ exactly, starting
+with bad elements $Z\cup B$. The first element must be good.
+Remove it and all bad elements having it as a predecessor. Indeed
+the latter are already covered and cannot be the first in their
+own ideal, hence cannot be needed as a first witness in a larger
+ideal. Recurse on the induced order, summing over good first
+elements and dividing by the number of remaining elements before
+the choice. With no bad elements the probability is one.
+
+\subsection{Check totals}
+
+The table counts the profiles reaching~\eqref{miss} after
+screening, the profiles requiring each refinement, and the
+orders tested individually in the last refinement. The right
+column bounds $F/L$ for the refinements only, where $L$ is either
+the lower bound or the exact value of $L_x$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & Direct & Two levels & Partial & Orders & Upper bound \\
+\midrule
+$3$--$4$ &0&0&0&0&---\\
+$5$--$6$ &9&1&0&0&0.448\\
+$7$ &38&3&4&3&0.852\\
+$8$ &13&2&1&0&0.097\\
+$9$ &50&7&5&35&0.989\\
+$10$ &13&3&1&13&0.091\\
+$11$ &41&10&3&197&0.596\\
+$12$ &11&3&0&0&0.017\\
+$13$ &27&7&1&88&0.176\\
+$14$--$17$ &23&7&0&0&0.020\\
+$18$--$31$ &1&0&0&0&---\\
+\midrule
+Total &226&43&15&336&0.989\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the two-level profile in dimension nine with $h=4$
+and five counts of size two gives $Q=8/45$. The verifier treats
+the deletion of the constant pair even here, where the margin
+is small.
+
+The comparison $F(q)<L_x$ now holds in every case. The expected
+number of missed signed pairs is less than one, so some choice
+of orders illuminates every generator with one opposite pair saved.
+Together with Section~\ref{split} this proves Theorem~\ref{main}.
+\hfill$\square$
+
+\footnotesize
+The Lean file \texttt{Deletion.lean} checks the three numerical
+implications used in the deletion and upper-set tests. The geometry,
+probability bounds and rational computation remain outside Lean.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:17 UTC (09:17 PST).
+Original manuscript completed 17 December 2026, 17:14 UTC (09:14 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-signed}{\texttt{problems/hadwiger-signed}}.
+
+\begin{thebibliography}{9}
+\bibitem{BW}A. Bj\"orner and M. L. Wachs,
+\href{https://doi.org/10.1016/0097-3165(89)90028-9}
+{\emph{$q$-Hook length formulas for forests}},
+J. Combin. Theory Ser. A \textbf{52} (1989), 165--187.
+\bibitem{M}Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-matroids}
+{\emph{Illumination of symmetrized matroid bodies}},
+preprint, December 2026.
+\bibitem{P}Z.~J.~Lewis,
+\emph{Illumination of signed polymatroids},
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-polymatroids}{preprint 112}, December 2026.
+\bibitem{S}SauersML, \emph{Covering bound for symmetrized matroid
+bodies}, \href{https://github.com/SauersML/group-approximation/blob/dc7238667661d3ec738636a346e147265ab33d1c/research/op-hadwiger-matroid-bodies-proof.md}
+{GitHub research note}, December 2026.
+\bibitem{SV}W. R. Sun and B.-H. Vritsiou,
+\emph{Illuminating $1$-unconditional convex bodies in $\R^3$ and $\R^4$,
+and certain cases in higher dimensions},
+\href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\end{thebibliography}
+\end{document}

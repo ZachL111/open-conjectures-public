@@ -1,0 +1,235 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Reciprocal squares and primes missing from the Erdős–Moser exponent},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Reciprocal squares}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Reciprocal squares and primes missing\\[.15em] from the Erdős--Moser exponent\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:17 UTC (09:17 PST)\par}
+\end{center}
+
+\begin{abstract}
+Suppose $1^k+\cdots+(m-1)^k=m^k$ with $k\ge2$. We show that
+$m\ge p^2+2p+4$ for every odd prime $p$ with $p-1\mid k$.
+For each of the four classical Moser shifts $n$, after dividing $m+1$ by two, some prime $q\mid n$ satisfies $q\nmid k$ and $q\le10 n^{1/3}$. The proof combines local congruences modulo prime squares into a single integrality condition on a sum of reciprocal squares. Using the exponent-two theorem of Liu, Jiang and Zhang for $\log 2$, each shift must have a second such missing prime, without the cube-root bound, for sufficiently large solutions. These restrictions leave the Erdős--Moser conjecture open.
+\end{abstract}
+
+\section{Results}
+For positive integers $m,k$, assume
+\begin{equation}\label{eq}
+ S_k(m):=\sum_{0\le j<m}j^k=m^k,\qquad k\ge2.
+\end{equation}
+Let $\D$ be the set of odd primes $p$ with $p-1\mid k$. The exponent is even, so by von Staudt--Clausen $\D$ consists of the odd primes dividing the denominator of the Bernoulli number $B_k$.
+
+\begin{theorem}\label{bound}
+Every $p\in\D$ satisfies $m\ge p^2+2p+4$. In fact, if $p>3$ and $m<3p^2-p+1$, then $p\equiv1\pmod3$ and
+\[
+ m=p^2+d(p+1)+2,\qquad
+ d\equiv2\pmod3\ \text{or}\ d\equiv4\pmod9,\qquad 2\le d\le p-3.
+\]
+\end{theorem}
+The previous denominator-prime argument \cite{Prev} left open the endpoint $m=p^2-p+1$. At that endpoint $m-1=p(p-1)$, so all the primes in the cofactor $p-1$ divide $k$. It is this extra restriction that excludes equality.
+
+\begin{theorem}\label{miss}
+For each
+\[
+ n\in\{m-1,(m+1)/2,2m-1,2m+1\}
+\]
+there is an odd prime $q\mid n$ with $q\nmid k$ and $q\le10n^{1/3}$.
+For every $\varepsilon>0$ the product of \emph{all} primes dividing $n$ but not $k$ is $\gg_\varepsilon n^{1/2-\varepsilon}$. Consequently for sufficiently large solutions at least two primes are missing from $k$ in each shift.
+\end{theorem}
+
+The product estimate alone follows by rational approximation. The cube-root bound and Theorem~\ref{bound} are elementary given Moser's results. The four missing primes furnished by the first assertion are distinct. Indeed only $2,3$ can divide two different shifts, and $6\mid k$ by \cite{MTU}. The same observation applies to the eight primes for large solutions.
+
+\section{Local congruences}
+Moser's theorem, in the form of \cite[Section 2]{Moree}, gives evenness of $k$, $m\equiv3\bmod8$ and $m>10^{10^6}$. Its congruences imply that the four numbers in Theorem~\ref{miss} are squarefree and that their odd prime divisors lie in $\D$. We associate to each shift a constant $c$.
+\[
+\begin{array}{c|cccc}
+n&m-1&(m+1)/2&2m-1&2m+1\\
+\hline
+c&1&1&2&4
+\end{array}
+\]
+For any odd $q\mid n$, write $x=n/q$. Then
+\begin{equation}\label{local}
+ x\equiv-c\pmod q,\qquad
+ q\mid k\ \Longrightarrow\ x\equiv-c(1+q)\pmod {q^2}.
+\end{equation}
+In fact for any $q\in\D$ one has $q\nmid m$ \cite{MTU}. Writing $m=aq+r$ with $1\le r<q$, count the units on both sides of \eqref{eq} to get
+\begin{equation}\label{unit}
+ B=(q-1)a+r-2\equiv0\pmod q.
+\end{equation}
+If $q\mid k$, Euler's theorem gives the same statement modulo $q^2$, since $q(q-1)\mid k$ and $k\ge2$. In the four columns, respectively, $B$ is $(q-1)x-c$ multiplied by $1,2,1/2,1/2$. This proves \eqref{local}. For the first shift the second congruence is also the specialization at $q\mid k$ of Sondow and MacMillan's supercongruence criterion \cite[Theorem 2]{SM}.
+
+\section{An integrality condition}
+\begin{lemma}\label{sq}
+Write $n=UV$ with $U\mid k$, and suppose that $A,b$ are nonnegative integers satisfying
+\begin{equation}\label{identity}
+ bV=AU+c.
+\end{equation}
+Then
+\begin{equation}\label{square}
+ c\sum_{q\mid U}\frac1{q^2}+
+ \frac{2b(c+Ab)}{U}-\frac{c b^2}{U^2}\in\Z,
+\end{equation}
+where the sum runs over primes.
+\end{lemma}
+\begin{proof}
+Take an odd prime $q\mid U$ and put $y=U/q$. By \eqref{local}, $Vy\equiv-c(1+q)\bmod q^2$. Multiplying by $b$ gives
+\[
+ cy+Aqy^2\equiv-bc(1+q)\pmod {q^2}.
+\]
+In particular $y\equiv-b\bmod q$. Substituting this in the quadratic term yields
+\[
+ cy\equiv-bc-b(c+Ab)q\pmod {q^2}.
+\]
+Multiply by $y-b$ and use $U=qy\equiv-bq\bmod q^2$ to obtain
+\begin{equation}\label{one}
+ cy^2+2b(c+Ab)U\equiv cb^2\pmod {q^2}.
+\end{equation}
+If $2\mid U$, then $c=1$, $U/2$ and $V$ are odd by squarefreeness, and $b$ is odd by \eqref{identity}. This proves \eqref{one} modulo $4$ as well.
+For each $q\mid U$, the other terms $(U/r)^2$, $r\mid U$ prime and $r\ne q$, vanish modulo $q^2$. Thus $U^2$ divides
+\[
+ c\sum_{q\mid U}(U/q)^2+2b(c+Ab)U-cb^2.
+\]
+Division proves \eqref{square}.
+\end{proof}
+
+The sum in \eqref{square} admits a uniform bound
+\begin{equation}\label{cap}
+ c\sum_{q\mid U}q^{-2}<17/18.
+\end{equation}
+For $c=1$, summing $(j-1/2)^{-1}-(j+1/2)^{-1}$ over all integers $j\ge2$ gives the stronger bound $2/3$. For $c=2,4$ only odd primes occur. Over all odd integers $j\ge3$, the sum of $1/(j^2-1)$ telescopes to $1/4$. Replacing just the first term by $1/9$ reduces this to $17/72$, and the remaining strict inequalities prove \eqref{cap}.
+
+\begin{proof}[Proof of Theorem~\ref{bound}]
+The unit count \eqref{unit} at $p$ yields, with $d=r-2$,
+\[
+ m=Cp^2+d(p+1)+2,\qquad -1\le d\le p-3.
+\]
+Since $d(p+1)+2<p^2$ and $m$ is odd, $C$ is positive and odd. If $C\ge3$ the conclusion follows. The case $p=3$ follows from Moser's lower bound, so take $C=1$ and $p>3$.
+
+Suppose $d=-1$. Then $n=m-1=p(p-1)$, and Lemma~\ref{sq} applies with $U=p-1$, $V=p$, $c=A=b=1$. In the notation of the lemma, $y\equiv-1-2q\bmod q^2$ at the odd factors. Thus
+\[
+ \sum_{q\mid U}q^{-2}+4/U-1/U^2\in\Z.
+\]
+But $U\ge12$ by the size of $m$ and the reciprocal-square sum is less than $2/3$. The left side lies strictly between zero and one, a contradiction.
+
+Finally $3\nmid m$ forces $p\equiv1\bmod3$ and $3\nmid d$. If $d\equiv1\bmod3$, then $m\equiv2\bmod3$, so \eqref{unit} forces $m\equiv2\bmod9$. On writing $p=1+3t$ we have $m\equiv3+2d\bmod9$, whence $d\equiv4\bmod9$. In particular $d\ge2$.
+\end{proof}
+
+\section{Missing divisors of the exponent}
+\begin{proof}[Proof of Theorem~\ref{miss}]
+Put $U=\gcd(n,k)$, $V=n/U$. If $V=1$, take $A=0$ and $b=c$ in Lemma~\ref{sq}. The last two terms of \eqref{square} sum to a positive number at most $32/n<1/18$, contradicting \eqref{cap}.
+
+Suppose that every prime dividing $V$ exceeds $10n^{1/3}$. There can be at most two. If $V=pr$ with $p,r$ distinct primes, \eqref{local} implies that $U(p+r)+c$ is divisible by $pr$. This is impossible since
+\[
+ 0<\frac{U(p+r)+c}{pr}=\frac{U}{p}+\frac{U}{r}+\frac c{pr}<1,
+ \qquad U<n^{1/3}/100.
+\]
+If $V=p$ is prime, $b=(U+c)/p$ is a positive integer by \eqref{local}. Hence $U\ge p-c>c$ and $b\le2U/p$. Use $A=1$ in Lemma~\ref{sq}. The correction to the sum in \eqref{square} is positive and bounded above by
+\[
+ \frac{2b(c+b)}{U}\le \frac{4c}{p}+\frac{8n}{p^3}<\frac1{18},
+\]
+using $n>10^6$. Again \eqref{cap} contradicts integrality.
+
+For the last assertion write $n=\alpha m+\beta$, with $\alpha\in\{1/2,1,2\}$. By \cite[Theorem 1]{GMZ}, $k=m\log2+O(1)$. Since $U\mid k$,
+\[
+ \left|\log2-\alpha\frac{k/U}{V}\right|\ll n^{-1}.
+\]
+The rational number on the left has denominator at most $2V$. Liu, Jiang and Zhang \cite[Theorem 1]{LJZ} give $|\log 2-a/b|\gg_\delta b^{-2-\delta}$ for every $\delta>0$. Consequently $V\gg_\delta n^{1/(2+\delta)}$, as required. Choosing $\delta<1$ precludes $V$ prime for all sufficiently large solutions by the first assertion.
+\end{proof}
+
+\paragraph{Further consequences of the recent approximation theorem.}
+The same substitution in the denominator-prime estimates of \cite{Prev} gives, for every $\varepsilon>0$,
+\[
+ p\in\D,\ p\mid k\ \Longrightarrow\ p\ll_\varepsilon m^{2/5+\varepsilon},
+ \qquad p,q\in\D,\ P\le p<q\le2P\
+ \Longrightarrow\ q-p\gg_\varepsilon P^{5/2-\varepsilon}/m .
+\]
+Indeed the two approximation arguments there use an error $O(1/p)$ or $O(1/P)$, so the lower exponent $5/18$ for the approximating denominator can be replaced by $1/(2+\delta)$. Neither improvement appears to give a contradiction for a general factorization of the four shifts.
+
+\paragraph{Verification and scope.}
+Lean checks the numerical conclusion of Theorem~\ref{bound}
+directly from the power-sum equation. For positive $m,k$, an odd
+prime $p$ and $p-1\mid k$, \texttt{Reciprocal.sharp} derives
+$m\ge p^2+2p+4$. The proof combines the earlier denominator file
+with the squarefree factorization, the reciprocal-square obstruction,
+the small cases and a digit condition at three. The general identity,
+the extra residue classification in Theorem~\ref{bound} and the
+missing-prime results are outside Lean. A supplemental program checks local polynomial identities and small residue cases. No explicit threshold is claimed in the asymptotic assertion.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:17 UTC (09:17 PST).
+Original manuscript completed 17 December 2026, 17:17 UTC (09:17 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-reciprocals}{\texttt{problems/erdos-moser-reciprocals}}.
+
+\begin{thebibliography}{9}
+\bibitem{GMZ} Y. Gallot, P. Moree and W. Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\bibitem{Prev} Z.~J.~Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-denominator}{Primes in the Bernoulli denominator for the Erdős--Moser equation}. Preprint, 17 December 2026.
+\bibitem{LJZ} J. Liu, K. Jiang and P. Zhang.
+\href{https://arxiv.org/abs/2610.10192v3}{Irrationality exponents of logarithms of positive rational numbers}.
+arXiv:2610.10192v3 (2026).
+\bibitem{Moree} P. Moree.
+\href{https://arxiv.org/abs/1011.2940}{Moser's mathemagical work on the equation $1^k+2^k+\cdots+(m-1)^k=m^k$}. arXiv:1011.2940.
+\bibitem{MTU} P. Moree, H. J. J. te Riele and J. Urbanowicz.
+\href{https://ir.cwi.nl/pub/1498/1498D.pdf}{Divisibility properties of integers $x,k$ satisfying $1^k+\cdots+(x-1)^k=x^k$}.
+\emph{Math. Comp.} 63 (1994), 799--815.
+\bibitem{SM} J. Sondow and K. MacMillan.
+\href{https://arxiv.org/abs/1011.2154}{Reducing the Erdős--Moser equation modulo $k$ and $k^2$}.
+\emph{Integers} 11 (2011), A34.
+\end{thebibliography}
+\end{document}
