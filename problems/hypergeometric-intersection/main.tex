@@ -1,0 +1,399 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Gaussian intersections for two-by-two tables},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Gaussian intersections for two-by-two tables}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Gaussian intersections for two-by-two tables\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 10:56 UTC (02:56 PST)\par}
+\end{center}
+
+\begin{abstract}
+For a hypergeometric variable we place the normal distribution function
+at the signed root of twice the table log-likelihood ratio strictly
+inside each jump of the exact distribution function. This gives a
+candidate solution of Harremo\"es's Conjecture~3. For the strict lower
+tail below the mean, we compare the decrements of the discrete and
+Gaussian probabilities when one more unit of the population is marked.
+The inclusive bound uses a Gaussian intersection theorem for sums of
+independent Bernoulli variables and a comparison of two rate functions.
+\end{abstract}
+
+\section{The two sides of a jump}
+Consider a sample of size $n$ drawn uniformly without replacement from
+$N$ items, of which $r$ are marked. Let $X$ be the number of marked items
+drawn, where $0<n,r<N$. Write $q=N-n$, $s=N-r$ and $\mu=nr/N$.
+For an integer $\max(0,n+r-N)\le a\le\min(n,r)$ write the observed
+table, with its margins, as
+\[
+\begin{array}{cc|c}
+ a&b&n\\
+ c&d&q\\ \hline
+ r&s&N
+\end{array}
+\qquad
+\Prob(X=a)=\frac{\binom ra\binom sb}{\binom Nn}.
+\]
+Use $f(x)=x\log x$ with $f(0)=0$ and natural logarithms. Put
+\[
+ D=\sum_{v\in\text{cells}} f(v)+f(N)-\sum_{v\in\text{margins}}f(v),
+ \qquad G(a)=\sg(a-\mu)\sqrt{2D},
+\]
+where the four margins are $n,q,r,s$, with multiplicity. Thus $D$ is
+$N$ times the empirical mutual information. Write $\Phi,\phi$ for the
+standard normal distribution function and density.
+
+\begin{theorem}[Harremo\"es's intersection conjecture]\label{main}
+For every feasible count $a$,
+\[
+             \Prob(X<a)<\Phi(G(a))<\Prob(X\le a).
+\]
+\end{theorem}
+
+This is \cite[Definition 2 and Conjecture 3]{H}, whose Theorems 17 and 18
+treat zero and an integral mean. For adjacent feasible counts it gives
+\[
+ \Phi(G(a))<\Prob(X\le a)<\Phi(G(a+1)).
+\]
+Thus two normal evaluations bracket an exact one-sided Fisher probability.
+The width of this bracket need not be small relative to a tail probability.
+
+Exchanging the columns replaces $X$ by $n-X$ and changes the sign of $G$.
+It suffices to prove both inequalities when $ad\le bc$, equivalently
+$a\le\mu$. The direction of the comparison matters. For example, for
+$N=4$, $n=r=2$ and $a=0$ the ordinary large-deviation rate of $X$ is
+$\log 6$, whereas $D=4\log 2$. A bound at the ordinary rate alone
+does not give both inequalities at the table statistic.
+
+\section{Moving one mark}
+We first prove the strict lower bound
+\begin{equation}\label{hard}
+              \Prob(X<a)<\Phi(-\sqrt{2D})\qquad(ad\le bc).
+\end{equation}
+Transposing the table swaps $b,c$. Transposing and rotating by
+$180^\circ$ swaps $a,d$. These operations preserve $D$ and the law
+of $X-a$. Indeed, the probability of any table at fixed margins is
+the product of the four margin factorials divided by $N!$ and the
+four cell factorials, and these symmetries preserve the signs of
+the four changes $(+j,-j,-j,+j)$. We may therefore arrange
+\[
+                       a\le d,\qquad c\le b.
+\]
+Induct on $a+d$. If either diagonal entry is zero then the probability
+on the left of \eqref{hard} is zero. Otherwise all four cells are positive.
+
+Mark one previously unmarked population item, changing the observed table
+to $(a,b,c+1,d-1)$. For $t=0,1$ write $F_t$ for the strict lower tail
+at $a$ with $r+t$ marked items. Under the coupling which marks a uniformly
+chosen unmarked item, the only crossing comes from a sample with $a-1$
+marks that contains the newly marked item. Hence
+\begin{equation}\label{step}
+ F_0-F_1=\Prob(X=a-1)\frac{b+1}{s}
+       =\Prob(X=a)\frac{ad}{(c+1)s}.
+\end{equation}
+We will show that the Gaussian comparison probability decreases
+strictly more than \eqref{step}. The new table still satisfies
+$a(d-1)\le b(c+1)$ and its diagonal sum has dropped by one. The
+induction hypothesis then proves \eqref{hard}, with a fresh choice
+of orientation permitted at every step.
+
+\subsection*{Continuous interpolation}
+Let $D(t)$ be the table expression at $(a,b,c+t,d-t)$, so the column
+margins now vary. Set $t_0=aq/n-c\le0$. On $[t_0,1)$ put
+\[
+ z(t)=\sqrt{2D(t)},\qquad
+ L(t)=D'(t)=\log\frac{(c+t)(s-t)}{(r+t)(d-t)},\qquad
+ K^2=\frac{anq}{bN},\quad K>0 .
+\]
+At independence $D(t_0)=L(t_0)=0$, and
+\[
+ D''(t)=\frac{a}{(c+t)(r+t)}+\frac{b}{(d-t)(s-t)}.
+\]
+Consequently $(c+t)^2D''(t)$ increases from $K^2$. The derivative of
+$(c+t)^2L(t)^2-2K^2D(t)$ is
+$2L(t)((c+t)L(t)+(c+t)^2D''(t)-K^2)\ge0$. We obtain
+\begin{equation}\label{diff}
+                     z'(t)\ge\frac{K}{c+t}.
+\end{equation}
+At $t_0$ take the right derivative. If $d=1$ all integrals at the
+other endpoint are read as limits by continuity of $D$.
+
+\subsection*{The discrete decrement}
+Use Robbins's bounds \cite{R}
+\[
+ \log j!=(j+\tfrac12)\log j-j+\tfrac12\log(2\pi)+R(j),
+ \qquad \frac1{12j+1}<R(j)<\frac1{12j}\quad(j\ge1).
+\]
+Write $E$ for the sum of the four cell remainders plus $R(N)$ minus the
+sum of the four margin remainders, at $t=0$. We have
+\[
+ \Prob(X=a)=\phi(z(0))\sqrt{\frac{nqrs}{Nabcd}}\,e^{-E},
+ \qquad E\ge\frac2{12d+1}-\frac2{12(c+d)}.
+\]
+Indeed $R(b)>R(s)$ and $R(c)>R(r)$. Pair $a$ with $n$ and $d$ with $q$.
+Both differences are at least $1/(12d+1)-1/(12(c+d))$, since $b\ge c$,
+$a\le d$ and $1/(12x+1)-1/(12(x+c))$ decreases in $x>0$.
+Inserting the mass into \eqref{step} gives
+\begin{equation}\label{disc}
+ F_0-F_1=\frac{\phi(z(0))K}{c+1}\exp(-L(0)/2-E).
+\end{equation}
+
+\subsection*{The Gaussian decrement}
+Let $g(t)=\log((c+1)/(c+t))$ and $H(t)=D(t)-D(0)-tL(0)$.
+By \eqref{diff} and \eqref{disc} the ratio of the two decrements satisfies
+\[
+ \frac{\Phi(-z(0))-\Phi(-z(1))}{F_0-F_1}
+ \ \ge\ e^E\int_0^1 e^{(1/2-t)L(0)} e^{g(t)-H(t)}\,dt .
+\]
+Both integrand factors are nonincreasing, so their integral is at least
+the product of their integrals by the integral form of Chebyshev's
+inequality. Apply Jensen to the second. The logarithm of the ratio
+is therefore at least $E+S+J-T$, where
+\begin{align*}
+ S &=\log\frac{\sinh(L(0)/2)}{L(0)/2},\quad S=0\text{ if }L(0)=0,\\
+ J &=\int_0^1g(t)\,dt=\int_0^1\frac{t}{c+t}\,dt\ \ge\ \frac1{2c+4/3},\\
+ T &=\int_0^1 H(t)\,dt=\int_0^1\frac{(1-t)^2}2D''(t)\,dt .
+\end{align*}
+For $J$ integrate by parts and apply Jensen under density $2t$.
+For $T$ the first term of $D''$ is at most $d/(c(c+d))$, since $a\le d$.
+The second term is at most
+$1/(d-t)\le1/d+t/(d^2(1-t))$. Thus
+\[
+ T\le\frac{d}{6c(c+d)}+\frac1{6d}+\frac1{12d^2},\qquad
+ T-E\le\frac1{6c}+\frac{7}{72d^2}.
+\]
+The last step uses $1/(6d)-2/(12d+1)=1/(6d(12d+1))$.
+
+If $c\le d$, then $J-1/(6c)\ge2/(15c)>7/(72d^2)$, as required.
+If $c>d$, then $c\ge2$, so $J-1/(6c)\ge5/(24c)$. Write $u=\log(c/d)$.
+Since $s\ge r$, we have $L(0)\ge u$ and
+\[
+ S\ge\log(1+u^2/24)\ge\frac{u^2}{24+u^2}.
+\]
+After multiplication by $d^2$, it suffices to check that
+\[
+             \frac{u^2}{24+u^2}+\frac5{24}e^{-u}>\frac7{72}.
+\]
+For $u\ge2$ the first term is at least $1/7$. For $0\le u\le2$ use
+the tangent to $e^{-u}$ at 1 and $e<11/4$. The left side is at least
+$u^2/28+5(2-u)/66$, whose minimum is $10/66-7(5/66)^2>7/72$.
+This establishes strict domination of the discrete decrement and
+finishes the induction.
+
+\section{An intersection inequality for Bernoulli sums}
+For a finite sum $Y$ of independent Bernoulli variables define
+\[
+ I_Y(h)=\sup_{\theta\in\mathbb R}
+       \bigl(\theta h-\log\E e^{\theta Y}\bigr),\qquad
+ G_Y(h)=\sg(h-\E Y)\sqrt{2I_Y(h)}.
+\]
+The following lemma generalizes the binomial inequalities of Zubkov and
+Serov \cite{ZS} in the direction discussed by Harremo\"es \cite[Section VII]{H}.
+We also use this argument in the companion paper
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/buckley-westen}{\emph{Strict Condorcet winners and the number of candidates}}.
+We include it here for completeness.
+
+\begin{lemma}\label{pb}
+At each integer $h$ in the support,
+$\Prob(Y<h)<\Phi(G_Y(h))<\Prob(Y\le h)$.
+\end{lemma}
+\begin{proof}
+Remove deterministic summands by translation. At either endpoint of the
+support $I_Y(h)=-\log\Prob(Y=h)$, by taking an infinite tilt in the relevant
+direction. Use $\Phi(-v)<e^{-v^2/2}$ for $v\ge0$. A point mass is immediate.
+
+At an interior point let $p_i=p_i(x)$ be the success probabilities obtained
+by adding $x$ to each original log odds $\lambda_i$. Write
+\[
+ \tau=\Prob_x(Y=h),\quad W=\Prob_x(Y>h),\quad A=\E_xY-h.
+\]
+Then $(\log\tau)'=-A$ and $A'=\sum_i p_i(1-p_i)>0$. Let $x_0$ be the zero
+of $A$ and set $z=\sg(x-x_0)\sqrt{2\log(\tau(x_0)/\tau(x))}$.
+Then $z$ increases from $-\infty$ to $+\infty$, $zz'=A$ and $z(0)=-G_Y(h)$,
+since $\tau(x)/\tau(0)=e^{xh}/\E e^{xY}$ under the original law.
+
+Writing $Y_i$ for summand $i$, let $\pi_i=\Prob_x(Y_i=1\mid Y=h)$.
+The common tilt cancels in the conditional law. Put
+\[
+ B=\sum_i(1-\pi_i)p_i,\qquad C=\sum_i\pi_i(1-p_i).
+\]
+Then $A=B-C$ and $W'=\tau B$. Indeed $\partial W/\partial p_i$
+is $\Prob_x(Y-Y_i=h)$, and multiplying by $1-p_i$ gives $(1-\pi_i)\tau$.
+
+Set $Q=A'B-AB'=B'C-BC'>0$. We show $Q'/Q<B'/B$.
+Normalize the summands of $B,C$ to probability vectors $\beta,\gamma$
+on the indices. Put $v=\E_\beta p_i$, $w=\E_\gamma p_i$, so
+$B'/B=1-v$ and $C'/C=-w$. We have $\E_\beta p_i^2\le\E_\gamma p_i^2$.
+To see this, the ratio $\beta_i/\gamma_i$ is proportional to
+$e_h^{(-i)}/e_{h-1}^{(-i)}$ where $e_j^{(-i)}$ is elementary symmetric
+in the original odds with $i$ omitted. This ratio decreases weakly
+with $p_i$. Indeed, with $E_j$ omitting two indices, the map
+\[
+  t\longmapsto\frac{E_h+tE_{h-1}}{E_{h-1}+tE_{h-2}}
+\]
+is nondecreasing by Newton's inequality, with out-of-range terms zero.
+Omitting the smaller odds therefore gives the larger ratio. The desired
+second-moment comparison follows by nonpositive covariance under $\gamma$.
+
+Differentiating $Q$ gives $Q'=B''C-BC''$ and hence
+\[
+ \frac{Q'}Q
+ =1-\frac{2(v-\E_\beta p_i^2+\E_\gamma p_i^2)}{1-v+w}
+ \le1-\frac{2v}{1-v+w}<1-v.
+\]
+The slope of $W$ as a function of $\Phi(z)$ is a positive constant
+times $Bz/A$, which extends continuously to $B(x_0)/\sqrt{A'(x_0)}$
+by Taylor expansion. For $x\ne x_0$ set $U=A^2B/Q-z^2$. Then
+\[
+ U'=\frac{A^2B}{Q}\left(3\frac{B'}B-\frac{Q'}Q\right)>0,\qquad
+ \frac{d}{dx}\log\frac{Bz}{A}=\frac{QU}{ABz^2}>0.
+\]
+For the first identity use $A'B-Q=AB'$. For the last sign use
+$U(x_0)=0$ by continuity, so $U$ and $A$ have the same sign.
+Thus $W$ is strictly convex in $\Phi(z)$ with the same limiting
+values 0 and 1. Consequently $W<\Phi(z)$. At $x=0$ this proves the
+inclusive bound. Complementing the Bernoulli variables proves the other.
+\end{proof}
+
+\section{Comparison of the two exponents}
+We return to the fixed-margin table. The law of $X$ is a Bernoulli sum
+up to a shift, as recalled in \cite[Section VII]{H}. Indeed its unnormalized
+generating polynomial is
+\[
+ \sum_j\binom nj\binom q{r-j}z^j=[t^{N-r}](t+z)^n(t+1)^q.
+\]
+If $\operatorname{Im}z>0$, the convex hull of $-z$ and $-1$ meets the real
+line only at $-1$. By Gauss--Lucas all roots in $t$ of the $(N-r)$-th
+derivative lie in that hull, so the derivative at $t=0$ is nonzero. Its value is
+$(N-r)!$ times the displayed polynomial in $z$. The polynomial has real
+coefficients, so all its roots are real and nonpositive.
+Normalization at 1 now gives the required factorization into Bernoulli
+generating functions.
+
+We use the central-mass comparison that among independent Bernoulli
+sums of $N$ terms with integer mean $r$, the probability at $r$ is
+minimized at equal parameters. Here is a direct proof. Among minimizers
+on the compact parameter set take one with fewest interior coordinates.
+Two unequal interior probabilities can be varied at fixed sum. The mass
+is affine in their product by symmetry and multilinearity. At unequal
+interior values the product varies in both directions, so the slope
+must be zero. Moving to an endpoint contradicts minimality of the
+interior count. Thus all interior probabilities coincide.
+
+If there are none, the mass is 1. Otherwise the mass equals
+$m(t,j)=\Prob(\operatorname{Bin}(t,j/t)=j)$ for $t$ interior coordinates
+and an integer $0<j<t$. Reintroducing a deterministic zero and equalizing
+gives the ratio $m(t+1,j)/m(t,j)=w(t-j)/w(t)$ with
+$w(k)=(1+1/k)^k$, an increasing function for $k>0$. A deterministic
+one is handled by complementation. Repeating proves the comparison.
+
+Let $D_*(y)$ be the table divergence at upper left cell $y$ with
+\emph{all margins fixed}. On the interior of its feasible interval,
+\[
+ D_*'(y)=\log\frac{y(q-r+y)}{(n-y)(r-y)}.
+\]
+For each real $\theta$ choose $y$ with $D_*'(y)=\theta$. This derivative
+increases from $-\infty$ to $+\infty$. Let $Y_\theta$ be the sum of
+independent binomials with parameters $(n,y/n)$ and $(q,(r-y)/q)$.
+Its mean is $r$, and $Y_0$ is binomial with success probability $r/N$.
+For outcomes with total $r$ and first count $j$, the likelihood ratio
+relative to $\theta=0$ is $\exp(D_*(y)+\theta(j-y))$ by direct expansion.
+Conditionally on total $r$ at $\theta=0$, the first count has law $X$.
+Summing the likelihood identity yields
+\[
+ \log\E e^{\theta X}
+ =\theta y-D_*(y)+\log\frac{\Prob(Y_\theta=r)}{\Prob(Y_0=r)}
+ \ge\theta a-D_*(a).
+\]
+The last step uses the central-mass comparison and convexity. Thus
+$I_X(a)\le D_*(a)=D$, including at the endpoints. For $a\le\mu$,
+Lemma~\ref{pb} gives
+\[
+ \Phi(-\sqrt{2D})\le\Phi(-\sqrt{2I_X(a)})<\Prob(X\le a).
+\]
+Together with \eqref{hard} and column exchange this proves Theorem~\ref{main}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex, including parallel research agents, developed the new arguments,
+wrote the verification code, reviewed the proofs internally and prepared
+the manuscript. External human review and definitive priority checks
+remain outstanding.
+
+A separate integer interval calculation checks all 132{,}470 ordered
+tables with positive margins and $2\le N\le40$, including 12{,}754
+comparisons of the two decrements.
+The proof does not depend on these finite tests. The repository includes
+the code, expected output and notes on related work. The proposed solution
+has not been formalized in a proof assistant.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 10:56 UTC (02:56 PST).
+Original manuscript completed 17 December 2026, 10:22 UTC (02:22 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hypergeometric-intersection}{\texttt{problems/hypergeometric-intersection}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{H} P. Harremo\"es.
+\href{https://arxiv.org/abs/1402.0092}{Mutual information of contingency
+tables and related inequalities}. arXiv:1402.0092 (2014).
+See \href{https://arxiv.org/pdf/1402.0092\#page=3}{p.~3, Conjecture 3},
+Section VII and Theorems 17--18.
+\bibitem{R} H. Robbins. A remark on Stirling's formula.
+\emph{Amer. Math. Monthly} 62 (1955), 26--29.
+\bibitem{ZS} A. M. Zubkov and A. A. Serov.
+\href{https://doi.org/10.1137/S0040585X97986138}{A complete proof of universal
+inequalities for the distribution function of the binomial law}.
+\emph{Theory Probab. Appl.} 57 (2013), 539--544.
+\end{thebibliography}
+\end{document}

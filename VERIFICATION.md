@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T10:11:18Z` (`2026-12-17T02:11:18-08:00`)
+Last updated: `2026-12-17T10:56:09Z` (`2026-12-17T02:56:09-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 65 PDFs from LaTeX source, re-verify all 11 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 67 PDFs from LaTeX source, re-verify all 11 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -100,6 +100,15 @@ Every paper directory under `problems/` includes its own `README.md` (or `audit.
 
 For [Unambiguous nondeterministic excursions](problems/nondeterministic-excursions/), run `sh problems/nondeterministic-excursions/verify.sh` from the repository root with Python 3.9 or later. The two programs compare accepted paths with exhaustive enumeration and finite-state predictions with explicit reachable sets. These finite checks complement the written proofs.
 
+The two probability papers share a Gaussian comparison for independent Bernoulli sums. Both verifiers use the Python standard library. Run the following from the repository root with Python 3.11 or later.
+
+```sh
+sh problems/buckley-westen/verify.sh
+sh problems/hypergeometric-intersection/verify.sh
+```
+
+[Strict Condorcet winners](problems/buckley-westen/) checks election counts and derivative identities exactly and samples the Gaussian inequality numerically. [Gaussian intersections](problems/hypergeometric-intersection/) uses integer bounds for every positive-margin table of total at most 40. Each program compares its output with a saved transcript. The universal claims rely on the mathematical arguments in the papers.
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -117,4 +126,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 65 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 67 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

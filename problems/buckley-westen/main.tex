@@ -1,0 +1,392 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Strict Condorcet winners and the number of candidates},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Strict Condorcet winners}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\p}{\mathbf p}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Strict Condorcet winners and the\\[.2em] number of candidates\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 10:56 UTC (02:56 PST)\par}
+\end{center}
+
+\begin{abstract}
+Under impartial culture, adding one candidate strictly decreases the
+probability of a strict Condorcet winner for every even electorate of size
+at least two. Together with the odd case of Kim and Shin, this gives a
+proposed solution of Buckley and Westen’s 1979 conjecture on adding a candidate.
+The proof also works for every higher pairwise quota. The key is a
+Gaussian inequality for sums of independent Bernoulli variables with
+unequal probabilities. At each integer in the support, the normal distribution function
+evaluated at the signed likelihood root falls strictly inside the jump
+of the discrete distribution function.
+\end{abstract}
+
+\section{The candidate comparison}
+There are $m$ candidates and $n$ voters. Each voter independently chooses
+a uniform random strict ordering of the candidates. Fix an integer quota
+$n/2<q\le n$. A candidate wins if for each rival at least $q$ voters
+prefer the candidate to that rival. Write $C_q(m,n)$ for the probability
+that a winner exists. The smallest quota $q=\lfloor n/2\rfloor+1$ defines
+a strict Condorcet winner. A tied comparison disqualifies both participants.
+
+\begin{theorem}\label{main}
+For $n\ge2$, $m\ge2$ and $n/2<q\le n$,
+\[
+ C_q(m,n)>C_q(m+1,n).
+\]
+\end{theorem}
+
+For the smallest quota and $n\ge3$, this is the conjecture of Buckley
+and Westen \cite{BW} as recorded by Gehrlein \cite[p.~122, Conjecture 4.3]{G}.
+Krishnamoorthy and Raghavachari \cite{KR} addressed the large-electorate
+limit. Kim and Shin \cite[Theorem 1.2]{KS} proved the result for odd
+electorates with the smallest quota. Kelly's formulation allows pairwise
+ties \cite{FGM}, so the even case here is a different question.
+For $n=2$ both voters must agree on their first choice, with probability
+$1/m$. For $n=1$ there is always a winner.
+
+An extra candidate can create a winner by beating every original candidate, even if none originally won.
+We handle this by comparing two conditional probabilities on opposite
+sides of a maximum of a point mass. A Gaussian comparison will show that
+the sum of these two probabilities is less than one.
+
+\subsection*{Example with four voters}
+For $q=3$, the values for $m\ge3$ also appear in \cite[Table~2]{MB}.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Number of candidates $m$ & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$C_3(m,4)$ & $5/8$ & $4/9$ & $197/576$ & $1107/4000$ & $1043/4500$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One way to obtain these values is to count ballots according to which
+rivals they rank below one fixed candidate. With $j$ such rivals, each
+specified subset accounts for $j!(m-1-j)!$ ballots.
+
+\section{A Gaussian comparison for Bernoulli sums}
+Let $X_1,\ldots,X_n$ be independent Bernoulli variables with probabilities
+$p_i\in(0,1)$, set $S=\sum_i X_i$ and let $\mu=\E S$. Use natural logs.
+Write $K(t)=\log\E e^{tS}$ and define the Cram\'er transform and signed root
+\[
+ I(h)=\sup_{t\in\R}\{th-K(t)\},\qquad
+ G(h)=\sgn(h-\mu)\sqrt{2I(h)}.
+\]
+Let $\Phi$ denote the standard normal distribution function.
+
+\begin{theorem}\label{comparison}
+For each integer $0\le h\le n$,
+\[
+ \Pr(S<h)<\Phi(G(h))<\Pr(S\le h).
+\]
+\end{theorem}
+
+For equal probabilities the comparison goes back to Alfers and Dinges,
+with a full proof by Zubkov and Serov \cite{ZS}. Harremo\"es
+\cite[Section VII]{H} proposed studying intersection inequalities for
+Poisson-binomial distributions. Here we tilt the law of $S$. The stronger
+ratio monotonicity suggested by Harremo\"es and Tusn\'ady
+\cite[after Conjecture 7]{HT} is a separate question.
+
+\subsection*{A common shift in log odds}
+Fix $0<h<n$. Write $a_i=p_i/(1-p_i)$ and vary the probabilities together,
+\[
+ p_i(x)=\frac{a_i e^x}{1+a_i e^x}.
+\]
+Use subscripts $x$ for the resulting laws and means. Put
+\[
+ \tau_h(x)=\Pr\nolimits_x(S=h),\quad W_h(x)=\Pr\nolimits_x(S>h),\quad A(x)=\E_x S-h .
+\]
+Suppress the subscript $h$ for now. The mass satisfies
+$\tau(x)/\tau(0)=e^{xh-K(x)}$, so $(\log\tau)'=-A$. Also
+$A'=\sum_i p_i(x)(1-p_i(x))>0$. Thus $A$ has a unique zero $x_0$,
+where $\tau$ takes its maximum. Define
+\[
+ z(x)=\sgn(x-x_0)\sqrt{2\log(\tau(x_0)/\tau(x))}.
+\]
+Then $z$ increases from $-\infty$ to $+\infty$, with $zz'=A$ and
+$z'(x_0)=\sqrt{A'(x_0)}$ by Taylor expansion. In particular $z(0)=-G(h)$, since $x_0$ maximizes $xh-K(x)$.
+
+The conditional probabilities $\pi_i=\Pr\nolimits_x(X_i=1\mid S=h)$ are independent
+of $x$, since every configuration of size $h$ gets the same tilt factor.
+Abbreviate $p_i(x)$ to $p_i$ in formulas depending on $x$. Define
+\[
+ B=\sum_i(1-\pi_i)p_i,\qquad C=\sum_i\pi_i(1-p_i).
+\]
+Both are positive. Since $\sum_i\pi_i=h$, we have $A=B-C$. Further,
+\begin{equation}\label{slope}
+ W'=\tau B .
+\end{equation}
+Indeed $\partial W/\partial p_i=\Pr\nolimits_x(S-X_i=h)$ and
+$(1-p_i)\Pr\nolimits_x(S-X_i=h)=(1-\pi_i)\tau$. The formulas for $\pi_i$ and $W^\prime/\tau$ at a tie
+threshold appear in \cite[Lemma 2.9]{KS}.
+
+\subsection*{Ordering the weights}
+\begin{lemma}\label{derivative}
+The function $D=A'B-AB'=B'C-BC'$ is positive and satisfies
+$D'/D<B'/B$.
+\end{lemma}
+\begin{proof}
+Normalize the summands of $B$ and $C$ to probability vectors $b$ and $c$.
+Put $u=\E_b p_i$ and $v=\E_c p_i$. Then $B'/B=1-u$ and $C'/C=-v$, so
+$D=BC(1-u+v)>0$. We first show that
+\begin{equation}\label{moment}
+ \E_b p_i^2\le \E_c p_i^2.
+\end{equation}
+Let $e_j^{(-i)}$ be the degree $j$ elementary symmetric function of the
+odds $a_1,\ldots,a_n$ with $a_i$ omitted. Summing the weights of subsets
+of size $h$ according to membership of $i$ gives
+\[
+ \frac{b_i}{c_i}
+ =\frac{C}{B}\frac{p_i}{1-p_i}\frac{1-\pi_i}{\pi_i}
+ =\frac{C}{B}e^x\frac{e_h^{(-i)}}{e_{h-1}^{(-i)}} .
+\]
+If $a_i\le a_j$, this last ratio of symmetric functions is at least
+the corresponding ratio for $j$. Indeed, omitting both $i,j$ gives
+symmetric functions $E_k$, zero outside their range. The map
+\[
+ a\longmapsto\frac{E_h+a E_{h-1}}{E_{h-1}+a E_{h-2}}
+\]
+is nondecreasing on $a>0$ by Newton's inequality
+$E_{h-1}^2\ge E_h E_{h-2}$. The ratio for $i$ uses $a_j$ in this map.
+Thus $b_i/c_i$ and $p_i^2$ are oppositely ordered. Their covariance
+under $c$ is nonpositive by expanding in pairs, giving \eqref{moment}.
+
+Now $D'=B''C-BC''$. Using $p_i''=p_i(1-p_i)(1-2p_i)$ yields
+\[
+ \frac{D'}{D}
+ =1-\frac{2(u-\E_b p_i^2+\E_c p_i^2)}{1-u+v}
+ \le 1-\frac{2u}{1-u+v}<1-u,
+\]
+where $u>0$ and $1-u+v<2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+For $0<h<n$ the slope of $W$ as a function of $\Phi(z)$ is
+$\sqrt{2\pi}\,\tau(x_0) Bz/A$, with the continuous value at $x_0$.
+Indeed $W'=\tau B$, $(\Phi(z))'=e^{-z^2/2}z'/\sqrt{2\pi}$ and
+$e^{-z^2/2}=\tau/\tau(x_0)$.
+We show this slope increases. Put
+\[
+ R=\frac{A^2 B}{D}-z^2.
+\]
+Since $A'B-D=AB'$ and $zz'=A$,
+\[
+ R'=\frac{A^2 B}{D}\left(3\frac{B'}B-\frac{D'}D\right)>0
+ \quad (x\ne x_0)
+\]
+by Lemma~\ref{derivative} and $B'>0$. Thus $R$ has the sign of $A$,
+as both vanish at $x_0$. For $x\ne x_0$ this gives
+\[
+ \frac{d}{dx}\log\frac{Bz}{A}
+ =\frac{A}{z^2}-\frac{D}{AB}
+ =\frac{DR}{AB z^2}>0.
+\]
+Consequently $W$ is a strictly convex function of $\Phi(z)$ with limiting
+endpoint values $0,1$. It lies strictly below the chord, so $W(x)<\Phi(z(x))$.
+At $x=0$ we obtain $\Phi(G(h))<\Pr(S\le h)$. Applying this to $n-S$
+at $n-h$ gives the other side, since the exponent is unchanged and
+the signed root reverses sign. At $h=0,n$, use
+$I(h)=-\log\Pr(S=h)$ and $0<\Phi(-a)<e^{-a^2/2}$ for $a\ge0$.
+\end{proof}
+
+\begin{corollary}\label{pair}
+If $0<k<n$ and $l<r$ satisfy $\tau_k(l)=\tau_k(r)$, then
+$W_k(l)+W_k(r)<1$.
+\end{corollary}
+\begin{proof}
+For threshold $k$, the two arguments $z(l),z(r)$ above are opposites.
+Add the strict upper bounds for $W_k$.
+\end{proof}
+
+\section{Adding a candidate}
+Give each voter independent uniform scores in $(0,1)$ for all candidates,
+independently across voters. Higher scores are preferred. Conditional on
+the scores $\p=(p_1,\ldots,p_n)$ of one candidate, the numbers of votes
+it receives against the different rivals are independent copies of $S$.
+Since at most one candidate can win, symmetry gives, for $h=q-1$,
+\[
+ C_q(m,n)=m\int_{(0,1)^n}W_h^{m-1}\,d\p .
+\]
+This is the score representation of Maassen and Bezembinder \cite{MB}
+and Kim and Shin \cite[Lemma 2.1]{KS}, with the threshold left free.
+As in \cite[Section 3]{KS}, set $g(y)=y^m(1-y)$. The desired difference is
+\begin{equation}\label{goal}
+ C_q(m,n)-C_q(m+1,n)=\int_{(0,1)^n}g'(W_h)\,d\p .
+\end{equation}
+
+Assume first $h\ge n/2$, and put $k=n-h$, so $1\le k\le h<n$.
+Use log odds $x+\lambda_i$ with $\lambda_n=0$, as in
+\cite[eq.~(2.8)]{KS}. Fix the offsets and let $a_i=e^{\lambda_i}$.
+If $e_j$ is the elementary symmetric function of degree $j$ of the $a_i$,
+\[
+ \tau_j(x)=\frac{e^{jx}e_j}{\prod_i(1+a_i e^x)},\qquad
+ \prod_i p_i(1-p_i)=\frac{\prod_i a_i}{e_h e_k}\tau_h(x)\tau_k(x).
+\]
+The left side of the second identity is the absolute Jacobian, since the
+linear change of log odds has determinant of absolute value one.
+The integrand in \eqref{goal} is bounded on the cube. By Fubini it
+suffices to show positivity along each fixed set of offsets.
+
+Write $W=W_h$, $B=B_h$ from \eqref{slope}, and $A_k=\E_x S-k$.
+Integration by parts in the common shift gives
+\begin{equation}\label{parts}
+ \int_{\R}g'(W)\tau_h\tau_k\,dx
+ =\int_{\R}g(W)\frac{\tau_k}{B}
+ \left(A_k+\frac{B'}B\right)dx .
+\end{equation}
+Indeed $W'=\tau_h B$ and $\tau_k'=-A_k\tau_k$. The boundary term
+$g(W)\tau_k/B$ vanishes. As $x\to-\infty$, $W=O(e^{(h+1)x})$ and
+$B$ is asymptotic to a positive constant times $e^x$, so the term is
+$O(e^{(m(h+1)+k-1)x})$. At $+\infty$ it is $O(e^{-(n-k)x})$.
+These estimates also give integrability, since $A_k$ and $B'/B$ are bounded.
+
+The contribution of $B'/B$ is positive. For the $A_k$ term, pair the two
+branches of $t=\tau_k(x)$, using $dt=-A_k\tau_k\,dx$. For each
+$0<t<\max_x\tau_k(x)$ let $l<r$ be its two preimages. The integrand
+against $dt$ after pairing is
+\[
+ \frac{g(W(r))}{B(r)}-\frac{g(W(l))}{B(l)} .
+\]
+Since $W_h\le W_k$, Corollary~\ref{pair} gives $W(l)+W(r)<1$. As
+$W(l)<W(r)$, it follows that
+$W(l)(1-W(l))<W(r)(1-W(r))$. Furthermore
+\[
+ \frac{W(r)}{W(l)}\ge e^{r-l}>\frac{B(r)}{B(l)}.
+\]
+For the first inequality, $W/\tau_k$ is a sum of positive multiples of
+$e^{jx}$ with $j\ge h+1-k\ge1$, and the endpoint masses match.
+For the second, each $p_i(r)/p_i(l)<e^{r-l}$ and the weights $1-\pi_i$
+in $B$ are fixed. Since $m-1\ge1$, writing $g(y)=y^{m-1}y(1-y)$ proves
+strict positivity of the paired integrand. This finishes the case
+$h\ge n/2$.
+
+\subsection*{Odd electorates at the smallest quota}
+The remaining case is exactly \cite[Theorem 1.2]{KS}. We give their
+argument in our notation for completeness. Here $n=2h+1$ with $h\ge1$.
+Use $W=W_h$ and $\tau=\tau_h$ for the first $2h$ voters only. For last
+score $v$, the conditional chance of beating one rival is $W+v\tau$.
+Integrating \eqref{goal} in $v$ gives the integral of
+$[g(W+\tau)-g(W)]/\tau$ over the remaining cube.
+The two terms are separately integrable because pairing complementary
+sets of size $h$ gives $\tau\ge 2\prod_i\sqrt{p_i(1-p_i)}$.
+Reflecting the scores $p_i\mapsto 1-p_i$ in the first term changes
+$W+\tau$ to $1-W$ and leaves $\tau$ fixed.
+
+Now the Jacobian on the smaller cube is proportional to $\tau^2$
+for fixed offsets. By \eqref{slope}, substituting $y=W(x)$ reduces the
+inner integral, up to a positive factor, to
+\[
+ \int_0^1 [g(1-y)-g(y)]\frac{dy}{B(x(y))},
+\]
+where $x(y)$ is the inverse of $W$. For $0<y<1/2$ the bracket is positive
+and the weight is strictly larger than at $1-y$ because $B$ increases.
+Pairing $y$ with $1-y$ proves positivity. This completes Theorem~\ref{main}.
+\hfill$\square$
+
+\section*{Related paper}
+The companion paper \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hypergeometric-intersection}{\emph{Gaussian intersections for two-by-two tables}}
+uses Theorem~\ref{comparison} to control one side of a hypergeometric
+distribution function. The other side needs a separate argument because
+the table divergence can exceed the Cram\'er transform.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex, including parallel research agents, developed the new arguments,
+wrote the verification code, reviewed the proofs internally and prepared
+the manuscript. External human review and definitive priority checks
+remain outstanding.
+
+We checked 120 adjacent candidate comparisons exactly and validated
+45 probabilities by directly enumerating 44{,}544 profiles with the
+first ballot fixed. There were also 1{,}849 exact derivative checks and
+2{,}771 numerical checks of Theorem~\ref{comparison} at 64 decimal digits
+of working precision.
+The proof does not depend on these finite tests. The repository includes
+the code, expected output and notes on related work. The proposed solution
+has not been formalized in a proof assistant.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 10:56 UTC (02:56 PST).
+Original manuscript completed 17 December 2026, 10:24 UTC (02:24 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/buckley-westen}{\texttt{problems/buckley-westen}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{BW} J. J. Buckley and T. E. Westen.
+The probability of the voter's paradox for an even number of voters.
+\emph{Journal of Interdisciplinary Modeling and Simulation} 2 (1979),
+185--210. Cited through \cite{G}.
+\bibitem{FGM} P. C. Fishburn, W. V. Gehrlein and E. Maskin.
+\href{https://doi.org/10.1016/0166-218X(79)90001-5}{Condorcet proportions and Kelly's conjectures}.
+\emph{Discrete Applied Mathematics} 1 (1979), 229--252.
+\bibitem{G} W. V. Gehrlein.
+\href{https://doi.org/10.1007/3-540-33799-7}{\emph{Condorcet's Paradox}}.
+Springer, 2006. See pp.~122 and 267.
+\bibitem{H} P. Harremo\"es.
+\href{https://arxiv.org/abs/1402.0092}{Mutual information of contingency
+tables and related inequalities}. arXiv:1402.0092, 2014.
+\bibitem{HT} P. Harremo\"es and G. Tusn\'ady.
+\href{https://arxiv.org/abs/1202.1125}{Information divergence is more
+$\chi^2$-distributed than the $\chi^2$-statistics}. arXiv:1202.1125, 2012.
+\bibitem{KS} S. Kim and H. Shin.
+\href{https://arxiv.org/abs/2610.29904}{Kelly's conjectures on Condorcet
+winner probabilities for odd electorates}. \mbox{arXiv:2610.29904}, 2026.
+\bibitem{KR} M. S. Krishnamoorthy and M. Raghavachari.
+\href{https://arxiv.org/abs/math/0511140}{Condorcet winner probabilities
+--- A statistical perspective}. arXiv:math/0511140, 2005.
+\bibitem{MB} H. Maassen and T. Bezembinder.
+\href{https://doi.org/10.1007/s003550100129}{Generating random weak orders
+and the probability of a Condorcet winner}.
+\emph{Social Choice and Welfare} 19 (2002), 517--532.
+\bibitem{ZS} A. M. Zubkov and A. A. Serov.
+\href{https://arxiv.org/abs/1207.3838}{A full proof of universal inequalities
+for the distribution function of the binomial law}. arXiv:1207.3838, 2012.
+\end{thebibliography}
+\end{document}
