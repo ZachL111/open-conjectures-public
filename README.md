@@ -9,15 +9,15 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T07:04:26Z` (`17 December 2026, 07:04 UTC` / `23:04 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 63 public preprints (616 pages total), 10 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T07:06:21Z` (`17 December 2026, 07:06 UTC` / `23:06 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 64 public preprints (623 pages total), 11 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
-- **q-Series, Unimodality, and Enumerative Combinatorics:** 18 papers
+- **q-Series, Unimodality, and Enumerative Combinatorics:** 19 papers
 - **Extremal Graph Theory and Topological Indices:** 10 papers
 - **Extremal Graph Theory and Graph Complexity:** 4 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 16 papers
@@ -25,7 +25,7 @@
 
 ## Lean 4.33.1 Formalizations
 
-Ten papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+Eleven papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -39,8 +39,9 @@ Ten papers in this collection include kernel-checked Lean 4.33.1 formalizations 
 | [Weighted voter model with several options](problems/graph-hunt-2/weighted-voter/weighted-voter.pdf) | [`problems/graph-hunt-2/weighted-voter/lean`](problems/graph-hunt-2/weighted-voter/lean/) | Lean 4.33.1 (Mathlib): counterexample on the triangle |
 | [Chung's gcd conjecture for binomial coefficients](problems/chung-gcd-band/chung-gcd-band.pdf) | [`problems/chung-gcd-band/lean`](problems/chung-gcd-band/lean/) | Lean 4.33.1 (Mathlib): negation of the conjecture at n = 4782975 |
 | [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | [`problems/gjz-gcd-equalities/lean`](problems/gjz-gcd-equalities/lean/) | Lean 4.33.1 (Mathlib): negation of the second equality, by n = 74 |
+| [Parity conjectures of Guo and Zeng on the Catalan triangle](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | [`problems/catalan-triangle-parity/lean`](problems/catalan-triangle-parity/lean/) | Lean 4.33.1 (Mathlib): failure of 7.3 and corrected form for s = 1; 7.2 and 7.4 for odd n given the Guo and Wang divisibility |
 
-## Published Papers (63 Preprints)
+## Published Papers (64 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -109,6 +110,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 61 | [Three conjectures of Guo and Wang on q-ballot numbers](problems/guo-wang-ballot/guo-wang-ballot.pdf) | Conjectures 7.7, 7.9 and 7.10 of Guo and Wang on sums of products of q-ballot numbers and q-binomial coefficients, proved for all j and with arbitrary integer polynomial phases in k(k+1) | [Code & checks](problems/guo-wang-ballot/) | 10 | `2026-12-17 06:27:42Z` | `2026-12-17 06:27:41Z` |
 | 62 | [Chung's gcd conjecture for binomial coefficients](problems/chung-gcd-band/chung-gcd-band.pdf) | Disproof of Conjecture 5.2 of arXiv:2612.11603 on the gcd of central binomial coefficients with coprime indices: the smallest odd counterexample is 4782975, and there are infinitely many | [Lean 4](problems/chung-gcd-band/lean/) + [Files](problems/chung-gcd-band/) | 6 | `2026-12-17 07:01:59Z` | `2026-12-17 06:57:06Z` |
 | 63 | [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | Conjecture 5.4 of Guo, Jouhet and Zeng on gcds of alternating sums of binomial powers: the second equality fails at n = 74, with a corrected divisor; the third holds; the first is proved at all primes below 200 | [Lean 4](problems/gjz-gcd-equalities/lean/) + [Files](problems/gjz-gcd-equalities/) | 15 | `2026-12-17 07:04:26Z` | `2026-12-17 07:04:15Z` |
+| 64 | [Parity conjectures of Guo and Zeng on the Catalan triangle](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | Conjectures 7.2 and 7.4 of Guo and Zeng (2010) on power sums of the Catalan triangle modulo central binomial coefficients, proved; Conjecture 7.3 disproved at n = 3 and corrected | [Lean 4](problems/catalan-triangle-parity/lean/) + [Files](problems/catalan-triangle-parity/) | 7 | `2026-12-17 07:06:21Z` | `2026-12-17 07:05:33Z` |
 
 ## Supporting Shared Verification Directories
 

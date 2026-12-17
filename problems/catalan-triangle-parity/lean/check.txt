@@ -1,0 +1,53 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking CatParity/Base.lean
+Checking CatParity/Chain.lean
+Checking CatParity/Bits.lean
+Checking CatParity/Count.lean
+Checking CatParity/Catalan.lean
+Checking CatParity/Square.lean
+Checking CatParity.lean
+chain_catalan : ∀ (m p n : ℕ),
+  2 ≤ p → (m + p) % 2 = 1 → 2 * ↑n ^ p * catSum m p n = ↑((2 * n).choose n) * Gch ((m + p - 1) / 2) n (p - 2) n
+conj_7_2_odd : ∀ (n r : ℕ),
+  1 ≤ r →
+    n % 2 = 1 →
+      H n ∣ catSum 0 (2 * r + 1) n → (catSum 0 (2 * r + 1) n ≡ H n [ZMOD D n] ↔ ∃ a, ∃ b < a, n = 2 ^ a - 2 ^ b)
+conj_7_4_odd : ∀ (n r s : ℕ),
+  1 ≤ r →
+    1 ≤ s →
+      n % 2 = 1 →
+        H n ∣ catSum (2 * r) (2 * s + 1) n →
+          catSum (2 * r) (2 * s + 1) n ≡ if ∃ a, n = 2 ^ a - 1 then H n else 0 [ZMOD D n]
+conj_7_3_odd_parity : ∀ (n r s : ℕ),
+  1 ≤ s → n % 2 = 1 → 3 ≤ n → H n ∣ catSum (2 * r + 1) (2 * s) n → catSum (2 * r + 1) (2 * s) n ≡ 0 [ZMOD D n]
+odd_Gch_odd : ∀ (R n t : ℕ), n % 2 = 1 → t % 2 = 1 → (Odd (Gch R n t n) ↔ ∃ a, n = 2 ^ a - 1)
+odd_Gch_even : ∀ (R n t : ℕ), n % 2 = 1 → t % 2 = 0 → (Odd (Gch R n t n) ↔ n = 1)
+def CatParity.Printed73 : ℕ → ℕ → ℕ → Prop :=
+fun r s n =>
+  catSum (2 * r + 1) (2 * s) n ≡ if n = 4 ^ s - 1 ∨ ∃ a, n = 2 ^ a + 1 then H n * 4 ^ (s - 1) else 0 [ZMOD
+    D n * 4 ^ (s - 1)]
+def CatParity.Corrected73 : ℕ → ℕ → ℕ → Prop :=
+fun r s n =>
+  catSum (2 * r + 1) (2 * s) n ≡ if n = 4 ^ s - 1 ∨ ∃ a, n = 2 ^ a + 1 then H n * 2 ^ (2 * s - 1) else 0 [ZMOD
+    D n * 2 ^ (2 * s - 1)]
+corrected73_s1 : ∀ (r n : ℕ), 3 ≤ n → Corrected73 r 1 n
+printed73_fails_s1 : ∀ (r n : ℕ), 3 ≤ n → (∃ a, n = 2 ^ a + 1) → ¬Printed73 r 1 n
+printed73_false : ¬∀ (r s n : ℕ), 1 ≤ s → 4 ^ s - 1 ≤ n → Printed73 r s n
+value_n3 : catSum 1 2 3 = 60 ∧ D 3 = 20 ∧ H 3 = 10
+def CatParity.catB : ℕ → ℕ → ℕ :=
+fun n k => k * (2 * n).choose (n - k) / n
+def CatParity.catSum : ℕ → ℕ → ℕ → ℤ :=
+fun m p n => ∑ k ∈ Icc 1 n, ↑k ^ m * ↑(catB n k) ^ p
+def CatParity.D : ℕ → ℤ :=
+fun n => ↑((2 * n).choose n)
+def CatParity.H : ℕ → ℤ :=
+fun n => ↑((2 * n - 1).choose n)
+'CatParity.chain_catalan' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.conj_7_2_odd' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.conj_7_4_odd' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.conj_7_3_odd_parity' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.corrected73_s1' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.printed73_fails_s1' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.printed73_false' depends on axioms: [propext, choice, Quot.sound]
+'CatParity.value_n3' depends on axioms: [propext, choice, Quot.sound]
