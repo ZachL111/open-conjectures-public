@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T21:51:09Z` (`2026-12-17T13:51:09-08:00`)
+Last updated: `2026-12-17T23:04:03Z` (`2026-12-17T15:04:03-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 182 PDFs from LaTeX source, re-verify all 60 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 183 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (60 Papers)
+## 2. Lean 4.33.1 Formalizations (61 Papers)
 
-All 60 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 61 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -87,6 +87,13 @@ All 60 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | [problems/erdos-moser-three-pairs/lean](problems/erdos-moser-three-pairs/lean/) | Mathlib `0df444a360ea` | The completion identity, common-divisor congruence, polynomial identity, invariance under shear and a three-minor identity. The number theoretic estimates are written proofs. |
 | [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | [problems/hadwiger-stability/lean](problems/hadwiger-stability/lean/) | Mathlib `0df444a360ea` | The scaling inequality, two growth steps, explicit costs and two scalar code-size bounds. Geometry and the sampling proof remain on paper. |
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [problems/erdos470-i/ternary/lean](problems/erdos470-i/ternary/lean/) | Mathlib `0df444a360ea` | The integer certificate using Mathlib’s definitions. The analytic existence step and the converse are outside Lean. |
+| [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [problems/erdos470-i/single/lean](problems/erdos470-i/single/lean/) | Mathlib `0df444a360ea` | Lemma 3 from the explicit hypothesis `Global Shape.Local`. The project checks the constants and all local estimates. It does not rebuild the upstream cyclic inequality or formalize the remaining arguments. |
+
+### Checking Lean for preprint 183
+
+~~~sh
+(cd problems/erdos470-i/single/lean && lake update && lake exe cache get && lake env sh verify.sh)
+~~~
 
 ### Checking Lean for preprint 179
 
@@ -677,6 +684,14 @@ Run `sh verify.sh` in each listed directory with Python 3.9 or newer. These fini
 | [181. Primitive weird numbers are sparse among primitive abundant numbers](problems/erdos470-i/relative/) | Tests index spacing, divisor layers, random stopping products and the odd squarefree construction. |
 | [182. Thin rectangles on modular hyperbolas and three arithmetic congruences](problems/erdos470-i/inversebox/) | Tests determinants, three arithmetic functions, polynomial substitutions and the probability weights used on residue classes. |
 
+### Preprint 183
+
+Run `sh verify.sh` in each listed directory with Python 3.9 or newer. These finite checks are separate from the written proofs.
+
+| Paper | Checks |
+|---|---|
+| [183. One odd prime in the divisor sum](problems/erdos470-i/single/) | Two scripts compare the height and index bounds, all 1,228 small prime supports and the repunit collision test. They verify the exceptional certificate at 31 and the small signed offsets. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -694,4 +709,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 182 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 183 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

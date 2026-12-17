@@ -1,0 +1,517 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={One odd prime in the divisor sum},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{One odd prime in the divisor sum}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries One odd prime in the divisor sum\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 23:04:03 UTC (15:04:03 PST)\par}
+\end{center}
+
+\begin{abstract}
+Suppose $n$ is odd, $\gcd(n,\sigma(n))=1$, and the divisor sum
+$\sigma(n)$ has at most one odd prime divisor. We obtain the uniform
+bound $\sigma(n)/n<991/500$. Consequently, for either sign in
+$\sigma(n)=2n\pm2$, every odd solution $n>3$ needs at least two
+distinct odd primes in the divisor sum. Without coprimality, an odd
+weird number in this class must be squarefree, divisible by $3$ and
+have a $3$-smooth divisor sum. The proof uses an intermediate height
+inequality from the proof of Beal's conjecture. It leaves the existence
+of odd weird numbers open.
+\end{abstract}
+
+\section{Results}
+
+Put $I(n)=\sigma(n)/n$, where $\sigma(n)$ is the sum of all positive
+divisors. Write $\omega(n)$ for the number of distinct prime factors.
+An integer is abundant if $I(n)>2$ and weird if it is abundant and no
+subset of its distinct proper divisors sums to $n$. Equivalently, for
+an abundant number no such subset may sum to its excess $\sigma(n)-2n$.
+In particular, any odd solution with excess two would answer
+Erd\H{o}s Problem 470(i) \cite{ep} affirmatively.
+
+\begin{theorem}\label{main}
+Let $n$ be odd and suppose $\sigma(n)=2^Aq^h$ for an odd prime $q$
+and integers $A,h\ge0$.
+\begin{enumerate}
+\item If $q\nmid n$ or $q\notin\{3,31\}$, then $I(n)<991/500$.
+\item If $n$ is weird, then $q=3$, $3\mid n$, $n$ is squarefree
+and $9\mid\sigma(n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{offset}
+If $n>3$ is odd and $|\sigma(n)-2n|=2$, then $\sigma(n)$ has at
+least two distinct odd prime factors. In particular $\omega(\sigma(n))\ge3$.
+\end{corollary}
+\begin{proof}
+Here $\gcd(n,\sigma(n))=1$. If $\sigma(n)$ has at most one odd prime
+factor, choose $q$ to be that prime or, if absent, any odd prime
+not dividing $n$. Then $2-2/n\le I(n)<991/500$, so $n<1000/9$.
+Direct calculation up to $111$ leaves only $n=3$.
+\end{proof}
+
+There is also a necessary condition for an arbitrary odd $n$.
+For $q$ an odd prime not dividing $n$, let $T_q$ comprise the
+primes $p\mid n$ for which the exact power $p^a\parallel n$ has $\sigma(p^a)$ divisible by a prime
+outside $\{2,q\}$. Removing all those powers gives an integer to which
+Theorem~\ref{main} applies. Since $I(p^a)\le(1-1/p)^{-1}$, we have
+\[
+ 1-\sum_{p\in T_q}\frac1p
+ \ \le\ \prod_{p\in T_q}(1-1/p)
+ \ <\ \frac{991}{500I(n)}.
+\]
+For abundant $n$ the reciprocal sum must exceed $9/1000$.
+
+Regnier \cite{smooth,leaders} proved deficiency in the coprime case for
+$q<10000$ and for several other ranges, and proved that abundance would
+force $\log q<10^{24}$. His results already imply the stated
+restrictions on weird numbers when $q<10000$. We use his description
+of the local exponents, his spacing observation and his certificate at
+$q=31$. The issue for unrestricted $q$ is to control prime powers with
+even exponent. We handle them by a bound for repunits from the cyclic
+height inequality of \cite{cyclic}. The height input and the finite
+computations are identified separately below.
+
+\section{A height bound with a partial prime factorization}
+
+For $a\ne0$ put $v_p(a)=v_p(|a|)$ and define
+\[
+ D(a)=\sum_{p\mid a}\max\{0,1-v_p(a)/3\}\log p,\qquad
+ L(a)=\sum_{v_p(a)\ge29}v_p(a)\log p.
+\]
+All logarithms are natural. If $|a|=CB$, where $C,B$ are positive
+integers and every prime of $B$ occurs to exponent at least three,
+then $D(a)\le(2/3)\log C$. The empty product is allowed.
+
+\begin{lemma}\label{height}
+For nonzero coprime integers $X,Y$ with $|X|\ne|Y|$, set
+\[
+ H=\max\{9,\log(|X|^{2/3}+|Y|^{2/3})\}.
+\]
+Then
+\[
+ \frac{1463}{2000}L(X-Y)\ \le\ H+D(XY)+1.586.
+\]
+\end{lemma}
+
+\begin{proof}
+We give the precise specialization of the height input.
+In the notation of the source \cite{cyclic}, use
+$\texttt{Cyclic.Global Shape.Local}$, obtained by applying
+$\texttt{global\_of\_spectral}$ to $\texttt{Spectral.inequality}$ and
+$\texttt{localBridge}$. This application occurs in
+$\texttt{Main.lean}$. Take the shape $\texttt{hex}$, the parameter
+$u=15/8$, a primitive cube root of unity $w$, and the set of ratios
+$R=\{X/Y,Y/X\}$. Use the singleton family $(X,Y)$ with cap zero and
+archimedean bound $H$. The two ratios are distinct and avoid $0,1,-1$.
+They are rational, and $R$ is closed under inversion, giving the
+required stability under embeddings. The local minimum of the two
+valuations vanishes by coprimality. In particular $H\ge9$ meets the
+lower bound for this cap.
+
+For these data the cited inequality reads
+\begin{equation}\label{global}
+ \sum_p g_p\log p
+ \le H+\tfrac12\log3+\max\{0,\log3+b(u)\},
+ \quad b(u)=2\log u+
+ 2\left(\frac{u\log u}{u-1}-\log(u-1)\right)-4.83
+\end{equation}
+for any finitely supported family of admissible local gains $g_p$.
+We spell out the two local rules needed here. Put $z=X/Y$,
+$\epsilon=[p=3]$, $m=v_p(z)$ and $t=v_p(z-1)$.
+For an approximate derivation $J$ as in \cite{jets}, extend the
+valuation by $v_p(0)=+\infty$. In ordinary notation $J$ maps the
+algebraic closure of $\mathbb Q_p$ to its completion and satisfies
+\[
+\begin{split}
+ |J(a+b)-J(a)-J(b)|_p&\le\max\{|a|_p,|b|_p\},\\
+ |J(ab)-aJ(b)-bJ(a)|_p&\le|ab|_p .
+\end{split}
+\]
+Here $|p|_p=p^{-1}$. The following rules are the inactive and
+short active clauses in the definition $\texttt{Shape.Local}$.
+\begin{enumerate}
+\item If $v_p(J(z))\ge m-e$ for every $J$, where $e\ge0$, one may take
+\[
+ g_p\le -\epsilon/2+\min(0,|m|/3-e).
+\]
+\item If $t>3\epsilon/2$ and $v_p(J(z-1))\ge t-1$ for every $J$,
+take $c=t-3\epsilon/2$ and $d=c-1$, assuming $c\ge1$.
+Then any gain at most
+\[
+ \epsilon+\frac{2}{u-1}
+ \left((4/3)^{-1/8}\sqrt{u}\sqrt{d(2c-d)}-c\right)
+\]
+is allowed.
+\end{enumerate}
+For every nonzero rational $a$ the two defining inequalities for $J$
+give $v_p(J(a))\ge v_p(a)-1$, improved to $0$ when $a$ is a unit.
+Indeed $|J(1)|_p\le1$ by the product rule, and the sum rule then bounds
+$J$ by one on all integers, including zero and negative integers.
+Repeated products of $p$ give $|J(p^s)|_p\le p|p^s|_p$ for $s>0$.
+Multiplying by a unit integer preserves this bound. Applying the
+product rule to $a$ times its denominator proves the assertion for
+rationals. These are also the integer and quotient estimates of
+\cite{jets}.
+
+Let $\lambda=1463/2000$. At a prime with $v_p(X-Y)\ge29$ we have
+$m=0$ and $t=v_p(X-Y)$. Use the second rule. Since $c\ge55/2$,
+$d(2c-d)=c^2-1$, and
+\[
+ \left(1+\frac{\lambda(u-1)}{2}\right)^8
+ <\frac34\left(u(1-4/55^2)\right)^4,
+\]
+the allowed upper endpoint is at least
+$\epsilon+\lambda c\ge\lambda t-\epsilon/2$.
+At every other prime use the first rule with $e=[m\ne0]$.
+Then $|m|=v_p(XY)$ and the cost in addition to $\epsilon/2$
+is exactly the coefficient of $\log p$ in $D(XY)$.
+This defines a finitely supported family. Substituting in
+\eqref{global} proves the lemma since
+\[
+ \log3+\max\{0,\log3+b(15/8)\}<1.586 .
+\]
+The rational comparisons in the proof, including the last logarithms,
+are checked by the program accompanying this note.
+\end{proof}
+
+\section{Repunit bounds}
+
+Write $G_m(x)=(x^m-1)/(x-1)$ for $x>1$. The first use of the
+height estimate is an alternative deduction of the positive
+Nagell--Ljunggren classification announced in \cite{nl}. We include
+it to keep the dependence on the height input explicit.
+
+\begin{proposition}\label{nl}
+The integer solutions to $G_m(x)=y^j$ with $x,y>1$, $m\ge3$ and
+$j\ge2$ are
+\[
+ (x,y,m,j)=(3,11,5,2),\quad(7,20,4,2),\quad(18,7,3,3).
+\]
+\end{proposition}
+\begin{proof}
+By Theorem NL and Lemma~3 of Bugeaud and Mih\u{a}ilescu \cite{bm},
+any further solution has $x\ge10^6$, $m\ge29$ and $j\ge3$.
+Take $X=(x-1)y^j$, $Y=-1$. Then $X-Y=x^m$,
+$L(X-Y)=m\log x$ and $D(XY)\le(2/3)\log(x-1)$.
+We have $H\le \log2+(2m/3)\log x$. Thus Lemma~\ref{height}
+would give
+\[
+ \left(29\left(\frac{1463}{2000}-\frac23\right)-\frac23\right)
+ \log x \le \log2+1.586<2.28.
+\]
+The left side exceeds $2.28$ even at $x=10^6$.
+\end{proof}
+
+Our second application concerns the equation of Goormaghtigh.
+Pham \cite{pham} gives a stronger result conditional on other
+height estimates. The following weaker statement is sufficient.
+
+\begin{lemma}\label{go}
+If $3\le p<r$ are coprime odd integers and $G_\ell(p)=G_m(r)$
+with $\ell,m\ge3$, then $m<53$.
+\end{lemma}
+\begin{proof}
+Suppose $m\ge53$. Put $g=\gcd(p-1,r-1)$ and
+\[
+ X=\frac{(r-1)p^\ell}{g},\qquad
+ Y=\frac{r-p}{g},\qquad
+ X-Y=\frac{(p-1)r^m}{g}.
+\]
+The last identity follows by cross multiplication. The first and
+last quantities are coprime, since $p,r$ are coprime and the two
+remaining coefficients are coprime. Thus $\gcd(X,Y)=1$ and
+$L(X-Y)\ge m\log r$. All prime factors of $p^\ell$ occur with
+valuation at least three in $XY$, so $D(XY)\le(4/3)\log r$.
+As $0<Y<X<r^{m+1}$, we have
+$H\le\log2+(2/3)(m+1)\log r$. Now Lemma~\ref{height} yields
+\[
+ \left(53\left(\frac{1463}{2000}-\frac23\right)-2\right)
+ \log r \le \log2+1.586<2.28,
+\]
+which fails already at $r=5$.
+\end{proof}
+
+\begin{lemma}\label{rep}
+Fix a prime $q>10000$. Consider all odd primes $p$ for which
+$G_\ell(p)$ is a positive power of $q$ at some odd prime length
+$\ell$. At most one such $p$ is below $B=10^6$. Those at or above
+$B$ satisfy
+\[
+ \sum_{p\ge B}\frac1p<\frac4B.
+\]
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{nl}, the power must equal $q$.
+The lengths strictly decrease with increasing base.
+Lemma~\ref{go} allows at most one length greater than $47$.
+If two bases are below $B$, then $q<B^{47}$, as one of their
+lengths is at most $47$. Since $3^{600}>B^{47}$, all their lengths
+are at most $600$. The exact check merges the strictly increasing
+lists of $G_\ell(p)<B^{47}$ for $3\le p<B$ prime, one list per odd
+prime $\ell\le600$. There are $1\,098\,958$ entries at lengths
+through $47$ and $42\,274$ longer entries, with no equal values.
+For prime values above $10000$ in this range the exclusion
+also follows from the corrected computation of Grantham
+\cite[Section~2]{grantham} through $10^{700}$. The check here
+is independent and includes composite values.
+
+Among bases at least $B$ with lengths at most $47$ let $p<r$
+be consecutive, of lengths $\ell>m$. Then
+\[
+ p^{\ell-1}<q<(r+1)^{m-1},\qquad
+ r+1>p^{1+1/22}>\tfrac85p
+\]
+because $\ell-m\ge2$, $m-1\le44$ and $(8/5)^{22}<B$.
+Thus $r>3p/2$. Their reciprocal sum is less than $3/B$ by geometric
+summation, and the possible longer length costs at most $1/B$.
+\end{proof}
+
+\section{From local sums to the index}
+
+We recall the local description of Regnier \cite{smooth}.
+For an exact power $p^a\parallel n$ set $m=a+1$. Each divisor
+$d\mid m$ gives $G_d(p)\mid G_m(p)=\sigma(p^a)$. If an odd prime
+$\ell$ divides $m$, then $G_\ell(p)>1$ is odd, so
+$G_\ell(p)=q^j$ for some $j\ge1$. The case
+$p\equiv1\pmod q$ would force $q=\ell$, and expansion modulo $q^2$
+would give $G_q(p)\equiv q\pmod{q^2}$ despite $G_q(p)>q$.
+Hence $\operatorname{ord}_q(p)=\ell$ and $\ell\mid q-1$.
+No other odd prime length can occur at $p$. Moreover $\ell^2\nmid m$,
+since $G_\ell(p^\ell)\equiv\ell\pmod q$ is odd and exceeds one.
+Also $2\ell\nmid m$, since $(p^\ell+1)/(p+1)>1$ is odd and
+$q\nmid p^\ell+1$. This proves $m=\ell$.
+
+Otherwise $m$ is a power of two. The odd parts of $p^2+1$ and
+$p^4+1$ exceed one and are coprime, excluding $8\mid m$.
+If $m=4$, the odd part of $p^2+1$ is also coprime to $p+1$.
+Thus the possibilities are
+\begin{itemize}
+\item $a=1$ with $p+1=2^i q^j$, $i\ge1$, $j\ge0$,
+\item $a=3$ with $p+1$ a power of two and $(p^2+1)/2$ a power of $q$,
+\item $a=\ell-1$ as above.
+\end{itemize}
+
+\subsection{The unrestricted range \texorpdfstring{$q>10000$}{q above 10000}}
+
+For all exponent-one Mersenne factors, even allowing unused ones,
+an upper bound for the product of indices is
+\[
+ M=\frac{2^{32}}{2^{32}-1}
+ \prod_{i\in\{2,3,5,7,13,17,19,31\}}
+ \frac{2^i}{2^i-1}.
+\]
+Indeed $2^i-1$ prime requires $i$ prime and $i=11,23,29$ give
+composite values. The remaining inverse-index loss is bounded by
+$\sum_{i\ge33}2^{-i}=2^{-32}$, using
+$\prod(1-x_i)\ge1-\sum x_i$ for $0\le x_i\le1$.
+
+At $p=3,7,31,127$ the odd part of $p^2+1$ is below $10000$.
+Thus the extra factors $1+p^{-2}$ at cubic exponents cost at most
+\[
+ C=\sum_{i\ge13}4^{1-i}=\frac1{3\cdot4^{11}}
+\]
+in inverse index. The other linear factors cost at most $\sum_{i,j\ge1}2^{-i}q^{-j}=1/(q-1)$.
+For even exponents at $p\ge B$, Lemma~\ref{rep} gives a further
+loss at most $4/B$, since $I(p^a)\le p/(p-1)$.
+
+At the one possible even-exponent base below $B$, use the factor
+$p/(p-1)$ or, if Mersenne, $p^2/(p^2-1)$ because its linear factor
+is already included. This costs at most $9/8$ except at $p=5$,
+where it costs $5/4$. In the latter case $q=G_\ell(5)$.
+For $10000<q<100000$ this forces $q=G_7(5)=19531$.
+Both $2q-1=11\cdot53\cdot67$ and $4q-1$ are composite, the latter
+being divisible by three. Thus $3/(4q)$ can be subtracted from
+the linear loss. The three resulting bounds are
+\[
+ I(n)\le\frac{Mu}{1-C-4/B-R}
+ \quad\text{with}\quad
+ \begin{array}{c|c|c}
+ u&R&\text{upper bound}\\ \hline
+ 9/8&1/10000&1.783939421\\
+ 5/4&1/19530-3/(4\cdot19531)&1.981982071\\
+ 5/4&1/100000&1.981976516
+ \end{array}
+\]
+by direct rational comparison. This proves the required result for
+all large $q$, without a coprimality assumption.
+
+\subsection{The finite range \texorpdfstring{$q<10000$}{q below 10000}}
+
+This calculation does not require the height estimate.
+We give details for reproducibility. For each of the $1228$ odd
+primes in this range take $U=10^6$ and $B_0=20000$. Enumerate every
+$v=2^i q^j\le U$, $i\ge1$, $j\ge0$. At each odd prime $p=v-1$
+record $I(p)$, increased to $I(p^3)$ if the cubic is eligible.
+For all omitted successors together an upper bound on the loss in
+inverse index, allowing arbitrary exponents, is
+\[
+ \frac{U}{U-1}\left(\frac q{q-1}-\sum_{v\le U}\frac1v\right).
+\]
+The sum includes composite predecessors. This follows from
+$1/(v-1)\le(U/(U-1))/v$ for the omitted $v$.
+
+For each odd prime $\ell\mid q-1$, check $G_\ell(p)$ for every
+odd prime $p<B_0$. The condition $p^\ell\equiv1\pmod q$ is
+necessary, and when $p^2\ge q$ the same condition modulo $q^2$
+is necessary since $G_\ell(p)>p^2$. After these screens divide out
+all powers of $q$ and test for remainder one. Store the larger
+of the local index and any previously recorded value at $p$.
+
+For each such $\ell$, the omitted bases cost at most
+$1/B_0+2/B_0^2$ in inverse index. Indeed, if $p<r$ are eligible
+for this length and $G_\ell(p)=q^j$, then $r>q^j$ by
+Regnier's spacing argument \cite{leaders}. The $\ell$ distinct
+roots $1,p,\ldots,p^{\ell-1}$ of $x^\ell\equiv1\pmod q$ lift
+uniquely modulo $q^j$ since $q\nmid\ell$. The same integers already
+give such lifts, all below $q^j$. The prime $r$ equals none of
+them. This proves the spacing claim. The first omitted base costs
+at most $1/B_0$ and each later one costs at most the reciprocal of
+its predecessor's repunit. These repunits are distinct powers of
+$q$, starting above $B_0^2$.
+
+Multiply the recorded maxima and divide by one minus the total
+loss. For the bound under $q\nmid n$ omit the factor at $q$.
+The finite checks give $I(n)<97/50$ whenever $q\nmid n$ or
+$q\notin\{3,31\}$. There are $2492$ length tests over the primes
+$q$, with $5\,634\,412$ prime bases tested and ten successes.
+For $q=31$ omitting any of the factors at
+$3,5,7,31,61,127,991$ gives an upper bound below two, and the
+only possible recorded power at $5$ is $5^2$. Thus abundance
+forces divisibility by
+\[
+ b=3\cdot5^2\cdot7\cdot31\cdot61\cdot127\cdot991=124947683175.
+\]
+Regnier's certificate \cite{smooth} is
+\[
+ \sigma(b)-2b=9654578
+ =9439275+215047+217+35+3+1.
+\]
+These are distinct proper divisors. Taking complements gives a
+representation of $b$ itself and scaling gives one for every
+multiple. This excludes weird numbers at $q=31$.
+
+At $q=3$ there is no odd prime length and no cubic because
+$3\nmid p^2+1$. The only remaining abundant integers are squarefree
+multiples of three. If $9\nmid\sigma(n)$ then at most one prime is
+non-Mersenne, necessarily at least five, giving $I(n)\le6M/5<2$.
+This finishes Theorem~\ref{main}.
+
+\section*{Scope and verification}
+
+An odd solution of $\sigma(n)=2n+2$ would be weird.
+The equation $\sigma(n)=2n-2$ concerns deficient bases.
+The proof does not exclude a squarefree weird multiple of three with
+$3$-smooth divisor sum or an example with more odd primes in its
+divisor sum. The cyclic height input is taken from the exact source
+revision in \cite{cyclic}. The independent checks reported in
+\cite{mit} concern Beal's conjecture and Fermat's Last Theorem.
+The accompanying formalization checks Lemma~\ref{height} as
+an implication from the predicate $\texttt{Global Shape.Local}$.
+It includes both local rules and the numerical estimates. The nine
+source modules supplying the definitions and local lemmas were
+combined, with one proof lemma name adjusted for the earlier
+library version. The formalization imports no proof of the
+predicate itself. The remaining arguments are written proofs.
+
+The accompanying \texttt{check.py} uses integer arithmetic and
+rational bounds, including a positive series for logarithms with
+geometric remainder. A second program \texttt{alternate.py}
+uses Proposition~\ref{nl} also for small $q$ and checks the collision
+table by distinct residues modulo $2^{127}-1$. Run both with
+\texttt{sh verify.sh} and Python~3.9 or later.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+Lean checks the weighted height estimate in Lemma~3 from the cited cyclic inequality. The remaining proof uses the written arguments and the two integer checks. The existence of odd weird numbers remains open.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 23:04:03 UTC (15:04:03 PST).\\
+Original manuscript completed 17 December 2026, 23:03:59 UTC (15:03:59 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/single}{\texttt{problems/erdos470-i/single}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{smooth} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/smooth_divisor_sums.md}
+{Restrictions on the odd primes of an odd divisor sum}, research notes.
+\bibitem{leaders} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/length_leaders.md}
+{Bounding the shared divisor-sum prime independently of multiplicity},
+research notes.
+\bibitem{cyclic} OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}
+{Beal's conjecture, mathematical source}, revision
+\texttt{d8a83e95f278}. See \texttt{Main.lean} and, under
+\texttt{Cyclic}, \texttt{Global.lean}, \texttt{Cover.lean},
+\texttt{Local.lean}, \texttt{Bridge.lean} and
+\texttt{FiberNumbers.lean}.
+\bibitem{jets} OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets}
+{Local valuation estimates}, same revision. See the definition in
+\texttt{Jets.lean} and the quotient and integer estimates in
+\texttt{Jets/Algebra.lean} and \texttt{Jets/Cast.lean}.
+\bibitem{bm} Y. Bugeaud and P. Mih\u{a}ilescu,
+\href{https://doi.org/10.7146/math.scand.a-15038}
+{On the Nagell--Ljunggren equation $(x^n-1)/(x-1)=y^q$},
+Math. Scand. \textbf{101} (2007), 177--183.
+\bibitem{nl} OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}
+{Beal's conjecture and primes of order three}, 2026, Section~8.
+\bibitem{grantham} J. Grantham,
+\href{https://arxiv.org/abs/2410.03677v3}
+{No new Goormaghtigh primes up to $10^{700}$},
+arXiv:2410.03677v3, corrected version of 17 October 2026.
+\bibitem{pham} M.~K. Pham,
+\href{https://hexagonmath.org/2612.03209v1}
+{Spectral height bounds for Goormaghtigh's conjecture and powerful
+repunits}, preprint, 2026.
+\bibitem{mit} \href{https://math.mit.edu/~drew/beal/}
+{Independent verification of Beal's conjecture and Fermat's Last
+Theorem}, family 385, source revision \texttt{d8a83e95f278}.
+\end{thebibliography}
+\end{document}

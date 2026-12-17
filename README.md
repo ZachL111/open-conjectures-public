@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T21:51:09Z` (`17 December 2026, 21:51 UTC` / `13:51 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 182 public preprints (1407 pages total), 60 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T23:04:03Z` (`17 December 2026, 23:04 UTC` / `15:04 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 183 public preprints (1414 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -20,7 +20,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 
 [Research guide to Erdős 470(i)](problems/erdos470-i/)
 
-- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 36 papers
+- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 37 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
@@ -32,7 +32,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 
 ## Lean 4.33.1 Formalizations
 
-All 60 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -96,8 +96,9 @@ All 60 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | [`problems/erdos-moser-three-pairs/lean`](problems/erdos-moser-three-pairs/lean/) | The completion identity, common-divisor congruence, polynomial identity, invariance under shear and a three-minor identity. The number theoretic estimates are written proofs. |
 | [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | [`problems/hadwiger-stability/lean`](problems/hadwiger-stability/lean/) | The scaling inequality, two growth steps, explicit costs and two scalar code-size bounds. Geometry and the sampling proof remain on paper. |
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
+| [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (182 Preprints)
+## Published Papers (183 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -285,6 +286,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 180 | [The excess of a primitive weird number](problems/erdos470-i/excess/excess.pdf) | For every primitive weird number, with L = log(2n/E) and d distinct prime factors, d log d is at most (2+o(1))L and log n is at most (1+o(1))L^2/log L. No restriction on prime exponents. | [Code & checks](problems/erdos470-i/excess/) | 8 | `2026-12-17 21:16:15Z` | `2026-12-17 21:16:12Z` |
 | 181 | [Primitive weird numbers are sparse among primitive abundant numbers](problems/erdos470-i/relative/relative.pdf) | The proportion of primitive abundant numbers that are weird tends to zero, including within the odd and odd squarefree families. The proof pairs a new upper estimate with a construction avoiding small primes. | [Code & checks](problems/erdos470-i/relative/) | 11 | `2026-12-17 21:51:08Z` | `2026-12-17 21:51:05Z` |
 | 182 | [Thin rectangles on modular hyperbolas and three arithmetic congruences](problems/erdos470-i/inversebox/inversebox.pdf) | A uniform bound of sqrt(X) exp(−δT) for sporadic solutions of bF(n) = an + c, where T = (log X (log log X)^2)^(1/3). Applies to weird numbers of small excess, totient congruences and Dedekind psi. | [Code & checks](problems/erdos470-i/inversebox/) | 10 | `2026-12-17 21:51:09Z` | `2026-12-17 21:51:05Z` |
+| 183 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | For odd n coprime to its divisor sum, if that sum has at most one odd prime factor, its ratio to n is below 991/500. This excludes both signed offsets of two for n above three in this class. | [Code & checks](problems/erdos470-i/single/) · [Lean](problems/erdos470-i/single/lean/) | 7 | `2026-12-17 23:04:03Z` | `2026-12-17 23:03:59Z` |
 
 ## Supporting Shared Verification Directories
 
