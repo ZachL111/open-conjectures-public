@@ -1,0 +1,399 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Negative dependence in random forests with vertex weights},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{1}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Random forests with vertex weights}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\p}{\mathbf p}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\st}{\mathcal T}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Negative dependence in random forests\\[.2em] with vertex weights\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 11:35 UTC (03:35 PST)\par}
+\end{center}
+\begin{abstract}
+On the complete graph with edge weights $w_{ij}=x_ix_j$, we give a
+candidate proof that the events of containing two prescribed, edge-disjoint
+sets in a random unrooted forest are negatively correlated. The conclusion
+persists under conditioning on further inclusions. We also allow a set of
+vertices with proportional external weights in an arbitrary weighted graph.
+For edges inside this set we prove the same inequalities. The proof splits
+one vertex into four and uses real-rootedness of the degree polynomial of
+one extra vertex. We also exhibit a matching on six vertices where the
+marginal polynomial fails real stability.
+\end{abstract}
+
+\section{Results}
+On a finite graph assign each unrooted spanning forest $F$, including
+isolated vertices, probability proportional to $\prod_{g\in F}w_g$.
+All weights are real and nonnegative. Write $Z$ for the sum of these
+products. For distinct edges $e,f$ put
+\[
+ \Delta_{ef}= Z_e Z_f - Z Z_{ef},
+ \qquad Z_e=\partial_{w_e}Z,\quad Z_{ef}=\partial_{w_e}\partial_{w_f}Z,
+\]
+taking derivatives in independent edge indeterminates before evaluating.
+The covariance of the edge indicators is $-w_e w_f\Delta_{ef}/Z^2$.
+
+The forest conjecture associated with Kahn, Pemantle, Grimmett and Winkler,
+and Semple and Welsh asks for $\Delta_{ef}\ge0$ on every graph
+\cite{GW,P}. We treat a family closed under the contractions of interest.
+
+\begin{theorem}\label{main}
+Let $U$ be a set of vertices in a graph with an arbitrary weighted
+background on the remaining vertices $V$. For nonnegative $c,x_i,y_v$
+suppose
+\[
+ w_{ij}=c x_ix_j\quad (i,j\in U,\ i\ne j),\qquad
+ w_{iv}=x_i y_v\quad(i\in U,\ v\in V).
+\]
+Missing edges have weight zero. For any two disjoint sets $A,B$ of
+edges inside $U$,
+\[
+ \Pr(A\cup B\subseteq F)\le \Pr(A\subseteq F)\Pr(B\subseteq F).
+\]
+The inequality persists conditional on containing any third set of edges
+inside $U$ whenever that conditioning event has positive probability.
+In particular this applies to the entire complete graph with
+$w_{ij}=x_ix_j$.
+\end{theorem}
+
+The two sets need not have disjoint vertex sets. This conclusion concerns
+containment events. Negative association would concern all increasing
+events on disjoint edge sets.
+
+\begin{theorem}\label{ray}
+For four distinct vertices $1,2,3,4\in U$, the difference
+$\Delta_{12,34}$ is nonnegative and is strictly positive if
+$c>0$ and the four masses are positive. This holds at arbitrary
+nonnegative weights on the two tested edges. Consequently the marginal
+on any matching inside $U$ is Rayleigh, meaning that its distinct
+coordinates are negatively correlated under all nonnegative external
+fields.
+\end{theorem}
+
+Indeed, for each two edges of the matching, the others lie entirely
+in the background when the four endpoints are retained. Changing their
+weights does not disturb the required hypotheses.
+
+\subsection*{Prior work}
+Gupta \cite{G} proves pairwise negative correlation on the uniform
+complete graph. Shmalo \cite{S} proves the common-fugacity case for every
+positive fugacity. These specializations do not remain uniform after
+contraction. Purbhoo \cite{P} proves the adjacent case on general graphs
+and gives a family of stable polynomials. We use its diagonal
+specialization. The additional argument here treats disjoint edges by
+expressing a four-vertex extension in terms of one real-rooted polynomial.
+It does not handle four arbitrary neighborhoods.
+
+\section{One new vertex}
+For a weighted graph on $V$ define
+\[
+ P(\mathbf z)=\sum_{F\in\FF(V)}\wt(F)
+    \prod_{C\in\mathrm{comp}(F)}\left(1+\sum_{v\in C}z_v\right).
+\]
+Here $\FF(V)$ denotes its forests, $\wt$ is the product of edge
+weights and $C$ ranges over vertex sets of components. This is the
+forest sum after adding one vertex with incident weights $z_v$.
+Each component can receive at most one edge from that vertex.
+
+\begin{lemma}[Purbhoo, diagonal specialization]\label{star}
+The polynomial $P$ is real stable. Its specialization
+$R(m)=P((m y_v)_{v\in V})$ has only strictly negative roots for
+$y_v\ge0$, allowing a constant polynomial.
+\end{lemma}
+
+\begin{proof}
+We give a direct version of \cite[Theorem 4.2 and Lemma 5.1]{P}.
+Write $L$ for the weighted Laplacian on $V$. Start with
+\[
+ \det\left(L+\operatorname{diag}\left(
+       1+z_v+\sum_{g\ni v} u_g\right)_{v\in V}\right).
+\]
+This is stable in all variables because when their imaginary parts
+are positive the imaginary part of the matrix is positive definite.
+For each edge $g$ average the two substitutions
+$u_g=\pm i\sqrt{w_g}$. This preserves stability or yields the zero
+polynomial. Indeed, first shift both arguments upward by $i\epsilon$
+for $\epsilon>0$. With the remaining variables in the upper half-plane,
+the shifted univariate polynomial has all roots strictly below the
+real axis. At $i\sqrt{w_g}$ its modulus strictly exceeds that at
+$-i\sqrt{w_g}$, by comparing distances to each root, unless it is
+constant or $w_g=0$. Those two cases are immediate. Take the limit
+by Hurwitz's theorem.
+
+By the rooted matrix-forest formula, the original determinant counts
+forests with one vertex marked per component, carrying its displayed
+diagonal weight. To see the formula, factor $L$ using an oriented
+incidence matrix and expand by Cauchy--Binet with extra identity
+columns for the roots. The chosen columns have determinant zero
+in the presence of a cycle or an unrooted component. With one root
+per tree its absolute value is one by leaf removal.
+
+Each variable $u_g$ occurs at most twice. Under averaging a single
+occurrence vanishes and two occurrences contribute $-w_g$. In the
+latter case the endpoints are roots in distinct components. Join the
+components by $g$, designating this edge as their root. All such
+joins use disjoint pairs of components. Conversely cutting each
+designated root edge recovers the two original vertex roots. For any
+resulting tree $C$, the sum of possible root weights is
+$|C|+\sum_{v\in C}z_v-(|C|-1)$. The resulting polynomial is therefore
+$P$, with positive constant term. Specialization to $z_v=m y_v$,
+by continuity for zero weights, and real coefficients give real
+roots. Nonnegative coefficients and a positive constant term exclude
+nonnegative roots.
+\end{proof}
+
+For completeness, this gives $\Delta_{ef}\ge0$ whenever $e,f$ share a
+vertex. Take that vertex as the new vertex. Fixing the other spoke
+weights at nonnegative values leaves a stable polynomial
+$a+bz+cw+dzw$ by continuity. Solving for $w$ shows that $bc-ad\ge0$,
+since otherwise $w=-(a+bz)/(c+dz)$ is in the upper half-plane
+when $z$ is there.
+
+\section{Splitting a vertex}
+Keep the background fixed, put $t=\sum_{v\in V}y_v$, and use the operator
+\[
+ \st=(t+cm)-\frac{d}{dm},\qquad H=\frac{\st R}{m},\qquad
+ J=\st H,\qquad K=\st J .
+\]
+The identity $R'(0)=tR(0)$ makes $H$ a polynomial.
+For two new masses $a,b$ write $Z(a,b)$ for the resulting sum, with
+edge weight $cab$ and background attachments as in Theorem~\ref{main}.
+
+\begin{lemma}\label{split}
+For $m=a+b$,
+\[
+                     Z(a,b)=R(m)+ab H(m).
+\]
+\end{lemma}
+\begin{proof}
+Fix a background forest and write $Y_C=\sum_{v\in C}y_v$.
+After removing the two new vertices, each component can join neither
+or just one of them, giving a factor $1+mY_C$. If the new vertices
+are linked, the link is either their common edge, of weight $cab$,
+or uses a single component $C$ with weight $abY_C^2$.
+Two links would give a cycle. Hence with $D(m)=\prod_C(1+mY_C)$,
+the multiplier of the background weight is
+\[
+ D+ab\left(cD+\sum_C Y_C^2\frac{D}{1+mY_C}\right)
+ =D+\frac{ab}{m}\bigl((t+cm)D-D'\bigr).
+\]
+Summing proves the identity.
+\end{proof}
+
+A subscript $a$ on $R,H$ means a vertex of mass $a$ is first moved
+into the background, with attachment coefficient $ca$ for later
+vertices. Thus $t$ becomes $t+ca$. Let $z$ be the remaining mass
+and put $m=z+a$. Lemma~\ref{split} gives
+\[
+ R_a(z)=R(m)+azH(m),\qquad H_a(z)=H(m)+aJ(m).
+\]
+The second identity follows on applying $\st$ in $z$ to the first
+and dividing by $z$. Applying it twice gives
+\[
+ H_{a,b}(z)=H(m)+(a+b)J(m)+abK(m),\qquad m=z+a+b .
+\]
+Here each operator on the translated argument has the same
+multiplication factor $t+cm$.
+
+With $m$ now the sum of all new masses and $e_j$ their elementary
+symmetric functions, this yields
+\[
+ \begin{array}{ll}
+ Z=R+e_2 H+e_3 J &\text{for three vertices},\\
+ Z=R+e_2 H+e_3 J+e_4 K &\text{for four vertices}.
+ \end{array}
+\]
+Indeed, split the final mass into two, applying the lemma with the
+earlier vertices in the background. The additional terms are the
+product of the two split masses times $H_a$ or $H_{a,b}$, respectively.
+
+\section{The two inequalities}
+\begin{proof}[Proof of Theorem~\ref{ray}]
+Move all other vertices into the background. We may assume $c>0$
+and positive masses by continuity for the weak assertion.
+Put $a=x_1+x_2$, $b=x_3+x_4$, $p=x_1 x_2$, $q=x_3 x_4$ and
+$m=a+b$. Contracting a forced edge adds the two masses because
+parallel weights add and loops are discarded. Put $D=R+abH$.
+At the given product weights the expansions above give
+\begin{align*}
+ Z_{12,34}&=D, &
+ Z_{12}&=D+q(H+aJ),\\
+ Z_{34}&=D+p(H+bJ), &
+ Z&=D+p(H+bJ)+q(H+aJ)+pqK .
+\end{align*}
+Thus
+\begin{equation}\label{two}
+ \frac{\Delta_{12,34}}{pq}
+ =\bigl(H^2+mHJ-RK\bigr)+ab\bigl(J^2-HK\bigr).
+\end{equation}
+The difference is independent of both tested weights by multiaffinity.
+
+Write the roots of $R$ as $-\rho_i$, repeated with multiplicity.
+Since $R'(0)=tR(0)$, we have $t=\sum_i1/\rho_i$. Thus
+\[
+ B:=\frac{H}{R}=c+\sum_i\frac{1}{\rho_i(m+\rho_i)}.
+\]
+In particular $H$ has only real roots. Indeed for a nonempty sum
+the imaginary part of $B$ is strictly negative in the upper half-plane.
+For an empty sum $H=cR$. Now $J^2-HK=cH^2+(H')^2-HH''>0$
+at $m>0$ by logarithmic differentiation of the real-rooted $H$.
+
+For the first bracket in \eqref{two}, the product rule gives
+\[
+ J/R=mB^2-B',\qquad K/R=m^2 B^3-3mBB'-B^2+B'' .
+\]
+Consequently
+\begin{align*}
+ \frac{H^2+mHJ-RK}{2R^2}
+ &=B(B+mB')-\tfrac12 B''\\
+ &=\left(c+\sum_i\frac{1}{\rho_i(m+\rho_i)}\right)
+   \left(c+\sum_i\frac{1}{(m+\rho_i)^2}\right)
+   -\sum_i\frac{1}{\rho_i(m+\rho_i)^3}.
+\end{align*}
+The last sum cancels precisely the diagonal terms of the double sum.
+All remaining terms are nonnegative and include $c^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Conditioning on an acyclic set inside $U$ amounts to contracting
+each of its connected components into a vertex of the summed mass.
+Distinct remaining edges can become parallel. Given that an edge
+between the new vertices is selected, the original label is chosen
+in proportion to its weight, independently across different pairs.
+Hence negative correlation for two individual remaining edges follows
+from Theorem~\ref{ray} and the adjacent case, with parallel edges
+mutually exclusive and loops impossible.
+
+This remains valid after any further feasible inclusions. Remove the
+already prescribed edges from $A,B$. If simultaneous inclusion is
+impossible, the conclusion is immediate. Otherwise expose the edges of
+$B$ in order. Conditional on any prefix, requiring the edges of $A$
+one at a time cannot increase the probability of the next edge of $B$.
+Multiplying the conditional inequalities proves the result.
+\end{proof}
+
+\section{Negative association on a matching}
+
+\begin{corollary}
+Let $M$ be a matching inside $U$ in Theorem~\ref{main}. Assume that,
+apart from at most one edge of $M$, each edge has the same unordered
+pair of endpoint masses. Then the marginal on $M$ is negatively
+associated, even after arbitrary positive external fields on $M$
+and conditioning on any prescribed pattern of zeros and ones on part
+of $M$ of positive probability.
+\end{corollary}
+
+\begin{proof}
+Before applying the fields, permutations of the matching edges with
+the common pair of masses are induced by weight-preserving vertex
+permutations. Thus the marginal is almost symmetric, meaning that
+its generating polynomial is symmetric in all but at most one variable.
+Theorem~\ref{ray} gives the Rayleigh property. The conclusion is
+now the implication from Rayleigh to $\mathrm{CNA}^{+}$ in Borcea,
+Br\"and\'en and Liggett \cite[Corollary 6.6]{BBL}.
+\end{proof}
+
+In particular, for any matching of the uniform complete graph,
+two increasing functions on disjoint parts of that matching have
+nonpositive covariance. 
+
+\subsection*{Failure of real stability}
+The matching statement in Theorem~\ref{ray} need not give a real
+stable marginal. For $K_6$ give the edges $12,34,56$ weight $z$ and
+the others weight $1/100$. The diagonal forest sum multiplied by
+$100^5$ is
+\[
+ 11268161184+33790977600z+33770880000z^2+11248000000z^3 .
+\]
+Its discriminant is $-2091835957248\cdot10^{18}<0$. A real stable
+polynomial on the three matching weights would have real-rooted
+diagonal specialization. The coefficient calculation can be
+reproduced by enumerating forests, starting at the discrete partition.
+For each edge either skip it, or, when its endpoints lie in distinct
+blocks, multiply by its weight and merge those blocks. Sum the final
+weights. This is the calculation in the accompanying script.
+
+\newpage\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The verifier compares the four-vertex formulas with enumeration in
+216 weighted examples and checks the six-vertex obstruction. The proofs
+are analytic. Negative correlation for general graphs remains open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 11:35 UTC (03:35 PST).
+Original manuscript completed 17 December 2026, 11:06 UTC (03:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/vertex-forests}{\texttt{problems/vertex-forests}}.
+
+\begin{thebibliography}{9}\small\setlength{\parskip}{0pt}\setlength{\itemsep}{1pt}
+\bibitem{GW} G. Grimmett and S. Winkler.
+\href{https://doi.org/10.1002/rsa.20012}{Negative association in uniform
+forests and connected graphs}. Random Structures Algorithms 24 (2004),
+444--460.
+\bibitem{G} A. Gupta. \href{https://doi.org/10.5281/zenodo.21833802}{Edges
+of the uniform random forest of $K_n$ are pairwise negatively correlated
+for every $n$}. Preprint, 2026.
+\bibitem{S} Y. Shmalo.
+\href{https://github.com/yspennstate/kn-forest-negative-correlation}{Negative
+edge correlation for weighted spanning forests of complete graphs}.
+GitHub manuscript, 2026.
+\bibitem{P} K. Purbhoo. \href{https://arxiv.org/abs/2612.21051}{Negative
+correlation for spanning forests}. arXiv:2612.21051 (2026), especially
+Conjecture 1.1, Theorem 1.2, Theorem 4.2 and Lemma 5.1.
+\bibitem{BBL} J. Borcea, P. Br\"and\'en and T. M. Liggett.
+\href{https://arxiv.org/pdf/0707.2340\#page=41}{Negative dependence
+and the geometry of polynomials}. J. Amer. Math. Soc. 22 (2009),
+521--567. Corollary 6.6.
+\end{thebibliography}
+\end{document}

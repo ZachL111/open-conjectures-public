@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T10:56:09Z` (`2026-12-17T02:56:09-08:00`)
+Last updated: `2026-12-17T11:35:22Z` (`2026-12-17T03:35:22-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 67 PDFs from LaTeX source, re-verify all 11 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 75 PDFs from LaTeX source, re-verify all 11 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -109,6 +109,34 @@ sh problems/hypergeometric-intersection/verify.sh
 
 [Strict Condorcet winners](problems/buckley-westen/) checks election counts and derivative identities exactly and samples the Gaussian inequality numerically. [Gaussian intersections](problems/hypergeometric-intersection/) uses integer bounds for every positive-margin table of total at most 40. Each program compares its output with a saved transcript. The universal claims rely on the mathematical arguments in the papers.
 
+### Preprints 68–75
+
+Run each script from the repository root with Python 3.11 or later. The first six use the standard library. The last two require `mpmath==1.3.0` in the active Python environment. Each script compares its output with the saved transcript and stops on a difference. Leave Python assertions enabled.
+
+```sh
+sh problems/john-sections/verify.sh
+sh problems/hypercube-winners/verify.sh
+sh problems/tusnady/verify.sh
+sh problems/gaussian-increments/verify.sh
+sh problems/condorcet-margins/verify.sh
+sh problems/vertex-forests/verify.sh
+sh problems/beta-gamma-counts/verify.sh
+sh problems/hypergeometric-coupling/verify.sh
+```
+
+The finite checks play different roles in these results.
+
+| Preprint | Scope of verification |
+|---|---|
+| [68. Central sections](problems/john-sections/) | Numerical scalar and variation checks, exact projection and partition cases. The proof is analytic. |
+| [69. Local winners](problems/hypercube-winners/) | Exhaustive small cube counts and rational checks of the inequalities used in the case split. |
+| [70. Binomial coupling](problems/tusnady/) | Integer bounds for 2,450 cases through sample size 99. This certificate is part of the argument with corrected centering. |
+| [71. Gaussian increments](problems/gaussian-increments/) | The counterexamples are analytic. The replacement theorem uses a certificate covering 2,293 rectangles. |
+| [72. Condorcet margins](problems/condorcet-margins/) | Exact checks of identities and constants. The voter comparison covers sufficiently many candidates for each fixed even electorate. |
+| [73. Forests](problems/vertex-forests/) | Exact weighted examples and the obstruction to stability. The main theorem concerns a restricted class of weights. |
+| [74. Beta and gamma counts](problems/beta-gamma-counts/) | Numerical tests at the proposed optima and beyond. |
+| [75. Hypergeometric coupling](problems/hypergeometric-coupling/) | Numerical tests of 9,785 quantile cells. The deduction assumes the proposed intersection bound in [paper 67](problems/hypergeometric-intersection/). |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -126,4 +154,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 67 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 75 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

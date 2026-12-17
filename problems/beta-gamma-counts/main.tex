@@ -1,0 +1,342 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp counts for comparing beta and gamma probabilities},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp counts for beta and gamma comparisons}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp counts for comparing\\beta and gamma probabilities\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 11:35 UTC (03:35 PST)\par}
+\end{center}
+
+\begin{abstract}
+Fix the two shape parameters of a beta distribution and compare its upper
+tail with a gamma probability by matching signed likelihood roots.
+We propose the largest lower count and smallest upper count valid at
+every scale. The lower count solves one scalar equation when it exists.
+For an integer threshold $m$ it lies strictly between $m-1/2$ and $m$,
+improving on the half-step comparison claimed by Kang. For sufficiently
+small nonintegral shapes no positive lower count works. We also give
+binomial tail bounds and a direct proof of the sharp Poisson half-step.
+\end{abstract}
+
+\section{Matching the two roots}
+Let $m,k>0$ be real numbers, $B\sim\mathrm{Beta}(m,k)$ and
+$Y\sim\mathrm{Gamma}(k,\text{rate }k)$. For $0<q<1$ write $P(q)=\Prob(B>q)$.
+Given a count $h>0$, put $c=h/k$, $q_0=c/(1+c)$ and
+\[
+ D=c\log\frac{q_0}{q}+\log\frac{1-q_0}{1-q},
+ \qquad f(y)=y-1-\log y .
+\]
+There is a unique $y>0$ with $f(y)=D$ and
+$\sg(y-1)=\sg(q_0-q)$. Indeed $D$ has minimum zero at $q_0$,
+and $f$ decreases from infinity to zero on $(0,1]$ and increases
+from zero to infinity on $[1,\infty)$. Define
+\[
+ U_h(q)=\Prob(Y\le y),\qquad
+ C_h=\frac{\Gamma(m)}{\Gamma(m+k)}e^{-k}
+            \frac{(h+k)^{h+k}}{h^h},
+ \qquad C_0=\lim_{h\downarrow0}C_h .
+\]
+For fixed $q$, the function $h\mapsto U_h(q)$ increases strictly.
+Indeed $\partial_cD=\log(c(1-q)/q)$ is negative for $q_0<q$ and
+positive for $q_0>q$. The matching branch of $f$ changes at the same point.
+
+\begin{theorem}\label{main}
+If $C_0<1$, let $h_*=h_*(m,k)$ be the unique positive solution of
+$C_{h_*}=1$. Then
+\[
+ \max(0,m-\tfrac12)<h_*<m,\qquad
+ U_{h_*}(q)<P(q)<U_m(q)\quad(0<q<1).
+\]
+The largest lower count valid for every $q$ is $h_*$. If $C_0\ge1$,
+no positive lower count works. In both cases $m$ is the smallest
+upper count valid for every $q$. For $m\ge1/2$ we always have $C_0<1$.
+\end{theorem}
+
+For example, $h_*(1,1)=0.5422114197\ldots$, compared to $1/2$ for
+the half-step rule. When $k=1$, $C_0=1/(em)$, so $m\le1/e$ gives
+an explicit range with no positive lower count.
+
+\subsection*{The negative binomial comparison}
+For an integer $m\ge1$ let $\theta=q/(1-q)$ and take $M$ with masses
+\[
+ \Prob(M=j)=\frac{(k)_j}{j!}\,q^j(1-q)^k,\qquad
+ (k)_j=\Gamma(k+j)/\Gamma(k).
+\]
+Then $\Prob(M<m)=P(q)$ by differentiating the finite sum and matching
+the two values at zero. The variable $X=k\theta Y$ has gamma shape $k$
+and scale $\theta$. In the notation of Harremo\"es \cite{H}, the signed
+likelihood roots at $h$ and $k\theta y$ agree, since
+\[
+ G_{\mathrm{neg}(k,\theta)}(h)=\sg(h-k\theta)\sqrt{2kD},
+ \qquad G_{\Gamma(k,\theta)}(k\theta y)=\sg(y-1)\sqrt{2kf(y)} .
+\]
+Both roots increase strictly in their argument. Thus for the $x$ satisfying
+$\Prob(X\le x)=\Prob(M<m)$, Theorem~\ref{main} gives
+\[
+ G_{\mathrm{neg}(k,\theta)}(h_*)<G_{\Gamma(k,\theta)}(x)
+                < G_{\mathrm{neg}(k,\theta)}(m).
+\]
+Harremo\"es \cite[Theorem 6.3 and Section 9]{H} gave the integer bounds
+and proposed raising the lower count from $m-1$ to $m-1/2$. Kang
+\cite{K} reports this improvement for all shapes and scales.
+Our question is how far the lower count can move for each fixed $(m,k)$.
+Only the abstract of \cite{K} was available for comparison.
+We leave priority for the parameter-dependent result open.
+
+\section{Locating the counts}
+The logarithmic derivative of $C_h$ is $\log(1+k/h)>0$. Writing
+$\psi=(\log\Gamma)'$ and integrating gives
+\[
+ \log C_h=\int_0^k \bigl[\log(h+t)-\psi(m+t)\bigr]\,dt
+ \qquad (h\ge0).
+\]
+We use $\psi(x)<\log x$ for $x>0$, by strict log-convexity and
+the gamma recurrence. For $x>1/2$ one also has $\psi(x)>\log(x-1/2)$.
+Indeed $\psi(x)-\log(x-1/2)$ strictly decreases under the shift
+$x\mapsto x+1$, since
+\[
+ \frac1x<\int_{x-1/2}^{x+1/2}\frac{du}{u}.
+\]
+The difference tends to zero by the convexity bounds
+$\log(x-1)<\psi(x)<\log x$ for $x>1$. Consequently $C_m>1$ and,
+for $m\ge1/2$, $C_{m-1/2}<1$. This includes $m=1/2$, where the
+logarithm at zero is integrable. These facts prove the existence
+and location assertions concerning the root of $C_h=1$.
+
+\subsection*{A necessary condition at the right endpoint}
+Set $d=(1+c)q-c$ and $a=m-h$. With primes denoting $q$ derivatives,
+\[
+ D'=\frac{d}{q(1-q)},\qquad \frac{y-1}{y}y'=D'.
+\]
+Since $P'=-q^{m-1}(1-q)^{k-1}/\mathrm{B}(m,k)$ and
+$U_h'=k^ky^{k-1}e^{-ky}y'/\Gamma(k)$, substitution of
+$y^ke^{-ky}=e^{-k-kD}$ gives
+\begin{equation}\label{ratio}
+ R(q)=\frac{U_h'(q)}{P'(q)}
+       = C_h\frac{d q^{-a}}{1-y}\qquad(q\ne q_0).
+\end{equation}
+The singularity at $q_0$ is removable. Taylor expansion at the two
+minima gives $y-1\sim-\sqrt{D''(q_0)}(q-q_0)$. Both $U_h$ and $P$
+decrease from 1 to 0. As $q\uparrow1$, $y\to0$ and $R(q)\to C_h$.
+If $C_h>1$, integration from $q$ to 1 gives $U_h(q)>P(q)$ near 1.
+Thus $C_h\le1$ is necessary for any lower count. This proves the
+nonexistence assertion when $C_0\ge1$.
+
+\section{The largest lower count}
+Take $h=h_*$ so that $C_h=1$ and $0<a<1/2$. Put
+\[
+ w=1-dq^{-a},\qquad J=f(w)-D .
+\]
+For $d>0$ we have $dq^{-a}<q^{1-a}<1$, so $w$ is always positive.
+The numbers $w,y$ lie on the same side of 1. On each branch,
+$f$ increases with distance from 1, and $R=|w-1|/|y-1|$ away
+from $q_0$. Therefore $R-1$ and $J$ have the same sign.
+Differentiation yields
+\begin{align*}
+ J'&=\frac{d\,E(q)}{q^{2a+1}(1-q)w},\\
+ E(q)&=(1-q)\bigl((1-a)(1+c)q+ac\bigr)-q^{2a}+d q^a .
+\end{align*}
+Here $E(0)=ac>0$, $E(q_0)=q_0-q_0^{2a}<0$ and $E(1)=E'(1)=0$.
+Moreover $E'''(q)<0$ for $q>0$. The quadratic term disappears
+and each of $-q^{2a}$, $-c q^a$ and $(1+c)q^{1+a}$ has strictly
+negative third derivative. If there were two distinct zeros in $(0,1)$,
+these and the double zero at 1 would force a zero of $E'''$ by repeated
+applications of Rolle's theorem. Hence there is exactly one interior
+zero, say $q_1\in(0,q_0)$.
+
+It follows that $J$ decreases to $q_1$, increases to $q_0$ and then
+decreases on $(q_0,1)$. We have $J(q_0)=0$ and $J(0+)=+\infty$
+since $w\sim c q^{-a}$ grows faster than $D=O(|\log q|)$. Thus $R-1$
+changes sign once, from positive to negative, with possible isolated
+equality at $q_0$. As $(P-U_h)'=P'(1-R)$ and $P'<0$, the difference
+$P-U_h$ increases and then decreases. Both its endpoint limits are
+zero, so it is strictly positive throughout $(0,1)$. The necessary
+condition at 1 now proves optimality.
+
+\section{The smallest upper count}
+Take $h=m$ and write $C=C_m>1$, $w=1-Cd$ and
+$b=(c+1/C)/(1+c)\in(q_0,1)$. For $b\le q<1$,
+$R(q)>1$ by $Cd\ge1$ and $0<1-y<1$. On $0<q<b$, set $J=f(w)-D$
+as before. Again $J$ has the sign of $R-1$ away from $q_0$, and
+\[
+ J'=\frac{d\,E(q)}{q(1-q)w},\qquad
+ E(q)=C^2(1+c)q(1-q)-1+Cd .
+\]
+This concave quadratic is negative at 0 and positive at $b$ and 1.
+Its unique zero in $(0,b)$ is denoted by $r$. We have
+$J(0+)=-\infty$, $J(q_0)=0$ and $J(b-)=+\infty$.
+
+If $r<q_0$, then $J$ increases to a positive maximum at $r$, decreases
+to zero at $q_0$ and then increases. If $r>q_0$, then $J$ increases
+to zero at $q_0$, decreases to a negative minimum at $r$ and then
+increases. For $r=q_0$ it increases throughout. In every case $R-1$
+has just one sign change, from negative to positive. Thus
+$(U_m-P)'=P'(R-1)$ changes from positive to negative. The two endpoint
+limits of $U_m-P$ are zero, giving strict positivity in between.
+
+Finally, if $0<h<m$, then $y\sim c|\log q|$ as $q\downarrow0$
+since $f(y)\sim y$ at infinity. In \eqref{ratio} we have $a>0$ and
+$d\to-c$, so $R(q)\to\infty$. Integrating from 0 gives $U_h<P$
+near zero. This proves optimality and completes Theorem~\ref{main}.
+
+\section{Bounds for the binomial distribution}
+For real $N>x>0$ and $0<p<1$ define
+\[
+ G_{N,p}(x)=\sg(x-Np)\sqrt{2\left[
+ x\log\frac{x}{Np}+(N-x)\log\frac{N-x}{N(1-p)}\right]}.
+\]
+Let $\Phi$ denote the standard normal distribution function.
+
+\begin{corollary}
+For $L\sim\mathrm{Bin}(n,p)$, $n\ge1$ and an integer $0\le j<n$, put
+$h_-=h_*(j+1,n-j)$ and $h_+=h_*(n-j,j+1)$. Then
+\[
+ \Phi\bigl(G_{n-j+h_-,p}(h_-)\bigr)<\Prob(L\le j)<
+ \Phi\bigl(G_{j+1+h_+,p}(j+1)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The binomial-beta identity gives $\Prob(L\le j)=P(p)$ with
+$(m,k)=(j+1,n-j)$. For this $k$ and $q=p$,
+$G_{k+h,p}(h)=\sg(y-1)\sqrt{2kf(y)}$.
+The gamma comparison of \cite[Theorem 4.2]{H} gives
+$\Phi(G_{k+h,p}(h))\le U_h(p)$. To see the comparison directly, set
+$v=\sg(y-1)\sqrt{2kf(y)}$. The slope of $\Prob(Y\le y)$ as a function
+of $\Phi(v)$ is a positive constant times $v/(y-1)$. Its logarithmic
+derivative for $y\ne1$ is
+\[
+ \frac{1-y^2+2y\log y}{2y(y-1)f(y)}<0.
+\]
+Indeed the numerator vanishes at 1 and its derivative equals $-2f(y)$.
+The slope is continuous at 1, so this distribution function is strictly
+concave in $\Phi(v)$ with common endpoint values 0 and 1.
+Now apply Theorem~\ref{main} at $h=h_-$.
+The lower bound for $n-L$ at $n-j-1$ yields the upper bound by the
+identity $G_{N,1-p}(x)=-G_{N,p}(N-x)$.
+\end{proof}
+Monotonicity of the matched root in $h$ improves both bounds obtained
+by the half-step choices in \cite{K}. Optimality of the counts in
+Theorem~\ref{main} concerns the beta-to-gamma comparison. A subsequent
+normal comparison could leave room for further improvement.
+
+\section{The Poisson half-step}
+Taking $p=\lambda/n$ and sending $n$ to infinity in the lower
+half-step formula gives the weak form of the prediction in
+\cite[p.~965]{H}. For completeness we give a direct proof of
+strictness and optimality.
+
+\begin{proposition}
+Let $L\sim\mathrm{Poisson}(\lambda)$ with $\lambda>0$, and fix an integer
+$j\ge0$. For $h>0$ put $t=\lambda/h$ and $z=\sg(t-1)\sqrt{2h f(t)}$.
+Then $h=j+1/2$ is the largest count for which
+$\Phi(-z)<\Prob(L\le j)$ for all $\lambda>0$.
+\end{proposition}
+\begin{proof}
+Take $h=j+1/2$. The gamma distribution function $F$ with shape $j+1$
+and rate one satisfies $F(\lambda)=1-\Prob(L\le j)$ by integration
+by parts. Using $z\,dz/dt=h(t-1)/t$, we obtain
+\[
+ \frac{dF(\lambda)}{d\Phi(z)}=
+ \frac{\sqrt{2\pi}\,h^j e^{-h}}{j!}
+       \frac{\sqrt{t}\,z}{t-1}.
+\]
+The slope extends continuously through $t=1$. Its logarithmic derivative
+for $t\ne1$ equals
+\[
+ \frac{(t+1)\log t-2(t-1)}{2t(t-1)f(t)}>0 .
+\]
+Indeed $\log t-2(t-1)/(t+1)$ vanishes at 1 and has derivative
+$(t-1)^2/[t(t+1)^2]$. Hence $F$ is strictly convex in $\Phi(z)$ with
+common endpoint values 0 and 1, giving $F(\lambda)<\Phi(z)$.
+For fixed $h>j+1/2$, Mills' asymptotic and the leading Poisson term give
+\[
+ \frac{\Phi(-z)}{\Prob(L\le j)}
+ \sim\frac{j!\,e^h}{2\sqrt{\pi}\,h^h}\lambda^{h-j-1/2}
+ \longrightarrow\infty\qquad(\lambda\to\infty).
+\]
+\end{proof}
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex, including parallel research agents, developed the new arguments,
+wrote the verification code, reviewed the proofs internally and prepared
+the manuscript. External human review and definitive priority checks
+remain outstanding.
+
+At 90 decimal digits of working precision, we checked 63 shape pairs,
+468 lower and 567 upper comparisons at the optimal counts, 126 strict
+reversals for stronger counts and 70 Poisson comparisons.
+The proof does not depend on these finite tests. The repository includes
+the code, expected output and notes on related work. The argument
+has not been formalized in a proof assistant.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 11:35 UTC (03:35 PST).
+Original manuscript completed 17 December 2026, 11:00 UTC (03:00 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/beta-gamma-counts}{\texttt{problems/beta-gamma-counts}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{H} P. Harremo\"es.
+\href{https://www.kybernetika.cz/content/2016/6/943/paper.pdf}{Bounds on tail
+probabilities for negative binomial distributions}.
+\emph{Kybernetika} 52 (2016), 943--966.
+\bibitem{K} S. Kang.
+\href{https://doi.org/10.5281/zenodo.23885177}{A half-integer inequality
+between the negative binomial and gamma laws, with binomial tail bounds}.
+Zenodo preprint (2026).
+See the \href{https://aixiv.online/abs/2611.00186}{indexed abstract}
+and \href{https://doi.org/10.5281/zenodo.24810644}{later record}.
+\end{thebibliography}
+\end{document}

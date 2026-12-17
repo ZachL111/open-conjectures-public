@@ -1,0 +1,574 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Condorcet winners and their narrowest victories},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Condorcet winners and their narrowest victories}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\p}{\mathbf p}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Condorcet winners and their\\[.15em] narrowest victories\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 11:35 UTC (03:35 PST)\par}
+\end{center}
+\begin{abstract}
+We give a relative asymptotic for the probability of a strict
+Condorcet winner under impartial culture as both the voter and candidate
+counts tend to infinity, with no restriction on their relative rates.
+The classical Gaussian equivalent holds exactly when the logarithm
+of the candidate count is little-oh of the voter count. We determine
+the conditional law of the winner's narrowest margin in three regimes.
+For each fixed even electorate, adding two voters increases the winning
+probability once there are sufficiently many candidates.
+\end{abstract}
+
+\section{The joint limit}
+There are $m$ candidates and $n$ voters. Rankings are independent uniform
+permutations. For a nonnegative integer $r$ with $\lfloor n/2\rfloor+r<n$, put
+\[
+ h=\lfloor n/2\rfloor+r,\qquad
+ k=n-h,\qquad \delta=n-2h,\qquad L=\log m.
+\]
+Let $Q_r(m,n)$ be the probability that some candidate receives
+at least $h+1$ votes against \emph{each} rival. In particular $Q_0$ is
+the probability of a strict Condorcet winner. Write
+\[
+ d(x)=\tfrac x2\coth(x/2)-1,\quad
+ K(x)=\frac{(1-e^{-x})^2}{d'(x)}\quad (x>0).
+\]
+The function $d$ increases strictly from zero to infinity, as also follows
+from \eqref{bdef} below. Define $s=s_r>0$ by $2k\,d(s)=L$.
+
+\begin{theorem}\label{joint}
+Along every sequence with $m,n\to\infty$ and
+$r=O(1+\sqrt{n/L})$,
+\[
+ \boxed{\displaystyle
+ Q_r(m,n)\ \sim\ \frac{\sqrt{\pi n/54}}{m}\,e^{\delta s}K(s).}
+\]
+\end{theorem}
+For strict majority $\delta$ is zero for even electorates and one for odd
+ones. The term $2k=n+\delta$ in the defining equation for $s$ matters
+when $L$ is very large. Replacing it by $n$ can cause an unbounded
+multiplicative error for odd electorates.
+
+\begin{corollary}\label{iff}
+As $m,n\to\infty$,
+\[
+ Q_0(m,n)\sim\frac{\sqrt{8\pi\log m}}m
+ \qquad\Longleftrightarrow\qquad \log m=o(n).
+\]
+When $L/n\to\infty$, with $\eta=n\bmod 2$,
+\[
+ Q_0(m,n)\sim\frac{\sqrt{2\pi n/27}}m\,e^{2\eta}m^{2\eta/(n+\eta)}.
+\]
+\end{corollary}
+
+\begin{corollary}\label{margin}
+Let $m,n\to\infty$. Condition on the existence of a strict winner. Let $M$ be its
+smallest pairwise vote margin (votes for minus votes against) and put
+$R=(M-2+\eta)/2$, with $\eta=n\bmod 2$. Then
+\begin{enumerate}
+\item If $L/n\to0$, then $\sqrt{12L/n}\,M$ converges in distribution
+to the exponential law of mean one.
+\item If $L/n\to c\in(0,\infty)$ and $d(a)=c$, then for each integer
+$j\ge0$, $\Pr(R\ge j)\to e^{-2aj}$.
+\item If $L/n\to\infty$, then $\Pr(R=0)\to1$.
+\end{enumerate}
+\end{corollary}
+
+\subsection*{Relation to earlier results}
+May's iterated limit \cite{May,Haz} gives the Gaussian equivalent after
+sending $n$ to infinity first. Pittel \cite[Theorem 1.1(a) and question
+immediately after it]{P} asks about relaxing a growth restriction in a
+Gaussian approximation. Corollary~\ref{iff} answers the relative
+asymptotic question. It does not give the same absolute error estimate.
+Sauermann \cite{S} treats fixed odd electorates. Caizergues et al.\
+\cite{C} give expansions at fixed candidate count, including parity
+effects. We discuss fixed electorates in Section~\ref{fixed}.
+
+A GitHub manuscript \cite{MX} gives the joint logarithmic exponent.
+Its companion \cite{MX2} gives exactly the $r=0$, $L/n\to c\in(0,\infty)$
+part of Theorem~\ref{joint}, using a slice at mean $n/2$ and a local
+limit calculation. These results and the common shift in log odds of
+Kim and Shin \cite{KS} are prior work. We center at the integer threshold
+$h$, then change the shift variable to a loss probability with an explicit
+beta weight. The estimates below handle both endpoints of the growth
+range, including arbitrarily slow or fast growth of $m$, and varying
+thresholds. The resulting margin laws compare several quotas at the same
+electorate size.
+
+\subsection*{Proof of the corollaries}
+Write $p_x(u)=ue^x/(1-u+ue^x)$. Direct integration and differentiation give
+\begin{align}
+ d(x)&=\int_0^1\log(1-u+ue^x)\,du-x/2,\nonumber\\
+ d'(x)&=\int_0^1(p_x(u)-u)\,du=(1-e^{-x})b(x),\qquad
+ b(x)=\int_0^1(1-u)p_x(u)\,du.\label{bdef}
+\end{align}
+In particular $b(0)=1/6$, $b(\infty)=1/2$ and $b$ is strictly increasing.
+Also $d''(x)=\int_0^1p_x(u)(1-p_x(u))\,du\le1/6$, since in log odds
+this is the inner product of the logistic density and its translate.
+Cauchy--Schwarz bounds it by its value at zero.
+
+As $x\downarrow0$, $d(x)\sim x^2/12$ and $K(x)\sim6x$. As $x\to\infty$,
+$d(x)=x/2-1+o(1)$ and $K(x)\to2$. These limits prove the two endpoint
+formulas in Corollary~\ref{iff}. In the second regime $s_0=2L/(n+\eta)+2+o(1)$,
+so the even and odd ratios to the Gaussian equivalent tend to zero and
+infinity, respectively. If $L/n\to c\in(0,\infty)$, fix the parity
+on a subsequence. The ratio tends to
+\[
+ \frac{e^{\eta a}(1-e^{-a})^2}{12\sqrt{3d(a)}\,d'(a)},\qquad d(a)=c .
+\]
+This is below one for even $n$, since
+$d'(a)>(1-e^{-a})/6$ and $d(a)>(1-e^{-a})^2/12$ by integration.
+For odd $n$ it exceeds one since $d'(a)\le a/6$, $d(a)\le a^2/12$
+and $e^a(1-e^{-a})^2>a^2$. Subsequence selection proves necessity.
+
+The conditional tail of $R$ at $r$ equals $Q_r/Q_0$. In the first
+regime write $z=\sqrt{12L/n}$. For $r=O(1/z)$ we have
+$s_r\sim s_0\sim z$, so $Q_r/Q_0=\exp(-2rz+o(1))$. Rounding
+$r$ to the nearest integer above any fixed $t/(2z)$ gives the first law.
+In the second regime $s_r,s_0\to a$ for every fixed $r$. In the third
+$s_1,s_0\to\infty$ and $(\eta-2)s_1-\eta s_0\to-\infty$.
+Taking the ratios proves Corollary~\ref{margin}.
+
+\section{A slice at an integer mean}
+Generate rankings by independent uniform scores in $(0,1)$, larger
+being better. Given the scores of one candidate, its pairwise vote totals
+are independent copies of a sum of independent Bernoulli variables with
+those scores as parameters. This is the classical integral representation
+of Maassen and Bezembinder \cite{MB}. There can be at most one winner,
+so multiply its designated-candidate probability by $m$.
+
+Let $U=(u_i)$ range over the slice $0<u_i<1$, $\sum_i u_i=h$, with
+Lebesgue measure in the first $n-1$ coordinates. Its volume $f_n(h)$ is
+the density of the sum of $n$ independent uniforms at $h$. We use $\E_*$ for
+expectation under the normalized measure. Throughout the joint limit,
+$h-n/2=o(\sqrt n)$ and $1\le h<n$ eventually. Put
+\[
+ V=\sum_i u_i(1-u_i),\qquad
+ D(x)=\sum_i\log(1-u_i+u_i e^x)-hx .
+\]
+Each score vector uniquely has the form $(p_x(u_i))_{i=1}^n$ for real $x$
+and $U$ on this slice, by strict monotonicity under a common log-odds
+shift. The absolute Jacobian is $V e^{\delta x-2D(x)}$. Indeed, factoring
+$e^x/(1-u_i+u_i e^x)^2$ from row $i$ leaves columns $e_j-e_n$ for
+$j<n$ and last column $(u_i(1-u_i))_i$, with determinant $V$.
+
+Let $\Pr_x$ denote the product Bernoulli law with parameters $p_x(u_i)$,
+let $S$ be its sum and define
+\[
+ t(x)=\Pr_x(S\le h),\quad T=\Pr_0(S=h),\quad
+ \tau(x)=\Pr_x(S=h)=Te^{-D(x)} .
+\]
+We have
+\begin{equation}\label{full}
+ Q_r=m f_n(h)\E_*\int_{\R}V e^{\delta x-2D(x)}
+                  (1-t(x))^{m-1}\,dx .
+\end{equation}
+Set $\pi_i=\Pr_x(X_i=1\mid S=h)$ for the $i$th Bernoulli variable $X_i$.
+The common tilt multiplies all configurations of size $h$ by the same
+factor, so $\pi_i$ is independent of $x$. Differentiating gives
+\begin{equation}\label{rate}
+ -t'(x)=\tau(x) B(x),\qquad B(x)=\sum_i(1-\pi_i)p_x(u_i).
+\end{equation}
+Indeed, $\partial(1-t)/\partial p_i=\Pr_x(S-X_i=h)$, and multiplying
+by $1-p_i$ gives $(1-\pi_i)\tau(x)$, where $p_i=p_x(u_i)$.
+This extends the middle-count identity of \cite[Lemma 2.9]{KS}.
+
+Let $Y$ be independent of $U$, with density $m(m+1)y(1-y)^{m-1}$ on
+$(0,1)$, and let $X$ satisfy $t(X)=Y$. It exists uniquely since $t$
+decreases continuously from one to zero. On $x\ge0$, substitute $y=t(x)$
+in \eqref{full}. This part of $Q_r$ equals
+\begin{equation}\label{beta}
+ \frac{f_n(h)}{m+1}\E\left[{\bf1}_{X\ge0}
+ \frac{V}{T^2 B(X)}\,e^{\delta X}\frac{\tau(X)}Y\right].
+\end{equation}
+The expectation includes both $U$ and $Y$. In particular $Y$ samples the
+relevant scale of the pairwise loss probability without any need to place
+a deterministic cutoff at a guessed shift.
+
+\section{Uniform estimates}
+Positive constants $c,C$ below may change between appearances.
+The subscript $\mathrm p$ denotes convergence or bounds in probability.
+
+\begin{lemma}\label{slice}
+We have $f_n(h)\sim\sqrt{6/(\pi n)}$. Under the slice law,
+averages of each fixed bounded measurable function converge in probability
+to the uniform average. This also holds for $-\log u$ and $-\log(1-u)$.
+Moreover $\Pr_*(V<n/12)\le Ce^{-cn}$. For
+$A$ either $-\sum_i\log u_i$ or $-\sum_i\log(1-u_i)$, and $0\le z\le1/4$,
+\[
+                 \E_* e^{z A}\le C e^{Cn z}.
+\]
+\end{lemma}
+\begin{proof}
+Fourier inversion for the sum of centered uniforms uses the
+characteristic function $\sin(t/2)/(t/2)$. The expansion $1-t^2/24+O(t^4)$
+at zero, a modulus strictly below one on compact sets away from zero,
+and the bound $2/|t|$ at infinity give $\sup_y f_j(y)=O(j^{-1/2})$
+and the displayed asymptotic at $h$. Indeed at $t=v/\sqrt n$ the
+integrand tends to $e^{-v^2/24}$ with an integrable Gaussian majorant
+near the origin in the original variable, and the rest is exponentially
+small.
+
+Split the coordinates into halves. Each half has density relative to
+independent uniforms bounded by a constant, since this density is the
+density of the complementary sum at the required value divided by $f_n(h)$.
+The ordinary law of large numbers and the exponential bound for bounded
+independent summands applied to the two halves give the first conclusions.
+For the last assertion apply Cauchy--Schwarz across the halves, using
+$\int_0^1u^{-2z}\,du=(1-2z)^{-1}$ within each.
+\end{proof}
+
+\begin{lemma}\label{local}
+For every slice vector, $T\asymp(1+V)^{-1/2}$,
+$B(0)\ge cV$ and $t(0)\ge c$. For $x\ge0$,
+\begin{equation}\label{tail}
+ c\frac{e^{-D(x)}}{1+\sqrt V\min(x,1)}
+       \le t(x)\le e^{-D(x)},\qquad
+ \frac{\tau(x)}{t(x)}\le C\min(1,x+(1+V)^{-1/2}).
+\end{equation}
+As $V\to\infty$, $T\sim(2\pi V)^{-1/2}$ and
+$\max_i|\pi_i-u_i|\to0$. If also $x\sqrt V\to\infty$ for $x>0$, then
+$\tau(x)/t(x)\sim 1-e^{-x}$.
+\end{lemma}
+\begin{proof}
+For any Bernoulli sum of variance $V\to\infty$ and mean $\mu$, Fourier
+inversion gives uniformly over integers $j$
+\[
+ \sqrt{2\pi V}\Pr(S=j)
+       =e^{-(j-\mu)^2/(2V)}+o(1).
+\]
+Indeed the absolute characteristic function on $[-\pi,\pi]$ is at most
+$\exp(-2V\sin^2(t/2))$. At $t=v/\sqrt V$ the centered product tends
+to $e^{-v^2/2}$, since the sum of third absolute centered moments is
+at most $V$. Gaussian domination gives $L^1$ convergence in $v$ after
+extension by zero, proving the uniform estimate. The same estimate
+after deleting any one summand gives
+$\pi_i=u_i\Pr_0(S-X_i=h-1)/T=u_i(1+o(1))$ uniformly.
+
+For bounded $V$ we give an elementary lower bound for $T$. Round each
+$u_i$ to a nearest endpoint and write $q_i=\min(u_i,1-u_i)$.
+The probability of no flip from these endpoints is at least
+$\exp(-2\sum q_i)\ge e^{-4V}$. If $j$ flips of one sign are required
+to reach $h$, the sum of the $q_i$ of that sign is at least $j$, by the
+mean identity. The degree-$j$ elementary symmetric function of these
+$q_i$ is at least one. In the sum over ordered distinct indices, after
+$\ell$ choices the remaining sum is at least $j-\ell$. Thus the
+probability of exactly these many flips of the required sign and none
+of the opposite sign is at least $e^{-4V}$, using odds $q_i/(1-q_i)\ge q_i$.
+
+Differentiating the tilted expectation at zero gives
+$TB(0)=\E_0[(S-h)_+]=\E_0|S-h|/2$.
+Since $\E_0(S-h)^4\le V+3V^2$, interpolation between moments one and
+four gives $\E_0|S-h|\ge V/\sqrt{1+3V}$. This proves the bound on $B(0)$.
+
+For $x\ge0$ the exact tilt identity is
+\[
+ t(x)=e^{-D(x)}\sum_{j\ge0}e^{-jx}\Pr_0(S=h-j).
+\]
+For large $V$, terms through $\lfloor\sqrt V\rfloor$ have masses at
+least $c/\sqrt V$ by the local estimate. Summing this geometric progression
+gives \eqref{tail}. For bounded $V$ use the term $j=0$.
+Finally if $x\sqrt V\to\infty$, a geometric random index with probabilities
+$(1-e^{-x})e^{-jx}$ is $o_{\mathrm p}(\sqrt V)$. At that index the
+mass divided by $T$ tends in probability to one and is uniformly bounded
+by the local estimate. Averaging proves the last assertion.
+\end{proof}
+
+\section{Locating and controlling the shift}
+\begin{proof}[Proof of Theorem~\ref{joint}]
+For all real $x$,
+\begin{equation}\label{twosides}
+ D(x)\ge V(|x|-1+e^{-|x|})
+      \ge cV\min(x^2,|x|).
+\end{equation}
+Indeed $D(0)=D'(0)=0$ and $D''(x)=\sum_i p_i(1-p_i)\ge V e^{-|x|}$.
+
+\subsection*{The negative half}
+For $x\le0$ we have $t(x)\ge c$ by Lemma~\ref{local}. We claim
+\[
+ \E_*\int_{-\infty}^0 V e^{\delta x-2D(x)}dx=O(\sqrt n).
+\]
+On $V\ge n/12$, this follows directly from \eqref{twosides} and
+$|\delta|=o(\sqrt n)$ by completing the square for $|x|\le1$ and
+integrating an exponential for $|x|\ge1$. On the exceptional set,
+$D(x)\ge h|x|-A$ with $A=-\sum\log(1-u_i)$, whence
+$\delta x-2D(x)\le|\delta|A/h-D(x)$ eventually. The integral is
+at most $C(1+\sqrt V)e^{|\delta|A/h}$ by \eqref{twosides}.
+Cauchy--Schwarz and Lemma~\ref{slice} give an exponentially small
+expectation there. By \eqref{full}, the negative half contributes at
+most $Cm e^{-cm}$. This is negligible since
+$K(s)\asymp\min(s,1)$, $\sqrt n\min(s,1)\asymp\sqrt{\min(L,n)}$
+and $e^{\delta s}$ is bounded below when $L/n\to0$.
+For $L/n$ bounded away from zero, $\delta$ is bounded and $s=O(1+L/n)$,
+so the exponential in $m$ still suffices.
+
+\subsection*{The typical shift}
+We have $mY\Rightarrow {\rm Gamma}(2,1)$ from its density, and
+$H=\log(1/Y)=L+O_{\mathrm p}(1)$. In particular $X>0$ with probability
+tending to one. On this event, by \eqref{tail} and \eqref{twosides},
+\begin{equation}\label{loc}
+ D(X)\le H\le D(X)+C+\log(1+\sqrt V\min(X,1))
+             \le D(X)+C+\log(1+C\sqrt H).
+\end{equation}
+Thus $D(X)/L\to1$ in probability, and $V/n\to1/6$ in probability by
+Lemma~\ref{slice}. We may take subsequences on which $L/n$ has a limit
+in $[0,\infty]$.
+
+If $L/n\to0$, then $X\to0$ in probability by \eqref{twosides}.
+Since $|D'''|\le n$, we have $D(X)\sim VX^2/2$ in probability, so
+$X/s\to1$. Here $|\delta|s=O(1)$.
+
+If $L/n\to c\in(0,\infty)$, then $D(x)/n\to d(x)$ in probability for
+each fixed $x$ by Lemma~\ref{slice}. Bracket the increasing function
+$D$ on the positive half-line at two fixed points on either side of
+$d^{-1}(c)$ to obtain $X-s\to0$ in probability.
+
+If $L/n\to\infty$, the same argument at any fixed point gives
+$X\to\infty$. In this case \eqref{loc} gives
+$D(X)=L+O_{\mathrm p}(\log n)$, using $V\le n/4$ in the middle bound.
+Moreover
+\[
+ D(X)=kX+\sum_i\log(u_i+(1-u_i)e^{-X})=kX-n+o_{\mathrm p}(n).
+\]
+For the last step bound the average below by the average of $\log u_i$
+and above, with high probability, by the version at a fixed large shift.
+Apply Lemma~\ref{slice}, then send that shift to infinity.
+Thus $X=L/k+2+o_{\mathrm p}(1)=s+o_{\mathrm p}(1)$.
+This additive precision is needed in the exponential.
+
+In all three cases $e^{\delta(X-s)}\to1$ and $X\sqrt V\to\infty$
+in probability. By Lemmas~\ref{slice} and \ref{local},
+\[
+ B(X)/n=b(s)+o_{\mathrm p}(1),\qquad
+ \frac{\tau(X)}Y\sim 1-e^{-s},\qquad
+ T^2\sim\frac1{2\pi V}
+\]
+in probability. For $B$, replace $\pi_i$ by $u_i$ and use the slice
+law of large numbers at fixed shifts bracketing $X$, including the
+endpoint limits by monotonicity. Thus the random variable in brackets
+in \eqref{beta}, divided by $n e^{\delta s}K(s)$, tends in probability
+to $\pi/18$, using $K(s)=(1-e^{-s})/b(s)$.
+
+\subsection*{Passing to expectation}
+For $X\ge0$, $B(X)\ge B(0)$. By \eqref{tail}, \eqref{twosides}
+and the bounds in Lemma~\ref{local},
+\[
+ \frac{V}{T^2 B(X)}\,\frac{\tau(X)}Y
+ \le C(1+V)\min(1,X+(1+V)^{-1/2})
+ \le C\min(n,\sqrt{n(1+H)}).
+\]
+For the second inequality use $V\min(X,1)^2\le C H$. After division
+by $nK(s)$ this is at most $C(1+|\log(mY)|)^{1/2}$ for large $m,n$.
+
+It remains to control $e^{\delta(X-s)}$. If $\delta=1$, then
+$D(X)\ge kX-A$ with $A=-\sum_i\log u_i$. Since $s\ge L/k$ we get
+\[
+ e^{X-s}\le e^{A/k}(mY)^{-1/k}.
+\]
+If $\delta\le0$ and $L/n\to0$, simply use $e^{|\delta|s}=O(1)$.
+Otherwise on our subsequence $\delta\le0$ is bounded,
+$s\le L/k+2$, and $Y\ge T e^{-D(X)}\ge cn^{-1/2}e^{-kX}$,
+so $e^{\delta(X-s)}\le C(mY)^{|\delta|/k}$.
+All these bounds give uniform integrability of the normalized integrand.
+Indeed $e^{A/k}$ has bounded second moment by Lemma~\ref{slice} and
+is independent of $mY$, whose density is at most $2v e^{-v/2}$ at
+$v>0$ for $m\ge2$. The exponents on $mY$ tend to zero, and the log
+factor is square integrable against this bound even with such powers.
+Substituting the limit $\pi/18$ and $f_n(h)\sim\sqrt{6/(\pi n)}$
+in \eqref{beta} proves Theorem~\ref{joint}.
+\end{proof}
+
+\section{Adding voters to a fixed even electorate}\label{fixed}
+Buckley and Westen's conjecture recorded by Gehrlein
+\cite[p.~122, Conjecture 4.5]{G} asks for strict increase when two
+voters are added to an even electorate. We prove the eventual
+comparison at every fixed even electorate size. A relative equivalent
+for growing electorates alone would not determine this sign.
+
+\begin{theorem}\label{event}
+For each fixed $j\ge1$,
+\[
+ Q_0(m,2j)\sim C_j/m,\qquad
+ C_j=\int_{(0,\infty)^{2j}}\exp(-e_j(z))\,dz,\qquad C_{j+1}>C_j,
+\]
+where $e_j$ is the degree-$j$ elementary symmetric function.
+Consequently $Q_0(m,2j+2)>Q_0(m,2j)$ for all sufficiently large $m$
+depending on $j$. Also $C_j\sim 2\sqrt{\pi j/27}$ as $j\to\infty$.
+\end{theorem}
+\begin{proof}
+In the original score integral use failure probabilities
+$m^{-1/j}z_i$. The loss event needs at least $j$ failures, so its
+probability for fixed $z$ is $m^{-1}e_j(z)+o(m^{-1})$ by
+inclusion-exclusion. It is at least $m^{-1}e_j(z)/\binom{2j}j$
+by averaging over $j$-sets. After multiplying the winning probability
+by $m$ this gives the stated integral limit by dominated convergence
+once $C_j$ is finite, using scaling for the dominating exponential.
+This is the even analogue of the fixed-odd calculation in \cite{S}.
+
+Write $z_i=t a_i$ with $a_{2j}=1$, $a_i=e^{\lambda_i}$ for $i<2j$.
+Integrating first in $t$ gives
+\[
+ j C_j=\int J_j(\lambda)\,d\lambda,\qquad
+ J_j(\lambda)=\frac{\prod_i a_i}{e_j(a)^2}.
+\]
+The logarithm of $J_j$ is at most the sum of the smaller $j$ log
+coordinates minus the sum of the larger $j$, hence at most
+$-\max_i|\lambda_i|$ because one coordinate is zero. This proves
+finiteness. Use normalized $J_j$ as a probability density.
+
+For $j+1$, fix the same reference coordinate and integrate out the two
+new positive coordinates $b,c$ before averaging in $\lambda$.
+With $\rho=e_{j-1}(a)e_{j+1}(a)/e_j(a)^2$ this yields
+\begin{align*}
+ \frac{(j+1)C_{j+1}}{jC_j}
+ &=\E\int_0^\infty\int_0^\infty
+ \frac{db\,dc}{(e_{j+1}/e_j+b+c+bc\,e_{j-1}/e_j)^2}\\
+ &=\E F(\rho),\qquad F(z)=\frac{-\log z}{1-z}
+                  =\int_0^1\frac{du}{1-u+uz}.
+\end{align*}
+Indeed integrating $b$ leaves
+$[(e_{j+1}/e_j+c)(1+ce_{j-1}/e_j)]^{-1}$.
+The function $F$ is decreasing and convex for $z>0$.
+
+Given $a$, draw two independent $j$-subsets $A,B$ with probabilities
+proportional to the products of their entries. Put $D=|A\setminus B|$.
+Then
+\[
+ \rho=\E[D/(D+1)\mid a].
+\]
+To verify the identity, group terms in $e_j^2$ according to their
+intersection and union. Among the $2D$ indices in precisely one set,
+there are $\binom{2D}D$ choices. For $e_{j-1}e_{j+1}$ this becomes
+$\binom{2D}{D-1}$ with the same product weight, giving the ratio.
+
+The inclusion probability $\alpha_i$ of each index is uniform on
+$(0,1)$ under normalized $J_j$. For $i$ other than the reference,
+fix all other log coordinates and write $e_j=A_0+a_i B_0$. The
+conditional density in $a_i$ is proportional to
+$(A_0+a_i B_0)^{-2}$ and $\alpha_i=a_iB_0/(A_0+a_iB_0)$,
+giving uniformity. The reference can be changed by subtracting any
+log coordinate from all of them. This linear map of free coordinates
+has absolute determinant one and preserves $J_j$ by homogeneity,
+so the assertion holds for the reference as well. Consequently
+\[
+ \E D=\E\sum_i\alpha_i(1-\alpha_i)=j/3,\qquad
+ \E\rho\le\frac{j}{j+3}.
+\]
+For $j\ge3$, Jensen's inequality gives
+\[
+ \E F(\rho)\ge F(j/(j+3))>\frac{2(j+3)}{2j+3}\ge 1+\frac1j,
+\]
+using strict convexity of the integrand in $u$ at $z=j/(j+3)$.
+For $j=1,2$, use $D/(D+1)\le D/2$ for integer $D\ge0$. Then
+$\E F(\rho)\ge F(j/6)>1+1/j$, since $\log 6>5/3$ and $\log 3>1$
+(e.g.\ by the first two terms of the positive series for
+$2\operatorname{arctanh}((x-1)/(x+1))$).
+This proves the strict comparison.
+
+Finally for each $j$ choose $m_j\ge e^{j^2}$ sufficiently large that
+$m_j Q_0(m_j,2j)/C_j$ differs from one by at most $1/j$.
+Corollary~\ref{iff} along this sequence gives the stated asymptotic.
+\end{proof}
+
+\begin{remark}
+The same diagonal argument applied to Sauermann's odd formula
+\cite[Theorem 1]{S} shows that the coefficient of $m^{-1+1/j}$
+for $2j-1$ voters is asymptotic to $2e^2\sqrt{\pi j/27}$.
+\end{remark}
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The proofs are analytic. The script checks the change of variables,
+derivative formulas and overlap counts. Theorem~\ref{event} leaves the
+voter comparison for arbitrary finite candidate counts open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 11:35 UTC (03:35 PST).
+Original manuscript completed 17 December 2026, 11:03 UTC (03:03 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/condorcet-margins}{\texttt{problems/condorcet-margins}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{C} E. Caizergues, F. Durand, M. Noy, \'E. de Panafieu and V. Ravelomanana.
+\href{https://arxiv.org/abs/2505.06028}{Probability of a Condorcet Winner for
+Large Electorates: An Analytic Combinatorics Approach}. arXiv:2505.06028.
+\bibitem{G} W. V. Gehrlein.
+\href{https://doi.org/10.1007/3-540-33799-7}{\emph{Condorcet's Paradox}}.
+Springer, 2006, p.~122.
+\bibitem{Haz} J. H\k{a}z{\l}a, E. Mossel, N. Ross and G. Zheng.
+\href{https://doi.org/10.1007/s00440-020-00994-7}{The probability of
+intransitivity in dice and close elections}. See equation (1.7).
+\bibitem{KS} S. Kim and H. Shin.
+\href{https://arxiv.org/abs/2610.29904}{Kelly's conjectures on Condorcet
+winner probabilities for odd electorates}. arXiv:2610.29904.
+\bibitem{MB} H. Maassen and T. Bezembinder.
+\href{https://doi.org/10.1007/s003550100129}{Generating random weak orders
+and the probability of a Condorcet winner}.
+\emph{Social Choice and Welfare} 19 (2002), 517--532.
+\bibitem{May} R. M. May.
+\href{https://doi.org/10.1002/bs.3830160204}{Some mathematical remarks on
+the paradox of voting}. \emph{Behavioral Science} 16 (1971), 143--151.
+\bibitem{MX} mxym/math.
+\href{https://github.com/mxym/math/tree/42962df9fdc71bc0d3130d7c1015e6bed1c04210/research/condorcet-joint-growth}{The probability of a strict Condorcet winner when both election sizes grow}.
+GitHub research note, commit 42962df, accessed 17 December 2026.
+\bibitem{MX2} mxym/math.
+\href{https://github.com/mxym/math/tree/42962df9fdc71bc0d3130d7c1015e6bed1c04210/research/condorcet-joint-growth/logarithmic-regime}{A parity-dependent limit for Condorcet winners with logarithmically many voters}.
+GitHub research note, same revision as \cite{MX}.
+\bibitem{P} B. Pittel.
+\href{https://arxiv.org/abs/2506.20613v5}{On likelihood of a Condorcet winner
+for uniformly random and independent voter preferences}. Theorem 1.1(a),
+p.~3. arXiv:2506.20613v5.
+\bibitem{S} L. Sauermann.
+\href{https://arxiv.org/abs/2203.13713}{On the probability of a Condorcet
+winner among a large number of alternatives}. Theorem 1. arXiv:2203.13713.
+\end{thebibliography}
+\end{document}

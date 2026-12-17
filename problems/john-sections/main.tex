@@ -1,0 +1,561 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp central sections in John's position},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp central sections in John's position}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp central sections in John's position\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 11:35 UTC (03:35 PST)\par}
+\end{center}
+
+\begin{abstract}
+We propose the sharp upper bound for the volume of a central section
+of a convex body whose largest inscribed ellipsoid is the unit ball.
+A regular simplex cut through the center and as many vertices as the
+section dimension attains the bound. We vary the exponential rates
+in the lifted Brascamp--Lieb integral and use a scalar inequality with
+a quadratic remainder. For the regular simplex itself, this gives a
+direct proof of a previously announced maximum. We obtain a linear
+stability lower bound with an absolute constant and determine the
+dimension dependence of the reverse bound up to absolute factors.
+\end{abstract}
+
+\section{The section problem}
+
+Let $K\subset\R^n$ be a convex body in John's position, meaning that
+the unit ball is its maximum-volume inscribed ellipsoid. Central here
+means through the center of that ellipsoid. Write $1\le m<n$,
+$N=n+1$, $k=m+1$, $d=n-m$ and $h=d+1$.
+
+\begin{theorem}\label{john}
+For every $m$-dimensional linear subspace $E$,
+\begin{equation}\label{answer}
+ \vol_m(K\cap E)\le
+ \frac{[n(n+1)]^{m/2}}{m!}\sqrt{\frac{n+1}{n-m+1}} .
+\end{equation}
+A regular simplex of inradius one attains equality on the plane through
+its center and any $m$ vertices. Every equality section is congruent
+to this simplex section by an isometry fixing the origin.
+\end{theorem}
+
+For $m=1$ the sharp length is $n+1$, the length of a simplex altitude. For $m=n$ the
+formula agrees with Ball's volume theorem \cite{Ball}.
+The lift used by Alonso-Guti\'errez and Brazitikos \cite[Theorem 1.1,
+Section 4]{AB} gives the starting point of our proof. Their general
+central bound exceeds \eqref{answer} by
+a factor $\sqrt{h(m+1)^{(m+1)/N}/N}$.
+A later estimate \cite[Theorem 18]{ABC} assumes that each projected
+weight is at least $1/2$. Here the number and weights of the John
+contacts are unrestricted.
+
+In the simplex case, Webb \cite{Webb} treated hyperplanes.
+Dirksen \cite[Theorem 4 and Remark 4.2]{Dir} gave the proposed
+maximum under a vertex-distance condition. A December 13 manuscript
+\cite[Theorems 1--2]{Y} already derives the simplex maximum and
+fixed-codimension stability using the sharp isotropic constant theorem
+announced in \cite{O}. We learned of \cite{Y} after deriving the
+direct bound for the simplex. We make no priority claim for the
+simplex maximum. Theorem~\ref{john} and our stability estimates
+do not require the isotropic constant theorem.
+
+For the stability statement use the unit-coordinate realization
+$\Delta=\{x\in\R^N:x_i\ge0,\ \sum x_i=1\}$. Let $H$ be a $k$-plane
+containing $\one=(1,\ldots,1)$, and put
+\[
+ V=m!\sqrt{h/N}\,\vol_m(\Delta\cap H),\qquad
+ \delta=\min_{|I|=h}\|Q-Q_I\|_{\Fr}.
+\]
+Here $Q$ projects orthogonally onto $H^\perp$, $Q_I$ onto the space
+of vectors supported on $I$ and summing to zero, and $\|\cdot\|_{\Fr}$
+is the Frobenius norm. Thus $\delta$ measures distance to the nearest
+maximizing plane. Set $L_{h,m}=h(1/h+1/m)^{-1/2}$.
+
+\begin{theorem}\label{stab}
+There are absolute $c,C>0$ such that
+\[
+ c\min(1,\delta)\le 1-V \le \min(1,C L_{h,m}\delta).
+\]
+For every $h,m$ the supremum of $(1-V)/\delta$ over $\delta>0$
+is at least $L_{h,m}/2$.
+\end{theorem}
+
+The case of a hyperplane has a dimension-free linear estimate
+\cite{MT}. In \cite{Y} the constants may depend on $d$.
+The global argument below controls the coordinate projections
+directly. The local calculation adapts the two-block integral of
+\cite[Section on stability]{Y}. In particular, a one-sided estimate
+on a possibly bounded fiber will suffice for the lower bound.
+
+\section{A weighted inequality for projected vectors}
+
+Let $u_i$ be finitely many unit vectors in $\R^N$ and $a_i>0$ satisfy
+$\sum_i a_i u_i u_i^\top=\Id_N$. Suppose $e\in H$ satisfies
+$\ip{e}{u_i}=1$ for all $i$, where $\dim H=k=N-d$.
+Then $\sum a_i=N$, $|e|^2=N$, $\sum a_i u_i=e$.
+Write $P$ for projection onto $H$ and $x_i=|P u_i|^2\in(0,1]$.
+We have $\sum a_i x_i=k$. Define
+\[
+ \mathcal C=\{z\in H:\ip{z}{u_i}\ge0\ \text{for all }i\},
+ \qquad \mathcal I=\int_{\mathcal C}\exp(-\ip{e}{z})\,\dd z.
+\]
+
+\begin{proposition}\label{frame}
+In this setting $\mathcal I\le h^{-1/2}$.
+If equality holds, the distinct normalized projections $P u_i/\sqrt{x_i}$
+form an orthonormal basis of $H$. In these coordinates $e$ has $k-1$
+entries equal to one and one entry equal to $\sqrt h$.
+\end{proposition}
+
+Let $\lambda_i>0$ maximize $\sum_i a_i x_i\log\lambda_i$ subject to
+\begin{equation}\label{rate}
+             \sum_i a_i\lambda_i P u_i=e .
+\end{equation}
+The constant choice one is feasible. Pairing with $e$ gives
+$\sum a_i\lambda_i=N$, so the closure is compact and the objective
+forces an interior optimum relative to the constraint. Lagrange
+multipliers give a vector $Y\in H$ with
+\[
+ y_i=\ip{Y}{u_i}=x_i/\lambda_i,\qquad
+ \sum_i a_i y_i=\ip{Y}{e}=\sum_i a_i x_i=k .
+\]
+Use the geometric Brascamp--Lieb inequality \cite[Section 2]{AB}
+on $H$ with unit vectors $P u_i/\sqrt{x_i}$, weights $a_i x_i$
+and functions $\one_{\{s\ge0\}}\exp(-\lambda_i s/\sqrt{x_i})$.
+The weighted outer products sum to $\Id_H$ and \eqref{rate} supplies
+the exponent. Consequently
+\begin{equation}\label{BL}
+ \mathcal I\le\prod_i(\sqrt{x_i}/\lambda_i)^{a_i x_i},
+ \qquad -2\log\mathcal I\ge\sum_i a_i F(x_i,y_i),
+\end{equation}
+where $F(x,y)=-x\log x+2(x\log(x/y)+y-x)$ is nonnegative for
+$0<x\le1$, $y>0$. The terms $2(y_i-x_i)$ sum to zero with the weights.
+
+Write $b=e-Y$, $R=|b|$. The two relations
+\begin{equation}\label{budget}
+ \sum_i a_i(1-y_i)^2=R^2,\qquad
+ \sum_i a_i(h-1/x_i)(1-y_i)^2\ge0
+\end{equation}
+are essential. Indeed $(1-y_i)^2=\ip{b}{P u_i}^2\le x_i R^2$.
+Multiply by $a_i(1/x_i-1)$ and sum using $\sum a_i(1-x_i)=d$.
+
+\section{The scalar estimate}
+
+Use the constants
+\[
+ \ell=\log(1+d),\quad L=\ell/d,\quad \alpha=1/h,\quad
+ t=\frac{\ell+L-1}{d^2},\quad B=dt,\quad A(x)=t(h-1/x).
+\]
+We shall use $0<L<7/10$ and
+\begin{equation}\label{B}
+ 0<B=\int_0^1\frac{1-v}{1+dv}\,\dd v
+ \le \min\left(\frac12,\frac1{\sqrt{3(1+d)}}\right)
+\end{equation}
+by integration and Cauchy--Schwarz. Put $w(x)=(1-B)x+t(1-x)$,
+so $1-A(x)=w(x)/x$ and $t\le w(x)\le1$.
+
+\begin{lemma}\label{scalar}
+For $0<x\le1$ and $0<y\le1+\tfrac74\sqrt d$ define
+\[
+ G(x,y)=F(x,y)-L(1-x)-A(x)(1-y)^2,\qquad
+ Z(x)=\frac{(1-x)(x-\alpha)^2}{w(x)}.
+\]
+Then $G\ge Z/10$. Equality $G=0$ requires $x=y\in\{1,\alpha\}$.
+Moreover $(y-x)^2\le 100(1+\sqrt d)\,G(x,y)$.
+\end{lemma}
+
+\begin{proof}
+First let $y\le1$. Since the second derivative in $x$ of
+$x\log(x/y)+y-x$ is $1/x\ge1$, twice this expression dominates
+$(x-y)^2$. Completing a square yields
+\begin{align}
+G(x,y)&\ge(1-A)\left(x-y-\frac{A(1-x)}{1-A}\right)^2+J(x),
+\label{square}\\
+ J(x)&=-x\log x-L(1-x)-\frac{A(1-x)^2}{1-A}.\nonumber
+\end{align}
+At $x=1$ we have $J=0$. For $x<1$ put $r=x/(1-x)$, $a=1/d$,
+$g(r)=r\log(1+1/r)$. Then $g(a)=L$, $A=B(r-a)/r$ and
+\[
+ g(r)-g(a)=(r-a)\int_0^1\frac{v\,\dd v}{(a+v)(r+v)} .
+\]
+Let $K(r)$ be this integral times $(1+r)((1-B)r+t)$.
+We have $K(a)=a(1+a)g'(a)=B$. Subtracting the two integrands gives
+\begin{align*}
+ M(r)&=\frac{K(r)-K(a)}{r-a}\\
+ &=\int_0^1\frac{v}{(a+v)^2}
+ \frac{(1-B)(ar+(r+a+1)v)-t(1-v)}{r+v}\,\dd v .
+\end{align*}
+Use continuity at $a$. Differentiation gives
+\[
+ M'(r)=\int_0^1\frac{v(1-v)\,[t-(1-B)v]}{(a+v)^2(r+v)^2}\,\dd v .
+\]
+The sign is that of the mean of $t-(1-B)v$ under the normalized
+positive weight outside the brackets. As $r$ increases, the ratio
+of the new weight to the old increases with $v$. Hence this mean
+decreases, by the covariance inequality for oppositely ordered functions.
+Thus $M$ has its infimum at an endpoint. Those limits are
+\[
+ M(0+)=(\ell+L-1)(1-L),\qquad M(\infty)=(1-B)(1-L).
+\]
+Indeed $K(0+)=t\ell$, and the second limit follows directly from
+the integral for $M$. Both are at least $1/10$, since $\ell+L-1$
+increases with $d$ and $2\log2-1>1/3$. Substitution in \eqref{square}
+now gives $J(x)=Z(x)M(r)/(1-\alpha)^2$.
+For the final assertion use $1-A\ge1/2$ and
+\[
+ \left(\frac{A(1-x)}{1-A}\right)^2
+ \le \frac{4B^2}{t}\, Z(x)\le4\ell Z(x)
+\]
+in \eqref{square}, together with $\ell\le\sqrt d$ by differentiation.
+
+For $y=1+u>1$, direct expansion gives
+\[
+ F(x,y)\ge 1-x+2(u-\log(1+u))
+ \ge 1-x+\frac{u^2}{1+2u/3}.
+\]
+The first difference is $1-x+x\log x+2(1-x)\log y\ge0$.
+The second step applies Jensen's inequality under density $2v$ on
+$[0,1]$ to $1/(1+uv)$. From \eqref{B},
+\[
+ A(x)(1+2u/3)\le
+ \frac{1+(7/6)\sqrt d}{\sqrt{3(1+d)}}\le\sqrt{85/108}<9/10.
+\]
+It follows that $G\ge 3(1-x)/10+u^2/[10(1+2u/3)]$.
+For $x\ge\alpha$ we have $(x-\alpha)^2/w\le 2x$, and for
+$x<\alpha$ it is at most $\alpha^2/t\le3$.
+This proves all assertions, using $(y-x)^2\le2u^2+2(1-x)^2$.
+\end{proof}
+
+\section{Proof of the bound and the equality statement}
+
+\begin{proof}[Proof of Proposition~\ref{frame}]
+It suffices to consider $\sum a_i F(x_i,y_i)\le\ell+1/100$.
+The weights $a_i$ can be small, so we first control all $y_i$ together.
+If $y\le1$, then
+\[
+ (1-y)^2\le 1-x+x(1-x)+(x-y)^2\le 1-x+F(x,y),
+\]
+where the first difference is $2y(1-x)$. If $y_i>1$, then
+$y_i-1\le R$ and the Jensen estimate above gives
+$(1-y_i)^2\le(1+2R/3)F(x_i,y_i)$. Summing,
+\[
+ R^2\le d+(1+2R/3)(\ell+1/100)
+ \le 1.71d+\frac{2.02}{3}R\sqrt d .
+\]
+Thus $R<7\sqrt d/4$ by solving the quadratic inequality.
+Apply Lemma~\ref{scalar} and \eqref{budget} to obtain
+\begin{equation}\label{def}
+ -2\log\mathcal I-\ell\ \ge\ \sum_i a_i F(x_i,y_i)-\ell
+ \ \ge\ \sum_i a_i G(x_i,y_i)\ge0 .
+\end{equation}
+
+Equality requires $x_i=y_i\in\{1,\alpha\}$. For $x_i=1$,
+$u_i\in H$ and $u_i\perp b$. The weights of indices with
+$x_i=\alpha$ sum to $h$, since $\sum a_i(1-x_i)=d$.
+In particular $b\ne0$. Equality in \eqref{budget} forces
+$P u_i$ parallel to $b$ for each such index, with positive sign
+since $\ip{b}{u_i}=1-\alpha$. Their normalized direction therefore
+accounts for one dimension. It remains to justify orthogonality of
+distinct directions in the equality case of \eqref{BL}.
+
+Here is the relevant equality argument for geometric Brascamp--Lieb
+with one-sided exponentials, following the transport method of Barthe
+\cite{Barthe}. Denote the unit directions by $v_i$ and the weights by
+$p_i=a_i x_i$. Normalize the functions to exponential densities $f_i$,
+and let $T_i$ be their increasing transports to the standard normal
+density $\phi$. On the open cone of positive arguments set
+$T(z)=\sum p_i v_i T_i(\ip{v_i}{z})$.
+Its derivative is positive definite, so it is injective by integration
+on each segment. For $s_i=T_i'(\ip{v_i}{z})$,
+Cauchy--Binet and weighted arithmetic-geometric mean give
+\[
+ \det DT=\sum_{|J|=k}\rho_J\prod_{i\in J}s_i
+ \ge\prod_i s_i^{p_i},\qquad
+ \rho_J=\det[v_i]_{i\in J}^2\prod_{i\in J}p_i .
+\]
+Indeed $\sum \rho_J=1$ and $\sum_{J\ni i}\rho_J=p_i$ by setting
+all $s_j=1$ and differentiating there. Also
+$|T|^2\le\sum p_i T_i^2$ by the frame identity.
+Using $f_i=\phi(T_i)T_i'$ and changing variables to $T$ proves the
+inequality, with equality requiring that the products over all bases
+agree everywhere on the open cone.
+
+Choose any basis of directions. An extra direction may replace each
+basis element for which it has a nonzero expansion coefficient.
+For each replacement the two derivatives must agree throughout the
+cone. If the directions were independent, their arguments would range
+over an open set in the plane, forcing the derivatives to be locally
+constant. An affine increasing map cannot send an exponential density
+to a Gaussian even on an open interval, by their log second derivatives.
+Thus each extra direction is parallel to a basis element and has the
+same sign by pairing with $e$. Combining duplicates in the frame
+identity leaves an orthonormal basis. Its components against $e$ are
+$1/\sqrt{x_i}$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{john}]
+By John's theorem \cite[Section 2]{AB} there are unit contact normals
+$v_i\in\R^n$ and weights $\beta_i>0$ with
+$\sum\beta_i v_iv_i^\top=\Id_n$, $\sum\beta_i v_i=0$, and
+$K\subset\{x:\ip{x}{v_i}\le1\ \forall i\}$.
+As in \cite[Section 4]{AB} put
+\[
+ u_i=(-\sqrt{n/N}\,v_i,1/\sqrt N),\quad
+ a_i=N\beta_i/n,\quad e=\sqrt N e_N,\quad H=E\times\R .
+\]
+These data satisfy Proposition~\ref{frame}. Let $C$ be the polytope in
+$E$ cut out by the contact halfspaces. At height $s>0$ the cone has
+section $(s/\sqrt n)C$, and negative heights are excluded by
+$\sum a_i u_i=e$. Therefore
+\[
+ \mathcal I=\frac{\vol_m(C)}{n^{m/2}}
+ \int_0^\infty s^m \exp(-\sqrt N s)\,\dd s
+ =\frac{m!\,\vol_m(C)}{n^{m/2} N^{(m+1)/2}}.
+\]
+Applying the proposition and $K\cap E\subseteq C$ proves \eqref{answer}.
+
+For the unit-coordinate simplex the same integral with $u_i=e_i$,
+$a_i=1$, $e=\one$ is
+$\mathcal I=m!\vol_m(\Delta\cap H)/\sqrt N$ by coarea on $H$.
+When $H$ contains $m$ coordinate vectors and $\one$, the remaining
+axis in $H$ is constant on the other $h$ coordinates and zero on the first
+$m$. In an orthonormal basis the cone is the positive orthant with rates
+$1,\ldots,1,\sqrt h$, so $\mathcal I=h^{-1/2}$.
+Translating the barycenter to zero and dilating by $\sqrt{nN}$ puts
+$\Delta$ in John's position, as follows also from its equal-weight
+contact normals. It realizes equality in \eqref{answer}.
+In any equality case $K\cap E=C$ by volume and convexity, and the
+orthant and the coordinates of $e$ in Proposition~\ref{frame}
+determine this section up to a rotation or reflection fixing zero.
+For $\Delta$ itself the $m$ unit projections in the coordinate frame
+force $m$ coordinate vectors to belong to $H$.
+\end{proof}
+
+\section{Stability for the regular simplex}
+
+\begin{proof}[Proof of Theorem~\ref{stab}]
+All constants implicit in $\lesssim$ are absolute.
+Write $\eta=-2\log V$. In the coordinate frame $V=\sqrt h\,\mathcal I$.
+Suppose first $\eta\le10^{-5}$. Use the optimizer of \eqref{rate};
+by \eqref{BL} the smallness condition in the proof of \eqref{def} holds.
+Set $I=\{i:x_i\le3/4\}$, $p=|I|$ and $s=\sum_{i\notin I}(1-x_i)$.
+Lemma~\ref{scalar} gives
+\[
+ \sum Z(x_i)\le10\eta,\qquad s\le160\eta,\qquad
+ \sum_{i\in I}\frac{(x_i-\alpha)^2}{w(x_i)}\le40\eta .
+\]
+Indeed $x_i-\alpha\ge1/4$ outside $I$. Since $p\le4d$ and
+$\sum_I x_i=p-d+s$, Cauchy--Schwarz implies
+\[
+ [(1-\alpha)(p-h)+s]^2\le40\eta(p-d+s+4B).
+\]
+This forces $p=h$. If $j=|p-h|\ge1$, the left side is at least
+$(j/2-0.0016)^2$ and the right side at most $0.0004(j+4)$.
+
+The projection trace formula and $b\in H$ give
+\[
+ \frac{\|Q-Q_I\|_{\Fr}^2}{2}
+ =s+\frac{|Q\one_I|^2}{h}
+ \le s+\frac{|(1-\alpha)\one_I-b|^2}{h(1-\alpha)^2}
+ \lesssim\eta .
+\]
+For the last step, $\sum(y_i-x_i)^2\le100(1+\sqrt d)\eta$
+and $\sum_I(x_i-\alpha)^2+\sum_{i\notin I}(1-x_i)^2\le 40\eta+s$.
+This proves $1-V\gtrsim\min(1,\delta^2)$ globally, since for larger
+$\eta$ the deficit is bounded below by an absolute positive number.
+
+\subsection*{One-sided integration on a line}
+For small $\delta$ fix a minimizing $I$ and write $U=(A,B_0)$ for a
+matrix with orthonormal rows spanning $H^\perp$, with $A$ on the $h$
+indices in $I$. As in \cite{Y}, let $\rho=\|B_0\|_{\Fr}^2$ and put
+\[
+ \delta^2/2=\rho+|A\one|^2/h,\qquad
+ \sigma^2=\rho+|A\one|^2,\qquad
+ \delta/\sqrt2\le\sigma\le (1/h+1/m)^{-1/2}\delta .
+\]
+For the upper bound on $\sigma$, use $A\one=-B_0\one$ to get
+$|A\one|^2\le m\rho$, then $(m+1)/(m+h)\le2m/(m+h)$.
+Now $AA^\top=\Id-B_0 B_0^\top$ has determinant at least $1-\rho$.
+Orient the unit vector $w_0\in\ker A$ so $\ip{\one}{w_0}\ge0$.
+Projection of $\one$ onto the row space of $A$ gives
+\[
+ \ip{\one}{w_0}^2\ge h-|A\one|^2/(1-\rho).
+\]
+Hence $\sqrt h/(\sqrt{\det AA^\top}\ip{\one}{w_0})=1+O(\delta^2)$.
+
+Let $\xi$ have $m$ independent rate-one exponential coordinates.
+Parametrize $\ker U$ by $(z+t w_0,\xi)$ with
+$z=-A^\top(AA^\top)^{-1}B_0\xi$. The induced volume factor is
+$(\det AA^\top)^{-1/2}$, by taking the Gram determinant and using
+$AA^\top+B_0B_0^\top=\Id$. For fixed $\xi$, the first block must
+be nonnegative. This permits an interval of $t$, possibly empty or
+bounded. At the left endpoint of a nonempty interval the coordinate
+sum is at least the Euclidean norm, hence at least $|B_0\xi|$ since
+$\|A\|_{\rm op}\le1$.
+Enlarging the interval to the right gives
+\[
+ V\le(1+O(\delta^2))\,\E\exp(-|B_0\xi|).
+\]
+This step avoids requiring that every component of $w_0$ be positive.
+
+We have $\E|B_0\xi|^2=\sigma^2$ and $\E|B_0\xi|^4\le80\sigma^4$.
+Indeed each centered scalar linear combination has fourth moment at
+most nine times its variance squared. Apply Cauchy--Schwarz across
+coordinates and add back the mean using $(a+b)^4\le8(a^4+b^4)$.
+Paley--Zygmund now gives $\Prob(|B_0\xi|\ge\sigma/\sqrt2)\ge1/320$.
+Since $\sigma\ge\delta/\sqrt 2$, we obtain
+\[
+ 1-V\ge (1-\exp(-\delta/2))/320-O(\delta^2).
+\]
+Therefore $1-V\gtrsim\delta$ for sufficiently small absolute
+$\delta$, and the global quadratic estimate covers the remaining range.
+
+\subsection*{The reverse bound and its dimension dependence}
+It suffices to assume $L_{h,m}\delta$ is smaller than an absolute
+constant. Then $|w_0-\one/\sqrt h|\lesssim\delta$, so each coordinate
+is at least $1/(2\sqrt h)$. The allowed interval is a ray starting at
+$t_*=\max_i(-z_i/(w_0)_i)$. Thus
+\[
+ 0\le\ip{\one}{z+t_*w_0}\lesssim h|B_0\xi|.
+\]
+Integrating the full ray and using that the prefactor is at least one
+gives $1-V\lesssim h\E|B_0\xi|\le h\sigma$, as desired.
+
+For sharpness let $U_0$ have orthonormal rows spanning $\one^\perp$
+in $\R^h$. Choose a unit $z_0\perp\one$ with largest component
+$\sqrt{(h-1)/h}$ and put $v=U_0 z_0$. For $\epsilon>0$ form
+\[
+ A'=U_0-\epsilon v\one_h^\top/h,\qquad
+ B'=\epsilon v\one_m^\top/m .
+\]
+Their concatenation kills $\one$ and has row Gram matrix
+$\Id+\epsilon^2(1/h+1/m)vv^\top$. Normalize the rows by the inverse
+square root. For fixed $h,m$ the original block is minimizing for
+small $\epsilon$ by finiteness and separation of the coordinate choices.
+Consequently
+$\delta\sim\epsilon\sqrt{2(1/h+1/m)}$.
+Before row normalization, writing $r=\sum_i\xi_i/m$, the solutions of
+$A'x=-B'\xi$ are
+$x=t\one_h+\epsilon(t-r)z_0$.
+At the left endpoint $t=\epsilon r \max_i(z_0)_i/(1+\epsilon\max_i(z_0)_i)$.
+The coordinate sum there is $ht$. Write $z_*=\max_i(z_0)_i$.
+Here $w_0=(\one_h+\epsilon z_0)/\sqrt{h+\epsilon^2}$ and
+$\det AA^\top=(1+\epsilon^2/h)/(1+\epsilon^2(1/h+1/m))$.
+The exact ray integral, using the Laplace transform of $r$, is
+\[
+ V=\sqrt{1+\epsilon^2(1/h+1/m)}
+ \left(1+\frac{h\epsilon z_*}{m(1+\epsilon z_*)}\right)^{-m}.
+\]
+Expansion at zero gives
+$1-V\sim\epsilon\sqrt{h(h-1)}$. The ratio tends to
+$L_{h,m}\sqrt{(h-1)/(2h)}\ge L_{h,m}/2$.
+\end{proof}
+
+\newpage
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The proof is analytic. The verifier tests the scalar estimates, weighted
+projection identities, sections arising from partitions and first variations.
+The prior simplex maximum and the argument we use in the stability
+analysis are credited in the text.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 11:35 UTC (03:35 PST).
+Original manuscript completed 17 December 2026, 11:11 UTC (03:11 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/john-sections}{\texttt{problems/john-sections}}.
+
+\begin{thebibliography}{10}\small
+\bibitem{AB} D. Alonso-Guti\'errez and S. Brazitikos.
+\href{https://arxiv.org/abs/2012.10166}{Sections of convex bodies in
+John's and minimal surface area position}.
+\emph{Int. Math. Res. Not.} (2023), 243--297.
+\bibitem{ABC} D. Alonso-Guti\'errez, S. Brazitikos and G. Chasapis.
+\href{https://arxiv.org/abs/2510.14047v2}{On sections of convex bodies
+in John's position and of generalised $B_p^n$ balls}.
+arXiv:2510.14047v2.
+\bibitem{Ball} K. Ball.
+\href{https://doi.org/10.1112/jlms/s2-44.2.351}{Volume ratios and
+a reverse isoperimetric inequality}. \emph{J. London Math. Soc.}
+44 (1991), 351--359.
+\bibitem{Barthe} F. Barthe.
+\href{https://arxiv.org/abs/math/9705210}{On a reverse form of the
+Brascamp--Lieb inequality}. \emph{Invent. Math.} 134 (1998), 335--361.
+\bibitem{Dir} H. Dirksen.
+\href{https://arxiv.org/abs/1509.06408}{Sections of the regular simplex:
+volume formulas and estimates}. \emph{Math. Nachr.} 290 (2017), 2567--2584.
+\bibitem{MT} S. Myroshnychenko, C. Tang, K. Tatarko and T. Tkocz.
+\href{https://arxiv.org/abs/2403.11994}{Stability of simplex slicing}.
+\emph{Discrete Comput. Geom.} 76 (2026), 491--507.
+\bibitem{O} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/A-sharp-entropy-bound-and-the-simplex-inequality-for-isotropic-constants-October-5-2026/isotropic-simplex.pdf}{A sharp entropy bound and the simplex inequality for isotropic constants}.
+Preprint, 5 October 2026.
+\bibitem{Webb} S. Webb. Central slices of the regular simplex.
+\emph{Geom. Dedicata} 61 (1996), 19--28.
+\bibitem{Y} GitHub account \texttt{yankaled}.
+\href{https://github.com/yankaled/simplex-central-sections/tree/v1.0.0}{Maximal central sections of a regular simplex and density at the barycenter}.
+Version 1.0.0, 13 December 2026. See Theorems 1 and 2 and the local
+estimate in Section 4.
+\end{thebibliography}
+\end{document}

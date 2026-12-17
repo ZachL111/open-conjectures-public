@@ -1,0 +1,345 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local majority winners on Boolean cubes},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local majority winners on Boolean cubes}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\p}{\mathbf p}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Local majority winners on Boolean cubes\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 11:35 UTC (03:35 PST)\par}
+\end{center}
+
+\begin{abstract}
+An outcome on a Boolean cube is a local majority winner if it defeats
+every one-coordinate change. We prove that for any odd electorate, independent
+uniform rankings produce such a winner with strictly greater probability
+than independent fair orientations of the edges, in every dimension
+at least two. This gives a candidate solution to the comparison conjecture
+of Conitzer, Lang and Xia. The estimates use the first two moments
+of the number of winners, a bound for directed squares,
+and a decomposition of the three-cube into opposite faces.
+\end{abstract}
+
+\section{Two models of binary issues}
+A vertex of $\{0,1\}^d$ represents a choice on $d$ binary issues. Orient
+each edge from winner to loser. A \emph{hypercube Condorcet winner}
+beats all $d$ neighbors. Let $P_d$ be the probability of at least one such
+vertex when each of $n$ voters, independently, ranks all $2^d$ outcomes
+uniformly, and every edge is decided by majority. We suppress the odd
+positive integer $n$ in the notation. Let $F_d$ be the probability for
+independent fair edge orientations. The latter is also the majority model
+of independent uniform unrestricted CP-nets in \cite[Section 5]{CLX}.
+
+\begin{theorem}\label{main}
+For every odd $n\ge1$ and $d\ge2$, \ $P_d>F_d$.
+For $d=1$ both probabilities equal one.
+\end{theorem}
+
+This is the conjecture following the experiments in \cite[Section 6]{CLX}.
+The GitHub note \cite{MX} already gives the comparison for sufficiently
+large dimension, uniformly over odd electorates, by packing disjoint
+neighborhoods. We obtain explicit bounds down to dimension two.
+The tightest estimates here occur in dimension four. All decimals below
+are terminating rationals.
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Dimension & 2 & 3 & 4 & 5 & $\ge6$\\
+\midrule
+Lower bound on $P_d$ & $.920$ & $.780$ & $.7044$ & $.710$ & $.730$\\
+Upper bound on $F_d$ & $.875$ & $.766$ & $.7040$ & $.682$ & $.722$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{One vertex and its neighbors}
+Assign independent uniform scores in $(0,1)$ to every voter and vertex,
+preferring larger scores. A vertex now has a vector $x\in(0,1)^n$ of scores.
+Let $W(x,y)$ be one if a majority prefer $x$ to $y$ and zero otherwise.
+Then $W(x,y)+W(y,x)=1$ almost everywhere. With uniform measure write
+\[
+ w(x)=\int W(x,y)\,dy,\qquad p_j=\int w(x)^j\,dx,\qquad
+ t=\int(w(x)-1/2)^2\,dx .
+\]
+A specified vertex beats $j$ independently sampled opponents with
+probability $p_j$. In particular $(j+1)p_j$ is the ordinary
+Condorcet winner probability with $j+1$ candidates \cite{MB}.
+Reversing all scores preserves measure and changes $w$ to $1-w$.
+Expansion about $1/2$ gives
+\begin{equation}\label{moments}
+ p_2=\tfrac14+t,\quad p_3=\tfrac18+\tfrac32t,\quad
+ p_4\ge\tfrac1{16}+\tfrac32t+t^2,\quad
+ p_5=\tfrac52(p_4-t)-\tfrac18 ,
+\end{equation}
+where the inequality is Jensen's. Uniqueness of an ordinary winner gives
+$p_j\le 1/(j+1)$ and hence $t\le 1/12$.
+
+\begin{lemma}\label{low}
+For every odd electorate, $t>.054$ and $p_4>.1495$.
+\end{lemma}
+\begin{proof}
+By Kim and Shin \cite[Theorem 1.1]{KS}, the winner probability with
+a fixed number of candidates at least three decreases as two voters are
+added to an odd electorate. Thus for $j=2,4$ it suffices to lower-bound
+the limit of $p_j$. For one voter, the signs of the comparisons of a
+specified candidate with $j$ rivals have mean zero, variance one and
+pairwise correlation $1/3$, by the uniform order on each triple.
+The multivariate central limit theorem gives as limit the positive
+orthant probability $G_j(1/3)$ for a centered unit-variance Gaussian with
+all correlations $1/3$.
+
+To evaluate $G_j$ at common correlation $z$, differentiate the Gaussian
+density in $z$. This equals the sum of its mixed spatial second
+derivatives over unordered pairs, directly by the Fourier transform
+of the density. Integration on the orthant sets both coordinates of
+each pair to zero. Gaussian decay justifies differentiation and integration
+uniformly on $0\le z\le1/3$. The pair density at zero
+is $(2\pi\sqrt{1-z^2})^{-1}$. For $j=4$, the remaining two variables
+conditional on that pair being zero have correlation $z/(1+2z)$ by
+the covariance formula. Thus
+\[
+ G_2(z)=\tfrac14+\frac{\arcsin z}{2\pi},\qquad
+ G_4'(z)=\frac{6}{2\pi\sqrt{1-z^2}}\,G_2\left(\frac z{1+2z}\right).
+\]
+These are special cases of Plackett's reduction \cite{Pl}.
+From $G_4(0)=1/16$, using $\arcsin y\ge y$ in the second term,
+\[
+ G_4(1/3)\ge\frac1{16}+\frac{3\arcsin(1/3)}{4\pi}
+       +\frac3{2\pi^2}\left(\frac16-\frac14\log\frac53\right).
+\]
+Use $\pi<22/7$, $\arcsin u\ge u+u^3/6+3u^5/40$ at $u=1/3$ and
+$\log(5/3)<.511$ (sum the exponential through degree five).
+These give both claimed bounds.
+\end{proof}
+
+\section{The independent-edge benchmark}
+Put $N=2^d$ and let $i_j$ count independent $j$-sets of cube vertices.
+In the fair model a set of simultaneous winners must be independent,
+and then all incident edges are distinct. Thus
+\[
+ F_d=\sum_{j\ge1}(-1)^{j+1}i_j N^{-j}.
+\]
+For $d=2,3,4$, the lists starting at $i_0$ are
+\[
+ (1,4,2),\quad (1,8,16,8,2),\quad (1,16,88,208,228,128,56,16,2).
+\]
+They can be checked by summing $z^{|A|}(1+z)^{N/2-|\Gamma(A)|}$
+over subsets $A$ of the even vertices, where $\Gamma(A)$ is the union
+of their neighborhoods. This chooses the odd vertices freely outside
+$\Gamma(A)$, and requires at most 256 subsets. Substitution gives the
+first three upper bounds in the table.
+
+For $d\ge5$, Bonferroni through triples gives
+\begin{equation}\label{bon}
+ F_d\le1-\frac{N-d-1}{2N}
+ +\frac{(N-d-1)(N-2d-2)+2\binom d2}{6N^2}.
+\end{equation}
+An ordered nonadjacent pair has $N-2d-2$ available third vertices,
+plus two if the pair is at distance two. At $d=5$ this gives less
+than $.682$. For $d\ge6$ replace the triple term by $1/6$ and use
+$(d+1)/N\le7/64$ to obtain less than $.722$.
+
+\section{Squares and opposite faces}
+Write $f(x,y)=\int W(x,z)W(y,z)\,dz$. Opposite corners of a square
+both beat their two common neighbors with probability $q_2=\int f^2$,
+where this integral is over $x,y$. Put $v=w-1/2$ and let $A$ denote
+the skew-symmetric integral operator of kernel $W(x,y)-1/2$. Then
+$A1=v$ and the kernel $B$ of $AA^*$ satisfies
+\[
+ f(x,y)=\tfrac14+\tfrac12(v(x)+v(y))+B(x,y).
+\]
+We have $\int B=t$ and $\langle v,AA^*1\rangle=-\langle v,Av\rangle=0$,
+so $q_2=1/16+t+\int B^2$. The squared Hilbert--Schmidt norm of $A$
+is $1/4$. Its squared operator norm is at most $1/8$. Indeed for a real
+unit vector $u$ with $Au\ne0$, the vectors $u$ and $Au/\|Au\|$ are
+orthonormal and their images both have norm at least $\|Au\|$ by
+skew symmetry. Therefore $\int B^2\le(1/8)(1/4)=1/32$.
+
+Since only opposite corners can win simultaneously, the square
+failure probability satisfies
+\begin{equation}\label{square}
+ a=1-P_2=1-4p_2+2q_2\le3/16-2t<.0795.
+\end{equation}
+
+Split the three-cube into two independent squares joined by four
+vertical edges. A vertex wins the cube exactly when it wins its
+square and its vertical contest. We bound the probability of failure.
+
+\begin{itemize}
+\item Neither square has a winner with probability $a^2$.
+\item Suppose one square has no winner. It must be a directed cycle,
+so the event is invariant under reversing all scores. Each fixed
+vertex $y$ there has conditional mean $w(y)$ equal to $1/2$ when
+$a>0$. Given $y$, the chance that the opposite vertex $x$ wins its own
+square but loses vertically is
+$\int w(x)^2 W(y,x)\,dx\le p_2w(y)$. The factors are increasing and
+decreasing, respectively, in the independent coordinates of $x$.
+We use the product-measure correlation inequality, which follows
+by the one-variable covariance identity with two independent copies
+and induction by conditioning. Summing over both choices of square
+and four vertices bounds the case of exactly one winning square
+and no cube winner by $4p_2a$.
+\item If both squares have winners but no cube winner, choose one
+winner in each. Their positions must differ since both lose vertically.
+For opposite positions the two stars are disjoint, giving probability
+$(p_2-p_3)^2$ for the required events at a prescribed pair.
+For adjacent positions let $x,y$ be the two chosen vertices'
+score vectors. Each has one unshared opponent to beat, and each
+must beat the common opponent that beats the other. Thus the probability is
+\[
+ \int w(x)w(y)\big(w(x)-f(x,y)\big)\big(w(y)-f(x,y)\big)\,dx\,dy
+ \ \le\ (p_2-p_3)^2 .
+\]
+Here $f(x,y)\ge w(x)w(y)$ by the same correlation inequality
+in the coordinates of the shared opponent. There are twelve
+ordered pairs of different positions.
+\end{itemize}
+Hence
+\[
+ 1-P_3\le a^2+4p_2a+12(p_2-p_3)^2 < .220 .
+\]
+Indeed substitute \eqref{square} and \eqref{moments}. All three
+terms then decrease for $.054\le t\le1/12$, and evaluation at $.054$
+gives the strict bound.
+
+\section{Pairs of local winners}
+Let $Z$ count winning vertices. Two vertices at distance two have
+two shared opponents. Their joint probability $q_d$ satisfies
+\begin{equation}\label{both}
+ q_d=\int w(x)^{d-2}w(y)^{d-2}f(x,y)^2\,dx\,dy
+       \le p_{d-1}^2 ,
+\end{equation}
+since $f(x,y)\le\min(w(x),w(y))$. For distance one the probability
+is zero, and for distance at least three the stars are independent.
+Consequently with $b=\binom d2$,
+\begin{equation}\label{factorial}
+ \E Z=Np_d,\qquad
+ \E[Z(Z-1)]=N\big(bq_d+(N-1-d-b)p_d^2\big).
+\end{equation}
+
+\subsection*{Dimension four}
+For $u,v\in[0,1]$,
+\[
+ uv-\min(u,v)^2=\min(u,v)|u-v|\ge uv(u-v)^2 .
+\]
+Applying this inside \eqref{both} gives
+$q_4\le p_3^2-2(p_3p_5-p_4^2)$.
+For every nonnegative integer $z$,
+$\mathbf{1}_{z>0}\ge z/2-z(z-1)/12$, by $(z-3)(z-4)\ge0$.
+Combining with \eqref{factorial} yields
+\[
+ P_4\ge 8p_4-\frac{68}3p_4^2-8p_3^2+16p_3p_5 .
+\]
+Substitute $p_3,p_5$ from \eqref{moments}. The expression is increasing
+in $p_4$ for $p_4\le1/5$, since $8-(136/3)p_4+40p_3>0$.
+For $t\le.0559$ use $p_4\ge.1495$, giving
+\[
+ P_4\ge 3185683/3000000-203t/100-78t^2.
+\]
+For $t\ge.0559$ use $p_4\ge1/16+3t/2+t^2$, giving
+\[
+ P_4\ge 67/192+8t-173t^2/6-8t^3-68t^4/3.
+\]
+The former polynomial decreases, the latter increases up to $1/12$
+by differentiation. Both exceed $.7044$ at $.0559$.
+
+\subsection*{All higher dimensions}
+The sequence $p_j$ is log-convex by Cauchy--Schwarz, so
+$p_{d-1}/p_d\le p_3/p_4\le 7/5$ when $d\ge4$.
+For the last inequality use $p_4\ge.1495$ for $t\le.056$, and the
+quadratic bound in \eqref{moments} thereafter. Thus
+$Np_d\ge16(.1495)(10/7)^{d-4}$.
+By Cauchy--Schwarz, \eqref{both} and \eqref{factorial},
+\[
+ \frac1{P_d}\le \frac{\E Z^2}{(\E Z)^2}
+ \le 1+\frac1{16(.1495)(10/7)^{d-4}}+\frac{.96b-d-1}{2^d}.
+\]
+At $d=5$ the reciprocal of the right side exceeds $.710$.
+For $d\ge6$ the second term is below $.205$ and the last is below
+$.158$ (check $d=6$ directly, then bound by $.96b/2^d$, decreasing
+for $d\ge7$). This proves $P_d>.730$ there, completing the table
+and Theorem~\ref{main}. \hfill$\square$
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+The proof uses Kim and Shin's odd-electorate monotonicity theorem.
+The verifier checks the finite cube counts, polynomial identities and
+rational inequalities. In dimension two it also checks all 13{,}824
+ranking profiles with three voters.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 11:35 UTC (03:35 PST).
+Original manuscript completed 17 December 2026, 11:07 UTC (03:07 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hypercube-winners}{\texttt{problems/hypercube-winners}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{CLX} V. Conitzer, J. Lang and L. Xia.
+\href{https://ijcai.org/proceedings/2011/38}{Hypercubewise
+preference aggregation in multi-issue domains}. IJCAI 2011.
+Sections 5--6, especially the comparison conjecture in Section 6.
+\bibitem{KS} S. Kim and H. Shin.
+\href{https://arxiv.org/abs/2610.29904}{Kelly's conjectures on Condorcet
+winner probabilities for odd electorates}. Theorem 1.1. arXiv:2610.29904.
+\bibitem{MB} H. Maassen and T. Bezembinder.
+\href{https://doi.org/10.1007/s003550100129}{Generating random weak orders
+and the probability of a Condorcet winner}.
+\emph{Social Choice and Welfare} 19 (2002), 517--532.
+\bibitem{MX} mxym/math.
+\href{https://github.com/mxym/math/tree/42962df9fdc71bc0d3130d7c1015e6bed1c04210/research/condorcet-joint-growth}{The probability of a strict Condorcet winner when both election sizes grow}.
+GitHub research note, commit 42962df, accessed 17 December 2026.
+\bibitem{Pl} R. L. Plackett.
+\href{https://doi.org/10.1093/biomet/41.3-4.351}{A reduction formula for
+normal multivariate integrals}. \emph{Biometrika} 41 (1954), 351--360.
+\end{thebibliography}
+\end{document}

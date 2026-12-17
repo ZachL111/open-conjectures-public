@@ -1,0 +1,284 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp quadratic coefficients for the hypergeometric quantile coupling},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Hypergeometric quantile coupling}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp quadratic coefficients for the\\hypergeometric quantile coupling\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 11:35 UTC (03:35 PST)\par}
+\end{center}
+
+\begin{abstract}
+Couple a hypergeometric count to a standard normal variable by giving
+them the same percentile. Assuming the strict Gaussian intersection
+inequality for two-by-two tables, we obtain uniform bounds for the
+centered count and the error of its linear Gaussian approximation.
+The quadratic coefficients are $1/6$ after a skewness correction and
+$1/4$ without one, respectively. Neither can be decreased even if
+the fixed additive constants are enlarged. The first coefficient
+addresses an endpoint in a lemma of Castelle and Laurent-Bonvalot.
+\end{abstract}
+
+\section{A conditional coupling theorem}
+Draw $n$ items uniformly without replacement from $N$ items, of which $r$
+are marked. Assume $0<n,r<N$ are integers. Let $F$ be the distribution
+function of the number of marked items drawn. Write $q=N-n$, $s=N-r$ and
+\[
+ \mu=\frac{nr}{N},\qquad
+ \sigma^2=\frac{nqrs}{N^3},\qquad
+ \kappa=\frac{|(N-2n)(N-2r)|}{N^2}.
+\]
+The variance proxy $\sigma^2$ is $(N-1)/N$ times the exact variance.
+For the standard normal distribution function $\Phi$ and real $y$, put
+\[
+ X(y)=\min\{j\in\mathbb Z:F(j)\ge\Phi(y)\}.
+\]
+If $Y$ is standard normal then $X(Y)$ has law $F$.
+
+\begin{theorem}\label{main}
+Assume the intersection inequality \eqref{hyp} below. For every real $y$,
+\begin{align}
+ |X(y)-\mu|&<1+\sigma |y|+\tfrac16\kappa y^2,\label{first}\\
+ |X(y)-\mu-\sigma y|&<1+\tfrac14 y^2.\label{second}
+\end{align}
+The coefficients $1/6$ and $1/4$ are best possible over all positive
+margins, even allowing any fixed additive constants in place of 1.
+\end{theorem}
+
+When either margin is balanced, the quadratic term in \eqref{first}
+vanishes. The second bound stays uniform even as both the sampled and
+the marked proportions tend to zero. We make no optimality claim for
+the additive constants or for $1/4$ on a restricted set of margins.
+
+Castelle and Laurent-Bonvalot \cite[Lemma 2.5]{CL} establish estimates
+of both forms with constants depending on a positive separation of
+$\kappa$ from 1. Their printed statement on p.~430 appears to exclude
+$b=1/6$ as well as $b<1/6$ in \eqref{first}. The argument in
+\cite[Appendix E, pp.~478--480]{CL} chooses an intermediate number
+strictly between $b$ and $1/6$, which requires $b<1/6$.
+The endpoint therefore deserves separate examination. Our proof below
+uses an unrefereed result \cite{L} and is conditional on its validity.
+
+\section{Inverting the table statistic}
+For real $u$ in the support interval
+$I=[\max(0,n+r-N),\min(n,r)]$ form the four observed and expected cells
+\[
+ c(u)=(u,n-u,r-u,q-r+u),\qquad m=c(\mu)=\frac1N(nr,ns,qr,qs).
+\]
+Define the table divergence and its signed root by
+\[
+ D(u)=\sum_{i=1}^4 c_i(u)\log\frac{c_i(u)}{m_i},\qquad
+ G(u)=\sg(u-\mu)\sqrt{2D(u)}
+\]
+with natural logarithms and $0\log 0=0$. The function $D$ has minimum
+zero at $\mu$ and positive second derivative in the interior of $I$,
+so $G$ is continuous and strictly increasing. Let $h(y)$ denote the inverse
+of $G$, extended by the nearer endpoint of $I$ for $y$ outside $G(I)$.
+
+The input is Harremo\"es's Conjecture 3 \cite{H}, for which
+\cite[Theorem 1]{L} proposes a proof. For each feasible integer $j$ it says
+\begin{equation}\label{hyp}
+ F(j-1)<\Phi(G(j))<F(j).
+\end{equation}
+The proof here uses \eqref{hyp} at just two steps, the following
+rounding bound and the sharpness example for \eqref{first}.
+
+\begin{lemma}\label{round}
+Under \eqref{hyp}, $|X(y)-h(y)|<1$ for every real $y$.
+\end{lemma}
+\begin{proof}
+For $a=X(y)$ we have $F(a-1)<\Phi(y)\le F(a)$. When $a-1$ is feasible,
+$\Phi(G(a-1))<F(a-1)$ gives $h(y)>a-1$. Otherwise the lower endpoint
+of $I$ already exceeds $a-1$. If $a+1$ is feasible then
+$F(a)<\Phi(G(a+1))$ gives $h(y)<a+1$. In the remaining case the upper
+endpoint of $I$ is $a$.
+\end{proof}
+
+\section{A pair of curvature bounds}
+Fix a direction $\eta\in\{-1,1\}$, write $\epsilon=\eta(1,-1,-1,1)$ and put
+$D_\eta(t)=D(\mu+\eta t)$ for $0\le t\le T_\eta$ with
+$T_\eta=\min_{\epsilon_i=-1}m_i$. Then
+\[
+ D_\eta(0)=D_\eta'(0)=0,\qquad
+ D_\eta''(t)=\sum_i\frac{1}{m_i+\epsilon_i t}\quad(0\le t<T_\eta).
+\]
+Direct multiplication gives
+\[
+ \sigma^2\sum_i\frac1{m_i}=1,\qquad
+ \sigma^4\sum_i\frac{\epsilon_i}{m_i^2}
+       =\eta\frac{(N-2n)(N-2r)}{N^2}.
+\]
+In particular $m_i\ge\sigma^2$ for all $i$, so $T_\eta\ge\sigma^2$.
+Applying Jensen's inequality to the reciprocal with weights
+$\sigma^2/m_i$ yields
+\begin{equation}\label{jensen}
+ D_\eta''(t)=\frac1{\sigma^2}\sum_i\frac{\sigma^2/m_i}{1+\epsilon_i t/m_i}
+ \ \ge\ \frac1{\sigma^2+\sigma^4 t\sum_i\epsilon_i/m_i^2}
+ \ \ge\ \frac1{\sigma^2+\kappa t}.
+\end{equation}
+For $0\le t<\sigma^2$, each denominator $1+\epsilon_i t/m_i$ is at least
+$1-t/\sigma^2$, so also
+\begin{equation}\label{uppercurv}
+ D_\eta''(t)\le\frac1{\sigma^2-t}.
+\end{equation}
+
+\begin{lemma}\label{inverse}
+For $z=|y|$ and $x=|h(y)-\mu|$ we have
+\begin{equation}\label{inv}
+ \sigma z-z^2/4\ \le\ x\ \le\ \sigma z+\kappa z^2/6 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $y=0$ the result is immediate. Otherwise take $\eta=\sg(y)$, so that
+$D_\eta(x)\le z^2/2$, with equality unless the inverse has been clipped
+at the endpoint.
+
+For the upper bound define $B_+(t)=w^2/2$ by
+$t=\sigma w+\kappa w^2/6$ with $w\ge0$. The initial value and derivative
+vanish. Twice differentiating and using \eqref{jensen} gives
+\[
+ B_+''(t)=\frac{\sigma}{(\sigma^2+2\kappa t/3)^{3/2}}
+ \le\frac1{\sigma^2+\kappa t}\le D_\eta''(t)
+\]
+by $(1+v)^{3/2}\ge1+3v/2$ for $v\ge0$. Integrating twice gives
+$B_+\le D_\eta$ up to $T_\eta$ by continuity. Now $B_+(x)\le z^2/2$
+implies the desired upper bound on $x$.
+
+For the lower bound define $B_-(t)=w^2/2$ by
+$t=\sigma w-w^2/4$ on the increasing branch $0\le w\le2\sigma$.
+Again the initial value and derivative vanish. By \eqref{uppercurv},
+\[
+ B_-''(t)=\frac{\sigma}{(\sigma^2-t)^{3/2}}
+ \ge\frac1{\sigma^2-t}\ge D_\eta''(t)
+ \qquad(0\le t<\sigma^2).
+\]
+Thus $D_\eta\le B_-$ through $\sigma^2$ by continuity. If $z\le2\sigma$,
+the proposed lower bound $t=\sigma z-z^2/4$ is feasible and satisfies
+$D_\eta(t)\le z^2/2$, giving $x\ge t$ even for the clipped inverse.
+For $z\ge2\sigma$, $x$ is nondecreasing in $z$ along this ray while
+$\sigma z-z^2/4$ is nonincreasing. The result follows.
+\end{proof}
+
+Combining Lemma~\ref{round} with the upper bound in \eqref{inv} gives
+\eqref{first}. Since $h(y)-\mu$ has the sign of $y$ and $\kappa/6\le1/4$,
+\eqref{inv} yields $|h(y)-\mu-\sigma y|\le y^2/4$. Applying
+Lemma~\ref{round} once more proves \eqref{second}.
+
+\section{Sharpness}
+\subsection*{The coefficient of the skewness correction}
+Take $N$ through multiples of 16 and $n=r=N/4$, so $\mu=N/16$,
+$\kappa=1/4$ and $\sigma^2=9N/256$. Put $t=\lfloor\sigma^{3/2}\rfloor$
+and $j=\mu+t$. For large $N$, $j$ is feasible. Take $y=G(j)$, so that
+$X(y)=j$ by \eqref{hyp}. On the positive ray, $D_+'''(0)=-\kappa/\sigma^4$.
+The fourth derivative on $[0,t]$ is $O(\sigma^{-6})$, since each expected
+cell has order $\sigma^2$ and $t=o(\sigma^2)$. Taylor expansion gives
+\[
+ D_+(t)=\frac{t^2}{2\sigma^2}-\frac{\kappa t^3}{6\sigma^4}
+              +O(t^4/\sigma^6),\qquad
+ y=\frac{t}{\sigma}\left(1-\frac{\kappa t}{6\sigma^2}
+              +O(t^2/\sigma^4)\right).
+\]
+It follows that $y\to\infty$ and
+\[
+ \frac{j-\mu-\sigma y}{\kappa y^2}\longrightarrow\frac16.
+\]
+No fixed additive term can compensate for a smaller coefficient.
+This also proves necessity at the fixed skewness $\kappa=1/4$.
+
+\subsection*{The coefficient in the linear approximation error}
+This part uses only the support. Fix a rational $0<p<1/2$ and take
+$n=r=pN$ along suitable multiples of the denominator. At $y=-2\sigma$
+we have $X(y)\ge0$, whence
+\[
+ \frac{|X(y)-\mu-\sigma y|}{y^2}
+ \ge\frac{2\sigma^2-\mu}{4\sigma^2}
+ =\frac12-\frac1{4(1-p)^2}.
+\]
+First let $N\to\infty$ with $p$ fixed, so any fixed additive term
+divided by $y^2$ vanishes. Then let $p\downarrow0$. This forces the
+universal quadratic coefficient in \eqref{second} to be at least $1/4$
+and finishes the proof of Theorem~\ref{main}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex, including parallel research agents, developed the new arguments,
+wrote the verification code, reviewed the proofs internally and prepared
+the manuscript. External human review and definitive priority checks
+remain outstanding.
+
+A separate numerical check, independent of \eqref{hyp}, tested both
+inequalities on all 9{,}785 quantile cells through $N=20$. The check
+used 65 decimal digits of working precision. It projects $0$ and $\pm2\sigma$ onto each cell to test the corresponding extrema.
+The proof does not depend on these finite tests. The repository includes
+the code, expected output and notes on related work. The argument
+has not been formalized in a proof assistant.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 11:35 UTC (03:35 PST).
+Original manuscript completed 17 December 2026, 10:59 UTC (02:59 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hypergeometric-coupling}{\texttt{problems/hypergeometric-coupling}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{CL} N. Castelle and F. Laurent-Bonvalot.
+\href{https://www.numdam.org/item/AIHPB_1998__34_4_425_0.pdf}{Strong
+approximations of bivariate uniform empirical processes}.
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 34 (1998), 425--480.
+\bibitem{H} P. Harremo\"es.
+\href{https://arxiv.org/abs/1402.0092}{Mutual information of contingency
+tables and related inequalities}. arXiv:1402.0092 (2014).
+\bibitem{L} Z. J. Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hypergeometric-intersection}{Gaussian intersections for two-by-two tables}.
+Open Conjectures, unrefereed preprint, version 1 (2026).
+\end{thebibliography}
+\end{document}
