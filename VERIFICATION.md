@@ -2,7 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 58 PDFs from LaTeX source, re-verify all 6 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+Last updated: `2026-12-17T05:29:23Z` (`2026-12-16T21:29:23-08:00`)
+
+This document explains how to check file integrity, rebuild any of the 59 PDFs from LaTeX source, re-verify all 7 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -17,11 +19,11 @@ shasum -a 256 -c SHA256SUMS
 Each paper PDF also embeds:
 - Author metadata (`Zachary J. Lewis`) and document title.
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
-- An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp (15 December 2026), repository path, and exact scope of formal or computational checks.
+- An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (6 Papers)
+## 2. Lean 4.33.1 Formalizations (7 Papers)
 
-All 6 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 7 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -31,6 +33,7 @@ All 6 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `so
 | [Mostar index](problems/graph-hunt-2/mostar/mostar.pdf) | [problems/graph-hunt-2/mostar/lean](problems/graph-hunt-2/mostar/lean/) | Mathlib `0df444a360ea` | Gowda's Conjecture 14 (twice minimum transmission bound and equality) |
 | [Triplet Sombor index](problems/graph-hunt-2/triplet-sombor/triplet-sombor.pdf) | [problems/graph-hunt-2/triplet-sombor/lean](problems/graph-hunt-2/triplet-sombor/lean/) | Mathlib `0df444a360ea` | Triangle-free theorem (Conjecture 2) |
 | [Independent domination](problems/graph-search/independent-domination.pdf) | [problems/graph-search/lean](problems/graph-search/lean/) | Mathlib `0df444a360ea` | Sharp worst ratio by order and minimal failure at 14 vertices |
+| [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | [problems/guo-zeng-parity/lean](problems/guo-zeng-parity/lean/) | Mathlib `0df444a360ea` | Guo-Zeng Conjecture 6.2: first criterion, corrected second criterion, divisibility, and the counterexamples n = 6 and n = 42 |
 
 ### Running the standalone Lean project
 
@@ -39,7 +42,7 @@ cd problems/arithmetic-search/lean
 lake build
 ```
 
-### Running the 5 Mathlib-backed Lean projects
+### Running the 6 Mathlib-backed Lean projects
 
 Each Mathlib-backed project pins Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` in `lakefile.toml` and ships a `verify.sh` script that compiles every module from source with `-DwarningAsError=true` against a prebuilt `.lake/packages` tree:
 
@@ -49,9 +52,9 @@ cd problems/chen-wang-boolean/lean
 lake exe cache get
 lake build
 
-# Option B: recheck all 5 projects against an existing prebuilt packages directory
+# Option B: recheck all 6 projects against an existing prebuilt packages directory
 PACKAGES=/path/to/.lake/packages
-for proj in   problems/chen-wang-boolean/lean   problems/graph-search/lean   problems/graph-hunt-2/triplet-sombor/lean   problems/graph-hunt-2/mostar/lean   problems/graph-hunt-2/euler-diameter/lean
+for proj in   problems/chen-wang-boolean/lean   problems/graph-search/lean   problems/graph-hunt-2/triplet-sombor/lean   problems/graph-hunt-2/mostar/lean   problems/graph-hunt-2/euler-diameter/lean   problems/guo-zeng-parity/lean
 do
   bash "$proj/verify.sh" "$PACKAGES"
 done
@@ -108,4 +111,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 58 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 59 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

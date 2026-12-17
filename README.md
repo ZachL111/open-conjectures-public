@@ -9,14 +9,15 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Collection:** 58 public preprints (571 pages total), 6 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
-- **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp (15 December 2026).
-- **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
+- **Last updated:** `2026-12-17T05:29:23Z` (`17 December 2026, 05:29 UTC` / `21:29 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 59 public preprints (578 pages total), 7 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
+- **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
-- **q-Series, Unimodality, and Enumerative Combinatorics:** 14 papers
+- **q-Series, Unimodality, and Enumerative Combinatorics:** 15 papers
 - **Extremal Graph Theory and Topological Indices:** 10 papers
 - **Extremal Graph Theory and Graph Complexity:** 4 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 16 papers
@@ -24,7 +25,7 @@
 
 ## Lean 4.33.1 Formalizations
 
-Six papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+Seven papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -34,8 +35,9 @@ Six papers in this collection include kernel-checked Lean 4.33.1 formalizations 
 | [Euler-Sombor diameter](problems/graph-hunt-2/euler-diameter/euler-diameter.pdf) | [`problems/graph-hunt-2/euler-diameter/lean`](problems/graph-hunt-2/euler-diameter/lean/) | Lean 4.33.1 (Mathlib): quadratic family maximizer |
 | [Independent domination](problems/graph-search/independent-domination.pdf) | [`problems/graph-search/lean`](problems/graph-search/lean/) | Lean 4.33.1 (Mathlib): worst ratio and 14-vertex bound |
 | [Triplet Sombor index](problems/graph-hunt-2/triplet-sombor/triplet-sombor.pdf) | [`problems/graph-hunt-2/triplet-sombor/lean`](problems/graph-hunt-2/triplet-sombor/lean/) | Lean 4.33.1 (Mathlib): triangle-free Conjecture 2 |
+| [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | [`problems/guo-zeng-parity/lean`](problems/guo-zeng-parity/lean/) | Lean 4.33.1 (Mathlib): both parity criteria for all parameters |
 
-## Published Papers (58 Preprints)
+## Published Papers (59 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -99,6 +101,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 56 | [Maximum linear arrangements](problems/tree-arrangements/tree-arrangements.pdf) | The probability that the bipartite algorithm is exact on a uniform free tree converges to a constant strictly between one half and one | [Code & checks](problems/tree-arrangements/) | 18 | `2026-12-16 19:39:06Z` | `2026-12-15 18:30:41Z` |
 | 57 | [Agreement thresholds for random spanning trees](problems/gibbs-trees/gibbs-trees.pdf) | Exact limiting probabilities for both transitions in Kúsz's Problem 2, the lowest costs and the ranks carrying fixed Gibbs mass | [Code & checks](problems/gibbs-trees/) | 22 | `2026-12-16 19:39:06Z` | `2026-12-15 19:09:54Z` |
 | 58 | [Wallisch's equality question](problems/wallisch/wallisch.pdf) | Classification of all 15 odd primitive nondeficient cases at the two-thirds threshold, including the three ties | [Code & checks](problems/wallisch/) | 7 | `2026-12-16 19:39:06Z` | `2026-12-15 21:06:26Z` |
+| 59 | [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | Conjecture 6.2 of Guo and Zeng on normalized sums of odd powers of binomial coefficients: the first parity criterion holds, the second fails at n = 6, and the alternating quotient is odd exactly for even n without adjacent binary ones | [Lean 4](problems/guo-zeng-parity/lean/) + [Files](problems/guo-zeng-parity/) | 7 | `2026-12-17 05:29:23Z` | `2026-12-17 05:28:45Z` |
 
 ## Supporting Shared Verification Directories
 

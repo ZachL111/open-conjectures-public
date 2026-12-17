@@ -1,0 +1,420 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The parity of two sums of Guo and Zeng},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The parity of two sums of Guo and Zeng}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\newcommand{\bits}{\beta}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The parity of two sums of Guo and Zeng:\\[3pt] a proof and a correction\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 05:29 UTC (21:29 PST)\par}
+\end{center}
+
+\begin{abstract}
+Guo and Zeng conjectured the parity of
+$\binom{2n}{n}^{-1}\sum_{k=0}^{n}\varepsilon^k(2k+1)^{2r+1}\binom{2n+1}{n-k}^{2a+1}$
+for $\varepsilon=\pm1$ (arXiv:1008.3316, Conjecture 6.2). We prove the first assertion: for
+$\varepsilon=1$ the quotient is odd exactly when $n=2^b-1$. The second assertion, that for
+$\varepsilon=-1$ the quotient is odd exactly when $n=2^b+2^c$, is false; the quotient at $n=6$,
+$a=1$, $r=0$ is $352716$. We prove the corrected statement: for $\varepsilon=-1$ the quotient is
+odd exactly when $n$ is even and no two adjacent binary digits of $n$ are both $1$. Both
+statements hold for all $a\ge1$ and $r\ge0$. The proof rests on one integer identity, valid for
+both signs and obtained by iterating a recurrence of Guo and Zeng, that writes the sum as $(2n+1)\binom{2n}{n}$ times an explicit sum over chains of
+integers. It reproves their divisibility for these sums and reduces the parity to
+a count of subsets through Lucas' theorem. The main theorem, the chain identity for odd exponents $p\ge3$ and
+the counterexamples at $n=6$ and $n=42$ are checked in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{The question}
+
+Let $a\ge1$, $r\ge0$ and $n\ge0$ be integers, put $p=2a+1$ and $s=2r+1$, and for
+$\varepsilon\in\{1,-1\}$ let
+\[
+ N_\varepsilon(n)=\sum_{k=0}^{n}\varepsilon^k(2k+1)^{s}\binom{2n+1}{n-k}^{p},
+ \qquad
+ Q_\varepsilon(n)=\binom{2n}{n}^{-1}N_\varepsilon(n).
+\]
+Guo and Zeng \cite[Corollary 6.1, p.~10]{GZ} proved that $(2n+1)\binom{2n}{n}$ divides
+$N_\varepsilon(n)$ for every exponent $p\ge1$, so $Q_\varepsilon(n)$ is an integer. On the same
+page they state the following, which we restate in our notation.
+
+\begin{quote}
+Conjecture 6.2. For all $a,n\in\mathbb Z^+$ and $r\in\mathbb N$, there hold
+$Q_{1}(n)\equiv1\pmod 2$ if $n=2^b-1$ and $Q_1(n)\equiv0\pmod2$ otherwise;
+$Q_{-1}(n)\equiv1\pmod2$ if $n=2^b+2^c$ $(b,c\in\mathbb N)$ and $Q_{-1}(n)\equiv0\pmod2$ otherwise.
+\end{quote}
+
+Guo and Wang \cite[Theorem 1.1]{GW} later gave $q$-analogues of the divisibility. In earlier
+work on sums from the Catalan triangle, Guo and Zeng \cite[Conjectures 7.2 and 7.4]{GZ2} state
+related conjectures for different sums, as congruences modulo $\binom{2n}{n}$ with criteria that also
+use binary digits ($n=2^a-2^b$ and $n=2^a-1$); these are not treated here. We searched the works citing \cite{GZ} in Semantic Scholar, OpenAlex and zbMATH in December 2026 and found no
+treatment of Conjecture 6.2. The journal text of \cite{GZ} was not accessible to us. We use
+versions 1 and 2 of the arXiv text, which agree on Conjecture 6.2.
+
+This paper proves the first assertion, shows that the second is false, and proves a corrected
+second assertion. The argument does not use $q$-series, and its first two steps are those of Guo
+and Zeng's proof of the divisibility. The recurrence in $r$ in Lemma~\ref{inner}
+is that of \cite[(2.5) and (2.6)]{GZ}, stated there for even powers of $2k+1$ and proved in the same
+way, and the values at $r=0$ are those of $P_0(n)$ and $Q_0(n)$ in \cite[Section 2]{GZ}. The chain identity (Theorem~\ref{chain}) comes from
+iterating, with all parameters equal, the recurrences (4.5) and (4.6) of \cite[Section 4]{GZ},
+which are obtained from the Chu--Vandermonde identity and lower the number of parameters by one. Recurrences of this kind for the
+bilateral alternating sums go back to Guo, Jouhet and Zeng \cite[Lemma 2.1]{GJZ}. The contributions
+of this paper are the explicit integer cofactor $G_{p-2}(n)$, its evaluation modulo two through
+Lucas' theorem, the counterexamples to the second assertion, and the corrected criterion.
+
+\section{Main results}
+
+For a nonnegative integer $x$ write $\bits(x)$ for the set of positions of the digits $1$ in the
+binary expansion of $x$, so that $x=\sum_{i\in\bits(x)}2^i$.
+
+\begin{theorem}\label{main}
+Let $a\ge1$, $r\ge0$ and $n\ge0$.
+\begin{enumerate}
+\item For both signs, $(2n+1)\binom{2n}{n}$ divides $N_\varepsilon(n)$.
+\item $Q_1(n)$ is odd if and only if $n=2^b-1$ for some $b\ge0$.
+\item $Q_{-1}(n)$ is odd if and only if $n$ is even and there is no $i$ with
+ $i\in\bits(n)$ and $i+1\in\bits(n)$.
+\end{enumerate}
+\end{theorem}
+
+Part 1 is the case of equal parameters and odd exponent of \cite[Corollary 6.1]{GZ}; we reprove
+it because the proof of parts 2 and 3 produces the cofactor explicitly. Part 2 is the first
+assertion of Conjecture 6.2, with $n=0$ included.
+
+\begin{corollary}\label{counter}
+The second assertion of Conjecture 6.2 is false. At $a=1$, $r=0$:
+\begin{enumerate}
+\item $n=6=2^1+2^2$ gives $N_{-1}(6)=924\cdot352716$, so $Q_{-1}(6)=352716$ is even;
+\item $n=42$ is not of the form $2^b+2^c$, but $42=(101010)_2$ is even with no adjacent digits
+ $1$, so $Q_{-1}(42)$ is odd;
+\item if $\mathbb N$ contains $0$, as in \cite{GZ}, then already $n=3=2^1+2^0$ fails, with
+ $Q_{-1}(3)=840$.
+\end{enumerate}
+For $1\le n\le64$ the printed criterion with $b,c\ge0$ is wrong exactly at
+\[n\in\{3,5,6,9,12,17,24,33,42,48\},\]
+and with $b,c\ge1$ exactly at $n\in\{2,6,12,24,42,48\}$.
+\end{corollary}
+
+Corollary~\ref{counter} follows from Theorem~\ref{main} and the listed values, which are
+computed in Section~\ref{verif}. In the first part, $6$ has the adjacent digits $1$ at positions
+$1$ and $2$.
+
+The cofactor is defined as follows. Put $c_\varepsilon(u)=1$ for $\varepsilon=1$, and
+$c_{-1}(0)=1$, $c_{-1}(u)=0$ for $u\ge1$. Define integers $e_r(u)$ by
+\[
+ e_0(u)=c_\varepsilon(u),\qquad
+ e_{r+1}(u)=(2u+1)^2e_r(u)-4u^2e_r(u-1)\quad(u\ge1),\qquad e_{r+1}(0)=e_r(0),
+\]
+and, for $0\le z\le n$, integers $G_t(z)$ by
+\[
+ G_0(z)=\sum_{u=0}^{z}\binom zu\binom nu e_r(u),\qquad
+ G_{t+1}(z)=\sum_{u=0}^{z}\binom zu\binom{2n+1}{n-u}G_t(u).
+\]
+These depend on $\varepsilon$, $r$ and $n$, which we suppress.
+
+\begin{theorem}\label{chain}
+For every integer $p\ge2$, every $r\ge0$, $n\ge0$ and both signs,
+\[
+ \sum_{k=0}^{n}\varepsilon^k(2k+1)^{2r+1}\binom{2n+1}{n-k}^{p}
+ =(2n+1)\binom{2n}{n}\,G_{p-2}(n).
+\]
+\end{theorem}
+
+Unwinding the recursion, $G_{p-2}(n)$ is a sum over chains $n=z_0\ge z_1\ge\dots\ge z_{p-2}$ of
+$\prod_{i}\binom{z_{i-1}}{z_i}\binom{2n+1}{n-z_i}$ times $G_0(z_{p-2})$. Modulo two only chains in
+which each $z_i$ is obtained from $z_{i-1}$ by deleting binary digits survive, and only
+digits at positions in $\bits(n)\cap\bits(2n+1)$ may be deleted. In the alternating case there
+are $(p-1)^h$ such chains with $h=|\bits(n)\cap\bits(2n+1)|$, and $h=0$ is the condition in part 3.
+
+\section{Proof}
+
+\subsection{The inner sums}
+
+For $u\ge0$ let
+\[
+ h_r(u)=\sum_{k=0}^{u}\varepsilon^k(2k+1)^{2r+1}\binom{2u+1}{u-k}.
+\]
+
+\begin{lemma}\label{inner}
+For all $r,u\ge0$ one has $u!^2\,h_r(u)=(2u+1)!\,e_r(u)$. Moreover $e_r(0)=1$ and
+$e_r(u)\equiv c_\varepsilon(u)\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+First the recurrence in $r$. For $0\le k<u$,
+\[
+ (2u+1)^2-(2k+1)^2=4(u-k)(u+k+1),\quad
+ (u-k)(u+k+1)\binom{2u+1}{u-k}=2u(2u+1)\binom{2u-1}{u-1-k},
+\]
+so that
+\[
+ (2k+1)^2\binom{2u+1}{u-k}=(2u+1)^2\binom{2u+1}{u-k}-8u(2u+1)\binom{2u-1}{u-1-k};
+\]
+for $k=u$ the first equation alone applies, with last term $0$. Multiplying by $\varepsilon^k(2k+1)^{2r+1}$ and
+summing gives, for $u\ge1$,
+\[
+ h_{r+1}(u)=(2u+1)^2h_r(u)-8u(2u+1)h_r(u-1),
+\]
+and $h_{r+1}(0)=h_r(0)=1$.
+
+Next $r=0$. Put $j=u-k$. Since $j\binom{2u+1}{j}=(2u+1)\binom{2u}{j-1}$ and
+$(2u+1-j)\binom{2u+1}{j}=(2u+1)\binom{2u}{j}$,
+\[
+ (2k+1)\binom{2u+1}{u-k}=(2u+1-2j)\binom{2u+1}{j}=(2u+1)\left(\binom{2u}{j}-\binom{2u}{j-1}\right).
+\]
+For $\varepsilon=1$ the sum over $0\le j\le u$ telescopes to $h_0(u)=(2u+1)\binom{2u}{u}$, and
+$u!^2(2u+1)\binom{2u}{u}=(2u+1)!$. For $\varepsilon=-1$ and $u\ge1$ we use
+$\sum_{j=0}^{m}(-1)^j\binom{M}{j}=(-1)^m\binom{M-1}{m}$ for $M\ge1$. It gives
+$\sum_{j=0}^{u}(-1)^j\binom{2u}{j}=(-1)^u\binom{2u-1}{u}$ and, after the shift $j\mapsto j+1$,
+$\sum_{j=0}^{u}(-1)^j\binom{2u}{j-1}=(-1)^u\binom{2u-1}{u-1}$. Hence
+\[
+ h_0(u)=(2u+1)(-1)^u\sum_{j=0}^{u}(-1)^j\left(\binom{2u}{j}-\binom{2u}{j-1}\right)
+ =(2u+1)\left(\binom{2u-1}{u}-\binom{2u-1}{u-1}\right)=0,
+\]
+while $h_0(0)=1$. So the identity holds at $r=0$ with $e_0=c_\varepsilon$.
+
+Now induct on $r$. At $u=0$ both sides are unchanged. For $u\ge1$, by the recurrence and the
+induction hypothesis at $u$ and $u-1$,
+\begin{align*}
+ u!^2h_{r+1}(u)&=(2u+1)^2(2u+1)!\,e_r(u)-8u(2u+1)\,u^2(2u-1)!\,e_r(u-1)\\
+ &=(2u+1)!\big((2u+1)^2e_r(u)-4u^2e_r(u-1)\big),
+\end{align*}
+since $8u^3(2u+1)(2u-1)!=4u^2(2u+1)!$. The last two statements follow from the recurrence for
+$e_r$, because $(2u+1)^2\equiv1$ and $4u^2\equiv0$ modulo two.
+\end{proof}
+
+\subsection{The chain identity}
+
+The next lemma and \eqref{arec} below are the case of equal parameters of
+\cite[(4.3)--(4.6)]{GZ}, for the weight $\varepsilon^k(2k+1)^{2r+1}$. We include the short proofs.
+
+\begin{lemma}\label{vand}
+For $0\le k\le n$ and $0\le z\le n$,
+\[
+ \sum_{u=0}^{z}\binom zu\binom{2n+1}{n-u}\binom uk\binom{u+n+1}{n-k}
+ =\binom zk\binom{z+n+1}{n-k}\binom{2n+1}{n-k}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $z<k$ both sides vanish. Otherwise only $k\le u\le z$ contribute, and there
+$\binom zu\binom uk=\binom zk\binom{z-k}{u-k}$ and
+\[
+ \binom{2n+1}{n-u}\binom{u+n+1}{n-k}=\frac{(2n+1)!}{(n-u)!\,(n-k)!\,(u+k+1)!}
+ =\binom{2n+1}{n-k}\binom{n+k+1}{n-u}.
+\]
+Vandermonde's identity gives
+$\sum_{u}\binom{z-k}{u-k}\binom{n+k+1}{n-u}=\binom{z+n+1}{n-k}$.
+\end{proof}
+
+For $t\ge0$ and $0\le z\le n$ put
+\[
+ A_t(z)=\sum_{k=0}^{n}\varepsilon^k(2k+1)^{2r+1}\,k!\,(n-k)!\,
+ \binom zk\binom{z+n+1}{n-k}\binom{2n+1}{n-k}^{t}.
+\]
+Multiplying Lemma~\ref{vand} by $\varepsilon^k(2k+1)^{2r+1}k!(n-k)!\binom{2n+1}{n-k}^t$ and
+summing over $k$ gives
+\begin{equation}\label{arec}
+ A_{t+1}(z)=\sum_{u=0}^{z}\binom zu\binom{2n+1}{n-u}A_t(u).
+\end{equation}
+
+The weight $\varepsilon^k(2k+1)^{2r+1}$ plays no role in \eqref{arec}; it enters only through
+the next lemma.
+
+\begin{lemma}\label{base}
+For $0\le z\le n$ one has $n!\,A_1(z)=(2n+1)!\,G_0(z)$.
+\end{lemma}
+
+\begin{proof}
+Fix $u\le n$. Terms with $k>u$ vanish in $A_0(u)$, and for $k\le u$
+\[
+ (2u+1)!\,k!\,(n-k)!\binom uk\binom{u+n+1}{n-k}=u!\,(u+n+1)!\binom{2u+1}{u-k},
+\]
+as both sides times $(u-k)!(u+k+1)!$ equal $u!\,(u+n+1)!\,(2u+1)!$. Hence
+$(2u+1)!A_0(u)=u!(u+n+1)!h_r(u)$, and Lemma~\ref{inner} gives $u!A_0(u)=(u+n+1)!e_r(u)$. Also
+$n!\binom{2n+1}{n-u}(u+n+1)!=(2n+1)!\binom nu u!$, as both sides times $(n-u)!$ equal
+$n!(2n+1)!$. Therefore $n!\binom{2n+1}{n-u}A_0(u)=(2n+1)!\binom nu e_r(u)$. Insert this into
+\eqref{arec} with $t=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chain}]
+By Lemma~\ref{base}, \eqref{arec} and the recursion for $G_t$, induction on $t$ gives
+$n!A_{t+1}(z)=(2n+1)!G_t(z)$ for $0\le z\le n$. At $z=n$ we have $k!(n-k)!\binom nk=n!$ and
+$\binom{2n+1}{n-k}\binom{2n+1}{n-k}^t=\binom{2n+1}{n-k}^{t+1}$, so $A_t(n)=n!\,N$ where $N$ is the sum
+with exponent $t+1$. For $t=p-1$ this is $A_{p-1}(n)=n!\,N$ with $N$ the sum of exponent $p$, and
+the induction statement at the index $p-2$ is $n!A_{p-1}(n)=(2n+1)!\,G_{p-2}(n)$. So
+$n!^2N=(2n+1)!\,G_{p-2}(n)$, and $(2n+1)!=(2n+1)\binom{2n}{n}n!^2$.
+\end{proof}
+
+Part 1 of Theorem~\ref{main} follows, and $Q_\varepsilon(n)=(2n+1)G_{p-2}(n)$. As $2n+1$ is odd,
+$Q_\varepsilon(n)$ and $G_{p-2}(n)$ have the same parity.
+
+\subsection{Parity}
+
+By Lucas' theorem for the prime $2$, $\binom xy$ is odd if and only if $\bits(y)\subseteq\bits(x)$.
+The map $U\mapsto\sum_{i\in U}2^i$ is a bijection from the subsets of $\bits(z)$ onto the integers
+$u$ with $\bits(u)\subseteq\bits(z)$, all of which satisfy $u\le z$. Hence for any integers $X(u)$,
+\begin{equation}\label{lucas}
+ \sum_{u=0}^{z}\binom zu X(u)\equiv\sum_{U\subseteq\bits(z)}X\Big(\sum_{i\in U}2^i\Big)\pmod 2.
+\end{equation}
+If $\bits(u)\subseteq\bits(n)$ then $n-u$ has no borrows and $\bits(n-u)=\bits(n)\setminus\bits(u)$.
+
+Write $S=\bits(n)$ and $B=\bits(2n+1)=\{0\}\cup\{i+1:i\in S\}$, and identify each $u$ with
+$U=\bits(u)$.
+
+\begin{lemma}\label{subsets}
+For finite sets $Z$, $B$ and elements $\alpha,\gamma$ of a commutative ring, with $x^0=1$ for every $x$,
+\[
+ \sum_{\substack{U\subseteq Z\\ Z\setminus U\subseteq B}}\alpha^{|U\cap B|}\gamma^{|U\setminus B|}
+ =(\alpha+1)^{|Z\cap B|}\gamma^{|Z\setminus B|}.
+\]
+\end{lemma}
+
+\begin{proof}
+The condition forces $Z\setminus B\subseteq U$, and $U\cap B$ ranges over all subsets of
+$Z\cap B$. The sum is $\gamma^{|Z\setminus B|}\sum_{V\subseteq Z\cap B}\alpha^{|V|}$.
+\end{proof}
+
+\begin{lemma}\label{modtwo}
+Let $c=1$ if $\varepsilon=-1$ and $c=0$ if $\varepsilon=1$, with $0^0=1$. For $t\ge0$ and $z$ with
+$Z=\bits(z)\subseteq S$ and $S\setminus Z\subseteq B$,
+\[
+ G_t(z)\equiv(c+t)^{|Z\cap B|}\,c^{|Z\setminus B|}\pmod 2.
+\]
+\end{lemma}
+
+\begin{proof}
+For $t=0$, \eqref{lucas} gives $G_0(z)\equiv\sum_{U\subseteq Z}\binom nu e_r(u)$. Here
+$\binom nu$ is odd because $U\subseteq S$, and $e_r(u)\equiv c_\varepsilon(u)$ by
+Lemma~\ref{inner}. For $\varepsilon=-1$ only $U=\emptyset$ contributes and $G_0(z)\equiv1$. For
+$\varepsilon=1$ we get $2^{|Z|}\equiv0^{|Z|}=0^{|Z\cap B|}0^{|Z\setminus B|}$.
+
+For the step, \eqref{lucas} and Lucas' theorem give
+$G_{t+1}(z)\equiv\sum_{U\subseteq Z,\ S\setminus U\subseteq B}G_t(u)$. For $U\subseteq Z$ we have
+$S\setminus U=(S\setminus Z)\cup(Z\setminus U)$, so under the hypothesis on $Z$ the condition is
+$Z\setminus U\subseteq B$, and each such $U$ satisfies the hypothesis. By induction and
+Lemma~\ref{subsets} with $\alpha=c+t$ and $\gamma=c$, the sum is
+$(c+t+1)^{|Z\cap B|}c^{|Z\setminus B|}$.
+\end{proof}
+
+\begin{proof}[Proof of parts 2 and 3 of Theorem~\ref{main}]
+Apply Lemma~\ref{modtwo} with $z=n$, where $Z=S$ and $S\setminus S=\emptyset$, and $t=p-2=2a-1$.
+
+For $\varepsilon=-1$, $c+t=2a$ is even and $c=1$, so $G_{p-2}(n)\equiv0^{|S\cap B|}$, which is odd
+if and only if $S\cap B=\emptyset$. Since $0\in B$ and $i+1\in B$ for $i\in S$, this says
+$0\notin S$ and no $i$ has $i,i+1\in S$.
+
+For $\varepsilon=1$, $c+t=2a-1$ is odd and $c=0$, so $G_{p-2}(n)\equiv0^{|S\setminus B|}$, which is
+odd if and only if $S\subseteq B$, that is, $i+1\in S$ implies $i\in S$. This holds if and only if
+$S=\{0,1,\dots,b-1\}$ for some $b\ge0$, that is, $n=2^b-1$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{chain} and Lemma~\ref{modtwo} hold for every exponent $p\ge2$. For even $p$, the
+same computation with $t=p-2$ even gives: $Q_{-1}(n)$ is always odd, and $Q_1(n)$ is odd only for
+$n=0$. This is not part of the formal check, and the programs in this folder do not test it.
+\end{remark}
+
+\section{Verification}\label{verif}
+
+Three separate checks accompany the proof. The commands run in this folder.
+
+\begin{itemize}
+\item \texttt{verify.py} (Python 3.9 or later, standard library, exact integers) checks
+ Lemma~\ref{inner} for $u\le25$, $r\le6$; Theorem~\ref{chain} for $n\le24$, $p\in\{3,5,7,9\}$,
+ $r\in\{0,1,2,5\}$; Lemma~\ref{modtwo} for $n<40$, $t\le5$, $r=1$ and all admissible $z$; the parities in
+ Theorem~\ref{main} for $n\le96$, odd $p$ with $3\le p\le11$, $r\in\{0,1,3,7\}$; and the values in
+ Corollary~\ref{counter}. Its output is \texttt{verification.txt}.
+\item \texttt{second.py} is written separately. It builds binomials from Pascal rows, decides parity
+ for $1\le n\le128$, $p\in\{3,5,7\}$ and $r\in\{0,2,4\}$ by comparing the $2$-adic valuation of
+ $N_\varepsilon(n)$ with the number of binary digits $1$ of $n$, enumerates chains one by one for
+ $n\le13$, $p\in\{3,5\}$ and $r=0$, and compares the number of odd chains with $(p-1)^h$ in the
+ alternating case and, in the positive case, with $(p-2)^{|S|}$ if $S\subseteq B$ and with $0$
+ otherwise. Its output is \texttt{second.txt}.
+ \texttt{./verify.sh} reruns both programs and compares the outputs.
+\item The Lean~4 project in \texttt{lean/} (Lean 4.33.1, Mathlib revision \texttt{0df444a})
+ proves Theorem~\ref{main} as \texttt{GZParity.guo\_zeng\_6\_2}: for all natural numbers
+ $a\ge1$, $n$, $r$, divisibility of both sums by $(2n+1)\binom{2n}{n}$, and the two parity
+ equivalences for the integer quotients by $\binom{2n}{n}$, with the adjacency condition stated
+ through binary digits. It proves Theorem~\ref{chain} for odd $p\ge3$ as
+ \texttt{GZParity.Nsum\_eq}, the failure of the printed second assertion at $n=6$ as
+ \texttt{GZParity.printed\_second\_half\_false}, the case $n=42$ as
+ \texttt{GZParity.printed\_second\_half\_false\_converse}, and $N_{-1}(6)=924\cdot352716$ as
+ \texttt{GZParity.value\_six}. Each depends only on the axioms \texttt{propext},
+ \texttt{Classical.choice} and \texttt{Quot.sound}. The script \texttt{lean/verify.sh} rebuilds
+ every module with warnings treated as errors, and \texttt{lean/check.txt} records the statements
+ and axioms.
+\end{itemize}
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex and Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+Status of the main result: verified solution, the parity theorem, the chain identity for odd exponents and the counterexamples are proved in Lean 4 for all parameters.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} proves Theorem~1 for all parameters, the chain identity for odd exponents, and the failure of the printed second criterion at $n=6$ and at $n=42$, with no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Two separate exact programs test the lemmas and the parities on the ranges stated above. The remark on even exponents relies on the written proof.
+
+\noindent\textbf{Publication record.}
+Published: 17 December 2026, 05:29 UTC (21:29 PST).
+Original manuscript completed: 17 December 2026, 05:28 UTC (21:28 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/guo-zeng-parity}{\texttt{problems/guo-zeng-parity}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{GZ} V.~J.~W. Guo and J. Zeng,
+\href{https://arxiv.org/abs/1008.3316}{Factors of sums and alternating sums involving binomial
+coefficients and powers of integers}, Int. J. Number Theory \textbf{7} (2011), 1959--1976;
+arXiv:1008.3316, \href{https://arxiv.org/pdf/1008.3316\#page=10}{page 10}.
+
+\bibitem{GZ2} V.~J.~W. Guo and J. Zeng,
+\href{https://arxiv.org/abs/0909.0307}{Factors of binomial sums from the Catalan triangle},
+J. Number Theory \textbf{130} (2010), 172--186; arXiv:0909.0307.
+
+\bibitem{GW} V.~J.~W. Guo and S.-D. Wang,
+\href{https://arxiv.org/abs/1705.06236}{Factors of sums and alternating sums of products of
+$q$-binomial coefficients and powers of $q$-integers}, Taiwanese J. Math. \textbf{23} (2019), 11--27;
+arXiv:1705.06236.
+
+\bibitem{GJZ} V.~J.~W. Guo, F. Jouhet and J. Zeng,
+\href{https://arxiv.org/abs/math/0511635}{Factors of alternating sums of products of binomial and
+$q$-binomial coefficients}, Acta Arith. \textbf{127} (2007), 17--31.
+\end{thebibliography}
+\end{document}

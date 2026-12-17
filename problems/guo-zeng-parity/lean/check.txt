@@ -1,0 +1,32 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking GZParity/Base.lean
+Checking GZParity/Chain.lean
+Checking GZParity/Bits.lean
+Checking GZParity/Count.lean
+Checking GZParity.lean
+def GZParity.gzSum : ℤ → ℕ → ℕ → ℕ → ℤ :=
+fun ε a n r =>
+  ∑ k ∈ Finset.range (n + 1), ε ^ k * (2 * ↑k + 1) ^ (2 * r + 1) * ↑((2 * n + 1).choose (n - k)) ^ (2 * a + 1)
+GZParity.guo_zeng_6_2 : ∀ (a n r : ℕ),
+  1 ≤ a →
+    (2 * ↑n + 1) * ↑((2 * n).choose n) ∣ GZParity.gzSum 1 a n r ∧
+      (2 * ↑n + 1) * ↑((2 * n).choose n) ∣ GZParity.gzSum (-1) a n r ∧
+        (Odd (GZParity.gzSum 1 a n r / ↑((2 * n).choose n)) ↔ ∃ b, n = 2 ^ b - 1) ∧
+          (Odd (GZParity.gzSum (-1) a n r / ↑((2 * n).choose n)) ↔
+            Even n ∧ ∀ (i : ℕ), ¬(n.testBit i = true ∧ n.testBit (i + 1) = true))
+'GZParity.guo_zeng_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GZParity.printed_second_half_false : ¬∀ (a n r : ℕ),
+    1 ≤ a → 1 ≤ n → (Odd (GZParity.gzSum (-1) a n r / ↑((2 * n).choose n)) ↔ ∃ b c, n = 2 ^ b + 2 ^ c)
+'GZParity.printed_second_half_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+GZParity.printed_second_half_false_pos : ¬∀ (a n r : ℕ),
+    1 ≤ a → 1 ≤ n → (Odd (GZParity.gzSum (-1) a n r / ↑((2 * n).choose n)) ↔ ∃ b c, 1 ≤ b ∧ 1 ≤ c ∧ n = 2 ^ b + 2 ^ c)
+'GZParity.printed_second_half_false_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GZParity.printed_second_half_false_converse : Odd (GZParity.gzSum (-1) 1 42 0 / ↑((2 * 42).choose 42)) ∧
+  ¬∃ b c, 42 = 2 ^ b + 2 ^ c
+'GZParity.printed_second_half_false_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+GZParity.Nsum_eq : ∀ (alt : Bool) (r n a : ℕ),
+  1 ≤ a → GZParity.Nsum alt r n (2 * a + 1) = (2 * ↑n + 1) * ↑((2 * n).choose n) * GZParity.Gch alt r n (2 * a - 1) n
+'GZParity.Nsum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GZParity.value_six : GZParity.gzSum (-1) 1 6 0 = 924 * 352716
+'GZParity.value_six' depends on axioms: [propext, Classical.choice, Quot.sound]
