@@ -1,0 +1,512 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Counting signed Giuga numbers by complementary divisors},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Counting signed Giuga numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Counting signed Giuga numbers\\[.15em] by complementary divisors\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $h$ be a nonzero integer. We bound the number of squarefree composite
+$n\le x$ satisfying $n/p\equiv h\pmod p$ at every prime $p\mid n$
+after separating products of two primes whose sum is $h$.
+For every $\varepsilon>0$ the remaining count is
+$O_\varepsilon(\sqrt x\,(\log x)^{-1/250}+|h|^{3/4+\varepsilon})$,
+uniformly in $h$. Unless $h>0$ and $h\equiv1\pmod4$, one may replace $3/4$ by $2/3$. For $h=\pm1$ the squarefreeness condition is automatic.
+The argument counts a single pair of complementary divisors.
+A small product of early primes on one side forces an unusually large
+one on the other side, except for a set controlled by the spacing of reciprocals.
+\end{abstract}
+
+\section{Two different counts}
+For each $h\ne0$ let $W_h(x)$ count the squarefree composite integers $n\le x$ satisfying
+\begin{equation}\label{loc}
+ n/p\equiv h\pmod p\qquad(p\mid n,\ p\text{ prime}).
+\end{equation}
+For $h=\pm1$, a repeated prime would contradict the congruence. With $h=1$
+these are Giuga numbers, called weak Giuga numbers in~\cite{LPS}.
+With $h=-1$ they include the primary pseudoperfect numbers.
+The Agoh--Giuga conjecture imposes the additional Carmichael condition
+$p-1\mid n-1$ on any composite counterexample. The count below
+does not require this condition. In particular it does not improve
+the much smaller upper estimates for actual counterexamples in~\cite{H,G}.
+
+Let $G_h(x)$ count unordered pairs of distinct primes $p,q$ with
+$p+q=h$ and $pq\le x$. Each such product satisfies \eqref{loc}.
+If $h$ is odd there is at most one such pair.
+\begin{theorem}\label{main}
+Uniformly for nonzero integers $h$ and real $x\ge3$,
+\[
+ 0\le W_h(x)-G_h(x)\ll_\varepsilon
+ \frac{\sqrt x}{(\log x)^{1/250}}+ |h|^{\alpha+\varepsilon},
+\qquad
+\alpha=\begin{cases}
+ 3/4 & h>0,\ h\equiv1\pmod4,\\
+ 2/3 & \text{otherwise}
+\end{cases}
+\]
+for every $\varepsilon>0$. If products of exactly five primes
+satisfying $nF(n)=h$, where $F(n)=\sum_{p\mid n}1/p$, are omitted
+from the count, then $\alpha=2/3$ works in both cases.
+\end{theorem}
+
+Theorem 1.3 of~\cite{H} obtains the square-root bound for both signs.
+See also~\cite[Theorem 1]{G} for the positive sign.
+The GitHub proof of MIHUKUAKU~\cite{M} gives the logarithmic exponent
+$10^{-6}$ for both signs using branched exchanges of prime factors.
+We use related ingredients, including balanced divisors, an independent
+model for small prime factors and short intervals for reciprocals.
+Our argument needs no multiplicity estimate for balanced divisors.
+Instead, we separately estimate the frequencies of two incompatible
+events for a divisor and its complement. There is no independence
+assumption between the two divisors.
+
+Put $H=|h|$, $F(m)=\sum_{p\mid m}1/p$ and $D_y(m)=\prod_{p\mid m,\,p\le y}p$.
+Prime indices in all sums and products denote distinct primes.
+By squarefreeness, \eqref{loc} is equivalent to
+\begin{equation}\label{circle}
+ F(n)-h/n\in\mathbb Z.
+\end{equation}
+Indeed multiply by $n$ and reduce modulo each of its prime factors.
+
+We first prove a preliminary estimate
+\begin{equation}\label{rough}
+ W_h(x)\ll\sqrt x\,(\log x)^{-1/250}+H\log(2H).
+\end{equation}
+We can discard solutions with $nF(n)=h$ at cost at most $H$.
+Indeed for the largest prime $p$ put $a=n/p>1$.
+The equation $a+p\,aF(a)=h$ gives $a<H$ and determines $p$.
+
+For an initial segment of the prime divisors, in increasing order,
+let $s$ be its product and $q$ the next prime. Subtracting $F(s)$
+from \eqref{circle} leaves a nonzero rational with denominator
+dividing $s$. For $s>1$ this follows because $F(s)$ has reduced
+denominator $s$, as is seen by reducing $sF(s)$ modulo each
+prime of $s$. For $s=1$ we just discarded the zero case. Thus
+\begin{equation}\label{spacing}
+ \frac1s\le\left|\sum_{p\mid n,\,p\ge q}\frac1p-\frac hn\right|
+ \le\frac{\omega(n)}q+\frac Hn,
+\end{equation}
+where $\omega$ counts prime divisors.
+If $q>2s\omega(n)$ then $n\le2Hs$ and $s^2<n$, so $s\le 2H$.
+Each $s$ fixes a single residue class for $n$ modulo $s^2$ by
+$n\equiv hp\bmod p^2$ for $p\mid s$. Discarding all such gaps,
+over the entire range $n\le x$, costs at most
+$\sum_{s\le2H}(1+2H/s)\ll H\log(2H)$.
+
+\section{Balanced divisors}
+Work with $X/2<n\le X$, $L=\log X$ and $X$ sufficiently large.
+Write $r$ for the maximum of $q/s$ over the preceding segments.
+Then $r\le 2\omega(n)\le 4L$ for every remaining solution. If $r\le R$, the consecutive
+divisors of $n$ have ratios at most $R$. To see this, start with
+$\{1\}$, adjoining each prime $q$ in order. The former list of divisors
+has endpoints $1,s$ and its copy multiplied by $q$ has endpoints $q,qs$.
+Any gap between the lists has ratio at most $R$ and internal gaps cannot grow.
+Taking the first divisor at least $\sqrt{X/R}$ gives a pair $n=de$
+with both $d,e$ in
+\begin{equation}\label{range}
+ [\tfrac12\sqrt{X/R},\,\sqrt{XR}].
+\end{equation}
+The lower endpoint is valid for the complement as well. A fixed divisor
+$m$ of a solution puts $n$ in a single class modulo $m^2$, by the
+congruences $n\equiv hp\bmod p^2$ at primes of $m$.
+Thus if a property holds for at most $O(\rho V)$ integers $m\le V$
+uniformly for $X^{1/3}\le V\le X^{2/3}$, the number of solutions with
+such a divisor in \eqref{range} is
+\begin{equation}\label{cost}
+ O(\rho\sqrt{XR})\qquad (2\le R\ll L).
+\end{equation}
+Indeed sum $O(\rho(V+X/V))$ over the dyadic blocks $(V/2,V]$
+meeting the range, using the two geometric series.
+
+
+Taking $R=4L$ with $\rho=1$ gives an elementary $O(\sqrt{XL})$
+bound on the remaining solutions in this interval.
+If $H\ge x^{3/4}$, summation over dyadic $X$ gives
+$O(\sqrt{x\log x})=O_\varepsilon(H^{2/3+\varepsilon})$ for these
+remaining solutions. This suffices both here and in the final refinement.
+Otherwise use it only below $x^{9/10}$, at cost
+$O(x^{9/20}\sqrt{\log x})$. Henceforth take $H<x^{3/4}$ and
+$X\ge x^{9/10}$, so $H/n\le 2X^{-1/6}$.
+
+Now take $R=(\log L)^2$. If $r>R$ then
+$\omega(n)>(\log L)^2/2$. Use \eqref{range} with $R'=4L$ instead.
+One side has at least $(\log L)^2/4$ prime factors. Since
+$\sum_{m\le V}2^{\omega(m)}\le\sum_{m\le V}\sum_{a\mid m}1\le V(1+\log V)$,
+\eqref{cost} makes this case $O(\sqrt{X}L^{-A})$ for every fixed $A$.
+
+\section{Typical prime factors on geometric scales}
+Let $B=1000$ and take
+$t_j=L^{1/100}B^{j-1}$, $1\le j\le J$, stopping just before $t_j$
+would exceed $L^{99/100}$. Put $y_j=\exp(t_j)$, so
+$J=.98\log L/\log B+O(1)$.
+For an integer $m$ and each $j$ define
+\[
+ U_j=\sum_{\substack{p\mid m\\p\le y_j^{1/B}}}\frac{\log p}{t_j},
+ \qquad
+ Z_j(c)=\sum_{\substack{p\mid m\\ y_j^{1/B}<p\le y_j^c}}\frac{\log p}{t_j}.
+\]
+In this section $U_j,Z_j$ refer to the same integer. Call an index
+light if $Z_j(1)\le .106$, heavy if $Z_j(.12)\ge .75$ and no prime
+of $m$ lies in $(y_j^{.12},y_j^{.88}]$, and old if $U_j>.01$.
+
+\begin{lemma}\label{freq}
+Outside $O(Ve^{-.030 J})$ integers $m\le V$, uniformly in the range
+of \eqref{cost}, there are more than $.010J$ light indices,
+fewer than $.006J$ heavy indices, and fewer than $.002J$ old indices.
+\end{lemma}
+
+\begin{proof}
+First select primes $p\le Y=y_J$ independently with probability $1/p$,
+and read the definitions with divisibility replaced by selection.
+We give the transfer to integers below. We use Mertens' classical
+estimates $\prod_{p\le z}(1-1/p)\sim e^{-\gamma}/\log z$
+and $\sum_{p\le z}(\log p)/p=\log z+O(1)$, with Euler's constant $\gamma$.
+The light probability is at least that of
+$D_{y_j}\le y_j^{.106}$, where $D$ denotes the selected product.
+This latter probability is
+\[
+ \prod_{p\le y_j}(1-1/p)
+ \sum_{\substack{d\le y_j^{.106}\\d\ \mathrm{squarefree}}}\frac{1}{\varphi(d)}
+ \ \ge\ (.106+o(1))e^{-\gamma}>.059.
+\]
+For the inequality, group the harmonic sum up to $y_j^{.106}$ by
+the radical of each integer. The entire sum of reciprocals with
+radical $d$ is $1/\varphi(d)$ for squarefree $d$, including $d=1$.
+
+For fixed $\theta>0$ write
+\[
+ I(\theta)=\int_0^1\frac{e^{\theta u}-1}{u}\,du
+ =\sum_{k\ge1}\frac{\theta^k}{k\,k!}.
+\]
+By independence and $\log(1+x)\le x$, the logarithm of the exponential
+moment at $\theta$ of the selected log product up to $z$, divided
+inside the moment by $\log z$, is bounded by
+\[
+ \sum_{p\le z}\frac{e^{\theta\log p/\log z}-1}{p}
+ = I(\theta)+o(1).
+\]
+This follows by partial summation with $(\log p)/p$ and the smooth
+function $(e^{\theta u}-1)/u$. All errors are uniform over these
+scales since the smallest $\log z$ tends to infinity.
+Thus the heavy probability, using disjoint prime intervals, is at most
+\[
+ (.12/.88+o(1))\exp(I(3)+o(1)-3\cdot .75/.12)<5\cdot10^{-6}.
+\]
+We used $I(3)<8.3$. The light indicators are independent across blocks,
+as are the heavy indicators.
+
+For the old indices we require a joint estimate. For any set $S$
+of indices use the exponential moment of $\sum_{j\in S} B U_j$ at
+$\theta=3.5$. Each contributing prime first appears at some $j\in S$,
+and its full weight is at most $B\log p/t_j$ times $B/(B-1)$.
+Group by this first index, then enlarge each group to all
+$p\le\exp(t_j/B)$ in the upper bound for the logarithm of the moment.
+Since $I(3.5B/(B-1))<12.3$, the probability all indices in $S$
+are old is at most
+\[
+ \exp\big((12.3+o(1)-35)|S|\big)\le(1.5\cdot10^{-10})^{|S|}.
+\]
+
+For a count with independent indicators of probabilities at least $p$,
+the lower tail at $aJ$, $a<p$, has bound $\exp(-J D(a,p))$ where
+$D(a,p)=a\log(a/p)-a+p$. The corresponding upper bound for $a>p$
+requires only that every prescribed set of $s$ successes have
+probability at most $p^s$. Indeed expand the product of
+$1+(e^\lambda-1)\mathbf1_{\rm success}$ for $\lambda>0$.
+The expectation is at most $\exp(Jp(e^\lambda-1))$.
+For the independent lower tail use the product directly for $\lambda<0$.
+Set $\lambda=\log(a/p)$ in both cases. Each of
+\[
+ D(.010,.059),\quad D(.006,5\cdot10^{-6}),\quad
+ D(.002,1.5\cdot10^{-10})
+\]
+exceeds $.030$. These numerical bounds follow from the series above
+and elementary logarithm estimates, with a rational certificate supplied.
+
+For completeness let $f$ be the indicator of any failure in the lemma
+on subsets of primes up to $Y$. Write $f(T)=\sum_{A\subseteq T}c_A$
+by inclusion--exclusion, so $|c_A|\le2^{|A|}$. Truncate at
+$K=\lfloor(\log L)^2\rfloor$. For each retained subset the difference
+between the actual count and $V$ times the model probability of
+containing that subset is at most one. Their total error is bounded by
+$(K+1)(2Y)^K=X^{o(1)}$. Each of the two omitted parts costs at most
+\[
+ V2^{-K}\prod_{p\le Y}(1+4/p)=O(V2^{-K}(\log Y)^4).
+\]
+For integers use the upper bound $V/\prod_{p\in A}p$ for the count
+of multiples. These errors are negligible compared with $Ve^{-.030J}$.
+\end{proof}
+
+\section{Forcing a middle prime}
+Apply Lemma~\ref{freq} to each divisor in \eqref{range}.
+By \eqref{cost} the exception costs $O(\sqrt{XR}e^{-.030J})$.
+For a remaining pair choose $j$ light for $d$,
+not heavy for $e$, and old for neither. Such an index exists because
+$.010=.006+2\cdot .002$, with strict frequency inequalities.
+Write $y=y_j$. We have $D_y(d)\le y^{.116}$.
+
+We claim $e$ contains a prime $y^{.12}<p\le y^{.88}$.
+Otherwise $Z_j(.12)<.75$ on $e$ and
+$D_{y^{.88}}(n)\le y^{.116+.01+.75}=y^{.876}$.
+This is less than $n$, and the next prime would violate
+\eqref{spacing}, since $4L=o(y^{.004})$ and $r\le 4L$.
+
+Now put $u=e/p$ and $D=D_y(d)$. Write $\|z\|$ for distance to the
+nearest integer. By \eqref{circle}, dropping primes greater than $y$ gives
+\begin{equation}\label{arc}
+ \left\|F(D)+F(D_y(u))+\frac{1}{p}\right\|\le C L/y
+\end{equation}
+with an absolute $C$, since $\omega(n)\ll L$ and $H/n=o(1/y)$.
+For fixed $j$ this condition restricts $e$ alone, once we allow
+\emph{every} integer $D\le y^{.116}$.
+In a dyadic interval $P<p\le 2P$ meeting the middle range,
+$P\gg y^{.12}$ and $P\le y^{.88}$.
+For each $u\le V/P$ and $D$ the interval of values of $1/p$ has
+length at most $1/P=o(1)$, and distinct values are spaced by at
+least $1/(4P^2)$. Hence \eqref{arc} admits $O(1+LP^2/y)$ choices
+of $p$. We may ignore primality when bounding this number.
+The total number of eligible $e\le V$ for this interval is
+\[
+ \ll Vy^{.116}(1/P+LP/y)\ll VL y^{-.004}.
+\]
+There are $O(L)$ intervals and $O(\log L)$ indices. Their total
+is $O_A(VL^{-A})$ for every fixed $A$. Apply \eqref{cost} to $e$.
+
+Finally $.030\cdot .98/\log 1000>1/250$. This strict inequality
+absorbs $\sqrt R=\log L$ in the cost of the exceptional divisors.
+We obtain $O(\sqrt{X}L^{-1/250})$ per remaining interval.
+Summing the geometric series with $\log X\ge(9/10)\log x$
+and restoring the discarded cases proves \eqref{rough}.
+
+
+\section{Dependence on the prescribed residue}
+We return to the two discarded classes. All constants below may depend
+on $\varepsilon>0$, and we may assume $H$ is sufficiently large.
+We use the elementary bound $\tau(w)=O_\delta(w^\delta)$ for
+the number of divisors of any positive $w$, for each $\delta>0$.
+In the prime factorization this follows from $e+1\le 2^e\le p^{\delta e}$
+for large primes and a bounded factor times $p^{\delta e}$ for
+each of the finitely many remaining primes.
+
+One useful consequence of the CRT count is that
+\begin{equation}\label{balance}
+ \#\{n\text{ satisfying \eqref{loc}, squarefree and composite}:
+ n r \le T\}\ll \sqrt T\log(2T)\qquad(T\ge 2).
+\end{equation}
+Indeed $n\le T$ since $r\ge 2$. Group $n$ in dyadic intervals
+$(X/2,X]$ with $X=T/2^j$ for integers $j\ge0$ and use $R=2T/X\ge2$ in \eqref{range} for $X\ge 2\sqrt T$.
+Here $R\le X$, so the divisor construction is valid. The same dyadic
+sum as in \eqref{cost} with all integers eligible costs $O(\sqrt T)$
+per interval, without requiring $R$ to be logarithmic. Count smaller
+$n$ trivially. In \eqref{balance} and below $r$ still denotes the
+largest consecutive prime-to-prefix ratio, including the first prime.
+
+\subsection{Excessive gaps with nonzero integral part}
+Put $z=F(n)-h/n$. Suppose $z\ne0$ and an excessive gap occurs.
+Choose the largest prime $q$ with $q>2s\omega(n)$, where $s$ is the
+product of the smaller prime factors of $n$. Put $t=n/s$ and
+\[
+ u=s(F(s)-z),\qquad h=t(u+sF(t)).
+\]
+Here $u$ is a nonzero integer, even if $s=1$, and $sF(t)<1/2$.
+Thus $t|u|\le2H$, $s<q\le t$ and $n\le2Hs$.
+
+If $q\le (2H)^{1/3}$ then $n\ll H^{4/3}$. For each prime $q'\le q$
+of $n$ with preceding product $s'$, \eqref{spacing} gives
+$nq'/s'\le n\omega(n)+Hq'$. Later primes have $q'/s'\le2\omega(n)$.
+So $nr\ll H^{4/3}\log H$ and \eqref{balance} suffices.
+
+Otherwise $q>(2H)^{1/3}$, and $t$ has at most two prime factors.
+If $t=qv$ for another prime $v$, then
+\[
+ (uq+s)(uv+s)=uh+s^2\ne 0.
+\]
+Neither factor vanishes as $q,v>s$ and $u\ne0$.
+For given $s,u$ the divisor bound gives $O_\varepsilon(H^\varepsilon)$
+possibilities since the product has absolute value $O(H^2)$.
+Here $|u|\le (2H)^{1/3}$ and $s<q\le\sqrt{2H/|u|}$, so there
+are $O(H^{2/3})$ possible $(s,u)$ by summing $|u|^{-1/2}$.
+
+If $t=q$, then $h-s=qu\ne0$. For $s\le H^{2/3}$ again use the
+divisor bound to select $q$. For larger $s$, $0<|u|<2H^{1/3}$.
+A prime $s$ would give $u=1-sz$, impossible since $z\ne0$.
+Each composite $s$ satisfies \eqref{loc} with residue $u$ because
+$F(s)-u/s=z$. In $S<s\le2S$ we have $|u|\le2H/S$.
+Using \eqref{rough} for these $s$ and summing over $u$ gives
+\[
+ O\big(H/\sqrt S+(H/S)^2\log(2H)\big)
+\]
+possibilities. Since $S\ge H^{2/3}$ and $S<2H$, summation over
+dyadic $S$ and the divisor bound for $h-s$ yield
+$O_\varepsilon(H^{2/3+\varepsilon})$, using a smaller $\delta$
+to absorb logarithms. This deals with all the excessive gaps.
+
+\subsection{The equation with zero integral part}
+It remains to count $nF(n)=h$, which requires $h>0$. Two primes
+give precisely $G_h(x)$. Suppose there are at least three.
+Let $w$ be the smallest prime, $p>q$ the two largest,
+$a=n/(pq)>1$ and $A=aF(a)$. Then $ap\le n/w\le H$ since $w\le q$, and
+\begin{equation}\label{factor}
+ (Ap+a)(Aq+a)=a^2+Ah .
+\end{equation}
+This follows from $h=Apq+a(p+q)$. When $p\ge H^{1/3}$ we have
+$a\le H/p\le H^{2/3}$. For each $a$, \eqref{factor} permits
+$O_\varepsilon(H^\varepsilon)$ choices by the divisor bound.
+
+Take $p<H^{1/3}$. Whenever $n$ admits complementary divisors both
+at most $H^{2/3}$, one is in $[X/(2H^{2/3}),H^{2/3}]$ on a dyadic
+interval $X/2<n\le X$. Summing $1+X/m^2$ for integers $m$ in
+this range costs $O(H^{2/3})$, hence $O(H^{2/3}\log H)$ overall.
+For $w\le H^{1/6}$ make such a split by assigning each prime
+of $n/w$ to the currently smaller of two products, initially one.
+Their ratio stays at most $H^{1/3}$, so the larger ends at most
+$H^{2/3}$ and the smaller at most $\sqrt H$. Multiply the smaller by $w$.
+
+For $w>H^{1/6}$ there are at most six primes, since $n/w\le H$.
+With at most four, take at most two per product. With six, take two
+triples. Even the largest triple has product at most $H/w^2\le H^{2/3}$.
+Only five remain. In this case $h$ is odd, and in fact $h\equiv1\pmod4$.
+The five odd summands $n/p$ have product $n^4\equiv1\pmod4$,
+so an even number of them are $-1$ modulo four. Also $a\le\min(p^3,H/p)\le H^{3/4}$.
+Apply \eqref{factor} once more. This proves Theorem~\ref{main}.
+
+
+\section{Allowing prime powers}
+Two consequences explain the role of the products separated above.
+Throughout, the exponent $\alpha$ is that of Theorem~\ref{main},
+and $H=|h|$. Write $\operatorname{rad}(n)=\prod_{p\mid n}p$.
+
+\begin{corollary}
+Let $T_h(x)$ count \emph{all} composite $n\le x$ with $F(n)-h/n$
+integral. These are the composite $(-h)$-Sondow numbers in the notation
+of Grau, Oller-Marc\'en and Sadornil~\cite[Theorem 2]{S}. Then
+\[
+ 0\le T_h(x)-G_h(x)\ll_\varepsilon
+ \left(\sum_{d\mid H}d^{-1/2}\right)
+ \frac{\sqrt x}{(\log x)^{1/250}}+H^{\alpha+\varepsilon}.
+\]
+\end{corollary}
+\begin{proof}
+Write $n=dm$, where $m=\operatorname{rad}(n)$. As $F(n)=F(m)$,
+integrality gives $d\mid h$ and $F(m)-(h/d)/m\in\mathbb Z$.
+Also $\operatorname{rad}(d)\mid m$. For $d=1$ apply Theorem~\ref{main}.
+Fix $d>1$ dividing $H$. If $m$ is prime it is determined by $d$.
+If $m$ is a product of two primes summing to $h/d$, a prime of $d$
+fixes one of them and hence both. In the five-prime exception for
+$mF(m)=h/d$ only $O_\delta((H/d)^{2/3+\delta})$ cases remain
+even when $h/d\equiv1\bmod 4$. Indeed the only step of the proof
+with larger exponent had all five primes below $(H/d)^{1/3}$.
+One prime is now fixed by $d$. Form $a$ from this prime and two
+others, in at most $(H/d)^{2/3}$ ways, and use \eqref{factor} for
+the last two primes. That identity needs no ordering.
+
+Apply the remaining estimate of Theorem~\ref{main} with $x/d$
+and $h/d$, skipping $x/d<3$. For $d\le\sqrt x$ the logarithms are
+comparable. For $d>\sqrt x$ we may bound $\sqrt{x/d}$ by
+$\sqrt d\le\sqrt H$. The divisor bound with sufficiently small
+$\delta$ absorbs the number of divisors into the last term.
+\end{proof}
+
+For the arithmetic derivative $D(n)=\sum_{p^e\parallel n}e n/p$,
+the product rule follows by adding valuations. The classical identity
+$D(pq)=p+q$ for primes explains the connection to Goldbach representations.
+The following count allows repeated factors in the argument.
+
+\begin{corollary}
+For $h>0$, among composite $n\le x$ satisfying $D(n)=h$,
+the number other than products of distinct primes summing to $h$
+is $O_\varepsilon(h^{\alpha+\varepsilon})$, independently of $x$.
+\end{corollary}
+\begin{proof}
+For squarefree $n$ use the preceding zero-integral-part estimate.
+Otherwise $d=n/\operatorname{rad}(n)>1$ divides $h$, since it divides
+every $n/p$. Fix $d$ and put $b=d\operatorname{rad}(d)$.
+Then $n=bm$ with $m$ squarefree and coprime to $b$. We have
+\[
+ h=D(b)m+bD(m),\qquad m\le h
+\]
+because $D(b)>0$. If $m$ has a prime $p>h^{1/3}$, set $a=m/p<h^{2/3}$.
+Given $a$, the identity $h=pD(ba)+ba$ determines $p$.
+Otherwise split the primes of $m$ between two products, assigning each
+to the smaller as before. The two final products are at most $h^{2/3}$.
+For every prime $p\mid m$ we have $bm\equiv hp\pmod {p^2}$,
+so each divisor $c$ of $m$ fixes $m$ modulo $c^2$.
+Summing over one product as in the two-triples argument costs
+$O(h^{2/3}\log(2h))$ choices, including $m=1$ separately.
+The number of possible $d$ is at most $\tau(h)$, proving the claim.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The numerical certificate checks only the constants, and the small
+examples illustrate the local equivalence. The analytic proof, including
+the transfer to integers and the estimates for exceptional products, is unformalized. 
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:13 UTC (08:13 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/giuga-count}{\texttt{problems/giuga-count}}.
+
+\begin{thebibliography}{9}
+\bibitem{H} Open Maths, \href{https://hexagonmath.org/2612.00263v1}{Size and counting bounds for Giuga--Agoh counterexamples, after Borwein, Hughes, Luca, Pomerance and Shparlinski}, Hexagon 2612.00263v1, December 2026.
+\bibitem{G} J. M. Grau and R. S\'anchez Gal\'an, \href{https://arxiv.org/abs/2612.08266}{Size and counting bounds for Giuga's primality conjecture}, arXiv:2612.08266.
+\bibitem{S} J. M. Grau, A. M. Oller-Marc\'en and D. Sadornil,
+\href{https://arxiv.org/abs/2111.14211}{On $\mu$-Sondow numbers}, arXiv:2111.14211.
+\bibitem{LPS} F. Luca, C. Pomerance and I. Shparlinski, \href{https://math.dartmouth.edu/~carlp/giugafinal.pdf}{On Giuga numbers}, \emph{Int. J. Mod. Math.} 4 (2009), 13--18.
+\bibitem{M} MIHUKUAKU, \href{https://github.com/MIHUKUAKU/weak-giuga-lean/tree/c7bd4690c38a7caed74f2f5e91f8e4165120b945}{A logarithmic saving for signed weak Giuga counts}, Lean project, GitHub commit \texttt{c7bd469}, 13 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,205 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={High even exponents in odd perfect numbers coprime to fifteen},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{High even exponents}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries High even exponents in odd perfect numbers\\[.15em] coprime to fifteen\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+\begin{abstract}
+An odd perfect number coprime to $15$ would have at least ten prime divisors occurring to even exponents greater than two. If its least prime divisor were at least $11$, the lower bound would rise to $23$. We obtain six such bounds by grouping primes $x$ of exponent two according to the largest prime factor of $x^2+x+1$. To handle arbitrarily large $x$, we group instead by the squarefree part and prove a spacing inequality. The proof uses finite integer computations. It leaves the existence question open.
+\end{abstract}
+
+\section{The count}
+Write $\sigma$ for the sum of positive divisors. For an odd integer $N>1$ with $\sigma(N)=2N$, put
+\[
+ h(N)=\#\{p\text{ prime}:v_p(N)\in\{4,6,8,\ldots\}\}.
+\]
+Exactly one prime divisor of $N$ has odd exponent. Indeed, in the product of the prime-power divisor sums each odd exponent contributes a factor of two, and the $2$-adic valuation of $2N$ is one. This exceptional prime is the Euler prime.
+
+\begin{theorem}[Computer-assisted]\label{main}
+If every prime divisor of $N$ is at least $P$, then $h(N)\ge H$ for each column below.
+\[
+\begin{array}{c|rrrrrr}
+P & 7&11&13&17&19&23\\
+H &10&23&31&36&39&41
+\end{array}
+\]
+\end{theorem}
+The count concerns distinct primes. The Euler prime contributes nothing to $h(N)$, even when its exponent exceeds four.
+
+Ochem and Zelinsky \cite{OZ} study $h(N)=1$. In the case $3\nmid N$ their Section~2 bounds the abundancy $\sigma(N)/N$ using products supported on two primes. A recent preprint of Nazarov \cite{N} reports $h(N)\ge6$ when $3\nmid N$ and $h(N)\ge7$ when $\gcd(N,15)=1$. We use neither result in the proof. The new estimates combine a bound on how many groups can contribute with a spacing argument for each squarefree part. No upper bound on $N$ or on any exponent enters the calculation.
+
+\section{A finite collection of groups}
+Fix a column of Theorem~\ref{main} and assume $h(N)<H$. Call a prime of exponent two \emph{ordinary}, following \cite{OZ}. Write $E$ for the other prime divisors. Thus $|E|=1+h(N)\le H$. Put $\Ph(x)=x^2+x+1$ and $w(x)=\log(x/(x-1))$, using natural logarithms. Since each component contributes less than $p/(p-1)$,
+\begin{equation}\label{need}
+ \log 2<\sum_{p\mid N}w(p).
+\end{equation}
+For any ordinary $x$ we have $\Ph(x)=\sigma(x^2)\mid 2N$. Hence $x\equiv2\pmod3$ because $3\nmid N$. Each prime $q\mid\Ph(x)$ is odd, is distinct from $3$, and has $x$ of order three modulo $q$. Thus $q\equiv1\pmod3$ and necessarily $q\in E$.
+
+Set $X=2^{30}$ and $K=100000$. We first bound the contribution of $E$ together with all ordinary $x<X$. Partition all primes $p\ge P$ into the following groups, whether or not they divide $N$.
+\begin{itemize}
+\item Each prime $q\ge P$ congruent to $1$ modulo $3$ starts a group with label $q$.
+\item For $x\ge P$ prime, $x\equiv2\pmod3$ and $x<X$, if all prime factors of $\Ph(x)$ are at least $P$, include $x$ in the group labelled by the largest such factor.
+\item Every remaining prime forms a singleton.
+\end{itemize}
+Give each group weight equal to the sum of $w$ over its members. Every ordinary $x<X$ lies in a group whose label belongs to $E$. Every group meeting $E$ contains at least one of its elements and different groups are disjoint. Thus the contribution in question is bounded by the sum of the $H$ largest group weights. This also handles a group containing several primes of $E$, including one congruent to $2$ modulo $3$.
+
+\begin{lemma}\label{remote}
+A group labelled by a prime $q>K$ or a singleton larger than $K$ has weight less than $1/250$.
+\end{lemma}
+\begin{proof}
+Use $w(z)\le1/(z-1)$. For a label $q>K$ the members other than $q$ must lie in the two root classes of $\Ph$ modulo $q$. Their least positive representatives sum to $q-1$. Both are at least $315$, since $\Ph(314)<K$, and one is at least $(q-1)/2$. In either class the sum after the first term is at most $(1+\log X)/q$, by summing $1/(jq)$ over $1\le j\le X$. The group weight is at most
+\[
+ \frac1{q-1}+\frac1{314}+\frac2{q-3}+\frac{2(1+\log X)}{q}<\frac1{250},
+\]
+using $\log X<21$. For singletons the claim is immediate.
+\end{proof}
+
+\section{Spacing for the omitted primes}
+Every ordinary $x\ge X$ satisfies
+\[
+ \Ph(x)=D u^2
+\]
+for a squarefree product $D$ of elements of $E$ congruent to $1$ modulo $3$. The case $D=1$ is impossible since $x^2<\Ph(x)<(x+1)^2$.
+
+\begin{lemma}\label{pell}
+For $D\ge7$ odd, two positive integer solutions $x<z$ of $\Ph(x)=Du^2$, $\Ph(z)=Dv^2$ satisfy $z>7x$.
+\end{lemma}
+\begin{proof}
+Take $u,v>0$ and put $a=2x+1$, $b=2z+1$. We have $4Du^2=a^2+3$ and $4Dv^2=b^2+3$. The difference $bu-av$ is positive, since $b>a$, and even, since $u,v$ are odd. Rationalizing gives
+\[
+ 2\le bu-av=
+ \frac{3(b^2-a^2)}{2\sqrt D\big(b\sqrt{a^2+3}+a\sqrt{b^2+3}\big)}
+ <\frac{3b}{4a\sqrt D}.
+\]
+Thus $b/a>8\sqrt7/3>7$, proving the claim.
+\end{proof}
+
+For a fixed $D$ and first such ordinary prime $x\ge X$, the sum of the weights is at most $7/(6(x-1))$, by the geometric series and Lemma~\ref{pell}. Since $x+1>\sqrt D$ and $x\ge X$, this is at most
+\[
+ \frac{7(X+1)}{6(X-1)}\min\{X^{-1},D^{-1/2}\}.
+\]
+Let $r_1<\cdots<r_H$ be the first $H$ primes at least $P$ congruent to $1$ modulo $3$. Ordering the eligible primes of $E$, the $i$th is at least $r_i$. Replacing them by these smaller primes and allowing every subset, including the empty set, shows that all ordinary primes at least $X$ contribute at most
+\begin{equation}\label{tail}
+ T(P,H)=\frac{7(X+1)}{6(X-1)}
+ \sum_{J\subseteq\{1,\ldots,H\}}\min\left\{X^{-1},\prod_{i\in J}r_i^{-1/2}\right\}.
+\end{equation}
+Only the squarefree part enters this sum. The quotient $u$ may be arbitrarily large.
+
+\section{Exact evaluation}
+The accompanying program \texttt{sieve.cpp} computes upper bounds on the finite group weights. With $M=10^{13}$ it charges each prime $p$ the following integer number of units of size $1/M$:
+\[
+ \left\lceil\frac{M}{p}\right\rceil+
+ \left\lceil\frac{M}{2p^2}\right\rceil+
+ \left\lceil\frac{M}{3p^2(p-1)}\right\rceil.
+\]
+The final term bounds the tail of the series for $-\log(1-1/p)$ starting at degree three. For $p>K$ the final ceiling equals one.
+
+The program enumerates the primes through $K$ by the sieve of Eratosthenes. It considers $x=6i+5<X$ in blocks and removes composites using prime divisors at most $\sqrt X<K$, marking from the square of each divisor. For each prime $q\le K$ congruent to $1$ modulo $3$, it locates both roots in $i$ of $\Ph(6i+5)$ and divides out every copy of $q$ at those positions, recording the first and last prime removed. Among primes at most $K$, these are the only ones that can divide $\Ph(x)$ in this progression. A nonunit remainder for a prime $x$ implies a factor larger than $K$. If a factor below $P$ was recorded, $x$ belongs to a singleton, independently of the remainder. Otherwise a unit remainder assigns $x$ to its largest factor's group and a nonunit remainder places it under Lemma~\ref{remote}. The program includes each eligible label $q\le K$ itself.
+
+Unsigned $64$-bit arithmetic suffices. Even in the last block $x<X+6\cdot2^{18}$, so $x^2+x+1<2^{61}$. In the ceiling computations $p<X$, and the cubic denominator is evaluated only for $p\le K$. The sum of all charges is less than $M(1+\log X)+3X$ by summing $1/(p-1)$ over all integers instead of primes. The $H$th largest computed upper bound in each case exceeds $M/250$, so the first $H$ bounds also suffice for all groups omitted by Lemma~\ref{remote}.
+
+To evaluate \eqref{tail}, \texttt{verify.py} sets $b_i=\lfloor32\log_2 r_i\rfloor$ by the bit length of $r_i^{32}$. It forms the coefficients $c_j$ of $\prod_i(1+t^{b_i})$. The sum over subsets in \eqref{tail} is bounded by
+\[
+ \sum_j c_j\min\{X^{-1},2^{-j/64}\}.
+\]
+Six successive integer square roots of $2^{\max(0,8192-j)}$, followed by adding one, bound $2^{128-j/64}$ from above. Thus the entire computation uses integers and rational numbers.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$P$ & $H$ & Finite groups & Tail & Total upper bound\\
+\midrule
+7 & 10 & 6863186561110 & 11126201 & 6863197687311\\
+11 & 23 & 6901841988311 & 20975595521 & 6922817583832\\
+13 & 31 & 6639024563040 & 275488683984 & 6914513247024\\
+17 & 36 & 6073683753736 & 702521633127 & 6776205386863\\
+19 & 39 & 5649807807406 & 1265387517223 & 6915195324629\\
+23 & 41 & 5218723353140 & 1472878313852 & 6691601666992\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each total divided by $M$ is less than $0.693$, whereas
+$\log2>2\sum_{j=0}^2 3^{-2j-1}/(2j+1)>0.693$.
+This contradicts \eqref{need} in each case, proving Theorem~\ref{main}.
+
+\paragraph{Limitations.}
+The argument gives necessary conditions for odd perfect numbers without small prime factors. It does not address candidates divisible by $3$ or $5$. 
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:08 UTC (08:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/odd-perfect-groups}{\texttt{problems/odd-perfect-groups}}.
+
+\begin{thebibliography}{9}
+\bibitem{OZ} P.~Ochem and J.~Zelinsky.
+\href{https://arxiv.org/abs/2607.19746}{On odd perfect numbers with exactly one even exponent greater than 2}.
+arXiv:2607.19746v1, 2026, especially Section~2.
+\bibitem{N} R.~Nazarov.
+\href{https://doi.org/10.5281/zenodo.25257677}{On the number of prime divisors with high even exponents in odd perfect numbers}.
+Zenodo, 15 December 2026.
+Scope as reported in the \href{https://aixiv.online/abs/2612.05849}{indexed summary}, aiXiv:2612.05849.
+\end{thebibliography}
+\end{document}

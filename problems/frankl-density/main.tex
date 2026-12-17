@@ -1,0 +1,722 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A density gap for union-closed families},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A density gap for union-closed families}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\lx}{\lambda}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A density gap for union-closed families\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+
+\begin{abstract}
+We prove a strict, nonnumerical improvement of Long's $17/48$
+cube-density bound for Frankl's conjecture. Throughout some
+neighborhood of that density, the largest membership fraction
+in a union-closed family on $n$ points exceeds $1/2$ by at
+least $c(\log n)/n$, sharp in order. We obtain the same order
+on compact subsets of $[17/48-\varepsilon,1)\setminus\{1/2\}$
+for some $\varepsilon>0$. On every
+finite Boolean cube the total influence of a sign function plus
+the sum of its absolute first-order coefficients exceeds two by a
+uniform positive amount near density $17/48$.
+The proof uses compactness and the equality conditions in a
+two-coordinate form of the Ellis--Leader inequality.
+At a limiting equality one of two nested antipodal families
+depends on finitely many bits. Balance and equality in boundary
+submodularity force the same for the other. The remaining finite
+case contradicts either the density or the shadow bound.
+\end{abstract}
+
+\section{A gap at a density threshold}
+
+A family $\cF\subseteq 2^{[n]}$ is union-closed if $U\cup V\in\cF$
+for $U,V\in\cF$. In the $3$-local version we require this only when
+$|U\triangle V|\le3$. Put $\beta_*=17/48$.
+
+\begin{theorem}\label{frankl}
+There is an absolute $\varepsilon>0$ such that whenever $\cF$
+is $3$-locally union-closed, $\bigcup\cF=[n]$, $n\ge1$, and
+$|\cF|\ge(\beta_*-\varepsilon)2^n$, some point belongs to at least
+half its members. Moreover, if
+$\big||\cF|/2^n-\beta_*\big|\le\varepsilon$,
+some point belongs to a fraction at least
+\[
+ \frac12+c\frac{\log n}{n}
+\]
+of the members, for an absolute $c>0$. The order of the excess
+is sharp even for union-closed families.
+\end{theorem}
+
+Karpas \cite{K} obtained the half-frequency conclusion for union-closed families
+at density $1/2-c$ with some $c>0$. Long \cite{L} reached $\beta_*$
+by bounding odd Fourier mass and comparing two antipodal boundaries.
+His scalar comparison is sharp. The new step is to rule out
+simultaneous equality in the underlying cube inequalities.
+This leaves the general conjecture unresolved.
+Section~5 extends the sharp order of the excess to compact subsets
+of $[\beta_*-\varepsilon,1)\setminus\{1/2\}$ for union-closed families.
+
+Use independent uniform bits $x_i\in\{-1,1\}$, with $+1$ denoting
+membership. Write $x^i$ for reversal of bit $i$, and use $-A$ for
+the image of $A$ under reversal of every bit. For $f=2\one_A-1$ write
+\[
+ \widehat f(S)=\E f\prod_{i\in S}x_i,\qquad
+ I_i(f)=\Pp(f(x)\ne f(x^i)),\qquad
+ I(f)=\sum_i I_i(f),\qquad B(f)=\sum_i|\widehat f(\{i\})|.
+\]
+Write $I(A)=I(f)$, use $\mu$ for uniform probability, and set
+$b_i=\widehat f(\{i\})$. Put $J(f)=\sum_i(I_i(f)-b_i)$.
+
+\begin{theorem}\label{boolean}
+For some $\varepsilon,\eta>0$ and every finite cube of dimension $n\ge1$,
+\[
+  |\mu(A)-\beta_*|\le\varepsilon
+  \quad\Longrightarrow\quad I(f)+B(f)\ge 2+\eta.
+\]
+Furthermore, in this interval, $J(f)\le2$ implies
+$\max_i b_i\ge c_0(\log n)/n$ for some absolute $c_0>0$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{frankl}]
+Take $A=\cF$. Then $J$ equals twice the sum over coordinates of the fraction
+of edges on which $f$ drops on changing $-1$ to $+1$.
+Each missing set has at most one immediate predecessor in $\cF$
+by $2$-local closure, so this is four times the density of
+missing sets with such a predecessor.
+
+For clarity, Karpas's bound of $1/2$ on the latter density
+uses only $3$-local closure, as observed in \cite{S}.
+Label each such missing set by the point removed to reach its
+predecessor. Adjacent missing sets $U$ and $V=U\setminus\{k\}$
+of this kind have the same label. Otherwise their predecessors
+differ in at most three positions and have union $U$, since the
+label of $U$ cannot be $k$. Thus each connected component lacks
+edges in the direction of its label. Kotlov's cube theorem
+\cite[Theorem 4.1]{K} gives the bound. Hence $J\le2$.
+
+If $p_i$ denotes the fraction of members containing point $i$,
+then $b_i=4\mu(A)(p_i-1/2)$. The second conclusion of
+Theorem~\ref{boolean} now gives the quantitative bound.
+For larger densities suppose all $p_i<1/2$, so $I+B=J\le2$.
+For $\beta_*\le\mu(A)<1/2$ Long's Boolean theorem
+\cite[Theorem 2]{L} forces $B=0$. To see this directly from the
+estimates below, put $m=1-2\mu(A)$, $c=\mu(A\cap(-A))$ and
+$d=\mu(A\cup(-A))$. Lemma~\ref{odd} yields $d-c<1/8$,
+$d-c\le2m^2<m$, so $d<1/2$. By Lemma~\ref{contact},
+submodularity of edge boundary and \eqref{EL} we get
+$4\le g(c)+g(d)\le2I(A)$, as required.
+For $\mu(A)\ge1/2$ counting all missing sets gives
+$I+B\le4(1-\mu(A))$, whereas Parseval gives
+\[
+ I+B\ge8\mu(A)(1-\mu(A))+\sum_i a_i(1-a_i),
+ \qquad a_i=|\widehat f(\{i\})|.
+\]
+Here all $a_i>0$ and none is one, since that would give a signed
+dictator. The case $n=1$ is immediate from the union assumption.
+
+For sharpness take a tribes family \cite{BL}. Here $\log$ without
+subscript is natural. Put
+$k=\lfloor\log_2(n/\log_2 n)\rfloor$ and
+$m=\lfloor-\log(1-\beta_*)\,2^k\rfloor$. For large $n$, $mk\le n$.
+Take $m$ disjoint blocks of $k$ points and all sets containing
+at least one whole block, with unused points unrestricted.
+This increasing family is union-closed. Its density
+$1-(1-2^{-k})^m$ tends to $\beta_*$. Each used point has
+$b_i=I_i=2^{1-k}(1-2^{-k})^{m-1}$, by requiring the rest of its
+block and no other whole block. The unused points have zero
+coefficient. This gives the matching upper bound on the excess.
+\end{proof}
+
+\section{A compactness reduction}
+
+Work also on the countable product of fair bits. Functions and
+set identities there are understood modulo null sets. The usual
+Fourier identities extend by density of the cylinder functions.
+In particular $I(f)=\sum_S |S|\widehat f(S)^2$, by Parseval
+on each difference followed by summation.
+
+\begin{lemma}\label{compact}
+If either assertion of Theorem~\ref{boolean} fails for every
+choice of its positive constants, there is a sign function on the
+countable cube with $\mu(A)=\beta_*$ and $I+B\le2$.
+\end{lemma}
+\begin{proof}
+In the first case take a sequence with densities tending to
+$\beta_*$ and $I+B\le2+o(1)$. In the second take densities tending
+to $\beta_*$ with $J\le2$ and
+$\max_i (b_i)_+=o((\log n)/n)$. In either case $n\to\infty$
+since $\beta_*$ is not dyadic. Order the bits in decreasing order
+of influence, adding unused bits. In the first case $I\le2+o(1)$.
+In the second case, summing $I_i=(I_i-b_i)+b_i$ and using
+$I_i-b_i\ge0$, we get
+\[
+ I\le2+n\max_i(b_i)_+=o(\log n),\qquad
+ \sum_{i\le\lfloor\sqrt n\rfloor} I_i\le2+o(1).
+\]
+Thus both estimates hold in both cases.
+
+For a polynomial $p$ of degree $\le r$ on a finite cube,
+$\|p\|_4\le3^{r/2}\|p\|_2$. Indeed, splitting $p=a+x_i b$,
+Cauchy--Schwarz gives
+$\|p\|_4^2\le\|a\|_4^2+3\|b\|_4^2$, which proves the bound by
+induction on the number of variables. Apply duality on the subspace
+of degree $\le r-1$ to
+$\partial_i f=(f|_{x_i=1}-f|_{x_i=-1})/2$.
+Its $L^{4/3}$ norm is $I_i^{3/4}$, so
+\[
+ \sum_{\substack{S\ni i\\ |S|\le r}}\widehat f(S)^2
+   \le 3^{r-1}I_i^{3/2}.
+\]
+Write $M=\lfloor\sqrt n\rfloor$. The spectral mass on sets meeting
+the tail $i>M$ is at most
+\[
+ I/r+3^{r-1} I\sqrt{I/(M+1)}=o(1)
+\]
+with $r=\lfloor\log_3(n)/8\rfloor$, by summing the degree bound
+over the tail and treating degrees above $r$ separately.
+Within the first $M$ bits the influence sum is at most three for
+large $n$. Thus for fixed integers $s,m\ge1$, the mass on subsets
+of $[M]$ meeting $i>m$ is at most
+$3/s+3^s\sqrt{3/m}$ by the same calculation with cutoff $s$.
+Taking $s$ large and then $m$ large yields uniform approximation
+along the sequence.
+A diagonal subsequence of the coefficients therefore converges
+in $\ell^2$, giving an $L^2$ limit that is again a sign function.
+Expectation passes to the limit. In the first case $I+B$ is
+lower semicontinuous by its nonnegative series. In the second
+case $J$ is lower semicontinuous since each $I_i-b_i$ is continuous
+under this convergence and nonnegative. All limiting $b_i\le0$,
+so $I+B=J\le2$ again.
+\end{proof}
+
+For $x\in[0,1]$ define the continuous functions
+\[
+ F(x)=\sum_{j\ge0}2^{1-j}\operatorname{dist}(2^j x,\mathbb Z),
+ \qquad g(x)=F(x)+2\min(x,1-x).
+\]
+By symmetry and the first term, $F(1-x)=F(x)$ and
+$F(x)=2x+F(2x)/2$ for $0\le x\le1/2$.
+The classical edge inequality gives $I(A)\ge F(\mu(A))$
+on finite cubes, since $F$ is the influence of a binary initial
+segment by this recursion. Splitting a family into nested initial
+segments of densities $y\le z$ on the two halves gives
+\begin{equation}\label{split}
+ F((y+z)/2)\le z-y+\tfrac12(F(y)+F(z)).
+\end{equation}
+The inequality extends from dyadics by continuity.
+
+Ellis and Leader \cite[Theorem 2]{EL} give $I(A)\ge g(\mu(A))$
+for antipodal $A=-A$, using complements at density above half.
+For arbitrary $A$, the set with sections $A,-A$ in one extra bit
+is antipodal. Thus, writing $\nu(A)=\mu(A\triangle(-A))$,
+\begin{equation}\label{EL}
+ I(A)+\nu(A)\ge g(\mu(A)).
+\end{equation}
+This extends to the countable product. Apply the finite inequality
+in the first $m$ bits at a fixed tail and average. The section
+densities converge in $L^1$ to $\mu(A)$, by approximating $\one_A$
+by cylinder functions. For the same reason reversing just the first
+$m$ bits gives a disagreement probability tending to $\nu(A)$.
+The partial influence sums tend to $I(A)$.
+
+\section{Rigidity of antipodal equality}
+
+The following calculation isolates the equality information in
+the splitting argument of Ellis and Leader \cite[Lemmas 4--7]{EL}.
+Call a bit active if its influence is positive.
+
+\begin{lemma}\label{rigid}
+Let $H=-H$, $0<\alpha=\mu(H)<1/2$, and $I(H)=g(\alpha)$.
+For $h=2\one_H-1$ and a pair $i,j$ put
+$t=|\widehat h(\{i,j\})|$. If $t\le1/2$, then
+$\partial_i\partial_j h$ has a constant weak sign and vanishes
+identically when $t=0$.
+If $\alpha$ is dyadic, $H$ depends on finitely many bits.
+\end{lemma}
+\begin{proof}
+Reverse one bit if necessary to make the pair coefficient positive
+or zero. The four sections at $++,+-,-+,--$ are
+$U,V,-V,-U$ of densities $z,y,y,z$ with
+$z=\alpha+t/2$, $y=\alpha-t/2$.
+On the remaining bits put $a=\one_U+\one_{-U}$,
+$b=\one_V+\one_{-V}$. Then $I_i+I_j=\E(a+b-ab)$
+by counting the edges on the square.
+Also $\nu(U)=\E a(2-a)$ and $\nu(V)=\E b(2-b)$.
+Using \eqref{EL} on the two sections gives
+\begin{equation}\label{face}
+ I(H)\ge\tfrac12(g(y)+g(z))+\tfrac12\E(a-b)^2
+ \ge\tfrac12(g(y)+g(z))+t\ge g(\alpha).
+\end{equation}
+The middle inequality uses $(a-b)^2\ge a-b$ and $\E(a-b)=2t$.
+For the last inequality use \eqref{split} if $z\le1/2$.
+If $z>1/2$, write $v=z-1/2\le y$ since $t\le1/2$.
+Now $y+v\le1/2$. Substitution of the recursion for $F$ reduces
+the desired inequality to
+$F(2y)+F(2v)-F(2y+2v)\ge 8v$, which follows from
+\eqref{split} at $2v,2y$ followed by the recursion at $y+v$.
+Equality in \eqref{face} forces $a-b\in\{0,1\}$ almost surely.
+Since $\partial_i\partial_j h=(a-b)/2$, the sign claim follows.
+
+If $2^k\alpha$ is an integer, the last step in \eqref{face} is
+strict for all sufficiently small $t>0$. Indeed $z<1/2$ there.
+The first $k$ terms in $F$ are Lipschitz, while the remaining
+terms vanish at $\alpha$ and at either neighbor have value
+$2^{-k}F(2^{k-1}t)$. Their ratio to $t$ tends to infinity by
+keeping any fixed number of initial terms of $F$ near zero.
+Thus all nonzero pair coefficients have magnitude bounded below
+by a positive constant depending only on $\alpha$.
+Because $|\widehat h(\{i,j\})|\le I_i(h)$, every sufficiently
+small-influence bit has all mixed derivatives zero. Then
+$\partial_i h$ is constant by its Fourier expansion, and is odd
+under reversal of the other bits, so is zero. Since $\sum I_i$
+is finite, only finitely many bits are active. Fourier expansion
+again shows that these determine $H$.
+\end{proof}
+
+\begin{lemma}\label{nest}
+Let $C=A\cap(-A)$ and $D=A\cup(-A)$ have densities strictly
+between zero and $1/2$. Suppose both attain their antipodal
+bounds, $B(f)=0$, and $2I(A)=I(C)+I(D)$. Then their densities
+are either both dyadic or both nondyadic.
+\end{lemma}
+\begin{proof}
+The inequality $2I(A)=I(A)+I(-A)\ge I(C)+I(D)$ follows by applying
+submodularity on each edge to $A,-A$ and then averaging.
+The edge inequality is strict on an edge within $D\setminus C$
+whose endpoints have different $\one_A$ values. Thus almost surely
+in each direction there are no such edges.
+
+Suppose exactly one density is dyadic. Its family depends on
+finitely many bits by Lemma~\ref{rigid}. The other family $H$
+has infinitely many active bits since a function of finitely
+many fair bits has dyadic mean if it is an indicator.
+Choose a bit $i$ inactive in the first family and active in $H$
+with $I_i(H)<1/2$. For each $j\ne i$, Lemma~\ref{rigid} applies
+since the pair coefficient is bounded by $I_i(H)$.
+Thus we can orient every other bit separately so that
+\[
+   T=\{y:\one_H(+,y)-\one_H(-,y)=1\}
+\]
+is increasing along each edge, up to null sets. Here the displayed
+sign is bit $i$ and $y$ comprises the remaining bits. Antipodality
+shows that the negative derivative has support $-T$, so
+$\mu(T)=I_i(H)/2>0$.
+
+On $T$ the pair in direction $i$ has one endpoint in
+$D\setminus C$. If $H=C$, this is the minus endpoint since
+$D$ is constant on the pair and contains its plus endpoint.
+If $H=D$, it is the plus endpoint since $C$ is constant and
+misses its minus endpoint. Partition $T$ by $\one_A$ at this
+specified endpoint, which uses the same sign throughout $T$.
+Both parts are increasing along edges,
+because $T$ is increasing and there is no edge between the parts.
+By positive association, one part is null. For completeness,
+condition the two indicators on the first $m$ remaining bits.
+Their conditional expectations are increasing functions there,
+with nonnegative covariance by induction using conditioning on a
+single bit. Passing to the $L^2$ limit gives the same inequality for
+the original indicators. They are disjoint, proving the assertion.
+
+Now put $q=\one_A-\one_{-A}$. It takes values $\pm1$ on
+$D\setminus C$ and zero elsewhere. On $T$ the difference
+$q(+,y)-q(-,y)$ is almost surely a fixed sign of magnitude one.
+The same sign holds on $-T$ by oddness. Outside $T\cup(-T)$
+both $C,D$ are constant on the pair, so the difference vanishes
+by edge equality. Consequently $\E qx_i\ne0$, contradicting
+$\E qx_i=\widehat f(\{i\})=0$.
+\end{proof}
+
+\section{Where the scalar profiles touch}
+
+We recall the profile comparison of \cite[Section 4]{L}
+and determine the equality cases at its threshold.
+
+\begin{lemma}\label{contact}
+Suppose $0<c\le d<1/2$, $c+d\ge17/24$ and $d-c<1/8$.
+Then $g(c)+g(d)\ge4$, with equality only if at least one
+of $c,d$ is dyadic. If $c+d=17/24$, equality implies
+\[
+ d-c=\frac18-\frac{1}{12\cdot 2^k}\qquad(k=0,1,2,\ldots).
+\]
+In particular, in this threshold equality case exactly one of $c,d$ is dyadic.
+\end{lemma}
+\begin{proof}
+For this proof set $G(x)=2x+F(x)$ even on $[1/2,1]$.
+There $G\ge2$ with equality only at $1/2,1$ by the first term of
+$F$. On $[1/3,1/2]$,
+\[
+ G(x)-2=(G(4x-1)-2)/4.
+\]
+This follows from the recursion, which also gives
+$F(x)=1+F(4x-1)/4$ on $[1/4,1/2]$.
+Iteration shows $G\ge2$ on $[1/3,1]$, with strict inequality on
+$(3/8,1/2)$. Indeed $x-1/3$ quadruples until the argument reaches
+$[1/2,1]$, with the fixed point handled by the identity.
+Also $F(x)\ge4x$ on $[0,1/3]$, strictly on $(0,1/4)$.
+Up to $1/4$ use the first two terms and thereafter use
+$F(2x)=F(1-2x)\ge4x$. It follows that $F(x)\ge6x$ for
+$x\le1/6$, strictly for $0<x<1/8$.
+For $1/6\le x\le1/4$ we have $F(x)=G(2x)/2\ge1$,
+strictly for $3/16<x<1/4$.
+
+If $c\ge1/3$ the bound follows at once. Otherwise put $a=3-8c$
+and $b=8d-3$. We have $1/3<a<2/3$ and $a-1/3\le b\le1-a$.
+Direct substitution yields
+\[
+ 8(g(c)+g(d)-4)=F(a)+F(b)-4a=:P(a,b).
+\]
+For $1/3\le a\le1/2$, use $F(a)\ge2-2a$ and
+$F(b)\ge6(a-1/3)$, since $\min(b,1-b)\ge a-1/3$ and
+$F(x)\ge1$ for $1/6\le x\le1/2$ by $G(2x)\ge2$.
+For $1/2\le a\le7/12$, use
+$F(a)=1+F(4a-2)/4\ge4a-1$ and $F(b)\ge1$.
+For $7/12\le a<2/3$ we have $1/4\le b\le5/12$, and
+the recursion gives $P(a,b)=P(4a-2,4b-1)/4$.
+The new pair satisfies the same triangular constraints, since
+$(4a-2)-1/3\le4b-1\le1-(4a-2)$. Iteration multiplies the positive
+distance to $2/3$ by four, so terminates. This proves the bound.
+
+Consider equality. Whenever $x>1/3$ and $G(x)=2$, $x$ is dyadic
+by iteration up to $[1/2,1]$. This applies to $d$ if $c\ge1/3$.
+Otherwise iterate the triangular recursion while $a>7/12$.
+It suffices to find a dyadic entry after iteration, as the inverse
+maps preserve dyadics. For $1/3<a\le1/2$ equality requires $G(a)=2$.
+For $1/2<a<7/12$ it requires $F(t)=4t$ where $t=4a-2\in(0,1/3)$.
+Thus $t\ge1/4$ and $G(1-2t)=2$ by the recursion, so $t$ and $a$
+are dyadic. At $a=7/12$ equality needs $F(b)=1$ with
+$1/4\le b\le5/12$, forcing $b=1/4$.
+
+Now suppose $c+d=17/24$. If $c\ge1/3$, then
+$\beta_*\le d\le3/8$ and equality requires
+$d=3/8$, since for $d<3/8$ we have $4d-1\in[5/12,1/2)$
+and hence $G(d)>2$. This gives $k=0$. Otherwise $b=a-1/3$
+throughout the recursion. For $1/3<a<1/2$ the comparison
+is strict, since either $3/8<a<1/2$ or $0<b<1/8$.
+For $1/2<a<7/12$ it is strict since either $0<4a-2<1/4$
+or $3/16<b<1/4$.
+It follows that $P=0$ only if
+$2/3-a=1/(3\cdot 2^k)$ for a nonnegative integer $k$.
+Since $d-c=a/4-1/24$ this proves the formula. Finally
+\[
+ c=\frac{7\cdot2^k+1}{24\cdot 2^k},
+ \qquad d=\frac{10\cdot2^k-1}{24\cdot 2^k}.
+\]
+Exactly one numerator is divisible by three.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{boolean}]
+It suffices to prove the two assertions with possibly different
+radii and take their minimum. If either fails, take the limiting function in Lemma~\ref{compact}. The strict
+endpoint version of Long's odd-mass estimate, proved in the
+appendix, gives $\nu(A)<1/8$. For the antipodal families $C,D$
+in Lemma~\ref{nest} put $c=\mu(C)$, $d=\mu(D)$. Then
+$c+d=17/24$ and $d-c=\nu(A)$. Consequently
+\[
+  4\ \ge\ 2I(A)+2B(f)\ \ge\ 2I(A)\ \ge\
+ I(C)+I(D)\ \ge\ g(c)+g(d)\ \ge\ 4
+\]
+by submodularity, \eqref{EL} and Lemma~\ref{contact}.
+Equality throughout contradicts Lemma~\ref{nest}.
+\end{proof}
+
+\section{Further densities with a sharp excess bound}
+
+\begin{theorem}\label{extra}
+With $\varepsilon$ as in Theorem~\ref{boolean}, for every compact
+$K\subseteq[\beta_*-\varepsilon,1)\setminus\{1/2\}$ there
+is $c_K>0$ such that every union-closed family of density in
+$K$ on $[n]$ has a point in at least a fraction
+$1/2+c_K(\log n)/n$ of its members.
+For $K\subseteq(3/8,1)\setminus\{1/2\}$ this holds under
+$3$-local union closure as well.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{boolean} and $J\le2$, which apply even with unused
+points, it suffices to treat $K\subseteq[\beta_*,1)\setminus\{1/2\}$.
+In a sequence violating successive constants tending to zero, we
+may assume $n\to\infty$. Otherwise a fixed finite family has all
+membership fractions at most half, and adding arbitrary free
+coordinates gives such a sequence. Pass to a subsequence with
+densities tending to $\beta\in K$. The second compactness argument
+in Lemma~\ref{compact} applies unchanged since $J\le2$ and
+$\max_i(b_i)_+=o((\log n)/n)$. It yields a limiting family $A$
+of density $\beta$ with $I+B\le2$.
+If $\beta>1/2$ then in fact $I+B\le4(1-\beta)$ by the same
+lower semicontinuity of $J$ and the missing-set bound from
+Section~1. This contradicts $I+B\ge8\beta(1-\beta)$.
+
+Suppose $\beta_*\le\beta<1/2$. As in Section~1,
+Lemma~\ref{odd} gives the hypotheses of Lemma~\ref{contact} for
+$c,d$, and we must have $B=0$, $I=2$ and equality in all the
+boundary inequalities. For $\beta>3/8$ this is already impossible.
+Indeed, if $c\ge1/3$ then $G(d)>2$ since $d>3/8$.
+Otherwise $1/3<a<1/2$ and $a<b<1-a$ in the notation of
+Lemma~\ref{contact}. Thus $P(a,b)\ge 3-6a>0$ since
+$F(a)\ge2-2a$ and $F(b)\ge1$.
+
+It remains to treat $\beta\le3/8$ under full union closure.
+By Lemma~\ref{contact} at least one of $c,d$ is dyadic,
+so both are dyadic by Lemma~\ref{nest}. Hence $C,D$ depend on
+only finitely many bits by Lemma~\ref{rigid}. Equality of
+boundaries holds in each direction, so each bit used by neither
+has zero influence on $A$. Thus $A$ is determined by the same
+finite set of bits. Its truth table is union-closed. Indeed,
+fix the other bits in each approximating cube. Averaged over
+those bits, the probability that any table entry differs from the
+limit tends to zero by the union bound and $L^2$ convergence.
+Thus the limiting table occurs as a section.
+
+In this finite family each point belongs to exactly half the
+members. No two points can have identical membership. Otherwise
+delete one of them, preserving the size, union closure and balance.
+The new density $\gamma=2\beta$ lies strictly between $1/2$ and
+one. The resulting sign function has $B=0$, so the estimates
+of Section~1 give $8\gamma(1-\gamma)\le I=J\le4(1-\gamma)$,
+a contradiction.
+
+For any point $i$, each other point therefore occurs in some member
+omitting $i$, by balance. Taking the union of all members omitting
+$i$ shows that the set missing just $i$ is present. The full set
+is also present. Yet $J=I=2$ says that the missing sets with an
+immediate predecessor in the family occupy exactly half the cube.
+Adjoin the full set to those missing sets. It forms an isolated
+vertex, since all its neighbors are present in the family. Every
+component still lacks edges in some direction, contradicting
+Kotlov's bound from Section~1.
+\end{proof}
+
+The order is sharp at every such limiting density $\beta$ by the
+tribes construction. Replace $\beta_*$ by $\beta$ and decrease the
+block length $k$ by a fixed integer so that $mk\le n$.
+There is a genuine exception at density tending to $1/2$.
+All subsets missing point one, together with the full set, form
+a union-closed family with maximum excess $1/(2^n+2)$ for $n\ge2$.
+
+\appendix
+\section{Strictness of the odd-mass cutoff}
+
+The comparison in Section~4 needs a strict cutoff on a countable
+cube. We record the details of the rounding argument of Long
+\cite[Sections 1--3]{L} for that purpose. The estimates and numerical
+constants in this appendix are due to Long. The points to check
+are that the proof also excludes equality at $1/8$ and that rounding
+uses only finitely many nonzero coefficients.
+
+\begin{lemma}\label{odd}
+On the finite or countable cube let $f=2\one_A-1$ satisfy
+$\E f=-m$ where $0<m\le7/24$ and $I+B\le2$.
+Then $\nu(A)\le2m^2$ and $\nu(A)<1/8$.
+\end{lemma}
+\begin{proof}
+Write $a_i=|\widehat f(\{i\})|$. By Parseval,
+\[
+ \sum_{|S|\ge3}(|S|-2)\widehat f(S)^2+\sum_i a_i(1-a_i)
+ \le2m^2.
+\]
+Conditioning on a bit gives $a_i\le1-m$, so $B\le2m$ and
+$B(1-B)\le2m^2$. Hence $B<1/2$ since the interval $[1/2,7/12]$
+is excluded. The mass $\nu=\nu(A)$ is the sum of squares of the
+odd coefficients by taking the odd part. As $a_i^2\le a_i(1-a_i)$,
+$\nu\le2m^2<1/4$. Let $G=(f(x)+f(-x))/2$. Suppose $\nu\ge1/8$, forcing $m\ge1/4$.
+Then
+\[
+ R=\sum_{\substack{|S|\ge4\\ |S|\ {\rm even}}}
+       \frac{|S|-2}{2}\widehat G(S)^2
+ \le m^2-\nu/2\le13/576.
+\]
+
+\smallskip\noindent\emph{Quarter rounding.}
+For an even integer-valued $G$ of finite energy and finite second
+moment, let $\epsilon_e$ be the distance from $\widehat G(e)$ to
+the quarter grid $\tfrac14\mathbb Z$ for a pair $e$. Write
+$W=\sum_e\epsilon_e^2$, $\tau=\operatorname{dist}(\E G,\tfrac14\mathbb Z)$.
+Rounding the constant and pair terms to this grid yields a polynomial
+$Q$ with finite support by square summability. Its squared error is
+at most $\tau^2+W+R$. We need Long's bound
+\begin{equation}\label{round}
+ W+R\ge\tau(1-\tau).
+\end{equation}
+Indeed in bits $z_i=(1-x_i)/2$, the polynomial $4Q$ modulo four
+is an integer constant plus twice a linear form. If $Q$ is integral,
+$\E(G-Q)^2\ge|\E(G-Q)|=\tau$. Half-integers on at least half the
+cube cost at least $1/8$. Otherwise, for odd constant term,
+$Q_0=Q-\sigma\chi_L/4$ is integral for a sign $\sigma$ and a
+character $\chi_L=\prod_{i\in L}x_i$. In this case
+$\E(G-Q)^2\ge1/16+\E|G-Q_0|/2$, which is at least $\tau$ since
+$|\E(G-Q_0)|$ equals $\tau$ for $L\ne\varnothing$ and is at
+least $1/4-\tau$ otherwise. These alternatives prove \eqref{round}.
+
+For the original $G$, $\Pp(G\text{ even})=\nu$.
+An integral $Q$ or $Q_0$ has degree at most two modulo two
+in the $z_i$, by Boolean inversion and because the higher terms
+of $\chi_L/4$ are even integers. Its probability of being even is
+zero or at least $1/4$, by fixing the variables outside a maximal
+monomial of the nonzero evenness indicator. Thus a parity mismatch
+has probability at least $1/4-\nu$, also at $\nu=1/8$.
+All three cases above now give squared error at least $1/4-\nu$.
+With $\tau=m-1/4\le1/24$ and $\nu\le2m^2-2R$ we obtain
+\begin{equation}\label{lowerW}
+ W\ge 5/64+R.
+\end{equation}
+
+\smallskip\noindent\emph{Counting large contributions.}
+The mixed derivative at pair $e$ is quarter-valued. Its variance
+is at least $\epsilon_e(1/4-\epsilon_e)$, by comparison with the
+two adjacent grid points, and equals
+$\sum_{S\supsetneq e}\widehat G(S)^2$ by Parseval. In particular
+$R>0$ by \eqref{lowerW}. Put
+\[
+ p=W/R,\qquad y_e=8\epsilon_e,\qquad H=\sum y_e^2=64Rp,\qquad
+ \lambda=p-1/5.
+\]
+Then $p\ge58/13$ and $H\le13p/9$. For even $S$ of size $k\ge4$
+put $b_S=(k-2)\widehat G(S)^2/2$ and
+$v_S=2\sum_{e\subset S}w(y_e)/(k-2)$, where the sum is over pairs
+and $w(y)=y/(2-y)$. Multiply the variance bound by $w(y_e)$
+and sum, interchanging nonnegative sums, to get
+\begin{equation}\label{budget}
+ R/5\le\sum_S b_S(v_S-\lambda).
+\end{equation}
+
+For $0\le y\le1$ we have $w(y)\le y$ and $9w(y)\le1+8y^2$,
+the latter from $(1-y)(1-2y)^2\ge0$.
+Thus for $k=6,8$,
+$v_S\le 2(\binom{k}{2}+8H)/(9(k-2))\le\lambda$.
+For $k\ge10$ Cauchy--Schwarz gives
+$v_S\le 2\sqrt{\binom{k}{2}H}/(k-2)\le\sqrt{45H}/4<\lambda$.
+These comparisons use $H\le13p/9$ and hold already at $p=58/13$,
+since the upper bounds divided by $p$ are nonincreasing.
+
+Two exceptional four-sets with $v_S>\lambda$ must share three
+points. Otherwise they share at most one pair, bounding their
+$v$-sum by $(12+8(H+1))/9<2\lambda$.
+Such a family either has a common triple or lies in a five-set.
+Indeed, after two members $T+i,T+j$, a member omitting a point
+of $T$ must contain both $i,j$ and two points of $T$ and then no
+third member containing $T$ is possible. Five exceptional sets
+would give a sum at most $(30+8(H+12))/9$ in the first case and
+$(30+24H)/9$ in the second by counting repeated pairs.
+Both are below $5\lambda$, again checking at $p=58/13$.
+Thus there are at most four exceptions.
+
+\smallskip\noindent\emph{The final estimate.}
+For such a four-set $S$ put $x=|\widehat G(S)|$.
+Subtract from $G$ the indicator of agreement of the four bits
+times the sign of $\widehat G(S)$, taking either sign at zero.
+The indicator has coefficient $1/8$ at each even subset of $S$
+and zero elsewhere. Hence $R$ changes by $1/64-x/4$,
+$W$ by $6/64-\sum_{e\subset S}\epsilon_e/4$,
+and the new $\tau$ is $3/8-m\ge1/12$. By \eqref{round},
+\[
+ v_S\le\sum_{e\subset S}y_e\le
+ H/2+32R+32(7/64-11/144)-8x\le H/2+16/9-8x.
+\]
+It follows that $v_S-\lambda\le h(R)-8x$ where
+\[
+ h(R)=(32R-1)(1+5/(64R))+16/9+1/5.
+\]
+Here $32R-1<0$ and we used \eqref{lowerW}. The function $h$ is
+increasing, with $h(19/1000)<0$ and $h(13/576)=48/65$.
+Thus \eqref{budget} forces $R>19/1000$ and
+\[
+ 19/5000<R/5\le4\max_{x\ge0}x^2(48/65-8x)
+   =4(48/65)^3/432<19/5000.
+\]
+This contradiction includes the endpoint $\nu=1/8$.
+\end{proof}
+
+\section*{Scope and review}
+The gap and the coefficient in the excess bound are qualitative. The argument gives no useful numerical
+value of $\varepsilon$. Its central claim is an incompatibility
+of equality cases, independent of any computational search.
+The companion script checks finite examples and rational constants.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:10 UTC (08:10 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/frankl-density}{\texttt{problems/frankl-density}}.
+
+\begin{thebibliography}{9}
+\bibitem{BL}
+M. Ben-Or and N. Linial,
+\href{https://doi.org/10.1109/SFCS.1985.15}{\emph{Collective coin
+flipping, robust voting schemes and minima of Banzhaf values}},
+FOCS (1985).
+\bibitem{EL}
+D. Ellis and I. Leader,
+\emph{An isoperimetric inequality for antipodal subsets of the
+discrete cube}, European J. Combin. 70 (2018), 149--154.
+\href{https://arxiv.org/abs/1609.04270}{arXiv:1609.04270}.
+\bibitem{K}
+I. Karpas, \emph{Two results on union-closed families},
+\href{https://arxiv.org/abs/1708.01434}{arXiv:1708.01434} (2017).
+\bibitem{L}
+C. D. Long, \emph{Frankl's conjecture at cube density $17/48$},
+\href{https://hexagonmath.org/2612.01185v1}{Hexagon 2612.01185v1}
+(2026), preprint. Sections 2--3 supply the method and estimates
+reproduced in the appendix under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0},
+with the endpoint and countable-product details added here.
+\bibitem{S}
+SauersML, \emph{Group approximation}, research notes,
+\href{https://github.com/SauersML/group-approximation/blob/0ec2000908479023058e54cab0e60e182251c23b/research/frankl-local-union-closure-barrier.md}{local closure} and
+\href{https://github.com/SauersML/group-approximation/blob/0ec2000908479023058e54cab0e60e182251c23b/research/frankl-boundary-bias.md}{boundary plus bias} (2026).
+\end{thebibliography}
+\end{document}

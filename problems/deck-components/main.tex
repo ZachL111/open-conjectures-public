@@ -1,0 +1,598 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Multisets and components in graph reconstruction},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Multisets and components in graph reconstruction}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Multisets and components in graph reconstruction\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\orb}{\operatorname{Orb}}
+\begin{abstract}
+For $a\ge2$ and an action of a group of order at most $a!$, a multiset
+of more than $\binom a2+1$ elements is determined up to the action by
+the orbits of its single deletions. This threshold is sharp over all
+actions. The proof counts the positions at which the highest multiplicity
+can occur in a signed array. It leads to sufficient conditions for
+both vertex and edge reconstruction in terms of the number of components
+left by removing selected vertices. In particular, a 2-connected
+bipartite graph with part sizes $3\le a\le b$ is vertex reconstructible
+if $b\ge\binom a2$. A second criterion uses only the multiplicities
+of the distinct neighborhoods when the sizes differ by at least two.
+For large $a$ the sufficient bound improves to
+$b\ge(5/16+\epsilon)a^2$ for any fixed $\epsilon>0$.
+The general conjectures remain open.
+\end{abstract}
+
+\section{Graph results}
+
+A graph here is finite, simple and undirected. Its vertex deck consists of
+all single-vertex deletions up to isomorphism, counted with multiplicity.
+The edge deck uses single-edge deletions and retains every vertex.
+The reconstruction conjectures ask whether these decks determine the graph
+up to isomorphism, for at least three vertices or at least four edges,
+respectively. We give sufficient conditions for the ordinary unlabelled
+decks, with no promise on a competing graph.
+
+\begin{theorem}\label{main}
+Let $A$ be a nonempty proper subset of the vertices of $G$, of size
+$a\ge2$. Write $B=V(G)\setminus A$.
+\begin{enumerate}
+\item If $|d_G(x)-d_G(y)|\ge2$ for all $x\in A$, $y\in B$, and
+$G[B]$ has more than $\binom a2+1$ components, then $G$ is
+vertex reconstructible.
+\item Suppose $A$ consists of all vertices of degree at least $D$
+for an integer $D$. If $G$ has at least four edges and $G[B]$ has
+more than $\binom a2+1$ components containing edges, then $G$ is
+edge reconstructible. No degree gap is required.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{bip}
+A 2-connected bipartite graph with part sizes $3\le a\le b$
+is vertex reconstructible in either of the following cases.
+\begin{enumerate}
+\item $b\ge\binom a2$.
+\item $b\ge a+2$ and the distinct neighborhoods of vertices on
+the larger side have pairwise distinct multiplicities.
+\end{enumerate}
+\end{theorem}
+
+For example, the latter theorem applies to parts of sizes $15$ and
+$105$ with arbitrary incidences satisfying 2-connectivity. Both criteria
+in Theorem~\ref{main} have stronger forms involving the multiplicities
+of the components with their attachments to $A$. If there are $t\ge3$
+counted components and all their attached types are distinct, the
+sufficient numerical condition is just
+$2^{t-1}>|\Aut(G[A])|$.
+
+The group action framework goes back to earlier work on set and
+multiset reconstruction, including Radcliffe and Scott \cite{RS}.
+Our multiset theorem concerns the single-deletion deck at a given
+size. Cogentic \cite[Lemma 6.1]{Cog} used a polynomial for the
+components below a degree threshold in edge reconstruction.
+We give both the needed edge argument and a vertex analogue. The
+multiplicity changes below build on Dugongue's repeated-neighborhood
+argument \cite{Dug}. The main counting step is a lower bound on the
+number of nonzero coefficients by a product of factorials.
+
+\section{A support bound}
+
+Work with real arrays $F$ on words of fixed finite length in the
+alphabet $0,\dots,h$, with the words as an orthonormal basis.
+For $j<k$, let $E_{jk}$ act on a word by summing all words obtained
+by changing one $k$ to $j$. The histogram records the count $r_j$
+of each letter $j$, including zero.
+
+\begin{lemma}\label{support}
+Suppose $F$ is nonzero, supported on one histogram, and
+$E_{j,j+1}F=0$ for all $0\le j<h$. Then $r_0\ge\cdots\ge r_h$ and
+\begin{equation}\label{bound}
+ |\supp F|\ \ge\ \prod_{j=1}^h(j+1)^{r_j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+All $E_{jk}$ with $j<k$ annihilate $F$ by the commutator
+$[E_{ji},E_{ik}]=E_{jk}$ for $j<i<k$. Operations on different
+positions commute, so this follows at a single position. Likewise,
+for $E=E_{jk}$ the commutator $EE^*-E^*E$ counts $j$'s minus $k$'s
+on each word. Its inner product on $F$ gives
+$(r_j-r_k)\|F\|^2=\|E^*F\|^2\ge0$.
+
+Take $h$ to be the largest occurring letter. We induct on word length,
+the case of only zeros being immediate. Suppose $h>0$. Let $I$ be the
+set of positions that contain $h$ somewhere on the support. Restrict
+$E_{jh}$ to positions in $I$, writing $T_j$ for this operator. It
+still kills $F$. If $N_j(w)$ counts $j$'s on $I$ in word $w$, then
+\[
+ \sum_w |F_w|^2\big(N_j(w)-r_h\big)=\|T_j^*F\|^2\ge0
+ \qquad(0\le j<h).
+\]
+Adding over $j$ gives $|I|\ge(h+1)r_h$.
+
+For each $i\in I$, take the nonzero slice at letter $h$ there
+and erase that position. This slice satisfies all the same lowering
+equations, since no lowering produces $h$ there. Its histogram
+has just one fewer $h$. The induction bound is thus the right side
+of \eqref{bound} divided by $h+1$. Summing over $I$ counts each
+supported word exactly $r_h$ times. This proves \eqref{bound}.
+\end{proof}
+
+The bound is sharp on every decreasing histogram. For
+$1\le l\le r_0$ take one block containing the letters
+$\{j:r_j\ge l\}$ once each. Alternate over the permutations in
+each block, multiplying the signs. Lowering within a block gives a
+repeated letter and pairwise cancellation. The product of the block
+factorials is exactly \eqref{bound}. For example a histogram with
+$r_0=r_1=r_2=2$ gives $36$ words. In the one-color case the bound
+$\prod_{j\ge1}(1+j(2^{r_j}-1))$ in \cite{Dug} gives $28$
+for this histogram. The factorwise comparison follows by expanding
+$(1+j)^r$.
+
+\section{Multisets under a group action}
+
+Let a finite group $\Gamma$ act on a finite set $X$. A multiset is
+a vector $\mu\in\mathbb N^X$ of size $t=\sum_x\mu_x$. Its deck
+records the orbit of $\mu-\mathbf e_x$ with multiplicity $\mu_x$
+for each $x$ with $\mu_x>0$. This deck does not indicate which
+element was removed. We write $O_\mu$ for the orbit of $\mu$.
+
+\begin{proposition}\label{prod}
+Suppose $\mu,\nu$ have the same deck and distinct orbits, with
+$t\ge3$. Then their multiplicity histograms coincide and are
+weakly decreasing, and
+\[
+ \prod_{x\in X}(1+\mu_x)\ \le\ |O_\mu|+|O_\nu|\ \le\ 2|\Gamma|.
+\]
+\end{proposition}
+\begin{proof}
+For $0\le j<t$, averaging $\sum_x\binom{w_x}{j}$ over cards $w$
+gives $(1-j/t)\sum_x\binom{\mu_x}{j}$. A single occupied position is
+recognized by the second moment attaining $\binom t2$. Otherwise all
+multiplicities are below $t$, and triangular inversion recovers their
+histogram.
+
+In variables indexed by $X$ put
+\[
+ P=\sum_{\gamma\in\Gamma}(x^{\gamma\mu}-x^{\gamma\nu}),
+ \qquad D=\sum_{i\in X}\partial_i.
+\]
+Equal decks give $DP=0$ by summing the group translates of every
+deletion. Conversely this identity suffices for deck equality, since
+the group sum of a monomial depends only on its orbit, with different
+orbits giving disjoint supports. Think of exponent vectors as words.
+The coefficient array of $P$ occupies the two full orbits, with
+opposite signs. In $DP$ the histogram of a resulting word identifies
+the multiplicity $j$ that was decreased. Dividing that part of
+the identity by $j$ gives the lowering equation for $E_{j-1,j}$.
+Lemma~\ref{support} now proves the proposition.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+Suppose $a\ge2$ and $|\Gamma|\le a!$. A multiset of size
+$t>\binom a2+1$ is determined up to $\Gamma$ by its deck. For
+$a\ge3$, size $t=\binom a2+1$ also suffices if the action on $X$
+has no orbit of size two. Without this qualification the bound is sharp
+for each $a\ge2$.
+\end{theorem}
+\begin{proof}
+Assume a collision with $t\ge3$ and $t\ge\binom a2+1$.
+Use the blocks following Lemma~\ref{support}. A block of length $k$
+contributes $\binom k2$ to $t$ and $k!$ to the product in
+Proposition~\ref{prod}. No length exceeds $a$, since $(a+1)!>2a!$.
+If a block has length $a$, the remaining product is at most two.
+Thus there is exactly one more nonsingleton block, of length two,
+and $t=\binom a2+1$. This settles the upper bound for $a=2$.
+
+Suppose $a\ge3$ and all lengths are at most $a-1$. The ratio
+$\log(k!)/\binom k2$ decreases for $k\ge2$, being the weighted
+average of $\log j/(j-1)$ for $2\le j\le k$ with weights $j-1$.
+Consequently the product is at least
+\[
+ ((a-1)!)^{(\binom a2+1)/\binom{a-1}2}>2a!.
+\]
+For the strict inequality, when $3\le a\le16$ compare the integers
+$((a-1)!)^{a(a-1)+2}$ and $(2a!)^{(a-1)(a-2)}$ directly.
+For $a\ge17$, pairing $j$ with $a-j$ gives
+\[
+ ((a-1)!)^2\ge(a-1)^2[2(a-2)]^{a-3}>(2a)^{a-2}.
+\]
+Indeed $(1-2/a)^{-(a-3)}<e^2$ by $\log(1+x)\le x$ for natural
+logarithms, and $(a-1)^2/(2a)\ge128/17>e^2$. Hence
+$((a-1)!)^{2/(a-2)}>2a$, as needed. This contradicts
+Proposition~\ref{prod}.
+
+It remains to examine equality for $a\ge3$. The two orbits each
+have size $a!$, and the support bound is exact. Here $h=a-1$ and
+$r_h=1$. In the proof of Lemma~\ref{support} we must have $|I|=a$
+and $T_j^*F=0$ for all $j<h$. Thus the commutators themselves
+annihilate $F$, so $N_j(w)=1$ for every supported word and $j<h$.
+Each word on $I$ is a permutation of $0,\ldots,a-1$, with just
+one additional one outside $I$. For any fixed exterior, $T_jF=0$
+forces alternation under exchanging $h$ and $j$. There are precisely
+two preimages of a word with that repeated $j$ on $I$. These
+exchanges generate all permutations. Hence each occurring exterior
+contributes $a!$ words, of both signs. There are exactly two such
+exteriors. Since $I$ is invariant and the positive orbit meets
+both exteriors, the two possible positions of the extra one form
+a $\Gamma$-orbit of size two.
+
+In fact equality also forces the action in the example below on
+the occupied positions and their translates. For a fixed permutation
+on $I$, lowering the extra one to zero gives the same word for the
+two exteriors. No lowering in $I$ removes the exterior one. Hence
+$E_{0,1}F=0$ gives opposite signs at these two words. The positive
+orbit thus projects onto all $a!$ permutations on $I$. As
+$|\Gamma|\le a!$, the action on $I$ identifies $\Gamma$ with
+$S_a$, and alternation forces exactly the odd permutations to
+exchange the two exterior positions.
+
+For sharpness let $S_a$ act naturally on $a$ positions and also
+on two extra positions, exchanging them exactly under odd
+permutations. Assign the natural positions multiplicities
+$0,1,\ldots,a-1$, and add a single occurrence in one extra position
+or the other. The two multisets are inequivalent since fixing all
+natural multiplicities fixes the permutation. Deleting the extra
+occurrence gives equal cards. Deleting one of multiplicity $j>0$
+at a natural position ties it with the position of multiplicity
+$j-1$. Exchanging those positions matches the two cards, including
+the extra occurrence. This pairs all deletions with their multiplicities.
+\end{proof}
+
+\section{Deleting parts of a component}
+
+Fix labels for the vertices of $A$. Give every vertex $v$ of $B$
+the label $N_G(v)\cap A$. A component's \emph{type} is its isomorphism
+class with these labels preserved exactly. Its \emph{shape} forgets
+them. A group $\Gamma\le\Aut(G[A])$ acts on the types by permuting
+the labels. The next reduction explains how a deck deleting only
+part of a component yields the deck deleting a whole component.
+
+In the vertex version count every component, including isolated
+vertices. In the edge version count only components with edges.
+Let $X$ contain all possible counted types up to order $|B|$.
+A deletion inside a component of type $i$ replaces it by the multiset
+of counted types left after deleting one vertex or one edge,
+respectively. Components no longer counted contribute nothing.
+Write $R_i$ for the sum over these deletions of the monomials for
+the replacement multisets, with the empty product equal to one.
+
+\begin{lemma}\label{piece}
+Suppose two multisets of types, $\mu,\nu$, have the same shape
+multiplicities. If the multisets of $\Gamma$-orbits after one
+vertex or edge deletion within the counted components agree, then
+the decks of $\mu,\nu$ under $\Gamma$ agree.
+\end{lemma}
+\begin{proof}
+Use the group sum $P$ of Proposition~\ref{prod}. Since deletion
+commutes with relabelling, the equality in the hypothesis gives
+\[
+ \sum_i R_i\partial_i P=0.
+\]
+Grade monomials by the number of components of each shape.
+$P$ has fixed multidegree. Each term in the displayed identity
+has just one decreased shape count, identifying the input shape
+$Q$. All new shapes are smaller in vertex count for vertex deletion,
+or in edge count for edge deletion. The multidegree also identifies
+the multiset $M$ of new shapes. Thus the identity holds separately
+for every pair $Q,M$.
+
+Write $D_S=\sum_{i:\,\mathrm{shape}(i)=S}\partial_i$. We prove
+$D_QP=0$ by increasing size. Choose a possible $M$ from $Q$,
+and restrict the displayed identity to this pair. Apply
+$\prod_S D_S^{m_S}$, where $m_S$ counts $S$ in $M$. Any term
+that differentiates $\partial_i P$ vanishes by induction, since
+all the shapes in $M$ are smaller. On the restricted $R_i$ the
+derivatives give the number of deletions in $Q$ producing $M$,
+times $\prod_S m_S!$, a positive constant independent of its labels.
+This works also for $M$ empty. Dividing out that constant gives
+$D_QP=0$. Summing over $Q$ gives $DP=0$, proving deck equality.
+\end{proof}
+
+\section{Applying the two decks}
+
+We prove the following more precise form of Theorem~\ref{main}.
+Keep its conditions on degrees and graph size, and suppose that
+there are $t\ge3$ counted components. If $G$ has a nonisomorphic
+mate for the deck in question, their attached multiplicities
+satisfy Proposition~\ref{prod}. In particular
+\begin{equation}\label{graph}
+ \prod_{i\in X}(1+\mu_i)\le 2|\Gamma|
+ \qquad\text{and}\qquad
+ t\le\binom a2+1.
+\end{equation}
+Here $\Gamma=\Aut(G[A])$ for the vertex version. In the edge version
+one may take its subgroup preserving the multiset of labels of
+\emph{all} vertices of $B$, including isolates of $G[B]$.
+
+\paragraph{Vertex deck.}
+The vertex deck gives the order $n$ and the edge count by summing
+card sizes and dividing by $n-2$. The missing degree on each card
+follows, giving the entire degree multiset. Specify $A$ by its
+degree values. Every surviving vertex has card degree equal to
+its original degree or one less, so the gap assumption identifies
+the two parts on every card, also for any mate. A card missing a
+vertex of $A$ displays $G[B]$, and one missing a vertex of $B$
+displays $G[A]$. Thus these two induced graphs are fixed up to
+isomorphism. Identify the two copies of $G[A]$. The cards deleting
+vertices of $B$ give exactly the orbit information in
+Lemma~\ref{piece}, with the same shape multiplicities in the two
+original graphs. Agreement of the original type multisets up to
+$\Gamma$ would give an isomorphism, by matching attached components.
+This proves \eqref{graph} by Proposition~\ref{prod} and
+Theorem~\ref{sharp}.
+
+\paragraph{Edge deck.}
+We detail the degree threshold argument of \cite{Cog}.
+The degree list is determined. If all pairs of edges intersect,
+there is a star with possible isolates, recognized from the cards
+since at least four edges are present. Indeed a pairwise intersecting
+family of distinct edges without a common vertex would be a triangle.
+Otherwise with $m$ edges the maximum degree is at most $m-1$.
+For $2\le j<m$, the number of $j$-edge stars, as ordinary subgraphs,
+is the sum over cards divided by $m-j$. These are the binomial
+moments of the degrees. Together with the order and degree sum
+they determine the list by triangular inversion.
+
+The cards deleting edges in $B$ are exactly those preserving
+$\sum_v\max(0,d(v)-D+1)$. On these cards the high set $A$ stays
+fixed. In particular the edge decks of the two induced low graphs
+agree. Let $m_B$ be their common number of edges. The first low graph
+has at least three components with edges. The other cannot have
+only one, since then it would contain a connected subgraph with
+$m_B-1$ edges, while the first does not. Such a subgraph exists by
+removing a cycle edge or trimming a leaf from a tree. The counts of
+all connected subgraphs with between one and $m_B-1$ edges are known
+by summing over the low cards and dividing by the number of edges
+omitted. In descending order of edge count subtract the contributions
+of larger components. This recovers all component shapes with edges.
+
+Match one low card to identify $G[A]$ and the full multiset of labels
+on $B$. With these fixed, every other matched low card induces a
+permutation in the indicated subgroup $\Gamma$. Hence
+Lemma~\ref{piece} applies. The types of the counted components recover
+the omitted singleton labels by subtraction from the full multiset.
+Again distinct graph types force distinct orbits, proving
+\eqref{graph}. This completes the proof of Theorem~\ref{main}.
+
+\section{The bipartite case}
+
+Let $G$ satisfy Theorem~\ref{bip}. All cards are connected and
+bipartite. Any mate $H$ must be connected, as every deletion leaves
+it connected. If it were nonbipartite, an odd cycle would have to
+use all vertices. A chord would yield a shorter odd cycle, so $H$
+would be an odd cycle. The recovered degree list would make $G$
+a cycle of the same odd order, impossible.
+
+A connected bipartite graph has a unique bipartition up to exchanging
+the sides. In the deck the largest part size seen is $b$, so both
+graphs have part sizes $a,b$. If $b>a$, the cards without
+a part of size $b$ are exactly those deleting in the larger part.
+For $b\ge a+2$ their smaller side identifies the surviving $a$-set
+unambiguously. These cards give the single-deletion deck of the
+multiset of neighborhoods on the $a$-set, under $S_a$. Its action
+on subsets has orbit sizes $\binom aj$, never two for $a\ge3$.
+Theorem~\ref{sharp} determines the multiset and hence the graph
+when $b>\binom a2$ and $b\ge a+2$.
+
+\paragraph{Distinct positive multiplicities.}
+Continue to assume $b\ge a+2$. Consider a collision for the action
+of $S_a$ on subsets with all positive multiplicities distinct.
+Write $R$ for the support of the first multiset and $r=|R|$.
+We must have $r\ge2$, since with just one positive entry the
+histogram condition of Proposition~\ref{prod} fails.
+The positive multiplicities are exactly $1,\ldots,r$.
+For any $1\le j<k\le r$ use $E_{jk}F=0$ on the exponent
+array from that proposition. Lowering the unique $k$ to $j$
+produces a word with precisely two possible preimages on the
+histogram. They differ by swapping $k$ and $j$, so the swap
+reverses the sign. Iteration realizes every even permutation of
+the multiplicities on $R$ in the first orbit, and every odd one
+in the second.
+
+View $R$ as a binary matrix of distinct rows on $a$ columns.
+Because all positive multiplicities are distinct, each even row
+permutation is induced by a column permutation. For $r\ge3$,
+the alternating group acts transitively on subsets of each size
+of the row indices. Indeed a permutation of the wrong parity can
+be corrected by swapping two indices inside the target or outside
+it. The number of columns with a specified support therefore depends
+only on the support size. Now \emph{every} row permutation lifts,
+by matching columns with their required supports. If $r=2$, the
+two rows have equal sizes. Indeed the total multiplicity on subsets
+of each size is recovered by averaging the corresponding card
+counts and multiplying by $b/(b-1)$. The transposed word must
+therefore have the same totals. Two equal-size subsets can also be
+exchanged by a column permutation. In both cases an odd exchange
+lies in the first orbit, a contradiction.
+
+\paragraph{The boundary $b=\binom a2$.}
+For $a\ge5$, a collision must have a block of length $a$ in
+the argument of Theorem~\ref{sharp}. To check this, the same ratio
+estimate for lengths at most $a-1$ suffices for $a\ge8$, because
+$((a-1)!)^2>(2a)^{a-2}$ holds for $8\le a\le16$ by direct calculation
+and was proved above for larger $a$. For $a=5,6,7$ the least products
+with lengths at most $a-1$ are respectively $288$, $2880$ and $17280$,
+all exceeding $2a!$. These three numbers follow by setting $f(0)=1$
+and successively taking the minimum of
+$k!f(i-\binom k2)$ over $2\le k<a$ with $\binom k2\le i$, up to
+$i=\binom a2$. A length-$a$ block uses the entire size $b$, so all
+positive multiplicities are distinct, which we have just ruled out.
+
+For $a=4,b=6$ we include a small finite check with the verifier.
+Enumerate all nonnegative vectors of length $16$ with sum six,
+one coordinate per subset of a four-set. Take the lexicographically
+least vector under the $24$ permutations of that set. For every
+such representative, decrement one positive coordinate at a time,
+canonicalize each result in the same way and sort the six results
+with repetitions. The $3,250$ representatives give $3,250$ distinct lists.
+
+Finally if $a=3$ and $b=3$ or $4$, each vertex has degree at
+least two. For $b=3$ the missing incidences form a matching of
+known size. For $b=4$ each card of part sizes $2,4$ shows the
+unchanged degrees of two smaller-side vertices. Over the three
+cards these degrees are counted twice each. A smaller-side vertex
+of degree $d$ is missed by $4-d$ vertices on the other side.
+These missing sets are disjoint, so their sizes determine the
+graph. This proves Theorem~\ref{bip}.
+
+\section{An asymptotic improvement for bipartite graphs}
+
+\begin{theorem}\label{asymp}
+For every $\epsilon>0$, all 2-connected bipartite graphs with
+part sizes $a\le b$ and $b\ge(5/16+\epsilon)a^2$ are vertex
+reconstructible for all sufficiently large $a$.
+\end{theorem}
+
+\begin{proof}
+Assume a collision for the neighborhood multiset on an $a$-set.
+This suffices by the preceding reduction when $b\ge a+2$.
+Use the histogram $r_j$ of Proposition~\ref{prod}. Write $h$
+for the largest positive multiplicity and $m$ for the largest
+positive multiplicity occurring at least twice, or zero if none.
+We first show
+\begin{equation}\label{short}
+ h-m\le\max(4,\lfloor a/2\rfloor).
+\end{equation}
+Suppose $q=h-m\ge5$ and $2q>a$. Let $R$ be the $q$ distinct
+subsets with multiplicities $m+1,\ldots,h$. The sign argument
+in Section~6 applies to exchanges among these $q$ positions
+while keeping all other multiplicities fixed. Thus the subgroup
+$K\le S_a$ that preserves $R$ setwise and the multiplicity
+function off $R$ induces precisely the alternating group on $R$.
+
+Consider the binary matrix of these $q$ rows. As in Section~6,
+the number of columns with a specified support depends only on
+its size. At least one column is nonconstant, as the rows are
+distinct. There cannot be a column with between two and $q-2$
+ones, since that would require at least $\binom q2\ge2q$ columns.
+There are therefore exactly $q$ nonconstant columns, indexed by
+the singletons of $R$ or by their complements, one of each of the
+chosen kind. Call this set of columns $C$.
+
+The subgroup of $K$ fixing the other $a-q$ columns pointwise is
+normal in $K$. It is nontrivial since $|K|\ge q!/2>(a-q)!$.
+Its action on $R$ is faithful because the columns in $C$ are
+distinct. By simplicity of the alternating group for $q\ge5$,
+its image is the full alternating group on $R$. In particular
+all even permutations on $C$ fixing its complement pointwise
+belong to $K$. For a subset outside $R$, its orbit under these
+permutations depends only on its part outside $C$ and its size
+inside $C$. Every permutation of $C$ preserves $R$ setwise,
+and even permutations are transitive on subsets of any fixed
+size in $C$. Thus every permutation of $C$ fixing the remaining
+columns pointwise also preserves the multiplicities off $R$.
+An odd one induces an odd permutation on $R$, a contradiction.
+This proves \eqref{short}.
+
+Put $T_j=\binom{j+1}2$ and $L_j=\log((j+1)!)$ for $j\ge1$.
+The blocks of Theorem~\ref{sharp} have largest length $h+1$
+and second largest $m+1$, ignoring singleton blocks and using
+$m=0$ if only one nonsingleton occurs. A block of length $j+1$
+contributes $T_j$ to $b$ and $L_j$ to the log of the product.
+The sum of these logarithms is at most $U=\log(2a!)$.
+Since $T_j/L_j$ increases with $j$, for $m>0$ we have
+\[
+ L_h+L_m\le U,\qquad
+ b\le T_h+(U-L_h)T_m/L_m.
+\]
+When $m=0$ set $L_0=0$ and interpret the ratio $T_m/L_m$ as zero throughout.
+
+Along any sequence of collisions with $a\to\infty$, pass to
+a subsequence on which $h/a\to x$ and $m/a\to y$. This is
+possible since $m\le h<a$ by the product bound. Then
+$x+y\le1$, $x-y\le1/2$ and $0\le y\le x$. Indeed
+$L_h/U\to x$ and $L_m/U\to y$ by the factorial asymptotic.
+Also $UT_m/(a^2L_m)\to y/2$. For $y=0$ this follows by
+bounding $T_m/L_m$ by the ratio at $\lceil\delta a\rceil$
+for any fixed $\delta>0$ and then letting $\delta$ tend to zero.
+Thus along this subsequence
+\[
+ \limsup\frac{b}{a^2}\le\frac{x^2+(1-x)y}{2}\le\frac5{16}.
+\]
+For $x\le1/2$ use $y\le x$. Otherwise $x\le3/4$ and $y\le1-x$,
+so the maximum is at $x=3/4$. An infinite sequence violating
+the theorem would contradict this bound.
+\end{proof}
+
+\section*{Scope and checks}
+The sharp examples concern unrestricted group actions. They do not
+produce graph counterexamples. Neither graph conjecture is settled.
+The accompanying verifier checks the fourteen integer comparisons,
+the boundary computations in Theorem~\ref{bip}, small group actions,
+and the signed arrays from the equality examples.
+The remaining arguments are mathematical proofs proposed for review.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:08 UTC (08:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/deck-components}{\texttt{problems/deck-components}}.
+
+\begin{thebibliography}{9}
+\bibitem{RS}
+A.~J. Radcliffe and A.~D. Scott,
+\href{https://doi.org/10.1007/s00373-006-0675-y}{Reconstructing under group actions},
+Graphs Combin. \textbf{22} (2006).
+\bibitem{Cog}
+Cogentic,
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf}{Unconditional Edge Reconstruction of Simple Graphs of Linear Density},
+Google Research, manuscript, 25 November 2026.
+\bibitem{Dug}
+Dugongue,
+\href{https://github.com/Dugongue/MathProofs/blob/192307d9a80fbdb705dfec7c7cfdc3a71d76225b/AtlasExtensions/Decks.md}{Repeated neighborhoods in an edge deck},
+research note on GitHub, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

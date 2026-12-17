@@ -1,0 +1,422 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.93in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Illumination of signed polymatroids},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Illumination of signed polymatroids}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Illumination of signed polymatroids\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+\begin{abstract}
+We reduce the $2^d$ illumination bound for signed polymatroids
+with equal positive singleton values to a finite question on at
+most seventeen coordinates. We also obtain a uniform bound
+of $(63/32)2^d$ directions, in opposite pairs.
+The probabilistic step allows sign errors at intermediate
+coordinates of a greedy vector. We estimate the gain from those
+errors jointly with the cost of illuminating its zero coordinates.
+\end{abstract}
+
+\section{Statement and context}
+
+Let $V$ have $d\ge1$ elements. Let $f:2^V\to\R$ be nondecreasing
+and submodular, with $f(\varnothing)=0$ and $f(\{i\})=1$ for all $i$.
+Equal positive singleton values reduce to this case by scaling.
+Consider the convex body
+\[
+ K_f=\{x\in\R^V:\ \sum_{i\in A}|x_i|\le f(A)\quad
+                   (\varnothing\ne A\subseteq V)\}.
+\]
+A vector illuminates a boundary point if a small positive step
+in that direction leads into the interior. Write $J(K)$ for the
+minimum number of pairs $\{u,-u\}$ illuminating the boundary.
+Hadwiger's covering conjecture asks whether $2^d$ individual
+directions suffice for every convex body, with equality only for
+parallelotopes~\cite{SV}. For origin-symmetric bodies, asking
+for at most $2^{d-1}$ opposite pairs is a strengthening of the
+upper bound.
+
+Call $f$ simple if $f(\{i,j\})>1$ whenever $i\ne j$. Let $k$
+be the maximum size of a set $H$ with $f(H)=|H|$.
+
+\begin{theorem}\label{main}
+For every $f$ as above, $J(K_f)\le(63/32)2^{d-1}$.
+If $f$ is simple, $k<d/2$ and $d\ge18$, then
+\[
+              J(K_f)<\tfrac9{10}\,2^{d-1}.
+\]
+If the bound $J(K_f)\le2^{d-1}$ fails anywhere in the class, it
+fails for a simple restriction to $3\le d\le17$ coordinates with
+$f(V)<d/2$. This last test is finite up to the normal cones of
+the bodies.
+\end{theorem}
+
+We leave the finite question open. The general result gives
+a dimension-independent factor below two times the conjectured
+count. The stronger conclusion when $k<d/2$ applies even if
+$f(V)$ is large.
+
+For matroid rank functions the signed orders of
+SauersML~\cite{S} and a companion paper~\cite{M} are the starting
+points. The latter treats matroids and sums of matroid ranks.
+We use its parity adjustment in Section~\ref{reduction}. General
+submodular functions need not be such sums~\cite{DRY}.
+For instance take at least five ordinary elements and one special
+element, and put
+\[
+ f(A)=\tfrac12\big(\min(2,m+2b)+\min(2,m)\big),
+\]
+where $m$ counts ordinary elements of $A$ and $b$ indicates the
+special one. This modification of~\cite[Appendix D.2]{DRY} is
+submodular with unit singleton values. In a rank sum, the deficit
+$f(\{i\})+f(\{j\})-f(\{i,j\})$ is the total weight in which
+$i,j$ are parallel nonloops. Here every two ordinary elements
+have zero deficit, yet each has deficit $1/2$ with the special
+element. Their sum exceeds the singleton value one, impossible
+by transitivity of parallelism. We use this example only to
+distinguish classes.
+
+\section{Greedy vectors and signed orders}
+
+Fix an ordering and assign each coordinate $x_i$ the increment
+of $f$ when $i$ is added to the preceding prefix. These greedy
+vectors obey $0\le x_i\le1$ and $x(A)\le f(A)$ by diminishing
+marginals, where $x(A)=\sum_{i\in A}x_i$.
+Their sign changes generate $K_f$ by convex hull. To maximize
+a linear functional, order the coordinates by decreasing absolute
+coefficient and match signs. The greedy vector attains all the
+prefix bounds, hence the maximum by summation by parts.
+Illuminating the generators suffices, since a convex combination
+giving one of them positive weight moves inside by scaling its
+illuminating step by that weight.
+
+Fix a greedy vector and its signs $\sigma$ on its positive
+coordinates. Partition $V=H\sqcup P\sqcup Z$ by $x_i=1$,
+$0<x_i<1$, and $x_i=0$, respectively. Use $h,p,r$ for their
+sizes. We have $1\le h\le k$ since the first increment is one
+and $x(H)=|H|$. A set $A$ is tight when $x(A)=f(A)$.
+Tight sets are closed under intersection and union, by
+submodularity and additivity of $x$. Write $A_i$ for the least
+tight set containing $i$, which exists since $V$ is tight.
+Every nonempty tight set contains a member of $H$. Indeed its
+first member in the greedy ordering must have received the full
+singleton increment, since every increment is at most the
+corresponding increment within the set.
+
+Give each coordinate a uniform independent priority in $[0,1]$,
+with higher numbers first. Assign weights $1,2,\ldots,2^{d-1}$
+(successive powers of two) in increasing priority, and signs $s_i$.
+Use the direction $(-s_i w_i)_i$. It suffices that in each
+nonempty tight $A$, the highest priority belongs to a positive
+coordinate with matching sign. Indeed the active derivative is
+\[
+          -\sum_{i\in A\setminus Z}\sigma_i s_i w_i
+          +\sum_{i\in A\cap Z}w_i ,
+\]
+and its leading term dominates. For sufficiently small steps
+all slack inequalities remain strict.
+
+Assume $f$ simple. For each $i\in P$ choose a member of
+$H\cap A_i$ as a witness. For each $j\in Z$ choose two distinct
+positive coordinates in $A_j$, at least one in $H$. They exist
+since a single positive coordinate would force $f(A_j)\le1$,
+contradicting simplicity. Consider the following sufficient test.
+\begin{enumerate}
+\item Match all signs on $H$.
+\item For each $i\in P$ match its sign or put its witness higher.
+\item For each $j\in Z$ put at least one of its two witnesses higher.
+\end{enumerate}
+Each possible highest coordinate in a tight set passes the required
+condition, since its own least tight set is contained there.
+
+\begin{lemma}\label{prob}
+With independent uniform signs and priorities, the probability of
+passing the test is at least $2^{-d}\beta$, where
+\[
+ \beta=\left(\tfrac43\right)^r
+        \left(\tfrac{23}{16}\right)^p
+        \left(\tfrac{24}{23}\right)^{\max(p-r,0)}.
+\]
+With all positive signs matched in advance the probability over
+priorities is at least $(2/3)^r$.
+\end{lemma}
+\begin{proof}
+Write $t_i$ for the priorities. Conditional on those in $H\cup P$,
+integrate over signs and zero priorities and multiply the result
+by $2^d$. This gives
+\[
+ \prod_{i\in P}(1+\one_{\{t_{\mathrm{witness}(i)}>t_i\}})
+ \prod_{j\in Z}2\max(t_{\mathrm{witness}_1(j)},t_{\mathrm{witness}_2(j)}).
+\]
+Fixing also the priorities in $P$ for now, all factors are
+nonnegative increasing functions of the independent priorities in
+$H$. The expectation of their product is at least the product
+of expectations by positive association, which follows by
+one-variable Chebyshev and induction.
+
+A zero with two witnesses in $H$ contributes $4/3$. A partial
+coordinate of priority $t$ contributes $2-t$, and each zero
+using this coordinate contributes $1+t^2$. If it serves $m$
+zeros, integrating it therefore gives the factor
+\[
+ J_m=\int_0^1(2-t)(1+t^2)^m\,dt.
+\]
+We have $J_0=3/2$, $J_1=23/12$ and $J_2=77/30$.
+The ratios $J_{m+1}/J_m$ are nondecreasing by Cauchy--Schwarz,
+and $J_2/J_1>4/3$. Hence $J_m\ge(23/16)(4/3)^m$,
+with the extra factor $24/23$ for $m=0$. At least $p-r$ partial
+coordinates serve no zero. This proves the first assertion.
+For the second, the product of the maxima alone over the positive
+priorities has expectation at least $(2/3)^r$ by the same
+positive association.
+\end{proof}
+
+\section{Sampling and repairing}
+
+Suppose $k<d/2$ and $f$ is simple. Put $N=2^{d-1}$.
+For fixed $h,p,r$ the number of signed greedy vectors up to
+reversal is at most
+\begin{equation}\label{count}
+       N\,C_{hpr},\qquad C_{hpr}=\frac{d!}{h!\,r!\,2^r}.
+\end{equation}
+Indeed each $H$ coordinate can be moved to the start of a greedy
+ordering by adjacent swaps. Its increment cannot increase beyond
+one and the sum of the two affected increments is unchanged.
+Likewise each zero can be moved to the end. All permutations
+of these two blocks give the same vector, leaving at most
+$d!/(h!r!)$ choices before signs.
+
+Take $m$ random pairs of directions. After sampling, add one
+pair for each missed signed generator up to reversal, using its
+inward radial direction. If $d\ge18$, use
+$m=\lfloor17N/20\rfloor$ independent trials as in Lemma~\ref{prob}.
+The chance of covering a specified generator by a trial is at
+least $\beta/N$, since the two opposite sign tests are disjoint on
+the nonempty set $H$. Thus the expected total pair count divided
+by $N$ is at most
+\begin{equation}\label{cost}
+       \frac mN+\sum_{h,p,r} C_{hpr}\exp(-m\beta/N).
+\end{equation}
+Here $h+p+r=d$ and $1\le h<d/2$ throughout.
+
+For $3\le d\le17$ use $m=\lfloor13N/8\rfloor$. The first $N$
+pairs run through all opposite pairs of signs once, with independent
+random orders. Use independent uniform trials for the rest.
+All generators with $r=0$ are covered. For $r\ge1$, orient
+each of the $L=2^{p+r}$ sign pairs compatible with a specified
+generator on $H$ so that it matches there. Write $q_i$ for the
+conditional probabilities of passing the test. Their sum is at
+least $\beta$, by averaging over signs. Among them the $T=2^r$
+choices also matching on $P$ have $q_i\ge a=(2/3)^r$.
+Also $Ta\le\beta\le La$ by the formula for $\beta$.
+
+The resulting bound is~\eqref{cost} with $r=0$ omitted and the
+additional term $-E$ inside each exponential, where
+\[
+ E=T\sum_{j=2}^6\frac{a^j}{j}
+       +\frac{(\beta-Ta)^2}{2(L-T)}
+\]
+and the last term is omitted if $L=T$. Indeed
+$-\log(1-q_i)\ge\sum_{j=1}^6 q_i^j/j$, with an infinite cost
+allowed at one. The linear terms sum to at least $\beta$.
+The quadratic sum is at least $Ta^2+(\beta-Ta)^2/(L-T)$:
+decreasing the entries to sum to $\beta$ while respecting the
+lower bounds is possible, and the minimum then makes the constrained
+entries $a$ and the rest equal, by averaging and $\beta/L\le a$.
+If $L=T$, use just $Ta^2$. The remaining terms use only the
+$T$ lower bounds. Independence of orders now gives the claim.
+
+\paragraph{Numerical bounds.}
+Here are strict upper bounds on the resulting expressions.
+The companion verifier performs only rational arithmetic.
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+Dimension & Expected total pairs divided by $N$, upper bound\\
+\midrule
+$3$--$6$ & $1.85$\\
+$7$ & $1.971$\\
+$8$--$9$ & $1.89$\\
+$10$--$17$ & $1.72$\\
+$18$--$19$ & $0.90$\\
+$20$--$29$ & $0.86$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproduction replace each $e^{-x}$ by
+$(1+x/2^{18})^{-2^{18}}$, an upper bound. Round $x/2^{18}$
+down on a grid of step $10^{-60}$, form the reciprocal of one
+plus this value, then square eighteen times. Round the reciprocal
+and each square upwards on the same grid. Summing as in
+\eqref{cost} gives the table.
+
+For $d\ge30$ the number of signed generators up to reversal is
+at most $Nd!$ directly, and $\beta\ge(4/3)^{\lfloor d/2\rfloor+1}$.
+With $x_d=0.84(4/3)^{\lfloor d/2\rfloor+1}$, the expected repair
+cost divided by $N$ is at most $d!e^{-x_d}$.
+For $d=30,31$ we have $x_d>83$ and $31!e^{-83}<1/25$.
+The expression decreases in steps of two, since $x_d>2d$
+by induction and
+$e^{x_d/3}>(2d/3)^3/6>(d+1)(d+2)$ for $d\ge30$.
+The only entry above $63/32$ in the table is for $d=7$.
+In this case $1.971N<127$, so some outcome uses at most
+$126=(63/32)N$ pairs by integrality. This proves the claimed
+bounds for the simple case with $k<d/2$.
+
+\section{Reduction to small dimension}\label{reduction}
+
+If $f(\{i,j\})=1$, then either element has zero marginal in the
+presence of the other, by submodularity. Replace the pair of point
+coordinates by $|x_i|+|x_j|$ at $i$ and delete $j$. The original
+body is the preimage of the body for this restriction.
+Every greedy vector uses at most one of the two coordinates.
+Thus each illuminating direction for the restriction can be
+replaced by two, putting its $i$ component at either $i$ or $j$
+and zero at the other. If a coordinate is used, choose that
+copy and give the collapsed point the corresponding sign.
+Sign symmetry preserves interior on taking the absolute value,
+and the preimage of the interior is open. If neither coordinate
+is used, either copy works. This at most doubles the pair count.
+
+Suppose now $f(V)\ge d/2$. Define the nondecreasing submodular
+function
+\[
+             q(S)=|S|+f(V\setminus S)-f(V).
+\]
+Choose a minimal nonempty $X$ with $2q(X)\le|X|$, possible
+since $V$ qualifies. For any greedy vector put $y_i=1-x_i$.
+Then $y(S)\le q(S)$ by the inequality on $V\setminus S$,
+and equality holds if that complement is tight.
+If $A$ is tight and $W=A\cap X$ is nonempty, then
+\[
+ |Z\cap W|\le y(W)\le q(X\cup(V\setminus A))-q(V\setminus A)
+                   \le q(X)-q(X\setminus A)\le |W|/2.
+\]
+The last bound is strict unless $W=X$ and $2q(X)=|X|$.
+
+Use one direction on $X$ for each sign assignment, of the form
+$(-s_iw_i)_{i\in X}$. Take all weights two. When $|X|$ is even,
+adjust one fixed coordinate by adding the product of all the
+signs on $X$. Opposite choices give the same weights.
+For a given signed greedy vector match all signs outside $Z$
+in the block. The derivative contribution on $W$ is then negative
+whenever $2|Z\cap W|<|W|$, since the adjustment costs at most one.
+The only tie before adjustment has $W=X$ and half the block zero.
+Use a free sign to decrease the distinguished weight if that
+coordinate is zero, or increase it otherwise. This one choice
+resolves all ties.
+
+Combine these directions with every direction for the restriction
+outside $X$, scaled by a sufficiently small positive factor.
+Indeed the projected point lies in that restriction, so choose
+a direction illuminating it if on the boundary, and any direction
+if inside. This handles all tight sets disjoint from $X$.
+For tight sets meeting $X$ the strict block inequalities persist
+for a common small factor by finiteness. Use a single empty vector
+for the zero-dimensional restriction.
+
+Each reduction preserves the ratio bound relative to $2^{d-1}$
+pairs, taking ratio one for the empty case. If neither reduction
+applies, $k\le f(V)<d/2$ and $d\ge3$. The estimates of Section 3
+now give both assertions by induction.
+
+Finally, in fixed dimension there are only finitely many relevant
+patterns. For every greedy permutation record which increments
+vanish and which inequalities are tight. These are tests of
+linear forms in the values of $f$. Feasibility of a pattern with
+the hypotheses is a rational linear feasibility question, allowing
+strict inequalities. For fixed signs the pattern determines
+all active derivatives. For any fixed pair budget, assign each
+signed generator to a direction and orientation in finitely many
+ways. The derivative conditions for each assignment are finite
+strict linear inequalities after expanding absolute values over
+signs. This gives a finite decision procedure, without a claim
+of practical feasibility in dimension seventeen.
+
+\small
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:08 UTC (08:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-polymatroids}{\texttt{problems/hadwiger-polymatroids}}.
+
+\begin{thebibliography}{9}
+\bibitem{DRY}S. Dughmi, T. Roughgarden and Q. Yan,
+\emph{From convex optimization to randomized mechanisms:
+toward optimal combinatorial auctions},
+\href{https://arxiv.org/abs/1103.0040}{arXiv:1103.0040}.
+\bibitem{M}Z.~J.~Lewis, \emph{Illumination of symmetrized
+matroid bodies}, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-matroids}{preprint}, 17 December 2026.
+\bibitem{S}SauersML, \emph{Covering bound for symmetrized matroid
+bodies}, \href{https://github.com/SauersML/group-approximation/blob/dc7238667661d3ec738636a346e147265ab33d1c/research/op-hadwiger-matroid-bodies-proof.md}
+{GitHub research note}, December 2026.
+\bibitem{SV}W. R. Sun and B.-H. Vritsiou,
+\emph{Illuminating $1$-unconditional convex bodies in $\R^3$ and $\R^4$,
+and certain cases in higher dimensions},
+\href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\end{thebibliography}
+\end{document}

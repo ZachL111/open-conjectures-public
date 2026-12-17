@@ -1,0 +1,482 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.36in,textheight=9.04in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A sharp radius of local optimality for products of nine-cycle codes},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local optimality for the nine-cycle}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z/9\mathbb Z}
+\newcommand{\G}[1]{C_9^{\boxtimes #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A sharp radius of local optimality\\[2pt] for products of nine-cycle codes\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+
+\begin{abstract}
+Consider a product of $k$ maximum codes of size 81 in the third
+strong power of the nine-cycle. We give a computer-assisted
+classification of every exchange that deletes at most 81 product
+words without decreasing cardinality. Each nontrivial such exchange
+replaces the code on a single three-coordinate fiber by another
+maximum code. The possible deletion counts are 54, 72 and 81.
+Thus 53 is the exact radius of strict local optimality for every $k$,
+answering a question of Mergen.
+We use fractional clique covers adapted to the symbols that actually
+occur in a block, with 188 short integer certificates. The global
+optimality of these products remains open.
+\end{abstract}
+
+\section{The question and the result}
+Write $Z=\Z$. Two words in $Z^d$ are close if in every coordinate
+they agree or are cyclic neighbors. A code contains no two distinct
+close words. Thus the maximum size $a_d$ of a code is the independence
+number of $\G d$. Bohman, Holzman and Natarajan~\cite[p.~4]{BHN}
+conjecture that the Shannon capacity~\cite{Shannon} of $C_9$ is
+$a_3^{1/3}=81^{1/3}$. This is equivalent to $a_{3k}=81^k$ for every
+positive integer $k$, since cubing a code of length $d$ gives a
+code of length $3d$. We address the size and structure of local
+changes to the product construction.
+
+Call a maximum three-letter code a plane. These are the 72 sets
+\[
+ z=ux+vy+c,\qquad \{|u|,|v|\}=\{2,4\},\quad c\in Z,
+\]
+where absolute values use representatives in $[-4,4]$.
+See~\cite{classification} and the separate check in
+Section~\ref{checks}. They are equivalent under translations,
+reflections and permutations of the axes. We therefore use
+\[
+ P=\{(x,y,z)\in Z^3:x+2y+4z=0\},\qquad Q=P^k .
+\]
+Indeed this equation is $z=2x+4y$ and its eight binary subset
+sums are distinct. A fiber of $Q$ fixes all but one block of three
+letters. Mergen's preprint and supporting notes~\cite{Mergen,audit}
+give strict local optimality through 26 deletions and an equal-size
+change at 54. The second open question in~\cite[Sec.~VII]{Mergen}
+asks for the radius when $k\ge2$. We use the same block decomposition
+and cliques through plane points, with new weights chosen before
+projecting out a block.
+
+\begin{theorem}\label{main}
+Let $S\subseteq Z^{3k}$ be a code and let $D=|Q\setminus S|$.
+\begin{enumerate}
+\item If $D\le81$, then $|S|\le81^k$. Equality holds exactly for
+$Q$ and for codes obtained by replacing the plane on one fiber by
+a different plane.
+\item There are $k\cdot81^{k-1}$ fibers. Per fiber there are
+3, 54 and 14 equal-size exchanges at $D=54,72,81$, respectively.
+No other positive $D\le81$ permits equality.
+\item If $D\le53$ and $S\not\subseteq Q$, then $|S|\le81^k-2$.
+If $D\le59$ and some word has at least two blocks outside $P$,
+then $|S|\le81^k-3$.
+\end{enumerate}
+\end{theorem}
+
+The smallest possible change to a different code of the same size
+therefore deletes 54 words and adds 54. Theorem~\ref{main} allows
+arbitrary new words, with no algebraic assumptions on $S$.
+
+\section{A cover for a restricted block}
+
+For $x\in Z^3$ write $N(x)$ for the points of $P$ close to $x$,
+including $x$ itself when $x\in P$. Then $N(p)=\{p\}$ for $p\in P$,
+and $3\le |N(x)|\le4$ otherwise, by listing the 27 displacements
+in $\{-1,0,1\}^3$ by their residue under $x+2y+4z$. For $U\subseteq P$
+put
+\[
+ A(U)=\{x\notin P:N(x)\subseteq U\}.
+\]
+For each $p\in P$ the eight cliques
+$K(p,e)=p+\prod_{j=1}^3\{0,e_j\}$, $e\in\{-1,1\}^3$, contain
+no other plane point. Give them nonnegative rational weights
+$w(p,e)$ summing to one for each $p$. The coverage of a symbol
+is the total weight of cliques containing it.
+
+\begin{lemma}[Finite covers]\label{covers}
+If $|U|\le35$, the weights can be chosen so every symbol in $A(U)$
+has coverage strictly greater than one. If $|U|\le9$, coverage
+strictly greater than $109/100$ is possible.
+\end{lemma}
+The certificates and the reduction to small masks appear in
+Section~\ref{checks}.
+
+For a code $S$ using only symbols in $P\cup A(U)$ in block $i$,
+let $S_{p,e}$ retain words with that symbol in $K(p,e)$ and then
+erase the block. The result is a code and projection is injective
+on the retained words. Thus
+\begin{equation}\label{proj}
+ \sum_{p,e} w(p,e)|S_{p,e}| =
+ \sum_{s\in S}\operatorname{coverage}(s_i) .
+\end{equation}
+For the first cover this exceeds $|S|$ whenever some $s_i\notin P$.
+
+\begin{corollary}\label{restricted}
+For $|U|\le35$, the graph induced by $P\cup A(U)$ in $\G3$
+has Shannon capacity 81. Its $k$th strong power has the unique
+maximum code $P^k$.
+\end{corollary}
+\begin{proof}
+Apply~\eqref{proj} inductively, using that the total weight is 81.
+Any code with an off-plane symbol has strict loss by choosing its block.
+\end{proof}
+
+The same projection has a local form for the unrestricted problem.
+Choose any three axes as a block and any plane $P$ there. Form a graph
+on words of $S$ with off-plane symbol in that block. Join two if
+their remaining coordinates are close and their symbols have a
+common neighbor in $P$.
+\begin{corollary}\label{obstruction}
+If $k$ is least with $a_{3k}>81^k$ and $|S|>81^k$ in $3k$ axes,
+then for every choice of block and plane some connected component
+has symbols collectively close to at least 36 plane points.
+\end{corollary}
+\begin{proof}
+Otherwise use a separate cover for each component, taking $U$ to
+be the union of the symbol neighborhoods there. For fixed $p$ keep
+all words with symbol $p$. Independently for each component choose
+a clique at $p$ with its assigned probabilities and keep the words
+of the component whose symbol lies in that clique. Erasing the
+block still preserves size and gives a code. Indeed off-plane words
+from different components retained at $p$ cannot have close remaining
+coordinates. The expected size summed over $p$ is at least $|S|$,
+whereas minimality of $k$ bounds the sum by $81^k$.
+\end{proof}
+
+\newpage
+\section{Induction on the number of blocks}
+
+We use a one-block fact verified in Section~\ref{checks}. Every
+80-word code lies in a plane and every 79-word code has at most
+two points outside some plane. Distinct planes intersect in at
+most 27 points, by solving their equations. Consequently, if $L$
+is a nonempty code of off-plane symbols and $f=|\bigcup_{x\in L}N(x)|$,
+then
+\begin{equation}\label{one}
+ |L|\le f,\qquad
+ |L|\le f-2\quad(f\le53),\qquad
+ |L|\le f-3\quad(f\le51,\ |L|\ge3).
+\end{equation}
+Indeed adjoining the $81-f$ unused plane points gives a code.
+At least 28 such points force any containing plane to be $P$.
+At least 30 force even a plane missing at most two points to be
+$P$. The same inequalities apply with $f$ replaced by any larger
+bound within the indicated ranges.
+
+For $s\in X=S\setminus Q$ call the blocks with $s_i\notin P$
+active in $s$. Its set $F(s)=\prod_i N(s_i)$ of close product words
+is entirely deleted. Write $F(T)=\bigcup_{s\in T}F(s)$.
+Let $Y\subseteq X$ be the words with at least two active blocks and
+$m=|F(Y)|$. The other words split into groups by active block and
+fixed values in the remaining blocks. Each group uses one fiber
+and has $g$ words and $f$ close product words as in~\eqref{one}.
+Different groups have disjoint sets of close product words. For
+parallel fibers this is immediate. For two different active blocks,
+a common close product word would make the two added words close
+in every coordinate.
+
+If $Y$ is empty, summing~\eqref{one} proves the size and deficit
+bounds. Equality requires every group together with the unused
+points of its own fiber to form a plane, and all deletions to be
+accounted for. Each such replacement costs at least 54 deletions,
+so at most one is possible. Conversely a single replacement always
+works since distinct fixed product values separate the fibers.
+For a second plane $z=ux+vy+c$ the intersection equation with $P$
+is $(u-2)x+(v-4)y=-c$. Exactly one slope pair other than $(2,4)$,
+namely $(5,7)$, agrees with it modulo three. This gives three
+choices with intersection 27 and six with empty intersection.
+The other six nonparallel slope pairs give nine common points for
+each intercept. The eight parallel translates are disjoint.
+This gives the stated counts since the changed words determine the
+fiber. It also handles the base case $k=1$.
+
+Assume henceforth $Y\ne\varnothing$, $D\le81$, and the theorem
+for $k-1$. We have $m\ge9$. For block $i$ put
+\[
+ U_i=\bigcup_{s\in X:\,s_i\notin P} N(s_i),\qquad
+ l_i=|F(X_i)\setminus F(Y)| ,
+\]
+where $X_i$ consists of words active in block $i$ alone.
+The disjointness above gives $\sum_i l_i\le D-m$. We have
+\begin{equation}\label{sparse}
+ |U_i|\le m/3+l_i.
+\end{equation}
+In fact a value contributed by a word of $Y$ active in $i$ occurs
+in at least three points of $F(Y)$, by varying another active block.
+For a value contributed only by $X_i$, a point of $F(X_i)$ with
+this value might also lie in $F(Y)$. Any word of $Y$ witnessing
+this overlap must be active in $i$, since otherwise it would be close
+to the word of $X_i$. Thus the latter values occur outside $F(Y)$.
+
+If some active block has $|U_i|\le35$, use the first cover of
+Lemma~\ref{covers}. Every projection $S_{p,e}$ retains at least the
+surviving product words in the $p$ slice. It therefore has at most
+$D$ deletions from $P^{k-1}$. The induction hypothesis bounds its
+size by $81^{k-1}$, and~\eqref{proj} gives $|S|<81^k$.
+
+For $D\le59$ we can choose such an $i$ active in a word $s\in Y$,
+since two active blocks of $s$ have minimum support at most
+$m/3+(D-m)/2$. In every projection retaining $s$, the deleted
+product words with block $i$ equal to $p$ number at most $D-6$.
+Indeed two other values in $N(s_i)$ each account for at least
+three deletions. The projection has an outsider and at most 53
+deletions, hence loses at least two by induction. Those projections
+have total weight greater than one, so~\eqref{proj} gives
+$|S|<81^k-2$. This also proves the required bound for $D\le53$.
+
+\section{The two remaining active blocks}
+
+Suppose every active block has $|U_i|\ge36$. If there were at least
+three,~\eqref{sparse} would give some $|U_i|\le D/3\le27$.
+There are exactly two. Adding~\eqref{sparse} over these two yields
+\[
+ 72\le D-m/3,\qquad m\le27.
+\]
+Also every one-fiber group has $f\le46$, since the other active
+block assumes at least 36 values among deleted words, only one
+of them on the group's fiber.
+
+Fix the product values in all other blocks. Different choices give
+disjoint regions of $Q$. In a region with no word of $Y$, use
+\eqref{one}. In any other region write $T$ for its words of $Y$
+and $M=F(T)\subseteq P\times P$, suppressing the fixed values.
+Write $s=|M|\le27$. Interchange the two blocks so that the number
+$v$ of occupied rows is at least the number of occupied columns.
+Each occupied row and column has at least three points since $M$
+is a union of rectangles of side lengths at least three. Thus
+$3\le v\le9$ and $3v\le s$.
+
+For a one-fiber group $G$ in this region let $c=|F(G)\cap M|\le v$.
+Its contribution to the number of added words after paying for
+its deletions outside $M$ is $g-(f-c)$. By~\eqref{one} this is
+bounded above by $b(c)$, where
+\[
+\begin{array}{c|rrrrrrrrrr}
+t&0&1&2&3&4&5&6&7&8&9\\\hline
+b(t)&0&0&0&1&2&2&3&4&5&6
+\end{array}
+\]
+Indeed the contribution is at most $c-2$ and, if $g\ge3$, at most
+$c-3$. For $g\le2$ it is also at most two. Put $\rho=1/2$ for
+$v\le6$ and $\rho=1-3/v$ otherwise. Since $b(c)\le\rho c$ and
+the overlaps are disjoint, it suffices to prove
+$|T|<(1-\rho)s$.
+
+Use the second cover of Lemma~\ref{covers} on the $v$ row symbols
+of $M$, viewed as a subset of $P$. Every first block of a word of
+$T$ is off-plane and has all its neighbors in that subset.
+For a clique anchored at $p$, the projected words of $T$ are
+off-plane symbols in the second block. All their neighbors lie in
+row $p$ of $M$. If that row has $d_p$ points,~\eqref{one} bounds
+the projected count by $b(d_p)$. Thus
+\[
+ (109/100)|T| < \sum_p b(d_p).
+\]
+For $v\le6$ the sum is at most $s/2$. For $7\le v\le9$ it is at
+most $s-2v$. In the latter range,
+$100(s-2v)/109\le 3s/v$ follows from $(100v-327)s\le200v^2$
+for $s\le27$, except at $(v,s)=(7,27)$. There $|T|<1300/109$
+gives $|T|\le11<81/7$. This proves the desired strict inequality.
+Some region contains a word of $Y$, so the total size decreases.
+This completes the proof of Theorem~\ref{main}.
+
+\subsection*{What a larger code must change}
+
+The product conjecture is equivalent to $|F(X)|\ge |X|$ for every
+code $X$ disjoint from $Q$ at every block length. Indeed one
+can retain exactly $Q\setminus F(X)$ upon adding $X$. Equivalently,
+each such $X$ must admit a matching into close product words, by
+Hall's theorem applied also to its subsets.
+Theorem~\ref{main} proves the matching assertion whenever each
+component of the graph on $X$ joining pairs with intersecting sets
+$F(s)$ uses at most 81 product words in total. Different components
+use disjoint sets. This condition allows arbitrarily many deletions
+as $k$ grows.
+
+If the conjecture fails, choose the smallest $k$ and there an
+inclusion-minimal $X$ with $|F(X)|<|X|$. This graph on $X$ is
+connected and $|X|=|F(X)|+1\ge83$. Moreover every deleted point
+is close to at least two words of $X$, since removing just one
+word must leave a neighborhood of size at least $|X|-1$.
+Corollary~\ref{obstruction} applies to the resulting larger code
+$(Q\setminus F(X))\cup X$.
+
+\newpage
+\section{Finite checks}\label{checks}
+\paragraph{Weighted cliques.}
+Write $H=P\cap(3Z)^3$, $v_0=(1,0,2)$ and $B=H\cup(v_0+H)$.
+There are nine cosets of $H$ in $P$, each of size nine.
+For a set $L\subseteq B$ the file \texttt{covers.txt} gives
+integer weights and a positive denominator. The checker
+\texttt{covers.py} verifies the eight weights at each anchor sum
+to the denominator. It tests strict coverage on all outsiders
+whose neighbors avoid $L$, and records whether the stronger
+$109/100$ threshold also holds. A certificate remains valid on
+adding forbidden points to $L$. Within $B$ the maps
+$x\mapsto x-h$ and $x\mapsto v_0+h-x$ for $h\in H$ preserve
+the geometry, so their images are included. These steps use 188
+weight lists. Linear programming produced them and only integer
+arithmetic is used in the check.
+
+More explicitly the first entry of a row is the bit mask of $L$,
+listing $H$ lexicographically and then $v_0+H$ in corresponding
+order, starting with bit zero. The second entry is the denominator.
+The remaining 648 integers are ordered first by anchor and then
+by sign vector, both lexicographically. To search for a row, maximize
+a common coverage lower bound for $A(P\setminus L)$ with the
+81 normalization equations. Round with a common denominator,
+distributing any deficit at each anchor to the largest fractional
+parts. Only rows with the required strict inequalities after
+rounding are useful.
+
+For example the row with mask $50929$ has nine forbidden points.
+A direct count gives $|P\cup A(P\setminus L)|=513$ for this row.
+The proof of Corollary~\ref{restricted} gives capacity 81 and unique
+maximum products also for this particular alphabet, since the
+strict certificate itself suffices.
+
+Call $P\setminus U$ the holes. For $|U|\le9$ some translate of
+$B$ contains at most two points of $U$, by averaging. All subsets
+of $B$ of size 16 have the stronger certificate. For the first
+claim of Lemma~\ref{covers}, suppose there is no strict certificate
+on any translated or rotated copy of $B$. Translate a coset with
+the most holes onto $H$, with $a$ holes there. The map
+$R(x,y,z)=(-z,x,y)$ preserves $P$ and $H$. The six cosets
+$R^j(v_0+H)$ for $0\le j<6$ are distinct and different from $H$.
+For each possible hole pattern on $H$ the checker rotates each
+neighbor onto $v_0+H$ in turn. It maximizes the number of holes
+there, at most $a$, whose pattern together with the rotated
+central pattern has no strict certificate. Allowing zero even when
+no pattern is possible gives a safe bound. Adding the six maxima
+and $3a$ for the remaining cosets gives the following upper bounds
+after maximizing over central patterns.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ a&0&1&2&3&4&5&6&7&8&9\\\hline
+ \text{total holes}&0&9&18&27&36&45&45&39&36&33
+\end{array}
+\]
+For $|U|\le35$ there are at least 46 holes, a contradiction.
+
+\newpage
+\paragraph{One cube.}
+For a code, project after restricting one coordinate to two
+consecutive values. Each such projection preserves the retained
+count, and each word contributes to two projections. This gives
+$a_{d+1}\le\lfloor9a_d/2\rfloor$, hence $a_2\le18$, $a_3\le81$.
+In a two-letter code of size 18, consecutive rows have total size
+four, so every row has size two by oddness. The program
+\texttt{cube.cpp} lists the cycles of nine two-point rows with
+disjoint independent unions of successive rows. It checks the 36
+resulting squares are
+\[
+ z-sy\in\{c,c+e_s\},\qquad e_{\pm2}=4,\quad e_{\pm4}=2,\qquad c\in Z.
+\]
+
+In a three-letter code of size at least 79, each direction has
+nine paired projections with total deficit from 18 at most four.
+Take an $x$ origin so each prefix of $j$ projections has deficit
+at most $4j/9$. Start just after a maximum partial sum of the
+deficits minus $4/9$, using the nonpositive total across the wrap.
+In particular the first pair is full. Translate any full pairs in
+$y,z$ to $\{0,1\}$. Exchanging and reflecting these coordinates
+about the pair midpoint allows slope 2 on the first $yz$ square,
+since transposition inverts the slope. The two transverse squares
+are unrestricted. The 72-plane family is preserved by these operations.
+
+For every such triple the program splits the first square into
+layers 0 and 1. Pairing the other eight layers gives a lower bound
+of 7 for each layer. A neighboring layer has at least 7, so the
+upper bound is 11.
+In each layer the two transverse squares prescribe the points
+projected from the strips $y=0,1$ and $z=0,1$. The procedure
+\texttt{strips\_for} picks the first demand, tries either lift and
+removes both demands for a point in both strips. When a pair must
+be full by the prefix condition, try every square containing the
+preceding layer. Otherwise complete each allowed strip choice in
+increasing order of free position, excluding closed neighborhoods
+in the same and adjacent layers. A prefix needing more points
+than free positions is discarded. The last layer respects the
+cyclic boundary. The program checks independence, size and
+overlap with all planes at every leaf. With multiplicity it
+visits 18, 490 and 2,906 leaves of sizes 81, 80 and 79.
+The first two sizes always lie in a plane and the last has at
+most two points outside one.
+
+\paragraph{Scope.}
+The file \texttt{WeightedProjection.lean} verifies the abstract
+single-cover projection and weighted counting inequality with integer weights.
+The finite computations and application to the nine-cycle require
+separate review. In particular the local deletion bound does not
+exclude a code far from every product, and does not give a new
+upper bound on the unrestricted capacity.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:08 UTC (08:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-exchanges}{\texttt{problems/c9-exchanges}}.
+
+\begin{thebibliography}{9}
+\bibitem{classification} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://holzman.technion.ac.il/files/2012/09/maxindejc.pdf}{Maximum independent sets in certain powers of odd cycles}.
+\emph{Electron. J. Combin.} 16, N26 (2009).
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://doi.org/10.37236/2598}{On the independence numbers of the cubes of odd cycles}.
+\emph{Electron. J. Combin.} 20(3), P10 (2013).
+\bibitem{Mergen} G. Mergen.
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/dc0f70dc1e09eb274a1e27258265c4d704901e74/paper/shannon-capacity-c9-bounds/main.tex}{Near-maximum stability, improved finite-power upper bounds, and product local rigidity for the nine-cycle}.
+Agentic Information Theory, preprint dated 16 December 2026.
+\bibitem{audit} G. Mergen, Agentic Information Theory.
+\href{https://www.gokhanmergen.com/agentic-information-theory/problems/shannon-capacity-c9.html}{The Shannon Capacity of the 9-Cycle and Larger Odd Cycles}.
+Audit and sharpening, 13 December 2026, Claims 2--4.
+\bibitem{Shannon} C. E. Shannon.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel}.
+\emph{IRE Trans. Inform. Theory} 2 (1956), 8--19.
+\end{thebibliography}
+\end{document}

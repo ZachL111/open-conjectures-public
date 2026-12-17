@@ -1,0 +1,276 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A factorization-free batch test for the Erdős–Straus equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Batch tests for unit fractions}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A factorization-free batch test\\[.15em] for the Erdős--Straus equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+\begin{abstract}
+For every fixed $m\ge4$ we decide simultaneously for the primes $N<p\le2N$ whether $m/p$ is a sum of three positive unit fractions. We give two algorithms without integer factorization. The first costs $O_m(N^{5/4})$ operations in the model used by Dahan. A second loop order brings the cost to $O_m(N^{6/5}(\log N)^{O(1)})$ elementary arithmetic operations. For the Type I congruences we split the search at $\sqrt N$. Above the split, reduced positive binary quadratic forms generate the roots of quadratic congruences for all required moduli. This improves the exponent in a batch algorithm. The conjecture for $m=4$ and the question of a quasi-linear test remain open.
+\end{abstract}
+
+\section{The decision problem}
+For $m=4$ the Erdős--Straus conjecture asks whether
+\begin{equation}\label{es}
+ \frac{m}{n}=\frac1x+\frac1y+\frac1z,\qquad x,y,z\in\mathbb Z_{>0}
+\end{equation}
+is solvable for every integer $n\ge2$. Solutions for primes suffice, by scaling denominators. We fix an integer $m\ge4$ and take an integer $N\ge m$.
+
+Dahan \cite[Algorithm 3 and Theorems 3.20--3.21]{D} gives a factorization-free interval algorithm for $m=4$. There the Type II pass costs $O(N\log^3 N)$ and the direct Type I pass costs $\Theta(N^2)$. A hybrid using an exceptional-set estimate brings the total down to $O(N^2\log^2 N\exp(-c(\log N)^{2/3}))$ for some $c>0$. A separate quasi-linear approach~\cite{Nano} uses selective batch factorization. The question on p.~45 asks whether Type I can be handled in $N(\log N)^{O(1)}$ operations.
+
+\begin{theorem}\label{main}
+For every fixed $m\ge4$, there is a deterministic algorithm marking exactly the primes $p\in(N,2N]$ for which \eqref{es} with $n=p$ has a solution. It uses $O_m(N^{5/4})$ arithmetic operations and $O_m(N)$ words of storage. The two types of solution can be marked separately. No integer factorization is required.
+\end{theorem}
+
+We count arithmetic on $O_m(\log N)$-bit integers, including integer square root, division with remainder and extended gcd, at unit cost as in \cite[Section 3]{D}. Counting Euclidean steps and binary searches for square roots individually gives $O_m(N^{5/4}\log N)$ elementary arithmetic operations. Section~\ref{second} gives the faster theoretical bound. The algorithm generates divisibility witnesses in bulk. It never requires the prime factors of the moduli or the polynomial values.
+
+\section{The congruences}
+For a prime $p>N$ at least one denominator is divisible by $p$, by clearing fractions. All three cannot be divisible by $p$, since then their reciprocals sum to at most $3/p$. Types I and II refer to exactly one and exactly two denominators divisible by $p$, respectively. We use the criteria of Pomerance and Weingartner \cite[Corollaries 2.2 and 2.4, Lemma 7.4]{PW}. In the following table all parameters are positive integers. A prime in the interval has a solution of the given type if and only if it satisfies a row of the indicated form for some parameters.
+\[
+\begin{array}{c|ccc}
+ &\text{congruence}&\text{divisibility}&\text{range}\\
+\hline
+\text{I}&p\equiv-f\pmod{mud}& f\mid mu^2d+1 & ud\le N\\
+\text{II}&p\equiv-e\pmod{muv}& e\mid u+v & u\le v,\ uv\le N
+\end{array}
+\]
+Indeed, for Type I their parameter choice gives $mud\le2p+1\le4N+1$ and thus $ud\le N$. For Type II, $muv\le p+e\le p+2uv$ gives the range and one may exchange $u,v$.
+
+We mark the arithmetic progressions in an array and retain only primes by the sieve of Eratosthenes. For Type II we use Dahan's enumeration. For $1\le u\le\sqrt N$, put $L=\lfloor N/u\rfloor+u$. Loop over $1\le a\le L$ and over $e$ satisfying $2u\le ae\le L$. Set $v=ae-u$. This visits every admissible triple once, since $a=(u+v)/e$. The number of iterations, including empty ranges, is $O(N\log^2N)$ by the harmonic sum.
+
+For Type I write
+\[
+ M=mu^2d+1.
+\]
+Our task is to generate all triples $(u,d,e)$ with $ud\le N$, $e\mid M$ and $e^2\le M$. For every triple mark the Type I progression for both $f=e$ and $f=M/e$. The use of a smaller divisor $e$ here is independent of the notation for Type II.
+
+\begin{lemma}\label{marks}
+If each admissible Type I triple is generated at most a constant number of times, the combined work on generated triples and marking the two types of progressions is $O_m(N^{9/8}\log^2 N)$.
+\end{lemma}
+\begin{proof}
+For each $u,d$ there are at most $\tau(mu^2d+1)$ choices, and each progression costs $O(1+N/(ud))$. For $u,v$ the corresponding bounds are $\tau(u+v)$ and $O(1+N/(uv))$. All arguments of $\tau$ are $O_m(N^2)$, so $\tau\ll_m N^{1/8}$ by the elementary divisor bound. Indeed $j+1\le p^{j/16}$ for all $j\ge0$ if $p\ge2^{16}$, while each smaller prime needs only a constant factor. Summing $N/(ud)$ over $ud\le N$, and likewise for $u,v$, proves the claim.
+\end{proof}
+
+\section{Generating roots by positive forms}
+The key operation for large $u$ will be generating roots for all moduli $e\le L$ at a fixed value of $D=md$. Here and below, changing basis means using an integral matrix of determinant one.
+
+\begin{lemma}\label{roots}
+Given integers $D\ge1$ and $L\ge2$, one can generate all pairs
+\[
+ 2\le e\le L,\qquad 0\le h<e,\qquad (e,D)=1,\qquad h^2\equiv-D\pmod e
+\]
+with multiplicity at most $12$, by the following enumeration.
+\begin{enumerate}
+\item Loop over integral matrices
+\[
+ Q=\begin{pmatrix}A&B\\B&C\end{pmatrix},\qquad
+ AC-B^2=D,\qquad |2B|\le A\le C,\quad A>0.
+\]
+One may take $A\le\sqrt{4D/3}$, loop over $B$, and test $C=(D+B^2)/A$ for integrality and size.
+\item Loop over primitive columns $w=(a,b)^T$ in the rectangle
+\[
+ |a|\le\sqrt{2L/A},\qquad |b|\le\sqrt{2L/C}.
+\]
+Set $e=w^TQw$ and skip if $e$ is outside the range or $(e,D)\ne1$. Choose $v$ by extended gcd so that $\det[w,v]=1$. Return $(e,h)$ with $h=w^TQv\bmod e$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The bound on $A$ follows from $D\ge3AC/4$. Also
+$w^TQw\ge(Aa^2+Cb^2)/2$ by $2|B|\le A\le C$, proving the rectangle bound. In the basis $[w,v]$ the determinant identity gives $e(v^TQv)-(w^TQv)^2=D$, proving validity. All choices of $v$ differ by a multiple of $w$.
+
+Conversely, for a desired pair start with the positive matrix
+\[
+ R=\begin{pmatrix}e&h\\h&(h^2+D)/e\end{pmatrix}.
+\]
+Choose a shortest nonzero integral vector in its metric. It is primitive, so it extends to a basis of determinant one. Shift the second vector by an integral multiple of the first to put the off-diagonal entry in $[-A/2,A/2]$, where $A$ is the first vector's squared length. By minimality the second squared length is at least $A$. This gives a matrix $Q$ in the loop. The coordinates of the original first basis vector in this new basis furnish $w$, so the pair is returned.
+
+For the multiplicity bound, every output for the same $(e,h)$ can be normalized uniquely by shifting $v$ until $w^TQv=h$. Thus $[w,v]^{-1}$ is a basis reducing this fixed $R$ to the loop's $Q$, and that basis determines $Q,w$. In every such $Q$ the first vector is shortest, since
+\[
+ Aa^2+2Bab+Cb^2\ge A(a^2-|ab|+b^2)\ge A
+\]
+for nonzero integral $(a,b)$. There are at most six shortest vectors in the plane, because two distinct ones make an angle at least $60^\circ$ in the given metric by considering their difference. For each first vector there are at most two choices of the second, by the interval for the off-diagonal entry. This proves the bound.
+\end{proof}
+
+\section{Two ranges and their costs}
+Put $U=\lfloor\sqrt N\rfloor$. For $u\le U$ use Dahan's Type I loop. Scan $1\le e\le\sqrt{muN+1}$, skipping $(e,mu)>1$. Solve
+\[
+ d\equiv-(mu^2)^{-1}\pmod e,\qquad 1\le d\le N/u,
+\]
+taking every $d$ for $e=1$. Retain $e^2\le M$. The scan costs
+$O_m(\sum_{u\le U}\sqrt{uN})=O_m(N^{5/4})$ plus the successful divisibilities, covered by the divisor bound in Lemma~\ref{marks} even before the size test.
+
+For $u>U$ loop over $1\le d\le N/(U+1)$ and put
+\[
+ D=md,\qquad V=\lfloor N/d\rfloor,\qquad L=\lfloor\sqrt{DV^2+1}\rfloor.
+\]
+Generate $e=1$ separately for $U<u\le V$. For each pair of Lemma~\ref{roots} at $D,L$, visit
+\[
+ u\equiv hD^{-1}\pmod e,\qquad U<u\le V,
+\]
+and retain $e^2\le Du^2+1$. This is exact because $e\mid Du^2+1$ implies $(e,D)=1$ and is then equivalent to $(Du)^2\equiv-D\pmod e$. Each $u$ for that $e$ determines its unique $h$ modulo $e$. Thus the multiplicity bound applies also to visited triples before the size test. The total cost of all nonempty progression entries and markings is covered as before.
+
+It remains to pay for generating the pairs, including those for which the progression in $u$ is empty. Testing $A,B$ costs $O_m(d)$ per $d$, hence $O_m(N)$ in total. On a block $Y\le d<2Y$ with $Y\le\sqrt N$, the number of accepted forms over the entire block is $O_m(Y^{3/2})$. Indeed
+\[
+ A\ll_m\sqrt Y,\qquad |B|\le A/2,\qquad C\ll_m Y/A.
+\]
+Each triple of coefficients determines $d$. Summing $O(A)O_m(Y/A)$ over the possible $A$ gives the claim. Since $A,C\ll_m Y$ and $L\asymp_m N/\sqrt{Y}$, the rectangle for each form costs
+\[
+ O\left((1+\sqrt{L/A})(1+\sqrt{L/C})\right)
+ =O_m\left(\frac L{\sqrt{AC}}\right)=O_m(N/Y).
+\]
+Here $AC\ge D$ and $Y\le\sqrt N$ ensure the asserted bounds. The block therefore costs $O_m(N\sqrt Y)$, and summing over powers of two gives $O_m(N^{5/4})$. All loop quantities, including small Bézout coefficients chosen by Euclid, are polynomially bounded in $N$ for fixed $m$. Forms, vectors and progressions can be processed one at a time, leaving only the prime sieve and mark arrays as linear storage. This proves Theorem~\ref{main}.
+
+\section{A second loop order}\label{second}
+There is a further saving if we enumerate pairs of vectors before the coefficients of the form in a middle range. We give the argument separately since the simple algorithm above avoids a lattice-point reporting subroutine.
+
+\begin{theorem}\label{faster}
+For fixed $m\ge4$ the same batch test can be performed without integer factorization in $O_m(N^{6/5}(\log N)^{O(1)})$ elementary arithmetic operations on $O_m(\log N)$-bit integers and with $O_m(N)$ words of storage.
+\end{theorem}
+
+\begin{lemma}\label{report}
+Given one nonzero integral linear equation in three variables and rational box bounds, one can list the $k$ integral solutions in $(1+k)(\log N)^{O(1)}$ operations when the input numerators and denominators have size $N^{O(1)}$. Only arithmetic and comparisons are needed.
+\end{lemma}
+\begin{proof}
+Use two extended gcd reductions to transform the row of coefficients to $(g,0,0)$ by an integral unimodular change of variables. If $g$ does not divide the right side, stop. Otherwise the remaining two free integer coordinates lie in a bounded polygon given by six inequalities. The transformation and its inverse have polynomially bounded entries by the Bézout bounds in fixed dimension. In particular both coordinates range over $[-N^{O(1)},N^{O(1)}]$ with a computable bound from the inverse matrix.
+
+Round the original three box bounds inward to integers first. After substitution discard true constant inequalities and stop if any is false. Include the computed coordinate bounds as explicit cuts. In the transformed plane cut the horizontal axis at every crossing of two nonvertical boundary lines and at every vertical boundary. Handle the cut values separately if integral. Between cuts, the vertical slice is either empty or a closed interval $[l(i),r(i)]$ with rational affine endpoints. This includes zero-length intervals. Over consecutive integral abscissae $i$ its count is
+\[
+ \sum_i\big(\lfloor r(i)\rfloor+\lfloor-l(i)\rfloor+1\big).
+\]
+These sums take logarithmic time by Euclidean recursion. For clarity write $F(n,a,b,c)=\sum_{0\le i<n}\lfloor(ai+b)/c\rfloor$ for $c>0$. Remove integer quotients of $a,b$ by $c$ using the sums of $i$ and of $1$. For $0\le a,b<c$ and $n>0$, put $h=\lfloor(a(n-1)+b)/c\rfloor$. If $h=0$ return zero. Otherwise count by levels $1\le j\le h$ to get
+\[
+ F(n,a,b,c)=hn-F(h,c,c-b+a-1,a).
+\]
+Indeed the first index at level $j$ is $\lceil(jc-b)/a\rceil$. The next modulus is $a<c$ and the next slope reduces to $c\bmod a$. All quantities remain polynomially bounded. Bisect the finite integer range of abscissae, discarding intervals of count zero, and at each surviving singleton list the vertical integer interval. At most $O(1+k)$ nodes are visited per level, with only a logarithmic stack depth.
+\end{proof}
+
+\paragraph{An exact bilinear equation.}
+For a positive definite integral symmetric matrix $Q$ of determinant $D$, write $Q(w)=w^TQw$ and let
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+We seek $e,f,u>0$ satisfying $ef=Du^2+1$. Reduce the positive matrix
+\[
+ R=\begin{pmatrix}e&Du\\Du&Df\end{pmatrix}
+\]
+as in Lemma~\ref{roots}, obtaining $R=[w,v]^TQ[w,v]$ with $\det[w,v]=1$. Since the second column of $R$ is divisible by $D$ and the change of basis is unimodular, $D\mid Qv$ componentwise. Put $t=-JQv/D$. From $QJQ=DJ$ we obtain $v=JQt$, so
+\begin{equation}\label{bilin}
+ w^TQt=1,\qquad e=Q(w),\quad f=Q(t),\quad u=w^TJt.
+\end{equation}
+Conversely, the first equation gives $\det[w,JQt]=1$ and thus $Q(w)Q(t)=D(w^TJt)^2+1$. For fixed $w,t$ this first equation is linear in $A,B,C$.
+
+\paragraph{New ranges.}
+Use the small-$u$ pass up to $U=\lfloor N^{2/5}\rfloor$. It costs $O_m(N^{11/10})$ plus the productive work. Larger $u$ require $d<N^{3/5}$. On dyadic blocks $Y\le d<2Y$ with $Y\le N^{2/5}$ use the full form pass of Section~4. It costs $O_m(N\sqrt Y)$ plus the productive work. When $N^{2/5}<Y<N^{3/5}$ run that form pass only through $e\le Y$, still including $e=1$. The $O_m(Y^{3/2})$ forms cost $O_m(\sqrt Y)$ rectangle positions each by $AC\asymp_m Y$ and $A,C\ll_m Y$, for $O_m(Y^2)$ positions. All these costs are $O_m(N^{6/5})$ per block before logarithmic factors.
+
+For $e>Y$ in these middle blocks, split the smaller divisor into dyadic intervals $E\le e<2E$ with $E\ge Y$. In this range
+\[
+ e\le f,\qquad ef=Du^2+1\le (m+1)N^2/Y,\qquad
+ f\le F=(m+1)N^2/(YE).
+\]
+Only intervals with $F\ge E$ are needed. Enclose reduced forms in the boxes
+\[
+ R_0\le A<4R_0/3,\qquad S_0\le C<4S_0/3,\qquad |B|\le 2R_0/3
+\]
+for powers $R_0,S_0$ of $4/3$ with nonnegative integer exponents, $R_0\le S_0$ and $Y\le R_0S_0\le3mY$. These cover the reduced forms since $mY\le AC\le4D/3<8mY/3$ and $|B|\le A/2$. Every form in such a box, even before testing reduction, satisfies
+\[
+ 5R_0S_0/9\le AC-B^2\le 16R_0S_0/9,
+ \qquad Q(a,b)\ge (R_0a^2+S_0b^2)/3.
+\]
+Here the quadratic-form notation uses $(a,b)^T$.
+
+Enumerate nonzero $w,t$ in the rectangles
+\[
+ |w_1|\le\sqrt{6E/R_0},\quad |w_2|\le\sqrt{6E/S_0},
+ \qquad |t_1|\le\sqrt{3F/R_0},\quad |t_2|\le\sqrt{3F/S_0}.
+\]
+Their number of pairs is
+\[
+ O_m\left(\frac{EF}{R_0S_0}\right)=O_m(N^2/Y^2)=O_m(N^{6/5}),
+\]
+because $E,F\ge Y$ and $R_0,S_0\ll_m Y$. For each pair apply Lemma~\ref{report} to $w^TQt=1$ in the coefficient box. Its left side is a nonzero linear form for nonzero $w,t$. Test each output against all the original restrictions, including reduction, $D=md$, the block, $u>U$, $ud\le N$ and $E\le e<2E$, $Y<e\le f$. Mark as before. Equation~\eqref{bilin} proves completeness.
+
+\paragraph{Cost of all reported forms.}
+We must pay even for outputs subsequently rejected. For any output set $D'=AC-B^2$, $u'=w^TJt$, $e'=Q(w)$ and $f'=Q(t)$. The box bounds give
+\[
+ D'\asymp_m Y,\qquad e'\ll E,\qquad f'\ll F,\qquad
+ e'f'=1+D'(u')^2,\qquad |u'|\ll_m N/Y.
+\]
+Thus there are $O_m(N)$ pairs $(D',u')$ and, for each, $O_m(N^{1/8})$ possibilities for $(e',f')$ by the same divisor estimate as before.
+
+For fixed values of these four integers construct $R$ as above with the primed variables. Every output specifies a basis $[w,JQt]^{-1}$ taking $R$ to $Q$. Conversely this basis determines $Q,w$ and $t$. The first vector has squared length $A\le4R_0/3$ in the $R$ metric, whereas every nonzero lattice vector has squared length at least $R_0/3$ by the box bound. There are at most $25$ choices for the first vector, by packing disjoint open disks of radius $\sqrt{R_0/3}/2$ in a disk of five times that radius. For each first vector the second has at most two choices since $|B|\le2R_0/3$ and shifts change $B$ by multiples of $A\ge R_0$. Hence each box has $O_m(N^{9/8})$ outputs even including rejections. The number of blocks and boxes is polylogarithmic. For retained triples the reduced-basis multiplicity bound applies and Lemma~\ref{marks} pays for progression markings, allowing additional logarithmic factors. Processing these searches sequentially proves Theorem~\ref{faster}.
+
+\paragraph{Checks and scope.}
+For Theorem~\ref{main}, \texttt{verify.py} checks all triples against direct trial division and compares the two marks for each prime with a separate ordered denominator search for five numerators and five interval sizes. These comparisons test the implementation. No numerical verification range or universal solvability result is claimed. The second algorithm is a theoretical bound. The companion script \texttt{bilinear.py} checks the middle range on small inputs using direct coefficient loops. It does not implement the fast reporting subroutine. 
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:10 UTC (08:10 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-forms}{\texttt{problems/erdos-straus-forms}}.
+
+\begin{thebibliography}{9}
+\bibitem{Nano}Nano-AI, \href{https://github.com/Nano-AI/erdos-straus/blob/52d6a9f45ddc15d69f196591eac1a9c38b583b56/article/interval-sieve.tex}{Interval sieve for the Erd\H{o}s--Straus equation}, GitHub manuscript, commit \texttt{52d6a9f}.
+\bibitem{D} B.~Dahan.
+\href{https://arxiv.org/abs/2608.24035v2}{Sieve dimension and search depth for the Erdős--Straus conjecture, $n\equiv1\pmod{24}$}.
+arXiv:2608.24035v2, 2026. Algorithm~3, Theorems~3.20--3.21 and p.~45.
+\bibitem{PW} C.~Pomerance and A.~Weingartner.
+\href{https://math.dartmouth.edu/~carlp/ESS-ExceptionsV8.pdf}{Exceptions to the Erdős--Straus--Schinzel conjecture}. Author manuscript, Corollaries~2.2 and~2.4 and Lemma~7.4.
+\end{thebibliography}
+\end{document}

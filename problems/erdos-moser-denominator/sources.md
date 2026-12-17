@@ -1,0 +1,14 @@
+# Sources and priority checks
+
+17 December 2026
+
+- [Moree, Moser’s mathemagical work](https://arxiv.org/pdf/1011.2940), §2, records the four classical congruences. The $m-1$ congruence already gives $p^2-p+1\le m$ when $p\mid m-1$. It also gives the squarefreeness and reciprocal sum used in Corollary 4.
+- [Moree, te Riele and Urbanowicz](https://ir.cwi.nl/pub/1498/1498D.pdf) establish restrictions on the exponent and the base. Excluding primes $p\mid m$ with $p-1\mid k$ is classical. The descent in the draft and Lean file supplies that implication internally.
+- [Sondow and Tsukerman](https://arxiv.org/pdf/1401.0322), especially Theorems 4, 6 and 12, study equal initial base-$p$ digits, congruences at the classical shifts and a shifted equation involving the order of 2. Their left endpoint variable is $m-1$ in our notation.
+- [Gallot, Moree and Zudilin](https://arxiv.org/pdf/0907.1356), Theorem 1, give the asymptotic $k=m\log 2+O(1)$. [Marcovecchio](https://www.impan.pl/shop/publication/transaction/download/product/82234), Theorem 1.1, bounds the irrationality measure of $\log 2$ by a number strictly below $3.57455391$. We use $18/5$ for simpler rational exponents.
+- [Granville and Jiménez-Urroz](https://academic.oup.com/qjmath/article-abstract/51/3/343/1622594) study least common multiples and points on short arcs of hyperbolas. Our application uses the extra divisor $p+1$ of $m-2-C_p$, with the determinant and factorial divisibility proved directly. We claim no priority for the general method of estimating integer points on conics.
+- The project's [earlier two-prime bound](https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-shifts) concerns only primes dividing $(m^2-1)(4m^2-1)$. Our earlier drafts on finite divisibility and simultaneous lifting use the unit count at small primes. Here the parity argument and the joint estimates concern arbitrary odd primes satisfying $p-1\mid k$. None of those earlier project results is a hypothesis.
+
+Web searches combined variants of Erdős–Moser with Bernoulli denominator, prime factor, $p-1$, square root, prime squares, repunits, $m-2$, primary pseudoperfect, shifted divisors, lattice points, short intervals and hyperbola. Direct GitHub code searches combined name variants with Bernoulli and denominator, repunit, largest prime, square root, prime and Marcovecchio. The [small-modulus note](https://github.com/flouzzy/erdos-problems/blob/e703bad9ae23043aab8787de6caa6440d8939852/preprints/11-Erdos-Moser/erdos_moser_exclusion.tex) returned by a code search discusses the small cases $m=4,5$ and a classical congruence.
+
+I did not locate the same general bound, the estimate for primes also dividing the exponent, or the same spacing and counting results. This limited search cannot exclude prior formulations or short deductions known to specialists.

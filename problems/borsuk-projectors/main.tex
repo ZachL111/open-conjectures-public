@@ -1,0 +1,395 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Borsuk partitions of Hermitian matrices},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Borsuk partitions of Hermitian matrices}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\newcommand{\K}{\mathbb K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\diam}{\operatorname{diam}}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Borsuk partitions of Hermitian matrices\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:55 UTC (08:55 PST)\par}
+\end{center}
+
+\begin{abstract}
+We prove that every bounded set of $3\times3$ Hermitian matrices
+of fixed trace and positive diameter, invariant under unitary
+conjugation, can be partitioned into nine sets of strictly smaller
+Frobenius diameter. Kang previously proved sharpness for the complex rank-one projectors.
+The corresponding sharp number for orthogonally invariant real
+symmetric matrices is six. In all sizes $n\ge2$ the complex rank-one
+projectors require at least $n^2$ parts. The proof uses a local
+gluing argument for complex lines, an explicit covering of the
+complex projective plane and an analysis of diameter pairs with
+repeated eigenvalues.
+\end{abstract}
+
+\section{The statement}
+
+For a bounded set $S$ of positive diameter, write $b(S)$ for the least
+number of parts of strictly smaller diameter in a partition of $S$.
+Equivalently one may use covers, assigning each point to its first
+covering set. Borsuk asked whether $b(S)\le d+1$ for $S\subset\R^d$.
+Kahn and Kalai~\cite{KK} disproved this in high dimensions.
+OpenAI~\cite{OAI} gives a counterexample in dimension nine using
+real projective three-space. We consider dimension eight, where
+complex projective two-space admits a similar realization.
+
+Let $\K$ be $\R$ or $\C$. On self-adjoint matrices over $\K$ use
+the Frobenius metric, with $\|A\|^2=\tr(A^*A)$. The affine space
+of such $3\times3$ matrices of any fixed trace has real dimension
+$5$ over $\R$ and $8$ over $\C$. Define
+\[
+ X_n(\K)=\{uu^*:u\in\K^n,\ \|u\|=1\}.
+\]
+
+\begin{theorem}\label{main}
+Let $S$ be a bounded set of self-adjoint $3\times3$ matrices of
+fixed trace, with positive diameter and invariant under conjugation
+by every orthogonal or unitary matrix over the respective field.
+Then
+\[
+ b(S)\le b(X_3(\K))=
+ \begin{cases}6&\K=\R,\\9&\K=\C.\end{cases}
+\]
+For every $n\ge2$, we have $b(X_n(\C))\ge n^2$ and
+$b(X_n(\R))\ge n(n+1)/2$.
+\end{theorem}
+
+Kang~\cite{Kang} proved $b(X_3(\C))=9$ by a covering with
+squared overlap strictly above $1/2$ and an extension argument
+for the lower bound. He also observed a boundary obstruction for
+the Hesse configuration. The same lower-bound method extends to
+higher dimensions. Here we give a different topological proof and
+an explicit squared overlap exceeding $0.518$ on the complex projective plane.
+Our upper bound allows arbitrary unions of conjugacy classes.
+The lower bound for the real family is included for comparison,
+as in the real support method of~\cite{OAI}. For complex lines the
+main issue is that two choices of unit vector can differ by an
+arbitrary phase. We show that on the intersection of two covering
+sets their choices can be joined continuously, component by component.
+This gives the same numerical obstruction as a covering-type estimate
+for good covers~\cite{GMP}, without assuming contractibility of the sets
+or their intersections.
+
+A GitHub note~\cite{acprk} reports numerical evidence for nine
+parts on $X_3(\C)$ using the nearest of the nine Hesse lines.
+There is a boundary problem with that precise rule, even if ties
+are broken arbitrarily. We give the obstruction in Section~\ref{caps}
+and change both the phases and amplitudes of the centers.
+Our result leaves Borsuk's question for arbitrary sets in
+dimensions five and eight open.
+
+\section{A lower bound from overlap}
+
+Identify $\K\PP^{n-1}$ with $X_n(\K)$ by sending a line $L$ to
+its orthogonal projector $P_L$. For unit vectors $u,v$,
+\[
+ \|uu^*-vv^*\|^2=2-2|\ip uv|^2.
+\]
+Thus two projectors attain the diameter $\sqrt{2}$ precisely when
+the lines are perpendicular. Any finite cover by smaller-diameter sets
+can be enlarged to a finite open cover, with each member still
+of smaller diameter, by taking sufficiently small neighborhoods
+relative to $X_n(\K)$. We will use only that no member contains
+two perpendicular lines.
+
+A section on an open subset $U$ of projective space means here
+a continuous choice of a unit vector $s(L)\in L$ on $U$.
+If $U$ is nonempty and contains no perpendicular pair, choose a line in $U$ and a
+unit vector $a$ on it. Then
+\begin{equation}\label{sec}
+               s(L)=P_La/\|P_La\|
+\end{equation}
+is a section on $U$. We may make separate choices on different
+components, since open subsets of projective space are locally
+path connected.
+
+\begin{lemma}\label{glue}
+Suppose an open subset of $\C\PP^{n-1}$ has a finite open cover
+by sets $U_i$ containing no perpendicular pair, with no point
+in more than two of them. Then the open subset admits a section.
+\end{lemma}
+\begin{proof}
+Choose $s_i$ by~\eqref{sec} separately on each component of $U_i$.
+For each $i<j$ and each component $W$ of $U_i\cap U_j$, choose
+$L_0\in W$ and a unit vector $a_0\in L_0$.
+The reference line used for $s_i$ on the component containing $W$
+can be joined to $L_0$ by a path within that component of $U_i$.
+Choose a continuous unit vector along the path starting at the
+chosen reference vector and ending at $a_0$. For instance, project
+the starting vector onto each successive line, normalize, and
+adjust by a continuous phase to obtain the desired endpoint.
+Projecting these unit vectors onto each $L\in W$ and normalizing
+gives a homotopy through sections from $s_i|_W$ to the section
+defined by $a_0$. No projection vanishes because all the lines
+used belong to $U_i$. Doing the same for $j$ and reversing that
+homotopy gives a homotopy $H_{ij}(L,t)$ from $s_i$ to $s_j$ on
+the overlap.
+
+Take a partition of unity $\lambda_i$ with supports contained
+in the respective $U_i$. At a point where two functions are
+positive, say $i<j$, use $H_{ij}(L,\lambda_j(L))$. Where only
+$\lambda_i$ is positive use $s_i$. This is continuous. Indeed,
+near any given point only the functions whose supports contain
+it can occur, and there are at most two. In the case of two,
+the endpoint identities give the same formula throughout a
+neighborhood in their overlap.
+\end{proof}
+
+\begin{lemma}\label{mult}
+In a finite open cover of $\K\PP^{n-1}$ by sets each containing
+no perpendicular pair, some point belongs to at least
+$1+a(n-1)$ members, where $a=\dim_\R\K$.
+\end{lemma}
+\begin{proof}
+For $n=1$ this is immediate. Suppose $n\ge2$ and at most $a(n-1)$
+members contain each point. Choose a subordinate partition of
+unity $\phi_i$. For each nonempty index set $T$ with
+$|T|\le a(n-1)$ form the open set
+\[
+ W_T=\{L:\min_{i\in T}\phi_i(L)>
+                 \max(\{0\}\cup\{\phi_j(L):j\notin T\})\}.
+\]
+It lies in each member indexed by $T$. The sets $W_T$ cover
+by taking $T$ to consist of all positive indices at a point.
+Two distinct $T$ of the same size give disjoint sets.
+
+Group the sizes into $n-1$ consecutive blocks of length $a$.
+For each block let $V_j$ be the union of its $W_T$.
+In the real case each $V_j$ admits a section by disjointness.
+In the complex case at most two $W_T$ of a block contain any
+point, so Lemma~\ref{glue} gives a section $s_j$ on $V_j$.
+
+Choose a subordinate partition of unity $\psi_j$ on this last
+cover. For $u$ on the unit sphere of $\K^n$ with $L=\K u$,
+take the vector with entries
+$\psi_j(L)\ip{s_j(L)}u$, extending each entry by zero off $V_j$.
+This is odd, continuous and nowhere zero since each inner product
+has modulus one on its domain. As a map into $\R^{a(n-1)}$
+from $S^{an-1}$ it contradicts the Borsuk--Ulam theorem.
+\end{proof}
+
+At a point $L$ of this multiplicity, all members containing $L$
+miss the projective space of $L^\perp$. Restrict the remaining
+cover to that space and iterate down to the one-point space.
+The total number of sets is at least
+\[
+              \sum_{j=0}^{n-1}(1+aj)=n+a\binom n2 .
+\]
+This proves both lower bounds in Theorem~\ref{main}.
+
+\section{Explicit caps in three coordinates}\label{caps}
+
+For the Hesse configuration proposed in~\cite{acprk} the nine centers,
+up to scalar phases, are $(e_i-\omega^k e_{i+1})/\sqrt2$,
+with cyclic indices and $\omega=\exp(2\pi\mathrm i/3)$.
+Fix the center $(e_1-e_2)/\sqrt2$. For $0<t<1$ the lines of
+$e_1-te_2$ and $te_1-e_2$ both have this unique nearest center:
+their unnormalized overlap with it is $(1+t)/\sqrt2$, strictly
+larger than with every other center. They tend to perpendicular
+lines. Consequently that class has full diameter even if one
+discards every tie.
+
+Instead take
+\[
+ A=0.540,\quad B=0.460,\qquad
+ c_{i,\zeta}=\sqrt A\,e_i+\zeta\sqrt B\,e_{i+1},
+ \qquad i=1,2,3
+\]
+with cyclic indices. Use all third roots of unity $\zeta$ for
+$\C$, and both signs for $\R$. All decimals below are exact.
+
+\begin{lemma}\label{capslem}
+For every unit vector $w\in\K^3$ some center satisfies
+$|\ip{c_{i,\zeta}}w|^2>0.518$.
+\end{lemma}
+\begin{proof}
+Rescale $w$ so its coordinate magnitudes in decreasing order
+are $1,r,s$. We want a squared overlap exceeding
+$0.518(1+r^2+s^2)$. For any cyclic pair of magnitudes $u,v$
+in that order, one of the phases gives squared overlap at least
+\[
+           Au^2+Bv^2+0.498uv .
+\]
+Indeed $\sqrt{AB}>0.498$ and the phase difference can be
+made at most $\pi/3$. For at least one pair we can use $0.747uv$
+instead. In the complex case reduce the three arguments of the
+coordinates modulo $2\pi/3$. Two are at circular distance at most
+$2\pi/9$, and $\cos(2\pi/9)>3/4$ by the triple-angle identity.
+A zero coordinate can be assigned any argument. The real case
+allows exact sign alignment for every pair.
+
+If $r\le0.14$, the cyclic pair starting with magnitude one
+gives at least $0.540>0.518(1+2\cdot0.14^2)$.
+If $0.14\le r\le0.86$, the pair of largest coordinates gives at
+least $B+Ar^2+0.498r$ in either order. After subtracting
+$0.518(1+2r^2)$ we obtain
+\[
+          -0.058+0.498r-0.496r^2>0,
+\]
+by concavity and the endpoint values. If $r>0.86$ but
+$s\le0.86$, the same estimate at $r=0.86$ suffices, since
+$B+Ar^2+0.498r-0.518(1+r^2+0.86^2)$ increases with $r$.
+
+Finally suppose $s>0.86$. For the pair $u,v$ with the better
+phase, the squared norm of the rescaled vector is at most
+$1+u^2+v^2$. The difference
+\[
+   0.022u^2-0.058v^2+0.747uv-0.518
+\]
+is increasing in both arguments on $[0.86,1]^2$ and positive
+at the lower corner.
+\end{proof}
+
+For each center $c$ use the closed cap of lines with
+$|\ip cw|^2\ge0.518$ for unit representatives. Two lines in one
+cap cannot be perpendicular by Bessel's inequality. In fact the
+absolute inner product is at least $2\cdot0.518-1=0.036$ by
+decomposing along $c$ and its orthogonal complement. These caps
+prove the matching upper bounds for $X_3(\K)$.
+
+\section{Unions of conjugacy classes}
+
+Take the closure of $S$ and translate the common trace to zero
+by subtracting a scalar matrix. This preserves the diameter $D$
+and the invariance, and a cover of the closure restricts to $S$.
+Write $E_+(A),E_-(A)$ for the largest and smallest eigenspaces.
+
+If $A,B$ are at distance $D$, then $\tr(AB)$ is minimal over
+conjugates of $B$. They have a common orthonormal eigenbasis with
+the eigenvalues of $A$ decreasing and those of $B$ increasing.
+Indeed, differentiating $\tr(Ae^{tH}Be^{-tH})$ at zero for
+skew-adjoint $H$ gives $\tr((BA-AB)H)=0$. Taking
+$H=BA-AB$ proves commutativity. In a common eigenbasis, swapping
+two eigenvalues of $B$ reduces the trace if both lists strictly
+decrease on those indices. This gives the asserted order.
+In particular $E_+(A)\perp E_+(B)$ whenever their dimensions
+sum to at most three. The same holds for the smallest eigenspaces.
+
+No diameter pair contains zero. Indeed a nonzero traceless $A$
+has two conjugates farther apart than $\|A\|$, since reversing
+its spectrum gives squared distance $2(\lambda_{\max}-
+\lambda_{\min})^2>\|A\|^2$. To see the strict inequality, the
+sum of the three squared pairwise eigenvalue differences is
+$3\|A\|^2$ and each is at most the squared range.
+
+The only possible obstruction at the top is therefore a diameter
+pair in which both matrices have a double largest eigenvalue,
+of the form $-t(P-I/3)$ with $t>0$ and $P$ a rank-one projector.
+The only obstruction at the bottom uses two matrices of the
+form $+t(P-I/3)$. These two kinds of obstruction cannot coexist.
+Indeed for every such parameter $t$ the corresponding orbit
+has diameter $\sqrt2\,t$, so $t\le D/\sqrt2$. Two matrices of
+the same type with parameters $t,u$ have squared distance at most
+\[
+                \tfrac23(t^2+tu+u^2)\le D^2 ,
+\]
+by $\tr(PQ)\ge0$. Equality requires $t=u=D/\sqrt2$. If both
+obstructions occurred, invariance would supply opposite matrices
+with this parameter and the same projector. Their squared distance
+would be $4D^2/3$, a contradiction.
+
+We may thus choose a single sign $\eta\in\{+,-\}$ such that
+$E_\eta(A)\perp E_\eta(B)$ for every diameter pair. For each
+cap from Section~\ref{caps} take all matrices for which
+$E_\eta(A)$ contains a line in that cap. These sets cover and
+are compact: the eigenvalue is continuous and the witness line
+can be passed to a convergent subsequence in the cap.
+None contains a diameter pair, so each has diameter strictly
+less than $D$. This proves Theorem~\ref{main}.\hfill$\square$
+
+The Lean file \texttt{ProjectorCaps.lean} checks the real inequalities in
+Lemma~\ref{capslem}. The phase, topological and matrix arguments
+are outside this check.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:55 UTC (08:55 PST).
+Original manuscript completed 17 December 2026, 16:08 UTC (08:08 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/borsuk-projectors}{\texttt{problems/borsuk-projectors}}.
+
+\begin{thebibliography}{9}
+\bibitem{acprk}acprk,
+\href{https://github.com/acprk/openai-math-followups/blob/884a363738c1c91d1232698e6c35091ac023c34c/results/03-borsuk.md}
+{\emph{Borsuk numbers of projective-space projector sets (towards dimension 8)}},
+GitHub research note, October 2026.
+\bibitem{GMP}D. Govc, W. Marzantowicz and P. Pave\v{s}i\'c,
+\emph{Estimates of covering type and the number of vertices of minimal triangulations},
+\href{https://arxiv.org/abs/1710.03333}{arXiv:1710.03333}.
+\bibitem{Kang}M. Kang,
+\href{https://doi.org/10.5281/zenodo.23432031}{\emph{The Borsuk number of the complex projective plane is nine}},
+preprint, 17 October 2026.
+\bibitem{KK}J. Kahn and G. Kalai, \emph{A counterexample to Borsuk's conjecture},
+Bull. Amer. Math. Soc. \textbf{29} (1993), 60--62.
+\bibitem{OAI}OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf}
+{\emph{A nine-dimensional counterexample to Borsuk's covering assertion}},
+preprint, September 2026.
+\end{thebibliography}
+\end{document}

@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T16:13:10Z` (`2026-12-17T08:13:10-08:00`)
+Last updated: `2026-12-17T16:55:56Z` (`2026-12-17T08:55:56-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 108 PDFs from LaTeX source, re-verify all 20 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 117 PDFs from LaTeX source, re-verify all 23 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (20 Papers)
+## 2. Lean 4.33.1 Formalizations (23 Papers)
 
-All 20 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 23 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -47,6 +47,19 @@ All 20 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Illumination of symmetrized matroid bodies](problems/hadwiger-matroids/hadwiger-matroids.pdf) | [problems/hadwiger-matroids/lean](problems/hadwiger-matroids/lean/) | Mathlib `0df444a360ea` | The simultaneous weight inequality under rank hypotheses, symmetry and numerical thresholds. The geometric reductions and induction remain on paper. |
 | [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | [problems/edge-degrees/lean](problems/edge-degrees/lean/) | Standalone (no Mathlib) | Path reductions and iteration of attachment removal from the local move rules. Derivation from the edge deck and the component arguments remain on paper. |
 | [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | [problems/c9-votes/lean](problems/c9-votes/lean/) | Mathlib `0df444a360ea` | Both lower bounds, the projection from the fourth upper bound to the fifth and the final budget inequalities. The coloring reduction and exhaustive search for the fourth power remain outside Lean. | 
+| [Primes in the Bernoulli denominator for the Erdős–Moser equation](problems/erdos-moser-denominator/erdos-moser-denominator.pdf) | [problems/erdos-moser-denominator/lean](problems/erdos-moser-denominator/lean/) | Mathlib `0df444a360ea` | The denominator bound and the gap up to the first admissible value above equality, directly from the power sum. The growth and spacing estimates remain written arguments. |
+| [A sharp radius of local optimality for products of nine-cycle codes](problems/c9-exchanges/c9-exchanges.pdf) | [problems/c9-exchanges/lean](problems/c9-exchanges/lean/) | Mathlib `0df444a360ea` | The weighted projection inequality and injectivity on each restricted projection. The finite searches and the classification of exchanges are outside Lean. |
+| [Borsuk partitions of Hermitian matrices](problems/borsuk-projectors/borsuk-projectors.pdf) | [problems/borsuk-projectors/lean](problems/borsuk-projectors/lean/) | Mathlib `0df444a360ea` | The real inequalities in the three overlap estimates. The topology, choice of phases and matrix arguments remain on paper. |
+
+### Checking papers 109, 110 and 115 in Lean
+
+Each project pins the same Mathlib revision. The scripts elevate warnings to errors and print the axiom dependencies. Compare their output with the corresponding checked.txt.
+
+~~~sh
+(cd problems/erdos-moser-denominator/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/c9-exchanges/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/borsuk-projectors/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+~~~
 
 ### Checking papers 87, 89, 91, 92 and 94 in Lean
 
@@ -287,6 +300,34 @@ diff -u problems/erdos866/check.txt "$work/erdos866"
 | [107. A quantitative sieve for squarefree returns](problems/erdos675/) | Polynomial inequalities and averages on finite spaces. The first-return and short-interval estimates rely on the written proof. |
 | [108. Six summands and generalized Sidon sets](problems/erdos866/) | Small four-average equivalence tests and examples of both constructions. These tests do not certify the asymptotic estimates. |
 
+### Preprints 109–117
+
+Run from the repository root with Python 3.11 or later and assertions enabled. Papers 110 and 116 also require a C++17 compiler. The script for 110 compares the search output with the first six lines of the transcript. Run the separate Lean check above for the last two lines.
+
+~~~sh
+sh problems/erdos-moser-denominator/verify.sh
+sh problems/c9-exchanges/verify.sh
+sh problems/deck-components/verify.sh
+sh problems/hadwiger-polymatroids/verify.sh
+sh problems/giuga-count/verify.sh
+sh problems/frankl-density/verify.sh
+sh problems/borsuk-projectors/verify.sh
+sh problems/odd-perfect-groups/verify.sh
+sh problems/erdos-straus-forms/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [109. Primes in the Bernoulli denominator for the Erdős–Moser equation](problems/erdos-moser-denominator/) | Python checks the unit counts and determinant identity on examples. |
+| [110. A sharp radius of local optimality for products of nine-cycle codes](problems/c9-exchanges/) | Python checks 188 rational covers. C++ exhausts the one-cube cases used by the projection argument. |
+| [111. Multisets and components in graph reconstruction](problems/deck-components/) | Checks the numerical thresholds, small actions and signed arrays for equality. |
+| [112. Illumination of signed polymatroids](problems/hadwiger-polymatroids/) | Checks the rational expectation bounds and sample instances. |
+| [113. Counting signed Giuga numbers by complementary divisors](problems/giuga-count/) | Checks the constants and local criteria. The analytic estimates remain on paper. |
+| [114. A density gap for union-closed families](problems/frankl-density/) | Checks finite examples and rational constants. Existence of the density gap rests on the proof. |
+| [115. Borsuk partitions of Hermitian matrices](problems/borsuk-projectors/) | Tests the cap inequalities. The sharp complex projector result in size three is due to Kang. |
+| [116. High even exponents in odd perfect numbers coprime to fifteen](problems/odd-perfect-groups/) | Two independent C++ sieves must agree on the full weight table. Python verifies the tail estimates. |
+| [117. A factorization-free batch test for the Erdős–Straus equation](problems/erdos-straus-forms/) | Checks the first batch method and the second method’s bilinear identities. The fast reporting step in the second method is theoretical. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -304,4 +345,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 108 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 117 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
