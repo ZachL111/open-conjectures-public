@@ -2,7 +2,7 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T10:09:13Z` (`2026-12-17T02:09:13-08:00`)
+Last updated: `2026-12-17T10:09:14Z` (`2026-12-17T02:09:14-08:00`)
 
 This document explains how to check file integrity, rebuild any of the 64 PDFs from LaTeX source, re-verify all 11 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 

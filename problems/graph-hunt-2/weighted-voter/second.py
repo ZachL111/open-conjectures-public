@@ -6,6 +6,8 @@ draw. Nothing is imported from this repository.
 """
 from fractions import Fraction as F
 
+if not __debug__:
+    raise RuntimeError("Run these checks with Python assertions enabled")
 
 def error_probability(adj, start, rates, wrong=None):
     """Probability that consensus is on an option other than 0, or on an option in the set wrong if
@@ -82,7 +84,7 @@ def main():
     print("triangle, rates 1 4 5:", e, "; conjectured bound", F(4 ** 3 // 8 - 1, 4 ** 3 - 1),
           "; exceeds:", above_conjecture(e, 4, 3, 1, 1))
     assert e == F(47, 217)
-    tested = 0
+    tested, margin = 0, []
     for n in (3, 4, 5):
         for rates in ((1, 2, 3), (1, 2, 50), (1, 4, 5), (1, F(3, 2), 2)):
             r = rates[1]
@@ -95,6 +97,7 @@ def main():
                     high = (F(r) ** (n - i) - 1) / (F(r) ** n - 1)
                     gap = F(r) * (n - 1) / F(rates[2]) * sum(F(1, s) for s in range(1, k + 1))
                     assert low < e < high and e - low <= gap
+                    margin.append((e - low) / gap)
                     assert above_conjecture(low, F(r), n, i, j)
                     tested += 1
     for rates in ((1, 2, 3, 4), (1, 3, 4, 9)):
@@ -105,12 +108,15 @@ def main():
             low = urn_average(i, j, n, lambda x: two_option(r, n, x))
             assert low < e < two_option(r, n, i) and above_conjecture(low, r, n, i, j)
             tested += 1
+    assert tested == 44 and len(margin) == 40
     print("complete graphs, strict interval and comparison with the conjecture:", tested, "configurations")
+    print("  (error - L)/gap over the", len(margin), "three-rate cases ranges from", min(margin), "to", max(margin))
     e5 = error_probability(cycle(5), (0, 1, 1, 0, 2), (1, 4, 1024))
     print("five-cycle 1 2 2 1 3, rates 1 4 1024:", e5)
     assert F(15, 1023) <= e5 < F(31, 1023) and not above_conjecture(e5, 4, 5, 2, 2)
     for order in ((0, 1, 2, 1, 0), (0, 1, 0, 1, 2), (0, 0, 1, 1, 2)):
         x = error_probability(cycle(5), order, (1, 4, 1024))
+        assert above_conjecture(x, 4, 5, 2, 2)
         print("five-cycle", *(o + 1 for o in order), "same rates:", x, "about", (x.numerator * 10 ** 6) // x.denominator, "millionths; exceeds:", above_conjecture(x, 4, 5, 2, 2))
     k5 = error_probability(complete_graph(5), (0, 1, 1, 0, 2), (1, 4, 1024))
     print("complete graph, same counts and rates:", k5)

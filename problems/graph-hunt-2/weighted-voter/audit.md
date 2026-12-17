@@ -41,3 +41,7 @@ Searches on 16 December 2026, before and after the proofs: citing works of the s
 ## Scope
 
 The comparison theorem on complete graphs is proved in the paper and is not formalized. The Lean file covers the triangle. No human referee has read the paper.
+
+## Version 2 verification, 17 December 2026
+
+The comparison with Yuzbashyan, Feigel and Morozov now specifies the quantity being overestimated. The ratio in the interval tests uses the error probability minus the urn average as its numerator. The first program checks the bound in 350 cases. The second tests 44 strict interval comparisons and reports this ratio for the 40 three-rate cases. It asserts the direction of all four five-cycle comparisons. Both transcripts were reproduced. The triangle proof and the theorem on complete graphs are unchanged.

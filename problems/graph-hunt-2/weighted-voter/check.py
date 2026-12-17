@@ -78,12 +78,17 @@ def complete(n,rates):
     return solve(states,transition,lambda t:int(t[0]==0))
 
 
+def above(v,r,n,i,j):
+    # v > H(N i/m) of the conjecture, decided by integer powers
+    return (v*(r**n-1)+1)**(i+j) > r**(n*j)
+
+
 def check(n,rates):
     r = rates[1]
     scores = complete(n,rates)
     def H(t):
         return F(r**(n-t)-1,r**n-1)
-    count = 0
+    count, worst = 0, F(0)
     for s,x in scores.items():
         i,j = s[:2]
         m = i+j
@@ -95,10 +100,12 @@ def check(n,rates):
         count += 1
         lo = sum(H(u)*comb(u-1,i-1)*comb(n-u-1,j-1)
                  for u in range(i,n-j+1))/comb(n-1,m-1)
-        assert (lo*(r**n-1)+1)**m > r**(n*j)
+        assert above(lo,r,n,i,j)
         assert lo < x < H(i)
-        assert x-lo <= r*(n-1)*sum(F(1,k) for k in range(1,n-m+1))/rates[2]
-    return count
+        bound = r*(n-1)*sum(F(1,k) for k in range(1,n-m+1))/rates[2]
+        assert x-lo <= bound
+        worst = max(worst,(x-lo)/bound)
+    return count,worst
 
 
 if __name__=="__main__":
@@ -114,8 +121,10 @@ if __name__=="__main__":
     c = xs[key((0,1,1,0,2))]
     b = complete(5,rates)[2,2,1]
     assert F(15,1023)<=c<F(31,1023)<b
+    assert not above(c,4,5,2,2) and above(b,4,5,2,2)   # negative control: the cycle value stays below the conjectured level
     print("cycle",c,"proposed upper",F(31,1023),"complete",b)
     for rates in [(1,2,3),(1,4,5),(1,4,1024),(1,2,3,7)]:
-        print("rates",rates,"states tested with i,j,k>0",sum(
-            check(n,rates) for n in range(3,9)))
+        res = [check(n,rates) for n in range(3,9)]
+        print("rates",rates,"states tested with i,j,k>0",sum(c for c,w in res),
+              "largest (error - L)/bound",max(w for c,w in res))
 

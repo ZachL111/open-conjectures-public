@@ -11,7 +11,7 @@
 ## Answer
 
 * On the triangle with one vertex of each rate 1, 4 and 5 the error probability is 47/217. The proposed bound is 1/9.
-* On every complete graph with at least three options the inequality holds strictly in the opposite direction. With the initial counts and r fixed, the possible error probabilities form exactly an open interval. Its upper endpoint is H(N_1). Its lower endpoint is the expectation of H at the final first count of a Pólya urn started from N_1 and N_2 and run until it holds N balls.
+* On every complete graph with at least three options initially present the inequality holds strictly in the opposite direction. With the initial counts and r fixed, the possible error probabilities form exactly an open interval. Its upper endpoint is H(N_1). Its lower endpoint is the expectation of H at the final first count of a Pólya urn started from N_1 and N_2 and run until it holds N balls.
 * On other regular graphs either direction can occur. A five-cycle and the complete graph with the same counts and rates fall on opposite sides of the proposed bound.
 
 ## Reproduction
