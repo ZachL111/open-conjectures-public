@@ -1,0 +1,480 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A one percent bound for the excess of an odd weird number},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A one percent bound for the excess\\[3pt]of an odd weird number\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+\newcommand{\idx}{I}
+\newcommand{\tail}{T}
+\newcommand{\om}{\omega}
+\begin{abstract}
+We give a computer-assisted argument that the sum of the proper
+divisors of an odd weird number is less than $1.01$ times the
+number. The argument builds on the $1.05$ bound of grp06.
+Pairing two primes and using complementary divisor sums produces
+an interval whose length grows with their difference. This
+handles two families with initial factors $315$ and $1155$.
+A separate calculation with small divisors and a change in the
+number of large primes used at the cutoff give the unrestricted
+bound. The existence of odd weird numbers remains open.
+\end{abstract}
+
+\section{Statement and inputs}
+
+Write $I(n)=\sigma(n)/n$, where $\sigma$ sums all positive
+divisors, and let $\omega(n)$ count distinct prime divisors.
+An integer $n$ is weird if $I(n)>2$ and no subset of its
+distinct proper divisors sums to $n$. Such a representation at
+a divisor of $n$ would scale to one at $n$. We call a positive
+integer \emph{admissible} if none of its divisors has such
+a representation. Thus a weird number is admissible, and
+an admissible number of index at least two is weird.
+
+\begin{theorem}\label{main}
+Every odd weird number $n$ satisfies
+\[
+             2<I(n)<\frac{369656}{183923}<2.01 .
+\]
+\end{theorem}
+
+Benkoski and Erd\H{o}s \cite{BE} ask whether any odd weird
+numbers exist, now problem 470(i) in \cite{Bloom}. An odd
+integer with $\sigma(n)=2n+2$ would already answer the question
+affirmatively, since the complementary
+proper divisors would have to sum to two. Theorem~\ref{main} leaves this possibility
+open. It improves the numerical bound $I(n)<2.05$ in the
+argument of grp06 \cite{G}. We use the proofs and the finite
+search in that work at the revision specified in the references.
+
+Put $D=2.009$, $C=2.001$, $a=2.00675$, $u=1.000001$. All
+terminating decimals in the proof are exact. The two finite
+inputs for odd admissible $n$ will be
+\begin{align}
+  \omega(n)\le78 &\implies I(n)\le D,\label{D}\\
+  \text{every prime factor of }n\text{ is at most }400
+     &\implies I(n)\le C .\label{C}
+\end{align}
+We first give the extra argument for the families in
+\eqref{D} where starting the interval requires more care.
+
+\section{Pairs of prime rows}
+
+For a list of positive weights, use the empty sum as well as all
+nonempty subset sums. A run of consecutive attainable integers
+$[b,c]$ has width $c-b$. Adding an independent list with sum
+$S$ and maximum gap at most $c-b+1$ between consecutive
+attainable sums gives $[b,c+S]$, by translating the run.
+We call the two distances of its endpoints from zero and the
+total of the weights the endpoint losses. They are unchanged
+in this operation.
+
+\begin{lemma}\label{pair}
+Let $n=mt$ be odd and admissible, with $(m,t)=1$ and
+$\omega(t)\le75$. If $m=315$ and all primes of $t$ are at
+least $675$, or $m=1155$ and all primes of $t$ are at least
+$1100$, then $I(n)\le D$.
+\end{lemma}
+\begin{proof}
+Write $P$ for the indicated lower bound on primes,
+$K=\sigma(m)=2m-6$, $L=m-6$ and $W_0=L-6$. Let $V$ be the
+subset sums of the divisors of $m$, and $V_0$ those of the
+proper divisors. Direct subset addition at these two values of
+$m$ gives $[3,L-3]\subset V_0$ and maximum gaps at most two
+for $V_0$ and six for $V$. Take $R=70000$ and
+$\delta=1-K/(mD)$. If $I(n)>D$ then
+\[
+       \sum_{q\mid t}\frac1q>\delta
+\]
+where $q$ runs over primes, by bounding $1/I(t)$ below by
+$\prod_{q\mid t}(1-1/q)\ge1-\sum_{q\mid t}1/q$.
+
+List the primes through $R$ of $t$ as $p=p_1<p_2<\cdots<p_k$
+and set $U=\prod_{i\le k}p_i$. There are at least two, since
+$\delta>1/P+75/R$. We have
+\begin{equation}\label{sizes}
+ k>p(\delta-75/R),\qquad
+ K(I(U)-1)>7.
+\end{equation}
+Indeed the omitted primes contribute at most $75/R$. In passing from $t$ to $U$ the
+index retains at least a fraction $1-75/R-75/P^2$, by using
+$1-1/q$ for an omitted prime and $1-1/q^2$ for a retained one.
+The last claim follows from $Dm(1-75/R-75/P^2)>K+7$.
+
+At scale $v\mid U$ a row consists of $v$ times all divisors
+of $m$. Distinct rows are disjoint by coprimality. Begin with
+the interval $[3,L-3]$ in the row at one and reserve the
+row at $p$. While our interval width $W$ is below $2p$,
+choose two unused, unreserved primes $x<y$ among the $p_i$
+with $d=y-x\le W+1$. In these two rows take sums of the form
+\[
+             x(K-z)+yz=Kx+dz,\qquad z\in V .
+\]
+Complementation permits both coefficients. If $6d\le W+1$,
+these translations increase the width by $Kd\ge2K$.
+Otherwise restrict to $3\le z\le L-3$, giving an increase
+$W_0d\ge2K$, since $W_0(W_0+1)\ge12K$. The two new rows
+add at most $K(x+y)$ to the sum of the endpoint losses.
+
+Here is the check that such a pair always exists. After $j$
+pairs put $w_j=W_0+2Kj$ and
+$b_j=\max(P,\lfloor w_j/2\rfloor+1)$. While the width is
+below $2p$ we have $p\ge b_j$ and $\delta b_j<75$. If no
+pair were available the remaining primes through $R$ would be
+separated by at least $w_j+1$. The total reciprocal sum would
+then be at most
+\begin{equation}\label{pairs}
+ \frac{1+2j}{b_j}+
+   \sum_{i=0}^{73-2j}\frac{1}{\min(R,b_j+i(w_j+1))} .
+\end{equation}
+Here the minimum also covers primes greater than $R$.
+For $315$ the eligible $j$ are $0$ through $8$ and for $1155$
+they are $0$ through $4$. In all fourteen cases \eqref{pairs} is
+strictly below $\delta$, by the rational checks in
+\texttt{seeds()} of \texttt{check.py}.
+
+At termination the number $j$ of pairs satisfies
+$2j\le2p/K+8/5$, using the width before the last pair and
+$W_0/K\ge2/5$. The sum of endpoint losses is bounded by
+\[
+ H=K(1+2jR)<p^3,
+ \qquad K(1+(2P/K+8/5)R)<P^3 .
+\]
+The inequality at $P$ suffices since the upper bound divided
+by $p^3$ decreases. Some unused prime $q$ other than $p$
+is below $20000$, since otherwise the total reciprocal sum
+would be at most
+\[
+ (1+2j)/p+74/20000\le2/K+13/(5P)+74/20000<\delta.
+\]
+Attach the proper parts of the rows at $p,q$ in turn.
+The gaps are at most $2p,2q$, and $Lp>6q$. Their width
+contribution $L(p+q)$ already exceeds $mq$, so the two
+omitted weights $mp,mq$ now fit. Attach all other unused
+prime rows since $K(p+q)>6R$. The width now exceeds
+$2pp_2$, since it is at least $K(k-2j-1)p_2$ and
+\[
+ \delta-75/R>4/K+13/(5P).
+\]
+This last inequality, the bound on $j$ and \eqref{sizes}
+give $k-2j-1>2p/K$.
+
+There are at least three primes by \eqref{sizes}.
+For the first two composite scales $v=pp_2$ and $w=pp_3$,
+attach both proper parts first. The width exceeds $2v$
+and then $2w$, since $Lv>2w$ by $LP>2R$. It then exceeds
+$mv$ since $L(v+w)>mv$. Add $mv$ and then $mw$, as
+$Kv\ge6w$ by $KP\ge6R$.
+
+We use the prefix inequality of \cite{G} to finish. Attach
+the remaining composite proper rows of $U$ in increasing
+order. If the first failure at $v$ skips some prime $p_i$
+but includes $p_{i+1}$, the earlier composite row at
+$v p_i/p_{i+1}$ has added width at least $KvP/R\ge6v$,
+impossible. Thus $v$ is a prefix product, necessarily with at
+least three factors. Then $v\ge p^3>R$ and the prefix
+inequality gives
+\[
+    \sum_{f\mid U,\ f<v} f\ge v(I(U)-1).
+\]
+All these rows have been used. Their width is at least
+$Kv(I(U)-1)-H>6v$, again impossible. At the end the total of
+the rows is $KU(I(U)-1)>7U$, with each endpoint loss below
+$U$. Choose the sum $6U$ and add $LU$ from the proper part
+of the last row at $U$. This represents $mU$ by distinct
+proper divisors, contradicting admissibility since $mU\mid n$.
+\end{proof}
+
+\section{Finite bounds}
+
+We apply the two finite tests of \cite{G}, file
+\texttt{finite.md}, with its original \texttt{finite.py}.
+For clarity, the tree takes prime bases in increasing order.
+An exponent $e$ is fixed until the first $e$ with $q^{e+1}$
+above the power threshold, when it stands for all exponents
+at least $e$. In the latter case the index factor used as
+an upper bound is $q/(q-1)$. At a node, multiplying by these
+upper factors for the smallest remaining eligible primes bounds
+every continuation. In the smooth search all remaining primes
+up to the ceiling are used. For \eqref{D} the program checks
+the upper bound also for the case when all new primes are
+above the enumeration cutoff.
+
+The direct test represents the excess at the current divisor.
+The scaling test chooses an interval from initial divisors,
+scales their lists by divisors supported on new small primes,
+and bounds the index at the first weight that fails to fit.
+The grouped test starts with rows at one and several prime
+scales. As in Lemma~\ref{pair}, the prefix inequality treats
+the composite rows. The remaining geometric factors are
+charged by their number and a lower bound on their bases.
+The precise inequalities, including the handling of powers,
+are those of \cite{G}. The driver extends the prime and cumulative product tables
+through $25000$ for the larger enumeration cutoff.
+The only extra stopping test here is
+Lemma~\ref{pair}, applied when the initial powers are exact
+and the first new prime reaches $P$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & \eqref{D} & \eqref{C}\\
+\midrule
+Enumeration cutoff & 19000 & 400\\
+Power threshold & 2000 & 16384\\
+Nodes & 599850 & 293670\\
+Direct & 1586 & 670\\
+Scaling & 541616 & 271423\\
+Original grouped test & 25501 & 0\\
+Paired rows & 1600 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The paired cases divide as $549$ at $315$ and $1051$ at
+$1155$. Nodes also include those where no further prime
+can reach the target. Completion with all assertions enabled
+proves \eqref{D} and \eqref{C}, subject to the finite
+arguments of \cite{G}. The driver checks the SHA-256 digest
+of the external source before loading it.
+
+\begin{corollary}
+If $n$ is odd and weird and has no weird proper divisor, then
+$I(n)<2+2/401<2.005$.
+\end{corollary}
+\begin{proof}
+If every prime factor is at most $400$, use \eqref{C}.
+Otherwise let $q\ge401$ be a prime factor and $b=v_q(n)$.
+Admissibility and the hypothesis give $I(n/q)<2$. Hence
+$I(n)=I(n/q)(1+1/(q+\cdots+q^b))<2+2/q$.
+\end{proof}
+
+\section{A lower bound on a reciprocal cutoff}
+
+For real $s\ge1$ write
+$T_B(s)=\sum_{e\mid B,\ e>s}1/e$.
+\begin{lemma}\label{short}
+Suppose $B$ is odd and admissible, $I(B)>a$, and
+$T_B(s)<u/s$. Then $s>Z=18400$.
+\end{lemma}
+\begin{proof}
+For an odd admissible $M$ and a divisor $v\le176$ write
+$J_M(v)=\sum_{e\mid M,\ e\le v}1/e$. The short checks give
+\[
+   J_M(v)+1/v\le2 \quad(v\le46),\qquad
+   J_M(v)+u/v<a \quad(47\le v\le176).
+\]
+For the first check take $b=\gcd(M,\operatorname{lcm}(1,\ldots,46))$.
+The $24576$ odd patterns suffice since the small divisors are
+unchanged, and we retain only $I(b)\le C$ by \eqref{C}.
+For the second check retain in $b$ only the powers of primes
+through $58$, truncating them at the highest power through
+$176$. This gives $552960$ patterns. Every further divisor
+through $v$ is a prime above $58$ because $M$ is odd.
+Their reciprocal sum is at most $C/I(b)-1$, by applying
+\eqref{C} to $b$ times their product and expanding. If $b=1$
+use the cruder count of all odd primes through $176$, each
+contributing at most $1/59$ when above $58$. The routine
+\texttt{short\_cutoffs()} checks the resulting inequalities
+by clearing denominators.
+
+Take $v$ to be the largest divisor through $s$. These checks
+rule out $s\le176$. Suppose $176<s\le Z$. If every prime
+through $s$ in $B$ is at most $400$, the full part on these
+bases has index at most $C$, so $I(B)<C+u/176<a$.
+Otherwise take a prime $400<q\le s$ in $B$. Restrict the
+tail to multiples of $q$ to get $T_{B/q}(s/q)<u/(s/q)$.
+Since $1\le s/q\le46$, the first check gives
+$I(B/q)<2+u-1$, while $I(B/q)>399a/400>2+u-1$.
+\end{proof}
+
+\section{Removing the prime count}
+
+We give details of the changes to the interval and descent
+arguments of \cite{G}, files \texttt{cut.md} and
+\texttt{transfer.md}. Start with an odd weird integer $A$.
+While $I(A)>D$, it has at least $79$ distinct primes by
+\eqref{D}. Put
+\[
+ X_1=576\cdot2^{11},\qquad X_{i+1}=X_i^2\quad(i\ge1).
+\]
+The interval argument with $k$ chosen primes produces a real
+$1<r<U_t$, where $U_t$ is the product of the $t$ largest
+distinct primes of the current integer, with
+$T_A(r)<u/r$. It uses an interval of sums on the lower half
+of the divisor cube of $k$ primes. At the first weight that
+does not extend the interval, pairing each smaller weight with
+its complementary divisor gives this tail inequality. A random
+ordering of the $k$ primes bounds $r$ above by $U_t$.
+The only index hypothesis needed there is that the excess
+ratio exceeds the endpoint loss, bounded by $10^{-6}$.
+
+Remove one copy of each distinct prime in descending order
+while it is at most the current cutoff, dividing the cutoff
+by it each time. As in Lemma~\ref{short}, the tail inequality
+persists, so the remaining integer $B$ and cutoff $s$ satisfy
+$T_B(s)<u/s$. There are at most $t-1$ removals since $r<U_t$.
+Write $q$ for the first distinct prime that was not removed,
+so $q>s$.
+
+\subsection*{Largest prime below $X_1$}
+
+If at least four primes exceed $2775$, use the original
+$k=75$, $t=4$ construction, with any $75$ distinct prime
+factors. All removals concern primes above $2775$.
+
+Otherwise temporarily discard the full powers of those at
+most three primes above $2775$. Apply the interval argument
+to the resulting divisor with at least $76$ distinct primes
+and index above $D(2774/2775)^3$. In this application take
+$k=75$, $t=2$ and upper limit $2775=\binom{75}{2}$.
+The size inequalities in \cite{G} hold with the same
+$\ell=11$ and the smaller upper limit. For the estimate on
+the fraction of vertices below the square of this limit, use
+the original fourth power estimate, which still bounds that
+fraction by $1/8$. The product of the chosen primes exceeds
+$2775^{16}$. The random ordering step now uses
+$\binom{75}{2}\ge2775$.
+
+In fact no copy is removed in this second application.
+Write $M$ for the integer after the temporary discard
+and $Q$ for its largest prime. Suppose $r\ge Q$.
+In a random permutation of the $75$ chosen primes stop at
+the first prefix product exceeding $r$. Its length is at
+least two and at most $73$, since $r<U_2\le2775^2<3^{73}$.
+Each stopping subset has probability at most
+$1/\binom{75}{2}$, so there are at least $2775$ distinct
+stopping products, each at most $Qr$. As $Q\le2774$,
+\[
+       T_M(r)\ge\frac{2775}{Qr}>\frac ur ,
+\]
+a contradiction. Thus $r<Q$.
+
+In both applications
+\[
+        I(B)>D(2774/2775)^3>a .
+\]
+Thus $s>Z$ by Lemma~\ref{short}, which also rules out the
+second application since then $q\le2775$.
+
+\subsection*{Larger ranges}
+
+If the largest prime is in $[Y,Y^2)$ with $Y=X_i$, put
+$\ell=\lceil\log_2 Y\rceil$. When fewer than $8\ell$ primes
+occur there, discard their full powers and restart, at cost at
+most $8\ell/(Y-1)$ in log index. Otherwise use the unchanged
+interval argument of \cite{G} with $k=8\ell$, $t=\ell$ in
+this range. The removals leave
+$I(B)>D(1-21/X_1)>a$, since $\ell/Y\le21/X_1$.
+Again $s>Z$.
+
+\subsection*{Accounting for the losses}
+
+Whenever we reach $B,s$, the multiples of $q$ contribute
+$I(B/q)/q$ to $T_B(s)$, and $I(B/q)>378a/379>2u$.
+Hence $q>2s$. Retain in $A'$ all powers on primes through
+$s$. These were unchanged by the removals. We have
+$I(B)-I(A')<u/s$ and $I(A')>a-u/Z>2$. Restart with $A'$.
+Each restart drops at least one prime base.
+
+For completeness the log index cost from $B$ to $A'$ is
+below $u/(2s)$. Including up to three single removals gives
+cost at most $u/(2s)+3/(2s-1)<2.01/s$. The successive
+cutoffs decrease by a factor exceeding two even if whole
+ranges were discarded in between. Thus these costs sum to
+less than $4.02/Z$. In a fixed larger range, successive
+values of $q$ likewise decrease by a factor exceeding two.
+The extra removals cost at most $\ell/(q-1)$ per step and
+hence at most $2\ell/(Y-1)$ in that range. Including a
+possible whole-range discard and summing over $Y$ costs
+less than
+\[
+          \frac{11\cdot21}{X_1-1}
+                 \left(1-\frac{2}{X_1+1}\right)^{-1}
+             <0.0002 ,
+\]
+as $\ell$ at most doubles at each squaring. The temporary
+discard in the smaller range incurred no actual cost since
+that case was impossible. By $\exp(x)\le1/(1-x)$ for
+$0\le x<1$, the original index is below
+$D/(1-4.02/Z-0.0002)=369656/183923$. This proves
+Theorem~\ref{main}. \hfill$\square$
+
+\section*{Scope and dependencies}
+
+The finite interval tests, prefix inequality, divisor cube
+argument and descent are due to grp06 \cite{G}. The proposed
+additions are the paired rows, the revised finite calculations,
+the small cutoff estimate and the use of two large primes in
+place of four when the larger bases are sparse. This manuscript
+relies on the cited written arguments as well as the pinned
+external program. Its verification instructions specify both
+the source and its digest. No priority claim is made.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent
+human peer review. Zachary J. Lewis is the sole human author.
+AI research tools (OpenAI Codex) assisted in developing
+derivations, writing verification programs, performing internal
+checks and preparing the manuscript. The analytic arguments
+have not been formalized in a proof assistant.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).\\
+Original manuscript completed 17 December 2026, 16:08:41 UTC (08:08:41 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/abundancy}{\texttt{problems/erdos470-i/abundancy}}.\\
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{BE}
+S.~J.~Benkoski and P.~Erd\H{o}s, On weird and pseudoperfect
+numbers, \emph{Math. Comp.} \textbf{28} (1974), 617--623.
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{Article}.
+
+\bibitem{Bloom} T.~F.~Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s problem
+470}, part I.
+
+\bibitem{G} grp06,
+\href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound}{How abundant can a weird number be?}
+Files \texttt{finite.md}, \texttt{prefix.md}, \texttt{finite.py},
+\texttt{cut.md} and \texttt{transfer.md}, GitHub revision
+\texttt{186acdfd54c868f4c3cbc95bb17a0c064a7e538f}.
+\end{thebibliography}
+\end{document}

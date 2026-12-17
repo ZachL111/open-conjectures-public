@@ -1,0 +1,441 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Six summands and generalized Sidon sets},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Six summands and generalized Sidon sets}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Six summands and generalized Sidon sets\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+\begin{abstract}
+For the integer version of Erd\H{o}s Problem~866, we express the
+six-summand threshold up to bounded error in terms of the maximum
+size of a $B_2[2]$ set in an interval of half the length parameter.
+Requiring even elements from both classes modulo four changes the
+parameter from one half to one sixth. This costs a positive multiple
+of the square root of the parameter. At seven summands we give the
+corresponding one-sixth formula with an additive square-root error
+in terms of sets avoiding five pairwise averages. The main step
+localizes almost all even elements to an end interval when a single
+element of the other class occurs.
+\end{abstract}
+
+\section{Results}
+
+Write $[D]=\{1,\ldots,D\}$. Call $A\subseteq[2N]$ \emph{avoiding}
+at $k$ if there are no distinct integers $x_1,\ldots,x_k$ with
+$x_i+x_j\in A$ for every $i<j$. The $x_i$ can be negative or zero
+and need not belong to $A$. Define
+\[
+ g_k(N)=1+\max_A(|A|-N),\qquad
+ M_k(N)=\max_{A\ \mathrm{mixed}}(|A|-N),
+\]
+where both maxima are over avoiding sets and \emph{mixed} means
+that $A$ contains elements congruent to both $0$ and $2$ modulo four.
+We use these functions for sufficiently large $N$.
+Let $F_s(D)$ be the maximum size of a subset $B$ of $[D]$ for which there are no distinct integers
+$x_1,\ldots,x_s$ satisfying $(x_i+x_j)/2\in B$ for all $i<j$.
+In particular $F_4$ is exactly the $B_2[2]$ extremum, counting
+unordered representations of each sum and allowing equal addends.
+
+\begin{theorem}\label{main}
+For integer summands,
+\begin{align*}
+ g_6(N)&=F_4(\lceil N/2\rceil)+O(1),\\
+ M_6(N)&=F_4(\lfloor N/6\rfloor)+O(1),\\
+ M_7(N)&=F_5(\lfloor N/6\rfloor)+O(\sqrt N).
+\end{align*}
+Every largest avoiding set at six has all its even elements in
+one residue class modulo four and omits only $O(1)$ odd elements.
+The same bound on omitted odds holds for a largest mixed set at six.
+\end{theorem}
+
+The first two estimates imply a gap of order $\sqrt N$. Indeed,
+the classical bounds \cite{cill} give
+\begin{equation}\label{known}
+ (3/2-o(1))\sqrt D\le F_4(D)\le 1+\sqrt{6D}.
+\end{equation}
+Hence the unrestricted maximum surplus is at least
+$(3/(2\sqrt2)-o(1))\sqrt N$, whereas the mixed maximum is at
+most $\sqrt N+O(1)$. The third estimate has error of lower order
+than its main term. Indeed $g_7(2D)\gg D^{2/3}$ by \cite{koch,mnn},
+and $g_7(2D)=F_5(D)+O(1)$ by \cite{rigid}. None of the estimates determines the sharp
+leading constant for $F_4$ or the order of $F_5$.
+
+Choi, Erd\H{o}s and Szemer\'edi \cite[Theorem~4]{ces}
+proved the square-root order at six using equal-sum pairs, a
+two-summand extension and a Sidon construction. We follow van Doorn's
+integer convention \cite{vd} for Problem~866 \cite{ep}.
+Koch \cite{koch} studied the half-sum reduction. Davis \cite{davis,rigid}
+gave a proof of the unrestricted seven-summand transfer with bounded error
+and excluded mixed sets close to the maximum. Our argument uses
+Davis's interior extension, cube incidence estimate and opposite-parity
+triple. We give the details needed here. The additional step is
+to test triples throughout the interval, including immediately above
+a sharp cutoff at one third of an exceptional value. This gives a
+separate extremum for mixed sets.
+
+\section{Constructions and four averages}
+
+Four distinct integers with all pairwise averages in $B$ give three
+distinct unordered pairs of elements of $B$ of the same sum, by the
+three partitions into two pairs. A coincidence between two partitions
+would identify two of the integers. Conversely, let
+$\{e_i,P-e_i\}$, $1\le i\le3$, be three such pairs, with a double
+allowed. Set
+\[
+ b_1=e_1+e_2+e_3-P,\qquad b_{i+1}=2e_i-b_1\quad (1\le i\le3).
+\]
+Their averages recover the three pairs. The pairs are disjoint as
+sets of entries, so the four integers are distinct. This proves
+the assertion about $F_4$. If all entries have parity $a$ and
+lie in $[p,q]$, the $b_i$ have parity $a$ and lie in
+$[2p-q,2q-p]$, since each is a sum of two entries minus a third.
+
+Fix $k=6$ or $7$, write $s=k-2$, and put
+$G=\{2b-a:b\in B\}$ for $a\in\{0,1\}$, where $B$ avoids the
+$s$ averages. Then $G$ also avoids them. Indeed, if all pairwise
+averages of $s$ integers lie in $G$, all their pairwise sums
+are $2a$ modulo four. Subtracting sums shows that the integers
+are congruent modulo four, with parity $a$. Adding $a$ to each and
+dividing by two gives the forbidden witness in $B$.
+
+For $a=1$ and $B\subseteq[\lceil N/2\rceil]$, take every odd
+number in $[2N]$ and the evens $2e$, $e\in G$. Three summands
+of parity $1-a$ would include two agreeing modulo four and hence
+would give a pair average of parity $1-a$. At least $s$ summands
+must therefore have parity $a$, which is impossible. This gives
+$g_k(N)\ge 1+F_s(\lceil N/2\rceil)$.
+
+For a mixed example take $a$ of parity opposite to $N$ and
+$B$ extremal in $[\lfloor N/6\rfloor-1]$. Use every odd number
+and the evens with half-values in $G\cup\{N\}$. Write $D=\max G<N/3$.
+In any same-parity group of at least four summands, no average
+can be $N$. Otherwise its two largest members sum to $2N$, so
+the largest exceeds $N$. Its sums with the two smallest are at
+most $2D$, forcing both smallest members to be negative.
+Their sum would be outside $[2N]$.
+
+Thus a group of size at least four must have parity $a$ and
+size at most $s-1$. Any witness must split into $k-3$ members of
+parity $a$ and three of the other parity. For $k=6$ this is a
+three-three split. A triple with distinct pair averages $u,v,w$
+has members
+\begin{equation}\label{triple}
+ u+v-w,\quad w+u-v,\quad w+v-u.
+\end{equation}
+Its parity is that of $u+v+w$. Consequently the opposite triple
+must use $w=N$ and $u,v\in G$, and the parity-$a$ group has
+all averages in $G$. Some member of the latter group is at most $D$,
+so its sum with $u+v-N$ is negative. We have proved
+\begin{equation}\label{lower}
+ M_k(N)\ge 1+F_s(\lfloor N/6\rfloor-1)\ge F_s(\lfloor N/6\rfloor).
+\end{equation}
+
+\section{Interior and incidence estimates}
+
+Put $S=N+1$, $E=\{e:2e\in A\}$, $r=|E|$, and let $H$ be the
+missing odd numbers in $[2N]$, with $m=|H|$. Then $|A|-N=r-m$.
+Put $L=20(m+1)$ and $E^\circ=E\cap[L,S-L]$.
+
+\begin{lemma}\label{inter}
+$E^\circ$ avoids $s$ averages and
+$|E\setminus E^\circ|\ll (m+1)^{1-2^{2-k}}$.
+\end{lemma}
+\begin{proof}
+If $x_1<\cdots<x_s$ give such averages in $E^\circ$, let
+$c=(x_2+x_{s-1})/2\in E^\circ$. We have
+$2L\le x_i+c\le 2(S-L)$ for every $i$. Adjoin $c-t,c+t$ for
+$1\le t\le L$, choosing the parity opposite to the old summands.
+There are $10(m+1)$ choices, and the $2s$ cross sums lie in $[2,2N]$.
+At most $2sm$ choices hit a missing odd. The new pair sums to
+$2c$, giving the contradiction.
+
+A $j$-cube consists of the numbers $c+\sum_{i\in I}d_i$ for
+$I\subseteq[j]$, with distinct positive integer directions $d_i$.
+Subset sums may coincide. There is no $(k-1)$-cube in $E$, since
+$c,c+2d_1,\ldots,c+2d_{k-1}$ would suffice.
+In an interval of $R$ integers a set missing $j$-cubes whose
+directions avoid a fixed finite set $P$ has size
+$O_{j,|P|}(R^{1-2^{1-j}})$. For $j=1$ it has at most $|P|+1$
+members. Otherwise, for each allowed positive difference $d$, the
+lower endpoints of the pairs avoid $(j-1)$-cubes with directions
+outside $P\cup\{d\}$. Apply induction and sum over $d<R$,
+adding at most $|P|$ times the size of the set for excluded
+differences. Comparing with the total number of pairs proves the
+estimate. Apply it to the two discarded intervals.
+\end{proof}
+
+For clarity we record the incidence bound from \cite{davis}.
+For finite integer sets $U,X,Y$, let $I(U;X,Y)$ count ordered
+pairs in $X\times Y$ with sum in $U$. If $U$ omits $j$-cubes
+whose directions avoid $P$, then
+\begin{equation}\label{inc}
+ I(U;X,Y)\ll_{j,|P|}\sqrt{|U||X|}\,|Y|^{1-2^{-j}}.
+\end{equation}
+For $j=1$ use $|U|\le |P|+1$ and
+$I\le |U|\min(|X|,|Y|)$. In general write $V_h=V\cap(V-h)$.
+Cauchy--Schwarz over $Y$ gives
+\[
+ I^2\le |Y|\sum_h I(U_h;X_h,Y).
+\]
+The terms $h=0$ or $|h|\in P$ are each at most $I$. For the other
+terms apply induction with $P\cup\{|h|\}$, then use
+$\sum_h\sqrt{|U_h||X_h|}\le |U||X|$.
+This proves \eqref{inc} unless $I\ll |Y|$, in which case combine
+that bound with $I\le |U||X|$.
+
+Define $\alpha=(1+2^{2-k})^{-1}<1$ and $B_m=(m+1)^\alpha$.
+For any $U\subseteq E$ of size $h$, the number of ordered
+pairs $u,v\in U$ for which one of \eqref{triple}, with fixed $w$,
+lies in a prescribed set of size at most $4m$ is
+\begin{equation}\label{bad}
+ O\big(\sqrt m\,h^{3/2-2^{1-k}}\big).
+\end{equation}
+For example $u+v-w\in Z$ gives $u\in (Z+w)+(-U)$ with the
+representing pair determined by $(u,v)$, so use \eqref{inc}
+with $j=k-1$. The two differences work the same way. In
+particular if every distinct pair fails this test, then
+$h\ll B_m$. If $w$ also ranges over $U$ and every ordered
+triple of distinct entries fails, summing \eqref{bad} over $w$
+gives the same conclusion. The bounds apply equally to reflected
+sets $S-E$.
+
+\section{An exceptional half-value forces an end interval}
+
+Write $R_6=1$ and $R_7=\sqrt N$. We can assume $m\le r$,
+and that $r\ge \tfrac12\sqrt N$ at six or $r\ge C_0\sqrt N$
+at seven, where $C_0$ is a sufficiently large absolute constant.
+The other cases will be immediate in the conclusion.
+Let $U$ be the larger parity class of $E^\circ$, with parity $a$.
+By Lemma~\ref{inter}, $|U|\ge (1/2-o(1))r$.
+
+We use a group of $k-3$ distinct summands of parity $a$ whose
+pairwise averages belong to $U$. Such a group can always be
+found from more than $C\sqrt D$ members of $U$ in an interval
+$[p,q]$ of $D$ integers. At six just use \eqref{triple}.
+At seven use the four-average construction of Section~2, since
+otherwise there would be at most two representations of each sum.
+In both cases the summands lie in $[2p-q,2q-p]$.
+In particular more than $C R_k$ members in any interval suffice
+for this step, by taking $C$ large enough.
+
+\subsection*{Bounding the smaller class}
+
+At six, put $\delta=10^{-5}$. By \eqref{known}, either end
+interval of length $\delta S$ contains at most
+$1+\sqrt{6\lceil\delta S\rceil}$ members of $E^\circ$.
+There are therefore $\gg r$ members of $U$ in
+$[\delta S,(1-\delta)S]$. Partition this interval into boundedly
+many intervals of width at most $\delta S/4$. One gives a group
+as above with its members in $[\delta S/2,(1-\delta/2)S]$.
+Fix that group. Partition $[1,N]$ into boundedly many intervals
+of width at most $\delta S/8$. Any three members of the smaller
+class in one interval give by \eqref{triple} three distinct summands
+of parity $1-a$. All cross sums with the fixed group lie in $[2,2N]$.
+At least one must belong to $H$. Thus the triple meets a forbidden
+set of size at most $(k-3)m$ obtained by subtracting each member
+of the group from $H$ and taking the union. By \eqref{bad}
+each interval contributes $O(B_m)$ members of the smaller class.
+
+At seven use the interval partition from \cite{davis}. On the left
+half, partition into integer dyadic blocks $[2^i,2^{i+1}-1]$
+truncated to that half and split each into two pieces of width
+at most $2^{i-1}$, retaining singletons as needed. Reflect the
+same construction for the right half. Each piece $[p,q]$ has
+$[2p-q,2q-p]\subseteq [1,N]$. The sum of the square roots of the
+piece sizes is $O(\sqrt N)$ by a geometric series. Hence if
+$C_0$ is sufficiently large one piece yields a fixed group of
+four summands in $[1,N]$. Use the same partition for the smaller
+class. The preceding triple argument applies on each piece,
+giving $O(B_m\log(2N))$ in total. As $\alpha<1$, this is
+$\le m/4+O(\sqrt N)$: if $m>\sqrt N$ the estimate is $o(m)$,
+and otherwise it is $O(\sqrt N)$.
+In both cases, adding the discarded ends using Lemma~\ref{inter}
+gives
+\begin{equation}\label{count}
+ r-m\le |U|-3m/4+O(B_m+R_k).
+\end{equation}
+
+\subsection*{The cutoff at one third}
+
+Assume $A$ is mixed and take any $w\in E$ of parity opposite to
+$U$. We may suppose $w\ge S/2$. Otherwise reflect half-values
+by $e\mapsto S-e$ and summands by $b\mapsto S-b$. In this part
+we require all cross sums in $[2,2N]$, invariant under
+$z\mapsto 2S-z$. Use the reflected holes from $H\cap [2,2N]$
+in that orientation. The number of holes is still at most $m$.
+
+Take a fixed group from $U$ as above and two distinct $u,v\in U$.
+The triple \eqref{triple} using $u,v,w$ has parity opposite to
+the group and all three internal sums are permitted.
+Whenever all cross sums lie strictly between $0$ and $2S$ and
+stay at least two from either boundary, one of the triple's members
+must lie in the associated forbidden set of at most $4m$ values.
+Consequently any subset from which all distinct $u,v$ work
+geometrically has size $O(B_m)$, by \eqref{bad}.
+We claim that, up to $O(B_m+R_k)$ exceptions, $U$ lies wholly in
+one of
+\begin{equation}\label{cut}
+ [1,w/3]\qquad\text{or}\qquad [2S/3,N].
+\end{equation}
+
+First put $\eta=10^{-3}$. For $w/3<e\le w/3+\eta S$,
+split the elements of $U$ there into a lower and an upper half
+in their order, with sizes differing by at most one. If the
+lower half has at most $C R_k$ members we are done on this
+interval. Otherwise use it for the fixed group, and call its
+maximum $b$. Every group member is at least
+$2(\lfloor w/3\rfloor+1)-b$. For $u,v$ in the upper half,
+\[
+ 2(\lfloor w/3\rfloor+1)-b+u+v-w
+ \ \ge\ 2(\lfloor w/3\rfloor+1)+b+2-w\ \ge\ 3 .
+\]
+This is the potentially small cross sum with $u+v-w$.
+Its upper bound is $4\eta S$. The other two cross sums differ
+from $4w/3$ by at most $3\eta S$, so also lie in range.
+The upper half thus has $O(B_m)$ members.
+
+Next partition $(w/3+\eta S,2S/3]$ into boundedly many intervals
+of width at most $\eta S/10$. If one contains more than $C R_k$
+members, use it both for the fixed group and for $u,v$. At left
+endpoint $q$, the cross sums differ from $3q-w$ or $q+w$ by
+at most $4\eta S/10$. Here
+\[
+ 3\eta S\le 3q-w\le 3S/2,\qquad
+ S/2\le q+w\le 5S/3.
+\]
+This leaves $O(B_m+R_k)$ members in the whole middle region.
+
+Finally, if the first interval in \eqref{cut} contains more
+than a sufficiently large constant times $R_k$ members, a piece
+of width at most $\eta S$ there gives a fixed group with members
+in $[-\eta S,w/3+\eta S]$. Partition the second interval into
+pieces of width at most $\eta S$ and take $u,v$ from the same
+piece. Then $4S/3-w\le u+v-w\le 2S-w$ and
+$w-\eta S\le w\pm(u-v)\le w+\eta S$. With $S/2\le w\le S$,
+adding any group member puts the sums inside $[2,2N]$ for
+large $N$. This bounds the second interval by $O(B_m)$.
+If the first interval was small, simply discard it.
+This proves the claim.
+
+\section{Compression and conclusion}
+
+For either interval in \eqref{cut}, let $U'$ be the part retained.
+It has a single parity, lies in an interval of length at most $S/3$
+and avoids $s$ averages, including in reflected coordinates.
+When it is nonempty, subtract its first entry, divide by two and add one.
+The resulting set still avoids $s$ averages, since any witness
+would transfer back by the inverse integer affine map.
+Thus
+\[
+ |U|\le F_s(\lfloor N/6\rfloor)+O(B_m+R_k),
+\]
+using $F_s(D+1)\le F_s(D)+1$ for rounding.
+Together with \eqref{count} and $B_m=o(m)$ as $m\to\infty$
+this gives the mixed upper estimates. If the size assumptions
+at the start of Section~4 fail, the surplus is nonpositive,
+below $\sqrt N/2$ at six, or $O(\sqrt N)$ at seven.
+Use \eqref{known} for the six-summand case, as
+$3/(2\sqrt6)>1/2$. This proves both mixed formulas by
+\eqref{lower}. For a largest mixed set at six, the lower bound
+and the term $-3m/4+O(B_m+1)$ force $m=O(1)$.
+
+For unrestricted sets at six the lower construction and
+\eqref{known} now exclude mixed maximizers for large $N$.
+The entire $E^\circ$ then has one parity. Compressing it as above
+gives $|E^\circ|\le F_4(\lceil N/2\rceil)$, so
+\[
+ r-m\le F_4(\lceil N/2\rceil)-m+O((m+1)^{15/16}).
+\]
+The lower construction again forces $m=O(1)$ at a maximum
+and gives the claimed threshold. This completes the proof.
+
+\newpage
+\section*{AI assistance and verification}
+This unrefereed preprint has not undergone independent human peer
+review. Zachary J. Lewis is the sole human author. OpenAI Codex
+assisted with proof development, literature searches, internal checks
+and manuscript preparation. The proof is analytic and has not been
+formalized in a proof assistant. The accompanying finite checks
+illustrate the construction and do not certify the asymptotic proof.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).
+Original manuscript completed 17 December 2026, 16:10:49 UTC (08:10:49 PST).
+Source and checks are in
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos866}
+{the repository directory for Problem~866}.
+Independent review and priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep}
+T.~F. Bloom, \href{https://www.erdosproblems.com/866}{Erd\H{o}s
+Problem \#866}, and
+\href{https://www.erdosproblems.com/forum/thread/866}{discussion}.
+\bibitem{ces}
+S.~L. G. Choi, P.~Erd\H{o}s and E.~Szemer\'edi,
+\href{https://doi.org/10.4064/aa-27-1-37-50}{Some additive and
+multiplicative problems in number theory},
+\emph{Acta Arith.} \textbf{27} (1975), 37--50.
+\bibitem{vd}
+W.~van Doorn, \href{https://arxiv.org/abs/2605.00040}{The cardinality
+of a set containing the pairwise sums of a fixed number of integers},
+arXiv:2605.00040, 2026.
+\bibitem{koch}
+B.~L. Koch,
+\href{https://doi.org/10.5281/zenodo.24543678}{The eventual five-summand
+threshold and growth bounds in Erd\H{o}s Problem 866}, 2026.
+\bibitem{davis}
+C.~Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-866-pairwise-sums/}
+{Seven summands reduce to five in Erd\H{o}s \#866},
+with \href{https://itsdavis.com/solved-conjectures/results/erdos-866-pairwise-sums/sources/}
+{source comparison}, 2026.
+\bibitem{rigid}
+C.~Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-866-pairwise-sums/rigidity/}
+{Rigidity of the even residue class at seven}, 2026.
+\bibitem{mnn}
+mnn31, \href{https://github.com/mnn31/erdos-lean/blob/6d565b2b8a2f2865492364e81f370280ffe6c1f3/ErdosLean/Erdos866.lean}
+{Finite-field construction for Erd\H{o}s Problem~866},
+Theorem~C, Lean source, 2026.
+\bibitem{cill}
+J.~Cilleruelo, \href{https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/sb2.pdf}
+{An upper bound for $B_2[2]$ sequences}, Theorem~1 and the lower
+bound credited there to Cilleruelo, Ruzsa and Trujillo.
+\end{thebibliography}
+\end{document}

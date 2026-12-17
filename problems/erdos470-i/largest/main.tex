@@ -1,0 +1,369 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The three largest prime factors of an odd weird number},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The three largest prime factors\\[3pt]of an odd weird number\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted exclusion for odd weird numbers
+with all but zero, one or two prime divisors below a fixed threshold.
+If $P_1>P_2>P_3$ are the three largest distinct prime factors,
+the bounds are $P_1\ge 89$, $P_2\ge 61$ and $P_3\ge 31$.
+The latter two bounds allow arbitrarily large prime factors
+above the threshold. All three allow arbitrary prime exponents.
+The key pruning test accounts for two possibilities. Either a small
+excess survives an interval of divisor sums, or an earlier prefix
+has small positive deficiency. One common divisor constrains
+both alternatives. The existence question remains open.
+\end{abstract}
+
+\section{An exclusion with free largest primes}
+
+Write $\sigma(n)$ for the sum of the positive divisors of $n$, and put
+\[
+ I(n)=\sigma(n)/n,\quad L(n)=\sigma(n)-n,\quad
+ E(n)=\sigma(n)-2n,\quad D(n)=-E(n).
+\]
+Let $\mathcal P(n)$ be the subset sums of distinct proper positive
+divisors, including zero. An integer $n$ is weird if $E(n)>0$ and
+$n\notin\mathcal P(n)$. Equivalently, its positive excess $E(n)$ is
+absent from $\mathcal P(n)$, by complementation.
+
+\begin{theorem}\label{main}
+If $n$ is an odd weird number, at least one of its prime divisors
+exceeds $83$, at least two distinct prime divisors exceed $59$
+and at least three distinct prime divisors exceed $29$.
+\end{theorem}
+
+This concerns Erd\H{o}s Problem~470(i) \cite{bloom}. Nawaf
+\cite{nawaf} reports the exclusion of odd weird numbers with all
+prime factors at most $43$. Bounds on the number of distinct prime
+divisors, for example \cite{seven,regnier}, and bounds on the
+integer itself, for example \cite{fang,grp}, address different
+restrictions. We use no earlier numerical exclusions. We recall
+the interval transfer of \cite{six,seven} and give the search in full.
+
+If a divisor is the sum of some of its proper divisors, multiplication
+by the complementary factor gives a representation of $n$.
+Consequently every weird number has a weird divisor all of whose
+proper divisors are deficient, obtained by taking a least
+nondeficient divisor. Call such a weird number minimal.
+It suffices to exclude minimal odd weird numbers in three runs.
+With $C$ the cutoff and $j$ the \emph{exact} number of distinct
+prime divisors above it, the pairs are
+\[
+                (C,j)=(83,0),\quad (59,1),\quad (29,2).
+\]
+Indeed, a minimal divisor can only lose primes, and successively
+smaller cutoffs allow the preceding runs to handle any such loss.
+
+\begin{corollary}
+If $n$ is minimal, odd and weird, then $I(n)<2(1+1/89)$.
+If the largest prime divides $n$ at least twice, then
+$I(n)<2(1+1/(89\cdot 90))$.
+\end{corollary}
+\begin{proof}
+For $p=P_1$ and $a=v_p(n)$,
+$I(n)=I(n/p)(1+1/(p+\cdots+p^a))$, with $I(n/p)<2$.
+\end{proof}
+
+\section{Intervals preserved under multiplication}
+
+For $m>1$, let $G(m)$ be the largest difference between consecutive
+members of $\mathcal P(m)$. Fix a positive integer $B$ and put
+$T(m)=L(m)-2B+1$. Our interval condition is
+\[
+ [B,L(m)-B]\cap\mathbb Z\subseteq\mathcal P(m),\qquad T(m)\ge m/2.
+ \tag{1}
+\]
+For $m=p^a A$ with $p\nmid A$, $A>1$ and $a\ge0$, require
+\[
+ p^{a+1}G(A)\le T(m),\quad 2pL(A)\ge A,\quad
+ L(A)/A\ge\begin{cases}1/5&p=3,\\1/3&p\ne3.\end{cases}
+ \tag{2}
+\]
+
+\begin{lemma}\label{prop}
+Under (1) and (2), the interval condition holds at $mp$ and
+$G(mp)\le G(m)$. Once established for a prime, (2) persists as
+other admissible multiplications by odd primes are performed,
+and also upon increasing its own exponent.
+\end{lemma}
+\begin{proof}
+The new proper divisors are $m$ and $p^{a+1}$ times the proper
+divisors of $A$. Translating the old interval by the latter
+subset sums leaves no internal gap. The length in integers is
+now at least $m/2+p^{a+1}L(A)\ge m$. Thus the weight $m$ fits too.
+This proves the asserted interval. The ratio
+$T(m)/m=I(m)-1-(2B-1)/m$ is nondecreasing on multiples.
+The old attainable sums through $B$ remain, and reflection gives
+the other end, proving the gap assertion.
+
+Increasing $a$ multiplies the left side of the first inequality
+of (2) by $p$, while the right side grows by at least that factor.
+For another odd prime $u\ne p$, we have $uL(A)\ge A$ by (2).
+The sums $u\mathcal P(A)$ already span $[0,uL(A)]$ in the sense
+of endpoints and have gaps at most $uG(A)$. Every other proper
+divisor of $uA$ is at most $A$, so including these weights cannot
+increase that gap bound. Hence $G(uA)\le uG(A)$, as needed.
+The two ratio conditions persist by monotonicity of $I$.
+\end{proof}
+
+At a search node the product $m$ uses the current minimum powers
+on the chosen bases. An exponent is fixed or is allowed to increase.
+A certificate consists of (1), the tests (2) for every exponent
+allowed to increase, an upper bound $G\ge G(m)$ satisfying
+$CG\le T(m)$, and a list containing all positive integers below
+$B$ missing from $\mathcal P(m)$. By Lemma~\ref{prop}, all new
+primes through $C$ can be introduced to arbitrary powers.
+For a new prime the last two tests of (2) follow from (1).
+For a new prime $q>C$ it suffices to test $qG\le T$ at the time
+it is introduced.
+
+\section{A common divisor for two alternatives}
+
+Let $F$ be the product of $\sigma(p^a)$ over fixed powers and
+$f=\gcd(m,F)$. In a putative minimal solution $n$, first complete
+all the chosen powers and include any further primes through $C$.
+Then add the remaining larger primes in increasing order, each to
+its full power. The same procedure applies if some large primes
+have already been chosen.
+
+\begin{lemma}\label{alt}
+Given a certificate at the current or an earlier node which has
+been preserved up to this node, at least one of the following holds.
+\begin{enumerate}
+\item $E(n)$ is on the certificate list, is not represented by
+the known proper divisors, and is a multiple of $f$.
+\item Immediately before a remaining large prime, some completed
+prefix $b$ has
+\[
+             0<D(b)<4rG,\qquad f\mid D(b),
+\]
+where $r$ is the number of prime bases still missing there.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If every large prime passes the sufficient test, (1) holds at $n$.
+Since $L(n)-E(n)=n\ge B$, the positive excess must be below $B$.
+Every representation from the certificate still works, and
+$f\mid\gcd(n,\sigma(n))$. Otherwise, just before the first failed
+test, the next prime $q$ satisfies $qG>T(b)\ge b/2$.
+By minimality $D(b)>0$, and abundance gives
+\[
+ 2<I(b)(1-1/q)^{-r},\qquad qD(b)<2rb
+\]
+by Bernoulli's inequality. Thus $D(b)<4rG$. Since $m\mid b$ and
+the fixed powers occur exactly in $b$, we have $F\mid\sigma(b)$.
+\end{proof}
+
+For the second alternative it is enough to keep the branch if
+$f\le4jG$, with $j$ now denoting the number of unchosen large
+primes. If $j=1$ and small primes are exhausted, an upper bound
+$h/g$ on the index of the chosen powers also gives
+$D(b)\ge m(2g-h)/g$ when $2g\ge h$. This can exclude a small
+deficiency even when $f$ is small.
+
+For the first alternative discard an excess $e$ if $F$ is even
+and $e$ is odd, or if $4\mid F$ and $e\not\equiv2\pmod4$.
+For odd $e$, $n$ must be square by the parity of $\sigma(n)$.
+Delete from $F$ all prime factors of $e$, with all their powers,
+to get $u$. Then $-2e\equiv4n\pmod u$, so the Jacobi symbol
+$(-2e/u)$ cannot be negative. A second run omits this last filter.
+Every divisor of $m$ up to $e$ may be used for a representation
+while $m$ is deficient, since any solution would strictly extend it.
+
+\section{Exhaustive search}
+
+The program starts with the empty product and chooses odd primes
+in increasing order. It maintains $s=\sigma(m)$ and an upper
+ratio $h/g$, multiplying by $\sigma(p^a)/p^a$ for fixed powers and
+by $p/(p-1)$ for open ones. At a nondeficient minimum the only
+possible minimal solution is $m$ itself. If all required large
+bases have been included and $E(m)>0$, the program checks a
+representation directly or uses the inherited interval and list.
+Since the initial certificate was obtained at a deficient
+divisor, its $B$ is smaller than $m$, so $E(m)\le L(m)-B$.
+
+Put $d=2m-s$ and $\Delta=2g-h$. At deficient nodes multiply
+$h/g$ by $p/(p-1)$ for every still available prime $p\le C$,
+and by $((C+1)/C)^j$ for the large bases. Reject if the result
+is at most two. The program may branch on the next small prime,
+stop choosing small primes, or split an open exponent into its
+minimum and the range above it. If no further bases are required,
+a deficient node can only continue by splitting a power.
+
+With small primes exhausted and $j>0$, when $\Delta>0$ the next
+prime satisfies $q\Delta<2jg$ by the same geometric-series
+argument as in Lemma~\ref{alt}. For $j=2$ we also require $qd>s$
+since $mq$ is a proper divisor. For $j=1$, if even the upper
+bound on $q$ passes the interval test, then $qd>s-B$.
+Indeed, $s-qd=E(mq)\ge B$ would force $n=mq$ by minimality and
+would give a represented excess. If an actual trial prime fails
+the interval test at the minimum product we discard the certificate,
+retaining the branch and testing for a new certificate later.
+
+For a split, choose the open exponent minimizing $p^{a+1}$.
+At a deficient node $\Delta=0$ is impossible on a prime path.
+If all powers are fixed the upper ratio is the actual index.
+Otherwise the largest open prime divides $h$ and does not divide
+$g$, whose factors are fixed powers of other primes and numbers
+one less than an open prime. Reject this equality, which can arise
+for composite trial bases. With $\Delta<0$ split before choosing any further prime.
+Otherwise, while small primes are available, split if this minimum
+is below three times the next available prime (five in the replay).
+For two remaining large primes split below four times the upper
+bound $Q$ on $q$. For one, split below $32Q^2$ if the upper and
+lower integer bounds differ by more than three (six in the replay).
+These thresholds affect only the order of a complete partition.
+The finite traversals reported below completed without an exponent
+cap. In particular a range check or arithmetic assertion failure
+would abort the verification.
+
+\subsection*{Checking the intervals}
+
+For weights $x$ in increasing order with previous total $w$, the
+maximum of $x-w$ over all steps bounds the largest gap of the
+subset sums. This follows by taking the union with the translate
+by $x$. The exact subset-sum mask initially has just bit zero,
+and each step takes its union with its left shift by $x$.
+Once the middle is covered, reflection about half the total gives
+an interval from one past the last lower hole to the reflected
+endpoint. Every remaining weight at most the interval length
+extends its upper endpoint by that weight. The search can decline
+a certificate, in which case it continues the enumeration.
+
+At certificate creation the first run starts testing for this interval at total
+$1000$, the second at $1500$. The first uses the bit length of
+the missing mask and the second scans downward. For direct
+terminal checks with excess above $100000$ both use the first
+procedure, stopping as soon as the excess is covered. Both use GMP
+integers for powers, index bounds and masks. The small-divisor
+routine uses signed 64-bit integers only for seed products at
+most $10^{14}$ with $s<2m$. Large terminal sums use arbitrary
+precision. For primes above $C$, the first run discards only
+integers classified as composite by GMP, and the second uses
+Fermat's necessary condition to base two. Composite survivors
+can add branches but cannot delete a prime path.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$C$&$j$& Run & Nodes & Certificates & Direct tests & Largest $Q$ used\\
+\midrule
+83 & 0 & 0 & 116707464 & 2670 & 27 & -- \\
+83 & 0 & 1 & 116836155 & 3201 & 68 & -- \\
+59 & 1 & 0 & 117024841 & 631 & 10 & 4461226267485 \\
+59 & 1 & 1 & 113979059 & 757 & 71 & 4461226267485 \\
+29 & 2 & 0 & 178618288 & 174 & 1257 & 2596505851440 \\
+29 & 2 & 1 & 169207094 & 251 & 1315 & 2596505851440 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table counts calls on entry, including immediate rejections.
+The last column records the largest upper bound at an actual loop
+over free primes. Neither run leaves an unresolved endpoint.
+This proves Theorem~\ref{main} subject to the finite calculations.
+Both runs use the same mathematical reduction and code base.
+
+\section*{Scope and sources}
+
+The argument excludes several infinite families. It says nothing
+about the sufficiency of the three lower bounds. In particular the
+method leaves open whether there exists an odd $n$ with
+$\sigma(n)=2n+2$. The interval tests and exponent splitting
+follow \cite{six,seven}. The search here treats the small primes
+by a single geometric bound and any larger primes separately.
+The small-deficiency alternative of Lemma~\ref{alt} replaces a
+table of exact deficiencies on every possible prefix.
+
+Searches of GitHub, arXiv and public problem discussions on
+17 December 2026 found \cite{nawaf} and other partial results.
+We did not locate these three simultaneous bounds. Priority remains
+uncertain.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human
+author. OpenAI Codex assisted with the derivation, verification
+code, internal checks and preparation of the manuscript.
+Run \texttt{sh verify.sh} with a C++17 compiler, the GMP development
+libraries and a 64-bit \texttt{long}. The script runs both modes
+and compares their output with \texttt{verify.txt}. The mathematical
+reduction is a written argument. Independent expert review and
+formal verification remain outstanding.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).\\
+Original manuscript completed 17 December 2026, 16:12:05 UTC (08:12:05 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/largest}{\texttt{problems/erdos470-i/largest}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{bloom} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+
+\bibitem{nawaf} Nawaf, \href{https://github.com/Epiqplayz/erdos-470-odd-weird-smoothness}
+{Unconditional 43-smooth exclusion and structural obstructions
+for odd weird numbers}, preprint and programs, Zenodo
+\href{https://doi.org/10.5281/zenodo.24589881}{10.5281/zenodo.24589881}.
+
+\bibitem{six} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic}
+{An odd weird number must have at least seven distinct prime factors},
+preprint, December 2026.
+
+\bibitem{seven} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic/seven}
+{Possible excesses of odd weird numbers on seven primes},
+preprint, December 2026.
+
+\bibitem{regnier} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470}
+{Erd\H{o}s Problem 470(i)}, research notes and computation logs.
+
+\bibitem{fang} W. Fang,
+\href{https://arxiv.org/abs/2207.12906}{Searching on the boundary
+of abundance for odd weird numbers}, arXiv:2207.12906 (2022).
+
+\bibitem{grp} grp06, \href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/height32}
+{Odd weird number search through $10^{32}$}, programs and logs.
+\end{thebibliography}
+\end{document}

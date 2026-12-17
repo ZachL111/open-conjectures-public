@@ -1,0 +1,413 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A quantitative sieve for squarefree returns},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A quantitative sieve for squarefree returns}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A quantitative sieve\\[3pt]for squarefree returns\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $T(N)$ be the first positive shift at which the initial
+length-$N$ pattern of squarefree integers recurs. We give the
+explicit asymptotic bound
+$\limsup_{N\to\infty}(\log T(N))/\sqrt N\le 8\sqrt3/\pi
+=4.41063\ldots$. The square-root scale in the upper bound was
+known. The proof counts returns in a prescribed progression
+by projecting a product of local indicators onto terms indexed
+by small divisors. We also obtain bounds for $r$th-power-free
+returns and an explicit sufficient constant for the squarefree
+translation property $Q$.
+\end{abstract}
+
+\section{First returns}
+
+Let $r\ge2$ be a fixed integer. Write $\mathcal S_r$ for the positive
+integers divisible by no prime $r$th power, and let $T_r(N)$ denote
+the least $t\ge1$ for which
+\[
+ \mathbf1_{\mathcal S_r}(t+a)=\mathbf1_{\mathcal S_r}(a)
+ \quad(1\le a\le N).
+\]
+The growth of $T_2(N)$ is the third question of Erd\H{o}s
+Problem~675 \cite{erdos,bloom}. All logarithms are natural.
+
+\begin{theorem}\label{return}
+For each fixed $r\ge2$,
+\[
+ \limsup_{N\to\infty}\frac{\log T_r(N)}{N^{1/r}}
+ \le \frac{r^2}{r-1}\left(\frac{2}{\zeta(r)}\right)^{1/r}.
+\]
+In particular, $T_2(N)\le\exp((8\sqrt3/\pi+o(1))\sqrt N)$.
+\end{theorem}
+
+The exponential lower bound asked for by Erd\H{o}s has already
+been addressed. Ho's note \cite{ho} gives
+$\log T_2(N)>N^c$ for each fixed $c<25/72$ and large $N$.
+Its October revision gives $\log T_2(N)\ll N/\log N$.
+Independent public repositories already contain the stronger
+scale $\log T_2(N)\ll\sqrt N$. These include the uniform sieve
+in \cite{how}, the fixed-$r$ progression count in \cite{roy},
+and a Lean development reporting $\log T_2(N)\le3200\sqrt N$
+for every $N\ge1$ \cite{cheng}. Our contribution is an
+explicit asymptotic constant and a counting estimate at that
+height. The correct order of $\log T_2(N)$ remains undetermined.
+
+\section{A uniform sieve}
+
+Let $s$ be a positive integer tending to infinity. Define
+\[
+ Y=s^{1/r},\qquad b=2^{1/r},\qquad
+ C_r=\frac{r^2 b}{r-1},\qquad
+ M=\prod_{p\le bY}p^r ,
+\]
+where $p$ always denotes a prime. Fix $\epsilon>0$.
+
+\begin{theorem}\label{sieve}
+Suppose $H\ge\exp((C_r+\epsilon)Y)$ and fix
+$0<\delta<(1-1/r)\epsilon$. Let $I\subset[1,H]$ be any interval of length
+\[
+ |I|\ge H^{1/r}\exp((rb+\delta)Y).
+\]
+For each $p\le(2H)^{1/r}$ let
+$B_p$ be a set of forbidden residues modulo $p^r$.
+For $p\le bY$ choose any one allowed residue, assumed to exist,
+and let $a\bmod M$ be the resulting class.
+For $p>bY$ suppose $k_p=|B_p|\le s$.
+Uniformly in all these choices, the count of integers $t\in I$
+in the chosen class and avoiding every $B_p$ is
+\begin{equation}\label{count}
+ (1+o(1))\frac{|I|}{M}
+ \prod_{bY<p\le(2H)^{1/r}}\left(1-\frac{k_p}{p^r}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{return}]
+Take $s=|\mathcal S_r\cap[1,N]|=N/\zeta(r)+O_r(N^{1/r})$ by
+summing $\sum_{d^r\mid n}\mu(d)$ over $n\le N$. Since
+$\zeta(r)\le\zeta(2)<2$, we have $bY>N^{1/r}$ for large $N$.
+Take $H=\exp((C_r+\epsilon)Y)$ and $I=[H/2,H]$.
+The interval condition holds for large $N$ since
+$(1-1/r)C_r=rb$.
+Forbid the residues $-n\bmod p^r$ for $n\in\mathcal S_r\cap[1,N]$.
+At each small prime choose the allowed residue zero.
+Every original negative site has a witness $p^r\mid n$
+with $p\le bY$, which persists for $t+n$. Every original
+positive site remains positive at each surviving shift, since
+$t+n\le2H$. The product in \eqref{count} is positive, so a
+shift exists for large $N$. Letting $\epsilon$ decrease to zero
+proves the stated bound.
+\end{proof}
+
+There is also a consequence for property $Q$ of Erd\H{o}s
+Problem~1102 \cite{tao}. A sequence $a_1<a_2<\cdots$ of
+positive integers is admissible if it misses a residue class
+modulo $p^2$ for every prime $p$. It has property $Q$ if for
+infinitely many integers $t>0$ all $t+a_i$ with $a_i<t$
+are squarefree.
+
+\begin{corollary}\label{q}
+An admissible sequence has property $Q$ if
+$\limsup_{j\to\infty}(\log a_j)/\sqrt j>4\sqrt2$.
+\end{corollary}
+
+\begin{proof}
+Choose $\epsilon>0$ and infinitely many $j$ with
+$H=a_j\ge\exp((4\sqrt2+\epsilon)\sqrt j)$. Apply
+Theorem~\ref{sieve} with $r=2$, $s=j$, $I=[H/2,H)$ and
+$B_p=\{-a_i\bmod p^2:i<j\}$. The allowed small-prime
+classes exist by admissibility. A survivor $t$ has all
+$t+a_i$ squarefree for $i<j$, since these sums are below $2H$.
+These $t$ are unbounded, and $a_i<t$ implies $i<j$.
+\end{proof}
+
+Van Doorn and Tao \cite{tao} proved sufficiency at
+$\exp(Cj/\log j)$. The later manuscript \cite{how} already
+gives sufficiency at $\exp(C\sqrt j)$ for some absolute $C$
+and a counterexample for small constants. Corollary~\ref{q}
+specifies a sufficient constant, without asserting sharpness.
+
+\section{Two polynomial bounds}
+
+We prove the sieve theorem using the upper and lower square
+weights of the Selberg sieve \cite{franze}. We include the
+identities because here the local probabilities vary with $s$
+and the expected number of violations tends to infinity in
+the principal application.
+
+Let $\mathcal P$ be a finite set of primes. For $p\in\mathcal P$
+let $X_p$ be independent Bernoulli variables with
+$\Pr(X_p=1)=u_p\in[0,1/2]$. Write
+\[
+ J=\prod_{p\in\mathcal P}(1-X_p),\qquad
+ V=\prod_{p\in\mathcal P}(1-u_p),\qquad S=\sum_{p\in\mathcal P}X_p.
+\]
+Index subsets of $\mathcal P$ by their squarefree products $d$,
+including $d=1$. For $D\ge1$ define
+\[
+ F_d=\prod_{p\mid d}(u_p-X_p)
+       \prod_{\substack{p\in\mathcal P\\p\nmid d}}(1-u_p),
+ \qquad P=\sum_{d\le D}F_d.
+\]
+Let $R$ be the random product of the primes with $X_p=1$ and
+put $\rho=\Pr(R\le D)$. In particular $\rho\ge V>0$.
+
+\begin{lemma}\label{projection}
+At every zero-one vector we have
+\begin{equation}\label{sandwich}
+ (1-S)P^2\le J\le P^2/\rho^2.
+\end{equation}
+In the independent model,
+\[
+ \mathbb E P^2=V\rho,\qquad
+ \mathbb E(SP^2)\le V\mathbb E[S\mathbf1_{\{R>D\}}].
+\]
+\end{lemma}
+
+\begin{proof}
+At the zero vector $F_d=\Pr(R=d)$, so $P=\rho$. At all other
+vectors $S\ge1$, proving \eqref{sandwich}. Distinct $F_d$
+are orthogonal by a prime in the symmetric difference, and
+$\mathbb E F_d^2=V\Pr(R=d)$ by direct multiplication.
+This proves the first expectation identity.
+
+For each $p$ the relation $X_pF_{pd}=-X_p F_d$ holds whenever
+$p\nmid d$. Pairing terms gives
+\[
+ X_p P=X_p\sum_{\substack{D/p<d\le D\\p\nmid d}}F_d.
+\]
+All these $F_d$ are independent of $X_p$, so squaring and using
+orthogonality yields
+\[
+ \mathbb E(X_pP^2)
+ =u_p V\sum_{\substack{D/p<d\le D\\p\nmid d}}\Pr(R=d)
+ \le V\Pr(p\mid R,\ R>D).
+\]
+Indeed $u_p\Pr(R=d)=(1-u_p)\Pr(R=pd)$ for $p\nmid d$.
+Summing over $p$ proves the second bound.
+\end{proof}
+
+\section{Choosing the divisor cutoff}
+
+In Theorem~\ref{sieve} put
+\[
+ Z=\exp(Y/\sqrt{\log Y}),\qquad
+ \mathcal P=\{p:bY<p\le Z\},\qquad u_p=k_p/p^r.
+\]
+For large $s$, $Z<(2H)^{1/r}$ and $u_p\le1/2$.
+Partial summation with the prime number theorem gives
+\begin{equation}\label{vol}
+ \sum_{p\in\mathcal P} u_p\ll_r Y/\log Y,\qquad
+ V\ge\exp(-O_r(Y/\log Y)).
+\end{equation}
+Take a fixed $0<\eta<(\epsilon/r+\delta)/(2r)$ and put
+\[
+ \lambda=\frac{b^{1-r}}{r-1}=\frac{b}{2(r-1)},
+ \qquad D=\exp((\lambda+\eta)Y).
+\]
+
+\begin{lemma}\label{tail}
+For some $c>0$ depending only on $r,\eta$,
+\[
+ \Pr(R>D)\le \exp(-cY/\log Y),\qquad
+ \mathbb E[S\mathbf1_{\{R>D\}}]=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a small $\xi>0$ and put $\theta=\xi/\log Y$. Independence gives
+\begin{align*}
+ \log\mathbb E R^\theta
+ &\le \sum_{p\in\mathcal P}u_p(p^\theta-1)\\
+ &\le s\sum_{p>bY}(p^{-r+\theta}-p^{-r})
+  =\left(\lambda(e^\xi-1)+o(1)\right)\frac{Y}{\log Y}.
+\end{align*}
+For the last equality use
+$\sum_{p>x}p^{-v}\sim x^{1-v}/((v-1)\log x)$, uniformly for
+$v$ in any compact subinterval of $(1,\infty)$. This follows
+by partial summation, since the relative error in the prime
+number theorem tends uniformly to zero for arguments at least
+$x$, and integration by parts estimates the resulting integral
+$\int_x^\infty t^{-v}\,dt/\log t$ with relative error
+$O(1/\log x)$ on such a compact interval.
+Now $(bY)^\theta\to e^\xi$.
+For sufficiently small $\xi$ we have
+$\lambda(e^\xi-1)<(\lambda+\eta)\xi$. Markov's inequality
+applied to $R^\theta$ gives the claimed probability.
+The second estimate follows by Cauchy--Schwarz since
+$\mathbb E S^2\le(\mathbb E S)^2+\mathbb E S$ and
+\eqref{vol} holds.
+\end{proof}
+
+It follows from Lemmas~\ref{projection} and~\ref{tail} that
+both polynomial bounds in \eqref{sandwich} have expectation
+$(1+o(1))V$ in the independent model.
+
+\section{Transferring the estimate to an interval}
+
+\begin{proof}[Proof of Theorem~\ref{sieve}]
+Write $t=a+Mm$. The condition $t\in I$ puts $m$ in an
+interval of length $U=|I|/M$. The prime number theorem gives
+\begin{equation}\label{height}
+ \log M=(rb+o(1))Y,\qquad
+ \log U\ge\frac{\log H}{r}+(\delta+o(1))Y
+ \ge(2r\lambda+\epsilon/r+\delta+o(1))Y.
+\end{equation}
+For $p\in\mathcal P$ now evaluate $X_p$ at the indicator of
+$a+Mm\bmod p^r\in B_p$. Each $X_p$ is one on $k_p$ residue
+classes of $m\bmod p^r$. For any subset $A\subseteq\mathcal P$,
+the Chinese remainder theorem gives
+\[
+ \sum_{m:\,a+Mm\in I}\prod_{p\in A}X_p(m)
+ =U\prod_{p\in A}u_p+O\left(\prod_{p\in A}k_p\right).
+\]
+Consequently for a multilinear polynomial
+$Q=\sum_A c_A\prod_{p\in A} X_p$ the sum is
+$U\mathbb E Q+O(\|Q\|)$, where the expectation is in the
+independent model and
+\[
+ \|Q\|=\sum_A |c_A|s^{|A|}.
+\]
+This norm is submultiplicative after imposing $X_p^2=X_p$
+since $s\ge1$. In particular
+\begin{align*}
+ \|P\|
+ &\le\sum_{d\le D}\prod_{p\mid d}(s+u_p)
+ \le D^r\prod_{p\in\mathcal P}
+       \left(1+\frac{s+u_p}{p^r}\right)
+ \le D^r\exp(O_r(Y/\log Y)).
+\end{align*}
+Here we multiplied each summand by $(D/d)^r\ge1$ and used
+$s\sum_{p>bY}p^{-r}\ll_r Y/\log Y$.
+Since $\|S\|\le sZ=\exp(o(Y))$ and $\rho\to1$, the errors
+for both bounds in \eqref{sandwich} are at most
+\[
+ D^{2r}\exp(o(Y))=o(UV)
+\]
+by \eqref{vol}, \eqref{height} and $2r\eta<\epsilon/r+\delta$.
+Thus $(1+o(1))UV$ integers survive through $Z$.
+
+The untested primes $Z<p\le (2H)^{1/r}$ eliminate at most
+\[
+ O_r\big(sUZ^{1-r}+s H^{1/r}\big)
+\]
+integers, by counting each forbidden class separately.
+The first term is $o(UV)$ by \eqref{vol} and the choice of $Z$.
+For the second, \eqref{height} gives
+$H^{1/r}/U\le\exp((-\delta+o(1))Y)$, so
+$sH^{1/r}=o(UV)$ uniformly in $H$.
+Finally $s\sum_{p>Z}p^{-r}=o(1)$, so extending the product
+from $Z$ to $(2H)^{1/r}$ changes it by a factor $1+o(1)$.
+This proves \eqref{count}.
+\end{proof}
+
+\section{Scope and verification}
+
+The small primes cost $(rb+o(1))Y$ in the logarithm of the
+modulus. The squared polynomial and the count of large prime
+powers each require an additional $(rb/(r-1)+o(1))Y$ in the
+logarithm of the search length. The choice $b^r=2$ balances
+these requirements. The argument gives no matching lower bound.
+It leaves the sums-of-two-squares question of Problem~675 open.
+
+Searches of GitHub, arXiv and the Erd\H{o}s Problems discussion
+on 17 December 2026 located the antecedents above. We found
+no earlier statement of the specific constants in
+Theorem~\ref{return} or Corollary~\ref{q}. Priority remains
+uncertain.
+
+\section*{AI assistance and publication record}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted in deriving, checking
+and writing the proof. The companion \texttt{checks.py}
+tests the polynomial identities on finite probability spaces.
+The asymptotic argument relies on the written proof. It has
+not been formalized in a proof assistant. Independent expert
+review remains outstanding.
+
+\par\smallskip\noindent Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).\par
+\noindent Original manuscript completed 17 December 2026, 16:08:00 UTC (08:08:00 PST).\par
+\noindent Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos675}{\texttt{problems/erdos675}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos}
+P. Erd\H{o}s,
+\href{https://renyi.hu/~p_erdos/1979-22.pdf}{Some unconventional
+problems in number theory}, \emph{Math. Mag.} \textbf{52} (1979),
+67--70, section 5.
+
+\bibitem{bloom}
+T. F. Bloom, \href{https://www.erdosproblems.com/675}{Erd\H{o}s
+Problem \#675}, accessed 17 December 2026.
+
+\bibitem{ho}
+B. S. Ho, \href{https://boonsuan.github.io/erdos675_squarefree.pdf}
+{Squarefree translates and Erd\H{o}s Problem \#675}, revised
+version, October 2026, credited to Claude Opus 5.5.
+
+\bibitem{how}
+\texttt{philip-how},
+\href{https://github.com/philip-how/number-theory-proofs/blob/356f86e7d78fa4acaf13aa5dc6962635a58ee615/source/squarefree-threshold.tex}
+{The sharp square-root growth scale for Erd\H{o}s's property $Q$},
+GitHub manuscript, 6 December 2026.
+
+\bibitem{roy}
+\texttt{royvanrijn},
+\href{https://github.com/royvanrijn/jacobian-research/blob/d295b4cf642be87b7e9aef2d1c5595bb904ff95e/research/arithmetic/ERDOS_675_SQUAREFREE_RETURNS.md}
+{Squarefree return times in Erd\H{o}s \#675}, GitHub research
+note, section on returns divisible by the small prime powers.
+
+\bibitem{cheng}
+\texttt{LetianCheng-Math},
+\href{https://github.com/LetianCheng-Math/erdos-squarefree-lean/tree/f2dd4b7051d3368b08594e8a57a2b17b0c4bf144}
+{Squarefree representatives and first returns}, GitHub Lean 4
+repository, theorem \texttt{return\_upper}.
+
+\bibitem{tao}
+W. van Doorn and T. Tao,
+\href{https://arxiv.org/abs/2512.01087}{Growth rates of sequences
+governed by the squarefree properties of its translates},
+arXiv:2512.01087 (2025).
+
+\bibitem{franze}
+C. S. Franze,
+\href{https://doi.org/10.1016/j.jnt.2011.04.008}
+{Sifting limits for the $\Lambda^2\Lambda^-$ sieve},
+\emph{J. Number Theory} \textbf{131} (2011), 1962--1982.
+\end{thebibliography}
+\end{document}

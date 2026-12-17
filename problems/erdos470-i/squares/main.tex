@@ -1,0 +1,479 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Odd weird squares with eight distinct prime factors},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Odd weird squares with eight\\[3pt]distinct prime factors\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted reduction of odd weird squares on at
+most eight prime bases to four
+small excesses and two types of extension of a seven-prime square.
+For primitive examples the four equations, with specified small
+prime conditions, are necessary and sufficient. The smallest two
+primes must be $3,5$ or $3,7$. In the second case
+there must be eight primes and the excess is $5$ or $15$.
+One exceptional extension requires an odd almost-perfect square $c$
+and the prime $c+2$. We show that this pair would indeed give odd
+weird numbers at every positive exponent of the new prime. The
+calculations allow arbitrary exponents and sizes. We give no example
+and leave Erd\H{o}s Problem 470(i) open.
+\end{abstract}
+
+\section{The reduction}
+
+Put $S(m)=\sigma(m)$, $L(m)=S(m)-m$, $E(m)=S(m)-2m$ and
+$D(m)=-E(m)$. Write $\omega(m)$ for the number of distinct prime
+divisors. Let $\mathcal P(m)$ be the subset sums of distinct proper
+positive divisors, including zero. An integer is weird if $E(m)>0$
+and $m\notin\mathcal P(m)$. By complementation the last condition
+is equivalent to $E(m)\notin\mathcal P(m)$. A representation of $m$
+scales to every multiple, so every nondeficient divisor of a weird
+number must itself be weird.
+
+\begin{theorem}\label{main}
+Let $N$ be an odd weird square with $\omega(N)\le8$. Then $\omega(N)\ge7$ and
+the two smallest prime factors are $3,5$ or $3,7$.
+\begin{enumerate}
+\item If they are $3,7$, then $\omega(N)=8$ and $E(N)\in\{5,15\}$.
+\item If they are $3,5$, then $E(N)\in\{7,11\}$ unless
+$N=cq^a$ where $q$ is its largest prime, $q\nmid c$,
+$\omega(c)=7$, and one of the following holds.
+\begin{enumerate}
+\item $c$ is an odd weird square with $E(c)\in\{7,11\}$.
+\item $S(c)=2c-1$, the third prime of $c$ is $17$ or $19$,
+and $q=c+2$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+In particular a primitive odd weird square on eight primes, meaning
+one with no weird proper divisor, must have excess $5,7,11$ or $15$.
+Indeed in the second exceptional case $cq$ is weird by
+Proposition~\ref{powers} below and $a$ is even.
+
+The proof adapts the interval method of \cite{six,seven} to complete
+square prefixes. It includes all necessary smaller cases, without
+assuming any of the earlier numerical exclusions. For context see \cite{ep}.
+
+\newpage
+\begin{corollary}\label{equations}
+Let $N$ be odd with exactly eight distinct prime factors. Then $N$
+is a primitive weird square if and only if it satisfies one of the
+following four rows.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$S(N)-2N$ & Two smallest primes & Additional excluded primes\\
+\midrule
+$5$ & $3,7$ & None\\
+$15$ & $3,7$ & $11$\\
+$7$ & $3,5$ & $7$\\
+$11$ & $3,5$ & $7,11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+For necessity use Theorem~\ref{main} and the observation following
+it. In the second row $15=1+3+11$ would be attainable if $11$
+divided $N$. In the third row $7$ itself is forbidden. In the fourth
+row neither $11$ nor $1+3+7$ can be used.
+
+Conversely $S(N)$ is odd, so $N$ is a square. The available
+divisors through the target in each row are contained, respectively,
+in the lists
+\[
+ (1,3),\quad(1,3,7,9,13),\quad(1,3,5),\quad(1,3,5,9).
+\]
+None admits the indicated sum. Thus $N$ is weird. If $u\mid N$
+is a nondeficient proper divisor, choose a prime $p\mid N/u$.
+Then $u\mid N/p$ and $E(N/p)\ge0$ since
+$S(x)/x=\sum_{d\mid x}1/d$ cannot decrease under divisibility.
+Writing $N=p^b A$ with $p\nmid A$, the geometric sum gives
+$S(N)=pS(N/p)+S(A)$ and hence
+\[
+ E(N)=pE(N/p)+S(A)\ge S(A)>15,
+\]
+since $A$ has seven distinct prime factors. This contradicts every
+row of the table, proving primitivity.
+\end{proof}
+
+\paragraph{Using two additional computations.}
+The report \cite{reg} excludes odd weird squares on seven primes.
+Shnoudi \cite[Theorem 11.19, Computation 11.20]{shn} excludes
+odd almost-perfect numbers greater than one on at most seven primes.
+Taken together these would remove both exceptional cases of
+Theorem~\ref{main} and make the four rows equivalent to odd weirdness
+among \emph{all odd squares} on eight primes. Neither external computation
+was rerun here. We retain both exceptions in the main statement and
+use neither source as a premise for Corollary~\ref{equations}.
+
+\section{A prime power over deficiency one}
+
+\begin{proposition}\label{powers}
+Let $c>1$ be odd with $S(c)=2c-1$. Suppose $q=c+t$ is prime
+and $0<t<c-1$. Then the following are equivalent.
+\begin{enumerate}
+\item $t\notin\mathcal P(c)$.
+\item $cq$ is weird.
+\item $cq^a$ is weird for every integer $a\ge1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The linear equivalence is the missing-sum criterion of \cite{reg216}.
+Indeed $E(cq)=c-1-t$ lies strictly between zero and $c$, so the
+only available digits are proper divisors of $c$, of total $c-1$.
+Complementation proves the equivalence. For the power assertion,
+suppose $t$ is missing. In a representation of $cq^a$, collect the
+digits prime to $q$ into a sum $y$. Then $q\mid y$ and
+$0\le y\le2c-1<2q$. The value $q$ would require $c$ and a proper
+sum $t$, since all proper divisors together total $c-1$. Thus
+$y=0$. Division by $q$ gives a representation by proper divisors at
+the previous exponent. Descent contradicts deficiency of $c$.
+All these multiples are abundant since $cq$ is.
+\end{proof}
+
+In particular $t=2$ is missing for odd $c$. An odd almost-perfect
+$c>1$ is a square by parity of $S(c)$ and hence exceeds three.
+Consequently the condition that $c+2$ be prime would suffice for an
+infinite family. We have no such $c$.
+
+\section{Windows on the first seven primes}
+
+Suppose $N$ is an odd weird square on at most eight primes.
+Its least prime is $3$ or $5$, as the product of $p/(p-1)$ over
+the first eight primes from $7$ is below $1.75$. For least prime
+$5$, the corresponding product over six primes is below $1.95$,
+so at least seven are necessary. Even with least prime $3$ the
+first two factors give at most $15/8$.
+
+Take the shortest nondeficient prefix $W$ of $N$, counting each
+prime in increasing order with its complete power. This prefix is
+a weird square, and every shorter prefix is deficient. We will
+prove that either $W$ has seven primes, starts with $3,5$ and has
+excess $7$ or $11$, or $W=N$ has eight primes and satisfies the
+conclusions of Theorem~\ref{main}. In the former case, if $W\ne N$
+we obtain the first exceptional case with $c=W$.
+
+For $m>1$ let $G(m)$ denote the maximum difference of successive
+members of $\mathcal P(m)$. A window of radius $B$ means that every
+integer from $B$ through $L(m)-B$ belongs to $\mathcal P(m)$.
+Write $T(m)=L(m)-2B+1$ for its length. We recall the transfer
+argument of \cite{six}, keeping $B$ fixed.
+
+For $m=p^b A$ with $p\nmid A$ and $b\ge0$, the new proper
+divisors at $mp$ are $m$ and $p^{b+1}$ times the proper divisors
+of $A$. Thus the window persists if
+\[
+ T(m)\ge m/2,\qquad p^{b+1}G(A)\le T(m),\qquad
+ 2pL(A)\ge A.
+\]
+Indeed the translates by the scaled sums meet or touch, and their
+combined length is at least $m$, which admits the last digit.
+Also $G(mp)\le G(m)$ by the old lower fringe, the new window and
+reflection. The quotient $T(m)/m$ is nondecreasing along multiples.
+To keep the test for an old prime valid after an increase of
+another prime $u$, it suffices that $uL(A)\ge A$. Then the sums on
+$u$ times the proper divisors of $A$ span at least $A$, and every
+other proper divisor of $uA$ is at most $A$. Consequently
+$G(uA)\le uG(A)$. We test $L(A)/A\ge1/5$ for $p=3$ and
+$\ge1/3$ otherwise, so the required comparisons persist.
+
+At a complete prefix $x$ on $k$ bases with next prime $v$,
+abundance and the geometric series give
+\[
+ 2<\frac{S(x)}x(1-1/v)^{-(8-k)},\qquad
+ vD(x)<2(8-k)x.
+\]
+A window obtained at a seed $m\mid x$ consequently persists on
+adjoining $v$ if $T(m)d_k\ge2(8-k)mG(m)$, where
+$D(x)\ge d_k$. Its later powers use the old-prime test with
+$A=x$. The following lower bounds $d_k$ on positive deficiencies of
+\emph{square} prefixes are
+checked directly in Section~\ref{boxes}. The three columns specify
+the second prime when the least prime is three.
+\[
+\begin{array}{c|rrr}
+ k &5&7&\ge11\\\hline
+ 3&43&43&43\\
+ 4&31&31&31\\
+ 5&71&71&71\\
+ 6&11&15&27\\
+ 7&1&7&11
+\end{array}
+\]
+
+For least prime five we need only $d_5=d_6=1000$ and $d_7=9$.
+The first two follow from the bound $1.95$ above, since a square
+on five such primes exceeds $20000$. The third is checked directly.
+
+The seed calculation uses the exponent boxes of
+Section~\ref{boxes}. It checks the old-prime tests on open powers,
+requires $4T(m)\ge3m$ and checks the displayed new-prime inequality
+through $k=6$. We raise each open power to its actual value, then
+insert fresh primes in order, raising each to its actual power.
+The table lists the number of seeds by size and the union of odd
+holes below their respective radii.
+\begin{center}
+\small
+\begin{tabular}{crrrrl}
+\toprule
+First two & 3 bases & 4 & 5 & $G$ bound & Odd holes \\
+\midrule
+$3,5$ &24&28&0&2&$7,11,47,67$\\
+$3,7$ &7&28&1&3&$5,15,23,27,35,43,45,55$\\
+$3,{\ge}11$ &0&0&106&5&$5,7,11,15,17,19,21,25,29,31,35,39,47$\\
+$5,7$ &0&0&6&4&$3,9,11,15,21,27,39$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every radius is at most $68$. At seeds starting $3,5,17$ or
+$3,5,19$ even the full list of holes is contained in $\{2,7,11\}$.
+
+If $W$ has at most seven primes, the window persists all the way
+to $W$. Otherwise write $W=N=cq^a$ with $q$ the largest prime,
+$q\nmid c$ and $a\ge2$ even. We then have $4T(c)\ge3c$, and
+the window persists to $W$ if $qG(c)\le T(c)$.
+
+In either situation with a window at $W$, its excess must be
+among the odd holes in its row. Indeed $S(W)$ is odd by parity of
+the geometric sums and $L(W)-E(W)=W>B$. The arithmetic checks
+below leave only $7,11$ in the first row on seven or eight primes,
+and $5,15$ in the second row on eight primes. This proves the
+required reduction in these cases.
+
+\section{When the last prime is too large}
+
+It remains to treat $qG(c)>T(c)$. Put $d=D(c)$. Since
+$q<2c/d$, we have $d<8G(c)/3\le40/3$. Here
+$c\ge(3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19)^2>10^{13}$
+and $B\le68$, whence $T(c)=c-d-2B+1>0.99c$.
+Thus $d<2G(c)/0.99$. The last line of the deficiency table excludes
+the second primes $7$ and above, including the least-prime-five
+row by $d_7=9$ and $G(c)\le4$. For second prime $5$ the only
+possibilities are $d=1,3$ and $q>0.495c$.
+
+Write $s=S(c)$ and $e=s-dq$. Then
+\[
+ E(cq)=e,\qquad E(cq^2)=qe+s.
+\]
+A single representation at either positive excess suffices to exclude
+$N$, as does $e=0$.
+
+\subsection*{Deficiency three}
+
+Here $q<2c/3$ and $e<0.515c$. If $e\ge B$, the window supplies
+the representation. For $0<e<B$ missing at $c$, the gap bound two
+makes $e+1$ attainable. Write
+\[
+ E(cq^2)=q(e+1)+c+(c-3-q).
+\]
+The final summand lies in the window. The proper divisors used to
+form it are disjoint from $c$ and from the $q$-scaled digits.
+If $e<0$, then $2c-3q$ is $1$ or $2$. In the first case
+$E(cq^2)=q-2$ lies in the window. In the second case
+$E(cq^2)=2q-1=c+(2q-1-c)$ and the parenthesis lies in the
+window. This excludes deficiency three.
+
+\subsection*{Deficiency one}
+
+The third prime is below $23$ by the final deficiency search of
+Section~\ref{boxes}. Since $2c-1$ has only prime factors at which
+$2$ is a quadratic residue (use $(2\sqrt c)^2\equiv2\pmod{2c-1}$), the exponent of three cannot be two,
+as $S(9)=13$ and $2$ is a nonsquare modulo $13$. The divisors $3^4 5^2 p^2$ for $p=7,11,13$
+are already abundant, excluding those primes. Thus the third prime
+is $17$ or $19$, and every missing positive proper sum of $c$
+below the window belongs to $\{2,7,11\}$.
+
+If $q>c$, then $q\le2c-1$. Equality makes $cq$ perfect.
+Otherwise Proposition~\ref{powers}, or its linear proof, requires
+the even number $t=q-c$ to be missing. Either $t<B$ or
+$c-1-t<B$. In the first case $t=2$. The second case gives
+$c-1-t=2$ by reflection, impossible since $q=2c-3$ is a
+multiple of three.
+
+If $q<c$, put $u=c-q$. Then $e=c+(u-1)$, so $u-1$ must be
+missing. Since $q>0.495c$, this forces $u-1=7$ or $11$.
+But $e=q+(2u-1)$, and $2u-1$ is $15$ or $23=15+5+3$.
+This represents $e$. The only remaining possibility is $q=c+2$.
+
+\section{Verification of the finite calculations}\label{boxes}
+
+\noindent The supplied \texttt{verify.py} uses the exact-exponent partition
+of \cite{six,seven} restricted to squares. Each selected prime has
+an exact even exponent $b\ge2$ or an open even exponent starting
+at $b$. The two children of an exponent split fix $b$ or start at
+$b+2$. Let $m$ denote the product at these minima, $s=S(m)$,
+$d=2m-s$, and $h/g$ the upper index on the selected primes.
+A fixed power contributes $S(p^b)/p^b$, an open one contributes
+$p/(p-1)$. Put $\Delta=2g-h$. For the seed search, $r$ new primes
+are allowed, so $r$ is eight minus the number of selected primes.
+Starting with $3^2$ or $5^2$ open, reject when
+$\Delta p_0\ge 2gr$, where $p_0$ is the smallest permitted next
+integer. This follows from the same product bound used for $v$.
+At nondeficient minima the program verifies a representation of
+$E(m)$ directly by bit vectors. Otherwise it attempts a certificate,
+splits an open exponent or tries the primes through
+$\lfloor(2gr-1)/\Delta\rfloor$ when $\Delta>0$. This step cannot miss a shorter
+support. The selected primes alone have upper index below two
+whenever the program introduces a fresh prime.
+
+For each sorted list of weights, adjoining weight $x$ to sums of
+total span $W$ raises the gap bound to at most $\max(G,x-W)$
+by taking the union with the translate. The program starts a window
+by forming exact subset sums with a bit vector, replacing $b$ by
+$b\mathbin{\mathrm{OR}}(b\ll x)$ for each weight $x$.
+Once the middle is covered, reflection supplies the opposite half.
+Every further weight up to the current interval length simply
+extends that interval by its value. Failure to certify leads to
+subdivision. Starting with $3$ gives $357$ nodes, $56$ index
+rejections, four representations and $194$ seeds. Starting with
+$5$ gives $34$ nodes, $11$ index rejections and six seeds.
+
+\subsection*{Testing signed offsets}
+
+Fix a target $F=S(n)-2n$, put $K=\max(0,-F)$, and keep the
+notation above, now taking $r$ to be the exact number of bases
+still to be selected. For $F>0$ we require $F$ to be missing.
+A nondeficient proper divisor of a candidate $n$ would divide
+$n/p$ for some prime $p\mid n$, making $n/p$ nondeficient too.
+But then
+\[
+ E(n)=pE(n/p)+S(n/p^{v_p(n)})\ge(3\cdot5)^2>67
+\]
+since $n$ is a square with at least three bases. This is impossible.
+For $F<0$ any nondeficient divisor is impossible.
+
+Consequently when $r>0$ the next prime $q$ satisfies $q>s/d$,
+since $mq$ is a proper divisor (the final powers are even).
+The signed upper bound follows from
+\[
+ \frac hg\ge(2-K/(mq^2))(1-1/q)^r
+ \ge 2-2r/q-K/(mq^2),\qquad
+ q\Delta\le2gr+Kg/(mp_0).
+\]
+With no new primes the necessary test is $m\Delta\le Kg$.
+The search checks equality at complete lower endpoints and
+rejects a last choice if $E(mq^2)>\max(0,F)$.
+
+The product $J$ of fixed divisor sums satisfies
+$\gcd(m,J)\mid F$. For every odd prime $\ell\mid J$ not dividing
+$F$, the congruence $(2\sqrt n)^2\equiv-2F\pmod\ell$
+forces a nonzero square. The verifier tests the first $160$ odd
+primes and the Jacobi symbol of each newly fixed sum after stripping
+prime factors shared with $F$. For positive targets it may also
+discard a branch when forced divisors represent $F$. Testing all
+odd divisors through $F$ requires only the gcd with the least
+common multiple of the odd integers through $69$.
+
+The negative searches include each odd deficiency below the tabulated
+bound, with overlapping supports counted only as needed. They also
+test deficiency one at seven primes starting with $3$, second prime
+at least $5$ and third at least $23$. For each of the first three seed rows, the
+positive searches take every support size from three through eight,
+with the indicated lower bound on the second prime. They test every
+listed odd hole except $7,11$ at sizes seven and eight in the first
+row, and $5,15$ at size eight in the second. For the last row they
+test all holes at sizes seven and eight. Allowing extra supports
+only enlarges the searches. The transcript records counts by
+number of remaining primes.
+
+When a split is taken the program minimizes $p^{b+1}$.
+With open powers it splits whenever no primes remain or
+$\Delta\le0$. For $r>1$ it also splits when $p^{b+1}d<14m$.
+At $r=1$ it splits when the integer interval has width greater
+than three. Otherwise it enumerates the next base. Primes up to
+five million come from the sieve of Eratosthenes. Larger long
+intervals use a segmented sieve after an assertion on the square
+root. In short intervals above the small trial primes, coprimality
+to the first twenty odd primes suffices as an overestimate.
+The actual traversals finish without an exponent cutoff.
+
+The $252$ signed searches visited $71\,183\,337$ nodes. The $94$
+negative targets accounted for $53\,296\,673$ nodes, including
+$42\,468\,070$ for the final deficiency-one check. The $158$
+positive searches accounted for $17\,886\,664$ nodes.
+Here each target includes its prescribed support size and prime
+bounds. Visits include nodes rejected immediately upon entry.
+Run \texttt{sh verify.sh} in this directory with Python 3.9 or
+later to repeat the calculations and compare the transcript.
+
+\section*{AI assistance and verification}
+This unrefereed preprint has not undergone independent human peer
+review. Zachary J. Lewis is the sole human author. OpenAI Codex
+assisted with the derivations, computation and manuscript.
+The new finite calculations use one implementation. No formal
+verification is claimed. Priority remains uncertain.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).\\
+Original manuscript completed 17 December 2026, 16:07:28 UTC (08:07:28 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/squares}{\texttt{problems/erdos470-i/squares}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T. F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem \#470}.
+
+\bibitem{six} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic}
+{An odd weird number must have at least seven distinct prime factors},
+preprint, December 2026.
+
+\bibitem{seven} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic/seven}
+{Possible excesses of odd weird numbers on seven primes},
+preprint, December 2026.
+
+\bibitem{reg} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/squareclosure.md}
+{Seven-prime square exclusion and the support $3,7,11,29$},
+GitHub research note, accessed December 17, 2026.
+
+\bibitem{reg216} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/run216.md}
+{Run 216, three residual cases for odd weird numbers},
+GitHub research note, Section 1, accessed December 17, 2026.
+\bibitem{shn} I. A. N. Shnoudi,
+\href{https://ai.vixra.org/pdf/2610.0070v1.pdf}{On the Almost Perfect
+Number Conjecture, Structure and Explicit Bounds for Odd Solutions,
+with a Lean 4 Formalisation}, research report, October 22, 2026.
+\end{thebibliography}
+\end{document}

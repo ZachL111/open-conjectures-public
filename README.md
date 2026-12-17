@@ -9,14 +9,15 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T15:56:12Z` (`17 December 2026, 15:56 UTC` / `07:56 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 101 public preprints (843 pages total), 20 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T16:13:10Z` (`17 December 2026, 16:13 UTC` / `08:13 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 108 public preprints (885 pages total), 20 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
-- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
+- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 16 papers
+- **Extremal and Additive Number Theory:** 3 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
@@ -52,7 +53,7 @@ Twenty papers in this collection include kernel-checked Lean 4.33.1 formalizatio
 | [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | [`problems/edge-degrees/lean`](problems/edge-degrees/lean/) | Path reductions and iteration of attachment removal from the local move rules. Derivation from the edge deck and the component arguments remain on paper. |
 | [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | [`problems/c9-votes/lean`](problems/c9-votes/lean/) | Both lower bounds, the projection from the fourth upper bound to the fifth and the final budget inequalities. The coloring reduction and exhaustive search for the fourth power remain outside Lean. |
 
-## Published Papers (101 Preprints)
+## Published Papers (108 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -159,6 +160,13 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 99 | [Minimum Wiener entropy in trees and graphs](problems/minimum-wiener-entropy/minimum-wiener-entropy.pdf) | Proposed eventual minimizers for trees and connected graphs in Cambie and Dong’s Conjecture 31 | [Code & checks](problems/minimum-wiener-entropy/) | 7 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
 | 100 | [Local descent for weighted centers of median graphs](problems/median-radius/median-radius.pdf) | An interval criterion and a formula for the worst distance to improvement. The sharp asymptotic uses an external preprint | [Code & checks](problems/median-radius/) | 6 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
 | 101 | [Arbitrarily many nonreal zeros in rank two](problems/rank-two-nonreal/rank-two-nonreal.pdf) | Unbounded numbers of nonreal conjugate pairs for independence and base polytopes. Earlier finite disproof credited to Agent 31 | [Code & checks](problems/rank-two-nonreal/) | 5 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
+| 102 | [A one percent bound for the excess of an odd weird number](problems/erdos470-i/abundancy/abundancy.pdf) | Proposed upper bound of 2.01 for the divisor sum divided by the number, with no restriction on prime factors or exponents | [Code & checks](problems/erdos470-i/abundancy/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:08:41Z` |
+| 103 | [The three largest prime factors of an odd weird number](problems/erdos470-i/largest/largest.pdf) | The three largest distinct primes are at least 89, 61 and 31, respectively. Exponents and the larger primes are unrestricted | [Code & checks](problems/erdos470-i/largest/) | 5 | `2026-12-17 16:13:10Z` | `2026-12-17 16:12:05Z` |
+| 104 | [Squarefree odd weird numbers need at least eleven prime factors](problems/erdos470-i/squarefree/squarefree.pdf) | At least eleven primes in the squarefree case and at least seventeen when 3 is absent | [Code & checks](problems/erdos470-i/squarefree/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:06:10Z` |
+| 105 | [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | Four possible excesses for a primitive odd weird square with eight distinct prime factors, with an exact criterion for each | [Code & checks](problems/erdos470-i/squares/) | 7 | `2026-12-17 16:13:10Z` | `2026-12-17 16:07:28Z` |
+| 106 | [Equal-weight divisor separation and LCM triangles](problems/erdos536/erdos536.pdf) | Erdős 536. An explicit secondary factor in a known lower bound and a construction on infinitely many scales | [Code & checks](problems/erdos536/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:06:46Z` |
+| 107 | [A quantitative sieve for squarefree returns](problems/erdos675/erdos675.pdf) | Erdős 675(iii) and 1102. An explicit upper constant for first returns and a count of shifts in short intervals | [Code & checks](problems/erdos675/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:08:00Z` |
+| 108 | [Six summands and generalized Sidon sets](problems/erdos866/erdos866.pdf) | Erdős 866. A bounded-error reduction for six integer summands and estimates when both even residue classes occur | [Code & checks](problems/erdos866/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:10:49Z` |
 
 ## Supporting Shared Verification Directories
 

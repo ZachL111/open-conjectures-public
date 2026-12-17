@@ -1,0 +1,426 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Equal-weight divisor separation and LCM triangles},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Divisor separation and LCM triangles}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Equal-weight divisor separation\\[3pt]and LCM triangles\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a lower bound for the largest subset of $[1,N]$ containing
+no three distinct integers with the same pairwise least common multiple.
+With $\beta=1-(1+\log\log3)/\log3$, the bound is
+$N/( (\log N)^\beta(\log\log N)^{1.457197})$ up to a constant.
+The leading exponent was known. We obtain an explicit secondary factor
+by separating divisors only when they have the same number of prime
+factors. A single infinite set attains this bound along a sequence
+of scales. We also give a corresponding estimate with unrestricted
+divisor separation.
+\end{abstract}
+
+\section{The lower bound}
+
+For Erd\H{o}s Problem~536 \cite{erdos,bloom}, write $f(N)$ for the
+largest cardinality of a subset of $\{1,\ldots,N\}$ containing no
+\emph{LCM triangle}, a triple of distinct integers $a,b,c$ with
+\[
+ [a,b]=[b,c]=[c,a],
+\]
+where brackets denote least common multiples. Write $\omega(d)$
+for the number of distinct prime factors of $d$. All logarithms
+are natural. Put
+\[
+ L=\log 3,\qquad
+ \beta=1-\frac{1+\log L}{L},\qquad
+ \gamma=\frac32-\frac{\log L}{2L}.
+\]
+Thus $\beta=0.00415475\ldots$ and $\gamma=1.45719698\ldots$.
+
+\begin{theorem}\label{main}
+For all sufficiently large $N$ there is an LCM-triangle-free set
+$A_N\subset(N/2,N]$ with
+\begin{equation}\label{bound}
+ |A_N|\gg\frac{N}{(\log N)^\beta(\log\log N)^\gamma}.
+\end{equation}
+Its elements are squarefree and all have the same number of prime
+factors. For every sufficiently large integer $N_0$, the union of
+these sets over $N=N_0^{2^j}$, $j=0,1,\ldots$, is LCM-triangle-free.
+\end{theorem}
+
+The leading exponent $\beta$ in the lower bound comes from
+Stef's work on the exceptional set in the divisor proximity problem
+\cite{stef,st}. Shin \cite{shin} observed the consequence
+$f(N)\ge N/(\log N)^{\beta+o(1)}$ by taking an interval with
+endpoint ratio two and excluding every close pair of divisors.
+We refine the secondary term in that formulation. The distinction
+between two kinds of separation is essential to the gain
+$3/2-\gamma$ in our argument.
+
+\section{Two kinds of divisor separation}
+
+Say a squarefree integer $n$ is \emph{separated} when it has no divisors
+$d<d'<2d$. Say it is \emph{separated at equal weight} if this
+exclusion holds for divisors with $\omega(d)=\omega(d')$.
+For example, $110$ is separated at equal weight but has the close
+divisors $10$ and $11$.
+
+\begin{proposition}\label{prop}
+For each sufficiently large $N$, among the squarefree integers in
+$(N/2,N]$ having a prime factor greater than $\sqrt N$, there are
+\begin{enumerate}
+\item $\gg N/((\log N)^\beta(\log\log N)^{3/2})$ separated integers,
+\item $\gg N/((\log N)^\beta(\log\log N)^\gamma)$ integers separated
+at equal weight.
+\end{enumerate}
+In each case all the integers counted may be chosen with a common
+value of $\omega$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Proposition~\ref{prop}]
+Take the second family in the proposition for each $A_N$. Suppose
+there is an LCM triangle in the union, and consider the largest
+scale $N$ occurring in it. A prime $p>\sqrt N$ in one member
+at that scale divides at least one more member, because it divides
+the least common multiple of the other two. Every smaller scale
+ends at or below $\sqrt N$. Thus two members $a<b$ lie at scale
+$N$, so $b<2a$ and $\omega(a)=\omega(b)$.
+
+Write $D$ for the common least common multiple. The two integers
+$D/b$ and $D/a$ divide the third member $c$, since
+$D/b=c/\gcd(b,c)$ and $D/a=c/\gcd(a,c)$. They have ratio
+$b/a<2$ and, as $D$ is squarefree, they have equal weight
+$\omega(D)-\omega(a)$. This contradicts the separation of $c$,
+regardless of its scale.
+\end{proof}
+
+The proof of Proposition~\ref{prop} uses a path count related to
+the order-statistic method for multiplication tables
+\cite{ford,schlitt}. We include the needed estimates.
+
+\section{Excursions and extra prime factors}
+
+Let $B_1,\ldots,B_k$ be independent Poisson variables of mean one.
+Put $S_0=0$, $S_i=i-\sum_{j\le i}B_j$, and write
+$\mathcal E_k$ for the event that all $S_i\ge0$ and $S_k=0$.
+
+\begin{lemma}\label{paths}
+Uniformly for $k\ge1$,
+\begin{align}
+ \Pr(\mathcal E_k)&\asymp (k+1)^{-3/2},\label{ballot}\\
+ \mathbb E\left[\sum_{i=1}^k3^{-S_i}
+      +\sum_{i=1}^k B_i3^{i-k}\,\bigg|\,\mathcal E_k\right]&\ll1.
+ \label{mean}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $n,h\ge0$ let $U_n(h)$ be the probability that the walk
+stays nonnegative through time $n$ and ends at $h$. Then
+\[
+ e^{-1}U_n(h)
+ =\frac{h+1}{n+1}\Pr\{\operatorname{Pois}(n+1)=n-h\}.
+\]
+Indeed, prepend a step $+1$ to obtain a strictly positive walk.
+For integer steps at most one and positive total $d$, exactly
+$d$ cyclic starting positions give strictly positive partial sums.
+To see this, let $m$ be the minimum of the partial sums including
+time zero. Start just after the last visit to each of
+$m,\ldots,m+d-1$. All these levels occur since upward steps are
+at most one. Each resulting walk stays positive, including after
+wrapping around, and any successful start must be such a last
+visit since it is below all subsequent levels and below $m+d$.
+Exchangeability now gives the identity.
+
+Stirling's formula at $h=0$ gives \eqref{ballot}, also valid
+at $k=0$ with the empty walk. Bounding the largest Poisson atom gives
+$U_n(h)\ll(h+1)(n+1)^{-3/2}$. Write $V_n(h)$ for the probability
+of going from $h$ to zero in $n$ steps without visiting a
+negative height. Prepending $h$
+steps $+1$ gives
+$V_n(h)\le e^h\Pr(\mathcal E_{n+h})\ll e^h(n+1)^{-3/2}$.
+Independence at time $i$ therefore gives
+\begin{align*}
+ \mathbb E[3^{-S_i}\mathbf1_{\mathcal E_k}]
+ &=\sum_{h\ge0}3^{-h}U_i(h)V_{k-i}(h)\\
+ &\ll \frac{\sum_{h\ge0}(h+1)(e/3)^h}
+ { (i+1)^{3/2}(k-i+1)^{3/2}} .
+\end{align*}
+Summing over $i$, splitting at $k/2$, and dividing by
+\eqref{ballot} proves the first expectation bound.
+
+For $j\ge k/2$ put $n=k-j$. Using
+$V_n(h)\le\Pr\{\operatorname{Pois}(n)=n+h\}$ and the estimate
+on $U_j(h)$ yields
+\[
+ \mathbb E[S_j\mid\mathcal E_k]\ll
+ \sum_{h\ge0} h(h+1)\Pr\{\operatorname{Pois}(n)=n+h\}
+ \le n+\sqrt n,
+\]
+by the variance formula and Cauchy--Schwarz. For $j<k/2$ we have
+$S_j\le j\le k-j$. Since $B_i\le1+S_{i-1}$ on the excursion,
+the second bound follows by summing a geometric series with a
+linear weight.
+\end{proof}
+
+\begin{lemma}\label{insertion}
+Let $r=0$ or $r=\lfloor(\log k)/(2L)\rfloor$.
+For all large $k$ there is a collection $\mathcal B$ of vectors
+$b=(b_1,\ldots,b_k)$ of nonnegative integers of sum $k+r$
+satisfying, with $s_i=b_1+\cdots+b_i$,
+\begin{align}
+ \sum_{b\in\mathcal B}\frac1{\prod_i b_i!}
+      &\gg e^k k^{-3/2},\label{mass}\\
+ b_i&\le2i,\qquad \sum_i b_i3^{i-k}\ll1,\label{size}\\
+ \sum_i \frac{3^{s_i-i}}{\sqrt{1+s_i}}&\ll1.
+ \label{balanced}
+\end{align}
+For $r=0$ one can omit the square root in \eqref{balanced}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{paths} and Markov's inequality, a fixed positive
+proportion of excursions have both sums in \eqref{mean} bounded
+by an absolute constant. We can additionally require
+$S_i\le k^{2/3}$ for $i\ge \lfloor k/2\rfloor$. Indeed the probability of any
+violation before conditioning is at most $k\exp(-k^{1/3}/2)$
+by the Poisson lower tail bound
+$\Pr\{\operatorname{Pois}(i)\le i-t\}\le\exp(-t^2/(2i))$
+for $0\le t\le i$, which follows from Markov's inequality applied to a decaying exponential.
+The surviving vectors $a=(B_1,\ldots,B_k)$ have total weight
+$\sum_a 1/\prod_i a_i!\gg e^k k^{-3/2}$ by \eqref{ballot}.
+
+Independently place $r$ extra objects uniformly in the $M$ bins
+of $I=\{\lfloor k/2\rfloor+1,\ldots,\lfloor3k/4\rfloor\}$,
+and let $b$ be the resulting vector.
+For each output in the support $\mathcal B$ of this procedure,
+$b_i\le i+r\mathbf1_{i\in I}\le2i$ and the size sum in
+\eqref{size} increases by at most $r3^{-k/4}$. Before the first
+insertion bin, $s_i=i-S_i$. Afterwards $s_i\ge i-k^{2/3}\ge k/3$
+for large $k$ and $s_i\le i-S_i+r$. Since $3^r\le\sqrt k$,
+each summand in \eqref{balanced} is $O(3^{-S_i})$.
+For $r=0$ the stronger assertion follows directly.
+
+It remains to control the multiplicity of the construction.
+Put $T=\sum_{i\in I}b_i$. Because the initial path stays
+nonnegative, $T\le M+k^{2/3}+r$. The weight arriving at $b$
+from all possible input vectors is at most
+\[
+ \frac{1}{\prod_i b_i!}\frac{r!}{M^r}
+ \sum_{\substack{\sum_{i\in I}d_i=r\\0\le d_i\le b_i}}
+ \prod_{i\in I}\binom{b_i}{d_i}
+ =\frac{1}{\prod_i b_i!}\frac{r!}{M^r}\binom{T}{r}.
+\]
+Here the $d_i$ count the insertions, and we have dropped
+restrictions on the input $a=b-d$. The multiplier is at most
+$(1+(k^{2/3}+r)/M)^r=O(1)$ since $r=O(\log k)$.
+Summing the arriving weights proves \eqref{mass}.
+\end{proof}
+
+\section{Separating divisors}
+
+\begin{proof}[Proof of Proposition~\ref{prop}]
+Use $r=0$ for unrestricted separation and
+$r=\lfloor(\log k)/(2L)\rfloor$ for equal weights.
+Fix a sufficiently large constant $A$, independent of $k$.
+In bin $i$ put the primes in
+\[
+ \mathcal P_i=\{p:A3^{i-1}<\log p\le A3^i\}.
+\]
+By Mertens' estimate $\sum_{p\le y}p^{-1}=\log\log y+C+
+O(1/\log y)$, the mass $W_i=\sum_{p\in\mathcal P_i}1/p$ satisfies
+\[
+ W_i=L+O(1/(A3^i)),\qquad
+ \prod_i W_i^{b_i}\asymp L^{k+r}
+ \quad (b\in\mathcal B),
+\]
+the product estimate following from $b_i\le2i$.
+The mass of the primes in a bin whose logarithms belong to any
+interval of length $2\log 2$ is $O(1/(A3^i))$ by the same estimate,
+applied after intersecting the intervals.
+
+For $b\in\mathcal B$, independently sample $b_i$ primes with
+replacement in bin $i$, giving each $p$ probability $1/(pW_i)$.
+List the samples in bin order, retaining the sampling order
+within each bin, as $p_1,\ldots,p_{k+r}$. We exclude all relations
+\begin{equation}\label{relation}
+ \left|\sum_{j=1}^{k+r}\epsilon_j\log p_j\right|<\log 2,
+ \qquad \epsilon\in\{-1,0,1\}^{k+r}\setminus\{0\},
+\end{equation}
+except that in the equal-weight case we exclude only those with
+$\sum_j\epsilon_j=0$. Both rules exclude repetitions of a prime.
+The resulting product $m=\prod_jp_j$ is squarefree and has the
+desired separation, since the difference of the indicator vectors
+of two divisor supports gives just such a sign vector.
+
+For a fixed sign vector whose last nonzero index lies in bin $i$,
+condition on all samples except that one. The interval estimate
+above bounds the conditional probability of \eqref{relation} by
+$O(1/(A3^i))$. There are at most $3^{s_i}$ such vectors.
+The number with zero sum is $O(3^{s_i}/\sqrt{1+s_i})$, since for
+any $s\ge0$ the probability of zero sum for $s$ independent uniform
+ternary signs is bounded by
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}
+ \left|\frac{1+2\cos t}{3}\right|^s\,dt
+ \ll (1+s)^{-1/2}.
+\]
+Here Fourier inversion gives the bound, and the integrand before
+raising to the power $s$ is at most $e^{-ct^2}$ for some $c>0$
+by its expansion at zero and compactness away from zero.
+A union bound and Lemma~\ref{insertion} now give failure probability
+$O(1/A)$ in either case. Choose $A$ large enough to make this
+at most $1/2$.
+
+For each successful product, unique factorization determines $b$.
+All $\prod_i b_i!$ orderings within its bins have probability
+$1/(m\prod_i W_i^{b_i})$ each. Thus the set $\mathcal M$ of
+distinct successful products satisfies
+\begin{equation}\label{harmonic}
+ \sum_{m\in\mathcal M}\frac1m
+ \ge \frac12\sum_{b\in\mathcal B}
+ \prod_{i=1}^k\frac{W_i^{b_i}}{b_i!}
+ \gg \frac{e^kL^{k+r}}{k^{3/2}}.
+\end{equation}
+Moreover $\log m\le A\sum_i b_i3^i\le C_1 A3^k$ for an absolute
+$C_1$ by \eqref{size}. Choose $k$ maximal with
+$C_1A3^k\le(\log N)/3$, so $m\le N^{1/3}$.
+For each $m$ take every prime $q$ with
+\[
+ N/(2m)<q\le N/m.
+\]
+The prime number theorem gives $\gg N/(m\log N)$ choices uniformly,
+since $N/m\ge N^{2/3}$. For large $N$ each $q>\sqrt N$ and
+$q>2m$, so the divisors of $mq$ divisible by $q$ are separated
+from the others by a factor greater than two. Within either group
+the required separation follows from that of $m$. The prime
+$q$ is recovered as the largest prime factor, and
+$\omega(mq)=k+r+1$.
+
+Finally $3^k\asymp\log N$, $k\asymp\log\log N$, and
+$(eL)^k\asymp(\log N)^{1-\beta}$. The extra factor $L^r$ is one
+in the first case and $\asymp k^{3/2-\gamma}$ in the second.
+Multiplying \eqref{harmonic} by a constant times $N/\log N$
+proves both assertions.
+\end{proof}
+
+\section{Scope and prior work}
+
+This lower estimate leaves the order of $f(N)$ undetermined.
+The density question $f(N)=o(N)$ has separate proposed proofs,
+including Wang's manuscript \cite{wang} and a Lean submission
+\cite{lean}. Shin \cite{shin} proposes the upper estimate
+$f(N)\ll N/(\log\log N)^c$ for some $c>0$. None is required here.
+The argument for the secondary factor uses the fixed number of
+prime factors of the two larger-scale members of a triangle.
+That forces a zero sum of the signs for the divisor comparison
+in the third member. The resulting square-root saving permits
+the extra insertions in Lemma~\ref{insertion}.
+
+Searches of GitHub, arXiv, the Erd\H{o}s Problems discussion,
+and the divisor proximity literature on 17 December 2026
+located the earlier leading exponent. We have not identified
+the equal-weight estimate \eqref{bound} or its infinite-set
+version in those sources. We rely on the published account
+\cite{st} for the statement of Stef's earlier estimate.
+No priority claim is made for any intermediate bound.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted in deriving, checking
+and writing the argument. The proof is analytic and has not
+been formalized in a proof assistant. The companion
+\texttt{checks.py} checks finite instances of the path counts,
+insertion inequalities, divisor test and union construction.
+Independent expert review and full priority checks remain outstanding.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).\\
+Original manuscript completed 17 December 2026, 16:06:46 UTC (08:06:46 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos536}{\texttt{problems/erdos536}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos}
+P. Erd\H{o}s, Some extremal problems in combinatorial number theory,
+\emph{Mathematical Essays Dedicated to A. J. Macintyre} (1970),
+123--133, especially p.~124.
+
+\bibitem{bloom}
+T. F. Bloom, \href{https://www.erdosproblems.com/536}{Erd\H{o}s
+Problem \#536} and
+\href{https://www.erdosproblems.com/forum/thread/536}{discussion},
+accessed 17 December 2026.
+
+\bibitem{stef}
+A. Stef, \emph{L'ensemble exceptionnel dans la conjecture
+d'Erd\H{o}s concernant la proximit\'e des diviseurs},
+doctoral thesis, Universit\'e Nancy~1, 1992.
+
+\bibitem{st}
+A. Stef and G. Tenenbaum,
+\href{https://tenenb.perso.math.cnrs.fr/PPP/NbsLexicographiques.pdf}
+{Entiers lexicographiques},
+\emph{Ramanujan J.} \textbf{2} (1998), 167--184, equation (1.6).
+
+\bibitem{shin}
+L. Shin,
+\href{https://github.com/La5u/erdos-536/blob/03806a7a683dc0564962b371f3064d787babdbca/paper/erdos536.tex}
+{A quantitative upper bound for sets avoiding equal pairwise
+least common multiples}, preprint, December 2026, introduction.
+
+\bibitem{ford}
+K. Ford, \href{https://arxiv.org/abs/math/0401223}
+{The distribution of integers with a divisor in a given interval},
+\emph{Ann. of Math.} \textbf{168} (2008), 367--433.
+
+\bibitem{schlitt}
+J. Schlitt, \href{https://arxiv.org/abs/2603.19212}
+{Multiplication tables for integers with restricted prime factors},
+arXiv:2603.19212 (2026).
+
+\bibitem{wang}
+S. Wang, \href{https://github.com/ShouqiaoW/erdos/tree/main/536}
+{A proposed complete solution to Erd\H{o}s Problem 536},
+preprint, 2026.
+
+\bibitem{lean}
+R. M. Wijaya, \href{https://github.com/deetilya/erdos-536-equal-lcm}
+{Pairwise equal least common multiples in dense sets},
+preprint and Lean submission, December 2026.
+\end{thebibliography}
+\end{document}

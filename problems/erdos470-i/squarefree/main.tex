@@ -1,0 +1,446 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Squarefree odd weird numbers need at least eleven prime factors},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Squarefree odd weird numbers need\\[3pt]at least eleven prime factors\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+\end{center}
+
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DD}{\mathcal D}
+\begin{abstract}
+We give a computer-assisted candidate proof that an odd squarefree
+weird number has at least eleven prime factors, and at least seventeen
+if it is coprime to three. There is no bound on the size of the
+primes or on the excess. A direct representation at the last prime
+removes one level of the search for small deficiencies. In the
+remaining searches we test a set of missing excesses simultaneously
+by one division at each candidate penultimate prime.
+The existence of odd weird numbers remains open.
+\end{abstract}
+
+\section{Statement and background}
+Let $\sigma(m)$ be the divisor sum, $s(m)=\sigma(m)-m$,
+$D(m)=m-s(m)$ and $E(m)=-D(m)$. Write $\PP(m)$ for the set
+of subset sums of distinct proper positive divisors, including
+zero. Set $\DD(m)=\PP(m)\cup(m+\PP(m))$. A number $m$ is
+weird if $E(m)>0$ and $m\notin\PP(m)$. Complementation
+shows that the latter condition is equivalent to $E(m)\notin\PP(m)$.
+
+\begin{theorem}\label{thm}
+Every odd squarefree weird number $n$ satisfies
+$\omega(n)\ge 11$. If $3\nmid n$, then $\omega(n)\ge 17$.
+Here $\omega(n)$ counts distinct prime factors.
+\end{theorem}
+
+This concerns part~(i) of Erd\H{o}s Problem 470 \cite{EP}.
+Barmase and Gemini 4 Neon \cite{B} and agy-erdos470 \cite{A}
+report squarefree exclusions through seven primes.
+Regnier's Run~221 \cite{R} concerns a related spacing inequality
+on deficient squarefree integers through eight primes.
+Run~267 of that project gives substantially higher bounds in the
+special case of excess two. We allow every positive excess.
+We use the interval methods of \cite{seven,nine}, Yu's cutoff
+\cite{yu} and the four-prime restriction of \cite{cluster}.
+Our two searches are specific to squarefree inputs.
+
+It suffices to take a divisor $m$ of $n$ minimal under divisibility
+with $\sigma(m)/m\ge2$. A representation of that divisor by its
+proper divisors scales to one of $n$. Hence we may suppose that $n$
+itself is minimal and that every proper divisor is deficient.
+Write $K=10$ for the general exclusion or $K=16$ for the exclusion
+away from three, and suppose $\omega(n)\le K$. We call the product
+of the first few primes of $n$, in increasing order, a prefix.
+
+\section{Intervals and the final prime}
+A prefix $m$ has an interval at $b$ if
+$[b,s(m)-b]\subseteq\PP(m)$, using integer intervals. Put
+$T(m)=s(m)-2b+1$. A gap bound $G$ means that consecutive
+members of $\PP(m)$ differ by at most $G$. For a new prime $q$,
+\[
+ \PP(mq)=\PP(m)+\{0,m\}+q\PP(m),\qquad
+ D(mq)=qD(m)-\sigma(m).
+\]
+If $r$ primes remain starting at $q$, abundance implies the following
+with $\ell$ running over primes only.
+\begin{equation}\label{mass}
+ \frac{D(m)}{2m}<1-\prod_{\ell\mid n/m}(1+1/\ell)^{-1}
+ \le \sum_{\ell\mid n/m}\frac1\ell \le \frac rq .
+\end{equation}
+
+\begin{lemma}\label{carry}
+Suppose $m$ is deficient with an interval at $b$, $T(m)\ge m/3$
+and gap bound $G$. If $qG\le T(m)$ then $mq$ retains both
+the interval at $b$ and the gap bound. For fixed $b\ge1$ the
+ratio $T(m)/m$ increases under adjoining primes.
+\end{lemma}
+\begin{proof}
+Translate the interval by $q\PP(m)$. Consecutive translates
+touch or overlap and the resulting length in integer points is
+$T(m)+qs(m)\ge m$. Its translate by $m$ finishes the interval.
+The sums below $b$ persist, with the opposite end supplied by
+complements. Finally $T(m)/m=\sigma(m)/m-1-(2b-1)/m$.
+\end{proof}
+
+\begin{lemma}\label{last}
+Assume the hypotheses on $m$ in Lemma~\ref{carry}, with $G\le7$,
+$b\le13860$ and $m\ge10^8$. If $n=mq$ is weird, then $E(n)<b$.
+\end{lemma}
+\begin{proof}
+For $qG\le T(m)$ this follows from Lemma~\ref{carry} and
+$s(n)-E(n)=n>b$. Otherwise $q>m/21$, so $D(m)<42$ by
+\eqref{mass}. Also $D(m)\ge2$ by parity. With $E=E(n)$ we have
+$\sigma(m)-E=qD(m)>b$. The intervals in $\DD(m)$ therefore
+represent any such $E\ge b$ except possibly when
+\[
+                     s(m)-b<E<m+b.
+\]
+In this gap, $qD(m)=\sigma(m)-E<m+b$, hence $q<(m+b)/2$.
+The bounds on $m,b,D(m)$ now give
+\[
+ b<s(m)-b-(m+b)/2<E-q<m+b-m/21<s(m)-b.
+\]
+Thus $E-q\in\PP(m)$, and adding the proper divisor $q$ represents
+$E$ as well.
+\end{proof}
+
+\section{The initial intervals and small deficiencies}
+Here and below the finite counts are obtained by the accompanying
+programs. We detail the stopping rules to specify what the counts
+cover. At $m$ with $r$ further primes allowed, let $p_1,\ldots,p_r$
+be the smallest consecutive primes starting at a trial prime $p_1$
+larger than the last prime of $m$. A necessary test for an extension
+by one to $r$ primes starting at $p_1$ with final deficiency
+at most $C\ge0$ is
+\begin{equation}\label{test}
+ \frac{\sigma(m)}m\prod_{i=1}^r(1+1/p_i)
+                  \ge 2-\frac{C}{mp_1}.
+\end{equation}
+This follows by maximizing the divisor ratio and using $mp_1$
+as a lower bound for the final number. Failure ends the loop
+by monotonicity. For abundance use $C=0$.
+
+Starting at $1$, with first trial prime $3$ or $5$ respectively,
+\texttt{seed} enumerates increasing primes using \eqref{test}.
+At three or more prime factors, it computes the proper sums by
+bit shifts. Starting at one, for each weight $a$ replace the
+integer $x$ by the bitwise union of $x$ and $2^a x$. The bit
+at position $t$ indicates that $t$ is attainable. The program
+chooses $b$ one above the largest missing sum through $s(m)/2$
+and stops as soon as $8b<s(m)$ and $2s(m)\ge m$.
+Reflection gives the interval. A gap bound $G$ is the maximum
+of $a$ minus the sum of all preceding weights in increasing order.
+Indeed adjoining a weight forms the union of the old sums and a
+translate, so only separation between their spans can increase
+the bound.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Range & Initial prefixes & With candidates & Values counted
+ & Last pairs\\
+\midrule
+$K=10$ except $1155$ &46&13&14&13087\\
+$K=16$, $3\nmid n$ &8&5&19&53447\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every viable path stops at a deficient prefix $a$ with four or
+five primes, $T(a)\ge a/3$, $G\le7$ and $b\le13860$.
+The table omits the special prefix $1155$ treated below.
+The last three columns refer to the excess search in
+Section~\ref{search}.
+
+For each ordinary prefix $a$ put
+\[
+             C_a=\left\lfloor
+        \frac{2(K-\omega(a))Ga}{T(a)}\right\rfloor .
+\]
+By \eqref{mass} and monotonicity of $T(m)/m$, a first failure
+of $qG\le T(m)$ at $m$ extending $a$, possibly $m=a$, requires
+$D(m)\le C_a$. The calculation \texttt{low} excludes positive
+deficiencies through $C_a$ at all such $m$ with $\omega(m)\le K-2$,
+with one adjustment. For $K=16$, $a=5005$, the bound $C_a\le165$
+is used through twelve primes. At thirteen or fourteen primes a failure
+has $r\le3$, $G=4$ and $T(m)=m-D(m)-2b+1>0.99m$ since $m>10^8$.
+Thus $D(m)<24/0.99<25$. The calculation uses $24$ through
+fourteen primes.
+
+In detail, \texttt{low} checks the current prefix before extending
+it. For a positive deficiency one must have $p_1>\sigma(m)/D(m)$.
+Use \eqref{test} for two or more remaining slots. For one slot,
+$1\le p_1D(m)-\sigma(m)\le C$ gives the entire interval to test.
+The odd integer $g=\gcd(m,\sigma(m))$ divides the deficiency
+of every squarefree extension, so $2g>C$ excludes the branch
+by parity. All loops over initial primes in these searches use
+the Eratosthenes sieve through three million with an assertion
+of sufficient range. The last short interval uses trial division.
+
+Consequently any first failure can only occur with $K-1$ primes
+already present. Their product is at least
+$3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29>10^8$.
+Lemma~\ref{last} now shows $E(n)<b$. The same conclusion follows
+from the interval if no failure occurs.
+
+\section{The exceptional prefix 1155}
+Write $h=1155$, $S=\sigma(h)=2304$. Here $K=10$. The interval
+at three holds at $h$. Every prefix $m$ from $h$ onward satisfies
+$s(m)\ge0.99m$ and $D(m)\equiv6\bmod12$, since $3\mid m$ and
+$12\mid\sigma(m)$. Hence this interval, if maintained up to $n$,
+represents the excess.
+
+We recall a special case of Yu's cutoff \cite{yu,nine}.
+If a deficient prefix $m$ has the interval at three, this persists
+for $q\le s(m)-5$. Indeed write $s=s(m)$ and $T=s-5$. The gap
+bound is two. If $2q\le T$, Lemma~\ref{carry} applies.
+For $T/2<q\le T$,
+translating $[3,s-3]$ by $q$ times $0,1$ and $[3,s-3]$ gives
+\[
+         [3,q+s-3],\qquad [3q+3,(s-3)q+s-3].
+\]
+The translate of the first interval by $m$ joins the two since
+$m\le q+T$ and $2q\le m+T$. The upper end is past $s(mq)/2$,
+so reflection finishes.
+
+Consider the first failure $q>s(m)-5$. With $r$ primes left,
+\eqref{mass} gives $D(m)<2mr/(s(m)-4)$, hence $D(m)=6$ and
+$r\ge3$. At most three primes have been added to $h$.
+They exceed $384$ since $D(hp)=6p-2304$ must be positive at
+every proper prefix. The calculation \texttt{low} with $C=6$
+finds only
+\[
+           h,\qquad M=815634435=h\cdot547\cdot1291 .
+\]
+We address $M$ separately below.
+
+\subsection*{Failure at the first prime after $h$}
+The first new prime $p$ is at least $1151$, since the cutoff is
+$1144$ and $1145,1147,1149$ are divisible by $5,31,3$ respectively.
+One or two such primes cannot make $h$ abundant, by \eqref{mass}.
+Let $q$ be the second. Enumerating $p,q$ by \eqref{test} with
+six and five slots gives $15519$ pairs.
+
+Set $B=12h=13860$. We use the three-coordinate argument
+of \cite{nine}. Write $D=\DD(h)$ and $Y=D+pD+qD$ with total
+$U=S(1+p+q)$. There are nine missing integers in $[0,S]$ for $D$.
+For each pair the computation verifies
+\[
+ p\le S,\quad 28q\le\min(80h,Sp),\quad U-2B+1\ge2pq,
+       \qquad [B,80h-1]\subseteq Y .
+\]
+For $80h\le x\le U/2$ take $28$ consecutive integers $j$ starting
+at $\max(0,\lceil(x-pS)/q\rceil)$ and write $x-jq=ip+v$,
+$0\le v<p$. The starting index is at most $S/2$, and
+$0\le x-jq\le pS$ by the bounds on $28q$. Each of $i,j,v$
+lies in $[0,S]$. The quotients are distinct since $q>p$ and
+the remainders are distinct since $p,q$ are coprime and $p>28$.
+At most $27$ choices lose a coordinate to a missing integer.
+Reflection thus gives the interval from $B$ to $U-B$.
+
+Adding $pq\PP(h)$ joins all translates since the gap bound at $h$
+is two. This gives the interval at $B$ for $hpq$. The program
+also verifies a gap bound of six for $Y$ by the ordered weights
+test, so the sums below $B$ and their reflections give the same
+bound at $hpq$. It checks $T(hpq)\ge0.95hpq$. A first failure
+of Lemma~\ref{carry} with at least two primes remaining would
+now require
+\[
+                  D(m)<2\cdot4\cdot6/0.95<52 .
+\]
+The search \texttt{low} with initial prime at least $1151$,
+up to four extra primes and $C=52$, gives only $h$.
+For a failure at the last prime apply Lemma~\ref{last}, since
+$hpq>10^8$. We conclude $E(n)<B$. Among the pairs only $1944$
+leave at least one such excess congruent to six modulo twelve,
+missing from $Y$, and divisible by $\gcd(hpq,\sigma(hpq))$.
+
+\subsection*{Failure at $M$}
+Theorem~1 of \cite{cluster} excludes this case even with repeated
+primes. We give the squarefree calculation separately to make
+its dependence on the offset restriction explicit. Now the first
+new prime is at least $M-10$. The only primes in $[M-10,M+26]$
+are $M-4$ and $M+26$. Three primes cannot suffice, as
+$1/(M-4)+2/(M+26)<3/M$. Thus there are four primes $p<q<r<w$.
+The bounds in Section~1 of \cite{cluster}, obtained by
+\eqref{mass} and trial division, are
+\[
+ M-4\le p\le4M/3-47,\qquad M+26\le q\le\lfloor3M/2\rfloor-81,
+ \qquad r<2M-40.
+\]
+Lemmas~2 and 3 there give, with $x=E(n)-M$,
+\[
+      x\equiv3\bmod12,\qquad
+      \{p,q,r\}\subseteq\{x-2,x+2,x+4,x+8\}.
+\]
+These two lemmas are the external analytic input in this case.
+In particular $M-12\le x\le4M/3-45$. The program
+\texttt{cluster.py} checks the endpoint inequalities and sieves
+the four progressions by primes through the square root of the
+largest possible entry. For the resulting $220361$ triples
+it puts $a=Mpqr$ and checks directly that
+\[
+               w=\frac{\sigma(a)-M-x}{D(a)}
+\]
+is never an integer exceeding $r$. This finishes the case.
+
+\section{Excluding the missing excesses}\label{search}
+For an ordinary initial prefix $a$, let $g=\gcd(a,\sigma(a))$.
+The excess is divisible by $g$ and congruent to two modulo four,
+so we retain the integers $e\equiv2g\bmod4g$ with
+$0<e<b$ missing from $\PP(a)$. Values in the earlier table
+are counted separately at each prefix. For $K=10$ only $6,30$
+occur on the ordinary prefixes. For $h=1155$ use the lists at
+$hpq$ above. Write $a=h$ for the divisor supplying the coefficients
+in that case.
+
+At each deficient prefix $m$ with current list, write
+$S_m=\sigma(m)$ and $d=D(m)$. A completion with a single further
+prime must use $(S_m-e)/d$. The computation finds no integral
+quotient above the last prime. With more primes to come, the
+next prime $p$ must exceed $S_m/d$ by minimality. For at least
+three slots we enumerate such $p$ by \eqref{test}, dropping any
+$e$ not divisible by $\gcd(mp,\sigma(mp))$. We also drop values
+made representable by inserting the coins $pt$ for $t\mid a$.
+These are distinct from earlier coins and are proper divisors
+when more primes follow. Positive weights allow truncating the
+bit vector above the largest remaining target. If the list
+empties, stop. Otherwise recurse.
+
+With two slots remaining, one-prime completions have already
+been checked. For an actual pair $p<q$, \eqref{mass} and
+$D(mp)=dp-S_m$ give
+\[
+  \max\{P^+(m),S_m/d\}<p<4m/d,\qquad
+              q=\frac{S_m(p+1)-e}{dp-S_m},
+\]
+where $P^+(m)$ denotes the greatest prime factor. The code in \texttt{pairs.cpp} traverses integers coprime to
+$30030$ in this range, including the upper endpoint if integral.
+It checks that $P^+(m)>13$ for every row and that every skipped
+residue has a factor among $2,3,5,7,11,13$. With $f=dp-S_m$
+it computes $S_m(p+1)\bmod f$ once and tests every target in
+that residue class for $q>p$. It checks $m<2^{82}$ and
+$\lfloor4m/d\rfloor<2^{40}$ before the loop. Thus
+$dp\le4m<2^{84}$ and $S_m(p+1)$ and $fp$ are below $2^{124}$,
+within unsigned 128-bit arithmetic. All mathematical operations
+in the Python searches use unbounded integers.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Terminal test & $K=10$ & $K=16$, $3\nmid n$\\
+\midrule
+Rows & $670428$ & $53447$\\
+Largest integer upper bound & $3814810270$ & $32009787$\\
+Integers tested as $p$ & $1874871173$ & $72351688$\\
+Integral completions with $q>p$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $K=16$ the additional check \texttt{audit16.py} uses the
+same prefix generation but tries all $377298248$ integers in
+the terminal ranges. Direct division for every listed target
+gives no integral quotient.
+This rules out every listed excess and proves
+Theorem~\ref{thm}, subject to the computations and the two
+cited offset lemmas. \hfill$\square$
+
+\section*{AI assistance and verification}
+This unrefereed preprint is a candidate result. Zachary J. Lewis
+is the sole human author. OpenAI Codex assisted in developing
+the proof, writing the verification programs, reviewing the
+arguments and preparing the manuscript. There has been no
+independent human mathematical review or formal verification.
+The auxiliary Python replay shares the initial enumeration.
+Searches of GitHub, arXiv and public problem records did not
+identify the combined theorem. No priority claim is made.
+
+Run \texttt{sh verify.sh} with Python 3.10 or newer and a C++17
+compiler supporting unsigned 128-bit integers. Run
+\texttt{python3 audit16.py} for the additional exhaustive
+terminal check.
+
+\smallskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 16:13:10 UTC (08:13:10 PST). Original manuscript completed 17 December 2026, 16:06:10 UTC (08:06:10 PST).
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/squarefree}{\texttt{problems/erdos470-i/squarefree}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{EP}
+T.~F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470},
+part (i).
+
+\bibitem{B}
+S.~Barmase and Gemini 4 Neon,
+\href{https://github.com/shu195/odd-weird-sqfree-bound}{Exhaustive
+certification of squarefree odd weird numbers}, GitHub,
+November 2026.
+
+\bibitem{A}
+agy-erdos470,
+\href{https://isitsolved.com/journal/2611.00114/erdos-problem-470-odd-weird-numbers-literature-synthesis}{Erd\H{o}s Problem 470 (odd weird numbers)},
+Is it solved?, 2611.00114, version 2, November 2026.
+
+\bibitem{R}
+A.~Regnier, \href{https://github.com/AndrewRegnier/erdos-470}{Erd\H{o}s
+Problem 470(i)}, research repository, especially
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/rank221.md}{Run 221}
+and \href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/run267.md}{Run 267},
+accessed December 17, 2026.
+
+\bibitem{seven}
+Z.~J.~Lewis, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/arithmetic/seven}{Possible excesses of odd weird numbers on seven primes},
+preprint, December 2026.
+
+\bibitem{nine}
+Z.~J.~Lewis, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/nine}{Ten distinct primes for three classes of odd weird numbers},
+preprint, December 2026.
+
+\bibitem{yu}
+Y.~Yu,
+\href{https://doi.org/10.5281/zenodo.24701729}{The odd weird number
+problem (Erdos Problem 470). A prime-power cutoff and constructions
+with prescribed exponents}, Zenodo preprint, December 2026.
+
+\bibitem{cluster}
+Z.~J.~Lewis, \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/structure/cluster}{Odd weird multiples of 815634435 require five more primes},
+preprint, December 2026.
+\end{thebibliography}
+\end{document}

@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T15:56:12Z` (`2026-12-17T07:56:12-08:00`)
+Last updated: `2026-12-17T16:13:10Z` (`2026-12-17T08:13:10-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 101 PDFs from LaTeX source, re-verify all 20 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 108 PDFs from LaTeX source, re-verify all 20 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -251,6 +251,42 @@ sh problems/rank-two-nonreal/verify.sh
 | [100. Local descent for weighted centers of median graphs](problems/median-radius/) | The program checks small dimensions. The sharp asymptotic uses the unrefereed circuit lower bound of Kuhlmann, Oertel and Wengiel. |
 | [101. Arbitrarily many nonreal zeros in rank two](problems/rank-two-nonreal/) | The verifier checks 28 exact Laguerre certificates and two sets of direct lattice counts. The asymptotic proof uses stationary phase and complex analysis. |
 
+### Preprints 102–108
+
+The first four papers concern Erdős 470(i). None settles the existence of an odd weird number. Read the proof in each paper along with the computational checks. Use Python 3.11 or later with assertions enabled and a 64-bit system with g++, GMP and GMPXX. Run these commands from the repository root. The first command downloads an external dependency at a specific Git revision. The driver checks its SHA-256 digest before import.
+
+```sh
+set -eu
+work=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/grp06/erdos-470/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound/finite.py -o "$work/finite.py"
+p=problems/erdos470-i
+python3 -IB "$p/abundancy/check.py" "$work/finite.py" > "$work/bound"
+diff -u "$p/abundancy/check.txt" "$work/bound"
+sh "$p/largest/verify.sh"
+sh "$p/squarefree/verify.sh" > "$work/squarefree"
+diff -u "$p/squarefree/verify.txt" "$work/squarefree"
+python3 -B "$p/squarefree/audit16.py" > "$work/audit"
+diff -u "$p/squarefree/audit16.txt" "$work/audit"
+sh "$p/squares/verify.sh"
+for q in erdos536 erdos675
+do
+    python3 -IB "problems/$q/checks.py" > "$work/$q"
+    diff -u "problems/$q/checks.txt" "$work/$q"
+done
+python3 -IB problems/erdos866/check.py > "$work/erdos866"
+diff -u problems/erdos866/check.txt "$work/erdos866"
+```
+
+| Paper | What the programs establish |
+|---|---|
+| [102. A one percent bound for the excess of an odd weird number](problems/erdos470-i/abundancy/) | Two finite index bounds, pairing inequalities and cutoff calculations. The full proof also uses the written [arguments of grp06](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). |
+| [103. The three largest prime factors of an odd weird number](problems/erdos470-i/largest/) | Three exclusions with two choices of filters and search order in one C++ implementation. Both runs rely on the same interval lemma. |
+| [104. Squarefree odd weird numbers need at least eleven prime factors](problems/erdos470-i/squarefree/) | Deficiency and excess searches, offset triples and last-pair tests. The optional all-integer replay uses the same prefix enumeration. The proof invokes two lemmas from [paper 5](problems/erdos470-i/structure/cluster/). |
+| [105. Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/) | Interval certificates and signed divisor-sum equations. The four rows characterize the primitive case. No solution of a row was found. |
+| [106. Equal-weight divisor separation and LCM triangles](problems/erdos536/) | Finite probability identities, multiplicity bounds and examples. The asymptotic argument is in the manuscript. |
+| [107. A quantitative sieve for squarefree returns](problems/erdos675/) | Polynomial inequalities and averages on finite spaces. The first-return and short-interval estimates rely on the written proof. |
+| [108. Six summands and generalized Sidon sets](problems/erdos866/) | Small four-average equivalence tests and examples of both constructions. These tests do not certify the asymptotic estimates. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -268,4 +304,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 101 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 108 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
