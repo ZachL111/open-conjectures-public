@@ -1,0 +1,227 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={An interval test for unit fractions without gcds},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A sieve without gcds}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries An interval test for unit fractions\\[.15em] without gcds\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:41 UTC (09:41 PST)\par}
+\end{center}
+\begin{abstract}
+For fixed $m\ge4$ we decide for all primes $N<p\le2N$ whether $m/p$ is a sum of three unit fractions in deterministic $N(\log N)^{O_m(1)}$ bit time. In the Type I search, a product of two or three rows is tested against groups of two or three primes. A modular iteration recovers the largest valuation in each group. This lets us generate candidates without any gcd, individual prime extraction or smooth--rough split. We verify candidates by completing unit-fraction witnesses on progressions of primes. This answers a computational question of Dahan in an explicit model allowing grouped divisibility information. Universal solvability for $m=4$ remains open.
+\end{abstract}
+
+\newcommand{\soft}{\widetilde O_m}
+\section{What the search computes}
+For integers $N\ge m\ge4$ consider
+\begin{equation}\label{es}
+ \frac{m}{p}=\frac1x+\frac1y+\frac1z,\qquad
+ N<p\le 2N,\quad p\text{ prime},\quad x,y,z\in\Z_{>0}.
+\end{equation}
+Type I means that exactly one denominator is divisible by $p$, Type II that exactly two are. Clearing denominators and $m>3$ rule out the other possibilities. We write $\soft(X)$ for $O_m(X(\log(2N))^{O_m(1)})$. We charge large-integer operations by their bit complexity, using standard quasi-linear multiplication and division \cite{BZ}. Random-access indices cost at most a logarithmic factor.
+
+\begin{theorem}\label{main}
+There is a deterministic algorithm using $\soft(N)$ bit time and space to mark both types of \eqref{es} separately. Its Type I pass has the following properties for the rows $M=mu^2d+1$, $ud\le N$.
+\begin{enumerate}
+\item It uses no factoring subroutine, gcd, extraction of prime divisors of the rows, or separation into smooth and rough parts of any product of rows.
+\item It makes one common list of candidates for every two or three rows. For candidate generation those rows enter only through their product. The list is completed before testing any prime for a witness.
+\item For each candidate the final checks are on primes in at most two arithmetic progressions. They solve for one missing parameter of a unit-fraction witness. No successful test is used to generate another candidate.
+\end{enumerate}
+\end{theorem}
+
+Dahan \cite[Section 7, p.~45]{D} asks for a quasi-linear Type I pass without integer factorization for $m=4$. An earlier quasi-linear enumeration by Nano-AI \cite{Nano} uses selective batch extraction of prime divisors. Our preceding paper \cite{Old} uses one aggregate gcd and grouped tests of individual rows. We replace both steps, and give a simpler dictionary search. Including the left endpoint of the interval only requires a second run at $\lceil N/2\rceil$ and filtering, with small cases handled directly.
+
+\paragraph{Meaning of the restriction.}
+We allow a prime sieve, arithmetic modulo products of known primes, and information on whether \emph{some} member of a group divides a product of rows, including a bound on multiplicity. The algorithm does not have to identify that member. This is an operational restriction, not a secrecy property. The input, intermediate residues or a successful witness may make a divisor easy to infer. A stronger prohibition on any such inference or on even grouped prime tests would be a different question.
+
+\section{Verifying witnesses on two progressions}
+We use Pomerance and Weingartner \cite[Corollaries 2.2, 2.4 and Lemma 7.4]{PW}. All parameters are positive integers. For Type I a necessary and sufficient condition is
+\begin{equation}\label{one}
+ p\equiv-f\pmod{mud},\qquad f\mid M=mu^2d+1,\qquad ud\le N.
+\end{equation}
+Indeed their choice ensures $mud\le2p+1\le4N+1$. For Type II the corresponding criterion is
+\begin{equation}\label{two}
+ p\equiv-e\pmod{muv},\qquad e\mid u+v,\quad u\le v,\quad uv\le N.
+\end{equation}
+For the range use $muv\le p+e\le p+2uv$ and exchange $u,v$ if needed.
+
+For Type II use a multiples sieve through $2N$ for the lists of divisors of $u+v$, and mark the primes on the resulting progressions. For Type I put
+\[
+ q=mud,\qquad M=qu+1,\qquad B=\lfloor\sqrt{mN^2+1}\rfloor.
+\]
+It suffices to have a list including every $e\mid M$ with $e^2\le M$, since $f$ in \eqref{one} is either $e$ or $M/e$. We allow extra entries $1\le e\le B$. After the list is fixed, skip entries with $e^2>M$. Sieve primes on the following two progressions and compute the indicated quantities.
+\[
+\begin{array}{c|c|c}
+ \text{progression} & \text{integer by construction} & \text{test for integrality}\\ \hline
+ p\equiv-e\pmod q & c=(p+e)/q & v=(pu+c)/e\\[2pt]
+ pe\equiv-1\pmod q & v=(pe+1)/q & c=(v+u)/e
+\end{array}
+\]
+A success gives positive integers $v,c$ and
+\[
+ qvc=p(u+v)+c,\qquad (x,y,z)=(puvd,ucd,vcd).
+\]
+Indeed in the first case $v(qc-p)=pu+c$. In the second, $qv=pe+1$ and $ec=v+u$. This gives \eqref{es} directly. In either case $f=qc-p$ satisfies $vf=pu+c$ and
+\[
+ f(u+v)=c(qu+1).
+\]
+In the first case $f=e$, so $f\le M$. In the second $f e=M$, again giving $f\le M$. Thus $c\le u+(p+1)/q<p$ since $1\le u<p$ and $4u(p-u)\ge4(p-1)>p+1$. The identity $vf=pu+c$ now gives $p\nmid v$, so this is Type I.
+
+Conversely suppose \eqref{one} holds. For $f=e$, $c$ is integral by definition and $pu+c=cM-ue$ is divisible by $e$. For $f=M/e$, we have $pe\equiv-M\equiv-1\pmod q$, and $q(v+u)=pe+M$ is divisible by $e$. Since $e\mid M$, it is coprime to $q$, so $c$ is integral. These tests verify the necessary divisibility on the relevant primes and can reveal factors. They do not filter or refine lists by testing divisibility of individual rows.
+
+For the second progression an inverse of $e$ modulo $q$ is needed only when it exists. Compute $w=e^{\varphi(q)-1}\bmod q$, and use $p\equiv-w\bmod q$ exactly when $ew\equiv1\bmod q$. Euler's theorem gives this rule. All totients through $mN$ can be computed in $\soft(N)$ time by subtracting values at proper divisors from $\sum_{a\mid b}\varphi(a)=b$, processing $a$ in increasing order and updating proper multiples.
+
+\section{Grouped valuations without gcds}
+Take all primes through $B$ not dividing $m$, paired consecutively with one triple at the end if necessary. There are at least two. For $m\ge16$ use Bertrand's postulate on $(m,2m)$ and $(2m,4m)$ since $B\ge4m$. For $4\le m<16$ this follows by inspection. For a group with product $G$ put $F_G=\prod_{p\mid G}(p-1)$, computed when the group is formed. The key of a positive integer $z$ is the sparse vector of nonzero entries
+\[
+ h_G(z)=\max_{p\mid G} v_p(z).
+\]
+For example $p$, $p'$ and $pp'$ have identical keys for two primes in the same group. We use the following computation on a whole group.
+
+\begin{lemma}\label{iter}
+Given $G,F_G$ and $1\le z<2^H$, one can compute $h_G(z)$ in time polynomial in $H+\log G$ by modular arithmetic with the whole group and exact division by $G$.
+\end{lemma}
+\begin{proof}
+Start at $X=z$. Stop if $X^{F_G}\equiv1\pmod G$. Otherwise use
+\[
+ L=G^H F_G,\qquad
+ X\longleftarrow\frac{\big(X+(G-1)X^{1+L}\big)\bmod G^{H+1}}{G}
+\]
+and repeat. Return the number of replacements.
+
+At a prime $p\mid G$, the exponent $L$ is a multiple of $\varphi(p^{H+1})$. If $p\nmid X$, the numerator before division is congruent to $GX\bmod p^{H+1}$, of valuation one. If $1\le v_p(X)\le H$, the power term vanishes modulo $p^{H+1}$ since $1+L\ge H+1$. The numerator has valuation exactly $v_p(X)$ in this case. As $G$ is squarefree, division is exact and the new valuations are $\max(0,v_p(X)-1)$. In particular the new residue is positive. The stopping test is equivalent to every valuation being zero by Fermat's theorem. This proves the claim in at most $H$ iterations. Binary powering and division involve integers of polynomial bit length.
+\end{proof}
+
+\begin{lemma}\label{keys}
+For $\soft(N)$ positive integers $z<2^H$, $H=O_m(\log N)$, all sparse keys can be computed in $\soft(N)$ bit time and space.
+\end{lemma}
+\begin{proof}
+Build a balanced binary product tree on the integers. At the root begin with every group. At a node of product $A$ retain an incoming group precisely when
+\[
+ A^{F_G}\not\equiv1\pmod G.
+\]
+Send retained groups to both children. A group is retained exactly when some prime of the group divides the node product, so a group present at any leaf survives its entire path. At a leaf apply Lemma~\ref{iter} for the retained groups. These steps use only group moduli.
+
+For a node, compute $A\bmod G$ for its entire incoming list with one product and remainder tree on that list. Reduce $A$ modulo the product, then push remainders down the tree \cite{Bern}. With quasi-linear arithmetic, cost up to logarithms is the bit length of $A$ plus the sum of the bit lengths of its incoming moduli. Indeed the sum of node lengths at each level of the remainder tree is bounded by that of the input lengths. The modular powering then costs only polylogarithmic time per incoming group. At each level of the tree of integers, node product lengths sum to $\soft(N)$. Also a node of product $A$ retains at most $\log_2 A$ groups since they have disjoint primes. Thus the next level has $\soft(N)$ incoming groups in total. Both trees have logarithmic depth, giving the asserted bounds.
+\end{proof}
+
+\section{A dictionary and its cost}
+In a dictionary store each $1\le e\le B$ with $e^{\varphi(m)}\equiv1\pmod m$ under its key. This retains exactly the entries coprime to $m$, hence every needed divisor since $M\equiv1\pmod m$. Sort the rows by $ud$, and put consecutive rows in pairs with one final triple if needed. Values of $ud$ differ by a factor at most three within each such group, since every value from $1$ through $N$ occurs. For each group take its product $A$. Apply Lemma~\ref{keys} to these products and to the dictionary entries, with $H=3\lceil\log_2(mN^2+2)\rceil$. In the tree of products the leaves are the products of two or three rows. There are no individual row nodes.
+
+For a product $A$, enumerate all keys $k$ with $0\le k_G\le h_G(A)$ and look them up in the dictionary by binary search. Concatenate the corresponding lists and use the result for each of the associated rows. Every needed divisor is present by monotonicity of valuations. Writing $\tau$ for the number of divisors,
+\[
+ \#\{k\}=\prod_G(1+h_G(A))\le\tau(A),\qquad
+ \#\{\text{entries returned}\}\le\prod_G(1+h_G(A))^3\le\tau(A)^3.
+\]
+Indeed every dictionary prime is in some group, and each of the at most three primes in a group can have exponent at most $h_G(A)$ in a returned entry. Products over groups here are counting bounds. The algorithm just enumerates sparse keys and retrieves lists. Its cost per product is $\soft(\tau(A)^3)$ including unsuccessful lookups.
+
+\begin{lemma}\label{moment}
+For fixed $j\ge1$, on a dyadic box $U\le u<2U$, $D\le d<2D$ with $U,D\le N$,
+\[
+ \sum_{u,d}\tau(mu^2d+1)^j=\soft(UD).
+\]
+The same estimate holds for $u+d$. The implicit logarithmic exponents may also depend on $j$.
+\end{lemma}
+\begin{proof}
+Let $W=\max(U,D)$. For $W=1$ the claim is immediate. The argument $n$ of $\tau$ is at most $W^{C_m}$ for some fixed integer $C_m$ and all $W\ge2$. Set aside prime factors larger than $W$, counted with multiplicity. There are at most $C_m$ of these. Collect the remaining prime factors in any order into consecutive groups of product at most $W$, starting a new group only when the next prime would make the product too large. The products of any two successive groups multiply to more than $W$. There are therefore at most $2C_m+1$ groups. Submultiplicativity gives
+\[
+ \tau(n)^j\ \le\ 2^{jC_m}\sum_{\substack{a\mid n\\a\le W}}\tau(a)^{j(2C_m+1)}.
+\]
+The decomposition is used only to prove this inequality.
+
+For fixed $a\le W$ and fixed shorter coordinate, the longer coordinate lies in at most $2\tau(a)$ residue classes modulo $a$ when $a\mid n$. For a linear congruence this is immediate since solvability forces the coefficient to be invertible for $mu^2d+1$ as a function of $d$. For a quadratic one, $md$ must be invertible and we need square roots of a unit. If a root exists divide by it to reduce to square roots of $1$. There are at most two at each odd prime power and four at a power of two, by factoring $(x-1)(x+1)$ and using $\gcd(x-1,x+1)\mid2$. Apply the Chinese remainder theorem. Thus at most $4UD\,\tau(a)/a$ pairs contribute for this $a$.
+
+For any fixed power $j$, $\sum_{a\le W}\tau(a)^j/a\ll_j(\log(2W))^{O_j(1)}$. To see this, set $\sigma=1+1/\log W$ and dominate the sum by $\mathrm e\sum_{a\ge1}\tau(a)^j/a^\sigma$, where $\mathrm e=\exp(1)$. Each Euler factor is $1+2^jp^{-\sigma}+O_j(p^{-2\sigma})$, so the product is $\ll_j\zeta(\sigma)^{2^j}$ and $\zeta(\sigma)\le1+\log W$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+There are $O(N\log N)$ rows. For a product $A$ of at most three rows we have
+\[
+ \tau(A)^3\le\prod_{M\ \mathrm{in}\ A}\tau(M)^3\le\sum_{M\ \mathrm{in}\ A}\tau(M)^9
+\]
+by bounding each factor by the largest. Each candidate for a row costs $\soft(1+N/(ud))$ including both progressions, even on failures. These weights are comparable for all rows in a product. Thus including the dictionary search it suffices to bound
+\[
+ \sum_{ud\le N}(1+N/(ud))\tau(mu^2d+1)^9.
+\]
+Lemma~\ref{moment} gives $\soft(N)$ on each of $O(\log^2 N)$ boxes with $UD\le N$. The Type II cost follows in the same way with $d=v$, argument $u+v$, and $j=1$. Standard prime and multiples sieves cost $\soft(N)$. This proves the time and space claims.
+\end{proof}
+
+\paragraph{Limitations.}
+The logarithmic powers are large. The accompanying program checks the modular iteration, completeness of the candidate lists, and both types against direct search at small sizes. It is no benchmark. The interpretation of the computational question remains subject to review.
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:41 UTC (09:41 PST).
+Original manuscript completed 17 December 2026, 17:32 UTC (09:32 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-packets}{\texttt{problems/erdos-straus-packets}}.
+
+\begin{thebibliography}{9}
+\bibitem{D} B.~Dahan.
+\href{https://arxiv.org/abs/2608.24035v2}{Sieve dimension and search depth for the Erdős--Straus conjecture, $n\equiv1\pmod{24}$}. 2026, Section 7, p.~45.
+\bibitem{PW} C.~Pomerance and A.~Weingartner.
+\href{https://math.dartmouth.edu/~carlp/ESS-ExceptionsV8.pdf}{Exceptions to the Erdős--Straus--Schinzel conjecture}. Author manuscript.
+\bibitem{Nano} Nano-AI repository.
+\href{https://github.com/Nano-AI/erdos-straus/blob/52d6a9f45ddc15d69f196591eac1a9c38b583b56/article/interval-sieve.tex}{A quasi-linear interval sieve for the Erdős--Straus equation}. Draft, 14 December 2026.
+\bibitem{Old} Z.~J.~Lewis. \emph{Quasi-linear interval tests for unit fractions}. Preprint 126, 17 December 2026.
+\bibitem{Bern} D.~J.~Bernstein.
+\href{https://swc-math.github.io/aws/2006/06BernsteinNotes.pdf}{Integer factorization}. Arizona Winter School notes, 2006.
+\bibitem{BZ} R.~P.~Brent and P.~Zimmermann.
+\href{https://doi.org/10.1017/CBO9780511921698}{Modern Computer Arithmetic}. Cambridge University Press, 2010.
+\end{thebibliography}
+\end{document}

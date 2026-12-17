@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T17:40:52Z` (`2026-12-17T09:40:52-08:00`)
+Last updated: `2026-12-17T17:41:42Z` (`2026-12-17T09:41:42-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 135 PDFs from LaTeX source, re-verify all 31 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 140 PDFs from LaTeX source, re-verify all 33 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (31 Papers)
+## 2. Lean 4.33.1 Formalizations (33 Papers)
 
-All 31 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 33 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -58,6 +58,17 @@ All 31 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | [problems/erdos470-i/squares/lean](problems/erdos470-i/squares/lean/) | Mathlib `0df444a360ea` | Sufficiency and primitivity of the four rows, the deficiency-one criterion and the implication from excess two. The converse uses the candidate reduction as an explicit hypothesis. |
 | [Prime pairs and the excess of an odd weird number](problems/erdos470-i/packing/packing.pdf) | [problems/erdos470-i/packing/lean](problems/erdos470-i/packing/lean/) | Mathlib `0df444a360ea` | Interval extension using complementary sums on two disjoint scaled copies, including a pair near a double. The prime selection, computations and descent remain outside Lean. |
 | [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | [problems/erdos470-i/carries/lean](problems/erdos470-i/carries/lean/) | Mathlib `0df444a360ea` | The stabilization theorem for every positive base and fresh prime, the four special tests and the example showing the cutoff can be attained. |
+| [Prime triples and the arithmetic derivative](problems/prime-triples/prime-triples.pdf) | [problems/prime-triples/lean](problems/prime-triples/lean/) | Mathlib `0df444a360ea` | Lean checks the change of variables, collision and residue identities, a local identity and the implication from unbounded triples to the derivative statement. The analytic existence proof remains on paper. |
+| [Parity tests and dissociated columns](problems/davenport-codes/davenport-codes.pdf) | [problems/davenport-codes/lean](problems/davenport-codes/lean/) | Mathlib `0df444a360ea` | Lean proves the binary syndrome bound with factor (2m + 1)ᵠ and dissociation of the seven columns. The group algebra, sharper dimension estimate and orbit classification are outside Lean. |
+
+### Checking papers 136, 137 in Lean
+
+Each project pins Mathlib. The scripts elevate warnings to errors and print the axiom dependencies. Compare their output with the corresponding checked.txt.
+
+~~~sh
+(cd problems/prime-triples/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/davenport-codes/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+~~~
 
 ### Checking the four odd weird number projects
 
@@ -427,6 +438,26 @@ Each link below leads to the instructions and dependencies for that paper.
 | [134. Subgraphs of minimum degree two on 21, 27, 33 or 39 vertices](problems/erdos614/) | Finite checks of cycle configurations and path lengths. The asymptotic bounds and stability argument are on paper. |
 | [135. Thin additive bases with two representation bounds](problems/erdos1192/) | Small-group checks of the lifting and counting identities. The asymptotic construction is on paper. |
 
+### Preprints 136–140
+
+Run from the repository root with Python 3.11 or later and assertions enabled.
+
+~~~sh
+sh problems/prime-triples/verify.sh
+sh problems/davenport-codes/verify.sh
+sh problems/carmichael-converse/verify.sh
+sh problems/giuga-rankin/verify.sh
+sh problems/erdos-straus-packets/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [136. Prime triples and the arithmetic derivative](problems/prime-triples/) | Tests collision identities, signed moments, square-root multiplicities and local factors. The limiting estimates are written proofs. |
+| [137. Parity tests and dissociated columns](problems/davenport-codes/) | Enumerates the ternary profiles and their orbits. The classification uses this finite computation. The general group algebra bound is a written proof. |
+| [138. A converse for Pomerance’s counting conjecture](problems/carmichael-converse/) | Tests stopping divisors, rough parts and product counts on finite examples. The analytic argument is on paper. |
+| [139. Counting counterexamples to the Giuga primality test](problems/giuga-rankin/) | Checks reduced exponent arithmetic, recovery by congruences and a partition identity. No nonexistence assertion follows. |
+| [140. An interval test for unit fractions without gcds](problems/erdos-straus-packets/) | Compares the modular iteration, candidate lists and final marks with direct search. The tests still use grouped divisibility. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -444,4 +475,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 135 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 140 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

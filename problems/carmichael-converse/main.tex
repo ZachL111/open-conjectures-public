@@ -1,0 +1,315 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A converse for Pomerance’s counting conjecture},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{A converse for Carmichael numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A converse for Pomerance's\\[.15em] counting conjecture\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:41 UTC (09:41 PST)\par}
+\end{center}
+
+\begin{abstract}
+Pomerance's conjectured count of Carmichael numbers forces many
+primes $p$ with $p-1$ smooth apart from a single common factor.
+The common factor has logarithm negligible even on the scale of the
+density loss. We prove this implication unconditionally. Assuming
+the generalized Riemann hypothesis for Dirichlet $L$-functions,
+we also obtain the converse by adapting Granville's construction.
+The scale of the primes is allowed to vary in a narrow logarithmic
+range. Neither density assertion is established here.
+\end{abstract}
+
+\section{A shifted-prime criterion}
+Write $P^+(n)$ for the largest prime factor, with $P^+(1)=1$.
+Let $C(X)$ count composite squarefree $n\le X$ satisfying
+$p-1\mid n-1$ for all primes $p\mid n$. These are precisely the
+Carmichael numbers by Korselt's criterion. Throughout, $\log_j$ denotes
+the $j$-fold iterated natural logarithm. Put
+\[
+ L=\log X,\qquad v=\log L,\qquad w=\log v,\qquad \eta=w/v .
+\]
+Consider the following two assertions as the respective real parameter
+tends to infinity.
+
+\begin{description}
+\item[(C)] $C(X)=X^{1-(1+o(1))\eta}$.
+\item[(S)] For every sufficiently large $y$, set $s=\log y$,
+$t=\log s$ and $\rho=t/s$. One can choose $Y=Y(y)$ and a positive
+integer $d=d(y)$ with
+\[
+ \log Y=s^{2+o(1)},\qquad
+ \frac{t\log Y}{s^2}\longrightarrow\infty,\qquad
+ \log d=o(\rho\log Y)
+\]
+such that
+\[
+ \#\{p\in (Y/2,Y]:p\text{ prime},\ d\mid p-1,\
+     P^+((p-1)/d)\le y\}\ \ge\ Y^{1-(1+o(1))\rho}.
+\]
+\end{description}
+
+\begin{theorem}\label{main}
+Assertion \textup{(C)} implies \textup{(S)}. Under the generalized
+Riemann hypothesis for Dirichlet $L$-functions, \textup{(S)}
+implies \textup{(C)}.
+\end{theorem}
+
+Pomerance \cite[(13)]{P} gives the upper bound in (C).
+Granville \cite[Theorem 1.3]{G} gives a sufficient hypothesis on
+smooth shifted primes on prescribed scales. Our necessity argument
+does not recover that hypothesis. It finds a scale and allows a
+common multiplier $d$. The lower-bound argument below follows
+\cite[Proposition 1.4]{G} closely, retaining the character-sum
+assumption explicitly. Its role here is to show that the losses in
+the necessary condition are admissible. The main new issue is to
+extract the primes from (C) in the first place.
+
+\section{A modulus forced by a large count}
+For squarefree $a$, let $\lambda(a)=\lcm_{p\mid a}(p-1)$,
+with $\lambda(1)=1$. Fix $0<\epsilon<1/100$ and assume (C).
+We claim that for all sufficiently large $X$ there is
+$M\le D=\exp(3\eta L)$ with
+\begin{equation}\label{force}
+ \sum_{p-1\mid M}p^{-1+(1+\epsilon)\eta}
+ \ge \epsilon\eta L/4.
+\end{equation}
+All sums indexed by $p$ or $q$ below are prime sums.
+
+First discard $n\le X/D^3$. If $p\mid n$ and $p>D$, write
+$n=bp$. Then $b>1$ and $p-1\mid b-1$. The number of possibilities
+is at most $\sum_{2\le b\le X/D}\tau(b-1)\ll (X/D)\log X$,
+where $\tau$ counts positive divisors. In the remaining cases
+multiply the prime divisors of $n$ in increasing order, stopping at
+the first product $a$ for which $a\ge X/D^3$ or $\lambda(a)>D$.
+We have $a\le X/D^2$ and $\lambda(a)\le D^2$.
+Necessarily $a\mid n$ and $\lambda(a)\mid n-1$, so these
+two moduli are coprime. Thus at most $2X/(a\lambda(a))$
+values of $n$ correspond to this $a$. The cases
+$\lambda(a)>D$ contribute $O(X\log X/D)$.
+
+In the other cases put $b_0=(1+\epsilon)\eta$. Their count is at most
+\[
+ 2X(X/D^3)^{-b_0}
+ \sum_{M\le D}\frac1M
+ \prod_{p-1\mid M}(1+p^{-1+b_0}).
+\]
+Here we enlarged the sum with $\lambda(a)=M$ to one with
+$\lambda(a)\mid M$ after keeping the exact denominator.
+If \eqref{force} fails for every $M$, the logarithm of this last bound
+is at most $L-(1+3\epsilon/4+o(1))\eta L$, since
+$b_0\log D=o(\eta L)$. Together the bounds contradict (C).
+
+\section{Where the prime weight lies}
+For $M\le D$ define
+\[
+ V_M(b)=\sum_{e\mid M} e^{-1+b}.
+\]
+For $b=c\eta$ and fixed $1/2<c<2$,
+\begin{equation}\label{div}
+ \log V_M(b)\le \sum_{q\mid M}q^{-1+b}+O(1)
+ \ll_c v^c\log v .
+\end{equation}
+Indeed $L^b=v^c$, so Mertens' estimate treats $q\le L$.
+The number of other prime factors is at most $\log D/v$,
+and their contribution is $O(\eta v^{c-1})$.
+The same estimate majorizes the logarithm of
+$\sum_{p-1\mid M}p^{-1+b}$ by comparison with the divisors of $M$.
+
+Set
+\[
+ b_-=(1-\epsilon)\eta,\quad b_+=(1+2\epsilon)\eta,
+ \qquad T=\frac{v^2}{8\epsilon w},\quad W=v^{2+4\epsilon}.
+\]
+The contribution to \eqref{force} from $p\le e^T$ is at most
+$e^{2\epsilon\eta T} V_M(b_-)\le \exp(v/4+o(v))$.
+That from $p>e^W$ is at most
+$e^{-\epsilon\eta W}V_M(b_+)=o(1)$. Both are $o(\eta L)$.
+
+Now put $\delta=\epsilon^{1/3}$, $y=L^{1/(1-\delta)}$
+and let $R(e)$ be the product of the full prime powers of $e$
+on primes exceeding $y$. With $\gamma=\delta/2$ we have
+\begin{equation}\label{tilt}
+ \log\sum_{e\mid M}e^{-1+b_-}R(e)^\gamma=o(v).
+\end{equation}
+In fact the small primes satisfy \eqref{div} with $c=1-\epsilon$.
+The remaining contribution is bounded by $O((\log D)y^{-1+b_-+\gamma})=o(1)$
+by the geometric series and $(1-\gamma)/(1-\delta)>1$.
+Consequently primes in $[e^T,e^W]$ with
+$R(p-1)>p^{h\eta}$, where $h=6\epsilon/\delta$, contribute
+at most $\exp(o(v))$ to \eqref{force}. Indeed $\gamma h=3\epsilon$
+so that $p^{-1+b_0}\le (p-1)^{-1+b_-}R(p-1)^\gamma$ there.
+
+For some dyadic interval $(Y/2,Y]$ meeting $[e^T,e^W]$ the remaining
+weight is at least one, since there are only $O(W)$ such intervals.
+There are at least $(Y/2)^{1-b_0}$ contributing primes and
+at most $Y^{h\eta}$ possible values $d=R(p-1)$. Fix a most frequent
+one. At least
+\[
+ \tfrac12 Y^{1-(1+\epsilon+h)\eta}
+\]
+primes share this $d\le Y^{h\eta}$.
+
+Given $y$, we applied (C) at $X=\exp(y^{1-\delta})$.
+Thus $v=(1-\delta)s$ and $w=t+\log(1-\delta)$.
+For each fixed $\epsilon$ the bounds hold for all sufficiently
+large $y$. Let $\epsilon$ decrease to zero sufficiently slowly,
+by taking a sequence of fixed values and increasing the corresponding
+thresholds for $y$ as needed. Then $\eta/\rho\to1$, $h\to0$,
+and $T\le\log Y\le W+\log 2$ gives both conditions on the scale.
+This proves (S).
+
+\section{Returning to Carmichael numbers}
+Assume (S) and the stated hypothesis on Dirichlet $L$-functions.
+Set $y=L/v^{12}$. We have $\rho\sim\eta$,
+$\log Y=v^{2+o(1)}$ and $v/\log Y=o(\eta)$.
+The primes in (S) satisfy $p-1\mid M$ with
+\[
+ M=d\prod_{q\le y}q^{\lfloor\log Y/\log q\rfloor},
+ \qquad \log M\le \log d+\pi(y)\log Y\le L/v^9
+\]
+for large $X$. Delete all primes dividing $M$, at most $O(L)$
+in number. The set $\mathcal P$ left has
+$N\ge Y^{1-(1+o(1))\eta}$. Let $k=\lceil10\log Y\rceil$
+and $D'=MY^k$. The only use of the hypothesis is the classical
+estimate for nonprincipal characters $\psi$ of modulus $\le (D')^2$,
+\[
+ \left|\sum_{Y/2<p\le Y}\psi(p)\right|
+ \ll \sqrt Y\log^2(D'Y)\le Y^{1/2+o(1)}.
+\]
+See \cite[(2.1)]{G}. The estimate follows by differencing
+the prime sums. Imprimitive characters incur at most $O(\log D')$
+additional omissions.
+
+We recall the character argument to check uniformity for these
+parameters. Let $\mathcal X$ consist of nonprincipal primitive
+characters of conductor $\le D'$ whose sums on $\mathcal P$ have
+absolute value at least $N/3$. If $K=|\mathcal X|$, rotate each
+sum by a constant of modulus one to make it positive. By
+Cauchy--Schwarz on $\mathcal P$, enlarging the sum of squares to
+all primes in $(Y/2,Y]$,
+\[
+ K^2N/9 \le KY+K^2 Y^{1/2+o(1)}.
+\]
+Distinct primitive characters give nonprincipal cross terms.
+Thus $K\le 10Y/N$. Choose $k$ primes independently and uniformly
+in $(Y/2,Y]$ avoiding divisors of $M$. For $\chi\in\mathcal X$
+the mean of $|(1+\chi(q))/2|^2$ is at most $1/2+o(1)$
+by the character estimate and the prime number theorem. The
+expected sum over $\chi\in\mathcal X$ of the products
+$\prod_{j\le k}|(1+\chi(q_j))/2|$ is at most
+$K(1/2+o(1))^{k/2}=o(1)$. The collision probability is $o(1)$.
+Fix distinct $q_j$ with this sum below $1/10$.
+
+Let $M'=\lcm(M,q_1-1,\ldots,q_k-1)\le D'$,
+$H=(\Z/M'\Z)^\times$, and remove the $q_j$ from $\mathcal P$,
+leaving $N'\ge N-k$ primes. All these primes and the $q_j$
+are units modulo $M'$ since a prime in the interval cannot divide
+another such prime minus one for large $Y$. Indeed the only
+possible multiple is itself and the primes are odd.
+
+Put $a=v^{-1}$ and $m=\lfloor L/((1+2a)\log Y)\rfloor$.
+Select each remaining prime independently with probability
+$z=m/N'$ and each $q_j$ independently with probability $1/2$.
+The probability that the product is $1$ modulo $M'$ is the
+sum over characters of $H$ of the expected character value,
+divided by $|H|$. The principal term before division is one.
+Characters induced by $\mathcal X$ contribute at most $1/10$
+in absolute sum. For any other nonprincipal character $\chi$,
+the absolute expectation is at most
+\[
+ \prod_{p\in\mathcal P\setminus\{q_j\}} |1-z+z\chi(p)|
+ \le \exp\left(-z(1-z)\sum_{p\in\mathcal P\setminus\{q_j\}}
+ (1-\Re\chi(p))\right)\le e^{-m/4},
+\]
+since the real part of its remaining sum is at most $N/3+k$.
+Here $\log |H|\le\log D'=o(a^2m)$ and $k=o(am)$.
+A Chernoff bound gives probability at most $2e^{-a^2m/3}$
+for selecting outside $[(1-a)m,(1+a)m]$ of the $N'$ primes.
+Thus successful choices within this interval have probability
+at least $1/(2|H|)$.
+
+Each such outcome gives a distinct squarefree composite at most
+$Y^{(1+a)m+k}\le X$. Every prime divisor minus one divides $M'$,
+so the product is Carmichael. Each outcome has probability
+at most $z^{(1-a)m}$. It follows that
+\[
+ \log C(X)\ge (1-a)m(\log N'-\log m)-\log(2|H|)
+ \ge L-(1+o(1))\eta L,
+\]
+because $a=o(\eta)$ and $\log m\le v=o(\eta\log Y)$.
+This proves the converse under the stated hypothesis.
+\hfill$\square$
+
+\section*{Scope}
+The accompanying exact checks test the stopping rule, the extraction
+of common factors and small character-counting examples. The
+asymptotic proof is written. In particular, (S) remains a problem
+on shifted primes. The construction in the last section uses the
+method of Granville with Claude, including the auxiliary primes.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:41 UTC (09:41 PST).
+Original manuscript completed 17 December 2026, 17:36 UTC (09:36 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/carmichael-converse}{\texttt{problems/carmichael-converse}}.
+
+\begin{thebibliography}{9}
+\bibitem{G} A. Granville with Claude,
+\href{https://arxiv.org/abs/2612.25606}{\emph{The number of Carmichael numbers up to $x$}},
+arXiv:2612.25606v1 (2026).
+\bibitem{P} C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/PDF/paper32.pdf}{\emph{On the distribution of pseudoprimes}},
+Math. Comp. 37 (1981), 587--593.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,489 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Parity tests and dissociated columns},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Parity tests and dissociated columns}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Parity tests and dissociated columns\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:41 UTC (09:41 PST)\par}
+\end{center}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\D}{\mathsf D_{\pm}}
+\newcommand{\De}{\mathsf D^e_{\pm}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rank}{\operatorname{rank}}
+
+\begin{abstract}
+Write $\D(G)$ for the plus-minus weighted Davenport constant.
+We prove
+$\D(C_2\oplus C_3^r)=1+r+\max\{t:3^t\le 2(r+t)+1\}$
+for all $r$. This also gives the even plus-minus constant of $C_3^r$.
+For $q$ binary factors with $1\le q\le r$, the corresponding value
+is $r+q\log_3(r/q)+O(q)$, uniformly.
+For groups of exponent nine we prove
+$\D(C_3^r\oplus C_9^s)=1+r+4s$ when $r\ge 3s$.
+In particular $\D(C_3^3\oplus C_9)=8$. We classify the extremal
+sequences in this group up to signs, order and automorphisms.
+The methods use a rank bound for parity tests, a group algebra
+calculation and an explicit seven-column construction.
+The classification uses a finite search. We describe what the
+results imply for subgroup codes on the nine-cycle.
+\end{abstract}
+
+\section{Two exact ranges}
+
+Write $C_b$ for the additive cyclic group of order $b$ and use
+nonnegative integer ranks throughout. A sequence of columns
+$g_1,\ldots,g_m$ of a finite abelian group $G$ is \emph{dissociated}
+if
+\[
+ \sum_{i=1}^m \epsilon_i g_i=0,\qquad
+ \epsilon_i\in\{-1,0,1\}
+ \quad\Longrightarrow\quad
+ \epsilon_i=0\ \text{for every }i .
+\]
+Equivalently its $2^m$ subset sums are distinct. The largest possible
+$m$ is $d(G)=\D(G)-1$, so $d(G)\le\lfloor\log_2|G|\rfloor$.
+Write $\De(G)$ for the least sequence length forcing a nonempty
+signed zero-sum using an even number of columns.
+
+\begin{theorem}\label{binary}
+Put $T(r)=\max\{t\ge0:3^t\le2(r+t)+1\}$. Then
+\[
+ \D(C_2\oplus C_3^r)=\De(C_3^r)=1+r+T(r).
+\]
+The common value is strictly less than $1+\lfloor\log_2(2\cdot3^r)\rfloor$
+exactly when $r\ge4$. More generally, uniformly for $1\le q\le r$,
+\[
+ \D(C_2^q\oplus C_3^r)=r+q\log_3(r/q)+O(q).
+\]
+\end{theorem}
+
+The dissertation abstract of Perez-Lavin~\cite{PL} describes the
+comparison with the elementary upper bound as the ternary rank
+increases. Theorem~\ref{binary} proves eventual strictness and
+identifies the exact exceptions. Here $C_3^r$ means $r$ copies of
+$C_3$. For $r=2,3$ one does attain the elementary bound with one
+binary factor. In particular, one should specify the small ranks
+when making this comparison. The thresholds
+for $T(r)\ge2,3,4$ are $2,10,36$.
+
+\begin{theorem}\label{nine}
+For all $r,s$,
+\[
+ r+3s+\min\{s,\lfloor r/3\rfloor\}
+ \ \le\ d(C_3^r\oplus C_9^s)\ \le\ r+4s.
+\]
+Consequently $d(C_3^r\oplus C_9^s)=r+4s$ for $r\ge3s$.
+For $s=1$ the lower bound is exact for every $r$.
+All dissociated sequences of length seven in $C_3^3\oplus C_9$
+are equivalent under automorphisms, permutations of terms and
+individual changes of sign.
+\end{theorem}
+
+Marchan, Ordaz and Schmid~\cite[Sec.~6]{MOS} singled out
+$C_3^3\oplus C_9$ for investigation. They proved the case
+$C_3^2\oplus C_9$ in their Theorem~5.3. They also asked for examples
+strictly between their optimized cyclic-decomposition lower bound
+and the subset-sum upper bound, and for unbounded gaps below
+the latter beyond elementary 3-groups. Taking $r=4s$ gives
+\[
+ 7s < d(C_3^{4s}\oplus C_9^s)=8s < \lfloor6s\log_2 3\rfloor
+ \qquad(s\ge1).
+\]
+The left endpoint is the best sum of the cyclic values, since
+the orders of the cyclic factors of a 3-group are unique.
+Both gaps tend to infinity. This gives one way of meeting both
+requirements simultaneously. We make no priority claim for the
+existence of examples.
+
+\section{A rank bound from binary tests}
+
+Consider $m$ columns $(b_i,a_i)\in\F_2^q\oplus\F_3^r$.
+Write $f(x)=\sum_i x_i a_i$ for $x\in\F_3^m$. For each pair $x,y$
+the balanced lifts of $x_i-y_i$ are signed coefficients, and their
+binary residues are precisely the indicators of $x_i\ne y_i$.
+Thus dissociation is equivalent to
+\begin{equation}\label{sep}
+ x\ne y,\ f(x)=f(y)
+ \quad\Longrightarrow\quad
+ \sum_{i:x_i\ne y_i}b_i\ne0 .
+\end{equation}
+In the converse direction take $y=0$.
+
+\begin{lemma}\label{rank}
+For any map $f:\F_3^m\to\F_3^r$ and binary labels satisfying
+\eqref{sep},
+\[
+ 3^m\le 3^r \sum_{j=0}^{\min(q,m)}2^j\binom mj
+ \le 3^r(2m+1)^q .
+\]
+\end{lemma}
+\begin{proof}
+For one fiber $X$ of $f$, let $x,y$ run over $X$. The matrix
+with entries
+\begin{equation}\label{matrix}
+ \prod_{h=1}^q\left(1+\sum_{i=1}^m b_{ih}[x_i\ne y_i]\right)
+ \quad\text{over }\F_2
+\end{equation}
+is the identity. Here $b_{ih}$ is coordinate $h$ of $b_i$.
+For fixed $x$ the row is a linear combination of functions of
+at most $q$ of the coordinates of $y$. On a single ternary
+coordinate the functions $1,[y_i=0],[y_i=1]$ form a basis.
+Therefore the rows lie in the span of products of at most $q$
+nonconstant basis functions on distinct coordinates. Counting these
+products bounds $|X|$ by the displayed sum. Sum over at most
+$3^r$ fibers. For the last inequality, each such product is specified
+by an ordered list of its factors padded to length $q$ with ones.
+There are $2m+1$ options in each slot.
+\end{proof}
+
+This dimension argument extends to labels in any finite abelian
+2-group $A=\bigoplus_h C_{2^{a_h}}$. The signed coefficient
+in the $i$th position is now the balanced lift $\epsilon_i(x,y)$
+of $x_i-y_i$. Require $\sum_i \epsilon_i(x,y)b_i\ne0$ for distinct
+$x,y$ in each fiber. Then in Lemma~\ref{rank} one can use
+$q=\sum_h(2^{a_h}-1)$. Indeed in $\F_2[A]$ write $X^g$ for the
+monomial corresponding to $g$. The matrix of coefficients of $X^0$
+in
+\[
+ \prod_{i=1}^m\big(1+(X^{\epsilon_i(x,y)b_i}-1)\big)
+\]
+is the identity on a fiber. Products of more than $q$ parenthesized
+differences vanish. To see this, put $z_h=X^{e_h}-1$ for the cyclic
+generators. Each difference has zero constant term in the $z_h$,
+and $z_h^{2^{a_h}}=0$ in characteristic two. The same count of
+functions of at most $q$ coordinates proves the assertion.
+
+\subsection{Exactness for one binary test}
+
+For $q=1$ the lemma gives $m\le r+T(r)$. The even problem
+corresponds to setting every $b_i=1$, so has the same upper bound
+on the length avoiding its forbidden relation.
+
+Take $t=T(r)$ and $m=r+t$. In the dual of $\F_3^t$ list one
+nonzero linear form from each one-dimensional subspace, adding
+zero forms to make $m$ entries. There are $(3^t-1)/2\le m$
+nonzero forms. Their evaluations give an injective linear map
+$\F_3^t\to\F_3^m$. A nonzero vector has exactly $3^{t-1}$
+nonzero entries in its image, since $3^t-3^{t-1}$ forms
+are nonzero on it before identifying each pair of opposites.
+This weight is odd. Choose a linear $f$ with kernel this
+$t$-dimensional image and take all binary labels equal to one.
+Condition~\eqref{sep} follows. This is the ternary simplex code
+with zero coordinates appended.
+
+To verify the cutoff for strictness, $T(0),\ldots,T(9)$ are
+$1,1,2,2,2,2,2,2,2,2$. For $r\ge4$,
+$3^{\lfloor r/2\rfloor+1}>2(r+\lfloor r/2\rfloor+1)+1$,
+by checking $4,5$ and advancing by two. Since $3^t-2t$
+increases for $t\ge1$, we have $T(r)\le\lfloor r/2\rfloor$.
+Now $r+T(r)+1\le1+r\log_2 3$, proving strictness.
+The four smaller ranks give equality.
+
+\paragraph{Which sequences work?}
+For a single binary test one can also describe every admissible
+sequence. Let the kernel of the ternary matrix have dimension $t>0$
+and choose coordinates on it. Restrict all $m$ coordinate projections
+to the kernel. For each projective class of nonzero linear forms on
+$\F_3^t$, count the restrictions in that class whose binary label
+is one. The exact condition for dissociation is that \emph{every one
+of these counts is odd}.
+
+Indeed, on the projective points and forms let $M$ have binary
+entries $[l(x)\ne0]$. Every row and column has $3^{t-1}$ ones.
+Two different columns have $2\cdot3^{t-2}$ common ones since the
+forms are linearly independent. For $t=1$ there is just one column.
+Thus $M^\mathsf{T}M=I$ over $\F_2$. Condition~\eqref{sep} says
+that multiplying the vector of count parities by $M$ gives the
+all-ones vector. The unique solution is the all-ones vector.
+
+\subsection{Many binary tests}
+
+For the lower bound in Theorem~\ref{binary}, split $r$ as evenly
+as possible into $q$ integers $r_i$. Take direct sums of the
+one-factor constructions. This gives at least
+$r+q\lfloor\log_3(2\lfloor r/q\rfloor+1)\rfloor$ columns.
+For the upper bound use $m=d(C_2^q\oplus C_3^r)$. Then
+$q\le m\le q+r\log_2 3<3r$. With $u=q/(2m)\le1$,
+\[
+ \sum_{j\le q}2^j\binom mj
+ \le u^{-q}(1+2u)^m \le(2\mathrm e m/q)^q.
+\]
+Lemma~\ref{rank} gives $m\le r+q\log_3(6\mathrm e r/q)$, as required.
+
+\section{Seven columns of exponent nine}
+
+We use the group algebra method of Olson~\cite{Olson}. In
+$\F_3[G]$, with $G=C_3^r\oplus C_9^s$, consider the product
+\[
+ B=\prod_{i=1}^m (1+X^{g_i}+X^{-g_i})
+   =X^{-\sum_i g_i}\prod_{i=1}^m(X^{g_i}-1)^2 .
+\]
+If the sequence is dissociated, the coefficient of $X^0$ is one.
+Use the cyclic variables $z_h=X^{e_h}-1$ as above. They satisfy
+$z_h^3=0$ for ternary factors and $z_h^9=0$ for factors of order
+nine. Thus $2m\le2r+8s$. At equality only the monomial using every
+variable to its largest allowed power can survive. Multiplication
+by every $X^{e_h}=1+z_h$ fixes this monomial. Hence all coefficients
+of $B$ are one, and the columns generate $G$.
+
+For the construction take the columns of
+\begin{equation}\label{seven}
+ \begin{pmatrix}
+ -1&-1& 1&0& 0&0&0\\
+  1&-1& 0&1& 0&0&0\\
+  0&-1& 0&0&-1&1&0\\
+  4& 1& 1&1& 1&1&1
+ \end{pmatrix},
+\end{equation}
+reducing the first three rows modulo three and the fourth modulo
+nine. Write $[v]$ for the balanced lift of $v\in\F_3$.
+If a signed relation exists, its first six entries have the form
+\[
+ a,b,[a+b],[b-a],e,[b+e],\qquad a,b,e\in\{-1,0,1\}.
+\]
+The last entry must be $[e-b-a]$, by the last row modulo three.
+The table gives the last row modulo nine. Negating a triple
+negates the result, so these rows suffice.
+\[
+\begin{array}{c|rrr}
+ (a,b)\backslash e&-1&0&1\\ \hline
+ (0,0)&6&0&3\\
+(0,1)&3&3&3\\
+(1,-1)&3&3&6\\
+(1,0)&3&3&6\\
+(1,1)&3&6&3\\
+\end{array}
+\]
+No nonzero relation is possible. One may use $k=\min(s,\lfloor
+r/3\rfloor)$ disjoint copies of \eqref{seven}, a single column
+on each remaining ternary factor and the columns $1,2,4$ on each
+remaining factor of order nine. This proves the two bounds of
+Theorem~\ref{nine} and the asserted equality when $r\ge3s$.
+
+\section{Classification with one factor of order nine}
+
+We prove the last two assertions of Theorem~\ref{nine}. The
+enumeration below is used for the classification and gives a
+separate check of the already known small ranks. The matrix
+construction, the upper bound and Theorem~\ref{binary} do not
+depend on this search.
+
+Suppose that $m=r+4$ is attained with $s=1$. Write the column
+matrix as $r$ ternary rows $A$ and a last row $a$ modulo nine.
+Reducing all rows modulo three gives a matrix of rank $r+1$,
+since the columns generate the group. Its kernel has dimension
+three. Choose an isomorphism $\F_3^3$ onto that kernel. Each
+coordinate is now a linear form in three variables. Choose a
+representative of each of the 13 nonzero projective forms by making
+the first nonzero coefficient one. Independent sign changes on
+the original columns allow us to take every nonzero coordinate
+form from this list $\mathcal L$.
+
+For each $l\in\mathcal L$ collect the sum of entries of $a$ at
+coordinates with form $l$, modulo nine, writing it as
+$b_l+3c_l$ with $b_l\in\{-1,0,1\}$ and $c_l\in\F_3$. Let
+$h=\sum_l c_l l$. Zero coordinate forms contribute nothing.
+Necessary conditions on this data are
+\begin{equation}\label{profile}
+ \sum_l b_l l=0\quad\text{over }\F_3,\qquad
+ h(x)+\frac{\sum_l b_l[l(x)]}{3}\ne0\pmod3
+ \quad(0\ne x\in\F_3^3).
+\end{equation}
+Indeed the first equation follows from the last row modulo three
+on the kernel. It makes the numerator divisible by three in
+$\Z$. For the second, the signed coefficients specified by $x$
+already annihilate $A$ and the reduction of the last row.
+The displayed nonvanishing is exactly the condition that the
+last row modulo nine is not annihilated.
+
+\begin{lemma}[Finite calculation]\label{class}
+The pairs $(b,h)$ satisfying \eqref{profile} have the following
+distribution. The pairs of support seven form one orbit under
+simultaneous invertible linear changes of the forms and $h$.
+\[
+\begin{array}{c|rrr}
+ |\{l:b_l\ne0\}| &7&10&13\\\hline
+ \#(b,h)&3744&3744&288
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The file \texttt{verify.py} loops over $3^{10}$ choices of $b_l$
+on the forms other than the three coordinate projections.
+The first equation determines the other three coefficients.
+Start with all 27 possible $h$. For one $x$ from each opposite
+pair remove the choices giving zero in the second test. A 27-bit
+mask implements this filter. Negation of $x$ negates the expression,
+so this is exhaustive. The output is the displayed table.
+
+For the orbit assertion take the forms
+\[
+ z,\ y,\ y+z,\ y-z,\ x,\ x+y,\ x-y-z
+\]
+with coefficient one each and $h=z$. These are the data of
+\eqref{seven}. The program tries all $3^9$ matrices and retains
+the 11,232 of nonzero determinant modulo three. It acts on all form
+vectors and $h$, negating a coefficient when returning its form to
+the chosen representative. The resulting set equals the entire
+list of support-seven pairs.
+\end{proof}
+
+At least seven columns are necessary, proving the remaining upper
+bounds for $r=0,1,2$. If $m=7$ there are exactly seven distinct
+nonzero coordinate forms and all seven last-row entries are units.
+By the lemma, after a change of parameter, a permutation and sign
+changes we can assume the forms, $b$ and $h$ agree with the
+displayed example.
+
+It remains to check that no further invariant is needed. The forms
+determine the kernel, so the three rows of $A$ and the reduced
+last row $\bar a$ span the same four-dimensional row space as in
+the example. The reduced last row itself agrees because all forms
+are distinct. Change the ternary basis and add multiples of $\bar a$
+to the ternary rows to match the example. These operations are
+automorphisms of $C_3^3\oplus C_9$. The two last rows now differ
+by $3v$, where $v$ annihilates the kernel because $h$ agrees.
+Write $v$ as a linear combination of the three ternary rows and
+$\bar a$. Adding triple multiples of ternary rows to the last
+row and multiplying that row by a unit $1+3u$ realizes precisely
+the required correction. This proves equivalence.
+
+\section{What follows for nine-cycle codes}
+
+A subgroup $H\le(\Z/9\Z)^m$ is a code for the strong power of
+the nine-cycle when distinct words differ by more than one cyclic
+step somewhere. Equivalently the images of the coordinate generators
+in the quotient $G=(\Z/9\Z)^m/H$ are dissociated. Indeed every
+forbidden difference is the reduction of a nonzero signed vector.
+This connection with the plus-minus Davenport constant also occurs
+for prime cycles in \cite{seven}. In the composite case write
+$G=C_3^r\oplus C_9^s$ up to isomorphism. Then
+\[
+ |H|=3^{2m-r-2s}.
+\]
+The capacity conjecture of Bohman, Holzman and Natarajan~\cite{BHN}
+would imply $|H|\le 81^{m/3}$, or $m\le3s+3r/2$.
+
+\begin{corollary}
+Every subgroup code with $r\ge2s$ satisfies the conjectured bound.
+For $r\ge3s$ the maximum length of a subgroup code having this
+quotient is exactly $r+4s$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{nine}. At equality in its upper bound the columns
+generate the group, so their kernel has the required quotient.
+\end{proof}
+
+The case $r=0$ is especially relevant to possible improvements on
+the product construction. We record the elementary finite range
+given by the odd-cycle theta bound~\cite{Lov}. Put
+$c=\cos(\pi/9)$ and $B=1+1/c$. For any $m$ dissociated columns
+in $C_9^s$, even if they do not generate it, the kernel has at
+least $9^{m-s}$ elements and is independent. Thus
+\[
+ 9^{m-s}\le (9/B)^m,\qquad m\le s\log_B9.
+\]
+This gives $d(C_9^s)=3s$ for $1\le s\le31$. Indeed
+$c<9397/10000$ by $4c^3-3c=1/2$ and monotonicity on $(1/2,1)$.
+The integer comparison $19397^{94}>9^{31}\cdot9397^{94}$ yields
+$\log_B9<3+1/31$. The lower bound is again from $1,2,4$ in
+each coordinate. For unbounded $s$ the coefficient
+$\log_B 9\approx3.03178$ still exceeds three. Even a proof of
+the conjectured bound for every subgroup code would leave
+arbitrary codes to be addressed.
+
+\section*{Verification and scope}
+The classification uses \texttt{verify.py}.
+The separate file \texttt{ParityBound.lean}
+checks the bound $3^m\le3^r(2m+1)^q$ directly by factoring the
+identity on all words, with an additional factor testing equality
+of $f$. In the binary field the single-position inequality indicator
+is the sum of two rank-one matrices, as checked in the lemma
+\texttt{diff}. The Lean file also proves dissociation of
+\eqref{seven}. The group algebra, the sharper dimension estimate,
+the classification and the other deductions remain written proofs.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:41 UTC (09:41 PST).
+Original manuscript completed 17 December 2026, 17:40 UTC (09:40 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/davenport-codes}{\texttt{problems/davenport-codes}}.
+
+\begin{thebibliography}{9}
+\bibitem{MOS} L.~E. Marchan, O. Ordaz and W.~A. Schmid,
+\href{https://arxiv.org/abs/1308.3316}{Remarks on the plus-minus
+weighted Davenport constant}. Int. J. Number Theory \textbf{10}
+(2014), 1219--1239.
+\bibitem{PL} D.~S. Perez-Lavin,
+\href{https://uknowledge.uky.edu/math_etds/79/}{The Plus-Minus
+Davenport Constant of Finite Abelian Groups}. PhD dissertation,
+University of Kentucky, 2021. Repository abstract.
+\bibitem{Olson} J.~E. Olson,
+\href{https://doi.org/10.1016/0022-314X(69)90021-3}{A combinatorial
+problem on finite Abelian groups, I}. J. Number Theory \textbf{1}
+(1969), 8--10.
+\bibitem{seven} Casey-allard,
+\href{https://github.com/Casey-allard/shannon/blob/006ed6b350f1ce90826d5f814b3eb83e03a5e6f0/research/socratic_step19_blackboard/blackboard/L1_linear_state.md}{Linear capacity and weighted Davenport constants}.
+Seven-cycle research notes, GitHub.
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan,
+\href{https://doi.org/10.37236/2598}{On the independence numbers
+of the cubes of odd cycles}. Electron. J. Combin. \textbf{20}(3),
+P10 (2013).
+\bibitem{Lov} L. Lov\'asz,
+\href{https://doi.org/10.1109/TIT.1979.1055985}{On the Shannon
+capacity of a graph}. IEEE Trans. Inf. Theory \textbf{25}
+(1979), 1--7.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,301 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Counting counterexamples to the Giuga primality test},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Counting Giuga counterexamples}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Counting counterexamples to the\\[.15em] Giuga primality test\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:41 UTC (09:41 PST)\par}
+\end{center}
+
+\begin{abstract}
+For the Giuga primality congruence we obtain a counting bound
+that retains the fourth iterated logarithm and all fixed orders
+beyond it in a Rankin estimate. We use the divisor construction
+of Grau and S\'anchez Gal\'an. Two changes are useful. Summing
+the witness partitions with their actual block counts permits
+a sharper exponent. Recording a final segment of the chosen
+divisor reduces the cost of allowing the exponent multiplier to
+vary. The argument gives a uniform result for polynomial base
+multipliers and a subpower family of additional multipliers.
+\end{abstract}
+
+\section{Statement}
+For positive integers $g$ write
+\[
+ \mathcal G_g(x)=\left\{n\le x:\ n\text{ composite},
+    \quad \sum_{i=1}^{n-1}i^{g(n-1)}\equiv-1\pmod n\right\}.
+\]
+Giuga's primality conjecture predicts $\mathcal G_1(x)=\varnothing$.
+Put $L=\log x$, $v=\log L$, $w=\log v$, $u=\log w$ and
+$D=\exp(Lw/v)$. Let $\xi$ be the unique positive solution of
+\[
+ I(\xi)=v,\qquad I(z)=\int_0^z\frac{e^t-1}{t}\,dt .
+\]
+
+\begin{theorem}\label{result}
+For fixed $A,C\ge0$, uniformly in positive integers $h\le x^A$,
+\[
+ \left|\bigcup_{1\le j\le D^C}\mathcal G_{hj}(x)\right|
+ \le \sqrt{x}\exp\left\{-\frac{L}{2v}
+     \left(\xi+O_{A,C}\left(\frac{w^2}{v}\right)\right)\right\}.
+\]
+\end{theorem}
+In particular, the term in parentheses has expansion
+\[
+ w+u+\frac{u-1}{w}+O\left(\frac{u^2}{w^2}\right).
+\]
+Indeed $I$ increases from zero to infinity. Integration by parts on
+$[1,z]$ gives $I(z)=e^z z^{-1}(1+1/z+O(z^{-2}))$.
+Substitution of the displayed approximation in $\log I$ yields
+$w+O(u^2/w^2)$ and the derivative of $\log I$ tends to one.
+The implicit error $O_{A,C}(w^2/v)$ in the theorem is smaller
+than every fixed negative power of $w$.
+
+For these multipliers the bound of Grau and S\'anchez Gal\'an
+\cite[Theorem 1]{GS} gives $w+o(w)$ in the parentheses.
+Their more general theorem also treats other residues and a wider
+range of $h$. We only consider residue $-1$. The first terms of
+the expansion already occur in Pomerance's upper bound for
+Carmichael numbers \cite[(13)--(15)]{P}. That bound, with
+prefactor $x$, does not give the estimate with prefactor $\sqrt x$.
+We refine the counting argument of \cite[Section 2]{GS},
+including their use of witnesses for prime powers. No
+nonexistence assertion follows.
+
+\section{A sum over small reduced exponents}
+For squarefree $a$ let $\lambda(a)=\lcm_{p\mid a}(p-1)$
+and $m_h(a)=\lambda(a)/\gcd(\lambda(a),h)$, with value one
+at $a=1$. Both functions take least common multiples over
+the prime divisors, and $m_{hj}(a)\mid m_h(a)\mid j m_{hj}(a)$.
+In what follows $p,r$ denote primes.
+\begin{lemma}\label{rankin}
+Fix $A,B\ge0$. There is a constant $K$ such that, with
+$z=\xi-Kw/v$, $b=z/v$, $\sigma=1-b$, uniformly for
+$h\le x^A$ and $y\ge1$,
+\[
+ \sum_{\substack{a\ge y\ {\rm squarefree}\\ m_h(a)\le D^B}}
+ \frac1a\le y^{-b}\exp\{O_{A,B}(Lw^2/v^2)\}.
+\]
+\end{lemma}
+\begin{proof}
+For integers $n\le x^{A+1}$ put $V(n)=\sum_{d\mid n} d^{-\sigma}$
+and let $V_*$ be the maximum in this range. We first show
+$V_*\le L/v^5$ for large $x$. The geometric series gives
+\[
+ \log V(n)\le\sum_{r\le L} r^{-1+b}
+            +O_A(e^z/v+1),
+\]
+since at most $(A+1)L/v$ prime factors exceed $L$.
+By $\sum_{r\le t}(\log r)/r=\log t+O(1)$, partial summation
+with the increasing function $(e^{bs}-1)/s$ of $s=\log r$ gives
+\[
+ \sum_{r\le L}\frac{r^b-1}{r}
+ =\int_0^v \frac{e^{bs}-1}{s}\,ds+O(e^z/v)=I(z)+O(e^z/v).
+\]
+Adding the reciprocal prime sum gives $\log V_*\le I(z)+O_A(w)$,
+as $e^\xi/v\sim \xi\sim w$. Since $I'(t)\sim v$ uniformly for
+$\xi-Kw/v\le t\le\xi$ at each fixed $K$, the claimed estimate
+follows by taking $K$ sufficiently large. The constants in the
+upper errors here can be chosen independently of $K$, using $z\le\xi$.
+
+Put $F(m)=\sum_{m_h(a)=m}a^{-\sigma}$ over squarefree $a$.
+For $m\le D^B$, $hm\le x^{A+1}$ for large $x$.
+Each allowed prime satisfies $p-1\mid hm$, so the unrestricted
+product of $1+p^{-\sigma}$ over such primes is at most $\exp(V_*)$.
+Write $m=sR$, separating the primes $\le L$ in $s$ from the
+larger primes in $R$. If $R$ has $t$ distinct prime factors,
+label its $t$ full prime powers. For each power select a prime
+$p\mid a$ for which this power divides $p-1$. Such a witness exists
+by the least common multiple property. The labels using a common
+witness form a block of a set partition. For a block with product
+$Q$, the possible witnesses have total weight at most
+\[
+ \sum_{Q\mid p-1\mid hm}p^{-\sigma}
+ \le Q^{-\sigma}V(hm/Q).
+\]
+The unselected primes cost at most $\exp(V_*)$. Dropping
+distinctness between block witnesses after extracting their weights
+only increases the bound. Thus, with the empty partition included,
+\[
+ F(m)\le \exp(V_*)R^{-\sigma}
+ \sum_{\pi\ {\rm partition\ of}\ [t]}V_*^{|\pi|}.
+\]
+Unlike a bound by $t!V_*^t$, this allows us to sum with a small
+tilt even when $V_*$ is nearly $L$.
+
+Take $\theta=2w/v$. For large $x$,
+$\sigma+\theta\ge1+3w/(4v)$. Set
+\[
+ Z=\sum_{r>L}\sum_{i\ge1}r^{-i(\sigma+\theta)}=O(1).
+\]
+For instance Chebyshev's estimate and partial summation bound
+this by a constant times
+$\int_{L/2}^\infty t^{-1-3w/(4v)}\,dt/\log t=O(1)$.
+Also
+\[
+ \log\prod_{r\le L}(1-r^{-\theta})^{-1}\ll L/v^2 .
+\]
+Indeed the primes up to $\sqrt L$ cost
+$O(\sqrt L\log(1/\theta))$. The others cost
+$O(\sum_{n\le L}n^{-\theta})=O(L^{1-\theta})$.
+Summing over $R$ with $t$ distinct prime factors costs at most
+$Z^t/t!$ after including $R^{-\sigma-\theta}$. Consequently
+\begin{align*}
+ \sum_{m\le D^B}m^{-\theta}F(m)
+ &\le e^{V_*+O(L/v^2)}
+ \sum_{t\ge0}\frac{Z^t}{t!}\sum_{\pi}V_*^{|\pi|}\\
+ &=\exp\{V_* e^Z+O(L/v^2)\}.
+\end{align*}
+The identity follows by expanding
+$\exp(V_*(e^Z-1))$, where a nonempty block of size $i$
+has generating term $V_*Z^i/i!$. Removing the weight costs
+$D^{B\theta}$. Finally $a^{-1}\le y^{-b}a^{-\sigma}$ on the
+indicated range. This proves the lemma.
+\end{proof}
+
+\section{Counting with a final segment}
+Here are the divisor facts from \cite[Lemmas 1--2]{GS} with the
+details needed for the uniformity. If $n\in\mathcal G_g(x)$,
+reduction of the sum modulo each $p\mid n$ gives
+\[
+ n\equiv p\pmod{p^2},\qquad p-1\mid g(n-1).
+\]
+Indeed a complete block sums to zero or $-1$ modulo $p$,
+and there are $n/p$ blocks after including $0$. Hence $n$ is
+squarefree, $m_g(a)\mid n-1$ for all $a\mid n$, and
+$\sum_{p\mid n}1/p-1/n$ is a positive integer.
+
+Let $k=\omega(n)\ll L$ and order the primes increasingly.
+If $P$ is any proper initial product and $p$ the next prime,
+the remaining reciprocal sum minus $1/n$ is positive and
+an integer multiple of $1/P$. Thus $p< kP$.
+Every initial product has successive divisor ratios at most $k$.
+Induct from $1$ by taking the union of the previous divisor
+list and its $p$-multiple. A gap between the two ranges has
+ratio at most $p/P\le k$, and overlapping ranges retain the
+same bound. Taking the first divisor at least $\sqrt n$ shows
+that the number of such $n\le\sqrt x$ is $O(x^{1/4}L^2)$:
+group $n$ in dyadic intervals $(T,2T]$ and use a divisor in
+$[\sqrt{2T},k\sqrt{2T}]$ when $n\ge2$. Each such divisor
+determines $n$ modulo its square. The latter choice applies the
+same ratio bound at $\sqrt{2T}$, which is at most $n$.
+
+Suppose now $n>\sqrt x$ and $a$ is a final product with
+$a^2m_g(a)\le x$. Take an initial-complement divisor of $n/a$
+at the threshold $\sqrt{x/m_g(a)}/a$, which lies in $[1,n/a]$.
+Multiplying by $a$ gives $d\mid n$ with
+\begin{equation}\label{d}
+ a\mid d,\qquad \sqrt{x/m_g(a)}\le d\le k\sqrt{x/m_g(a)}.
+\end{equation}
+The pair $(d,m_g(a))$ determines $n$ uniquely, since $n$ is
+fixed modulo $d^2$ and is one modulo $m_g(a)$, the two moduli
+are coprime, and their product is at least $x$.
+Crucially $a$ is also a final product of $d$. Thus for each $d$
+there are $O(L)$ choices of $a$. For $g=hj$ there are at most
+$\tau(m_h(a))$ choices for the second datum. This avoids paying
+for the unrestricted divisor count of $\lambda(d)$.
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Choose any admissible $j$ for each $n$ and write $g=hj$.
+Use the standard bound $\log\tau(t)\ll \log(3t)/\log\log(3t)$,
+also used in \cite[Section 2]{GS}. If any eligible final product
+has $m_g(a)>D^3$, equation~\eqref{d} bounds this contribution by
+\[
+ \sqrt x D^{-3/2}\exp\{O(L/v)\},
+\]
+using $m_h(a)\le x$. The largest prime $p$ of $n$ is itself
+eligible since $p^2m_g(p)\mid n-p$. Thus in the remaining cases
+$m_h(p)\le D^{C+3}$. If $p>D^{C+6}$, there are at most
+$D^{C+3}\exp(O_A(L/v))$ possible primes, since $p-1\mid h m_h(p)$.
+Counting multiples of $p$ up to $k\sqrt x$ in \eqref{d}
+and allowing the second datum gives at most
+$\sqrt x D^{-3}\exp(O_A(L/v))$ cases.
+
+Finally put $y=\sqrt x/D^{2C+16}$. Form a final product in
+decreasing order until $a\ge y$ or $m_g(a)>D^3$.
+This occurs since $n>\sqrt x$. We have
+$a\le y D^{C+6}$ and $m_g(a)\le D^{C+9}$, so $a$ is eligible.
+Thus $a\ge y$ and $m_h(a)\le D^{C+3}$. For these $a$ the divisor
+bound costs only $\exp(O_C(Lw/v^2))$. Counting multiples of $a$
+in \eqref{d} and using Lemma~\ref{rankin} gives the bound
+\[
+ \sqrt x\exp\{O_C(Lw/v^2)\}
+ \sum_{\substack{a\ge y\ {\rm squarefree}\\m_h(a)\le D^{C+3}}}\frac1a
+ \le \sqrt x\exp\left\{-\frac{L\xi}{2v}+O_{A,C}(Lw^2/v^2)\right\},
+\]
+since $\log y=L/2-O_C(Lw/v)$. The earlier bounds are smaller.
+\end{proof}
+
+\section*{Scope}
+The finite checks test the partition identity, the reduced
+exponents and the divisor recovery rule. The asymptotic estimates
+are written proofs. The estimates do not apply to the weak
+congruence alone.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:41 UTC (09:41 PST).
+Original manuscript completed 17 December 2026, 17:38 UTC (09:38 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/giuga-rankin}{\texttt{problems/giuga-rankin}}.
+
+\begin{thebibliography}{9}
+\bibitem{GS} J.~M.~Grau and R.~S\'anchez Gal\'an,
+\href{https://arxiv.org/abs/2612.08266}{\emph{Size and counting bounds for Giuga's primality conjecture}},
+arXiv:2612.08266v1 (2026).
+\bibitem{P} C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/PDF/paper32.pdf}{\emph{On the distribution of pseudoprimes}},
+Math. Comp. 37 (1981), 587--593.
+\end{thebibliography}
+\end{document}
