@@ -1,0 +1,589 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three conjectures of Guo and Wang on q-ballot numbers and cyclic q-binomial sums},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Three conjectures of Guo and Wang}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\La}{\Lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gs}[2]{G(#1,#2)}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three conjectures of Guo and Wang on\\[3pt] $q$-ballot numbers and cyclic $q$-binomial sums\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 06:27 UTC (22:27 PST)\par}
+\end{center}
+
+\begin{abstract}
+At the end of their paper on factors of sums of products of $q$-binomial coefficients,
+Guo and Wang (arXiv:1705.06236) proposed three conjectures: four congruences for sums of
+products of three $q$-ballot numbers (Conjecture 7.7), a congruence modulo the $q$-Catalan
+number for products of consecutive $q$-ballot numbers (Conjecture 7.9), and the extension of
+their Theorems 1.1 and 1.2 from $0\le j\le m$ to all $j\ge0$ (Conjecture 7.10). We prove all
+three, with $q^{jk(k+1)}$ replaced by $q^{f(k(k+1))}$ for an arbitrary $f\in\mathbb Z[X]$.
+The first two follow from a reflection $k\mapsto -1-k$ modulo $d$ that makes reflected
+terms cancel at a primitive $d$th root of unity, together with a residue analysis of the moduli.
+The third follows from the case $j=0$ of their Theorem 1.2 by interpolating the phase
+$q^{jk(k+1)}$ at each root of unity as a polynomial in $q^{-k}[k][k+1]$. Two separate
+exact computations agree with every statement in the ranges they cover.
+\end{abstract}
+
+\section{The question}
+
+Throughout, $[a]=1+q+\dots+q^{a-1}$ for integers $a\ge0$ (so $[0]=0$), $[a]!=[1][2]\cdots[a]$,
+and for integers $a,b$
+\[
+ \Gs ab=\frac{[a]!}{[b]![a-b]!}\quad(0\le b\le a),\qquad \Gs ab=0\ \text{otherwise}.
+\]
+Let $\La=\mathbb Z[q,q^{-1}]$. For $A,B\in\La$ and a polynomial $D$, write $A\equiv B\pmod D$
+if $(A-B)/D\in\La$; this is the convention of \cite[p.~2]{GW}. The $q$-ballot numbers are
+\cite[(1.8)]{GW}
+\begin{equation}\label{ballot}
+ A_{w,k}=\Gs{2w}{w-k}-\Gs{2w}{w-k-1}=q^{w-k}[2k+1]\frac{[2w]!}{[w-k]!\,[w+k+1]!}
+ \quad(0\le k\le w),
+\end{equation}
+and we put $A_{w,k}=0$ for $k>w$. The second expression follows from the first since
+$[w+k+1]-[w-k]=q^{w-k}[2k+1]$. Fix $f\in\mathbb Z[X]$ and let $\eta_k$ be either of
+\begin{equation}\label{eta}
+ \eta_k=q^{f(k(k+1))}\qquad\text{or}\qquad \eta_k=(-1)^kq^{\binom{k+1}2+f(k(k+1))}.
+\end{equation}
+For $f(X)=jX$ these are the two weights of \cite[Conjectures 7.7 and 7.9]{GW}.
+
+The three conjectures read as follows in \cite[pp.~15--16]{GW}; $\mathbb N=\{0,1,2,\dots\}$
+and $\mathbb Z^+=\{1,2,\dots\}$.
+
+\begin{conjecture}[{\cite[Conjecture 7.7]{GW}}]\label{c77}
+Let $n,r,s,t\in\mathbb Z^+$ with $r+s+t$ odd and $j\in\mathbb N$, and let
+$\eta_k=q^{j(k^2+k)}$ or $\eta_k=(-1)^kq^{\binom{k+1}2+j(k^2+k)}$. Then
+\begin{align*}
+ [4n+1]\sum_{k=0}^n\eta_kA_{3n,k}^rA_{2n,k}^sA_{n,k}^t&\equiv0\pmod{\tfrac1{[6n+1]}\Gs{6n+1}{n}},\\
+ [4n+1]\sum_{k=0}^n\eta_kA_{3n,k}^rA_{2n,k}^sA_{n,k}^t&\equiv0\pmod{\tfrac1{[6n+1]}\Gs{6n+1}{3n}},\\
+ [8n+1]\sum_{k=0}^n\eta_kA_{4n,k}^rA_{2n,k}^sA_{n,k}^t&\equiv0\pmod{\Gs{8n+1}{3n}},\\
+ [6n+1][8n+1]\sum_{k=0}^n\eta_kA_{4n,k}^rA_{3n,k}^sA_{2n,k}^t&\equiv0\pmod{\Gs{8n+1}{3n}}.
+\end{align*}
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture 7.9]{GW}}]\label{c79}
+Let $n,r_1,\dots,r_m\in\mathbb Z^+$ with $r_1+\dots+r_m$ odd and $j\in\mathbb N$, with $\eta_k$
+as in Conjecture~\ref{c77}. Then
+\[
+ \sum_{k=0}^n\eta_k\prod_{i=1}^mA_{n+i-1,k}^{r_i}\equiv0\pmod{\tfrac1{[n+1]}\Gs{2n}{n}}.
+\]
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture 7.10]{GW}}]\label{c710}
+Theorems 1.1 and 1.2 of \cite{GW} hold for all $j\in\mathbb N$. Explicitly, let
+$n_1,\dots,n_m\in\mathbb Z^+$, $n_{m+1}=n_1$, $r,j\in\mathbb N$, and
+$W_k=\prod_{i=1}^m\Gs{n_i+n_{i+1}+1}{n_i-k}$. Then modulo $[n_1+n_m+1]\Gs{n_1+n_m}{n_1}$
+\begin{align*}
+ \sum_{k=0}^{n_1}q^{j(k^2+k)-(2r+1)k}[2k+1]^{2r+1}W_k&\equiv0,\\
+ \sum_{k=0}^{n_1}(-1)^kq^{\binom k2+j(k^2+k)-2rk}[2k+1]^{2r+1}W_k&\equiv0,
+\end{align*}
+and
+\begin{align*}
+ \sum_{k=0}^{n_1}q^{j(k^2+k)-(r+1)k}[2k+1][k]^r[k+1]^rW_k
+ &\equiv0\pmod{E\,[n_1]^{\min\{1,r\}}[n_m]^{\min\{1,\binom r2\}}},\\
+ \sum_{k=0}^{n_1}(-1)^kq^{\binom k2+j(k^2+k)-rk}[2k+1][k]^r[k+1]^rW_k
+ &\equiv0\pmod{E\,[n_1]^{\min\{1,r\}}[n_m]^{\min\{1,r\}}},
+\end{align*}
+where $E=[n_1+n_m+1]\Gs{n_1+n_m}{n_1}$.
+\end{conjecture}
+
+The moduli are products, so for $m=1$ the last two contain $[n_1]^2$ once $r\ge2$
+(respectively $r\ge1$); this agrees with the case $m=1$ as proved in \cite[Theorem 3.1]{GW}.
+
+What was known. Guo and Wang proved Conjecture~\ref{c710} for $0\le j\le m$
+\cite[Theorems 1.1, 1.2]{GW}, Conjecture~\ref{c79} for $m=1$, $0\le j\le r_1$ (their Theorem 1.3)
+and for $m=2$, $0\le j\le r_1+r_2$ (their Corollary 6.3), see \cite[p.~16]{GW}. At $q=1$,
+Conjectures~\ref{c77} and~\ref{c79} become the quotient integrality statements of Guo and Zeng
+\cite[Conjectures 6.17 and 6.19]{GZ}; Guo and Zeng showed that Conjecture 6.19 holds for $n=2$, and for
+$m\le6$ with $n\in\{4,9,10,11,3280,7651,7652\}$. Similar conjectures that ask for every $j$ in a power
+$q^{jk(k+1)}$ or in related weights appear in \cite[Conjectures 6.1 to 6.4]{G17} and
+\cite[Conjectures 6.1 and 6.2]{GL}; they concern other sums and are not treated here. Among the works
+that cite \cite{GW} we found no proof of the three conjectures.
+
+Method. To prove a divisibility by a product of cyclotomic polynomials one factor at a time, with
+the values of $q$-binomial coefficients at roots of unity, is standard, see Guo and Zudilin
+\cite[Lemma 2.1]{GuZ} and Ni and Pan \cite{NP}. So is the cancellation of two reflected terms at a
+root of unity, see Guo and Schlosser \cite[Lemma 3.1]{GS}. Liu and Tao \cite[Section 3]{LT} use it inside blocks of length $d$ for other
+sums, with a separate treatment of the incomplete last block. What is added here is the reflection law
+for $q$-ballot numbers and both weights in Lemma~\ref{local} with a criterion in terms of residues,
+its use for Conjectures~\ref{c77} and~\ref{c79}, and the interpolation argument for
+Conjecture~\ref{c710}. The only result whose proof we do not give is \cite[Theorem 1.2]{GW} at $j=0$.
+
+\section{Main results}
+
+\begin{theorem}\label{thmA}
+Let $n,m\ge1$, $r_1,\dots,r_m\ge1$ with $\sum r_i$ odd, and $\eta_k$ as in \eqref{eta}. Then
+\[
+ \sum_{k=0}^n\eta_k\prod_{i=1}^mA_{n+i-1,k}^{r_i}\equiv0\pmod{\Gs{2n}{n}/[n+1]}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thmB}
+Let $n,r,s,t\ge1$ with $r+s+t$ odd and $\eta_k$ as in \eqref{eta}. The four congruences of
+Conjecture~\ref{c77} hold with this $\eta_k$.
+\end{theorem}
+
+For Conjecture~\ref{c710} let $n_1,\dots,n_m\ge1$, $n_{m+1}=n_1$, $a=n_1$, $b=n_m$,
+$W_k$ as above, $D=[a+b+1]\Gs{a+b}{a}$, and for $k\ge0$
+\[
+ X_k=q^{-k}[k][k+1],\qquad Y_k=q^{-2k}[2k+1]^2,\qquad
+ \lambda_{0,k}=q^{-k},\qquad\lambda_{1,k}=(-1)^kq^{\binom k2}.
+\]
+We read $X_0^0=1$. For $\epsilon\in\{0,1\}$ and weights $Z=(Z_k)$ put
+\[
+ F^f_\epsilon(Z)=\sum_{k=0}^{a}q^{f(k(k+1))}\lambda_{\epsilon,k}[2k+1]W_kZ_k,\qquad
+ M_{\epsilon,r}=D\,[a]^{\ind[r\ge1]}\,[b]^{\ind[r\ge2-\epsilon]}.
+\]
+
+\begin{theorem}\label{thmC}
+For every $f\in\mathbb Z[X]$, $r\ge0$ and $\epsilon\in\{0,1\}$,
+\[
+ F^f_\epsilon(X^r)\equiv0\pmod{M_{\epsilon,r}},\qquad F^f_\epsilon(Y^r)\equiv0\pmod D.
+\]
+\end{theorem}
+
+\begin{corollary}
+Conjectures 7.7, 7.9 and 7.10 of \cite{GW} are true.
+\end{corollary}
+
+\begin{proof}
+Take $f(X)=jX$. Theorem~\ref{thmA} is Conjecture~\ref{c79} and Theorem~\ref{thmB} is
+Conjecture~\ref{c77}. For Conjecture~\ref{c710} note
+$q^{-k}[2k+1]X_k^r=q^{-(r+1)k}[2k+1][k]^r[k+1]^r$ and
+$q^{-k}[2k+1]Y_k^r=q^{-(2r+1)k}[2k+1]^{2r+1}$, and that $\lambda_{1,k}$ replaces $q^{-k}$ by
+$(-1)^kq^{\binom k2}$. So $F^f_0(Y^r)$, $F^f_1(Y^r)$, $F^f_0(X^r)$, $F^f_1(X^r)$ are the four sums
+of Conjecture~\ref{c710}. Since $\ind[r\ge2]=\min\{1,\binom r2\}$ and $\ind[r\ge1]=\min\{1,r\}$,
+the moduli $M_{0,r}$ and $M_{1,r}$ are the stated ones.
+\end{proof}
+
+\section{Orders at roots of unity}
+
+For $d\ge2$ let $\Phi_d$ be the $d$th cyclotomic polynomial and $\zeta$ a primitive $d$th root
+of unity. For a Laurent polynomial $P$ with complex coefficients, $\ord_\zeta P$ is its order of
+vanishing at $q=\zeta$. Since $1-q^N=-\prod_{e\mid N}\Phi_e$, for $d\ge2$
+\begin{equation}\label{orders}
+ \ord_\zeta[N]=\ind[d\mid N],\qquad \ord_\zeta[N]!=\lfloor N/d\rfloor,\qquad
+ \ord_\zeta\Gs NK=\Big\lfloor\frac Nd\Big\rfloor-\Big\lfloor\frac Kd\Big\rfloor-\Big\lfloor\frac{N-K}d\Big\rfloor
+\end{equation}
+for $0\le K\le N$, with $N\ge1$ in the first formula. The last number is $0$ or $1$, and it is $1$ exactly when
+$K\bmod d>N\bmod d$. By \eqref{ballot}, for $0\le k\le w$,
+\begin{equation}\label{ordA}
+ \ord_\zeta A_{w,k}=\ind[d\mid 2k+1]+\Big\lfloor\frac{2w}d\Big\rfloor-\Big\lfloor\frac{w-k}d\Big\rfloor
+ -\Big\lfloor\frac{w+k+1}d\Big\rfloor.
+\end{equation}
+For $N=Ad+B$ with $0\le B<d$, the multiples of $d$ in $[N]!$ contribute $[td]=[d]\,(1-q^{td})/(1-q^d)$,
+whose second factor tends to $t$; hence, with $[i]_\zeta=(1-\zeta^i)/(1-\zeta)\neq0$ for $d\nmid i$,
+\begin{equation}\label{limit}
+ \lim_{q\to\zeta}\frac{[N]!}{[d]^A}=A!\Big(\prod_{i=1}^{d-1}[i]_\zeta\Big)^A\prod_{i=1}^{B}[i]_\zeta .
+\end{equation}
+
+\begin{lemma}\label{div}
+Let $D=\prod_{d\ge2}\Phi_d^{e_d}$ with $e_d\ge0$ and let $P\in\La$. If
+$\ord_\zeta P\ge e_d$ for one primitive $d$th root $\zeta$ for each $d$ with $e_d>0$, then
+$P\equiv0\pmod D$.
+\end{lemma}
+
+\begin{proof}
+Choose $N$ with $q^NP\in\mathbb Z[q]$. As $\Phi_d$ is irreducible over $\mathbb Q$ with simple
+roots, $\ord_\zeta(q^NP)$ is the multiplicity of $\Phi_d$ in $q^NP$. The $\Phi_d$ are pairwise
+coprime, so $D$ divides $q^NP$ in $\mathbb Q[q]$. As $D$ is monic, division in $\mathbb Z[q]$
+leaves no denominators, and $P/D=q^{-N}(q^NP/D)\in\La$.
+\end{proof}
+
+All moduli in this paper have this form, with $e_d\le1$ for those in Theorems~\ref{thmA}
+and~\ref{thmB} and for $D$ in Theorem~\ref{thmC}:
+
+(a) $\Gs{2n}n/[n+1]$. If $d\mid n+1$ then $n\bmod d=d-1>2n\bmod d=d-2$, so the Gaussian has
+order $1$ there and the quotient has order $0$. Otherwise the order is that of $\Gs{2n}n$, which is
+$1$ exactly when $2(n\bmod d)\ge d$.
+
+(b) $\Gs{6n+1}{n}/[6n+1]$ and $\Gs{6n+1}{3n}/[6n+1]$. If $d\mid 6n+1$ then $d$ is prime to $n$
+and to $3n$, so $n\bmod d$ and $3n\bmod d$ exceed $(6n+1)\bmod d=0$ and the quotient has order $0$.
+
+(c) $\Gs{8n+1}{3n}$ has orders $0$ or $1$ by \eqref{orders}.
+
+(d) $D=[a+b+1]\Gs{a+b}{a}$. If $d\mid a+b+1$ then $(a+b)\bmod d=d-1\ge a\bmod d$, so the Gaussian
+does not vanish at $\zeta$.
+
+By (a) to (c) and Lemma~\ref{div}, a congruence $L\cdot T\equiv0\pmod D$ in Theorems~\ref{thmA}
+and~\ref{thmB} follows once $T(\zeta)=0$ at every primitive $d$th root $\zeta$ with
+$\ord_\zeta D=1$ and $L(\zeta)\neq0$.
+
+\section{Cancellation of reflected terms}
+
+Fix $d\ge2$ and a primitive $d$th root $\zeta$. Every integer $k\ge0$ is $k=ld+s$ with
+$0\le s<d$. If $2s+1<d$ we call $k^*=ld+d-1-s$ the partner of $k$; this pairs the residues
+$s\leftrightarrow d-1-s$ inside each block of length $d$, and $k^*\equiv-1-k\pmod d$. If $d$ is odd,
+the indices with $s=(d-1)/2$ are unpaired. For $w=Ld+c$ with $0\le c<d$ call $w$ (or $c$)
+high if $2c\ge d$ and low otherwise.
+
+\begin{lemma}\label{orderpair}
+Let $w=Ld+c$, $2s+1<d$, $k=ld+s$, and let $\kappa\in\{k,k^*\}$ with $\kappa\le w$. Then
+\[
+ \ord_\zeta A_{w,\kappa}=\ind[2c\ge d]+\ind[c<s]-\ind[c\ge d-1-s],
+\]
+the same value for both members of the pair. Thus for a low $w$, $A_{w,\kappa}(\zeta)\neq0$ if and
+only if $c\ge s$, and for a high $w$ if and only if $c\ge d-1-s$. If $d$ is odd, $w$ is high and $k\le w$ is unpaired,
+then $A_{w,k}(\zeta)=0$.
+\end{lemma}
+
+\begin{proof}
+We have $d\nmid 2k+1$ and $d\nmid 2k^*+1$ since $2s+1<d$. Writing $w-k=(L-l)d+(c-s)$ and
+$w+k+1=(L+l)d+(c+s+1)$, the floors in \eqref{ordA} are $L-l-\ind[c<s]$ and $L+l+\ind[c\ge d-1-s]$.
+For $k^*$, $w-k^*=(L-l)d+(c+s+1-d)$ and $w+k^*+1=(L+l+1)d+(c-s)$ give the floors
+$L-l-\ind[c<d-1-s]$ and $L+l+1-\ind[c<s]$, whose sum is the same because
+$1-\ind[c<d-1-s]=\ind[c\ge d-1-s]$.
+With $\lfloor 2w/d\rfloor=2L+\ind[2c\ge d]$ this is the formula. A low $c$ satisfies
+$c<d/2\le d-1-s$, and a high $c$ satisfies $c\ge d/2>s$, which gives the two criteria. For an
+unpaired $k$, $d\mid 2k+1$, and for high $c$ (so $c\ge(d+1)/2$) the floors are $L-l$ and $L+l+1$,
+so the order is $1+(2L+1)-(2L+1)=1$.
+\end{proof}
+
+\begin{lemma}\label{local}
+Let $w_1,\dots,w_m,n\ge1$, $r_1,\dots,r_m\ge1$ with $\sum r_i$ odd, $\eta_k$ as in \eqref{eta},
+$c_i=w_i\bmod d$, and
+\[
+ T=\sum_{k=0}^n\eta_k\prod_{i=1}^mA_{w_i,k}^{r_i}.
+\]
+Then $T(\zeta)=0$ if one of the following holds.
+\begin{enumerate}
+\item[(i)] Some low $c_i$ and some high $c_j$ satisfy $c_i+c_j<d-1$.
+\item[(ii)] All $c_i$ are high and $\min_ic_i\le n\bmod d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $t_k$ for the $k$th summand. A factor with $k>w_i$ is zero.
+
+(i) Every $t_k$ vanishes at $\zeta$. If $k$ is unpaired, the high factor $A_{w_j,k}$ vanishes by
+Lemma~\ref{orderpair} (or is zero). If $k$ is paired, with offset $s$ or $d-1-s$ in its block,
+nonvanishing of both $A_{w_i,k}$ and $A_{w_j,k}$ would need $c_i\ge s$ and $c_j\ge d-1-s$ by
+Lemma~\ref{orderpair}, hence $c_i+c_j\ge d-1$.
+
+(ii) Unpaired terms vanish by Lemma~\ref{orderpair}. Take a pair $k=ld+s<k^*$. If
+$c_i<d-1-s$ for some $i$, then $A_{w_i,k}$ and $A_{w_i,k^*}$ both vanish at $\zeta$, by
+Lemma~\ref{orderpair} when the index is at most $w_i$ and trivially otherwise; so $t_k(\zeta)=t_{k^*}(\zeta)=0$,
+whether or not the indices are at most $n$. Otherwise $c_i\ge d-1-s$ for all $i$, and also
+$n\bmod d\ge\min_i c_i\ge d-1-s$. For any $W=Ud+u$ with $u\ge d-1-s$, the indices $k$ and $k^*$
+lie on the same side of $W$: both are below $Ud$ if $l<U$, both are at most $ld+d-1-s\le W$ if
+$l=U$, and both exceed $W$ if $l>U$. Applying this to $W=w_i$ and $W=n$, either both $t_k,t_{k^*}$
+are absent from $T$, or both are zero, or both are present with every factor of order $0$ at $\zeta$.
+
+In the last case compare values. For a high $w=Ld+c$ with $c\ge d-1-s$ the proof of
+Lemma~\ref{orderpair} shows that the floors of $(w-k)/d$ and $(w+k+1)/d$ are $L-l$ and $L+l+1$ for
+both $k$ and $k^*$, with the residues $c-s$ and $c+s+1-d$ interchanged. Since the orders balance,
+\eqref{limit} shows that $[2w]!/([w-k]![w+k+1]!)$ has the same nonzero limit at $\zeta$ for $k$ and
+$k^*$. By \eqref{ballot} the ratio of the values is
+\[
+ \frac{A_{w,k^*}(\zeta)}{A_{w,k}(\zeta)}=\zeta^{k-k^*}\frac{1-\zeta^{2k^*+1}}{1-\zeta^{2k+1}}
+ =\zeta^{2s+1}\frac{1-\zeta^{-(2s+1)}}{1-\zeta^{2s+1}}=-1,
+\]
+using $k-k^*=2s+1-d$ and $2k^*+1\equiv-(2s+1)\pmod d$. So the product over $i$ changes sign,
+the total exponent being odd. For the weights, $k^*(k^*+1)\equiv k(k+1)\pmod d$ and $f$ has
+integer coefficients, so $\zeta^{f(k^*(k^*+1))}=\zeta^{f(k(k+1))}$. Put
+$g(k)=(-1)^k\zeta^{k(k+1)/2}$ for all integers $k$. Then $g(-1-k)=-g(k)$, and
+$g(k+d)=g(k)(-1)^d\zeta^{kd}\zeta^{d(d+1)/2}=-g(k)$, because $\zeta^{d(d+1)/2}=1$ for odd $d$
+and $=(\zeta^{d/2})^{d+1}=-1$ for even $d$. As $k^*=-1-k+(2l+1)d$, $g(k^*)=g(k)$. Hence
+$\eta_{k^*}(\zeta)=\eta_k(\zeta)$ for both weights, and $t_k(\zeta)+t_{k^*}(\zeta)=0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thmA}}
+
+Let $\zeta$ be a primitive $d$th root with $\ord_\zeta\Gs{2n}n/[n+1]=1$ and put $c=n\bmod d$.
+By (a) of Section 3, $d/2\le c\le d-2$. The nodes are $w_i=n+i-1$, with residues
+$c,c+1,\dots$ reduced modulo $d$. If $c+m-1\ge d$, the residue $0$ occurs; it is low, $c$ is high
+and $0+c<d-1$, so Lemma~\ref{local}(i) applies. Otherwise the residues are $c,c+1,\dots,c+m-1$,
+all high, with minimum $c=n\bmod d$, and Lemma~\ref{local}(ii) applies. In both cases $T(\zeta)=0$,
+and Lemma~\ref{div} gives the theorem. \qed
+
+\section{Proof of Theorem~\ref{thmB}}
+
+Number the four congruences of Conjecture~\ref{c77} as rows 1 to 4, with nodes $(3n,2n,n)$,
+$(3n,2n,n)$, $(4n,2n,n)$, $(4n,3n,2n)$, prefactors $L=[4n+1]$, $[4n+1]$, $[8n+1]$, $[6n+1][8n+1]$,
+and the moduli as stated. The upper limit is $n$ in every row; every node is at least $n$.
+
+Fix $d\ge2$ with $\ord_\zeta D=1$ and $L(\zeta)\neq0$, and let $c=n\bmod d$, $\delta=1/d$,
+$x=c/d$ and $y_i=\{ix\}$ (fractional part), so that $y_i d=(in)\bmod d$. A node $in$ is low if
+$y_i<1/2$ and high otherwise. All $y_i$ and their sums are multiples of $\delta$; in particular a
+sum below $1$ that differs from $1-\delta$ is below $1-\delta$. A pair $(i,j)$ in the tables below
+means $y_i<1/2\le y_j$ and $y_i+y_j<1-\delta$, which is hypothesis (i) of Lemma~\ref{local}.
+
+\subsection*{Rows 1 and 2}
+Here $4n+1\not\equiv0\pmod d$. Let $h=\lfloor6x\rfloor$.
+
+Row 1. By (b), $d\nmid 6n+1$, so $6c+1$ is not a multiple of $d$, hence $\lfloor(6c+1)/d\rfloor=h$
+and $(6n+1)\bmod d=6c+1-hd$. By \eqref{orders} the root condition $c>6c+1-hd$ is
+\begin{equation}\label{r1}
+ 5x<h-\delta .
+\end{equation}
+
+Row 2. The modulus equals $\Gs{6n}{3n}/[3n+1]$. It vanishes at $\zeta$ exactly when
+$2(3n\bmod d)\ge d$ and $d\nmid 3n+1$, that is $1/2\le y_3<1-\delta$. As $y_3=\{3x\}$ and
+$\lfloor 3x\rfloor=\lfloor h/2\rfloor$, the condition $y_3\ge1/2$ means that $h$ is odd.
+
+In both rows $1\le h\le5$. On $h/6\le x<(h+1)/6$ we have $y_1=x$ and
+
+\begin{center}
+\begin{tabular}{ccclccl}\toprule
+$h$&$y_2$&$y_3$&range&rows&pair&sum and bound\\\midrule
+1&$2x$&$3x$&$x<1/4$&1, 2&$(1,3)$&$4x<1$, $4x\ne1-\delta$ as $d\nmid4n+1$\\
+1&$2x$&$3x$&$x\ge1/4$&2&$(1,2)$&$3x=y_3<1-\delta$\\
+2&$2x$&$3x-1$&&1&$(3,2)$&$5x-1<1-\delta$ by \eqref{r1}\\
+3&$2x-1$&$3x-1$&&1, 2&$(2,1)$&$3x-1=y_3$ (row 2); $3x-1\le5x-2$ (row 1)\\
+4&$2x-1$&$3x-2$&$x<3/4$&1&$(3,1)$&$4x-2<1$, $4x-2\ne1-\delta$ as $d\nmid4n+1$\\
+4&$2x-1$&$3x-2$&$x\ge3/4$&1&$(3,2)$&$5x-3<1-\delta$ by \eqref{r1}\\
+\bottomrule\end{tabular}
+\end{center}
+
+In row 1 with $h=1$, \eqref{r1} gives $x<1/5$, so only the first line applies; rows with even $h$
+occur only in row 1. The low and high sides follow from the range of $x$: at $h=1$,
+$y_1<1/2\le y_3$, and $y_2\ge1/2$ exactly when $x\ge1/4$; at $h=2$, $y_3<1/2\le y_2$; at $h=3$,
+$y_2<1/3$ and $y_1\ge1/2$; at $h=4$, $y_3<1/2\le y_1$, and $y_2\ge1/2$ exactly when $x\ge3/4$.
+In row 1 at $h=3$, $3x-1\le5x-2$ because $x\ge1/2$, and $5x-2<1-\delta$ by \eqref{r1}.
+The equalities $4x=1-\delta$ and $4x-2=1-\delta$ mean $d\mid 4n+1$.
+
+For $h=5$, $y_1=x$, $y_2=2x-1$ and $y_3=3x-2$ all lie in $[1/2,x]$. All nodes are high and the
+smallest residue is at most $x d=n\bmod d$, so Lemma~\ref{local}(ii) applies.
+
+\subsection*{Rows 3 and 4}
+If $d\mid 8n+1$ the prefactor vanishes, so assume not. Let $h=\lfloor8x\rfloor$ and $p=\lfloor3x\rfloor$.
+As before $(8n+1)\bmod d=8c+1-hd$ and $(3n)\bmod d=3c-pd$, so the root condition
+$3c-pd>8c+1-hd$ reads
+\begin{equation}\label{r3}
+ 5x<h-p-\delta .
+\end{equation}
+Since $x\ge h/8$, this forces $3h>8p$. Hence $h\ge1$, $p=0$ for $h\in\{1,2\}$ (so $x<1/3$ when
+$h=2$), $p=1$ for $h\in\{3,4,5\}$ (so $x<2/3$ when $h=5$), and $p=2$ for $h\in\{6,7\}$. For
+$h=6$, \eqref{r3} gives $x<4/5$. Row 3 uses $y_1,y_2,y_4$ and row 4 uses $y_2,y_3,y_4$; always
+$y_1=x$.
+
+\begin{center}
+\begin{tabular}{cccclcl}\toprule
+$h$&$y_2$&$y_3$&$y_4$&range&row 3 pair, sum&row 4 pair, sum\\\midrule
+1&$2x$&$3x$&$4x$&$x<1/6$&$(1,4)$, $5x$&$(2,4)$, $6x$\\
+1&$2x$&$3x$&$4x$&$x\ge1/6$&$(1,4)$, $5x$&$(2,3)$, $5x$\\
+2&$2x$&$3x$&$4x-1$&&$(4,2)$, $6x-1$&$(4,2)$, $6x-1$\\
+3&$2x$&$3x-1$&$4x-1$&&$(1,4)$, $5x-1$&$(3,4)$, $7x-2$\\
+4&$2x-1$&$3x-1$&$4x-2$&&$(2,1)$, $3x-1$&$(2,3)$, $5x-2$\\
+5&$2x-1$&$3x-1$&$4x-2$&&$(2,4)$, $6x-3$&$(2,4)$, $6x-3$\\
+6&$2x-1$&$3x-2$&$4x-3$&&$(4,2)$, $6x-4$&$(3,2)$, $5x-3$\\
+\bottomrule\end{tabular}
+\end{center}
+
+Low and high sides, on $h/8\le x<(h+1)/8$ with the bounds above: at $h=1$, $y_1,y_2<1/2\le y_4$,
+and $y_3\ge1/2$ exactly when $x\ge1/6$; at $h=2$, $y_4<1/2\le y_2$ as $x<3/8$; at $h=3$,
+$y_1,y_3<1/2\le y_4$; at $h=4$, $y_2<1/2\le y_1,y_3$; at $h=5$, $y_2<1/2\le y_4$; at $h=6$,
+$y_4<1/2\le y_2$, and $y_3<1/2$ because $x<4/5<5/6$.
+
+Sums. Every sum $5x-(h-p-1)$ in the table is below $1-\delta$ by \eqref{r3}: this covers $5x$ at
+$h=1$, $5x-1$ at $h=3$, $5x-2$ at $h=4$ and $5x-3$ at $h=6$. The remaining sums are bounded by
+these or treated directly: $7x-2\le5x-1$ at $h=3$ since $x\le1/2$; $3x-1\le5x-2$ at $h=4$ since
+$x\ge1/2$; $6x-4\le5x-3$ at $h=6$ since $x<1$. The sum $6x$ (row 4, $h=1$, $x<1/6$) is below $1$
+and differs from $1-\delta$ because $d\nmid6n+1$ in row 4. The sums $6x-1<1$ ($x<1/3$) and
+$6x-3<1$ ($x<2/3$) cannot equal $1-\delta$, since that would give $6c=2d-1$ or $6c=4d-1$.
+
+For $h=7$, the values $y_i=ix-(i-1)$ for $1\le i\le4$ all lie in $[1/2,x]$. All nodes of both rows
+are high and their smallest residue is at most $xd=n\bmod d$, so Lemma~\ref{local}(ii) applies.
+(In row 4 the cutoff $n$ is smaller than all nodes, and only this residue inequality is used.)
+
+In every case $T(\zeta)=0$, and Lemma~\ref{div} with (b), (c) proves the four congruences. \qed
+
+\section{Proof of Theorem~\ref{thmC}}
+
+The imported result is \cite[Theorem 1.2]{GW} with $j=0$, whose hypotheses ($n_i\in\mathbb Z^+$,
+$r\in\mathbb N$, $j\le m$) hold. In the present notation it states that for every $i\ge0$ and
+$\epsilon\in\{0,1\}$
+\begin{equation}\label{import}
+ F^0_\epsilon(X^i)\equiv0\pmod{M_{\epsilon,i}} .
+\end{equation}
+Since $M_{\epsilon,i}$ is divisible by $M_{\epsilon,r}$ for $i\ge r$, $F^0_\epsilon(X^i)\equiv0\pmod{M_{\epsilon,r}}$
+for all $i\ge r$.
+
+Orders of $M=M_{\epsilon,r}$. By (d) of Section 3, $\ord_\zeta D\le1$. If $d\mid a$ then
+$\ord_\zeta\Gs{a+b}a=0$, so $\ord_\zeta D=\ind[d\mid b+1]$; similarly if $d\mid b$ then
+$\ord_\zeta D=\ind[d\mid a+1]$. Hence $\ord_\zeta M\le2$, and $\ord_\zeta M=2$ forces $r\ge1$ and
+\begin{equation}\label{double}
+ (a\bmod d,\ b\bmod d)\in\{(0,0),\ (0,d-1),\ (d-1,0)\}.
+\end{equation}
+
+Fix $d$ with $e=\ord_\zeta M\ge1$ and a primitive $d$th root $\zeta$. We have
+\[
+ X_k(\zeta)=\frac{\zeta^{-k}+\zeta^{k+1}-1-\zeta}{(1-\zeta)^2}.
+\]
+The numbers $\zeta^{-k}$ and $\zeta^{k+1}$ have product $\zeta$, so they are the roots of
+$t^2-(\zeta^{-k}+\zeta^{k+1})t+\zeta$. If $X_k(\zeta)=X_{k'}(\zeta)$ the two root pairs coincide,
+so $k'\equiv k$ or $k'\equiv-1-k\pmod d$, and then $k'(k'+1)\equiv k(k+1)\pmod d$ and
+$\zeta^{f(k'(k'+1))}=\zeta^{f(k(k+1))}$. Therefore there is a polynomial
+$P(t)=\sum_ip_it^i\in\mathbb C[t]$ with $P(X_k(\zeta))=\zeta^{f(k(k+1))}$ for $0\le k\le a$
+(Lagrange interpolation on the distinct values). Put
+\[
+ H=F^f_\epsilon(X^r),\qquad
+ G=\sum_{k=0}^{a}\lambda_{\epsilon,k}[2k+1]W_kX_k^rP(X_k)=\sum_ip_i\,F^0_\epsilon(X^{r+i}).
+\]
+By \eqref{import}, $\ord_\zeta G\ge e$. Moreover
+\[
+ H-G=\sum_{k=0}^a\big(q^{f(k(k+1))}-P(X_k)\big)\lambda_{\epsilon,k}[2k+1]W_kX_k^r,
+\]
+and each bracket vanishes at $q=\zeta$. If $e=1$ this gives $\ord_\zeta H\ge1$.
+
+Let $e=2$, so $r\ge1$ and \eqref{double} holds. We show that $W_kX_k$ vanishes at $\zeta$ for every
+$0\le k\le a$, so every summand of $H-G$ has order at least $2$. The factor of $W_k$ with $i=m$ is
+$\Gs{a+b+1}{b-k}$; it is zero if $k>b$. Otherwise, by \eqref{orders}, it is nonzero at $\zeta$ only
+if $(b-k)\bmod d\le(a+b+1)\bmod d$. In the case $(0,0)$, $(a+b+1)\bmod d=1$, so $b-k\equiv0$ or $1$,
+that is $k\equiv0$ or $-1\pmod d$. In the cases $(0,d-1)$ and $(d-1,0)$, $(a+b+1)\bmod d=0$, so
+$k\equiv b\in\{-1,0\}\pmod d$. If $k\equiv0$ then $[k]$ vanishes at $\zeta$ (for $k=0$, $[0]=0$),
+and if $k\equiv-1$ then $[k+1]$ does; in both cases $X_k(\zeta)=0$. So $\ord_\zeta H\ge2$.
+
+Thus $\ord_\zeta H\ge\ord_\zeta M$ at every root of $M$, and Lemma~\ref{div} gives the first
+congruence. For the second, squaring $q^{-k}+q^{k+1}=1+q+(1-q)^2X_k$, subtracting $4q$ and dividing
+by $(1-q)^2$ gives
+\[
+ Y_k=1+2(1+q)X_k+(1-q)^2X_k^2 .
+\]
+Hence $Y_k^r=\sum_{i=0}^{2r}c_i(q)X_k^i$ with $c_i\in\mathbb Z[q]$ independent of $k$, so
+$F^f_\epsilon(Y^r)=\sum_ic_i(q)F^f_\epsilon(X^i)$, and each $F^f_\epsilon(X^i)$ is divisible by $D$
+by the first congruence. \qed
+
+\begin{remark}
+The identity for $Y_k$ also shows directly that, for each fixed $j$, the first two congruences of
+Conjecture~\ref{c710} follow from the last two. At $q=1$ it reduces to $(2k+1)^2=1+4k(k+1)$.
+\end{remark}
+
+\section{Verification}
+
+None of the arguments above uses computation. Two programs in this folder test the statements and
+the finite case analyses. Both use Python 3.9 or later with the standard library and exact integer
+arithmetic only, and their outputs are recorded in \texttt{verify.txt} and \texttt{second.txt};
+\texttt{./verify.sh} reruns both and compares.
+
+\texttt{verify.py}, Part R, checks the finite residue statements: for each of the four rows and every
+$d\le700$ and residue $n\bmod d$ at which the modulus vanishes and the prefactor does not, the
+hypothesis of Lemma~\ref{local} holds and the pair of the tables of Section 6 has the stated
+properties; for $d\le300$ and every list length $m\le d+1$, the consecutive residues of Section 5
+satisfy Lemma~\ref{local}; for $d\le300$, every double root of $M_{\epsilon,r}$ has residues
+\eqref{double} and every summand vanishes there; and for $d\le14$, $w\le3d$, formula \eqref{ordA}
+holds for all $0\le k\le w$, the nonvanishing criteria of Lemma~\ref{orderpair} hold for every pair with $k^*\le w$, and for high nodes
+with nonvanishing values $A_{w,k}+A_{w,k^*}$ and the difference of the
+alternating weights are divisible by $\Phi_d$.
+
+Part P checks the three conjectures as polynomial divisibilities for every $j\ge0$ at once:
+Conjecture~\ref{c77} for $n\le12$ and $r,s,t\le3$ (1344 cases), Conjecture~\ref{c79} for $n\le12$,
+$m\le4$ (432 cases) and Conjecture~\ref{c710} for $m\le3$ with small $n_i$ and $r\le4$ (2120 cases).
+It uses the following reduction. For a fixed tuple, write the sum as
+$S_j=\sum_k\pm q^{ja_k+b_k}T_k$ and the modulus as $\prod\Phi_d^{e_d}$. Terms with
+$\ord_\zeta T_k\ge e_d$ are dropped and the others are reduced modulo $\Phi_d^{e_d}$. Writing
+$j=j_0+dt$ and $q^d=1+Y$ with $Y^{e_d}\equiv0\pmod{\Phi_d^{e_d}}$, the residue of $S_j$ is
+$\sum_{i<e_d}t^iR_i$ for fixed classes $R_i$, so its vanishing for $0\le t<e_d$ implies it for all
+$t$. Hence $0\le j<de_d$ decides all $j\ge0$. In Conjecture~\ref{c77}, every term is already divisible
+by the modulus when $n\le4$ (rows 1, 2) or $n\le6$ (rows 3, 4), so only larger $n$ test the
+argument; the ranges include them. Part N runs controls that must fail: even total power in
+Conjectures~\ref{c77} and~\ref{c79}, $[2k+1]^{2}$ in place of $[2k+1]^{3}$, and an extra factor $[n_m]$
+in the modulus. Each fails in some instances (20 of 24, 18 of 20, 12 of 14 and 3 of 7).
+
+\texttt{second.py} shares no code with \texttt{verify.py}. It computes $\Gs nk$ by the $q$-Pascal
+rule and $A_{w,k}$ from the ratio form in \eqref{ballot}, multiplies by the schoolbook rule, and
+divides each complete sum by the complete modulus, for the weights $j\in\{0,1,2,5\}$ in Conjecture~\ref{c77} ($n\le8$,
+$(r,s,t)\in\{(1,1,1),(2,1,2),(1,3,1)\}$) and Conjecture~\ref{c79} ($n\le9$, eight exponent lists with $m\le4$),
+for $f(X)=-3X$ and $f(X)=X^2-2X$ in the same cases but with $n\le6$ in Conjecture~\ref{c77}, and for
+$j=m+1,m+2,m+3$ in Conjecture~\ref{c710}: 4176 divisibilities, together with 8 controls that fail.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex and Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+Status of the main result: candidate solution, a complete written proof, with two separate exact programs that test the statements and the case tables; no formal proof.
+
+The proofs do not use a computer. Two separate exact programs test the three conjectures and the finite case tables on the ranges stated above. Nothing in this paper has been formalized in a proof assistant.
+
+\noindent\textbf{Publication record.}
+Published: 17 December 2026, 06:27 UTC (22:27 PST).
+Original manuscript completed: 17 December 2026, 06:27 UTC (22:27 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/guo-wang-ballot}{\texttt{problems/guo-wang-ballot}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{GW}
+V. J. W. Guo and S.-D. Wang,
+\href{https://arxiv.org/abs/1705.06236}{Factors of sums and alternating sums of products of
+$q$-binomial coefficients and powers of $q$-integers}, arXiv:1705.06236v1 (2017); Taiwanese J. Math.
+23 (2019), \href{https://doi.org/10.11650/tjm/180601}{doi:10.11650/tjm/180601}.
+Theorems 1.1 and 1.2 on \href{https://arxiv.org/pdf/1705.06236v1\#page=2}{pp.~2--3}, Theorem 3.1 on
+\href{https://arxiv.org/pdf/1705.06236v1\#page=8}{p.~8}, Conjectures 7.7, 7.9, 7.10 on
+\href{https://arxiv.org/pdf/1705.06236v1\#page=15}{pp.~15--16}.
+
+\bibitem{GL}
+V. J. W. Guo and X. Lian,
+\href{https://arxiv.org/abs/1806.02685}{Proofs of two conjectures on Catalan triangle numbers},
+arXiv:1806.02685 (2018), Conjectures 6.1 and 6.2.
+
+\bibitem{G17}
+V. J. W. Guo and S.-D. Wang,
+\href{https://arxiv.org/abs/1701.07016}{Factors of sums involving $q$-binomial coefficients and powers
+of $q$-integers}, arXiv:1701.07016v2 (2017), Conjectures 6.1 to 6.4.
+
+\bibitem{GS}
+V. J. W. Guo and M. J. Schlosser,
+\href{https://doi.org/10.1007/s00365-020-09524-z}{Some $q$-supercongruences from transformation formulas
+for basic hypergeometric series}, Constr. Approx. 53 (2021), 155--200.
+
+\bibitem{GuZ}
+V. J. W. Guo and W. Zudilin,
+\href{https://arxiv.org/abs/1803.01830}{A $q$-microscope for supercongruences}, Adv. Math. 346 (2019), 329--358.
+
+\bibitem{LT}
+J.-C. Liu and Q.-Y. Tao,
+\href{https://arxiv.org/abs/2606.12037}{Proofs of two $q$-congruence conjectures of Guo}, arXiv:2606.12037 (2026).
+
+\bibitem{NP}
+H.-X. Ni and H. Pan,
+\href{https://doi.org/10.4064/aa181114-24-7}{Divisibility of some binomial sums}, Acta Arith. 194 (2020), 367--381.
+
+\bibitem{GZ}
+V. J. W. Guo and J. Zeng,
+\href{https://arxiv.org/abs/1008.3316v2}{Factors of sums and alternating sums involving binomial
+coefficients and powers of integers}, Int. J. Number Theory 7 (2011), 1959--1976;
+Conjectures 6.17 and 6.19 on \href{https://arxiv.org/pdf/1008.3316v2\#page=13}{p.~13}.
+\end{thebibliography}
+\end{document}

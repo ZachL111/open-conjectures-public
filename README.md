@@ -9,15 +9,15 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T06:25:09Z` (`17 December 2026, 06:25 UTC` / `22:25 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 60 public preprints (585 pages total), 8 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T06:27:42Z` (`17 December 2026, 06:27 UTC` / `22:27 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 61 public preprints (595 pages total), 8 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
-- **q-Series, Unimodality, and Enumerative Combinatorics:** 15 papers
+- **q-Series, Unimodality, and Enumerative Combinatorics:** 16 papers
 - **Extremal Graph Theory and Topological Indices:** 10 papers
 - **Extremal Graph Theory and Graph Complexity:** 4 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 16 papers
@@ -38,7 +38,7 @@ Eight papers in this collection include kernel-checked Lean 4.33.1 formalization
 | [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | [`problems/guo-zeng-parity/lean`](problems/guo-zeng-parity/lean/) | Lean 4.33.1 (Mathlib): both parity criteria for all parameters |
 | [Weighted voter model with several options](problems/graph-hunt-2/weighted-voter/weighted-voter.pdf) | [`problems/graph-hunt-2/weighted-voter/lean`](problems/graph-hunt-2/weighted-voter/lean/) | Lean 4.33.1 (Mathlib): counterexample on the triangle |
 
-## Published Papers (60 Preprints)
+## Published Papers (61 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -104,6 +104,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 58 | [Wallisch's equality question](problems/wallisch/wallisch.pdf) | Classification of all 15 odd primitive nondeficient cases at the two-thirds threshold, including the three ties | [Code & checks](problems/wallisch/) | 7 | `2026-12-16 19:39:06Z` | `2026-12-15 21:06:26Z` |
 | 59 | [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | Conjecture 6.2 of Guo and Zeng on normalized sums of odd powers of binomial coefficients: the first parity criterion holds, the second fails at n = 6, and the alternating quotient is odd exactly for even n without adjacent binary ones | [Lean 4](problems/guo-zeng-parity/lean/) + [Files](problems/guo-zeng-parity/) | 7 | `2026-12-17 05:29:23Z` | `2026-12-17 05:28:45Z` |
 | 60 | [Weighted voter model with several options](problems/graph-hunt-2/weighted-voter/weighted-voter.pdf) | Conjecture 1 of Ganesh, Hauert and Valla fails on every complete graph with at least three options; the possible error probabilities form exactly an open interval between a Polya urn average and the two-option value | [Lean 4](problems/graph-hunt-2/weighted-voter/lean/) + [Files](problems/graph-hunt-2/weighted-voter/) | 7 | `2026-12-17 06:25:09Z` | `2026-12-17 06:24:26Z` |
+| 61 | [Three conjectures of Guo and Wang on q-ballot numbers](problems/guo-wang-ballot/guo-wang-ballot.pdf) | Conjectures 7.7, 7.9 and 7.10 of Guo and Wang on sums of products of q-ballot numbers and q-binomial coefficients, proved for all j and with arbitrary integer polynomial phases in k(k+1) | [Code & checks](problems/guo-wang-ballot/) | 10 | `2026-12-17 06:27:42Z` | `2026-12-17 06:27:41Z` |
 
 ## Supporting Shared Verification Directories
 
