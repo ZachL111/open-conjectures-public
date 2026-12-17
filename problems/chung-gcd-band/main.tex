@@ -1,0 +1,412 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The gcd of central binomial coefficients with coprime indices: odd counterexamples to a conjecture of Chung},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd counterexamples to a conjecture of Chung}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\dom}{\preceq_q}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The gcd of central binomial coefficients\\[3pt] with coprime indices: odd counterexamples\\[3pt] to a conjecture of Chung\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 07:01 UTC (23:01 PST)\par}
+\end{center}
+
+\begin{abstract}
+For $n\ge2$ let $p^e$ be the largest prime power not exceeding $n$, let
+$b(n)=n-p^e$, and let $B_1(n)$ be the set of binomial coefficients
+$\binom nk$ with $b(n)<k<n-b(n)$ and $\gcd(n,k)=1$. Chung conjectured
+that $\gcd B_1(n)=np$ for every odd $n>2$ that is not a prime power, and
+checked this for all odd $n\le 20000$. We show that
+$\gcd B_1(4782975)=3np$ with $p=4782971$, so the conjecture fails at
+$n=3^{14}+6$. The failure follows from the primality of $p$, the factorizations of
+the next four integers and the base $3$
+expansion $n-1=3^{14}+3+2$, and it is also proved in Lean. Two separate searches show
+that $4782975$ is the smallest odd counterexample and that there is no
+other odd counterexample up to $10^8$. We describe two families of
+counterexamples. The first, $n=3^s+6$ with $s\equiv2\pmod4$, is a counterexample whenever
+$3^s+2$ is a prime power and $3^s+4$ is not. The second, $n=3^{r+15}+3^r+3$ with $r\equiv 6\pmod{84}$, is a
+counterexample as soon as a prime lies between $3^{r+15}$ and
+$3^{r+15}+3^r$, so by the prime number theorem there are infinitely
+many odd counterexamples.
+\end{abstract}
+
+\section{The question}
+
+We follow the notation of Chung \cite{source}. For a prime $q$, $\nu_q(m)$ is
+the exponent of $q$ in $m$, and $\nu_q\binom nk$ stands for
+$\nu_q\bigl(\binom nk\bigr)$. For a finite set $S$ of positive integers,
+$\gcd S$ is the greatest common divisor of its elements, with $\gcd S=0$ if
+$S$ is empty. The source defines the following objects
+\cite[p.~2]{source}: ``Following Soul\'e, for an integer $n\ge2$ let $b(n)$
+be the smallest non-negative integer $b$ such that the binomial coefficients
+$\binom nk$ with $b<k<n-b$ have a nontrivial common divisor. By a theorem of
+Granville, $b(n)=n-p^e$, where $p^e$ is the largest prime power not
+exceeding $n$'' (references omitted). The range $b(n)<k<n-b(n)$ is the central band,
+$B(n)=\{\binom nk : b(n)<k<n-b(n)\}$, and $B_1(n)$ consists of the elements
+of $B(n)$ with $\gcd(n,k)=1$ \cite[p.~3]{source}. Throughout, $p=p(n)$ is the
+prime of this prime power. The conjecture reads as follows \cite[p.~10]{source}.
+
+\medskip
+\noindent\textbf{Conjecture 5.2 of \cite{source}.} For every odd integer
+$n>2$ that is not a prime power, $\gcd B_1(n)=np$.
+\medskip
+
+The source proves that $np$ divides $\gcd B_1(n)$ whenever $n$ is not a prime
+power (Corollary 3.6), and that for odd $n$ that are not prime powers
+\begin{equation}\label{eq:reduction}
+  \gcd B_1(n)=np\prod_{q\mid n} q^{\delta_q(n)},\qquad
+  \delta_q(n)=\nu_q(\gcd B_1(n))-\nu_q(np)\ge0
+\end{equation}
+(Theorem 4.3). So Conjecture 5.2 says that every $\delta_q(n)$ vanishes. The
+source verifies this for all odd $n\le 20000$. The statement is formalized in
+Lean in the formal-conjectures repository \cite{fc}, as the theorem
+\texttt{gcdCoprimeBand\_odd} in the namespace
+\texttt{Arxiv.\guillemotleft 2612.11603\guillemotright}; its definitions agree with the
+paper (Section~\ref{sec:verification}).
+
+For a prime $q$ and integers $x,y\ge0$ write $x\dom y$ if every base $q$
+digit of $x$ is at most the corresponding digit of $y$. All arguments rest on
+Kummer's theorem \cite{kummer,granville}: $\nu_q\binom yx$ is the number of borrows in the base $q$
+subtraction $y-x$, and so $\nu_q\binom yx=0$ if and only if $x\dom y$. The
+following is Lemma 3.1 of the source, which we use in the form of a formula
+for $\delta_q$.
+
+\begin{lemma}[Chung]\label{lem:31}
+Let $n\ge 3$ and let $q$ be a prime divisor of $n$. For every $k$ with
+$1\le k\le n-1$ and $\gcd(n,k)=1$,
+\[
+  \nu_q\binom nk=\nu_q(n)+\nu_q\binom{n-1}{k-1}.
+\]
+Consequently, if $q\ne p$ and $B_1(n)\neq\emptyset$, then $\delta_q(n)$ is the least
+number of base $q$ borrows in $(n-1)-(k-1)$ over the members of $B_1(n)$, and
+$\delta_q(n)>0$ if and only if no $k$ with $b(n)<k<n-b(n)$ and $\gcd(n,k)=1$
+satisfies $k-1\dom n-1$.
+\end{lemma}
+
+\begin{proof}
+The identity follows from $k\binom nk=n\binom{n-1}{k-1}$ and $q\nmid k$. If
+$q\neq p$ then $\nu_q(np)=\nu_q(n)$, and the rest is Kummer's theorem.
+\end{proof}
+
+\section{Results}
+
+\begin{theorem}\label{th:main}
+Let $n=4782975=3^{14}+6=3\cdot5^2\cdot63773$. Then $p^e=p=4782971$, $b(n)=4$ and
+\[
+  \gcd B_1(n)=3^2\cdot5^2\cdot63773\cdot4782971=3np=68630492156175 .
+\]
+In particular Conjecture 5.2 fails at $n=4782975$, and $\delta_3(n)=1$.
+\end{theorem}
+
+Theorem~\ref{th:main} is an instance of the following family. The value
+$s=26$ gives the counterexample $n=2541865828335$; computation shows that
+$s=14$ and $s=26$ are the only values $s\le 50$ with $s\equiv2\pmod 4$ that
+satisfy the hypotheses.
+
+\begin{theorem}\label{th:famA}
+Let $s\ge2$ with $s\equiv 2\pmod 4$. Suppose that $3^s+2$ is a prime power and
+$3^s+4$ is not a prime power. Then $n=3^s+6$ is odd, is not a prime power,
+and $9$ divides every element of $B_1(n)$, while $\nu_3(np)=1$. Hence
+$\gcd B_1(n)\neq np$.
+\end{theorem}
+
+The next family needs no special primes, only a prime in a short interval.
+
+\begin{theorem}\label{th:famB}
+Let $r\equiv 6\pmod{84}$, put $s=r+15$ and $n=3^s+3^r+3$. If some prime power
+lies in the interval $(3^s,\,n]$, then $n$ is odd, is not a prime power, and
+$9$ divides every element of $B_1(n)$, while $\nu_3(np)=1$. Hence
+$\gcd B_1(n)\ne np$.
+\end{theorem}
+
+\begin{corollary}\label{cor:inf}
+There are infinitely many odd $n>2$ that are not prime powers and satisfy
+$\gcd B_1(n)\ne np$. The least member of the family of
+Theorem~\ref{th:famB} is $n=3^{21}+3^6+3=10460353935$, for which
+$p^e=3^{21}+670=10460353873$ is prime.
+\end{corollary}
+
+\begin{proof}
+The interval $(3^s,n]$ contains $(x,(1+3^{-15})x]$ with $x=3^s$. By the prime
+number theorem, $\pi((1+\varepsilon)x)-\pi(x)\sim \varepsilon x/\log x$ for
+fixed $\varepsilon>0$, so this interval contains a prime once $s$ is large.
+Theorem~\ref{th:famB} applies to all large $r\equiv6\pmod{84}$. For $r=6$, trial
+division shows that $10460353873$ is prime and that none of the integers from
+$10460353874$ to $n$ is a prime power.
+\end{proof}
+
+The computations of Section~\ref{sec:verification} give the following.
+
+\begin{proposition}[computed]\label{prop:min}
+Conjecture 5.2 holds for every odd $n<4782975$ that is not a prime power, and
+$4782975$ is the only odd counterexample up to $10^8$.
+\end{proposition}
+
+Further counterexamples, found by a search over $n=q^s+c+1$ with $q\mid n$ and
+small $c$, are $31381059645=3^{22}+36$,
+$282429536499=3^{24}+18$, $762939453135=5^{17}+10$ and $762939453195=5^{17}+70$.
+In each of them the critical prime $q\in\{3,5\}$ divides $n$, the largest prime
+power $p^e$ lies just above $q^s$, and $n-1=q^s+c$ with $c$ small, so that
+only a handful of indices $k$ satisfy $k-1\dom n-1$; those among them that lie in
+the band all share a factor with $n$. This is the general mechanism behind
+Theorems~\ref{th:main}--\ref{th:famB}. No counterexample with $\delta_p(n)>0$
+for $p\mid n$ appeared in the complete searches up to $10^8$. In the other
+direction, Proposition 4.4 of the source shows that the conjecture holds
+when $p\nmid n$ and $q^{\nu_q(n)}>2b(n)$ for every prime $q\mid n$; so a
+counterexample with $p\nmid n$ needs a prime $q\mid n$ with
+$q^{\nu_q(n)}\le 2b(n)$. In every example above the critical prime $q$ has
+$q^{\nu_q(n)}\in\{3,5,9\}$ and $q^{\nu_q(n)}\le 2b(n)$. For $n=4782975$, for instance,
+$q^{\nu_q(n)}=3$ and $2b(n)=8$.
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The prime power $p^e$. Trial division by the primes up to $2187=3^7$ shows that
+$4782971=3^{14}+2$ is prime. The next four integers are not prime powers:
+\[
+  4782972=2^2\cdot3\cdot398581,\quad 4782973=13\cdot97\cdot3793,
+\]
+\[
+  4782974=2\cdot7\cdot341641,\quad 4782975=3\cdot5^2\cdot63773 .
+\]
+So $p^e=p=4782971$, $b(n)=4$, and $B_1(n)$ consists of the $\binom nk$ with
+$4<k<4782971$ and $\gcd(n,k)=1$.
+
+The factor $9$. In base $3$,
+\[
+  n-1=3^{14}+5=(1\,0\,0\,0\,0\,0\,0\,0\,0\,0\,0\,0\,0\,1\,2)_3 .
+\]
+The numbers $j\preceq_3 n-1$ are $j=\varepsilon 3^{14}+3j_1+j_0$ with
+$\varepsilon,j_1\in\{0,1\}$ and $j_0\in\{0,1,2\}$, so the indices with
+$k-1\preceq_3 n-1$ are $k=1,\dots,6$ and $k=3^{14}+1,\dots,3^{14}+6$. Those in
+the band $4<k<3^{14}+2$ are $k=5$, $k=6$ and $k=3^{14}+1=4782970=2\cdot5\cdot29\cdot16493$,
+and each of them shares the factor $5$ or $3$ with $n$. By Lemma~\ref{lem:31}
+every element of $B_1(n)$ satisfies $\nu_3\binom nk\ge\nu_3(n)+1=2$. Since
+$p\ne3$, $\nu_3(np)=1$, and Conjecture 5.2 fails.
+
+The exact value. By Corollary 3.6 of the source, $np\mid\gcd B_1(n)$. This is
+also direct: $n\mid\binom nk$ because $k\binom nk=n\binom{n-1}{k-1}$ and
+$\gcd(n,k)=1$, and $p\mid\binom nk$ because $n=(1,4)_p$ and $4<k<p$ force a
+borrow in the last digit of $n-k$. Together with $9\mid\gcd B_1(n)$ this gives
+$3np=3^2\cdot5^2\cdot63773\cdot p\mid\gcd B_1(n)$. For the reverse divisibility
+we exhibit members with the smallest possible valuations.
+\begin{itemize}
+\item $k=3^{13}+1=1594324=2^2\cdot398581$. It lies in the band, is prime to $3$
+  and $5$, and $25\cdot63773=k+1$, so $\gcd(n,k)=1$. In
+  $(n-1)-(k-1)=(3^{14}+5)-3^{13}$ the only borrow is at the position $13$, so
+  $\nu_3\binom nk=1+1=2$.
+\item $k=8$. We use Lemma~\ref{lem:31} for the primes $5$ and $63773$. In base $5$ the last two digits of $n-1$ are $4,4$ (as $25\mid n$),
+  and $7=(1,2)_5$, so $7\preceq_5 n-1$ and $\nu_5\binom n8=2$. Likewise
+  $n-1\equiv 63772\pmod{63773}$ gives $7\preceq_{63773}n-1$ and
+  $\nu_{63773}\binom n8=1$. Finally $n=(1,4)_p$ and $8=(0,8)_p$, so the
+  subtraction $n-8$ in base $p$ borrows once, at the last digit, and
+  $\nu_p\binom n8=1$.
+\item A prime $\ell\nmid np$ does not divide $\binom nk$ for $k$ in the band
+  when $\ell>n$. For $\ell\le n$ let $\ell^s$ be the largest power of $\ell$
+  not exceeding $n$ and write $n=A\ell^s+R$ with $0\le R<\ell^s$, as in the
+  proof of Theorem 2.1 of the source. Since $n-4,\dots,n$ are not powers of
+  $\ell$, we have $\ell^s<n-4$, and $\ell^s>4$ because $2^s>n/2$ for $\ell=2$
+  and $\ell\ge7$ otherwise. So $k=n-\ell^s=(A-1)\ell^s+R$ lies in the
+  band, $\gcd(n,k)=\gcd(n,\ell^s)=1$, and $n-k$ has no borrow in base $\ell$.
+  Hence $\ell\nmid\binom nk$.
+\end{itemize}
+Therefore $\gcd B_1(n)=3np$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:famA}]
+Here $n=3(3^{s-1}+2)$ with $3^{s-1}+2\equiv2\pmod 3$, so $n$ is odd,
+$\nu_3(n)=1$, and $n$ is not a prime power. We find $p^e$ by going down from
+$n$. The even number $n-1=3^s+5$ is $\equiv 6\pmod 8$ because $s$ is even, so
+it is not a prime power. By hypothesis $n-2=3^s+4$ is not a prime power. (This hypothesis is needed:
+for $s=10$ both $3^s+2=59051$ and $3^s+4=59053$ are prime, $b(59055)=2$, and the index $k=4$ gives an element of
+$B_1(59055)$ that is not divisible by $9$.) Next,
+$n-3=3(3^{s-1}+1)$ with $3^{s-1}+1\equiv1\pmod3$ and $3^{s-1}+1>1$, so $n-3$
+is not a prime power either. Finally $n-4=3^s+2$ is a prime power by
+hypothesis. Thus $p^e=3^s+2$, $b(n)=4$, and $p\neq3$, so $\nu_3(np)=1$.
+
+As in the proof of Theorem~\ref{th:main}, $n-1=3^s+3+2$ has the base $3$
+digits $1$ at the position $s$, $1$ at the position $1$ and $2$ at the position
+$0$, and the indices in the band $4<k<3^s+2$ with $k-1\preceq_3 n-1$ are $5$,
+$6$ and $3^s+1$. Since $s\equiv2\pmod4$ and $3^4\equiv1\pmod5$, we have
+$3^s\equiv9\equiv-1\pmod 5$. Hence $5\mid 3^s+6=n$ and $5\mid3^s+1$, while
+$3\mid 6$. None of the three indices is prime to $n$, and Lemma~\ref{lem:31}
+gives $\nu_3\binom nk\ge2$ for every element of $B_1(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:famB}]
+Since $r\equiv6\pmod{84}$, $r$ is even with $r\equiv2\pmod4$ and
+$r\equiv6\pmod{42}$, and $s=r+15$ is odd. The number $n$ is odd, and
+$n=3(3^{s-1}+3^{r-1}+1)$ with the second factor $\equiv1\pmod3$, so
+$\nu_3(n)=1$ and $n$ is not a prime power. The even number
+$n-1=3^s+3^r+2\equiv3+1+2=6\pmod8$ is not a prime power. Therefore
+$p^e\le n-2$ and $b(n)\ge2$. By hypothesis $p^e>3^s$, and $p^e\le n<3^{s+1}$,
+so $p\neq3$ and $\nu_3(np)=1$.
+
+The base $3$ digits of $n-1=3^s+3^r+2$ are $1$ at the positions $s$ and $r$
+and $2$ at the position $0$ (note $1\le r<s$). Hence $k-1\preceq_3 n-1$ means
+$k=1+j_0+\varepsilon 3^r+\eta 3^s$ with $j_0\in\{0,1,2\}$ and
+$\varepsilon,\eta\in\{0,1\}$. We go through these twelve indices.
+\begin{itemize}
+\item $k=1,2$: then $k\le b(n)$, so $k$ is not in the band.
+\item $k=3$, $3^r+3$, $3^s+3$: divisible by $3$. The index $k=3^s+3^r+3=n$ is not in the band.
+\item $k=3^s+3^r+1=n-2$ and $k=n-1$: then $k\ge p^e=n-b(n)$, so $k$ is not in the band.
+\item $k=3^r+1$ and $k=3^s+2$: since $3$ has order $4$ modulo $5$ and $r\equiv2\pmod4$,
+  $3^r\equiv-1\pmod5$, and $3^s=3^{15}3^r\equiv-3^{15}\equiv-27\equiv-2\pmod5$.
+  So $5$ divides both indices, and $5$ divides their sum $n$.
+\item $k=3^r+2$ and $k=3^s+1$: the order of $3$ modulo $43$ divides $42$ and
+  $r\equiv6\pmod{42}$, so $3^r\equiv3^6=729\equiv-2\pmod{43}$. Moreover
+  $2\cdot3^{15}-1=28697813=43\cdot667391$, so
+  $3^s=3^{15}3^r\equiv-2\cdot3^{15}\equiv-1\pmod{43}$. So $43$ divides both
+  indices, and $43$ divides their sum $n$.
+\end{itemize}
+No member of $B_1(n)$ has $k-1\preceq_3n-1$, and Lemma~\ref{lem:31} gives
+$\nu_3\binom nk\ge\nu_3(n)+1=2$ for all of them.
+\end{proof}
+
+\begin{remark}
+The constants come from the requirement that the four indices $3^r+1$,
+$3^r+2$, $3^s+1$, $3^s+2$ each share a prime with $n$. Writing $s=r+d$, a prime
+$\ell$ dividing $3^r+1$ and $n$ must divide $3^d-2$, and a prime $\ell'$
+dividing $3^r+2$ and $n$ must divide $2\cdot3^d-1$. For $d=15$ one may take
+$\ell=5$ and $\ell'=43$; the case $d=11$ with $\ell=5$, $\ell'=19$ and
+$r\equiv34\pmod{36}$ gives a second family, whose first member
+$3^{45}+3^{34}+3$ is a counterexample (its $p^e=n-112$ is a prime, certified by the deterministic test in \texttt{verify.py}). 
+Theorem~\ref{th:famA} is the case $r=1$ of the same shape, $n=3^s+3+3$. There the index
+$3^r+1=4$ is a power of $2$ and shares no prime with the odd number $n$, so
+Theorem~\ref{th:famA} instead uses the lower end $b(n)=4$ of the band to remove it.
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+The proofs above do not use a computer beyond factorizations, the
+primality of $4782971$ and $10460353873$, the list of admissible $s\le50$
+after Theorem~\ref{th:famA}, the further examples of Section 2 and the prime $n-112$ in the Remark. The following files reproduce
+everything; \texttt{verify.sh} runs the Python checks and both searches.
+
+\texttt{verify.py} (transcript \texttt{verify.txt}) works with exact integers.
+For $n=4782975$ it factors $n-4,\dots,n$, scans all $2550874$ indices $k$ with
+$4<k<p$ and $\gcd(n,k)=1$ (each member of $B_1(n)$ occurs twice, as $\binom nk=\binom n{n-k}$) and computes $\nu_\ell\binom nk$ for $\ell\in\{3,5,63773,p\}$ by
+counting borrows, with minima $2,2,1,1$; for each of the other $334346$
+primes $\ell\le n$ it checks the member $\binom{n}{n-\ell^s}$ of the proof. It
+certifies the counterexamples listed in Section 2 with Lemma~\ref{lem:31} and a
+deterministic Miller--Rabin test, and it checks the congruences used in
+Theorems~\ref{th:famA} and~\ref{th:famB}. \texttt{second.py} (transcript
+\texttt{second.txt}) was written separately. It uses Legendre's formula
+instead of borrow counts, sieving and trial division instead of Miller--Rabin,
+and Lucas's theorem \cite{lucas} to list the candidate indices. It also computes
+$\gcd B_1(n)$ directly from the binomial coefficients for all odd $n\le2401$
+(all equal to $np$) and reproduces the table of values $\gcd B_1(34)$,
+$\gcd B_1(246)$, $\gcd B_1(630)$, $\gcd B_1(2196)$ in Section 4 of the source.
+
+The minimality statement rests on two facts proved in the source for odd
+$n$ that are not prime powers, both of which use the bound $b(n)\le n/4$ stated there
+(\texttt{search1.cpp} also checks this bound at every $n$ it tests): $np\mid\gcd B_1(n)$ (Corollary 3.6), and no
+prime outside $np$ divides $\gcd B_1(n)$ (Lemma 3.3). By them,
+$\gcd B_1(n)=np$ exactly when every prime $\ell\mid np$ has a member of
+$B_1(n)$ with $\nu_\ell\binom nk=\nu_\ell(np)$. Two C++ programs test this
+for every odd $n\le N$ that is not a prime power. \texttt{search1.cpp} uses a
+smallest-prime-factor sieve and, for $q\mid n$ with $q\neq p$, lists the $j\dom
+n-1$ in increasing order and looks for a member $k=j+1$
+(Lemma~\ref{lem:31}); for the prime $p$ it scans the band with Legendre's
+formula. \texttt{search2.cpp} uses a sieve of Eratosthenes and trial
+division, and for every prime $\ell\mid np$ scans the band upwards, computing
+$\nu_\ell\binom nk$ by counting borrows, until the value $\nu_\ell(np)$
+appears. Both programs report exactly one failure for $N=4782975$, namely
+$n=4782975$ with $q=3$, and both report the same single failure for
+$N=10^8$, among $44237166$ values of $n$ (transcripts \texttt{search1.txt}, \texttt{search2.txt}).
+
+The Lean file \texttt{lean/ChungGcdBand.lean} copies the four definitions of
+\cite{fc} verbatim (commit \texttt{c1150821}) and proves
+the theorem \texttt{not\_gcdCoprimeBand\_odd}: it is false that
+\texttt{gcdCoprimeBand n = n * distinguishedPrime n} for every natural number
+$n$ such that $2<n$, \texttt{Odd n} holds and \texttt{IsPrimePow n} fails. This is the
+negation of the formal statement. The theorem \texttt{not\_conjecture\_5\_2}
+proves the same negation with the gcd taken over the set of values
+$\binom nk$, as in the paper; the two gcds agree because repeated values do
+not change a gcd. The proof
+follows Theorem~\ref{th:main}: \texttt{norm\_num} proves that $4782971$ is
+prime, two prime divisors rule out each of $n-3,\dots,n$, and Lucas's theorem
+modulo $3$ from Mathlib, applied twice to $\binom{n-1}{k-1}$, gives the
+factor $9$ without enumerating the band. It is checked by Lean 4.33.1 with
+Mathlib commit \texttt{0df444a3}, with warnings as errors, and uses only the
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+It does not formalize the exact value $3np$ or the families.
+
+The counterexample to Conjecture 5.2, the exact value of
+$\gcd B_1(4782975)$ and the two families are, as far as we know, not in the
+source or in later work; a search of arXiv, OpenAlex, Zenodo and the
+issues and pull requests of \cite{fc} on 17 December 2026 found no earlier
+report. Lemma~\ref{lem:31}, the reduction \eqref{eq:reduction} and the facts
+quoted from Sections 2 to 4 of \cite{source} are due to Chung, and so is the mechanism behind
+our examples: Chung explains the even exception $n=42$ by listing the few indices $k$ with
+$k-1\preceq_2n-2$ and observing that none is admissible \cite[Section 5]{source}. The member
+$k=8$ in the proof of Theorem~\ref{th:main} is an index of the kind used in Lemma 4.1 of
+\cite{source}. A note of He \cite{he} answers the last question of \cite[Section 5]{source}, on
+even $n$, with a construction of the same kind; it does not concern odd $n$.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+Status of the main result: verified solution, the failure of the conjecture at 4782975 is proved in Lean 4; the exact value and the infinite family rely on the written proof.
+
+A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} proves the negation of the formal statement of Conjecture~5.2, with the definitions copied from the formal-conjectures repository, by the counterexample $n=4782975$, with no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The exact value $3np$ and the two families are proved in the text. The minimality of $4782975$ and the statement up to $10^8$ are computed by two separate exact searches that rely on two results of the source.
+
+\noindent\textbf{Publication record.}
+Published: 17 December 2026, 07:01 UTC (23:01 PST).
+Original manuscript completed: 17 December 2026, 06:57 UTC (22:57 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/chung-gcd-band}{\texttt{problems/chung-gcd-band}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{-2pt plus 1pt}
+\bibitem{source}
+C.-L. Chung, \href{https://arxiv.org/abs/2612.11603}{On the greatest common divisor of central binomial coefficients with coprime lower and upper indices}, arXiv:2612.11603v1 (2026); definitions on pp.~2--3, Conjecture 5.2 on p.~10.
+\bibitem{fc}
+Formal Conjectures, \href{https://github.com/google-deepmind/formal-conjectures/blob/c11508210912a7984671a77979dfd16aa72e4648/FormalConjectures/Arxiv/2612.11603/CentralBinomialGcd.lean}{the file CentralBinomialGcd.lean in the folder Arxiv/2612.11603}, google-deepmind/formal-conjectures, commit c1150821 (added in pull request 9804, December 2026).
+\bibitem{granville}
+A. Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, in Organic Mathematics, CMS Conf. Proc. 20, Amer. Math. Soc., 1997, 253--276.
+\bibitem{he}
+Z. He, \href{https://doi.org/10.5281/zenodo.25128932}{An infinite family with excess three in a central binomial gcd}, Zenodo (12 December 2026), doi:10.5281/zenodo.25128932.
+\bibitem{kummer}
+E. E. Kummer, \"Uber die Erg\"anzungss\"atze zu den allgemeinen Reciprocit\"atsgesetzen, J. Reine Angew. Math. 44 (1852), 93--146.
+\bibitem{lucas}
+E. Lucas, Th\'eorie des fonctions num\'eriques simplement p\'eriodiques, Amer. J. Math. 1 (1878), 184--240, 289--321.
+\end{thebibliography}
+\end{document}
