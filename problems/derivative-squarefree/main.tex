@@ -1,0 +1,850 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Squarefree values of the arithmetic derivative},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Squarefree values of the arithmetic derivative}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\vp}{\varphi}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OEIS}[1]{\href{https://oeis.org/A#1}{A#1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Squarefree values of the\\[.15em]
+arithmetic derivative\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+
+\begin{abstract}
+We propose a two-term asymptotic for the number of squarefree
+integers $n\le X$ with squarefree arithmetic derivative.
+The density is $\prod_p(1-2/p^2+1/p^3)$ and the next term is a
+strictly positive constant times $X/\sqrt{\log X}$. This agrees
+with the leading prediction in claim C36 of the Erd\H os 307
+project and contradicts its conjectured second term.
+For large squares $p^2$ we find a divisor $a$ of $n$ just past $p$
+on a multiplicative scale. The reduced fractions $a'/a$
+in one congruence class modulo $p^2$ are well separated.
+For small moduli a pair of additive characters of order six
+produces the second term. The method also gives the densities
+asked for in OEIS A341996, A360111 and A368913 and distinguishes
+two orders of enumeration in a related question. We also bound the
+number of prime derivatives by $O(X/\log X)$ and evaluate a proposed
+Hardy--Littlewood sum.
+\end{abstract}
+
+\section{Results}
+
+Let $D(n)=n'$ denote the arithmetic derivative~\cite{UA},
+given by $D(1)=0$, $D(p)=1$ for primes and the product rule.
+Write $v_p$ for the $p$-adic valuation. For $n\ge1$ put
+\[
+ H(n)=\frac{D(n)}n=\sum_{p\mid n}\frac{v_p(n)}p .
+\]
+The function $H$ is completely additive. A rational number
+with denominator coprime to a modulus is reduced using the
+inverse of that denominator. Letters $p,q$ denote primes.
+
+\begin{theorem}\label{sq}
+For every $\epsilon>0$,
+\begin{align*}
+ \#\{n\le X:n,\ D(n)\text{ squarefree}\}
+ &= C X+B\,\frac{X}{\sqrt{\log X}}
+       +O_\epsilon\left(\frac{X}{(\log X)^{3/4-\epsilon}}\right),\\
+ C&=\prod_p(1-2/p^2+1/p^3),\qquad B>0 .
+\end{align*}
+Here $B$ is specified in Theorem~\ref{gen} below.
+\end{theorem}
+
+This counting problem occurs in investigations of Erd\H os
+problem 307. A nonconstant two-cycle of $D$ would have both
+members squarefree. The Erd\H os 307 project~\cite[claims
+C30--C36, C42]{E} obtained an upper density $C$ and a lower
+density $C\log 2$ and gave a conditional route to the leading
+asymptotic. Claim C36 predicts $CX+(c_1+o(1))X/\log X$.
+Theorem~\ref{sq} implies that the residual multiplied by
+$(\log X)/X$ tends to positive infinity. It leaves open the
+existence of a two-cycle. The corresponding density question
+without the squarefree restriction on $n$ concerns \OEIS{328393}.
+
+We give a common theorem for a range of prohibited powers.
+For each prime $p$ choose integers
+\[
+ 2\le t_p\le p,\qquad 1\le b_p\le\min(t_p,p-1).
+\]
+Define $S_{b,t}(X)$ to count $1\le n\le X$ with
+\[
+ v_p(n)\le b_p,\qquad p^{t_p}\nmid D(n)
+                  \quad\text{for every }p.
+\]
+The input restriction is automatic for the largest permissible
+$b_p$. Indeed for $p\nmid m$, $j\ge1$,
+\begin{equation}\label{prod}
+ D(p^jm)=p^{j-1}(jm+pD(m)).
+\end{equation}
+This has valuation $j-1$ if $p\nmid j$, and at least $j$
+otherwise. Thus among positive input exponents precisely
+$1\le j\le\min(t_p,p-1)$ pass the derivative test at $p$.
+When $p\nmid n$ the forbidden condition is $H(n)=0\bmod p^{t_p}$.
+
+For $p\ge5$ set $u_p=\e(p/6)$, where $\e(x)=\exp(2\pi i x)$, and
+$h_p=\sum_{j=0}^{b_p}(u_p/p)^j$.
+
+\begin{theorem}\label{gen}
+For every $\epsilon>0$,
+\[
+ S_{b,t}(X)=C_{b,t}X+B_{b,t}\frac{X}{\sqrt{\log X}}+
+ O_\epsilon\left(\frac{X}{(\log X)^{3/4-\epsilon}}\right),
+\]
+where
+\begin{align}
+ C_{b,t}&=\prod_p\left(1-p^{-b_p-1}-(1-1/p)p^{-t_p}\right),\label{C}\\
+ B_{b,t}&=\frac{2}{2^{t_2}3^{t_3}\sqrt{3\pi}}
+   \operatorname{Re}\prod_{p\ge5}(1-1/p)^{1/2}
+                              (h_p-p^{-t_p})>0 .\label{B}
+\end{align}
+Take the product in~\eqref{B} in increasing prime order.
+\end{theorem}
+
+Theorem~\ref{sq} uses $b_p=1$, $t_p=2$. Taking $t_p=2$,
+$b_p=\min(2,p-1)$ counts all squarefree derivatives.
+For $t_p=p$, the event being excluded is important in
+iteration. A factor $p^p$ of $D(n)$ persists under further
+differentiation by~\eqref{prod}. Section~\ref{seq} gives the
+corresponding means.
+
+\paragraph{Proof strategy.}
+First we bound the number of integers with some large prime
+square in $D(n)$. We use the fact that a squarefree denominator
+$a$ gives a primitive vector $(a,D(a))$, also used for
+injectivity in~\cite{I}. A determinant argument, related to
+the geometry of reciprocal sums in~\cite{BG}, works whenever
+$a$ lies far enough above $p$ and removing its smallest prime
+takes it far enough below $p$. We give a way to select this
+divisor with few exceptions by permitting a single omission
+from a list of decreasing primes. Then a truncated
+inclusion-exclusion leaves only small moduli. We separate the
+characters with vanishing prime mean, so their number causes
+no loss. Among the remaining nonconstant characters only those
+of order six have prime mean above $1/4$.
+
+\section{Large prime squares}\label{large}
+
+Put $L=\log X$, $T=\log L$, $Z=X^{1/T^2}$ and $W=L^{10}$.
+All estimates below are for $X$ sufficiently large.
+
+\begin{lemma}\label{tail}
+The number of $n\le X$ with $p^2\mid D(n)$ for at least one
+$p>L^2$ is $O(X T^9/L)$.
+\end{lemma}
+\begin{proof}
+We can discard all $n$ divisible by some $p^2$ with $p>L^2$
+at cost $O(X/L^2)$. By~\eqref{prod} any remaining offending
+prime $p$ is coprime to $n$.
+
+We exclude $n\le X^{0.99}$ and $n$ whose part supported on
+primes below $Z$ exceeds $X^{0.01}$. The latter exclusion
+costs $O_A(XL^{-A})$ for each fixed $A$. With $\sigma=1/\log Z$
+the bound by counting multiples is
+\[
+ X^{1-0.01\sigma}\prod_{q<Z}(1-q^{-1+\sigma})^{-1}
+ \ll X\exp(-0.01T^2+O(T)),
+\]
+using $q^\sigma\le e$ and Mertens' estimate.
+The primes $\ge Z$ dividing $n$ now occur once each. List them as
+\[
+ q_1>q_2>\cdots>q_r,\qquad r\le T^2,\qquad
+ U_i=q_1\cdots q_i,\quad U_0=1,\quad U_r>X^{0.98}.
+\]
+
+\paragraph{Primes up to $Z^{1/4}$.}
+Write $n=q_1 m$. For fixed $m\le X/Z$,
+$p^2\mid D(n)$ gives
+\[
+ q_1D(m)+m\equiv0\pmod{p^2}.
+\]
+Since $p\nmid m$, there is at most one residue class for $q_1$.
+Counting all integers in the class and summing gives
+\[
+ \ll\sum_{m\le X/Z}\sum_{L^2<p\le Z^{1/4}}
+           \left(\frac X{mp^2}+1\right)\ll X/L.
+\]
+We may therefore suppose $p>Z^{1/4}$. Also $p\le\sqrt{X\log_2 X}$
+where here $\log_2 X$ is the logarithm to base two, since
+$0<D(n)\le n\log_2 n$.
+
+\paragraph{A divisor crossing $p$.}
+Suppose there is a nonempty product $a$ of some of the listed
+primes, with $q$ the smallest used, satisfying
+\begin{equation}\label{cross}
+ a\ge pW,\qquad a/q\le p/W .
+\end{equation}
+Put $n=ab$. For fixed $b,p$ the required congruence becomes
+\begin{equation}\label{target}
+ D(a)/a\equiv-H(b)\pmod{p^2}.
+\end{equation}
+In dyadic ranges $A\le a<2A$, $Q\le q<2Q$, the possible
+fractions on the left are positive and at most $T^2/Q$.
+They are reduced, since for each prime $s\mid a$ the derivative
+is $a/s\ne0\bmod s$. Distinct $a$ thus give distinct fractions.
+By~\eqref{target} the cross determinant is divisible by $p^2$.
+The fractions have spacing at least $p^2/(4A^2)$, so there are
+at most $1+4A^2T^2/(Qp^2)$ choices.
+
+For $P\le p<2P$, summing over $b\le X/A$ and $p$ costs at most
+\[
+ \ll X\left(\frac PA+\frac{T^2 A}{PQ}\right)\ll XT^2/W
+\]
+by~\eqref{cross}. There are $O(L^3)$ dyadic triples. This
+handles all successful selections without needing a bound on
+their multiplicity.
+
+\paragraph{Choosing the divisor.}
+Suppose~\eqref{cross} is impossible. Take the first prefix
+$U_i\ge p/W$, which exists and has $i\ge1$. Necessarily
+$U_i<pW$, since otherwise the preceding prefix would give
+the second inequality of~\eqref{cross}. If $i=1$ and
+$p\ge X^{0.43}$ we have $q_1\ge X^{0.4}$, a case handled below.
+Otherwise $q_i\le X^{0.44}$. Indeed for $i=1$ this follows from
+$p<X^{0.43}$, while for $i\ge2$ we have $q_i^2\le U_i<pW$.
+
+Omit $q_i$ and repeat. The remaining product is
+$>X^{0.54}>pW$. The first prefix of the new list reaching
+$p/W$ must be $U_j/q_i$ for some $i<j<r$ and must also be
+less than $pW$. Comparing the two prefixes gives
+\[
+ W^{-2}\le q_i/(q_{i+1}\cdots q_j)\le W^2.
+\]
+To count these exceptions, remove $q_i$ and $q_{j+1}$ from $n$,
+leaving $m$. The product $V=q_{i+1}\cdots q_j$ is a consecutive
+block of the primes $\ge Z$ in $m$ in decreasing order. Thus
+there are $O(T^4)$ candidates for $V$ for each $m$. For any one,
+the sum of $1/q_i$ over $q_i\ge Z$ in $[V/W^2,VW^2]$ is
+$O(T/\log Z)$, by splitting into $O(1+\log W)$ dyadic intervals
+and using Chebyshev's prime bound. The number of choices for
+$q_{j+1}\ge Z$ is $O(X/(m q_i\log Z))$. Summing over $m$
+gives $O(X T^5 L/(\log Z)^2)=O(X T^9/L)$, as desired.
+
+\paragraph{The case $p\ge X^{0.43}$, $q_1\ge X^{0.4}$.}
+Again put $m=n/q_1$, so $m\le X^{0.6}$. The cases $m=1$
+or $m$ prime cost $O(XT/L)$ by the prime bound on $q_1$
+and Mertens' estimate. Otherwise $D(m)\ge2\sqrt m$ by factoring
+$m$ into two integers greater than one and using the product rule.
+Set $g=(m,D(m))$. This divisor of $m$ is supported on repeated
+prime factors of $m$, so $g\le X^{0.01}$ by the initial exclusions.
+Since $p\nmid n$,
+\[
+ D(n)=q_1D(m)+m=g k p^2,\qquad 1\le k\ll X^{0.14}L.
+\]
+For fixed $m,k$ this forces
+$kp^2\equiv m/g\bmod D(m)/g$. The right side is a unit, so
+the number of admissible residue classes for $p$ is at most
+$4\cdot 2^{\omega(D(m)/g)}=X^{o(1)}$. Here $\omega$ counts
+distinct primes, and we used the elementary bound for square
+roots of a unit modulo each prime power. Each $p$ determines
+$q_1$. Using $p\le X^{0.51}$, the number of cases is at most
+\[
+ X^{0.14+o(1)}\sum_{m\le X^{0.6}}
+     (1+X^{0.52}/\sqrt m)\ll X^{0.96+o(1)} .
+\]
+This completes the proof.
+\end{proof}
+
+
+\section{Reduction to small moduli}
+
+Write $A(n)=\ind_{v_p(n)\le b_p\ \forall p}$. For squarefree $d$
+put $M_d=\prod_{p\mid d}p^{t_p}$ and
+\[
+ E_d(n)=\ind_{(n,d)=1,\ M_d\mid D(n)}.
+\]
+In particular $M_1=1$ and $E_1=1$. Put $Y=L^6$.
+
+\begin{lemma}\label{trunc}
+We have
+\[
+ S_{b,t}(X)=
+ \sum_{\substack{d\ \mathrm{squarefree}\\ M_d\le Y}}\mu(d)
+            \sum_{n\le X} A(n)E_d(n)+O(XT^9/L).
+\]
+\end{lemma}
+\begin{proof}
+When $A(n)=1$ the forbidden events are precisely $E_p(n)=1$.
+By Lemma~\ref{tail} the union for $p>L^2$ costs $O(XT^9/L)$.
+For $p\le L^2$ with $M_p>Y$ we again separate a largest prime
+$q\ge Z$ in $n=qm$. At cost $O_A(XL^{-A})$ for any fixed $A$
+we may suppose $q$ occurs once and exists, by the small-prime
+part estimate in Lemma~\ref{tail} (and counting $n\le X^{0.99}$).
+For any fixed squarefree $d$, the condition $E_d(n)=1$
+requires $(m,d)=1$ and $qD(m)+m\equiv0\bmod M_d$. This gives
+at most one residue class for $q$, since the existence of a
+solution forces $(D(m),M_d)=1$. In particular
+\begin{equation}\label{crude}
+ \sum_{n\le X} E_d(n)
+ \ll_A XL/M_d + X/Z + XL^{-A}.
+\end{equation}
+Summing this for the indicated $p$ contributes $O(X/L^3)$.
+Keeping all primes with $M_p\le Y$, including any above $L^2$,
+therefore costs at most the stated error.
+
+Expand their product $\prod_p(1-E_p(n))$ in increasing prime
+order, stopping along a branch as soon as the product $M_d$
+of the selected prime powers exceeds $Y$. The factors left
+unexpanded on a stopped branch have product in $[0,1]$.
+Each such selected set occurs once, since the last selected
+prime is the stopping point. All $d$ with $M_d\le Y$ occur in
+the completed part. The pointwise error in the truncated sum
+is therefore at most $\sum_{Y<M_d\le Y^2} E_d(n)$.
+Since $M_d\ge d^2$, we have $d\le Y$ in this error and
+\[
+ \sum_{Y<M_d\le Y^2}\frac1{M_d}
+ \le \sum_{d\ge1}\min(Y^{-1},d^{-2})\ll Y^{-1/2}.
+\]
+Equation~\eqref{crude} with $A=10$ suffices.
+\end{proof}
+
+For $k\mid M_d$, $(a,k)=1$, put
+\[
+ F_{d,k,a}(X)=
+ \sum_{\substack{n\le X\\(n,d)=1}}
+       A(n)\e\left(aH(n)/k\right).
+\]
+In a phase of this form $H(n)$ means any integer representative
+of its reduction modulo $k$. At $k=1$ there is just the zero
+phase. By additive orthogonality,
+\begin{equation}\label{orth}
+ \sum_{n\le X} A(n)E_d(n)=
+ \frac1{M_d}\sum_{k\mid M_d}
+                \sum_{a\ (k)}^\ast F_{d,k,a}(X),
+\end{equation}
+where the star restricts to reduced residues. The summands of
+$F_{d,k,a}$ define a multiplicative function $f$ of absolute
+value at most one, taken as zero for $(n,d)>1$. At primes
+$q\nmid d$ its value is $\e(a\bar q/k)$, with $\bar q$ the
+inverse modulo $k$. Its mean on reduced residue classes at those
+primes is the normalized Ramanujan sum
+\[
+ \rho_k=\mu(k)/\vp(k).
+\]
+
+\section{Bounding the other frequencies}
+
+\begin{lemma}\label{small}
+Uniformly for $M_d\le Y$, $k\mid M_d$ and $(a,k)=1$,
+\begin{align*}
+ F_{d,k,a}(X)&\ll_J XL^{-J}
+       &&\text{if $k$ is not squarefree, for any fixed $J>0$},\\
+ F_{d,k,a}(X)&\ll_\epsilon X L^{-3/4+\epsilon}
+       &&\text{if $k$ is squarefree and $k\ne 1,6$}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+If $\mu(k)=0$, extract the largest prime $q\ge Z$ occurring once
+in $n=qm$, discarding exceptional $n$ as in Lemma~\ref{trunc}.
+For each $m$, the inner sum is over primes $Z\le q\le X/m$
+larger than every prime factor of $m$. We have $q\nmid d$.
+The Siegel--Walfisz theorem for primes in progressions~\cite{D}
+bounds this sum of $f(q)$ by $O_J((X/m)L^{-J-2})$, since the
+main terms sum to zero. Indeed $k\le L^6\le(\log Z)^7$
+for large $X$, and we may take arbitrarily large powers of
+the endpoint logarithm in the error before summing over the
+reduced residues. Sum against $f(m)$ to get the result.
+
+For squarefree $k\ne1,6$ we have $\rho_k\le1/4$, including
+negative values. We use Hal\'asz's theorem in the form of
+Granville and Soundararajan~\cite[Corollary 1]{GS}. With
+\[
+ M=\min_{|t|\le L^2}
+     \sum_{q\le X}\frac{1-\operatorname{Re}(f(q)q^{-it})}{q},
+\]
+it gives $|F_{d,k,a}(X)|/X\ll (1+M)e^{-M}+T/L$.
+Fix $0<\delta<1/10$ and put $V=\exp(L^\delta)$.
+On $V<q\le X$ the same prime number theorem and partial summation
+give, uniformly on this $t$-range,
+\[
+ \sum_{V<q\le X}\frac{\operatorname{Re}(f(q)q^{-it})}q
+     =\rho_k\int_{\log V}^{L}\frac{\cos(tu)}u\,du+O_\delta(1).
+\]
+For detail, at $v\ge V$ the modulus is at most
+$(\log v)^{6/\delta}$ and summing progression errors with
+sufficiently large exponent gives $O_\delta(vL^{-6})$ for the
+unweighted partial sum after subtracting $\rho_k\operatorname{li}(v)$.
+Multiplication by $v^{-1-it}$ and partial summation cost at most
+$O((1+|t|)L)$ on the relative error scale.
+The integral is at most $(1-\delta)T$ and bounded below by
+an absolute negative constant. To see the latter, the part with
+$|t|u\le1$ is nonnegative and the rest is bounded by integration
+by parts. The sum at primes up to $V$ is at most
+$\delta T+O(1)$. Hence $M\ge(3/4-\delta)T-O_\delta(1)$ by
+Mertens' estimate. Taking $\delta$ sufficiently small in terms
+of $\epsilon$ proves the second assertion.
+\end{proof}
+
+In Lemma~\ref{trunc} there are at most $\sqrt Y$ choices of $d$.
+Thus the first estimate with $J=6$ absorbs all its frequencies
+in~\eqref{orth}. The number of squarefree-order characters for
+a given $d$ is $\sum_{k\mid d}\vp(k)=d$. Their total cost apart
+from orders one and six is $O_\epsilon(XL^{-3/4+\epsilon})$,
+since $\sum_{M_d\le Y}d/M_d\ll\log Y$ and we can halve $\epsilon$
+in the lemma.
+
+\section{Orders one and six}
+
+\paragraph{The main term.}
+At order one the sum counts $n$ with $A(n)=1$ and $(n,d)=1$.
+The Dirichlet series of this indicator is $\zeta(s)$ times
+\[
+ G_d(s)=\prod_{p\mid d}(1-p^{-s})
+          \prod_{p\nmid d}(1-p^{-(b_p+1)s}).
+\]
+The sum of the absolute coefficients of $G_d$ weighted by
+$n^{-3/4}$ is $O(2^{\omega(d)})$, since every $b_p\ge1$.
+Dirichlet convolution and rounding yield
+$XG_d(1)+O(X^{3/4}2^{\omega(d)})$, including the error in
+extending the main term to infinity. Sum with $\mu(d)/M_d$
+and extend the main term to all squarefree $d$, using
+$\sum_{M_d>Y}1/M_d\ll Y^{-1/2}$ as before.
+This gives $C_{b,t}X$ with $C_{b,t}$ from~\eqref{C} up to
+$O(XL^{-3}+X^{3/4})$.
+
+\paragraph{The two characters of order six.}
+Here $d=6r$, $(r,6)=1$, and the reduced numerators are $1,-1$.
+They give conjugate sums. First use $d=6$, $a=1$.
+As every unit is its own inverse modulo six, the associated
+multiplicative function $f$ has $f(p)=u_p$ for $p\ge5$, and
+\[
+ u_p=\tfrac12+i\tfrac{\sqrt3}2\chi(p),
+\]
+where $\chi$ is the nonprincipal character modulo three.
+The Selberg--Delange estimate gives
+\begin{equation}\label{sd}
+ F_{6,6,1}(x)=\frac{G}{\sqrt\pi}\frac{x}{\sqrt{\log x}}
+                +O(x(\log x)^{-3/2})\qquad(x\ge3),
+ \qquad
+ G=\frac1{\sqrt3}\prod_{p\ge5}(1-1/p)^{1/2}h_p.
+\end{equation}
+Specifically use de la Bret\`eche and Tenenbaum~\cite[Theorem
+1.2 and (1.10)]{BT} with $\varrho=1/2$, $r=1$, $\sigma=3/4$,
+$A=3$ in their notation. The two bounds of their (1.11) follow
+from Mertens' estimate and $|f|\le1$, and their prime hypothesis
+(1.2) follows from the prime number theorem modulo six with
+arbitrary logarithmic saving. The leading coefficient is the
+limit at $s=1^+$ of the Dirichlet series divided by
+$\zeta(s)^{1/2}\sqrt\pi$. Its product converges in prime order
+there by the same prime number theorem applied to $\chi(p)/p$
+and absolute convergence of higher-order terms. The primes two
+and three supply the factor $1/\sqrt3$.
+
+To impose $(n,r)=1$, convolve with the coefficients $c_r(j)$
+of
+\[
+ \prod_{p\mid r}\left(\sum_{\nu=0}^{b_p}
+                                u_p^\nu p^{-\nu s}\right)^{-1}.
+\]
+The inverse at each prime is $(1-z)/(1-z^{b_p+1})$ for
+$z=u_pp^{-s}$. Thus
+$\sum_j |c_r(j)|j^{-3/4}\ll_\epsilon r^\epsilon$
+by the divisor bound. For $j\le\sqrt X$ use~\eqref{sd} at $X/j$
+and expand $(\log(X/j))^{-1/2}$ with error
+$O((\log j)L^{-3/2})$ from $L^{-1/2}$. For $j>\sqrt X$ use
+the trivial bound $X/j$, giving $O_\epsilon(r^\epsilon X^{7/8})$
+including extension of the main term. This proves
+\[
+ F_{6r,6,1}(X)=\frac{G}{\sqrt\pi}\frac{X}{\sqrt L}
+       \prod_{p\mid r}h_p^{-1}
+          + O_\epsilon(r^\epsilon X L^{-3/2}).
+\]
+Summing with $\mu(6r)/M_{6r}$ and including the conjugate gives
+the coefficient~\eqref{B}, because $\mu(6)=1$ and the extra
+Euler factor at $p\ge5$ is $1-p^{-t_p}/h_p$.
+The error sums absolutely for $\epsilon<1$. Extending the main
+term costs $O(X/L^2)$, for example using
+$\prod_{p\mid r}|h_p|^{-1}\ll r^{1/4}$ and
+\[
+ \sum_{M_d>Y}\frac{d^{1/4}}{M_d}
+      \le Y^{-1/3}\sum_{d\ge1}d^{1/4-4/3}\ll L^{-2}.
+\]
+
+\paragraph{The sign.}
+Write $v=h_p-p^{-t_p}-1$. For $p\ge5$,
+\[
+ |v-u_p/p|\le\frac1{p(p-1)}+\frac1{p^2}
+        \le\frac{9}{4p^2},\qquad |v|\le1.45/p.
+\]
+The power series of the logarithm gives
+$|\log(1+v)-u_p/p|\le4/p^2$ since
+$|\log(1+v)-v|\le |v|^2/(2(1-|v|))$. Also
+\[
+ \left|\sum_{p\ge5}\frac{\chi(p)}p\right|
+ \le\left|\log\left(\tfrac32 L(1,\chi)\right)\right|
+    +\sum_{n\ge5}\frac{1}{n(n-1)}
+ <0.4 .
+\]
+Indeed removing the factor at two gives $\tfrac32 L(1,\chi)$,
+where $L(1,\chi)=\pi/(3\sqrt3)$ by integrating
+$1/(1+x+x^2)$ from zero to one. The displayed tail bounds
+the terms of degree at least two in the Euler logarithm.
+Consequently the imaginary part of the logarithm of the product
+in~\eqref{B} has absolute value at most
+$0.4+4\sum_{n\ge5}n^{-2}\le1.4<\pi/2$. The real part of this
+logarithm converges since the terms of order $1/p$ cancel.
+This proves strict positivity and finishes Theorem~\ref{gen}.
+
+
+\section{Some density questions for the arithmetic derivative}\label{seq}
+
+Put $\mathcal U=\{m\ge1:v_p(m)<p\text{ for all primes }p\}$.
+Also put $R(n)=\rad(n) H(n)$, an integer divisor of $D(n)$
+for $n>1$, where $\rad(n)=\prod_{p\mid n}p$. Define
+\begin{align*}
+ U&=\prod_p(1-p^{-p}),&
+ G_*&=\prod_p\left(1-(2-1/p)p^{-p}\right),\\
+ R_*&=\prod_p\left(1-(1-1/p)
+   \left(p^{-p}+\frac{p^{-p}}{1-p^{-p}}p^{1-p}\right)\right),&
+ V_*&=\prod_p(1-p^{-p-1}).
+\end{align*}
+
+\begin{corollary}\label{means}
+The following means exist in natural order. The conditions describe
+the indicators for $n>1$.
+\[
+\begin{array}{@{}lllr@{}}
+\toprule
+\text{OEIS}&\text{condition}&\text{mean}&\text{rounded}\\
+\midrule
+\OEIS{368915} & D(n)\in\mathcal U&G_*&0.58608065\\
+\OEIS{341996} & D(n)\notin\mathcal U&1-G_*&0.41391935\\
+\OEIS{360111} & n\in\mathcal U,\ D(n)\notin\mathcal U&U-G_*&0.13590958\\
+\OEIS{368914} & R(n)\in\mathcal U&R_*&0.76966568\\
+\OEIS{368913} & R(n)\in\mathcal U,\ D(n)\notin\mathcal U&R_*-G_*&0.18358503\\
+\bottomrule
+\end{array}
+\]
+In particular the proposed value $1-V_*$ in \OEIS{360111} is
+incorrect. It is approximately $0.13585793$.
+\end{corollary}
+
+\begin{proof}
+The density of $\mathcal U$ is $U$ by elementary sieving, with
+tail bounded by $\sum_{p>P}p^{-p}$. Equation~\eqref{prod} implies
+that $D(n)\in\mathcal U$ requires $n\in\mathcal U$. Thus the
+first three rows follow from Theorem~\ref{gen} with $t_p=p$
+and $b_p=p-1$.
+
+For clarity, we give the finite joint law needed for the last
+two rows. For any fixed finite set of primes, the exponents
+$j_p=v_p(n)$ are asymptotically independent with masses
+$(1-1/p)p^{-j_p}$. Given fixed values of these exponents, the
+quantities $H(n/p^{j_p})\bmod p^{k_p}$ are independent uniform
+residues in the limit for arbitrary fixed integers $k_p\ge1$.
+Indeed remove all specified prime powers from $n$, leaving
+$m$ coprime to their primes. The quantities in question are
+$H(m)$ plus fixed translations at the respective primes.
+For uniformity of $H(m)$ modulo $\prod_p p^{k_p}$ use the
+Chinese remainder theorem and the argument of Lemma~\ref{small}
+with no exponent restrictions and a fixed modulus.
+Every nonzero frequency has $\rho_k\le1/2$ and hence gives
+$o(X)$ by the same Hal\'asz estimate. Ordinary coprime counts
+give the constant term. One may then sum over exponents by
+truncating at $J$ with cost at most $\sum_p p^{-J}$ over the
+fixed set. See also~\cite[claim C76]{E} for the one-prime law.
+
+When $j_p=0$, the chance of $p^p\mid R(n)$ tends to $p^{-p}$
+conditionally. When $j_p\ge1$, multiplication by a unit at $p$
+reduces the test to divisibility of $j_p+pH(n/p^{j_p})$ by $p^p$.
+It is impossible unless $p\mid j_p$, and then the conditional
+chance tends to $p^{1-p}$. Summing over positive multiples of $p$
+gives exactly the factor of $R_*$. The tail of the union is
+negligible, since $p^p\mid R(n)$ implies $p^p\mid D(n)$ and
+the finite-prime avoidance probabilities for $D(n)$ decrease
+to its proved density $G_*$ by the same joint law. This proves
+the last two rows. The decimals can be bounded by multiplying
+through $p=13$, since the sum of all omitted local losses
+in each product is at most $3\sum_{j\ge14}14^{-j}$.
+\end{proof}
+
+In particular the relative density of $D(n)\in\mathcal U$
+among $n\in\mathcal U$ ordered by size is
+$G_*/U=0.81175704$ (rounded to eight places).
+In this set, testing $R(n)$ gives the same event by~\eqref{prod}.
+There is another enumeration of $\mathcal U$: map the mixed-radix
+digits of an index, with successive radices the primes, to
+the corresponding prime exponents. This is \OEIS{276086}.
+The mean in that order, \OEIS{368916}, is $V_*=0.86414207\ldots$
+by a prior Lean proof~\cite{OMA}. The distinction matters for
+the parenthetical identification of these means in \OEIS{368916}.
+For example, in the digit order a fixed exponent is uniform in
+$\{0,\ldots,p-1\}$, whereas in natural order conditioned on
+membership in $\mathcal U$ its law is proportional to $p^{-j}$.
+
+\section{Prime values and the conjectural prime-pair sum}
+
+For a squarefree composite $n$ put $q=P^+(n)$, its largest
+prime factor, and $m=n/q$. Thus $P^+(m)<q$. Put
+\[
+ J(m)=\prod_{\substack{p>2\\p\mid mD(m)}}\frac{p-1}{p-2},
+ \qquad
+ \mathcal S(m)=2\ind_{2\mid mD(m)}J(m)
+                      \prod_{p>2}\frac{p(p-2)}{(p-1)^2}
+ \qquad (m\ge2).
+\]
+For squarefree $m$ the second quantity is the singular series of
+the forms $q,D(m)q+m$. This is the model proposed in
+\cite[claims C44, C45 and the accompanying notes, \S2]{E}.
+The following result evaluates its sum over the actual largest
+prime decomposition, including the size restriction on $m$.
+
+\begin{theorem}\label{prime}
+Writing $\sum^\flat$ for the sum over squarefree composite $n$,
+\[
+ \sum_{n\le X}^{\flat}\mathcal S(m)\sim X,\qquad
+ \sum_{n\le X}^{\flat}\frac{\mathcal S(m)}{\log D(n)}
+                 \sim\frac{X}{\log X},\qquad
+ \#\{n\le X:D(n)\ \text{prime}\}\ll\frac{X}{\log X}.
+\]
+\end{theorem}
+The last bound removes the $(\log\log X)^2$ loss in C44.
+An asymptotic formula for the prime count (\OEIS{157037}) remains
+open here. The middle sum is a prediction for that count.
+
+\begin{proof}
+We first show, for each fixed positive integer $k$,
+\begin{equation}\label{mom}
+ \sum_{2\le m\le X} J(m)^k\ll_k X .
+\end{equation}
+Write $J_y$ for the product cut at $p\le y$.
+For $p\le L^2$ the count of $m\le X$ with $p\mid mD(m)$ is
+$\ll X(1/p+L^{-1/2})$. Indeed count multiples of $p$ directly.
+On the remaining inputs use order $p$ characters to test
+$H(m)=0\bmod p$. The proof of Lemma~\ref{small} applies without
+exponent restrictions and with primes dividing $p$ excluded,
+as $\rho_p<0$ and $p\le L^2$.
+By Mertens' theorem $J_p(m)\ll\log p$. The increment in the
+$k$th power upon including prime $p$ is therefore
+$\ll_k\ind_{p\mid mD(m)}(\log p)^k/p$. For $p>L^2$ the total
+relative effect is $O_k(1/L)$, since $mD(m)\le X^2\log_2 X$
+has $O(L)$ distinct prime factors. Summing the increments proves
+\eqref{mom} and also
+\begin{equation}\label{uniform}
+ \lim_{y\to\infty}\limsup_{X\to\infty}\frac1X
+ \sum_{2\le m\le X}(J(m)^k-J_y(m)^k)=0,
+\end{equation}
+by convergence of $\sum_p(\log p)^k/p^2$.
+
+We next transfer the bounded moments to the decomposition
+$n=mq$. Discard inputs with $n\le X^{0.9}$ or $q\le Z$ at negligible
+cost for all fixed moments, by the smooth-number estimate in
+Lemma~\ref{tail} and $J(m)\ll L$. For $u=1,2,4,\ldots$,
+$u\le T^2$, take the range $X^{1/(2u)}<q\le X^{1/u}$. For $u\ge4$
+we must have $m\ge X^{1/2}$ and $P^+(m)\le X^{1/u}$. The
+harmonic sum over such $m\le X$ is $\ll Le^{-u/2}$.
+Indeed put $w=X^{1/u}$, $\sigma=1/\log w$ and bound it by
+\[
+ e^{-u/2}\prod_{p\le w}(1-p^{-1+\sigma})^{-1}
+      \ll e^{-u/2}\log w,
+\]
+since $\sum_{p\le w}(p^\sigma-1)/p\ll\sigma\sum_{p\le w}
+(\log p)/p\ll1$. By Cauchy--Schwarz and partial summation
+in~\eqref{mom} at $2k$, the sum of $J(m)^k/m$ over these $m$
+is $\ll_k Le^{-u/4}$. For $u=1,2$ this last bound holds over
+all $2\le m\le X$ after adjusting constants. Chebyshev's
+estimate gives $O(uX/(mL))$ choices for $q$. Hence the $k$th
+moment summed over $n$ in one range is
+$O_k(Xu e^{-u/4})$. In particular we can omit $q\le X^\delta$
+at a cost $o_{\delta\to0}(X)$ in upper density for these weights.
+With $q>X^\delta$ the bound $O(X/(\delta mL))$ on the number
+of choices, \eqref{uniform} and partial summation allow replacing
+$J$ by $J_y$ in the mean over $n$, with error tending to zero
+as $y\to\infty$ for fixed $\delta$.
+
+For a fixed finite set of primes we now verify the local
+probabilities on $m$ in this decomposition. Among squarefree
+composite $n$, the probabilities of $p\mid m$ tend jointly to
+the independent probabilities $1/(p+1)$, by ordinary squarefree
+counting, since $q$ eventually exceeds all the fixed primes
+outside a set of density zero. Given the subset dividing $m$,
+the residues $H(m)\bmod p$ for the other primes are jointly
+uniform in the limit. Here is a proof that keeps the condition
+$P^+(m)<q$. For any nonconstant joint character, remove the
+fixed product $a$ of the primes prescribed to divide $m$ and
+write $m=av$. The summand is a fixed phase times a multiplicative
+function $f(v)$ supported on squarefree $v$ coprime to all the
+fixed primes. Its sum to $z$ is $o(z)$ by the argument of
+Lemma~\ref{small}, since $\rho_k\le1/2$ for $k>1$.
+
+Fix $\delta>0$ and restrict to $q>X^\delta$. Uniformly in this
+range and for $z=X/(aq)\ge1$, the sum over $v\le z$ restricted
+by $P^+(v)<q$ has size $o(X/q)$ whenever $z\to\infty$.
+To see this, exclude primes $\ge q$ by inclusion-exclusion.
+The squarefree products $d\le z$ of such primes have reciprocal
+sum $O_\delta(1)$ by Mertens' estimate. In each term $v=de$
+we may use $f(d)f(e)$ without a coprimality condition, at total
+cost $O_\delta(z\sum_{p\ge q}p^{-2})$. Indeed repeated large
+primes are necessary for a discrepancy and the number of
+eligible divisors of $v$ is bounded in terms of $\delta$.
+Terms with $z/d\ge K$ now cost
+$O_\delta(z\sup_{s\ge K}(|\sum_{e\le s}f(e)|/s))$.
+For $z>K$, terms with $z/d<K$ cost $O_{\delta,K}(z/L)$:
+count such $d>1$ by removing a prime factor $\ge q$,
+using the prime bound for it and the bounded reciprocal sum
+for the rest. Let $K\to\infty$. This proves the asserted
+uniform estimate. Summing over $q$ is valid since
+$\sum_{X^\delta<q\le X}1/q=O_\delta(1)$ and bounded $z$ costs
+$O_K(X/L)$ for any fixed bound $K$. Letting $\delta\to0$
+establishes the joint law.
+
+Thus $p\mid mD(m)$ has independent probabilities
+$1/(p+1)+p/(p+1)\cdot1/p=2/(p+1)$. The local factor of the
+singular series is $p/(p-1)$ on this event and
+$p(p-2)/(p-1)^2$ otherwise, including $p=2$. Its mean is
+$p^2/(p^2-1)$. Passing to the product using the moment and
+truncation bounds gives mean $\zeta(2)$ among squarefree
+composites, or total $X+o(X)$ as claimed.
+For the logarithmic weight, discard $n<X^{1-\eta}$ and
+$n$ with least prime factor exceeding $X^\eta$, for fixed
+$0<\eta<1/4$. These have density zero by elementary sieving,
+so their $\mathcal S$-mass is $o(X)$ by the second moment.
+For $n\ge\sqrt X$ we have $D(n)\ge2\sqrt n$, and the range
+below $\sqrt X$ contributes negligibly even with the trivial
+bound $\mathcal S\ll L$. Elsewhere
+$X^{1-2\eta}\le D(n)\le X\log_2 X$. Let $\eta\to0$.
+
+Finally, prime $D(n)$ requires $n$ squarefree composite.
+Indeed $p^2\mid n$ forces $p\mid D(n)$ and $D(n)\ge2\sqrt n>p$.
+For fixed squarefree $m\ge2$, the number of $q\le z$ with
+$D(m)q+m$ prime is
+\begin{equation}\label{sieve}
+ \ll zJ(m)/(\log z)^2\qquad(z\ge3).
+\end{equation}
+We include the elementary Selberg upper sieve argument, also
+used for prime triples in~\cite{PT}. Sieve
+$r(D(m)r+m)$. If $mD(m)$ is odd only $q=2$ can contribute.
+Otherwise the number $\nu(p)$ of roots modulo $p$ is one for
+$p\mid mD(m)$ and two elsewhere, since $(m,D(m))=1$.
+Extend $\nu$ and $g(p)=\nu(p)/p$, $h(p)=g(p)/(1-g(p))$
+multiplicatively on squarefree integers. Take $w=z^{1/20}$
+and $G=\sum_{d\le w}h(d)$, all sieve indices squarefree.
+For weights $\lambda_d$ supported on $d\le w$ with $\lambda_1=1$,
+the sum to $z$ of $(\sum_{d\mid r(D(m)r+m)}\lambda_d)^2$
+bounds the desired count apart from $q\le w$. It equals
+\[
+ z\sum_{v\le w}\frac{y_v^2}{h(v)}
+ +O\left(\sum_{d,e\le w}|\lambda_d\lambda_e|\nu([d,e])\right),
+ \qquad y_v=\sum_{v\mid d}g(d)\lambda_d,
+\]
+by counting residue classes and using
+$1/g((d,e))=\sum_{v\mid(d,e)}1/h(v)$. Set $y_v=\mu(v)h(v)/G$,
+so inversion gives $\lambda_1=1$ and $|\lambda_d|\le1/g(d)\le w$.
+This gives $z/G+O(w^6)$. At least half the mass in
+$\prod_{p\le w^{1/10}}(1+h(p))$ lies on $d\le w$ for large $w$,
+since its weighted mean of $\log d$ is
+$\sum_{p\le w^{1/10}}g(p)\log p\le(\log w)/5+O(1)$.
+Mertens' theorem gives $G\gg (\log w)^2/J(m)$, proving~\eqref{sieve}.
+Use this with $z=X/m$ in each preceding $u$-range.
+The bound is $O(u^2 X J(m)/(mL^2))$ per $m$, so summing gives
+$O((X/L)\sum_u u^2 e^{-u/4})=O(X/L)$.
+\end{proof}
+
+\paragraph{Scope and checks.}
+These are proposed unconditional results. The Lean file checks
+finite steps of the argument including the determinant,
+spacing and single-omission arguments. The independent numerical checks in Python
+test finite cases of the identities, divisor choice, truncation
+and constants. Neither verifies the analytic proof, which awaits
+independent review. 
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/derivative-squarefree}{\texttt{problems/derivative-squarefree}}.
+
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{1pt}
+\bibitem{BG}
+J.~Bourgain and M.~Z.~Garaev,
+\href{https://arxiv.org/abs/1309.1124}{Kloosterman sums in residue rings},
+Acta Arith. \textbf{164} (2014), 43--64.
+\bibitem{BT}
+R.~de la Bret\`eche and G.~Tenenbaum,
+\href{https://arxiv.org/abs/2010.12929}{Remarks on the Selberg--Delange method},
+Acta Arith. \textbf{200} (2021), 349--369.
+\bibitem{D}
+H.~Davenport, \emph{Multiplicative Number Theory},
+second edition, revised by H.~L.~Montgomery, Springer, 1980.
+\bibitem{GS}
+A.~Granville and K.~Soundararajan,
+\href{https://arxiv.org/abs/math/9911246}{Decay of mean values of multiplicative functions},
+arXiv:math/9911246, Corollary 1.
+\bibitem{OMA}
+Open Math Agents,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/eb9aef3e661c0d546be63dca87658b2c8d80e17a/proofs/oeis-a368916.lean}{Proof for OEIS A368916},
+2026. See \texttt{PrimorialColumns.good\_all\_tendsto}, which
+does not require the valuation hypothesis in the supplied statement.
+\bibitem{E}
+D.~Phillips,
+\href{https://github.com/duggiephresh/erdos-307/blob/8684231efa43390e5974866c1242655557e4d03b/CLAIMS.md}{Erd\H os Problem \#307 for primes: barriers, variants, tools},
+version 0.3.0, 13 December 2026,
+\href{https://doi.org/10.5281/zenodo.25167536}{doi:10.5281/zenodo.25167536}.
+\bibitem{PT}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/prime-triples}{Prime triples and the arithmetic derivative},
+companion preprint (2026).
+\bibitem{UA}
+V.~Ufnarovski and B.~\AA hlander,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf}{How to differentiate a number},
+J. Integer Seq. \textbf{6} (2003), Article 03.3.4.
+\bibitem{I}
+M.~Ziller,
+\href{https://arxiv.org/abs/2310.15628}{Orders and partitions of integers induced by arithmetic functions},
+arXiv:2310.15628, Lemma 5.1.
+\end{thebibliography}
+\end{document}

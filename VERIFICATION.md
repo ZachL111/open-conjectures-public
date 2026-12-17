@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T19:06:05Z` (`2026-12-17T11:06:05-08:00`)
+Last updated: `2026-12-17T19:07:04Z` (`2026-12-17T11:07:04-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 170 PDFs from LaTeX source, re-verify all 52 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 178 PDFs from LaTeX source, re-verify all 59 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (52 Papers)
+## 2. Lean 4.33.1 Formalizations (59 Papers)
 
-All 52 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 59 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -79,6 +79,27 @@ All 52 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [A common divisor of divisor sums and a uniqueness theorem](problems/erdos470-i/shared/shared.pdf) | [problems/erdos470-i/shared/lean](problems/erdos470-i/shared/lean/) | Mathlib `0df444a360ea` | Divisibility of geometric sums, the extra determinant factor from exclusive primes, and the local cost inequalities. The distribution estimates and uniqueness theorem are on paper. |
 | [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | [problems/erdos470-i/boundary/lean](problems/erdos470-i/boundary/lean/) | Mathlib `0df444a360ea` | The last-prime gap for exponent one and for all higher exponents, combined with acceptance of the integer test. The search tree and initial reduction remain outside Lean. |
 | [The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/third.pdf) | [problems/erdos470-i/third/lean](problems/erdos470-i/third/lean/) | Mathlib `0df444a360ea` | The last-prime gap and the integer acceptance test for an upper bound on admissible primes. The reductions, rounding analysis and runs remain outside Lean. |
+| [Squarefree values of the arithmetic derivative](problems/derivative-squarefree/derivative-squarefree.pdf) | [problems/derivative-squarefree/lean](problems/derivative-squarefree/lean/) | Mathlib `0df444a360ea` | Reduced fractions and a determinant identity, the packing estimate and the divisor omission calculation. The asymptotics and prime estimates are outside Lean. |
+| [Sharp prime means for ternary Egyptian fractions](problems/erdos-straus-sharp-means/erdos-straus-sharp-means.pdf) | [problems/erdos-straus-sharp-means/lean](problems/erdos-straus-sharp-means/lean/) | Mathlib `0df444a360ea` | Determinant, covariance and separation identities for quadratic points. The spectral estimates, sieve and mean value results are written proofs. |
+| [A sharp threshold for graph expansion under relative fractional packing](problems/relative-packing/relative-packing.pdf) | [problems/relative-packing/lean](problems/relative-packing/lean/) | Mathlib `0df444a360ea` | The universal product comparison and failure of a complement map for the two-pentagon example, and the simultaneous rounding lemma for saturated edges. The threshold argument is on paper. |
+| [Directional intersections for the nine-cycle](problems/c9-directional/c9-directional.pdf) | [problems/c9-directional/lean](problems/c9-directional/lean/) | Standalone (no Mathlib) | The excess threshold, pattern counting, closed walk persistence, partner colors and projection arithmetic. The slice enumeration, labels and numerical certificate are checked separately. |
+| [Alternating sections and reconstruction](problems/deck-lifting/deck-lifting.pdf) | [problems/deck-lifting/lean](problems/deck-lifting/lean/) | Mathlib `0df444a360ea` | The subgroup elimination induction assuming the stated support and transport properties. The permutation group and reconstruction arguments are on paper. |
+| [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | [problems/erdos-moser-three-pairs/lean](problems/erdos-moser-three-pairs/lean/) | Mathlib `0df444a360ea` | The completion identity, common-divisor congruence, polynomial identity, invariance under shear and a three-minor identity. The number theoretic estimates are written proofs. |
+| [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | [problems/hadwiger-stability/lean](problems/hadwiger-stability/lean/) | Mathlib `0df444a360ea` | The scaling inequality, two growth steps, explicit costs and two scalar code-size bounds. Geometry and the sampling proof remain on paper. |
+
+### Checking papers 171, 172, 173, 175, 176, 177, 178 in Lean
+
+The directional intersection project uses standalone Lean. The other projects pin Mathlib. The scripts elevate warnings to errors and print the axiom dependencies. Compare their output with the corresponding checked.txt.
+
+~~~sh
+(cd problems/derivative-squarefree/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/erdos-straus-sharp-means/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/relative-packing/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/c9-directional/lean && sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/deck-lifting/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/erdos-moser-three-pairs/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/hadwiger-stability/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+~~~
 
 ### Checking the Lean companion to preprint 169
 
@@ -605,6 +626,32 @@ Each link below leads to the instructions and dependencies for that paper.
 | [169. The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/) | Unbounded third-prime and exponent exclusions, fourth-prime intervals and planted equalities. See the directory for the AVX-512F and GMP requirements. |
 | [170. A size bound for odd weird squares on eight primes](problems/erdos470-i/ninety/) | Bounded excess-eleven search using the preceding third-prime and exponent bounds. Includes a second calculation of every deferred prefix and each of six final obstructions. |
 
+### Preprints 171–178
+
+Run from the repository root with Python 3.11 or later and assertions enabled.
+
+~~~sh
+sh problems/derivative-squarefree/verify.sh
+sh problems/erdos-straus-sharp-means/verify.sh
+sh problems/relative-packing/verify.sh
+sh problems/c9-mixed/verify.sh
+sh problems/c9-directional/verify.sh
+sh problems/deck-lifting/verify.sh
+sh problems/erdos-moser-three-pairs/verify.sh
+sh problems/hadwiger-stability/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [171. Squarefree values of the arithmetic derivative](problems/derivative-squarefree/) | Checks congruences, the divisor selection, truncation, product bounds and finite identities. The analytic estimates remain written arguments. |
+| [172. Sharp prime means for ternary Egyptian fractions](problems/erdos-straus-sharp-means/) | Checks parameter and matrix identities on finite examples. Neither the spectral bounds nor the sieve follow from these computations. |
+| [173. A sharp threshold for graph expansion under relative fractional packing](problems/relative-packing/) | Enumerates local saturation cases, two pentagons and sample Kneser graph parameters. |
+| [174. Mixed products of the nine-cycle with complements of cycles](problems/c9-mixed/) | Checks explicit constructions and exhaustively excludes the two upper-bound cases. Requires g++ with C++17 support. |
+| [175. Directional intersections for the nine-cycle](problems/c9-directional/) | Checks the integer certificates from the archived rows. For complete regeneration use python3 -I verify.py –full inside the directory with GNU C++17 and BMI2. |
+| [176. Alternating sections and reconstruction](problems/deck-lifting/) | Tests numerical inequalities, elimination examples, swaps and connected incidence multisets. |
+| [177. Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/) | Checks identities, local residues, the coefficient table, determinant examples and exponent comparisons. |
+| [178. Illumination and the largest additive set](problems/hadwiger-stability/) | Tests 373,760 cases of the priority rule, code bounds and numerical thresholds. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -622,4 +669,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 170 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 178 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

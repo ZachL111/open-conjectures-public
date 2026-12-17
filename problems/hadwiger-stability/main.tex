@@ -1,0 +1,532 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9.32in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Illumination and the largest additive set},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Illumination and the largest additive set}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\linespread{0.97}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Illumination and the largest additive set\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+
+\begin{abstract}
+For a simple signed polymatroid in dimension $d$, let $k$ be
+the minimum number of coordinates whose deletion leaves a box.
+We show that its paired illumination number divided by $2^{d-1}$
+lies between $2^{-k}$ and $O((k+1)^3\log(k+2)(3/4)^k)$, uniformly in
+dimension and in the singleton values. Thus the ratio tends to
+zero along a sequence exactly when $k$ tends to infinity.
+A separate estimate gives a strict saving already for
+$k\ge 67$. We obtain these statements by restricting attention
+to small tight sets, then using the signs on unconstrained
+coordinates to reduce the number of directions needed.
+\end{abstract}
+
+\section{Statement}
+
+Let $f$ be a normalized nondecreasing submodular function on a
+nonempty finite set $V$, with $f(\varnothing)=0$ and positive
+singleton values $a_i=f(\{i\})$. Put $d=|V|$ and
+\[
+ K_f=\left\{x\in\R^V:\ \sum_{i\in A}|x_i|\le f(A)
+                                  \text{ for all }A\subseteq V\right\}.
+\]
+A direction illuminates a boundary point if a sufficiently small
+positive step moves it into the interior. Let $J$ be the minimum
+number of opposite pairs illuminating the boundary, and put
+$\rho=J/2^{d-1}$. Call $f$ simple if $f(\{i,j\})>\max(a_i,a_j)$
+for distinct $i,j$. Call $H$ additive if $f(H)=\sum_{i\in H}a_i$.
+By diminishing marginals this holds exactly when the projection
+on $H$ is the box with half-lengths $a_i$. Write
+\[
+ k=d-\max\{|H|: H\text{ is additive}\}.
+\]
+\begin{theorem}\label{main}
+For every simple $f$, with an absolute implicit constant,
+\[
+  2^{-k}\le \rho \le O\left((k+1)^3\log(k+2)(3/4)^k\right).
+\]
+Moreover $\rho<1$ whenever $k\ge 67$.
+\end{theorem}
+
+For the lower bound take the $2^{d-k}$ sign choices of a corner
+of a largest projected box, extended by zeros. Every illuminating
+direction must have the prescribed inward sign on each of these
+$d-k$ coordinates. Thus at least $2^{d-k}$ individual directions
+are necessary. In particular, for a sequence of simple functions
+$\rho$ tends to zero if and only if $k$ tends to infinity.
+Simplicity matters. A product of $m$ planar diamonds given by
+$|x_{2i-1}|+|x_{2i}|\le1$ has $k=m$ and $\rho=1$ by an invertible
+linear change to a cube.
+
+The local estimate of \cite{local} gives a vanishing ratio when
+the minimum size of a transversal of all nonadditive sets of size
+at most 64 grows. That parameter can be zero even when $k$ is
+arbitrarily large, as for $f(A)=\min(64,|A|)$.
+The global estimate there retains a factor $\log(2d)$.
+We use the encoding of \cite{local} and the signed orders of
+\cite{S,poly}. Sections 2--4 give a proof of the asymptotic bound
+including the needed ingredients. Section 5 uses a numerical
+variant of the sampling argument of \cite{local} to give the
+explicit threshold. These arguments leave open the full paired
+bound for signed polymatroids and the general illumination
+conjecture.
+
+\section{Recording a bounded number of exceptions}
+
+For a permutation of $V$ let $x_i$ be the increment of $f$ along
+the prefix ending at $i$. Then $0\le x_i\le a_i$ and
+$x(A)=\sum_{i\in A}x_i\le f(A)$ by diminishing marginals.
+All sign changes of these greedy vectors generate $K_f$ by convex
+hull. To maximize a linear functional, order by decreasing absolute
+coefficient and match signs. The resulting greedy vector attains
+all the prefix bounds, proving optimality by summation by parts.
+A direction illuminating a generator also works at any convex
+combination giving it positive weight, by scaling the step by
+that weight.
+
+Fix an unsigned greedy vector $x$. Call $i$ full if $x_i=a_i$,
+partial if $0<x_i<a_i$, and zero if $x_i=0$. The tight sets
+$A$ with $x(A)=f(A)$ are closed under intersection and union
+by submodularity. Write $D_i$ for the least tight set containing
+$i$. For $j\in D_i\setminus\{i\}$, we have $D_j\subsetneq D_i$
+because $j$ must occur before $i$ in the generating order.
+Thus each $D_i$ contains a full coordinate, since $D_j=\{j\}$
+means precisely that $j$ is full. A zero has at least two positive
+coordinates in $D_i$, by simplicity. Finally the union of full
+singletons is tight and therefore additive. The number $b$ of
+nonfull coordinates satisfies $b\ge k$.
+
+Here is the record from \cite{local}, with a variable integer
+cutoff $T\ge2$. Use deterministic choices throughout. It partitions
+$V=U\sqcup W\sqcup P$. Entries in $U$ are provisionally full,
+entries in $W$ are known nonfull, and $P$ consists of the nonfull
+entries whose $x_i,D_i$ have been recorded. Initially $U=V$.
+Write $v_i=a_i$ in $U$ and $v_i=x_i$ in $P$.
+
+For $t=2,\dots,\min(T,d)$ first remove violations. While some
+$A\subseteq U\cup P$ of size at most $t$ has $v(A)>f(A)$,
+choose the first and move a nonfull member of $A\cap U$ to $W$.
+Such a member exists by feasibility. Every nonfull $i$ with
+$|D_i|=t$ is now in $W$, since the other members of $D_i$ are
+full or have already been recorded, and otherwise $D_i$ gives
+a violation.
+
+Next activate the entries with $|D_i|=t$ in fixed order.
+For such $i$ choose the first minimizer of
+\[
+ f(A)-v(A\setminus\{i\}),\qquad
+ i\in A,\quad A\setminus\{i\}\subseteq U\cup P,\quad |A|\le t.
+\]
+The candidate $D_i$ has residual $x_i$. If the minimizer differs
+from $D_i$, it must include a nonfull coordinate of $U$.
+Otherwise its residual is at least $x_i$, giving equality,
+tightness and hence equality of the sets by minimality and size.
+Move one such coordinate to $W$ and repeat. Upon obtaining $D_i$,
+move $i$ from $W$ to $P$, recording the minimizer and residual.
+This proves the asserted invariant by induction.
+
+Write $r_T=|P|+|W|$. These numbers are nondecreasing in $T$ and
+at most $b$. At the cutoff all nonfull $i$ with $|D_i|\le T$
+have been activated, and every subset of $U$ of size at most
+$T$ is additive. The latter follows from absence of violations
+in $U$ after the first step at the last size and subadditivity,
+with the singleton case immediate. The number of unsigned records
+with $r_T=r$ is at most
+\[
+ M(r,T)=(2rT^2)^{2r}\quad(r\ge1),\qquad M(0,T)=1.
+\]
+Indeed record each removal or activation by its size $t$,
+the index in $W$ of the coordinate being considered (zero for
+the first step), and the index of a coordinate in the computed
+set $A$ for removal (zero for activation). These data suffice
+for decoding. Pad to $2r$ entries with a spare symbol. There are
+at most $1+\sum_{t=2}^T(t+r(t+1))\le 2rT^2$ possibilities
+per entry. This also bounds the number of prefixes just after
+an activation at size $T$ with $r$ removals.
+
+\section{Hitting faces and bounded weights}
+
+We first recall a version of Alon's binary construction
+\cite[Proposition 1.1]{Alon}. A face of the sign cube is
+obtained by prescribing the signs outside a set of free positions.
+\begin{lemma}\label{face}
+For $s\ge0$ the sign cube has a set of density at most
+\[
+           \delta_s=\min\{1,2(s+2)2^{-\lfloor s/2\rfloor}\}
+\]
+meeting all faces with at least $s$ free positions.
+\end{lemma}
+\begin{proof}
+Take all words if $s<2$. Otherwise put $a=\lceil s/2\rceil$,
+$u=\lfloor s/2\rfloor-\lceil\log_2(s+2)\rceil$. Again take
+all words if $u\le0$, when the displayed minimum is one. In each layer with $j\ge a$ plus signs
+assign each coordinate a uniform independent vector in
+$\mathbb F_2^{j+u}$. Take the words whose plus vectors are
+linearly dependent. The probability for each is at most
+$(2^j-1)2^{-j-u}$ by a union bound over nonzero binary relations.
+
+In any face of dimension $s$ with $j-a$ prescribed plus signs,
+use layer $j$. If the prescribed vectors are dependent we are
+done. Otherwise quotient out their span. The $s$ free vectors
+now lie in dimension $a+u$. If every $a$ of them are independent,
+the kernel of their column matrix is a binary code of length $s$,
+size at least $2^{s-a-u}\ge s+2$, and distance at least $a+1$.
+A binary code of size $m$ with
+that distance satisfies
+$\binom m2(a+1)\le sm^2/4$ by summing distances column by
+column. This gives $m\le 2(a+1)/(2a+2-s)\le s+1$.
+Consequently the face is hit for every choice of vectors.
+Averaging over the assignments yields the bound.
+\end{proof}
+
+Fix now the exact number $b\ge4$ of nonfull coordinates in
+a greedy vector. Put $n=4b$, $Q=2b+1$ and $T=Q^n$. Assign
+priorities $t_i\in[0,1)$ and signs $s_i$ and use the direction
+$u_i=-s_iQ^{\lfloor nt_i\rfloor}$. Use records through size $T$.
+Match signs on full coordinates. For each activated $i$ require
+some $j\in D_i\setminus\{i\}$ with $t_j\ge t_i+1/n$, allowing
+a matching sign as an alternative at partial entries.
+
+These tests suffice. Call an entry adverse if zero or mismatching.
+At most $b$ entries are adverse and their contributions to the
+derivative of an active sum are $+|u_i|$, against $-|u_i|$
+elsewhere. Each tight set of size above $T$ contains more than
+$T-b$ full entries, enough since $T-b>bQ^{n-1}$. In a smaller
+tight set containing an adverse entry take such an entry of
+largest weight. It is activated since its least tight set is
+contained here. Its higher witness is necessarily favorable
+and dominates the adverse total by the choice of $Q$.
+Thus the derivative is strictly negative for each active sum.
+All slack inequalities persist for small steps.
+
+\begin{lemma}\label{conditional}
+With independent uniform priorities and signs, conditional on
+passing all preceding tests in activation order, failure at an
+entry with $|D_i|=t$ has probability at most $1/t+1/n$, halved
+if a sign match is allowed. This remains true after fixing signs
+outside the entries whose tests allow matches. The same estimate
+holds with gap zero and bound $1/t$, with strict priority comparison.
+\end{lemma}
+\begin{proof}
+Preceding tests do not use $t_i$ or $s_i$. Conditional on the
+maximum $M=z$ on $S=D_i\setminus\{i\}$, the priorities there have
+the law of a random vector of maximum one multiplied by $z$.
+Choose the maximizing index uniformly and the other priorities
+independently on $[0,z]$. A preceding test at any member of
+$S$ uses only priorities in $S$, since its own least tight set
+lies there. Increasing the scale preserves every passed test of
+this kind, including the gap condition. For tests elsewhere it
+can only help. Thus the probability of preceding success given
+$M=z$ is nondecreasing in $z$. Conditioning on success can
+only reduce the mean of $1-M$, initially $1/t$, by the covariance
+inequality for oppositely monotone functions. This proves the
+first bound since $t_i$ remains uniform and independent.
+An allowed sign match halves the bound.
+\end{proof}
+
+\section{An exponential estimate}
+
+Take every record through size $T$ for this $b$ and let $E$ be
+the union over those records of $W\cup P$ and every $D_i$ with
+$i\in P$. In particular all removals and all test coordinates
+belong to $E$. With $M_*=(b+1)M(b,T)$ there are at most $M_*$
+records and
+\[
+ |E|\le b(T+1)M_*,\qquad \log(2+|E|)+\log M_*=O(b^2\log b).
+\]
+These estimates are independent of $d$. The range of the
+priorities' weights is crucial here, since it allows all larger
+sets to be ignored before choosing $E$.
+
+Let $\ell$ count the nonfull entries in $E$. Work separately
+for each possible $\ell$ and mark in the record the additional
+$\ell-r_T$ nonfull entries of $U\cap E$. On $E$ a prescription
+requires matching signs on the unmarked entries of $U\cap E$
+and passing all activated tests for the target partial signs.
+The number of prescriptions is at most
+$2^{|E|}H$ where $H=M_*(1+|E|)^b$, by listing marks with
+padding. In particular $\log H=O(b^3\log b)$.
+
+A uniform trial of signs and priorities on $E$ succeeds for a
+fixed prescription with probability at least
+\[
+  2^{-|E|+\ell}(2/3-1/n)^{|P|}
+  \ \ge\ \tfrac12\,2^{-|E|}(4/3)^\ell .
+\]
+Indeed Lemma~\ref{conditional} applies with $t\ge3$ at zeros
+and $t\ge2$ at partial entries. Also $|P|\le\ell\le b$
+and $(1-3/(8b))^b\ge5/8$ by Bernoulli's inequality.
+Take a Poisson number of independent trials with mean
+\[
+      2\cdot2^{|E|}(3/4)^\ell(\log H+b).
+\]
+The probability of missing any one prescription is at most
+$e^{-b}/H$ by Poisson thinning. Add one successful choice for
+each missed prescription, possible by positive probability.
+Some resulting list has size $O(2^{|E|}(3/4)^\ell b^3\log b)$.
+
+Outside $E$ set all priorities to zero and take the sign words
+from Lemma~\ref{face} with $s=b-\ell$. The signs on full entries
+can be matched since $s$ positions are free, and all tests are
+confined to $E$. Combining with the list and adding negatives
+therefore gives normalized cost
+$O((3/4)^\ell b^3\log b\,\delta_{b-\ell})$.
+The sum over $\ell$ costs $O((3/4)^b b^3\log b)$, since
+$\sum_{s\ge0}(4/3)^s\delta_s$ converges by $4/3<\sqrt2$.
+Summing over $b\ge k$ proves the claimed asymptotic estimate.
+For $k<4$ the same construction handles $b=0,1,2,3$ using
+$n=16$, $Q=9$ and $T=9^{16}$ throughout those cases, with
+$\log H+b$ replaced by $\log H+4$ in the sampling mean.
+This adds only $O(2^d)$ individual directions.
+
+\section{An explicit dimension-independent threshold}
+
+For $T=2^L$ let $m_T$ be the smallest size of a set $C$ meeting
+all nonadditive sets of size at most $T$. This need not equal
+$r_T$, but $r_T\ge m_T$ for every record by Section 2.
+
+\begin{lemma}\label{explicit}
+For integers $L,m$ suppose $L\ge6$ and $m_T\ge m\ge7$. Write
+$l_r=\lceil\log_2 r\rceil$. If
+\[
+ \frac{57}{128}(4/3)^m
+       \ge (4+4L+2l_m)m+14 ,
+\]
+then $\rho<1$.
+\end{lemma}
+\begin{proof}
+Here we spell out the change of initial cutoff in
+\cite[Sections 4--5]{local}. Use all records to completion,
+with $E=V$, starting the pools at cutoff $T$. Use continuous
+independent uniform priorities and assign weights
+$2^{d-1},2^{d-2},\ldots,1$ in decreasing priority order.
+At each nonfull $i$ require that $i$ not come first in $D_i$,
+allowing a sign match as an alternative at partial entries
+activated by size $T$. Require matching on all full entries.
+The highest weight in each nonempty tight set is then favorable
+and dominates all later weights. The maximum argument in
+Lemma~\ref{conditional} with gap zero gives conditional failure
+at most $1/t$ at size $t$, halved with the sign alternative.
+In particular initial conditional success is at least $2/3$.
+
+Sample opposite pairs, with common priorities and signs up to
+reversal. Put $N=2^{d-1}$, $c=19/64$, and use a Poisson mean
+of $(10c/3)N$ with quotas $\lceil c2^r(2/3)^a\rceil$ for $r$
+removals and $a$ activations. There are at most $N$ prescriptions
+per record up to reversal. Since $U$ contains a full coordinate
+throughout, each compatible pair orients uniquely to a chosen
+representative, the matching probability on $U$ is $2^r/N$,
+and other signs are independent in that orientation. The two
+lists merged at a removal are still in distinct sign classes
+modulo reversal because a full coordinate remains. At a record keep a list of the quota length for each prescription,
+truncating successes and filling any shortage by fresh conditional
+trials. Start with the compatible trials from the sample. Carry
+the lists along the tree of records. At each removal drop the
+sign on that entry and concatenate the two corresponding lists.
+Truncation suffices since the quota at most doubles. At a later
+activation filter by the priority test, with no sign alternative,
+and fill shortages as above. Retain all prescriptions on partial
+entries activated through size $T$.
+
+Each list consists of independent priorities conditional on the
+preceding tests. For fixed target signs at the initial partial
+entries, distinct sign classes on $U$ up to reversal have
+independent lists. Initially this follows from Poisson splitting
+into disjoint sign classes. Conditional on the class of each
+trial, the trials are independent with the corresponding laws.
+Filtering, truncating and independently filling to fixed length
+preserve these properties. Merged lists come from disjoint
+ancestral classes and have the same priority law, since subsequent
+tests do not read newly removed signs. No independence is needed
+between different branches. The terminal lists cover all targets
+using only original and added trials.
+
+Define $A_r=c(4/3)^r$. The initial shortage
+probability is at most $2^{-3A_r/2}$ by the exponential
+moment bound $\Prob(X<z)\le e^z\E e^{-X}$, using
+$(10/3)(1-e^{-1})-1>(3/2)\log 2$.
+At a later activation a parent list of length $u$ has shortage
+probability at most
+\[
+       2^u t^{-u/3}\le t^{-u/6}\le t^{-A_r/4},
+\]
+since $t>64$ and $u\ge(3/2)A_r$ before activation.
+
+The hypothesis propagates to every $r\ge m$, since the right
+side grows by a factor at most $(6/5)(30/28)<4/3$ in a step.
+It gives $p=A_r/4-4r\ge2$. Bound every list length by $32\cdot2^r$.
+The expected additions at $r$ divided by $N$ are at most
+\[
+ \begin{aligned}
+ &32\cdot2^r M(r,T)2^{-3A_r/2}
+       &&\le 2^{5+(3+4L+2l_r)r-3A_r/2}\le 2^{-r-9}
+                       &&\text{ initially},\\
+ &32\cdot2^r(2r)^{2r}\sum_{t>64}t^{-p}
+       &&\le 2^{11+(27+2l_r)r-3A_r/2}\le 2^{-r-3}
+                       &&\text{ later}.
+ \end{aligned}
+\]
+The second line uses $64^{1-p}$ to bound the sum. Summing gives
+$\rho\le95/96+2^{-m}$, which is below one since $m\ge7$.
+\end{proof}
+
+\begin{lemma}\label{ternary}
+For integers $B_0,B_1$ suppose $B_0\le b\le B_1$, $T\ge2B_1$, and $C$ witnesses
+$m_T=m<B_0$. All signed generators in this range can be covered
+by opposite pairs of normalized cost at most
+\[
+                         2^{-m}(3^m+1)\delta_{B_0-m}.
+\]
+\end{lemma}
+\begin{proof}
+Put $H=V\setminus C$. The empty range needs no directions.
+Otherwise $H\ne\varnothing$. Use weights one on $H$ and all
+ternary vectors on $C$ with entries $0,\pm(d+1)$. For each
+target take the entries on $C$ to be inward of magnitude $d+1$
+on positive entries of $x$ and zero on its zeros. Match signs
+on full coordinates of $H$. Every tight set meeting a positive
+entry in $C$ is handled. In another nonempty tight set remove
+all zeros from $C$. By monotonicity the remaining set is tight,
+and is nonempty by positive singleton values. If its size is at
+most $T$, additivity on $H$ makes every entry full. Otherwise
+a strict majority of the entries are full since $b\le B_1$.
+
+Thus at least $B_0-m$ signs on $H$ are free. Choose a sign
+family $F$ on $H$ meeting all faces with $s=B_0-m$ free
+positions by Lemma~\ref{face}. For each pair of nonzero
+opposite ternary vectors $v,-v$ on $C$, use $F$ with $v$
+and $-F$ with $-v$. Both families meet every required face.
+With the zero vector on $C$ use $F\cup(-F)$. The result is
+closed under negation, with at most $(3^m+1)|F|$ individual
+directions. Dividing by $2^d$ gives the claimed bound.
+Any smaller nonnegative $s$ also works. We may replace the
+prefactor by $2^{-j}(3^j+1)$ for any integer $j\ge m$ since
+it is nondecreasing.
+\end{proof}
+
+Assume $k\ge67$. Use Lemma~\ref{explicit} first with
+$(L,m)=(8,28)$ and then with $(9+q,29+q)$ for $q=0,1,\ldots$.
+The numerical hypothesis holds in the first two cases by direct
+arithmetic. It persists in $q$ since the right side grows by a
+factor at most $(30/29)(56/50)<4/3$.
+If the lemma applies anywhere we are done. Otherwise the
+transversal sizes are at most the corresponding $m-1$.
+Apply Lemma~\ref{ternary} first to $67\le b<128$, taking
+$s=40$, and then to $128\cdot2^q\le b<256\cdot2^q$,
+taking $s=98+4q$. Indeed
+$128\cdot2^q-(28+q)\ge98+4q$ and $T\ge2B_1$ throughout.
+For the first face size, the construction in
+Lemma~\ref{face} works with $a=20$ and $u=16$, giving density
+at most $2^{-16}$. Indeed, a missed face would give a binary
+code of length $40$, size $m\ge2^{40-20-16}=16$ and minimum
+distance at least $21$. Appending the parity bit makes every
+distance even and gives length $41$ and minimum distance at
+least $22$. Summing pairwise distances by columns now gives
+$44(m-1)\le41m$, impossible for $m\ge16$.
+For the later sizes use
+$2^{-42-q}$ by $100+4q\le2^{7+q}$.
+The total cost is at most
+\[
+             (1+3^{-27})(3/2)^{27}2^{-16}
+        + (1+3^{-28})(3/2)^{28}2^{-42}/(1-3/4)< 9/10 .
+\]
+This completes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Implication for the full question.}
+The reduction by absorption in \cite{abs} makes a minimum failing
+restriction simple for the paired bound with strict saving in
+dimension at least three outside parallelotopes. The result
+of \cite{local} covers $k\le3$. Thus a smallest failure would
+have $4\le k<67$, independently of the ambient dimension.
+The dimension and the number of possible bodies remain unbounded.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-stability}{\texttt{problems/hadwiger-stability}}.
+
+\begin{thebibliography}{9}
+\bibitem{Alon}N. Alon,
+\emph{Erasure codes and Tur\'an hypercube problems},
+\href{https://arxiv.org/abs/2403.16319}{arXiv:2403.16319}.
+\bibitem{abs}Z.~J.~Lewis,
+\emph{Absorption and spanning in signed polymatroids},
+December 2026.
+\bibitem{local}Z.~J.~Lewis,
+\emph{Local constraints and illumination of signed polymatroids},
+December 2026.
+\bibitem{poly}Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-polymatroids}
+{\emph{Illumination of signed polymatroids}}, December 2026.
+\bibitem{S}SauersML, \emph{Covering bound for symmetrized matroid
+bodies}, \href{https://github.com/SauersML/group-approximation/blob/dc7238667661d3ec738636a346e147265ab33d1c/research/op-hadwiger-matroid-bodies-proof.md}
+{GitHub research note}, December 2026.
+\end{thebibliography}
+\end{document}

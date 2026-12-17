@@ -1,0 +1,275 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Mixed products of the nine-cycle with complements of cycles},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Mixed products of the nine-cycle}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Mixed products of the nine-cycle\\[.14em] with complements of cycles\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+
+\begin{abstract}
+We compute $\alpha(C_9^{\boxtimes 2}\boxtimes\overline{C_t})$
+for every $t\ge3$. The values are 54 for $t=3$, 40 for $t=5$,
+38 for $t=7$ and 36 otherwise. For the complement of the nine-cycle
+the corresponding third and fourth powers give 162 and 729.
+Thus through four output coordinates the optimal universal
+comparison with the nine-cycle gives exactly the gain from
+appending a shorter code. An exhaustive proof uses the forced
+labels at two crossing strips of the discrete torus.
+\end{abstract}
+\section{The mixed problem}
+Write $C_t$ for the cycle on $\Z/t\Z$ and $\bar C_t$ for its
+complement. In a strong product distinct words are adjacent
+when in every coordinate the entries coincide or are adjacent.
+Write $A_d=C_9^{\boxtimes d}$, $a_d=\alpha(A_d)$, where
+$\alpha$ denotes the independence number, and
+\[
+ h_d(t)=\alpha(A_d\boxtimes\bar C_t).
+\]
+One may view a code for this last number as a multiset of
+tokens on $(\Z/9\Z)^d$ carrying labels in $\Z/t\Z$. Whenever
+distinct tokens are close, meaning their positions differ by
+$0,1$ or $-1$ in each coordinate, their labels must differ by
+$1$ or $-1$ modulo $t$. This includes tokens at the same position.
+
+\begin{theorem}\label{main}
+For every integer $t\ge3$,
+\[
+ h_2(t)=
+ \begin{cases}
+ 54&t=3,\\
+ 40&t=5,\\
+ 38&t=7,\\
+ 36&\text{otherwise}.
+ \end{cases}
+\]
+For $t\ge8$ and also for $t=4,6$ we have $h_3(t)=162$.
+Moreover $h_4(9)=729$.
+\end{theorem}
+
+For context, the vertex-transitive formula of Alipour, Gohari
+and Taziki~\cite{AGT} gives
+\begin{equation}\label{ratio}
+ \min_W\frac{\alpha(A_d\boxtimes W)}{\alpha(C_t\boxtimes W)}
+       =\frac{h_d(t)}t ,
+\end{equation}
+over nonempty finite graphs $W$. To see the lower bound, take
+an independent set in $C_t\boxtimes W$, rotate its first
+coordinate uniformly, and replace each letter by all positions
+with that label in a code of size $h_d(t)$. If the $W$-entries
+of two original words are equal or adjacent, their cycle letters
+are distinct and nonadjacent, so the corresponding positions
+are separated. Positions replacing the same letter are separated
+as well. The expected size gives the inequality. For equality
+take $W=\bar C_t$. The diagonal of $C_t\boxtimes\bar C_t$
+has size $t$. Taking $d=1$ with the first graph replaced by
+$C_t$ in the same rotation argument, and $W=K_1$, shows that
+this diagonal is maximum.
+
+The interest here is the conjecture of Bohman, Holzman and
+Natarajan~\cite{BHN} that the Shannon capacity
+$\Theta(C_9)=\sup_{d\ge1}a_d^{1/d}$ equals $81^{1/3}$.
+Applying~\eqref{ratio} one factor at a time gives
+$\alpha(A_d^{\boxtimes m})\ge(h_d(9)/9)^m a_m$.
+Taking $m$th roots and passing to the limit by supermultiplicativity gives
+$\Theta(C_9)^d\ge(h_d(9)/9)\Theta(C_9)$.
+In particular, $h_4(9)\ge730$ would disprove the conjecture.
+Instead, Theorem~\ref{main} shows $h_d(9)/9=a_{d-1}$ for
+$2\le d\le4$. This exhausts this universal comparison in those
+dimensions. It leaves the capacity question open.
+
+\section{Constructions and reductions}
+Projecting tokens in any two consecutive layers along one
+coordinate gives a feasible code one dimension lower, since
+closeness after projection implies closeness before projection
+within those layers. Counting each token twice gives
+\[
+ 2h_d(t)\le9h_{d-1}(t),\qquad 2a_d\le9a_{d-1}.
+\]
+Since $a_1=4$, this proves the upper bounds in $a_2=18$ and
+$a_3=81$. For the matching codes take
+$(x,2x+b)$ with $b=0,4$ and $(x,y,2x+4y)$ respectively,
+with $x,y$ arbitrary modulo nine. In the third construction
+$2\Delta x+4\Delta y$ for close but distinct input pairs is
+one of $\pm2,\pm4,\pm6$, all separated from zero.
+
+Duplicating an independent set with labels 0 and 1 yields
+$h_d(t)\ge 2a_d$. For even $t$, parity splits every code into
+two independent sets in $A_d$, proving equality. For $t=3$
+the three labels simply give three independent copies.
+For $t\ge9$ odd, a closed walk of length $t$ in $C_9$ gives a
+homomorphism $C_t\to C_9$ by taking one turn and then
+backtracking as needed. Thus $h_d(t)\le h_d(9)$.
+For $t=9$, take all nine choices of one coordinate, label
+each by itself and use an independent set of size $a_{d-1}$
+on the remaining coordinates. Hence $h_d(9)\ge9a_{d-1}$.
+The recurrence therefore proves all the higher-dimensional
+claims once $h_2(9)\le36$ is established.
+
+For $t\ge4$ any unit square of four positions contains at most
+two tokens because $C_t$ has no triangle. The 81 squares cover
+each token four times, giving $h_2(t)\le40$. The following
+arrays give the lower bounds for $t=5$ and $7$ respectively.
+Each digit denotes a label and each dot a vacancy.
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+$t=5$, 40 tokens & $t=7$, 38 tokens\\\midrule
+\texttt{0.01.1.3.}&\texttt{0.0654.2.}\\
+\texttt{.1..2.2.4}&\texttt{.1....3.1}\\
+\texttt{0.23.3.3.}&\texttt{.2.06.4.2}\\
+\texttt{.1..4.4.4}&\texttt{3.1..5.3.}\\
+\texttt{0.23.0.0.}&\texttt{4.2..6.4.}\\
+\texttt{.1..4.1.1}&\texttt{.3.10.5.5}\\
+\texttt{2.23.0.2.}&\texttt{.4....6.6}\\
+\texttt{.3..4.1.3}&\texttt{5.3210.0.}\\
+\texttt{.4..0.2.4}&\texttt{6......1.}\\\bottomrule
+\end{tabular}
+\end{center}
+The accompanying Python program checks all pairs cyclically.
+
+\section{Two crossing strips}
+It suffices by deletion to exclude $(t,M)=(7,39)$ and $(9,37)$,
+where $M$ is the total number of tokens. A strip of two
+consecutive rows has at most nine tokens by summing its nine
+unit squares. At equality the column totals $b_j$ in the strip
+satisfy $b_j+b_{j+1}=2$ for all $j$, hence are all one by oddness.
+The same holds with rows and columns interchanged. Since
+$2M>72$, some strip of each orientation attains nine.
+
+Translate both strips to indices $0,1$. Their intersection has
+one token per row and per column. A reflection gives positions
+$(0,0),(1,1)$, and a dihedral change of labels gives them
+labels $0,1$. For $t=9$ the labels on the two strips are then
+forced. Traversing either strip in order gives nine steps of
+$\pm1$, returning to the same residue. Their sum is odd,
+divisible by nine and of absolute value at most nine. The first
+step is positive, so every step is positive. The horizontal
+strip has label $j$ in column $j$, the vertical strip label $i$
+in row $i$. For $t=7$ only the corner labels are fixed.
+
+\section{Exhaustive verification}
+The search in \texttt{verify.cpp} uses the following recursion.
+A row is a vector in $\{0,1,2\}^9$ with cyclic neighboring
+sums at most two and first two entries summing to one. There
+are 566 rows. Two rows are compatible when their stacked
+unit squares all have sum at most two. Start from compatible
+pairs of combined weight nine with entry one in the upper left
+corner. The vertical condition and the first strip then force
+the normalized diagonal. There are 128 such pairs.
+
+Append each compatible row, requiring the last row to be
+compatible with the first. The following bounds only discard
+prefixes that cannot reach the target.
+\begin{enumerate}
+\item The sum over all successive pairs of the deficits of
+their weights from nine is $81-2M$. No partial sum can exceed
+this. Rows are ordered by decreasing weight, so excess deficit
+also rules out all later choices at that step.
+\item For $k$ rows still to append, with current last and first
+weights $u,v$, disjoint pairs contribute at most
+$9\lfloor k/2\rfloor$. If $k$ is odd the additional contribution
+is at most $9-\max(u,v)$, by leaving the first or last
+unassigned row unpaired.
+\item Within each consecutive column pair let $a,b$ be the
+last and first assigned row totals there. If $k$ is odd, the
+remaining contribution is at most $k+1-\max(a,b)$ by the
+same pairing. For even $k\ge2$ it is at most
+$k-\max(0,a+b-2)$ by pairing all rows or bounding both
+endpoints and pairing the interior. For $k=0$ compatibility
+requires $a+b\le2$. The final total in this column pair is
+also at most eight if any assigned row total there differs
+from one. Sum the nine resulting upper bounds and require
+at least $2M$.
+\end{enumerate}
+For a prefix of at least four rows, connect all pairs of close
+tokens. A double cell has no occupied neighbor, so it gives a
+single isolated edge. Give every unforced token all $t$ possible
+labels. Along each oriented edge delete labels that are adjacent
+to no remaining label at the opposite end. Iterate until stable
+or a domain empties. No valid assignment is lost. On a complete
+board with a nonsingleton domain, try every label in a smallest
+such domain and repeat. At singleton domains the edge tests
+are sufficient. The two complete runs give
+\[
+\begin{array}{rrrr}
+\toprule
+ t&M&\text{complete boards tested}&\text{feasible}\\
+\midrule
+ 7&39&10\,902&0\\
+ 9&37&510\,070&0\\
+\bottomrule
+\end{array}
+\]
+Here complete boards are counted after prefix pruning and
+cyclic closure, before the last label check. This proves the
+remaining upper bounds and finishes Theorem~\ref{main}.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-mixed}{\texttt{problems/c9-mixed}}.
+
+\begin{thebibliography}{9}
+\bibitem{AGT}
+S.~Alipour, A.~Gohari and M.~Taziki,
+\href{https://arxiv.org/abs/2307.06155}{On the ratio of Shannon numbers of graphs},
+Discrete Math. \textbf{349} (2026), 115335.
+\bibitem{BHN} T.~Bohman, R.~Holzman and V.~Natarajan,
+\href{https://doi.org/10.37236/2598}{On the independence numbers of the cubes of odd cycles},
+Electron. J. Combin. \textbf{20}(3) (2013), P10.
+\end{thebibliography}
+\end{document}

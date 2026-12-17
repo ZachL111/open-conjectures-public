@@ -1,0 +1,317 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three prime pairs in the Erdős–Moser equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Three prime pairs}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lp}{\operatorname{lpf}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three prime pairs in the Erd\H{o}s--Moser equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+\begin{abstract}
+For three different Moser shifts choose two prime divisors $p_i<q_i$ apiece. We prove that if the $p_i$ have similar sizes near $m^{2/7}$ and $n_i/(p_i^2 q_i)$ is small, then the predecessors $p_i-1,q_i-1$ in some pair must share a large divisor. A determinant identity converts the three pairs into a rational approximation to $(\log 2)^2$. If exactly nine primes are missing from the exponent, we obtain a tradeoff between the least of the four penultimate missing primes and two exact relations from a short list. These are necessary conditions. They leave the Erd\H{o}s--Moser conjecture open.
+\end{abstract}
+
+\section{Prime pairs in three shifts}
+Suppose $m,k$ are positive integers with
+\[
+ 1^k+\cdots+(m-1)^k=m^k,\qquad k\ge2.
+\]
+Use the following normalization with $2m=s_i+\ell_i n_i$.
+\[
+\begin{array}{c|rrrr}
+i&1&2&3&4\\\hline
+n_i&m-1&(m+1)/2&2m-1&2m+1\\
+s_i&2&-2&1&-1\\
+\ell_i&2&4&1&1\\
+c_i&1&1&2&4
+\end{array}
+\]
+For any two distinct odd prime divisors $p_i<q_i$ of $n_i$, put
+\begin{equation}\label{data}
+ Y_i=\frac{n_i}{p_i q_i},\quad
+ D_i=\frac{Y_i(p_i+q_i)+c_i}{p_i q_i},\quad
+ L_i=(p_i-1)(q_i-1),\quad h_i=\frac{L_i}{\gcd(k,L_i)} .
+\end{equation}
+Here $D_i$ is a positive integer, $D_i\asymp Y_i/p_i$, and $h_i$ divides $\gcd(p_i-1,q_i-1)$, as verified below.
+
+\begin{theorem}\label{thm}
+Choose three different indices and one pair in each. Assume
+\[
+ m^{13/50}\le p_i\le m^{29/100}
+\]
+for all three indices. With $P=\max p_i$, $S=P/\min p_i$ and $J=S\prod_i h_iD_i$ over these indices, we have
+\[
+ J^{65}\gg m/P^3,\qquad J\gg m^{1/500}.
+\]
+The constants are absolute.
+\end{theorem}
+
+For example, if $p_i\asymp m^{2/7}$ and $q_i\asymp m^{3/7}$ for all three, some $\gcd(p_i-1,q_i-1)$ is $\gg m^{1/1365}$. Theorem~\ref{thm} allows arbitrary prime pairs. In Section~\ref{nine} we apply it when exactly nine primes of $(m^2-1)(4m^2-1)$ are absent from $k$. The earlier count \cite{Nine} leaves three shifts with two missing primes each and one shift with three. We obtain a restriction linking all four shifts.
+
+\section{Integer vectors}
+We recall Moser's congruences in the form given by Moree \cite[Section 2]{Moree}. The $n_i$ are squarefree. For every odd prime $r\mid n_i$,
+\begin{equation}\label{local}
+ r-1\mid k,\qquad n_i/r\equiv-c_i\pmod r.
+\end{equation}
+Also $6\mid k$ by \cite{MTU}. Put $\lambda=\log 2$. We use $k=\lambda m+O(1)$ from \cite[Theorem 1]{GMZ}.
+
+Fix one pair and omit the index. The numerator of $D$ vanishes modulo both $p$ and $q$ by \eqref{local}. Clearly $Y/p\le D\le 6Y/p$. Since $\operatorname{lcm}(p-1,q-1)$ divides $k$, we have $h\mid\gcd(p-1,q-1)$ and $h\mid k$. Set
+\[
+ a=Dp-Y,\quad T=\ell L(Y+D),\quad F=2m-T .
+\]
+Two useful identities are
+\begin{equation}\label{identities}
+ n=aq^2-cq,\qquad F=s+\ell\big(D(q-1)+a-c\big).
+\end{equation}
+Indeed $aq=Yp+c$, and expansion of $L(Y+D)$ using $Dpq=Y(p+q)+c$ gives the second identity.
+
+For the proof of Theorem~\ref{thm} we can take $m$ sufficiently large. If $J>m^{1/250}$ the conclusion holds already, since $m/P^3\le m^{11/50}$. Hence throughout the next two sections we may assume
+\begin{equation}\label{small}
+ D\le J\le m^{1/250}.
+\end{equation}
+These inequalities give the uniform estimates
+\begin{align}
+ Y&\asymp Dp, & q&\asymp m/(Dp^2), & a&\asymp m/q^2\asymp D^2 p^4/m,\label{sizes}\\
+ m^{.04}&\ll a\ll m^{.168}, & F&\asymp Dq\asymp m/p^2\gg m^{.42} .\label{range}
+\end{align}
+In particular $a/(Dq)\ll p/q$ by $aq=Yp+c$, and $p/q\ll m^{-.126}$.
+
+Consider the integers
+\[
+ A=\frac4\ell\frac{kh}{L},\qquad B=h(Y+D),\qquad b=hD
+\]
+and put $Z=A-2\lambda B$. We claim that
+\begin{equation}\label{hyperbola}
+ BZ=2\lambda b^2\big(1+O(p/q+1/p)\big),\qquad B\asymp bp .
+\end{equation}
+To see this, $A/B=4k/T$, whence
+\[
+ \frac{Z}{B}=2\lambda\frac{F}{T}+O(1/m).
+\]
+By \eqref{identities}, $F=\ell Dq(1+O(p/q+1/q))$ and $T=\ell Ypq(1+O(1/p))$. Also $Dp/Y=1+O(p/q)$ and $B=hY(1+O(1/p))$. Thus $B^2 F/T=b^2(1+O(p/q+1/p))$. The error $B^2/m\ll b^2p^2/m$ is absorbed since $p^3\le m$.
+
+\section{Distinct slopes}
+\begin{lemma}\label{distinct}
+Under the preceding assumptions, the three rational numbers $A_i/B_i$ are pairwise distinct for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+Two equal slopes would give the same $T$ and hence the same $F$. For each of the two indices set
+\[
+ C=\frac a{\ell D^2},\qquad r=s-\ell(c+D),\qquad v=\ell a+r.
+\]
+By \eqref{identities}, $F=\ell Dq+v$, so
+\begin{equation}\label{quadratic}
+ 2m=C F^2-(2Cv+c/D)F+Cv^2+(c/D)v+s .
+\end{equation}
+By \eqref{sizes}, $C\asymp p^4/m\gg m^{.04}$, and $v=O(a)$. Dividing by $F^2$ and using \eqref{range} yields
+\[
+ C=2m/F^2+O(m^{-.084}).
+\]
+Distinct values of $C$ differ by at least $1/(16m^{.016})$ since their denominators are at most $4m^{.008}$. Thus the two values coincide.
+
+Subtract \eqref{quadratic} at the two indices, then divide by $CF$. The terms independent of $F$ give $O(m^{.336}/F)=o(1)$ after division, and $c/(CD)=o(1)$. The integers $v$ therefore coincide as well. But
+\[
+ v=(\ell D)^2 C-\ell D+(s-\ell c).
+\]
+If $\ell D$ differed, the difference of the first terms would be at least $C\gg m^{.04}$ and the difference of the remaining terms $O(m^{.004})$. Thus $\ell D$ agrees, which is impossible since $s-\ell c$ takes the four distinct values $0,-6,-1,-5$.
+\end{proof}
+
+\section{Three determinants}
+Renumber the chosen indices $1,2,3$ locally. Put
+\[
+ d_{ij}=A_i B_j-A_j B_i=Z_i B_j-Z_j B_i,
+ \qquad E=\max_i(p_i/q_i+1/p_i).
+\]
+All three determinants are nonzero integers by Lemma~\ref{distinct}. From \eqref{hyperbola},
+\[
+ |d_{ij}|\ll b_i b_j\max(p_i/p_j,p_j/p_i).
+\]
+The three maximum ratios multiply to $S^2$, as seen by sorting the $p_i$. Thus
+\begin{equation}\label{bounds}
+ |d_{12}d_{23}d_{31}|\ll J^2,\qquad |b_i d_{jk}|\ll J
+ \quad(\{i,j,k\}=\{1,2,3\}).
+\end{equation}
+
+For $H(x,y,z)=x^2+y^2+z^2-2(xy+yz+zx)$, direct expansion gives
+\begin{equation}\label{three}
+ (d_{12}d_{23}d_{31})^2=
+ H(B_1 Z_1 d_{23}^2,B_2 Z_2 d_{31}^2,B_3 Z_3 d_{12}^2).
+\end{equation}
+Consequently, with the integers
+\[
+ N=(d_{12}d_{23}d_{31})^2>0,\qquad
+ M=4H(b_1^2 d_{23}^2,b_2^2 d_{31}^2,b_3^2 d_{12}^2),
+\]
+relations \eqref{hyperbola} and \eqref{bounds} yield
+\begin{equation}\label{approx}
+ |N|+|M|\ll J^4,\qquad |N-\lambda^2 M|\ll J^4 E .
+\end{equation}
+
+The rational and quadratic approximation bounds of Marcovecchio \cite[Theorems 1.1 and 1.2]{Marc} imply
+\[
+ |N-\lambda^2 M|\gg (|N|+|M|)^{-15}.
+\]
+Indeed the bound is immediate if $M\le0$ or $N/M$ is outside $[\lambda^2/2,2\lambda^2]$. Otherwise the positive root $\xi=\sqrt{N/M}$ has height at most $|N|+|M|$, and $|\lambda-\xi|\gg (|N|+|M|)^{-16}$ whether $\xi$ is rational or quadratic. Bounded heights can be absorbed since $\lambda$ is transcendental. Multiply by $M(\xi+\lambda)\asymp |N|+|M|$.
+
+Comparison with \eqref{approx} forces $J^{64}E\gg1$. Finally $p_i/q_i\ll J P^3/m$ by \eqref{sizes}, and $1/p_i\le P^3/m$ since $p_i^4\ge m$. This proves Theorem~\ref{thm}.\qed
+
+\section{When exactly nine primes are missing}\label{nine}
+Call a prime missing if it divides $(m^2-1)(4m^2-1)$ and does not divide $k$. By \cite[Theorem 1]{Nine} and its inputs, if precisely nine are missing, the four shifts contribute $2,2,2,3$ in some order. Let $p_i<q_i$ be the two largest missing primes of $n_i$ and use \eqref{data}. Put $X_i=\gcd(n_i,k)$.
+
+In the following table a dash denotes an impossible choice. If $m\equiv1\pmod3$, delete the entries $(i,j)=(2,2),(3,3)$. If $m\equiv2\pmod3$, delete the entries $(1,1),(2,1),(4,1),(4,4)$.
+\[
+\begin{array}{c|rrrr}
+ i\backslash j&1&2&3&4\\\hline
+ 1&1&-&-&-\\
+ 2&3&1&-&-\\
+ 3&4&-&2&-\\
+ 4&10&2&8&4
+\end{array}
+\]
+Also delete the following entries according to $m\bmod 5$.
+\[
+\begin{array}{c|cccc}
+ m\bmod5&1&2&3&4\\\hline
+ \text{delete }(i,j)&(4,2)&(3,1),(4,1)&(2,1),(4,2)&(3,1),(4,3)
+\end{array}
+\]
+In each row $i$, if $D_i$ equals the entry in column $j$, set $G_i=\gcd(h_i,X_j)$. Otherwise set $G_i=1$. Write
+\[
+ G=\text{second largest of }G_1,\ldots,G_4,\qquad
+ P_0=\min_{1\le i\le4}p_i,\qquad R=m^{2/7}/P_0.
+\]
+\begin{corollary}\label{trade}
+If exactly nine primes are missing then
+\begin{equation}\label{global}
+ R^{35}G^3\gg m^{1/500}.
+\end{equation}
+In particular, if fewer than two rows match, then $P_0\ll m^{2/7-1/17500}$. If $P_0\ge m^{2/7-1/40000}$ and $m$ is sufficiently large, then at least two rows match and both have $G_i\gg m^{1/3000}$.
+\end{corollary}
+
+In each such match the equation $D_i p_i q_i=Y_i(p_i+q_i)+c_i$ has a prescribed small coefficient. A large divisor of the indicated shift divides both $p_i-1$ and $q_i-1$. The two columns need not be different.
+
+\begin{proof}
+Only $2,3$ can divide more than one shift, each at most twice. The $X_i$ are squarefree and their least common multiple divides $k$. Hence
+\[
+ U=\prod_{i=1}^4 X_i,\qquad W=6k/U
+\]
+are positive integers with $WU\ll m$.
+
+Let $t$ be the index with three missing primes and $z<p_t$ its smallest one. Then $Y_i=X_i$ for $i\ne t$, whereas $Y_t=X_t z$. In this shift the number
+\[
+ X_t(1/z+1/p_t+1/q_t)+c_t/(zp_t q_t)
+\]
+is a positive integer, since clearing denominators gives a numerator divisible by each missing prime by \eqref{local}. Hence $z\le7 X_t$. Since $Y_i\asymp p_i D_i$ we obtain
+\begin{equation}\label{capacity}
+ W\left(\frac{p_t D_t}{P_0}\right)^{1/2}
+      \prod_{i\ne t}\frac{p_i D_i}{P_0}
+ \ll\frac{m}{P_0^{7/2}}=R^{7/2}.
+\end{equation}
+In particular $R\gg1$, and $P_*:=\max_{1\le i\le4}p_i\ll P_0 R^7=m^{2/7}R^6$.
+We may assume $R<m^{1/17500}$, since otherwise \eqref{global} is immediate. Thus for sufficiently large $m$ all $p_i$ satisfy the hypotheses of Theorem~\ref{thm}.
+
+For each row $i$, since $h_i$ divides both predecessors, reduction of \eqref{data} gives
+\[
+ D_i\equiv 2Y_i+c_i\equiv2n_i+c_i\pmod{h_i}.
+\]
+Consequently $\gcd(h_i,X_j)$ divides the integer
+\[
+ \ell_i(D_i-c_i)-2(s_j-s_i).
+\]
+Its vanishing requires $D_i=c_i+2(s_j-s_i)/\ell_i$. Keeping only positive integers gives the table before the deletions. By \cite{MTU}, $20\mid k$ and $\gcd(m,15)=1$. Since $p_i,q_i$ are missing, they are prime to $15$. For each unit residue of $m$, testing all unit pairs $(p_i,q_i)$ modulo $3$ and then modulo $5$ in
+$D_i p_i^2 q_i^2=n_i(p_i+q_i)+c_i p_i q_i$ gives the stated deletions. Thus a vanishing expression occurs only in a column used to define $G_i$. Since $h_i\mid k\mid WU$, we get
+\begin{equation}\label{predecessors}
+ h_i\le W\prod_j\gcd(h_i,X_j)\ll W D_i^4 G_i.
+\end{equation}
+
+Take $I$ to consist of three indices with the smallest $G_i$. Theorem~\ref{thm} and \eqref{predecessors} give
+\[
+ m^{1/500}\ll J\ll \frac{P_*}{P_0} W^3
+      \prod_{i\in I}D_i^5 G_i
+ \ll R^{35}G^3 .
+\]
+For the last inequality take the tenth power of \eqref{capacity}. Each $D_i$ enters with exponent at least five, and the product of the powers of $p_i/P_0$ dominates $P_*/P_0$. This proves \eqref{global}, absorbing bounded $m$ into the constant. The consequences follow by substitution, since $(1/500-35/40000)/3>1/3000$.
+\end{proof}
+
+\paragraph{Scope.}
+The argument supplies no practical threshold for the simultaneous matches. It leaves open both the listed possibilities and the range of smaller $P_0$. The determinant argument uses no unproved assumption about the irrationality exponent of $\log 2$.
+
+\paragraph{Verification.}
+The Lean file verifies the completion in \eqref{identities}, the common-divisor congruence, the polynomial identity behind \eqref{quadratic}, the invariance of the minors under the shear and \eqref{three}. The verifier checks local examples, exponent comparisons and the table. The estimates and the deduction from the original equation are outside the formalization. 
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-three-pairs}{\texttt{problems/erdos-moser-three-pairs}}.
+
+\begin{thebibliography}{9}
+\bibitem{GMZ} Y.~Gallot, P.~Moree and W.~Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\bibitem{Nine} Z.~J. Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-nine}{Nine missing primes in the Erd\H{o}s--Moser equation}.
+Preprint, 17 December 2026.
+\bibitem{Marc} R.~Marcovecchio.
+\href{https://doi.org/10.4064/aa139-2-5}{The Rhin--Viola method for $\log 2$}.
+\emph{Acta Arith.} 139 (2009), 147--184.
+\bibitem{Moree} P.~Moree.
+\href{https://arxiv.org/abs/1011.2940}{Moser's mathemagical work on the equation $1^k+2^k+\cdots+(m-1)^k=m^k$}. arXiv:1011.2940.
+\bibitem{MTU} P.~Moree, H.~J.~J. te Riele and J.~Urbanowicz.
+\href{https://ir.cwi.nl/pub/1498/1498D.pdf}{Divisibility properties of integers $x,k$ satisfying $1^k+\cdots+(x-1)^k=x^k$}.
+\emph{Math. Comp.} 63 (1994), 799--815.
+\end{thebibliography}
+\end{document}

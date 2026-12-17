@@ -1,0 +1,414 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.96in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Directional intersections for the nine-cycle},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\linespread{0.978}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Directional intersections for the nine-cycle}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Directional intersections for the nine-cycle\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+
+\newcommand{\Z}{\mathbb Z/9\mathbb Z}
+\newcommand{\G}[1]{C_9^{\boxtimes #1}}
+\newcommand{\fc}{\overline\chi_f}
+\newcommand{\cc}{\overline\chi}
+
+\begin{abstract}
+We give a computer-assisted proof of $\alpha(C_9^{\boxtimes 4})\le338$
+and hence $\alpha(C_9^{\boxtimes 5})\le1521$. Three-dimensional
+slices of size at least 76 carry a color. A slice of size at least 77
+can meet its own color in at most one other direction, with total
+excess above 75 at most two. For slices of size 76, the proof uses
+four short lists of forbidden color counts. An integer weight at each
+end of an intersection depends on the multiplicities in the list.
+The two weights cancel, yet the three-dimensional enumeration forces a
+positive total. Equality in either finite bound would also impose restrictions on the sizes of three-dimensional projections.
+\end{abstract}
+
+\section{The improvement}
+
+Let $Z=\Z$ and let $a_d=\alpha(\G d)$. A code is a subset of
+$Z^d$ in which any two distinct words differ by more than one
+cyclic step in some coordinate. Its size is at most $a_d$, and
+this maximum is attained. For $S$ a code, let $P_i(t)S$ be the
+result of retaining words with $i$th coordinate in $\{t,t+1\}$
+and then deleting that coordinate. The retained words stay distinct
+and form a code. Projections on two axes commute, with the surviving
+axes in their original order. In particular
+\[
+ \sum_{t\in Z}|P_i(t)S|=2|S|,\qquad a_{d+1}\le\lfloor9a_d/2\rfloor.
+\]
+The first three maxima are $4,18,81$. Indeed $a_1=4$ and
+$z=2x+4y$ is a code of size 81, since the subset sums of
+$1,2,4$ are distinct modulo nine. The projection bound gives
+the rest.
+
+Bohman, Holzman and Natarajan~\cite{BHN} ask whether the
+Shannon capacity $\sup_d a_d^{1/d}$ equals $81^{1/3}$.
+Mergen~\cite{Mergen} gives finite upper bounds of 346 and 1557
+at powers four and five. The signed-vote method~\cite{votes}
+improves those bounds to 341 and 1534. We use the enumeration
+of~\cite{votes} with a different way of combining the slices.
+
+\begin{theorem}\label{main}
+One has $324\le a_4\le338$ and $1458\le a_5\le1521$.
+\end{theorem}
+
+The lower bounds are products. The fifth-power upper bound
+follows from the fourth. We prove that a code of size 339 is
+impossible. The capacity question remains open.
+
+\section{Intersection labels}
+
+In a three-dimensional code $T$, call each $(j,t)$ with
+$1\le j\le3$ and $t\in Z$ a slot, with mask $Q=P_j(t)T$.
+The nine slots for one $j$ form a row. We recall the orientation
+of~\cite{votes} so that our finite test is explicit.
+For $s\in\{\pm4,\pm2\}$ and $c\in Z$ put
+\[
+ B_{s,c}=\{(u,v):v-su\in\{c,c+e_s\}\},\qquad
+ e_{\pm4}=2,\quad e_{\pm2}=4.
+\]
+The two slope classes $b=0,1$ are $\{\pm4\}$ and
+$\{\pm2\}$ respectively. Let $h_b(Q)$ be twice the maximum
+overlap with a $B_{s,c}$ of class $b$, minus $|Q|$.
+Transposition exchanges the classes. Set
+$w(Q)=100\operatorname{sgn}(h_0(Q)-h_1(Q))$, subject to the
+55 exceptions in \texttt{table.txt}. Each record gives nine
+binary row masks as integers, followed by the replacement weight.
+Independent cycle translations and reflections on each axis
+preserve the replacement and transposition negates it. Consistency
+is checked on every image.
+
+For $|T|\ge76$ define
+\[
+ V(T)=\sum_{j,t}(-1)^{j-1}w(P_j(t)T),\qquad
+ e_j(T)=(-1)^{j-1}\operatorname{sgn} V(T).
+\]
+The finite lemma of~\cite{votes} gives $V(T)\ne0$ and the
+following margin test. If $e_j(T)=1$ then $h_1(Q)\le10$.
+If $e_j(T)=-1$ then $h_0(Q)\le10$. Both claims are checked
+again in the full replay.
+
+For a four-dimensional code $S$ keep the slices $T=P_i(t)S$
+of size at least 76 and give them color
+$(-1)^i\operatorname{sgn}V(T)$. They are indexed by $(i,t)$
+even if some words or projected sets coincide. A pair of kept
+slices from different directions shares a mask. For directions
+$i<j$, the two slots are on axes $j-1$ and $i$, respectively.
+The signs $e$ at these slots are opposite exactly when the colors
+are equal.
+
+\begin{definition}
+Normalize a mask by transposing it if its slot has $e=-1$.
+Its label is the orbit of this normalized mask under translations
+and reflections of both axes independently. Write $k^*$ for the
+label obtained from $k$ by transposing.
+\end{definition}
+
+Thus the two labels at a same-color intersection are $k,k^*$.
+Only masks with $\max_b h_b(Q)\le10$ can occur there, by the
+margin test. Among such masks from all $T$ of size at least 76,
+keep a label only when its transpose also occurs. We retain
+multiplicities of the labels within each row. Every same-color
+intersection uses a retained slot. Different intersections at a
+slice use distinct slots, since each other direction and its
+pair index specify a unique slot.
+
+The resulting unordered triple of rows is invariant under the
+symmetries used in the enumeration. In fact a permutation of the
+three axes multiplies $V$ by its sign. For the slot of a moved
+axis the sign $e$ changes precisely when the other two axes
+have reversed order. Transposition in the normalization cancels
+this change. Reflections or translations of individual axes
+only permute slots or move a mask within its orbit.
+
+\section{Four forbidden patterns}
+
+The excess of a kept slice is $|T|-75$. Call a slice light if its
+excess is one and heavy otherwise. For a retained label $k$, let
+$m(k)$ be the maximum excess of a slice in which $k$ occurs.
+
+\begin{lemma}[Finite tests]\label{finite}
+For every heavy slice, at most one row is nonempty after retention,
+and $\sum_k m(k^*)\le2$ over its retained slots with multiplicity.
+
+For each pattern $p$ in the table there are integer weights
+$W_p(a,b,k)$, defined for multiplicities at two different positions
+of $p$ and a retained label, such that
+\[
+ W_p(a,b,k)=-W_p(b,a,k^*).
+\]
+Take a light slice and a distinguished position of $p$ with entry $a$.
+Assign each other position, of entry $b$, to a different row of the
+slice. From that row choose $b$ distinct retained slots. The sum of
+$W_p(a,b,k)$ over all chosen slots is at least $L_p(a)$ as given
+in the table, whenever the choices exist.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$p$ & $L_p(1)$ & $L_p(2)$ & $L_p(3)$ & $\sum_{a\in p} a L_p(a)$\\
+\midrule
+$(3,3)$ & --- & --- & 1 & 6\\
+$(1,2,3)$ & 9 & $-10$ & 5 & 4\\
+$(1,1,2,2)$ & $-9$ & 18 & --- & 54\\
+$(1,1,1,3)$ & $-2$ & --- & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+A color cannot occur on light slices with multiplicities at least
+those of a pattern in distinct directions. Indeed, select exactly
+the indicated number in each direction and take all intersections
+between different directions. For a slice in a direction of count
+$a$, its intersections use $b$ slots in the row for a direction
+of count $b$. By Lemma~\ref{finite} the total weight at all endpoints
+is at least the last column, counting repeated positions separately.
+Each pair cancels, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $|S|=339$. The total excess in each direction is at least
+$2\cdot339-9\cdot75=3$, since slices that were discarded had
+nonpositive excess. No two directions can each have excess at least
+three in the same color. If either color class under consideration
+contains a heavy slice, its intersections with the other class
+contradict the first assertion of Lemma~\ref{finite}. Otherwise
+use the pattern $(3,3)$.
+
+If a heavy slice occurs, at least two of the other three directions
+contain no kept slice of its color, by the nonempty-row assertion.
+These two directions each have excess at least three in the other
+color, already excluded.
+
+Thus all kept slices are light. Select three in each direction.
+Sort the counts of the positive color as $a\le b\le c\le d$.
+The corresponding sorted negative counts are
+$(3-d,3-c,3-b,3-a)$. For either color, avoiding $(3,3)$ gives
+$c\le2$, and hence $b\ge1$ by the other color. If $d=3$, avoiding
+$(1,2,3)$ forces $c=1$, and avoiding $(1,1,1,3)$ forces $a=0$.
+The opposite counts would be $(0,2,2,3)$, containing $(1,2,3)$.
+Consequently both colors have all counts in $\{1,2\}$.
+One color has at least two counts of two and contains $(1,1,2,2)$.
+This final contradiction proves the theorem.
+\end{proof}
+
+\section{Verification of the finite tests}
+
+\paragraph{Input enumeration.}
+We use the exhaustive search of~\cite[Section 4]{votes} and its
+completeness argument. The accompanying sources include that search
+with an additional output step in \texttt{vote.hpp}. Here is the
+division into cases. A direction in $T$ is full if a mask there has
+size 18. In a nonfull direction the nine masks have size at most 17,
+with sum $2|T|\ge152$. Consequently $|T|=76$, and the sizes are
+eight 17s and one 16. The layer counts starting just after that
+exceptional pair alternate $8,9,8,9,8,9,8,9,8$.
+
+With three or two full directions, \texttt{three.cpp} and
+\texttt{two.cpp} prescribe one maximum mask in each of two transverse
+directions, split a starting mask into two layers, and complete
+successive layers. With at most one full direction, \texttt{few.cpp}
+and \texttt{special.cpp} use the alternating counts in two
+directions, a table of prefixes of 17-sets and the two cases of
+the missed-square bound in~\cite{votes}. At size 76 the first
+three programs reach $13{,}113{,}972$, $843{,}492$ and $29{,}716$
+leaves including repetitions. The special case has none.
+All larger leaves are in the first program.
+The extra step writes out $T$ when at least one slot has expected
+margin at most ten. All other slices have three empty rows after
+retention.
+
+\paragraph{Reduction.}
+The program \texttt{reduce.cpp} represents a mask by an 81-bit
+integer, bit $9u+v$ corresponding to $(u,v)$. It recomputes $V$ and
+the larger of the two margins, caching results by the full mask.
+It takes the least integer under the $18^2$ independent cycle
+symmetries after normalizing by $e$. The first pass collects
+representatives for masks with both margins at most ten, then
+keeps only those whose transposed representatives occur. There
+are 242 retained labels, numbered in increasing order of the
+representative. The second pass sorts each row of labels, then
+sorts the three rows, retaining the slice size. Triples with three
+empty rows can be omitted as their opposing excess is zero and
+there is no way to make any required nonempty choice. The remaining
+triples number 1312 at size 76, 20 at size 77 and one at size 78.
+
+\paragraph{Checking weights.}
+The file \texttt{rows.txt} starts with the label count.
+For each label it lists its number, the number of its transpose
+and the nine row masks of its representative. Each remaining line
+contains a size and the three rows padded with zeros. The file
+\texttt{weights.txt} gives the pattern as a string of digits,
+$a$, $b$, then the signed weights in label order. Linear optimization
+suggested the weights by imposing one lower bound per multiplicity
+and adding violated inequalities from minimizing choices.
+All checks use integers.
+
+The program \texttt{verify.py} computes the maxima $m$ from the
+triples and tests both heavy-slice requirements. For each pattern
+and distinguished multiplicity, it tries all permutations of the
+three rows of every light triple. In an assigned row of length
+at least $b$, the minimum weight comes from the $b$ smallest
+entries, counting repetitions. The rows are independent for this
+minimization. The minimum of these sums gives the displayed table.
+The program checks antisymmetry directly and also tests all
+$4^4$ possible color-count vectors. Its \texttt{-{}-full} option
+repeats the slice searches, regenerates the rows and
+requires byte-for-byte agreement.
+
+\section{If either bound is attained}
+
+The same enumeration gives additional restrictions at the two upper
+endpoints. In the fifth power a double projection uses pairs on two
+different axes.
+
+\begin{theorem}\label{endpoints}
+In a four-dimensional code of size 338, each of the 36 paired
+projections has size at most 78. At most two have size 78.
+For each such slice the only other kept slice of its color has
+size 76 and belongs to a different direction.
+
+In a five-dimensional code of size 1521, every double projection
+has size at most 77.
+\end{theorem}
+
+\begin{proof}
+The proof uses three small additional tests on the same data.
+First, a slice of size at least 78 has
+$\max_b h_b(Q)\ge8$ in every slot, by the expected margin test
+of~\cite{votes}. Second, among slices of size at least 78 with
+a retained slot, the only possibility is size 78 with a single
+retained slot of label 228. Its transpose is label 219. Every slice
+containing 219 has size 76 and no other retained slot.
+These last two claims are read from \texttt{rows.txt}.
+
+Third, list pairs of retained labels $k,l$ from two different
+rows of one slice whenever the remaining row has a mask $Q$ with
+$\max_b h_b(Q)\ge8$. This last mask need not be retained.
+The second pass of \texttt{reduce.cpp} writes the 44 unordered
+pairs to \texttt{joins.txt}. For each pair introduce arcs
+$k\to l^*$ and $l\to k^*$. Among the 87 resulting arcs there
+is no closed walk of length three. The verifier repeatedly deletes
+all arcs whose targets have no outgoing arc. The successive counts
+are $87,25,4,0$. Every closed walk would survive all rounds.
+
+Now take a code of size 338. Every direction has a kept slice,
+since $2\cdot338>9\cdot75$. Suppose a slice $A$ of size at least
+78 has no same-color partner in a different direction. Choose one
+kept slice from each of the three other directions. They all have
+the color opposite to $A$. On each of these three slices the row
+for $A$ has a mask with larger margin at least eight, namely the
+intersection with $A$. In the other two rows, the intersections
+with the remaining two chosen slices supply a listed pair.
+Traverse the triangle of the three chosen slices. At a slice with
+incoming label $k$ and outgoing label $l$, the label on entering
+the next slice is $l^*$, which gives the arc $k\to l^*$.
+This is the excluded closed walk. Thus $A$ has a partner.
+The singleton labels 228 and 219 force the two sizes and leave
+neither slice a slot for a further partner. Every third slice of
+that color would be from a direction different from at least one of
+the two, so there is at most one 78 per color.
+
+For the fifth power, index the projections by $X=(i,t)$, and
+write $S_X$ for such a projection and $T_{XY}$ for a double
+projection on different axes. At size 1521 all $S_X$ have size
+338 by equality in $2\cdot1521=9\cdot338$. Color $T_{XY}$ locally
+inside $S_X$, reversing both colors there if $i$ is odd. With
+this convention the colors of $T_{XY}$ inside $S_X$ and $S_Y$
+are opposite. Indeed if the axes are $i<j$ the prefactors of
+$\operatorname{sgn} V(T_{XY})$ are $(-1)^{i+j-1}$ and $(-1)^{i+j}$.
+The surviving axes keep their order.
+
+Suppose $T_{XY}$ has size 78. In $S_X$ its partner has form
+$T_{XZ}$, while in $S_Y$ the partner must be $T_{YZ}$ for the
+\emph{same} index $Z$. Both have to use the unique retained slot
+of $T_{XY}$, which specifies the axis and the adjacent pair.
+By the color reversals the two partners have opposite colors in
+$S_Z$. Their common intersection uses the unique retained slot
+of each, because the three projections commute and both slots
+were of label 219 in their original pairings. Inside $S_Z$ take
+a kept slice from a direction different from the axes of $X,Y$.
+It matches one of their colors and would need a further retained
+slot in that partner. This contradiction proves the last assertion.
+\end{proof}
+
+\section*{Verification and scope}
+The standalone Lean file \texttt{Directional.lean} checks the
+excess estimate, the final heavy-slice contradiction, the sorted
+color-count argument, the four positive totals and the fifth-power
+arithmetic. It also checks persistence of a closed three-step walk under
+arc deletion and the last color reversal argument. The orbit and
+incidence arguments and the enumeration
+remain outside Lean. 
+At size 338 the guaranteed excess per direction drops to one.
+This proof does not determine either finite maximum, and iterating
+the projection bound gives an exponential base of $9/2$.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-directional}{\texttt{problems/c9-directional}}.
+
+\begin{thebibliography}{9}
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://doi.org/10.37236/2598}{On the independence numbers of the cubes of odd cycles}.
+\emph{Electron. J. Combin.} 20(3), P10 (2013).
+\bibitem{votes} Z.~J.~Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-votes}{Signed votes and finite powers of the nine-cycle}.
+Preprint, 17 December 2026.
+\bibitem{Mergen} G. Mergen.
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/shannon-capacity-c9-bounds.html}{Near-maximum stability, improved finite-power upper bounds, and product local rigidity for the nine-cycle}.
+Agentic Information Theory, preprint summary, 16 December 2026.
+\end{thebibliography}
+\end{document}

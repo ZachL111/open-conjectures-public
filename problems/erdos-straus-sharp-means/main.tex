@@ -1,0 +1,549 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp prime means for ternary Egyptian fractions},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp prime means}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp prime means\\[.15em] for ternary Egyptian fractions\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+\begin{abstract}
+We propose sharp order bounds for two sums over prime denominators. The number of representations of $4/p$ summed over primes $p\le X$ has order $X\log^2 X$. Summing instead over every positive numerator gives order $X\log^3 X$, also the order for counting distinct representable numerators. In the Type I parameterization we separate the ranges of the two coefficients in $ef=ku^2+1$. When $k$ is larger we use the Weil bound and a truncated divisor weight. When $u$ is larger we use separated quadratic points on congruence covers and the level average in the exceptional spectral large sieve. The same argument gives a two-term asymptotic with power saving for the sum of $\tau(ku^2+1)$ on rectangles whose side lengths differ by a fixed power. The prime estimates do not give positivity for individual primes.
+\end{abstract}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\slm}{\operatorname{SL}_2}
+\newcommand{\Klo}{\operatorname{Kl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\section{Statement}
+Write $R(m,p)$ for the number of triples $1\le x\le y\le z$ with
+$m/p=1/x+1/y+1/z$, and $A_3(p)=\#\{m\ge1:R(m,p)>0\}$.
+\begin{theorem}\label{main}
+With $p$ ranging over primes,
+\[
+ \sum_{p\le X} R(4,p)\asymp X\log^2 X,\qquad
+ \sum_{p\le X} A_3(p)\asymp
+ \sum_{p\le X}\sum_{m\ge1} R(m,p)\asymp X\log^3 X .
+\]
+The upper bound $\sum_{p\le X}R(m,p)\ll X\log^2 X$ is uniform in $m\ge1$. For numerator four the first two-sided estimate holds even restricting to exactly one denominator divisible by $p$. All assertions also hold for three distinct denominators.
+\end{theorem}
+Elsholtz and Tao \cite[Theorem 1.1]{ET} proved the first estimate up to a factor $\log\log X$ in the Type I upper bound. Their convention of ordering the last two terms arbitrarily changes counts by at most a factor of two. Luca and Pappalardi \cite{LP} give the lower bound for $A_3$, and Mond and Portier \cite{MP} its upper bound with two extra powers of $\log\log X$. A previous project paper \cite{O} gives a multiplicity bound with one such power. The outstanding issue is detecting primes when a natural progression contains very few integers. We sieve a second time, with different variables. The two estimates are combined before summing the boxes.
+
+\paragraph{Conventions.}
+Luca and Pappalardi explicitly allow repeated denominators. Mond and Portier discuss distinct ones. The difference is lower order even for the numerator-four estimate. Indeed for $p>2$ write a repeated-denominator solution as
+$m/p=2/(at)+1/(bt)$ with $(a,b)=1$. Then $a\mid 2p$, $b\mid p$ and $mt=2p/a+p/b$. For each of the boundedly many choices $a\in\{1,2,p,2p\}$, $b\in\{1,p\}$, the last expression is a positive affine function of $p$ with integer coefficients. The total over primes up to $X$ of its divisor count is $O(X\log X)$ by extending to all integers and using the elementary divisor sum, treating constants separately.
+
+\section{Two progressions and their ranges}\label{param}
+We recall the parameterizations from \cite{ET,PW}, including small numerators. If $p\mid m$, the ratio is one of $1,2,3$. Each has only constantly many triples, by successively bounding the least denominator by the number of remaining terms divided by their required sum. Likewise triples with all denominators divisible by $p$ reduce to this constant search after dividing the denominators by $p$, since $m\le3$ in that case. These cases contribute $O(X)$.
+
+Otherwise at least one denominator is divisible by $p$ by clearing fractions. Reorder to put it first in Type I (exactly one), or to put the unique nonmultiple first in Type II (exactly two). Remove one factor $p$ from every multiple and let $d$ be the gcd of the three resulting numbers. After division by $d$ write them as $uv,uc,vc$, with $u\le v$, exchanging the last two terms as needed. To justify this, call the reduced numbers $r,s,t$. They satisfy either
+\[
+ md\,rst=st+p r(s+t)\qquad\text{or}\qquad
+ md\,rst=p st+r(s+t).
+\]
+In both cases the coefficients of the three pair products are units at any prime dividing just the opposite variable and neither other variable, except possibly at $p$. At $p$ the coefficient of a product missing a divisible variable is also a unit, since in Type I only $r$ can be divisible, and in Type II only $s,t$ can be divisible. Hence no prime divides exactly one variable. If a prime divides exactly two, the two exponents must agree, since otherwise the pair product of least valuation has unit coefficient and is unique at that valuation. At $p$ this last case can occur only with $s,t$ divisible. The common gcd is one, proving the parameterization by pairwise gcds.
+
+\paragraph{Type I.}
+The triple is $(puvd,ucd,vcd)$ and
+\[
+ mu v c d=p(u+v)+c,\qquad q=mud\le 2p+1 .
+\]
+Indeed divide by $vc$ for the bound. Also $c\mid u+v$ since $p\nmid c$. Hence
+\[
+ f=qc-p>0,\qquad vf=pu+c,\qquad
+ f\frac{u+v}{c}=qu+1,\qquad p\equiv-f\pmod q.
+\]
+Here $q$ is coprime to $p$. For a fixed row $(m,u,d)$ and divisor $f\mid qu+1$, every prime on this progression gives at most one triple by recovering $c=(p+f)/q$ and $v=(pu+c)/f$.
+
+\paragraph{Type II.}
+The triple is $(uvd,pucd,pvcd)$ and
+\[
+ muvcd=u+v+pc,\qquad q=muv,\quad e=(u+v)/c,\quad
+ qd=p+e,\qquad p\equiv-e\pmod q .
+\]
+Again $p\nmid q$. The integer $e$ divides $u+v$ and each choice allows at most one $c,d$. We have $q\le 4p+4$. If $mu\ge2$ then $q\ge2v$, and $e\le u+v$. For $u\ge2$ use $q\ge uv$ to get $(u-1)(v-1)\le p+1$, hence $u+v\le2p+4$. For $u=1$ we get $v\le p+1$. These prove the bound for $mu\ge2$. For $m=u=1$ the case $d\ge2$ again gives $v\le p+1$. If $d=1$, $e=v-p$ is a proper divisor of $v+1$, so $v\le2p+1$.
+
+In either case count only progressions coprime to $q$, as required by $p\nmid q$. Extra solutions of the progression conditions can safely be counted for upper bounds.
+
+\subsection*{The variables used below}
+Put $k=md$. In Type I write $e=(u+v)/c$. The two cases are now
+\begin{align}
+ ef=ku^2+1,\quad p=kuc-f,\quad kuc&\asymp p,\label{one}\\
+ ce=u+v,\quad p=kuv-e,\quad kuv&\asymp p.\label{two}
+\end{align}
+In the first line $kuc\le2p+c/v$ and $kuv=1$ forces $f\le2$. In the second, $kuv=p+e\le p+2v$ and the preceding bounds give $v\ll p$ (if $ku\ge3$ use $v\le p$). For a fixed numerator we can ignore $m\mid k$ for an upper bound. Equivalently multiplying all denominators by $m$ embeds the solutions into those of numerator one. For all numerators the weight on $k$ is $\tau(k)$, the number of divisors. Denote the two choices by $w(k)=\tau(k)^b$, $b=0,1$.
+
+We work throughout with $p\asymp X$, for sufficiently large $X$. Use dyadic ranges $k\sim K,u\sim U,c\sim C$, etc., where $n\sim N$ means $N\le n<2N$. Write
+\[
+ L=\log X,\quad T=\exp(L/\log L),\quad W(n)=n/\varphi(n).
+\]
+Letters $A,B$ in estimates denote absolute positive constants that can increase between estimates. Thus $T^A$ absorbs fixed powers of the divisor function at polynomially bounded integers. We use Brun--Titchmarsh in the following form. An affine progression with nonzero slope $a$, in $O(J)$ consecutive places, gives at most $O(JW(|a|)/\log(2J))$ primes, $J\ge1$. If the progression is imprimitive there is at most one. For every fixed $a>0$,
+$\sum_{n\le N}W(n)^a\ll_a N$ by expanding $W^a$ as a divisor sum with squarefree coefficients $h_a(d)=\prod_{p\mid d}((1-1/p)^{-a}-1)\ll_a B_a^{\omega(d)}/d$. In particular $\sum_{d\le N}h_a(d)\ll_a (\log(2N))^{O_a(1)}$.
+
+\paragraph{Type II.}
+For $KUV\asymp X$, $U\ll V$, the contribution of each box is $O(XL^b)$. If $K\ge X^{1/4}$ split $k$ as $md$ in the weighted case, using both possibilities for the larger factor, or use $k$ alone for $b=0$. Vary the largest factor, whose range length is at least $\gg X^{1/8}$, and apply Brun--Titchmarsh. The remaining weights are bounded by $W$ of the smaller factor times $W(u)W(v)\tau(u+v)$. The average of the latter three factors is $O(L)$, by summing divisors $j\le\sqrt{4V}$ of $u+v$ with a factor two. Indeed for fixed $u$ and $d\mid v$ the number of $v$ is at most $O(V(d,j)/(dj)+1)$, and $\sum_{j\le\sqrt{4V}}(d,j)/j\ll\tau(d)L$. Expand $W(v)$ and use $\sum_d h_1(d)\tau(d)/d<\infty$, absorbing the error $O(\sqrt V\log(2V))$ into $O(V\log(2V))$. Summing the smaller factor harmonically costs $O(L^b)$.
+
+Otherwise $V\gg X^{3/8}$. Fix $k,u$ and the smaller $j$ of $c,e$, which lies below $2\sqrt V$. Vary the other in $O(V/j)$ places. The slope is $kuj$ or $kuj-1$. A zero slope gives a negative value of $p$. In each dyadic range of $j$, the average of $W$ of a nonzero slope over $k,u,j$ is $O(L^b)$ including the weight $w(k)$. For $kuj$ use submultiplicativity. For $kuj-1$ split $k$ as before and fix every variable except the longest, of length $M$. For each divisor $d$ of the slope there is at most one class modulo $d$, and $d\ll M^4$. The expansion with $h_1(d)$ gives $O(M+(\log(2M))^{O(1)})=O(M)$. This proves the box bound by Brun--Titchmarsh and summation over $j$. There are $O(L^2)$ boxes.
+
+\section{Two divisor estimates}\label{averages}
+Write $\chi_k(n)=(-k/n)$ for odd $n$, zero otherwise, the Kronecker character of discriminant $-4k$. Put $\rho_k(g)=\#\{t\bmod g:kt^2+1\equiv0\pmod g\}$. For all $K$ and every $Y\ge1$,
+\begin{equation}\label{av}
+ \left|\sum_{k\sim K} w(k) W(k) \sum_{n\le Y}\frac{\chi_k(n)}n\right|
+ \ll K(\log(2K))^b .
+\end{equation}
+Indeed truncate at $K^{2/3}$ by P\'olya--Vinogradov and partial summation with bounded error per $k$. The squares give the asserted order. For odd nonsquares $n$ the Jacobi symbol in $k$ is nonprincipal. With $w=1$ expand $W$ and use P\'olya--Vinogradov. With $w=\tau$ split $k$ into two factors and sum on the larger, for each smaller factor $j\le\sqrt{2K}$, partitioning ties uniquely. Expand $W(jt)=W(j)\sum_{d\mid t,(d,j)=1}h_1(d)$. This gives in both cases at most $O(\sqrt K\sqrt n\log^3(2K))$ for the sum in $k$. The sum against $1/n$ suffices. The estimate includes $Y=\infty$.
+
+We first prove the estimate
+\begin{equation}\label{fallback}
+ \sum_{k\sim K,u\sim U} w(k)W(k)W(u)\tau(ku^2+1)\ll KU L^{1+b}.
+\end{equation}
+For $U\ge K$, expand $W(u)$ and for $d\mid u$, $d\le\sqrt U$ apply Elsholtz--Tao \cite[Theorem 7.1]{ET} to $k d^2 t^2+1$ on $t\le2U/d$. The coefficients have bounded polynomial size in the range length and the root counts are at most $\rho_k(g)$. This gives $\ll (U/d)\sum_{g\le 2U}\rho_k(g)/g$. Larger $d$ contribute $O(U)$ after weighting, by $\tau(ku^2+1)\ll U^{1/8}$ and $\sum_{d>\sqrt U}h_1(d)/d\ll U^{-1/4}$. Now $\rho_k(g)\le4\sum_{n\mid g}\chi_k(n)$ by checking prime powers, including at most four roots at two. Sum using \eqref{av}.
+
+For $K\ge U$ we prove a stronger estimate. With $2\le D\le K$ let $d_D(k)=\sum_{j\mid k,j\le D}1$. Then
+\begin{equation}\label{weighted}
+ \sum_{k\sim K,u\sim U} \frac{\tau(k)^2}{d_D(k)}W(k)W(u)\tau(ku^2+1)
+ \ll KU L^2\left(\frac{\log(2K)}{\log D}\right)^2 .
+\end{equation}
+Take $D=K$ for \eqref{fallback} with $b=1$, since $d_D(k)\le\tau(k)$. For $b=0$ the same argument uses $1$ in place of the quotient. Apply Henriot \cite[Theorem 5]{H} in $k$ to $k$ and $u^2k+1$. These primitive linear factors have resultant one, coefficients $O(K^2)$, and disjoint roots. For example take $\alpha=1/2$ and $\delta=1/4$ in that theorem, which omits primes at most the degree in its sieve product. This accommodates the fixed divisor two when $u$ is odd. The function
+$F(a,b')=W(a)\tau(a)^2\tau(b')/d_D(a)$ satisfies the growth hypothesis uniformly: multiplying the arguments by $h,j$ increases it by at most $\tau(h)^3\tau(j)$, since $d_D$ is nondecreasing under divisibility. The local exact-divisor density is at most $1/(ab')$ by the Chinese remainder theorem (zero if the two moduli have a common prime). The sieve product is $\ll W(u)/(\log(2K))^2$, as there are two roots except at primes dividing $u$. Thus the inner sum before the external $W(u)$ is
+\[
+ \ll W(u) \sum_{a\le K}\frac{W(a)\tau(a)^2}{a d_D(a)},
+\]
+using $\sum_{b'\le K}\tau(b')/b'\ll\log^2(2K)$. With the quotient replaced by one this proves the remaining case of \eqref{fallback}.
+
+To estimate the last sum set $z_j=D^{2^{-j}}$ and let $a_z$ be the full part supported on primes $\le z$. Take the first $j\ge0$ with $a_{z_j}\le D$. Then $d_D(a)\ge\tau(a_{z_j})$. For $j=0$ bound by an Euler product with $\tau(p^v)$ up to $D$ and $\tau(p^v)^2$ above, giving $\ll (\log(2K))^4/(\log D)^2$ by Mertens. For $j\ge1$ insert the majorant
+\[
+ (a_{z_{j-1}}/D)^{1/(4\log z_{j-1})}
+\]
+since $a_{z_{j-1}}>D$ and $z_{j-1}\ge2$. This costs only a bounded factor in the Euler product, since $\sum_{p\le z}(p^{1/(4\log z)}-1)/p\ll1$ and higher powers converge uniformly. The outside factor is $\exp(-2^{j-1}/4)$ and the change of threshold costs $O(4^j)$. Summing and averaging $W(u)^2$ proves \eqref{weighted}.
+
+\section{A quantitative spectral estimate}\label{spectral}
+We record details because a loss $X^\eps$ with unspecified dependence on $\eps$ would be inconvenient here. The argument is the Deshouillers--Iwaniec level switch \cite{DI}, in the setting of Drappeau \cite[Section 4, especially Lemmas 4.9--4.11]{D}. See also Pascadi \cite[Section 3]{P}. Use the spectral normalization of unscaled hyperbolic area (cf. \cite{I}), without dividing by volume. Write $\Gamma_0(q)$ for the usual subgroup of the modular group with lower left entry divisible by $q$. For $r\mid q$ use an even character modulo $r$ on the lower right entry. Normalize Maass coefficients $a_j(n)$ at infinity by the expansion
+\[
+ \sqrt y\sum_{n\ne0} a_j(n) K_{it_j}(2\pi |n|y)\exp(2\pi i n x)
+\]
+for the nonconstant terms, with spectral parameter $1/4+t_j^2$ for the Laplace eigenvalue. Include the analogous continuous coefficients with Plancherel measure in spectral sums. Exceptional forms have $t_j=i\theta_j$, $0<\theta_j\le7/64$ by Kim--Sarnak. All parameters and their reciprocals below, apart from individual spectral indices, lie within fixed polynomial ranges in $X$.
+
+\begin{lemma}\label{large}
+For $1\le N\le Q$, $r\ge1$, and smooth $a$ supported in $[1/2,2]$, with derivatives through order 20 bounded by one, we have
+\begin{equation}\label{exc}
+ \sum_{q\sim Q,\ r\mid q}\sum_{j\ {\rm exceptional}}
+ (Q^2/N)^{2\theta_j}
+ \left|\sum_{n\ge1} a(n/N)a_j(n)\right|^2
+ \ll (rT)^A QN .
+\end{equation}
+For each $q$, any coefficients $b_n$ supported on $|n|\asymp N$ and $J\ge1$,
+\begin{equation}\label{reg}
+ \sum_{|t_j|\le J} \frac1{\cosh(\pi t_j)}
+ \left|\sum b_n a_j(n)\right|^2
+ \ll (1+N/q)^2(1+J)^A \sum |b_n|^2 .
+\end{equation}
+Both statements hold with either sign of the Fourier index.
+\end{lemma}
+
+\begin{proof}
+We justify the polynomial version of the regular bound. A strip $0\le x<1$, $y\asymp 1/N$ covers the quotient with multiplicity $O((1+N/q)^2)$: for $z$ and $\gamma z$ both in that strip the lower row satisfies $q\mid c$, $|c|\ll N$, $|cx+d|\ll1$, and the top row is determined up to translation. The same estimate holds on a strip $y\asymp V/N$ with $V\ge1$, and if $0<V<1$ with an extra factor $O(V^{-2})$.
+
+Periodize the function $\sqrt y\sum b_n h(|n|y)\exp(2\pi i n x)$ with the character, for $h$ supported in a fixed compact subinterval of $(0,\infty)$. By the overlap bound its squared norm is at most
+$O((1+N/q)^2\|h\|_{L^2(dv/v)}^2\sum |b_n|^2)$.
+Unfolding and Parseval therefore give the same bound for the spectral square with weight
+$|\int h(v)K_{it_j}(2\pi v)\,dv/v|^2$.
+For bounded parameters a finite family of such tests suffices, by nonvanishing as a function of $v$ and compactness. For $|t|$ large use, uniformly on $1\le v\le2$,
+\[
+ K_{it}(2\pi v)=\tfrac12\Gamma(it)(\pi v)^{-it}
+ +\tfrac12\Gamma(-it)(\pi v)^{it}
+ +O(|\Gamma(it)|/|t|),
+\]
+by the Bessel series. Take a fixed nonnegative bump times $v^{is}$ on a sufficiently fine fixed mesh $s\in[0,J+1]$, using $K_{it}=K_{-it}$. The nearest mesh point gives an integral of size $\gg |\Gamma(it)|$ by integration by parts in the other term. Stirling's formula gives \eqref{reg}.
+
+The corresponding holomorphic bound with polynomial dependence on weight $l\ge2$ follows in exactly this strip argument as follows. For an orthonormal weight-$l$ cusp basis use the unitary functions $y^{l/2}\sum_{n>0}A_j(n)\exp(2\pi i n z)$. In the periodization take $h(v)=v^{(l-1)/2}\exp(-2\pi v)$ restricted to $4\pi v\in[(l-1)/2,2(l-1)]$. Its squared norm is comparable by Stirling to $\Gamma(l-1)/(4\pi)^{l-1}$. Unfolding gives this norm squared times $\sum b_n\overline{A_j(n)}n^{-(l-1)/2}$, so the desired bound holds with the Petersson weight $\Gamma(l)/(4\pi)^{l-1}$ and a polynomial loss.
+
+We give the level-switch details for \eqref{exc}. Write $E(Q,Y)$ for the supremum of its left side with $Q^2/N$ replaced by $Y$, over the indicated test functions, holding $N,r$ and the character fixed. By the same-sign Kuznetsov formula at infinity \cite[Section 4.1]{D}, for $Y$ above a fixed large constant this exceptional square for any one test is at most a constant times the absolute value of
+\begin{equation}\label{kuz}
+ \sum_{r\mid q} w_0(q/Q)\sum_{q\mid c}\frac1c
+ \sum_{m,n}\overline{a(m/N)}a(n/N)
+ S_\chi(m,n;c)\Phi(Y\sqrt{mn}/c)
+\end{equation}
+plus $O(L^A QN)$, when $Q\ge N$. Here $w_0$ is a smooth nonnegative majorant of $[1,2]$ supported in $[1/2,4]$, $\Phi$ a fixed nonnegative nonzero smooth bump supported inside $[1,2]$, and
+$S_\chi(m,n;c)=\sum_{d\bmod c}^*\overline\chi(d)\exp(2\pi i(md+n\bar d)/c)$ up to the harmless choices of conjugation or interchanging indices. Crucially the sum depends on $c,\chi$ and not otherwise on $q$.
+
+Here are details of the transform estimates used in both directions. For the test $\Phi(Yx/(4\pi))$ the exceptional transform is positive and $\gg Y^{2\theta}$, by the leading terms of $J_{-2\theta}(x)-J_{2\theta}(x)$ divided by $\sin(\pi\theta)$, up to a positive normalization. For $\theta$ near zero subtract the two series termwise using the mean value theorem, which gives the extra $\log Y$ when $\theta\log Y\le1$. The remainder relative to the leading difference is $O(Y^{-2})$. The upper bound for a general smooth test is $O((1+\log Y)Y^{2\theta})$. The real-parameter transform is $O_B((1+\log Y)(1+|t|)^{-B})$ for any fixed $B$, using the same series for bounded $t$ and the Bessel differential equation with integration by parts for large $t$. For holomorphic weights the $J_{l-1}$ series gives rapid decay. Constants here use only finitely many derivatives on fixed compact support. Thus \eqref{reg} and the holomorphic bound give the stated regular error. Conversely \eqref{kuz} on levels $q\sim Q$ with bounded weights has absolute value $\ll L^A(QN+E(Q,Y))$, also for two different normalized tests by Cauchy--Schwarz. The same applies to smooth compactly supported transforms with bounded derivatives and either sign of the index, by reflection. These arguments use only the usual weight-zero, even-character trace formula. The spectral decomposition here has no residual part other than constants, which have no nonzero Fourier coefficients.
+
+Put $B_0=(10rL)^{B}$ with $B$ a sufficiently large fixed constant, and set $Y=Q^2/(NB_0)$. For bounded or smaller $Y$ the regular estimate proves $E(Q,Q^2/N)\ll B_0 QN$. If $Q\le B_0^2 N$ we can use \eqref{kuz} directly at $Y'=Q^2/N$ (or the regular estimate for bounded $Y'$). To see this apply Poisson summation to the smooth $m,n$ sums after expanding $S_\chi$. For each $c\asymp Q^2$ the absolute contribution with $1/c$ is
+\[
+ \ll \frac{N^2}c
+ \sum_{x y\equiv 1\bmod c}
+ (1+|x|N/c)^{-8}(1+|y|N/c)^{-8}.
+\]
+For $|x|,|y|\le Zc/N$, $Z\ge1$, one has $xy=1+jc$ with $|j|\ll1+Z^2 c/N^2$. For $c>1$ no product is zero. The divisor bound gives $\ll T^A Z^3(1+c/N^2)$ pairs, using $\tau(h)\ll |h|^{1/4}$ outside a sufficiently large polynomial range and increasing the exponent of $Z$ to 4 if necessary. Thus the displayed sum with prefactor is $\ll T^A$ since $c\asymp Q^2\gg N^2$. Each $c$ occurs at most $\tau(c)$ times. This proves $E(Q,Q^2/N)\ll T^A B_0^2 QN$ in the base range.
+
+For $Q>B_0^2 N$ use \eqref{kuz} at $Y$ and set $q'=rc/q$. This switches the pairs $r\mid q\mid c$ bijectively onto $r\mid q'\mid c$, with $q'\asymp rQ/B_0$. Reinsert the switched weight
+$w_0(rc/(q'Q))$ by smooth separation. More explicitly set $v=Y\sqrt{mn}/c$, $s=m/N,t=n/N$. Then this weight is $w_0((rQ/(B_0q'))\sqrt{st}/v)$. On the indicated compact ranges expand in a Fourier series in $s,t$, using cutoffs equal to one on the supports. The coefficients and all needed $v$ derivatives decay faster than any power of the two frequencies uniformly in $q'$. To make the transform independent of $q'$ expand also in $rQ/(B_0q')$ with a compact cutoff. The resulting factors in $q'$ have modulus one, and the derivative costs of multiplying $a$ by exponentials grow at most polynomially. The reverse trace bound on the bounded number of dyadic intervals $R\asymp rQ/B_0$ consequently gives
+\[
+ E(Q,Y)\ll L^A\left(QN+\sum_R E(R,Y)\right).
+\]
+Returning to $Q^2/N$ costs at most $B_0^{2\theta_*}$ with $\theta_*=7/64$. On the right $Y/(R^2/N)\ll B_0/r^2$. The coefficient on the smaller normalized bounds $E(R,R^2/N)/(RN)$ is therefore at most $O(L^A r B_0^{4\theta_*-1})$ in total. Choose $B$ so this is below $1/2$. Iterating down to the base range proves \eqref{exc} with an absolute exponent.
+\end{proof}
+
+
+\section{Quadratic points and shrinking intervals}\label{points}
+For integers $k,r\ge1$ and a condition $\mathcal A$ on the residues of $(g,u,h)$ modulo $r$, sum over $g,h>0$, $u\in\Z$ with
+\begin{equation}\label{surface}
+ gh=ku^2+1.
+\end{equation}
+Use a fixed smooth compactly supported nonnegative weight $V(g/G,u/U)$ on the positive quadrant. Write $M_{k,r}$ for this sum restricted by $\mathcal A$. Define the zero frequency $M^0_{k,r}$ by summing first in $u$ for each $g$ and replacing each allowed residue class modulo $rg$ by integration with density $1/(rg)$. These classes are well defined, since shifting $u$ by $rg$ leaves $h$ unchanged modulo $r$.
+
+\begin{proposition}\label{discrepancy}
+For $U\ge K$, $G\ll U\sqrt K$,
+\begin{equation}\label{err}
+ \sum_{k\sim K}|M_{k,r}-M^0_{k,r}|
+ \ll (rT)^A KU(K/U)^{1/2-7/64}.
+\end{equation}
+The condition may depend arbitrarily on $k$.
+\end{proposition}
+\begin{proof}
+Represent \eqref{surface} by the point and matrix
+\[
+ z=\frac ug+\frac{i}{g\sqrt k},\qquad
+ B_z=\begin{pmatrix}kg&-ku\\-ku&h\end{pmatrix},
+ \qquad \det B_z=k .
+\]
+The positive definite matrices of this shape are permuted under change of variables by $\Gamma_0(k)$. Indeed the condition on the first column modulo $k$ is preserved, and the root in $\HH$ transforms by the inverse substitution. The kernel modulo $k$ equals $\langle(1,0)\rangle$ because $h$ is a unit there. Thus any integral determinant-one equivalence between two such matrices lies in $\Gamma_0(k)$. There are $\ll\sqrt k T^A$ orbits: reduce a positive binary form to $[a,2b,d]$ with $2|b|\le a\le d$, giving $|b|\ll\sqrt k$ and $ad=b^2+k$. Count by the divisor bound. For distinct points in the entire set,
+\[
+ 2\cosh\dist(z,z')=gh'+g'h-2kuu'\in\Z_{\ge3}.
+\]
+The formula follows by substitution in the hyperbolic distance formula.
+
+Restrict to the subgroup also congruent to $\pm I$ modulo $r$, with lower left entry divisible by $kr$. This preserves $\mathcal A$ by integral substitution, since the divided entries $g,u$ use the lower left entry divided by $k$. This subgroup has index $\ll r^4$ in $\Gamma_0(k)$, since the entries $a,b,c/k,d$ taken modulo $r$ determine multiplication by integral formulas. Under $z\mapsto z/r$ the subgroup becomes precisely
+\[
+ \Gamma=\{\gamma\in\Gamma_0(kr^2): a\equiv d\equiv\pm1\pmod r\}
+\]
+of width one at infinity. In fact the new entries are $a,b/r,rc,d$. The condition is a union of at most $O(r^4\sqrt K T^A)$ orbits of this subgroup.
+
+On the scaled plane periodize over translations the function
+\[
+ V\left(\frac{1}{rG\sqrt k\, y},
+              \frac{x}{U\sqrt k\, y}\right).
+\]
+Its scales in $x,y$ are $W_0=U/(rG)$, $Y_0=1/(rG\sqrt k)$. Subtract its translation average. Sum the resulting function over $\Gamma_\infty\backslash\Gamma$ to form a Poincar\'e series $P_k$. Its value summed over orbit representatives with reciprocal stabilizer weights equals $M_{k,r}-M^0_{k,r}$. Indeed translations are exactly $u\mapsto u+rg$ and the average uses $dx=du/(rg)$, fixing $g$. The series is smooth with compact support on the quotient and has zero integral.
+
+For clarity, we bound separately the two factors in its spectral pairing. On any band $|t|\le J$ the squared spectral norm of the weighted point evaluations is
+\begin{equation}\label{eval}
+ \ll (rT)^A\sqrt K (1+J)^A .
+\end{equation}
+Indeed small balls about the representatives are mutually disjoint on the quotient and inject modulo stabilizers of bounded order, by the displayed separation. On each ball the interior Sobolev estimate bounds the squared value of a smooth function by a constant times the integral on the ball of $|f|^2+|\Delta f|^2$ (use a slightly smaller concentric ball for the estimate). Lift to the hyperbolic plane to apply this, with stabilizers of order at most three in the projective modular group. Sum and use Cauchy--Schwarz over representatives, followed by the spectral theorem on the band. Duality gives \eqref{eval}, including the continuous spectrum. Orthogonal decomposition into characters of $\Gamma_0(kr^2)/\Gamma$ uses at most $r$ even characters modulo $r$. Normalizing a form on the smaller group divides its coefficients by the square root of the index. Thus bounds for individual characters from Lemma~\ref{large} suffice.
+
+Here are details of the other factor. Put $H=1/W_0$. By unfolding, each coefficient of $P_k$ is a sum of Fourier coefficients at $n\ne0$ with weights of size $W_0/\sqrt{Y_0}$ times
+\begin{equation}\label{bessel}
+ \int_0^\infty \widehat{V_1}(n/H,v)
+ K_{it_j}(2\pi |n|Y_0 v)\,\frac{dv}{v^{3/2}},
+ \qquad V_1(s,v)=V(1/v,s/v).
+\end{equation}
+The hat transforms the first variable. On $|n|\asymp N$ with $N\ge1$, after multiplication by $\sqrt{\cosh(\pi t_j)}$, the last expression and any fixed number of derivatives in $n/N$ are
+\[
+ \ll_B L^{A_B}(1+N/H)^{-B}
+ \begin{cases}
+ (1+|t_j|)^{-B} & t_j\in\mathbb R,\\
+ (1+1/(NY_0))^{\theta_j} & t_j=i\theta_j .
+ \end{cases}
+\]
+For the derivative estimate change variable so that $|n|v/N$ is fixed. Rapid decay in $N/H$ follows from smoothness. For real $t$, shift the integral representation of $K_{it}(x)$ by $i\,\sg(t)(\pi/2-1/(1+|t|))$ to bound $\sqrt{\cosh\pi t}|K_{it}(x)|$ by $O(K_0(c x/(1+|t|)))$ for a positive constant $c$. Integrating by parts in $v$ with the Bessel differential operator gives arbitrary decay in $|t|$, with polynomial costs in $NY_0=(N/H)/(U\sqrt k)$ absorbed by Fourier decay. The exceptional bound follows from the defining integral, with the logarithm absorbed in $L^{A_B}$.
+
+On each dyadic block, after a smooth partition of unity, these tests can be used uniformly even when they depend on the spectral index and the level. Divide by the displayed bounds, expand in a Fourier series on a fixed slightly larger interval in $n/N$, and reinsert a fixed cutoff. The coefficients decay faster than every fixed power, uniformly. Cauchy--Schwarz in the series permits the use of the same tests at all levels, with the fixed derivative losses absorbed by that decay. Supports crossing an endpoint of $[1/2,2]$ can be partitioned into a bounded number of overlapping bands.
+
+Take $Q=Kr^2$. For regular parameters apply \eqref{reg} and sum over $k$. For exceptional ones use \eqref{exc} for $N\le Q$, observing that
+\[
+ \frac{1/(NY_0)}{Q^2/N}\ll \frac{G\sqrt K}{K^2 r^3}\ll U/K .
+\]
+For the tail $N>Q$, note that $H=rG/U\ll r\sqrt K=\sqrt Q$. Thus $N>Q$ implies $N/H\gg\sqrt Q$, and $1/(NY_0)\ll (U/K)Q^2/N\ll (U/K)(1+N/H)^4$. Apply \eqref{reg} with this latter estimate, absorbing the polynomial by decay.
+Consequently the squared norm of the projections of $P_k$, summed over $k\sim K$, is at most
+\[
+ (rT)^A K\frac{W_0^2}{Y_*}\, H\,(U/K)^{14/64},
+ \qquad Y_*=1/(rG\sqrt K).
+\]
+This uses $\sum_{N\ {\rm dyadic}}\sqrt N(1+N/H)^{-2}\ll\sqrt H$ also when $H<1$. On real bands $J\le |t|<2J$, $J\ge1$, the bound has arbitrary additional decay in $J$. Pair with \eqref{eval} by Cauchy--Schwarz, including over $k$, and sum the bands. Since $W_0^2 H/Y_*=U\sqrt K$, this gives \eqref{err}.
+\end{proof}
+
+\section{The zero frequency and the sieve}\label{zero}
+Let $g$ be either $f$ or $e$, and $h$ the other divisor in \eqref{one}. Take the residue condition $r\mid kuc-f$ for squarefree $r$ coprime to $2kc$. We will use this with $G\gg\sqrt K$. Put $I(t)=\int V(t,s)\,ds$. Then
+\begin{equation}\label{mean0}
+ M^0_{k,r}=\frac U r\sum_{g\ge1}\frac{I(g/G)}g\rho_k(g)
+ \prod_{l\mid r} A_l(g),
+\end{equation}
+where $l$ on products of this form runs over primes. If $g=f$ then $A_l(g)=1_{l\nmid g}$. If $g=e$ then
+\[
+ A_l(g)=
+ \begin{cases}
+  1 & l\mid g,\\
+  \#\{t\bmod l: kt(cg-t)=1\} & l\nmid g .
+ \end{cases}
+\]
+For $l\nmid g$ these counts follow by the Chinese remainder theorem. If $l\mid g$, any root modulo $g$ has $u$ a unit at $l$. Thus $g=f$ is impossible for $l\mid p$. For $g=e$ the condition on $h=f$ selects one of the $l$ lifts of the root since increasing $u$ by $g$ changes $h$ by $2ku+kg$ modulo $l$. These observations prove \eqref{mean0}.
+
+Define the Euler factors $B_l=\sum_{a\ge0}\rho_k(l^a)/l^a$ and
+\[
+ M_k= L(1,\chi_k)\prod_l B_l(1-1/l)(1-\chi_k(l)/l).
+\]
+Except at $2k$ the correction factor is $1-l^{-2}$, at odd $l\mid k$ it is $1-1/l$, and at two it is bounded. In particular $0\le M_k\ll L(1,\chi_k)$.
+\begin{lemma}\label{mainzero}
+For $G\ge\sqrt K$ we have
+\[
+ M^0_{k,r}=
+ U M_k\int_0^\infty I(t)\frac{dt}t
+ \prod_{l\mid r}\frac{l-1}{l(l-1+\rho_k(l))}
+ +O\left((rT)^A U K^{1/4}G^{-1/2}\right).
+\]
+\end{lemma}
+\begin{proof}
+We give the uniformity details for the mean of $\rho_k$. On integers prime to $r$ its coefficients are those of the Dirichlet convolution of $1$, $\chi_k$, and a correction $b$, each restricted to integers prime to $r$. The correction has local series $(1-x)(1-\chi_k(l)x)\sum_{a\ge0}\rho_k(l^a)x^a$. Thus
+$\sum_{n\le X^{10}} |b(n)|/\sqrt n\ll T^A$, by the square support away from $2k$, bounded coefficients at two and an extra factor at most $\tau(k)$ at odd primes dividing $k$. Its absolute tail with weight $1/n$ above any $Y\le X^5$ is $\ll T^A/\sqrt Y$, by using exponent $1/2+1/L$.
+
+For any unit class $a\bmod r$ we claim
+\begin{equation}\label{progress}
+ \sum_{n\le Y,\ n\equiv a\bmod r}\rho_k(n)
+ =\frac{Y M_k}{\varphi(r)\prod_{l\mid r}B_l}
+ +O((rT)^A K^{1/4}\sqrt Y).
+\end{equation}
+First sum $1*\chi_k$ in this class. For the character variable $j\le J=K^{1/4}\sqrt Y$ count the other variable with error one, yielding the main term
+$Y L(1,\chi_k)\prod_{l\mid r}(1-\chi_k(l)/l)/r$
+with error $O(J+T^A Y\sqrt K/J)$ by P\'olya--Vinogradov and inclusion-exclusion. For $j>J$ sum instead in $j$ in the required class modulo $r$, for each other variable below $Y/J$. The same bound applies since $r$ is a unit modulo $4k$, so the character on the progression is a constant times a shifted character. This also works when $J>Y$. Convolve with $b$ and use the preceding bounds to obtain \eqref{progress}, whose main factor follows by deleting Euler factors at $r$.
+
+Separate the part $s$ of $g$ supported on primes dividing $r$. Apply \eqref{progress} to $g/s$ and sum over unit classes, using partial summation in \eqref{mean0}. The error stays within the stated bound since $\sum_{s\mid r^\infty}\rho_k(s)/\sqrt s\ll r^A$ and $|A_l|\le2$. The same estimate handles the main-term tail from $s$ exceeding the support. When $l\nmid s$ the average of $A_l$ over the unit classes is one in the first case. In the second it is $1-\rho_k(l)/(l-1)$, since each nonzero $t$ determines $g$ modulo $l$, and the $\rho_k(l)$ roots give $g=0$. For $l\mid s$ the contributions are respectively zero and one. Since $B_l=1+\rho_k(l)/(l-1)$ at $l\mid r$, both cases give the local multiplier $1/(l B_l)$ after including the factor $1/r$, namely
+\[
+ \frac{1}{l B_l}=\frac{l-1}{l(l-1+\rho_k(l))}.
+\]
+This proves the formula.
+\end{proof}
+
+We use the ordinary dimension-one upper-bound sieve \cite{IK}. If the count divisible by $r$ is $M\prod_{l\mid r}\delta_l+E_r$ for all squarefree $r\le D$ coprime to $a$, and $0\le\delta_l<1$, $\delta_l=1/l+O(1/l^2)$ uniformly with $\delta_l\le1/l$, the count giving primes above $D$ is
+\begin{equation}\label{sieve}
+ \ll MW(a)/\log D+\sum_{r\le D}|E_r|
+\end{equation}
+for $D\ge2$, summing over the indicated moduli. This follows from the upper linear sieve at sifting limit $D^{1/3}$, with bounded coefficients and Mertens' theorem.
+
+For $U\ge K$, $\sqrt K\le G\ll U\sqrt K$, fix $c\sim C$. Apply \eqref{sieve} separately for each $k$ with $a=2kc$, using a smooth $V$ majorizing the dyadic box. Lemma~\ref{mainzero}, Proposition~\ref{discrepancy}, the divisor bound and \eqref{av} give for either choice of $g$ the bound
+\begin{equation}\label{longu}
+ \ll \frac{K U L^b W(c)}{\log D}
+ +(DT)^A KU\left((K/U)^{1/2-7/64}
+                 +(\sqrt K/G)^{1/2}\right)
+\end{equation}
+for the weighted prime count in this box ($D<X^{1/2}$). Only $k$ with $(r,2kc)=1$ enter the errors, permitted by the absolute sum in \eqref{err}.
+
+\section{The complementary ranges}\label{other}
+For $G\le\sqrt K$ and $U\ge K$, fix $c,u,g$ with $(g,u)=1$. The two choices of $f$ give $p=kuc-g$ or $p=(ku(cg-u)-1)/g$. Here $k$ occupies one class modulo $g$. For $b=1$ impose $d\mid k$ and sum over $d\le\sqrt{2K}$ with a factor two. For $b=0$ take only $d=1$. When solutions exist $(g,d)=1$. On the progression modulo $gd$ the slope is $gd u c$ or $du(cg-u)$. We may discard $cg\le u$ in the latter case. If $K/(Gd)\gg D$ for all the $d$ used, Brun--Titchmarsh gives after summation
+\begin{equation}\label{small}
+ \ll K U L^b W(c)/\log D .
+\end{equation}
+Indeed $\sum_{d\le\sqrt{2K}}W(d)/d\ll L$. For the second slope the average $W(u)W(cg-u)$ is bounded by Cauchy--Schwarz when $u$ is summed over a long interval, specifically $U\ge X^{1/10}$. On any such interval of positive integers of polynomial height the mean of $W^2$ is bounded by the divisor expansion, including the error from the endpoints. We need the estimate only when $KU\gg X^{1/2}$, so this condition is automatic for $U\ge K$.
+
+For $K\ge U$ we estimate first with $d\mid k$, $1\le d\le D$, omitting $w(k)$. When $G\le K/D^3$, sum also over $c\sim C$. For $U\ge X^{1/10}$ the proof of \eqref{small} gives $O(CKU L^b/\log D)$ after summing over these $d$ (or $d=1$ alone for $b=0$). In case $U<X^{1/10}$ there is a convenient modification. For $G\ge X^{1/10}$ average $W(cg-u)$ on $g$ instead. Expanding $W$, a divisor $j$ contributes at most $O(G(c,j)/j+1)$, yielding a mean $\ll W(c)$ since $\sum h_1(j)(c,j)/j\ll W(c)$ by Euler products. If both $U,G<X^{1/10}$, the condition $g\le\sqrt{ku^2+1}$ alone gives no such long interval. In this case sum also over $c\sim C$. The mean of $W(cg-u)$ over $u,g,c$ with $cg>u$ is bounded, as is its second moment. Indeed use the longest of the three variables, of length $M$, with $cg-u\ll M^2$. If this is $u$ use the divisor expansion directly. If it is $g$ or $c$ the same expansion for $W^2$ gives $\ll W(c)^A$ or $\ll W(g)^A$ for the inner average as above. Average this over the remaining variables. Thus after summing over $c$ the bound is $\ll C K U L^b/\log D$ in every case.
+
+Suppose now $K\ge U$, $G>K/D^3$. Only use the smaller $g$ of $e,f$, so $h\asymp H'=KU^2/G$ and $G\ll U\sqrt K$. Fix $c,u,d$ and set $M=u^2d$. In the rectangle in $g,h$ the condition $d\mid k$ is precisely $gh\equiv1\bmod M$, with $k=(gh-1)/u^2$. Enlarge to a full rectangle with lengths $O(G),O(H')$ and the corresponding dyadic lower bounds. For squarefree $r$ prime to $2ucd$, the sieve condition is
+\[
+ c(ef-1)\equiv u f\pmod r.
+\]
+There are $\varphi(r)$ pairs $(e,f)\bmod r$ since $f$ must be invertible and then determines $e$. The count is therefore
+\begin{equation}\label{weil}
+ \operatorname{area}\,\frac{\varphi(M)}{M^2}\frac{\varphi(r)}{r^2}
+ +O\left((rT)^A\left(\sqrt M+\frac{G+H'}M\right)\right).
+\end{equation}
+To see this, fix the two classes modulo $r$, write the variables as affine functions of step $r$, and complete both intervals modulo $M$. The zero term is the expected product of lengths times $\varphi(M)/M^2$, with the endpoint errors included above. At two nonzero frequencies the complete sum is a Kloosterman sum, up to a unit scalar and unit rescaling of the frequencies. The Weil bound is $\tau(M)\sqrt M\,(a,b,M)^{1/2}$ at frequencies $a,b$. The normalized interval coefficients are $O(1/|a|)$ and $O(1/|b|)$ using least absolute representatives. Summing by common divisors costs $T^A$. With just one nonzero frequency use the Ramanujan bound $(a,M)$ instead. This proves \eqref{weil}, also directly for $M=1$.
+
+Sieve by \eqref{sieve} with $a=2ucd$ and sum on $d\le D$ (or only $d=1$), $u,c$. The main term is $\ll CK U L^b/\log D$ since the area is $O(KU^2)$ and $W(ucd)\le W(u)W(c)W(d)$. The error is
+\[
+ \ll (DT)^A CU (U+1),
+\]
+since $G+H'\ll D^3 U^2$. Altogether for $K\ge U$ the contribution with weight $d_D(k)^b$ and one dyadic $G$ is
+\begin{equation}\label{longk}
+ \ll CKU\left(\frac{L^b}{\log D}+(DT)^A U/K\right).
+\end{equation}
+
+\section{Summation}\label{sum}
+We prove the required $O(XL^{2+b})$ for Type I. In boxes $KUC\asymp X$ set
+\[
+ j=\log(2C),\qquad d_0=|\log(U/K)|,\qquad E=\log T=L/\log L.
+\]
+Throughout we have the bound
+\begin{equation}\label{bt}
+ \ll X L^{1+b}/j
+\end{equation}
+from varying $c$ by Brun--Titchmarsh and applying \eqref{fallback}. This already suffices for $C\ge X^{1/3}$ by the $O(L^2)$ box count. For each $C$ there are $O(BE)$ boxes with $d_0\le BE$, for any fixed large $B$, and $\sum_C1/j\ll\log L$ over dyadic $C$. Thus \eqref{bt} also suffices there. We may further discard $K\le T^B$ by the same argument.
+
+First consider $K>U$. Choose $\log D=\eta d_0$ where $\eta>0$ is sufficiently small and then $B$ sufficiently large to absorb the error of \eqref{longk} into its main bound. Summing over the $O(L)$ possible $G$ gives $O(XL^{1+b}/d_0)$ for the weight $d_D(k)^b$. For weight $w(k)^2/d_D(k)^b$ varying $c$ and using \eqref{weighted} or \eqref{fallback} gives
+$O(XL^{1+b}(L/d_0)^2/j)$. By Cauchy--Schwarz for the count with weight $w(k)$ and \eqref{bt}, the bound after removing $XL^{1+b}$ is
+\[
+ \ll\min\{j^{-1},L j^{-1/2}d_0^{-3/2}\}
+ \le L^{1/2}j^{-3/4}d_0^{-3/4}.
+\]
+Each pair of unit intervals for $j,d_0$ occurs $O(1)$ times, and the sum of this last expression is $O(L)$.
+
+Now take $U>K$. Put $s=|\log(G/\sqrt K)|$. If $s\ge d_0/4$, take $\log D=\eta d_0$ as before. Use \eqref{longu} above $\sqrt K$ and \eqref{small} below it, the latter since $K/(G\sqrt{2K})\gg \exp(s)$. Summing over $C$-range integers and the $O(L)$ choices of $G$ gives $O(X L^{1+b}/d_0)$. Combining this with \eqref{bt} and using $\min(1/j,1/d_0)\le1/\sqrt{jd_0}$ suffices.
+
+In the narrower range $s<d_0/4$ we have $G\le\sqrt K(U/K)^{1/4}\le\sqrt U$. We claim that the individual dyadic $G$ bound is
+\begin{equation}\label{strip}
+ \ll X L^b /j .
+\end{equation}
+For $g\sim G$ the allowed $u$ in each root class modulo $g$ have total $W(u)$ weight $O(U/g)$ by the divisor expansion: any divisor of $u$ is coprime to $g$, so the endpoint errors are $O(\log(2U))$. It therefore suffices by Brun--Titchmarsh in $c$ to show
+\[
+ \sum_{k\sim K}w(k)W(k)\sum_{g\sim G}\rho_k(g)/g\ll K L^b.
+\]
+Majorize $\rho_k$ by $4(1*\chi_k)$ and write $g=an$. The proof of \eqref{av} applies to the sum over $n\sim G/a$. The $n>K^{2/3}$ errors per $a$ are $O(K^{-1/6}\log(2K))$ after normalizing by $KL^b$, and the nonsquare errors below this cut are $O(K^{-1/6}\log^3(2K))$. This absorbs the harmonic sum over $a$ since $K>T^B$. For squares reverse the summation, using $\sum_{a\sim G/n}1/a\ll1$ and $\sum_{n\ {\rm square}}1/n<\infty$. This proves \eqref{strip}.
+
+For $s\le B'E$ with $B'$ a sufficiently large constant, there are $O(E)$ choices of $G$ per box. Summing \eqref{strip} costs $O(XL^b E L\log L)$, as required. Otherwise use $\log D=\eta s$ in \eqref{longu} or \eqref{small}, giving $O(X L^b/s)$ per dyadic $G$ after summing $c\sim C$. Combine with \eqref{strip} using $1/\sqrt{js}$. For each unit interval in $j$ there are $O(L)$ boxes and for each box $O(1)$ choices of $G$ per unit interval in $s$. This costs $O(XL^{2+b})$, completing the upper bounds. Summing over dyadic prime ranges and using the cited lower bounds proves Theorem~\ref{main}.
+
+
+\section{A divisor sum on unequal rectangles}
+The estimate for quadratic points has an application independent of primes. Grimmelt and Merikoski \cite[Theorem 1.2]{GM} obtained a first-order asymptotic for the sum of $\tau(ku^2+1)$ over $k,u\le X$. We give a second term with a power saving when the lengths differ by a fixed power. This argument leaves the balanced case of that stronger estimate open.
+\begin{corollary}\label{rect}
+Let $Z=\max(K,U)$ and let $\sigma>0$ be fixed. Suppose
+$Z^\sigma\le\min(K,U)\le Z^{1-\sigma}$. For some $\delta(\sigma)>0$,
+\begin{align*}
+ \sum_{k\sim K,\ u\sim U}\tau(ku^2+1)
+ &=\int_K^{2K}\int_U^{2U}
+ \left(\frac{\log(x y^2)}{\zeta(2)}+2B_1\right)\,dy\,dx
+ +O_\sigma(KU Z^{-\delta(\sigma)}),\\
+ B_1&=\frac{\gamma}{\zeta(2)}-\frac{\zeta'(2)}{\zeta(2)^2},
+\end{align*}
+where $\gamma$ is Euler's constant.
+\end{corollary}
+\begin{proof}
+Use a smooth compactly supported weight $F(k/K,u/U)$ on $[1/2,3]^2$, returning to the indicator at the end. In this section take $X=10 Z^3$, so $T^A=Z^{o(1)}$. Use a smooth function $w_1$ on the positive reals, equal to one below $1/2$, zero above two and satisfying $w_1(t)+w_1(1/t)=1$. Thus for $n=ku^2+1$,
+$\tau(n)=2\sum_{g\mid n}w_1(g/\sqrt n)$, even when $n$ is a square.
+
+After taking out the factor two and smoothly partitioning $g$ into dyadic ranges $G\ll U\sqrt K$, write
+\[
+ V(x,y,t)=F(x/K,y/U)\,w_1\left(\frac{t}{\sqrt{xy^2+1}}\right)\psi(t/G)
+\]
+for each part, with $\psi$ a smooth bump supported in $[1/2,2]$. The scaled derivatives on scale $(K,U,G)$ are bounded. We will replace each sum of $V(k,u,g)$ with $g\mid ku^2+1$ by
+\begin{equation}\label{rectmain}
+ \sum_{g\ge1}\frac{\varphi(g)}{g^2}\iint V(x,y,g)\,dx\,dy
+\end{equation}
+with a power saving relative to $KU$. All constants in these replacements use only finitely many derivative bounds of $F$, with at most polynomial dependence. In Proposition~\ref{discrepancy} this follows by taking fixed polynomial decay sufficient to sum the spectral and Fourier series in its proof. In particular the proposition allows a different smooth test for each $k$, with the same derivative bounds, because of the common Fourier expansion used there.
+
+If $G\le K^{3/4}$, sum first on $k$ in the single allowed class modulo $g$ when $(u,g)=1$. Replacing the sum by the integral divided by $g$ costs $O(UG)$ by partial summation. Then integrate on $u$, accounting for coprimality by M\"obius inversion, at cost $O(K T^A)$ in total. This gives \eqref{rectmain}. For larger $G$ the latter expression in turn equals
+\begin{equation}\label{rectint}
+ \frac1{\zeta(2)}\iiint V(x,y,t)\,dx\,dy\,\frac{dt}t
+ +O\left(KU T^A/G\right),
+\end{equation}
+by $\sum_{n\le t}\varphi(n)/n=t/\zeta(2)+O(\log(2t))$.
+
+If $K>U$ and $G>K^{3/4}$, fix $u$ and write $gh\equiv1\bmod u^2$. Apply \eqref{weil} with $d=r=1$, using partial summation in $g,h$ with test $V((gh-1)/u^2,u,g)$. It has bounded derivatives in the scaled variables of lengths $G$ and $KU^2/G$. The total error is
+\[
+ \ll T^A U(U+K/G),
+\]
+since $G\ll U\sqrt K$. Changing variable $h=(xu^2+1)/g$ in the integral gives
+\[
+ \sum_u \frac{\varphi(u)}u\iint V(x,u,t)\,dx\,\frac{dt}t.
+\]
+Partial summation on $u$ now yields the integral in \eqref{rectint} with error $O(K T^A)$.
+
+Finally let $U>K$, $G>K^{3/4}$. Apply Proposition~\ref{discrepancy} and Lemma~\ref{mainzero} with $r=1$. Subdividing the $k$ range into a bounded number of intervals as necessary, this gives
+\[
+ \sum_k M_k\iint V(k,y,t)\,dy\,\frac{dt}t+
+ O\left(KU T^A\left((K/U)^{1/2-7/64}+K^{-1/8}\right)\right).
+\]
+For any interval $J\subset[K/2,3K]$,
+\[
+ \sum_{k\in J}M_k=|J|/\zeta(2)+O(T^A K^{7/8}).
+\]
+Indeed, take $Y=K^{3/4}$ in \eqref{progress} with $r=1$ and sum over $k\in J$. Conversely for $g\le Y$,
+$\sum_{k\in J}\rho_k(g)=|J|\varphi(g)/g+O(\varphi(g))$ by choosing each unit root first. Comparing gives the claim. Partial summation on $k$ gives the required integral.
+
+Summing \eqref{rectmain} over the partition uses
+\[
+ \sum_{g\le t}\frac{\varphi(g)}{g^2}
+ =\frac{\log t}{\zeta(2)}+B_1+O(\log(2t)/t)
+\]
+by expanding $\varphi(g)/g$ as a divisor sum. The smooth cutoff at $t=\sqrt{xy^2+1}$ gives the same main terms because
+$\int_0^\infty(w_1(v)-1_{v\le1})\,dv/v=0$. Restore the factor two and replace $\log(xy^2+1)$ by $\log(xy^2)$ at negligible cost. Every relative error saves at least $Z^{-\sigma/8+o(1)}$ for fixed smooth weights. Finally smooth the two interval indicators at relative width $Z^{-\eta}$ with derivatives of order $j$ bounded by $O_j(Z^{j\eta})$. Taking $\eta>0$ sufficiently small in terms of $\sigma$ preserves a power saving. The boundary cost is $O(KU Z^{-\eta+o(1)})$ by the divisor bound for $\eta<\sigma$. This proves the corollary.
+\end{proof}
+
+\paragraph{Scope and checks.}
+This is a proposed proof awaiting independent review. In particular the effective spectral estimates in Sections~\ref{spectral}--\ref{points} are analytic arguments. The finite verifier checks arithmetic identities, the sieve densities, orbit calculations and small counts. The accompanying Lean file concerns the integral quadratic point identities only. No density conclusion here forces a representation at a particular numerator for every prime.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-sharp-means}{\texttt{problems/erdos-straus-sharp-means}}.
+
+\begin{thebibliography}{99}
+\bibitem{LP} F.~Luca and F.~Pappalardi.
+\href{https://arxiv.org/abs/1905.06151}{On ternary Egyptian fractions with prime denominator}. 2019.
+\bibitem{MP} A.~Mond and J.~Portier.
+\href{https://doi.org/10.1007/s40993-022-00339-4}{Ternary Egyptian fractions with prime denominator}. \emph{Res. Number Theory} 8 (2022), 41.
+\bibitem{ET} C.~Elsholtz and T.~Tao.
+\href{https://terrytao.wordpress.com/wp-content/uploads/2011/07/egyptian-count13.pdf}{Counting the number of solutions to the Erd\H os--Straus equation on unit fractions}. \emph{J. Aust. Math. Soc.} 94 (2013), 50--105. Theorem 7.1 in the linked text.
+\bibitem{PW} C.~Pomerance and A.~Weingartner.
+\href{https://math.dartmouth.edu/~carlp/ESS-ExceptionsV8.pdf}{Exceptions to the Erd\H os--Straus--Schinzel conjecture}. Section 2.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski. \emph{Analytic Number Theory}. AMS, 2004.
+\bibitem{O} Z.~J.~Lewis. \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-all-numerators}{Three unit fractions across all numerators}. Project paper, 17 December 2026.
+\bibitem{H} K.~Henriot. \href{https://arxiv.org/abs/1102.1643}{Nair--Tenenbaum bounds uniform with respect to the discriminant}. \emph{Math. Proc. Cambridge Philos. Soc.} 152 (2012), 405--424. See also the \href{https://doi.org/10.1017/S0305004114000280}{erratum}, 157 (2014), 375--377. The upper bound of Theorem 5 remains valid.
+\bibitem{D} S.~Drappeau. \href{https://arxiv.org/abs/1504.05549}{Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method}. \emph{Proc. Lond. Math. Soc.} 114 (2017), 684--732.
+\bibitem{P} A.~Pascadi. \href{https://arxiv.org/abs/2404.04239}{Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2+1$}. \emph{Forum Math. Pi} 14 (2026), e8.
+\bibitem{DI} J.-M.~Deshouillers and H.~Iwaniec. Kloosterman sums and Fourier coefficients of cusp forms. \emph{Invent. Math.} 70 (1982), 219--288.
+\bibitem{I} H.~Iwaniec. \emph{Spectral Methods of Automorphic Forms}. Second edition, AMS, 2002.
+\bibitem{GM} L.~Grimmelt and J.~Merikoski. \href{https://arxiv.org/abs/2508.17979}{The divisor function along arithmetic progressions and binary cubic polynomials}. Preprint, 2025.
+\end{thebibliography}
+\end{document}

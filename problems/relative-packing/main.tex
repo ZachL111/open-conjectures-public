@@ -1,0 +1,233 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A sharp threshold for graph expansion under relative fractional packing},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Graph expansion and relative packing}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A sharp threshold for graph expansion\\[.14em] under relative fractional packing\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $H$ be a finite graph with independence number $a\ge2$.
+Among graphs $G$ that cannot be obtained from $H$ by vertex
+deletion, clique substitution and edge addition, the infimum of
+the relative fractional packing number $\alpha^*(G\mid H)$ is
+$2/a$. The infimum is never attained, even when approached
+through connected vertex-transitive graphs. It follows that
+$\alpha^*(G\mid H)\le1$ forces such a construction for every $G$
+exactly when $\alpha(H)\le2$. We prove a quantitative version in
+terms of the minimum weight of edges of the complement of $G$
+whose removal permits a homomorphism to the complement of $H$.
+\end{abstract}
+
+\section{Which targets admit a converse?}
+All graphs are finite, simple and nonempty. In the strong product
+$G\boxtimes W$ two distinct vertices are adjacent when in each
+coordinate the entries are equal or adjacent. Write $\alpha$ for
+the independence number. Alipour, Gohari and Taziki~\cite{AGT}
+study the relative fractional independence or packing number
+\[
+ r(G,H)=\alpha^*(G\mid H)
+   =\sup_W\frac{\alpha(G\boxtimes W)}{\alpha(H\boxtimes W)} .
+\]
+Write $G\in\operatorname{Expand}(H)$ if one can start with $H$ and
+obtain $G$ by deleting vertices, adding edges and replacing a
+vertex by a nonempty clique joined to all its former neighbors.
+Equivalently, there is a graph homomorphism $\bar G\to\bar H$.
+Indeed, tracking each final vertex to its ancestor preserves
+nonadjacency of distinct vertices. Conversely, replace each
+vertex in the image by the clique of its preimages, delete the
+unused vertices and add all missing edges of $G$.
+Such a map takes every independent set in $G\boxtimes W$
+injectively to one in $H\boxtimes W$ by leaving $W$ unchanged.
+
+Taziki~\cite[Conjecture 1]{T} asked whether $r(G,H)\le1$
+suffices for expansion. The general converse was already refuted
+in~\cite[Section 4.2.2]{AGT}. That paper also proves positive
+results for particular classes of $G$. Here we fix $H$ instead.
+We use the weighted complement construction of~\cite{AGT}
+with weights chosen from an edge distribution. The key point is
+that every saturated edge can be preserved by a single rounding.
+\begin{theorem}\label{main}
+Fix $H$ and put $a=\alpha(H)$.
+If $a\ge2$, then
+\[
+ \inf_{G\notin\operatorname{Expand}(H)} r(G,H)=2/a
+\]
+with strict inequality $r(G,H)>2/a$ for every graph in the
+infimum. The value is unchanged if $G$ and $\bar G$ are both
+required to be connected and vertex-transitive.
+Consequently
+\[
+ \big[\forall G,\ \ r(G,H)\le 1\Longrightarrow
+        G\in\operatorname{Expand}(H)\big]\quad\Longleftrightarrow\quad a\le2.
+\]
+\end{theorem}
+
+\section{An edge-weighted estimate}
+Suppose $a\ge2$ and $F=\bar G$ has an edge. Give its edges
+nonnegative real weights $w_e$ summing to one. Define
+\[
+ \delta_w=\min_{f:V(F)\to V(\bar H)}
+  \sum_{xy\in E(F)} w_{xy}\,\mathbf 1_{\{f(x)f(y)\notin E(\bar H)\}}.
+\]
+An edge whose images coincide is counted as a failure.
+\begin{theorem}\label{bound}
+For every such weighting, $r(G,H)\ge 2/(a-\delta_w)$.
+\end{theorem}
+\begin{proof}
+First take rational weights. Let $D$ clear their denominators.
+Form a graph $W$ from $F$ by replacing $x$ with an independent
+set of size $d_x=D\sum_{e\ni x}w_e$, possibly zero. Join two
+blocks completely exactly for edges of $F$. Pairing each point
+of the block at $x$ with $x$ itself gives $2D$ independent
+vertices in $G\boxtimes W$.
+
+Take a maximum independent set in $H\boxtimes W$. Each copy of
+$x$ in $W$ has a fiber in $H$. Choose a largest such fiber $S_x$
+at each $x$, with $S_x=\varnothing$ for an empty block.
+For $xy\in E(F)$ the sets $S_x,S_y$ are disjoint and their
+union is independent in $H$. Hence
+\begin{align*}
+ \alpha(H\boxtimes W)&\le \sum_x d_x |S_x|\\
+ &=D\sum_{xy\in E(F)}w_{xy}(|S_x|+|S_y|).
+\end{align*}
+Call an edge saturated if the parenthesized sum equals $a$.
+Fix two distinct nonadjacent vertices $p,q$ of $H$ and put
+\[
+ f(x)=\begin{cases}
+ p & |S_x|=0,\\
+ q & |S_x|=a,\\
+ \text{any element of }S_x & 0<|S_x|<a.
+ \end{cases}
+\]
+At a saturated edge, either the sizes are $0,a$ in some order,
+or both choices come from disjoint fibers with independent
+union. Thus $f$ preserves every saturated edge. The others
+have total weight at least $\delta_w$ and cost at least one
+unit each in the parenthesized sum. This gives
+$\alpha(H\boxtimes W)\le D(a-\delta_w)$.
+For general weights use continuity of the minimum of finitely
+many linear functions and rational approximation.
+\end{proof}
+
+For example, if $G$ is not an expansion and $m=|E(\bar G)|$,
+uniform weights give $r(G,H)\ge 2/(a-1/m)$. One may use
+only the edges of a smaller obstruction. More generally, if
+$r(G,H)\le(2+\eta)/a$ then for every weighting there is a map
+whose failed edges have weight at most $a\eta/(2+\eta)$.
+
+\section{Sharpness}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{bound} gives the strict lower bound, since a
+complete $G$ is always an expansion. Choose a fixed positive
+integer $s$ with $s+2>\chi(\bar H)$. Take $F$ to be the
+Kneser graph on the $k$-subsets of $[2k+s]$, joining disjoint
+sets, and $G=\bar F$, for $k\ge2$. By Lov\'asz's theorem~\cite{L},
+$\chi(F)=s+2$. Hence $F$ cannot map to $\bar H$.
+The symmetric group acts transitively on the vertices of both
+graphs. Two sets differing in one element are adjacent in $G$
+and have a common neighbor in $F$ because the complement of
+their union has at least $k$ elements. Such single replacements
+connect all sets.
+
+For each element of $[2k+s]$, the sets containing it form a
+clique of $G$. An independent set in $G\boxtimes W$ projects
+injectively to an independent set in $W$ on each such clique.
+Counting each selected vertex $k$ times yields
+\[
+ k\alpha(G\boxtimes W)\le(2k+s)\alpha(W),\qquad
+ \alpha(H\boxtimes W)\ge a\alpha(W).
+\]
+It follows that $r(G,H)\le (2+s/k)/a$, proving sharpness.
+This is strictly below one for $a\ge3$ and $k$ sufficiently
+large. When $a=2$ the strict lower bound excludes every failure
+of the converse. When $a=1$ testing $W=K_1$ forces $G$ to be
+complete, which finishes the proof.
+\end{proof}
+
+\paragraph{A small formal example.}
+Let $G$ be two disjoint pentagons and $H$ five isolated vertices.
+Each vertex of $G$ belongs to two of its ten edges. Projection
+on each edge as above gives $\alpha(G\boxtimes W)\le5\alpha(W)
+=\alpha(H\boxtimes W)$. Expansion would require a partition
+into at most five cliques. Each pentagon needs at least three,
+and no clique meets both. This example illustrates the already
+known failure of the unrestricted converse. The accompanying
+Lean file proves the universal product comparison, the
+nonexistence of the complement map and, separately, the general
+rounding step in Theorem~\ref{bound}. The weighted counting and
+limiting arguments are written proofs.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/relative-packing}{\texttt{problems/relative-packing}}.
+
+\begin{thebibliography}{9}
+\bibitem{AGT}
+S.~Alipour, A.~Gohari and M.~Taziki,
+\href{https://arxiv.org/abs/2307.06155}{On the ratio of Shannon numbers of graphs},
+Discrete Math. \textbf{349} (2026), 115335.
+\bibitem{L}
+L.~Lov\'asz, \href{https://doi.org/10.1016/0097-3165(78)90014-1}{Kneser's conjecture, chromatic number, and homotopy},
+J. Combin. Theory Ser. A \textbf{25} (1978), 319--324.
+\bibitem{T}
+M.~Taziki,
+\href{https://arxiv.org/abs/2311.16390}{Relative fractional packing number and its properties},
+arXiv:2311.16390 (2023).
+\end{thebibliography}
+\end{document}

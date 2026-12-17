@@ -1,0 +1,1052 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Alternating sections and reconstruction},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Alternating sections and reconstruction}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Alternating sections and reconstruction\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:07 UTC (11:07 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a sufficient size of order $a(\log a)^3/(\log\log a)^2$
+for reconstruction of a multiset of subsets of an $a$-set from
+independently relabelled single deletions. The same threshold
+on the larger part suffices for vertex reconstruction of bipartite
+graphs. A group result is central. When a permutation group of
+degree $N$ maps onto the alternating group of degree
+$d\ge16L^2/\ell$, where $L=\max(7,\lceil\log_2(2N)\rceil)$
+and $\ell=\log_2 L$, one can imitate an odd permutation
+on every $L$-tuple simultaneously, in a sense made precise below. We prove this by solving compatible systems
+of local equations over successive abelian quotients. To apply
+the result to signed arrays we analyze the action inside a system
+of blocks, allowing arbitrary permutations inside each block.
+\end{abstract}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+
+\section{Results}
+
+A deck is a multiset of isomorphism classes. In the vertex deck of
+a finite simple undirected graph one deletes a vertex with its
+incident edges. In the edge deck one deletes an edge and retains
+all vertices. Reconstructibility means uniqueness up to isomorphism
+among all graphs with that deck.
+
+
+For $a\ge2$, put
+\[
+ L=\lceil\log_2(16a^3)\rceil,\quad \ell=\log_2 L,\quad
+ D=16L^2/\ell,\quad B(a)=128aL^3/\ell^2.
+\]
+\begin{theorem}\label{headline}
+If $b>B(a)$, a multiset of $b$ subsets of an $a$-set is determined
+up to permutations of the $a$-set by the multiset of orbits of its
+single-occurrence deletions. Every bipartite graph with parts
+of sizes $a,b$ in this range is vertex reconstructible.
+\end{theorem}
+
+For connected graphs with the part sizes specified even the
+connected cards obtained from the larger part suffice, among
+connected bipartite graphs. The gain over the $O(a^{4/3})$ bound
+of \cite{pairs} concerns the asymptotic order. Its explicit constants
+give better thresholds at moderate sizes. No linear bound is
+claimed. We use the earlier signed array strategy, connected-card argument
+and component reductions, recalling the details. See also
+\cite{RS,AI} for group actions and a different bipartite condition.
+
+A group is a section of another if a subgroup of the latter
+surjects onto the former. Call a graph admissible if its
+automorphism group has no section isomorphic to $\Alt(m_a)$,
+where $m_a=\lceil D\rceil-L-2$. In particular graphs of order below $m_a$
+are admissible.
+\begin{theorem}\label{graph}
+Take a proper subset $A$ of $a\ge2$ vertices of a graph $G$ and
+write $B=V(G)\setminus A$.
+\begin{enumerate}
+\item In the vertex problem assume $|d_G(x)-d_G(y)|\ge2$ for
+$x\in A$, $y\in B$. Count all components of $G[B]$.
+\item In the edge problem assume $G$ has at least four edges and
+$A=\{x:d_G(x)\ge D_0\}$ for an integer $D_0$. Count just the components
+of $G[B]$ containing edges. Assume at most $a^3$ distinct
+neighborhoods in $A$ occur among the isolated vertices of $G[B]$.
+\end{enumerate}
+In each case, if the counted components are admissible and number
+more than $B(a)$, the corresponding deck determines $G$.
+\end{theorem}
+
+\section{Relations on small sets of indices}
+
+The next lemma is related to degree bounds for relations among
+modules over injections of finite sets \cite{CE}. We need to
+allow different lifts of the same injection to act differently on
+the coefficients. We give an elementary proof.
+
+Let $Z$ be finite. Take finite abelian groups $V_J$ for
+$J\subseteq Z$ of size at most $k$, allowing zero groups.
+Write $V=\bigoplus_J V_J$, $V[U]=\bigoplus_{J\subseteq U}V_J$.
+Consider generators $[U,v]$ of a free abelian group,
+where $|U|\le r$, $v\in V[U]$. An arbitrary subcollection
+is allowed, including several copies with different tags.
+A relation is an integral linear combination whose image in $V$
+vanishes when $[U,v]$ is sent to $v$. It is carried by $Y$ if
+$U\subseteq Y$ for every term.
+
+Suppose that on every five-element $Q\subseteq Z$ and for every
+three-cycle in $Q$ there is an automorphism of $V$ covering that
+cycle. It permutes the summands accordingly, fixes every summand
+with $J\cap Q=\varnothing$ pointwise and carries generators
+to generators with the corresponding sets and vectors.
+The tags can be permuted in any compatible fashion.
+\begin{lemma}\label{relations}
+Every relation is generated over the integers by relations
+carried by at most $r+4(k+1)$ indices.
+\end{lemma}
+\begin{proof}
+We induct on $k$ and, within that, on $|Z|$. We can assume
+$|Z|>r+4(k+1)$. Fix $i\in Z$. For $k=0$ every lift acts
+trivially on $V$. Each term involving $i$ can be taken to one
+avoiding $i$ by using a five-set containing $i$ and four points
+outside that term's $U$. The difference is a relation on at most
+$r+4$ indices. The resulting relation is handled on
+$Z\setminus\{i\}$.
+
+For $k>0$ there is nothing to eliminate if $r=0$. Otherwise
+take the terms involving $i$ and project to the summands with
+$i\in J$. Their projections form a relation with parameters
+$k-1,r-1$ on $Z\setminus\{i\}$, dropping $i$ from all the
+indices and retaining the generators' identities as tags.
+The lifts avoiding $i$ still work. By induction this formal
+combination is a sum of projected relations each carried by
+at most $r-1+4k$ indices. Restore the generators in each one.
+Its image in $V$ is supported on summands whose indices avoid
+$i$ and lie among those $r-1+4k$ or fewer points.
+
+Take a five-set of $i$ and four fresh points outside this
+small collection and use a lift moving $i$. It fixes the image
+just described pointwise. Thus replacing the restored combination
+by its transport costs a relation on at most $r+4k+4$ indices.
+Doing this for every projected relation leaves a relation with
+all terms avoiding $i$. The induction on $|Z|$ finishes.
+\end{proof}
+
+\begin{corollary}\label{linear}
+Consider a system of character equations $\chi(x)=c_{U,\chi}$
+on a finite direct product of abelian groups indexed as above,
+with characters valued in $\mathbb Q/\mathbb Z$ and depending
+only on coordinates in $V[U]$. Assume the characters with
+their assigned sets satisfy the lifting hypothesis on the dual
+groups. The constants need have no symmetry. If all equations
+carried by any $r+4(k+1)$ or fewer indices are simultaneously
+solvable, so is the entire system.
+\end{corollary}
+\begin{proof}
+By the lemma every relation between the left sides holds between
+the right sides. The constants therefore give a homomorphism
+on the subgroup generated by the characters. It extends to the
+whole dual group by adjoining elements one at a time, solving
+$m y=c$ in $\mathbb Q/\mathbb Z$ when $m$ is the first positive
+multiple in the current subgroup. Finite abelian duality, or the
+cyclic decomposition, realizes the extension by evaluation.
+\end{proof}
+
+\section{Imitating an odd permutation}
+
+\begin{theorem}\label{giant}
+Let $K$ act faithfully on $\Omega$ of size $N$ and let
+$\phi:K\twoheadrightarrow\Alt(T)$. Take an integer
+$L\ge\max(7,\lceil\log_2(2N)\rceil)$ and $\ell=\log_2 L$.
+If $|T|=d\ge 16L^2/\ell$, then on $\Omega\sqcup T$ with the
+given actions, the $L$-closure of $K$ induces the full
+symmetric group on $T$. Here the $L$-closure consists of the
+permutations preserving each orbit on ordered $L$-tuples,
+allowing repetitions.
+\end{theorem}
+
+\begin{proof}
+We may replace $K$ by an inclusion-minimal subgroup still mapping
+onto $\Alt(T)$, since preserving the finer orbits also
+preserves the original ones. Write $M=\ker\phi$ in this smaller group.
+Every Sylow subgroup $P_0$ of $M$ is normal in $K$. Indeed
+$K=M N_K(P_0)$ by Sylow conjugacy, so minimality applies to
+the normalizer. Thus $M$ is nilpotent of derived length at most
+$L$. To see the bound, restrict a Sylow $p$-subgroup to each of
+its orbits of size $p^j$. A transitive $p$-group there has
+derived length at most $j$, inductively using the blocks of a
+central element of order $p$. This element is fixed-point-free
+and the kernel on its blocks consists of products of powers
+of the cycles, hence is abelian. The action on all the orbits
+is faithful.
+
+\paragraph{Supports and lifts.}
+We use the small-index theorem \cite{DM,Pok} and Babai's
+unaffected stabilizer theorem \cite[Theorem 8.3.5]{Bab}.
+Set $k=\lceil L/\ell\rceil$. Then $k+1\le 2L/\ell$,
+since $\ell\le L/2$ for $L\ge7$. Thus $d/k\ge8L$
+and $\binom dk\ge(d/k)^k>2^L$. For $x\in\Omega$, the
+subgroup $\phi(K_x)$ has index at most $N<\binom dk$.
+As $4k\le d$ it preserves a set $S_x$ of size below $k$
+and contains $\Alt(T\setminus S_x)$ fixing $S_x$ pointwise.
+The complement of its unique orbit larger than $d/2$ is this
+set. In particular $S_{gx}=\phi(g) S_x$. Write
+$\Omega[U]=\{x:S_x\subseteq U\}$.
+If $d-|U|>\max(8,2+\log_2 N)$, we may lift
+$\Alt(T\setminus U)$ fixing $\Omega[U]$ pointwise.
+Indeed each of these points is unaffected in the preimage
+of that alternating group, meaning that its stabilizer still
+surjects. Babai's theorem gives simultaneous fixation.
+
+For any five-set $Q\subseteq T$ the last term of the derived
+series of $\phi^{-1}(\Alt(Q))$ (the stable perfect subgroup)
+surjects onto $\Alt(Q)$. It fixes all $x$ with $S_x\cap Q$
+empty. In fact $\phi^{-1}(\Alt(T\setminus S_x))$ induces
+a solvable group on $\Omega[S_x]$, since the preceding lifting
+observation makes its image equal to that of $M$. The perfect
+subgroup consequently acts trivially there.
+
+\paragraph{Local requirements.}
+Fix a transposition $\sigma$ on $P=\{i,j\}\subset T$ and
+write $Z=T\setminus P$. Partition $\Omega$ into fibers
+$X_J=\{x:S_x\setminus P=J\}$ for $J\subseteq Z$,
+$|J|\le k$. Put $A_J=M|_{X_J}$ and
+$A=\prod_J A_J$. For $U\subseteq Z$ use the notation $A[U]$
+for the corresponding subproduct on $J\subseteq U$, and use a
+subscript $U$ for restriction to those fibers.
+
+For $|U|\le r_0=Lk+4L(k+1)$ define $C_U$ to consist
+of restrictions to $\Omega[P\cup U]$ of the $g\in K$ inducing
+$\sigma$ on $P$ and fixing $U$ on $T$. This is a nonempty
+coset $c M_U$ in the product of symmetric groups on these
+fibers. Indeed we can correct parity outside $P\cup U$, and
+the preimage of $\Alt(T\setminus(P\cup U))$ has the same
+image on these fibers as $M$ by simultaneous fixation.
+Here $M_U$ is normal in the group induced on these fibers
+by elements fixing $U$ and preserving $P$ setwise. We used
+$r_0\le10L^2/\ell$, so $d-2-r_0>\max(8,2+\log_2 N)$.
+Restrictions from larger to smaller sets preserve the requirements.
+
+\paragraph{Successive abelian quotients.}
+Write $A^{(l)}$ for derived subgroups starting at $A^{(0)}=A$.
+Initially we can choose a permutation $x$ acting separately on
+each fiber with
+\[
+ x_U\in C_U A^{(l)}[U]\qquad
+ (|U|\le r_l=r_0-4l(k+1))
+\]
+for $l=0$, simply by choosing on $X_J$ any restriction from $C_J$.
+Suppose the condition holds at $l<L$. Seek a correction on the
+right by $y\in A^{(l)}$. For each $|U|\le r_{l+1}$ the
+condition $x_U y_U\in C_U A^{(l+1)}[U]$ on
+$y\bmod A^{(l+1)}$ specifies a nonempty coset of the image of
+\[
+ M_U\cap A^{(l)}[U]
+ \quad\text{in}\quad A^{(l)}[U]/A^{(l+1)}[U].
+\]
+Indeed one admissible correction can be chosen with
+$x_U y_U\in C_U$ and the other corrections differ on the
+right by the displayed subgroup modulo the next layer.
+
+Describe this coset by all characters trivial on that subgroup,
+equating each to its prescribed value. The left sides admit the
+five-set lifts of Corollary~\ref{linear} on $Z$.
+Conjugation by the perfect-subgroup lifts above permutes the
+fibers, preserves $M$, carries each of the displayed subgroups
+to the corresponding one, and acts trivially on fibers avoiding
+the five-set. The dual action has the same properties. For any
+$W$ of at most $r_l$ indices a correction taking $x_W$ into
+$C_W$ solves all requirements carried by $W$. Thus the corollary
+with this $k$ and $r=r_{l+1}$ gives a global correction. Replacing
+$x$ by $xy$ proves the next step.
+
+Since $A^{(L)}=1$, the permutation obtained agrees throughout
+$\Omega[P\cup U]$ with a single permitted lift for every
+$|U|\le Lk$. Extend it by $\sigma$ on $T$.
+Any $L$ points are covered by such a choice of $U$, counting
+a point of $T$ as having itself for support. This proves the
+claim for all transpositions.
+\end{proof}
+
+In particular if a colored graph on $N$ vertices has an invariant
+$d$-set on which its color-preserving automorphisms induce exactly
+$\Alt(d)$, then $d<16L^2/\log_2 L$ with
+$L=\max(7,\lceil\log_2(2N)\rceil)$. Preserving pair
+orbits preserves the colors and adjacency, and the distinguished
+points transform as on the auxiliary copy of $T$ by the invariant
+matching. This consequence concerns the number of vertices even
+when the action has a large kernel. In particular a graph
+implementing precisely the even permutations on $d$ distinguished
+vertices requires $2^{\Omega(\sqrt{d\log d})}$ vertices, using
+$d<16L^2$ to bound $\log d=O(\log L)$. Such actions appear in
+Ivanov's constructions of graphs with many common cards \cite{Iva}.
+
+\section{Lifting on types}
+Let $J$ be a graph on $A$, possibly with vertex colors. A type
+is a connected graph with each vertex labelled by a subset of $A$,
+taken up to label-preserving isomorphism. Its underlying graph
+forgets the labels. A permutation of $A$ relabels all types.
+Let $R$ be a set of types with colors. We may also equip $J$ with
+a function $\lambda$ on the subsets of $A$, taking nonnegative
+integer values. Its positive support must consist of labels
+occurring in $R$. Automorphisms of $J$ are required to preserve
+$\lambda$ as well. Take $\lambda=0$ when unused. Assume
+\[
+ |A|=a,\qquad |R|\le 4a^3,\qquad
+ \text{all underlying graphs in $R$ are admissible.}
+\]
+\begin{lemma}\label{lift}
+Suppose $I\subseteq R$ is distinguished and among its positions
+are one or more disjoint lists of length $d\ge D$, indexed by the same set
+$T$. Assume every even permutation of $T$ acts simultaneously
+on these lists, fixing the rest of $I$ pointwise, via a
+color-preserving automorphism of $J$ preserving $R$ and its
+colors. Then the same holds for every permutation of $T$.
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{giant} and its proof on $\Omega=A\sqcup R$
+with $K$ the group inducing the prescribed even actions.
+Here $2|\Omega|\le16a^3$. Use the parameters $L,\ell,D$
+of Section 1 and $k=\lceil L/\ell\rceil$ as in the proof
+of Theorem~\ref{giant}.
+The permutation $\tau$ obtained on $A$ preserves the graph
+and colors by pair agreement. Write $A[U],R[U]$ using the
+supports in that proof. On a list these supports are singleton
+indices and on the rest of $I$ they are empty.
+\paragraph{Recognizing a label from its restriction.}
+Let $P\subseteq U\subseteq T$, $|U|\le L+2$, and choose an
+$L$-set $Y$ outside $U$. If two labels on types of $R[U]$ agree on
+$A[U\cup Y]$, they agree on $A$.
+To see this, lift $\Alt(T\setminus U)$ fixing both types by the
+unaffected stabilizer theorem, now on $A\sqcup R$. We can even
+require that every label on the two types be fixed setwise.
+Indeed take the group of triples of such lifts fixing the types
+and corresponding isomorphisms of the two underlying graphs
+which transport the labels. It surjects onto $\Alt(T\setminus U)$.
+The kernel of projection onto the two graph automorphism groups
+still surjects, since otherwise its image is trivial by simplicity
+and $\Alt(T\setminus U)$ is a section of the product. A nonabelian
+simple section of a product is a section of a factor, by considering
+the image of the kernel of projection onto one factor. This would
+contradict admissibility since $d-|U|\ge m_a$. Each point of $A$
+can now be moved into $A[U\cup Y]$ with both labels fixed:
+its support outside $U$ has size at most $L$. This proves the claim.
+
+\paragraph{Transporting types.}
+For $x\in R$ let $U=P\cup S_x$. Take $Y$ as above and choose
+$g$ agreeing with $\tau$ on $A[U\cup Y]$ and inducing the
+prescribed interchange on $U\cup Y$, fixing indices there
+outside $P$. For any $z\in A$ we can also choose $g'$ with these
+properties and agreeing with $\tau$ at $z$, since outside $P$
+we prescribe at most $3L\le Lk$ indices. Indeed $L/\ell>2$.
+Both $gx$ and $g'x$
+are in $R[U]$. For a label $B$ on $x$, the labels $gB$ and $g'B$
+agree on $A[U\cup Y]$ since both permutations agree there
+and preserve this set. Thus $gB=g'B$ by the claim. Testing at
+$\tau z=g'z$ gives $\tau B=gB$ as $z$ was arbitrary.
+Hence $\tau x=gx$, with the right color and the prescribed action
+on $I$. Each positive label for $\lambda$ thus has its image
+under $\tau$ prescribed by some element of $K$, so its value
+is preserved. By bijectivity all values are preserved. This gives
+the transposition and proves the lemma.
+\end{proof}
+
+\section{Large groups on the positions}
+
+Say that a group $H$ on $n$ positions has property $(*)$ if
+whenever it contains all even permutations acting simultaneously
+on disjoint lists of the same length $d\ge D$, fixing the
+other positions, it contains all permutations acting this way.
+We require the same property with exterior colors, meaning that
+for any subset, the group induced on that subset preserving it
+and any prescribed coloring of its complement has $(*)$. This
+stronger condition is inherited by such induced groups by choosing
+disjoint palettes for successive restrictions.
+
+\begin{lemma}\label{groups}
+Let $n\le 2^L$, $L\ge7$, $D=16L^2/\ell$ with $\ell=\log_2 L$. Let $H$ be transitive
+with $(*)$. Either $|H|^{1/n}\le4D$, or there is an
+$H$-invariant partition into parts, each consisting of $d\ge D$
+bundles of common size $p<L/\sqrt\ell$. The system of bundles is also
+$H$-invariant. After identifying each bundle with $[p]$, there
+is a subgroup $F\le\Sym(p)$ such that
+\begin{enumerate}
+\item $H$ contains every permutation of the bundles of one
+part preserving their internal coordinates and fixing all other
+parts pointwise.
+\item Within a part, for any two bundles and $f\in F$,
+the action by $f$ and $f^{-1}$ on these two and the identity
+everywhere else is in $H$.
+\item For each $g\in H$ taking a part to another, the $d$
+bijections within its bundles lie in the normalizer
+$W=N_{\Sym(p)}(F)$ and have the same coset modulo $F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We may take $n\ge L$. Choose a maximal chain of invariant
+partitions from points to the single part. At the first step
+reaching size at least $L$ write $e<L$ for the previous block
+size and $ed$ for the new one. There are $m=n/(ed)$ new
+blocks. Their stabilizers act primitively on the $d$ children
+by maximality and transport. Let $Q$ be the group on all
+children fixing each new block setwise. Then
+\[
+ |H|\le (e!)^{md}|Q|m!,\qquad
+ (m!)^{1/n}\le 2^{L/(ed)}\le2.
+\]
+If $d<D$ use $|Q|\le (d!)^m$ and
+$eD^{1/e}\le D$, immediate for $e=1,2$. For $e\ge3$ use
+$e<L$ and $D\ge8L^{3/2}$, since $\ell\le2\sqrt L$
+by maximizing $(\log_2 x)/\sqrt x$. If the primitive action does not contain
+$\Alt(d)$ then $|Q|\le 4^{dm}$ by the primitive order bound
+of Praeger and Saxl, see \cite{Mar}. These cases give the
+order bound.
+
+Assume $d\ge D$ and the primitive action contains $\Alt(d)$.
+As the kernel on new blocks is normal in $H$, the
+projections of $Q$ are normal in these actions and so
+either all trivial or all containing $\Alt(d)$. The trivial
+case suffices for the order bound. Otherwise
+$Q\cap\Alt(d)^m$ projects onto each alternating group since
+it contains the commutator subgroup. It is a product of
+diagonal copies of $\Alt(d)$ on disjoint classes of new blocks,
+after suitable identifications of their children.
+Indeed for a subdirect product of copies of a nonabelian simple
+group, project away the last coordinate and induct. The kernel
+is normal in the last factor, hence full or trivial. In the
+latter case a surjection from the previous product factors
+through one diagonal group since images of factors commute
+and are normal. The identifications may be made on points
+since $d\ge7$ and every automorphism of $\Alt(d)$ is induced
+by a permutation \cite{DM}.
+
+The classes are intrinsic by testing whether two projections
+are linked by an isomorphism. The identification of children
+within a class is unique since the centralizer of $\Alt(d)$
+on its points is trivial. Hence $H$ permutes the classes
+and preserves the bundles formed by the corresponding
+children. Write $s$ for the common class size. Since
+$|Q|\le 2^m(d!)^{m/s}$, when $p=es\ge L/\sqrt\ell$ we have
+\[
+ |H|^{1/n}\le 2e\,2^{1/(ed)}d^{1/(es)}
+ \le 4e\,2^{\sqrt\ell}\le 4e\sqrt{2L}\le 4D,
+\]
+since $2\sqrt\ell\le1+\ell$. Thus $p<L/\sqrt\ell$. Use the unions of each class as the parts.
+
+\paragraph{Actions inside a part.}
+Fix a part. First we obtain lifts of any even permutation of
+a set of $q=p+5$ of its bundles, fixing every point outside
+those bundles. The preimage in $H$ preserving the two block
+systems and inducing that alternating group on the corresponding
+children, with all other children fixed, surjects by the diagonal
+description. Its subgroup fixing the exterior pointwise still
+surjects. Otherwise simplicity would exhibit $\Alt(q)$ as a
+section of a product of groups of degree $e$, impossible by
+projection to one factor and $q>e$.
+
+Let $K$ be generated by all elements of $H$ supported on at
+most $q$ bundles of this part inducing even permutations of its
+bundles. Thus $K$ induces $\Alt(d)$ and is carried to the
+corresponding group on another part by conjugation.
+Identify bundles with the first one by elements of $K$
+supported on at most $q$ bundles. Identify different parts
+by transport in $H$. In these coordinates every internal
+bijection of $K$ belongs to the group $F$ induced by the
+stabilizer in $K$ of the first bundle. This is also the
+stabilizer image for each other bundle.
+
+For a fixed bundle $b$, its stabilizer in $K$ is generated by
+elements supported on at most $3q$ bundles. Indeed choose
+representatives $t_c$ sending $b$ to $c$, each supported
+on at most $q$ bundles, with $t_b=1$. For any generator $u$
+above use $t_{uc}^{-1}ut_c$, and telescope along a word.
+Let $h$ be one of the resulting stabilizer generators with
+action $f$ at $b$. Pick $q-1$ fresh bundles outside its
+support and different from $b$, possible since $d>4q$.
+Using them together with $b$, take $g\in K$ moving $b$ to
+a fresh bundle $c$ and supported there and on the chosen
+set. Then $h(ghg^{-1})^{-1}$ is supported on $b,c$,
+acting by $f$ and an $F$-conjugate of $f^{-1}$.
+The second bundle can be changed arbitrarily by conjugation
+fixing $b$ pointwise, by the same lifts avoiding $b$.
+Taking products, the assertion for any $f\in F$ thus holds
+with the second entry equal to $f^{-1}$ modulo $[F,F]$.
+
+Commuting two such elements with distinct second bundles
+gives every commutator supported on $b$ alone. Consequently
+$[F,F]$ is available on each bundle separately and the second
+entry above can be made exactly $f^{-1}$. This proves item 2.
+The product of all internal bijections modulo $[F,F]$ is a
+homomorphism on $K$. Elements fixing bundles setwise with
+internal maps in $F$ and trivial such product all belong to $K$, by item 2 and the
+single-bundle commutators. Given a desired even permutation
+of bundles, lift it in the commutator subgroup of $K$, possible
+by perfection of $\Alt(d)$. Its internal maps have trivial
+product in the abelianization, so they can be cancelled.
+We obtain the pure alternating action. Property $(*)$ gives
+item 1 on the $p$ parallel lists.
+
+Finally an element of $H$ carrying one part to another
+conjugates the groups $K$ and hence normalizes $F$ in the
+chosen coordinates. Conjugating a pure even permutation in
+$K$ carrying one bundle to another shows that the two
+corresponding internal bijections differ by an element of $F$.
+This proves item 3.
+\end{proof}
+
+\section{Signed arrays and swaps}
+
+Take real arrays on words of length $n$ in letters $0,\dots,h$,
+using words as an orthonormal basis. For $u<v$, let $E_{uv}$
+replace one $v$ by $u$ and sum over all choices. The following
+support estimate is from \cite{components}. We include the proof.
+
+\begin{lemma}\label{support}
+Suppose $F\ne0$ is supported on words having the same letter
+counts $r_0,\ldots,r_h$ and $E_{uv}F=0$ for all $u<v$. Then
+\[
+ r_0\ge\cdots\ge r_h,\qquad
+ |\supp F|\ge\prod_{v=0}^h(v+1)^{r_v}.
+\]
+\end{lemma}
+\begin{proof}
+For $E=E_{uv}$, $EE^*-E^*E$ counts letters $u$ minus letters $v$,
+since operations on different positions commute. Thus
+$(r_u-r_v)\|F\|^2=\|E^*F\|^2\ge0$.
+For the second assertion induct on length, omitting unused
+final letters. Only zeros is immediate. Let $I$ consist of
+the positions holding $h$ somewhere in the support. Restricted
+to these positions, $E_{uh}$ still kills $F$ for each $u<h$.
+The commutator calculation there shows that, weighted by the
+squared coefficients of $F$, the mean number of letters $u$ in
+$I$ is at least $r_h$. Thus $|I|\ge(h+1)r_h$. Slice at letter
+$h$ in each position of $I$ and erase it. Every such slice
+satisfies the same equations, since no lowering produces $h$.
+Induction gives the desired bound divided by $h+1$ on each slice.
+Each supported word has been counted $r_h$ times, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{array}
+
+Let $L\ge7$, $n\le2^L$ and $D=16L^2/\ell$ with $\ell=\log_2 L$. Suppose $F_0$ as in
+Lemma~\ref{support} is invariant under a group $H$ on the
+positions satisfying $(*)$ with exterior colors, and its support
+consists of at most two $H$-orbits. Then
+\[
+ n\le 350L^2 r_0/\ell.
+\]
+\end{lemma}
+\begin{proof}
+Write $k=r_0$. Take the alphabet to consist of the occurring
+letters. We may assume it has more than $4L^2/\ell+2$ letters,
+since otherwise monotonicity suffices.
+\paragraph{Swaps and small sets of letters.}
+In any positive word $w$, fix a position of letter $v$ and a
+letter $u<v$. Lowering there gives a word whose coefficient in
+$E_{uv}F_0$ is zero, so a negative word must give the same result.
+That word comes from swapping the specified $v$ with some $u$
+of $w$. This argument works with signs reversed as well. Thus
+both signs occur, each forming one orbit. For any choice of at
+most $4L^2/\ell$ letters, a swap on two other letters is available.
+Consequently any $H$-invariant statistic depending only on the
+positions of those letters is constant on the support.
+
+\paragraph{Reduction to transitivity.}
+In each orbit of positions the count of each letter is therefore
+fixed. If $H$ is intransitive, partition the positions into two
+nonempty invariant sets. Fix the letters on one set as in a
+supported word, leaving the other set free. This slice still
+satisfies all the lowering equations: a lowering on fixed positions
+could not give the prescribed counts there. Use as group on the
+free positions the action of the stabilizer of the prescribed
+word on the fixed set. This group inherits $(*)$ with exterior
+colors, as observed above. Each original orbit
+intersects the slice in at most one orbit of this stabilizer,
+since any transport between two words in the slice preserves
+the prescribed exterior word. Applying induction on length
+to the two complementary slices and adding gives the bound,
+as the zero counts add to $k$.
+
+\paragraph{Transitive case.}
+
+When $H$ is transitive and $|H|\le(4D)^n$ we have
+\[
+ 2(4D)^n\ge|\supp F_0|
+ \ge\frac{n!}{k^n}\ge\left(\frac{n}{\ee k}\right)^n.
+\]
+Indeed each factor in the product of Lemma~\ref{support}
+occurs at most $k$ times so the $j$th smallest is at least
+$j/k$. Since $8\ee D<350L^2/\ell$ this suffices.
+
+
+Otherwise use the partition from Lemma~\ref{groups}.
+For each part $C$, let $c_C$ be the vector of its letter
+counts in a fixed positive word $w$. A swap with a negative
+word taking a $v$ in $C$ to a $u$ in another part $C'$ forces
+\begin{equation}\label{cross}
+ c_{C'}=c_C-\mathbf e_v+\mathbf e_u .
+\end{equation}
+Indeed every entry of $\sum_C c_C c_C^{\mathsf T}$ is fixed on
+the support, since it concerns at most two letters. For
+$p=\mathbf e_v-\mathbf e_u$ the change of this sum is
+$zp^{\mathsf T}+pz^{\mathsf T}$ with $z=c_{C'}-c_C+p$.
+Vanishing forces $z=0$, by the diagonal entry at $v$ and
+then the $v$-column.
+
+
+\paragraph{Swaps inside a part.}
+For each occurrence of $v$ in a part $C$, we claim that
+for all but at most $3L$ smaller letters $u$, an opposite-sign
+swap must cross to another part. Use $p,F,W$ of
+Lemma~\ref{groups}. For each histogram $h$ of $p$ letters
+let $t_h$ record the counts in $C$ of bundles having each
+$F$-orbit of ordered words with that histogram. The normalizer
+$W$ acts on this vector by permuting orbits. For any collection
+of histograms involving in total at most $4L^2/\ell$ different
+letters, the simultaneous $W$-orbit of their vectors has the
+following invariance under a swap internal to $C$. It stays
+the same, since its multiset over parts is an $H$-invariant
+statistic by item 3, testable from just those letters, and
+no other part has changed. To test a bundle it suffices to
+see all $p$ specified entries.
+
+Let $b$ be the bundle of the chosen $v$ and $h$ its histogram.
+Choose at most $3p/2$ histograms other than $h$ such that
+the simultaneous stabilizer in $W$ of their vectors fixes
+\emph{all} $t_j$ with $j\ne h$. Indeed add one histogram
+whenever this decreases the stabilizer, and use the subgroup
+chain bound for $\Sym(p)$ of Cameron, Solomon and Turull
+\cite{CST}. Exclude $u$ occurring in $b$, and also those for
+which $h'=h-\mathbf e_v+\mathbf e_u$ is one of the chosen
+histograms. This excludes at most $p+3p/2\le3L$ letters.
+
+Suppose there is an internal opposite-sign swap for a
+nonexcluded $u$, and let $c$ be its bundle, necessarily
+different from $b$. The total number of bundles of histogram
+$h'$ is preserved by the invariance above. As $b$ acquires
+this histogram, $c$ must have had it and now has $h$.
+All the chosen vectors are unchanged. Apply simultaneous
+invariance to these histograms and $h'$ (together using at
+most $p(3p/2+1)\le4L^2/\ell$ letters). The element of $W$ obtained
+fixes every chosen vector and therefore fixes $t_{h'}$.
+Thus the new word at $b$ is obtained from the old one at
+$c$ by some $f\in F$. As $u$ occurs just once there, this
+map carries the swapped position to the swapped position.
+The inverse map carries the old word at $b$ to the new one at
+$c$. By items 1 and 2 the whole swap on words is realized in
+$H$, a contradiction.
+
+\paragraph{Counting parts.}
+If some part contains $L$ occurrences of letters at least $6L$,
+replace them successively in its histogram by letters below
+$6L$, in a fixed order. At each step at least $3L$ choices
+give the histogram of another part of the original word, by
+\eqref{cross} and the claim. Only the histogram and the next
+high letter are needed to continue. Each resulting histogram
+can arise from at most $L!$ sequences as it determines the
+multiset of replacements. Thus there are at least
+$(3L)^L/L!>2^L$ parts, impossible. Each part therefore has
+fewer than $L$ such occurrences, so
+$n\le6Lk+Ln/D$, more than sufficient.
+\end{proof}
+
+\section{The multiset bound}
+
+Take a graph $J$ on $A$ with colors and $\lambda$ as above,
+and write $\Gamma=\Aut(J)$. Let $X$ be any finite
+$\Gamma$-invariant set of types. A multiset $\mu\in\mathbb N^X$
+of size $b$ has deck consisting of the $\Gamma$-orbit of
+$\mu-\mathbf e_x$ with multiplicity $\mu_x$ whenever $\mu_x>0$.
+
+\begin{proposition}\label{multi}
+Suppose all occupied types of $\mu$ have admissible underlying graphs.
+Assume at most $a^3$ positive labels for $\lambda$ fail to occur
+on the occupied types. If $b>B(a)$, then the deck determines
+the orbit of $\mu$.
+\end{proposition}
+\begin{proof}
+Suppose $\mu,\nu$ have equal decks and distinct orbits, with $b\ge3$.
+Their multiplicity histograms agree. Indeed averaging
+$\sum_x\binom{\mu_x}{l}$ on deletions gives $1-l/b$ times the original
+value. The case of a single occupied position is recognized at
+$l=2$, and otherwise $0\le l<b$ suffices by triangular inversion.
+Write $r_l$ for the number of positions with letter $l$ and $h$
+for the largest occurring letter.
+
+The signed polynomial of \cite{Cog,Dug,components} is
+\[
+ P=\sum_{\gamma\in\Gamma}(z^{\gamma\mu}-z^{\gamma\nu})
+\]
+in commuting variables indexed by $X$. Thus the nonzero coefficient
+array $F$ of $P$ is supported on two orbits and
+$\sum_x\partial_xP=0$. In fact this identity is equivalent to
+deck equality, as the group sums of card monomials coincide within
+each orbit and have disjoint supports between orbits.
+A differentiated monomial's histogram tells which positive
+letter $v$ was decreased. Dividing that part by $v$ gives
+$E_{v-1,v}F=0$. The commutator
+$[E_{uv},E_{vw}]=E_{uw}$ for $u<v<w$, verified on a single
+position since distinct positions commute, gives every lowering.
+
+Lemma~\ref{support} now implies
+\begin{equation}\label{global}
+ \prod_{l=1}^h(l+1)^{r_l}\le2|\Gamma|\le2a!\le a^a.
+\end{equation}
+
+For $L\le j\le h$ put $I=\{x:\mu_x\ge j\}$ and $n_j=|I|$.
+By \eqref{global} there are at most $a\log_2 a\le2^L$
+occupied types. Hold the word fixed at $\mu$ outside $I$,
+leaving the letters on $I$ free. In the resulting nonzero slice
+the letters on $I$ are $j,\dots,h$, and the lowering equations
+between them persist since a lowering to a letter at least $j$
+cannot yield the required exterior letter.
+
+Let $H$ be the group on $I$ induced by elements of $\Gamma$
+preserving $I$ and exterior multiplicities. The slice is $H$-invariant
+and supported on at most two $H$-orbits, by transport between
+supported words. For $(*)$ with exterior colors, take as $R$ the
+occupied types together with auxiliary singleton types for positive
+labels of $\lambda$ absent from them. Use a separate auxiliary
+color. This auxiliary set is invariant under every element under
+consideration since the occupied set and $\lambda$ are preserved.
+By \eqref{global} the number of occupied types is at most
+$a\log_2 a$, so $|R|\le2a^3$. Color the occupied types outside $I$
+by their multiplicities and use separate palettes on $I$ for
+any further prescribed exterior colors and the free positions.
+Apply Lemma~\ref{lift} with the latter positions as the distinguished
+ones. This verifies the required condition, including all exterior
+restrictions.
+
+Subtracting $j$ from the alphabet of the slice and applying
+Lemma~\ref{array} gives $n_j\le350L^2r_j/\ell$. In particular
+$\sum_{j\ge L}n_j\le350L^2 n_L/\ell$. By \eqref{global}
+we have $n_L\le a\log_2 a/\log_2 L$. Thus
+\[
+ b\le La\log_2 a+350L^2 a\log_2 a/\ell^2\le B(a)
+\]
+since $\log_2 a\le L/3$ and $\ell^2\le4L$.
+This contradicts the size hypothesis.
+\end{proof}
+
+\section{Connected cards of a bipartite graph}
+
+Taking $J$ edgeless with $\lambda=0$ and all underlying graphs
+single vertices proves the multiset assertion in
+Theorem~\ref{headline}. In a connected bipartite graph a vertex
+deletion may disconnect the graph, obscuring the two parts.
+We show that the connected cards alone suffice in our range.
+
+\begin{proposition}\label{connected}
+Among connected bipartite graphs with specified parts of sizes
+$a\ge2$ and $b>B(a)$, the multiset of connected cards from
+deletions in the larger part determines the graph.
+\end{proposition}
+\begin{proof}
+Use the multiset of neighborhoods on the smaller part $A$ and
+$\Gamma=\Sym(A)$. A connected card has unique parts up to exchange,
+distinguished by size. The omitted deletions number at most $a-1$:
+in a spanning tree the sum of the degrees minus one over the
+larger side is $a-1$, and a cut vertex cannot be a tree leaf.
+Moreover every omitted deletion is at a type of multiplicity
+one, since identical neighborhoods allow rerouting paths.
+Take two competing multisets $\mu,\nu$ with distinct orbits.
+Write $c\ge b-a+1$ for the common number of retained cards.
+Their histograms still agree. Indeed for $l\ge2$ summing the
+$l$th binomial moment over the retained cards gives $c-l$ times
+the original, since omitted deletions do not affect it. All
+repeated multiplicities are at most $c$. Attainment of $c$ is
+recognized by the second moment reaching $\binom c2$, in which
+case the other occupied positions are singletons. Otherwise
+inversion through $l=c-1$ suffices, using $b$ to recover $r_1$.
+We use $c\ge3$ here.
+
+\paragraph{Bounding distinct neighborhoods.}
+Form $P$ as before. In $\sum_x\partial_xP$ every remaining
+monomial represents a disconnected card. In $\mu$ select a
+set $T$ of at most $a-1$ distinct neighborhoods connecting $A$.
+For instance, retain the nonleaves on the larger side of a
+spanning tree with all their original incidences, discarding
+duplicate neighborhoods. A card containing $T$ is connected,
+since all neighborhoods are nonempty. Thus differentiating
+$\sum_x\partial_xP$ once at every member of $T$ gives zero.
+
+Let $u$ be the indicator of $\supp\mu\setminus T$ and
+$q=\sum_x u_x$. Write $D=\partial^{\mu-u}P$, a homogeneous
+polynomial of degree $q$ annihilated by $\sum_x\partial_x$.
+We use the centered estimate of \cite{earlier}.
+Its coefficient $B=[z^u]D$ is positive, since only the initial
+word $\mu$ can contribute and that word has positive sign.
+For each monomial in the group sum that survives differentiation,
+with residual exponent $v$, the absolute contribution is
+$\prod_x\mu_x!/\prod_x v_x!$, by the common histogram. This is
+maximized for $u$, which is squarefree. Hence $\|D\|_1\le2a! B$.
+
+Assume $q>0$. Translation invariance
+$D(z+s\mathbf 1)=D(z)$ implies that summing any polynomial in $v$
+of degree below $q$ against the coefficients of $D$ gives zero.
+Indeed compare coefficients of $z^w s^{q-|w|}$ for $|w|<q$
+and use the basis of products of binomial polynomials.
+Consequently $\prod_{x:u_x=1}(v_x-1/2)$ extracts $B$, since
+its top term does. Its absolute value is at most
+$(\sqrt3/2)^q$: for integers $j\ge0$ one has
+$|j-1/2|\le(\sqrt3/2)(\sqrt3)^{j-1}$ by checking $j=0,1,2$
+and then comparing ratios. It follows that
+$(2/\sqrt3)^q\le2a!\le a^a$ and $q\le5a\log_2 a$, also true
+for $q=0$. In particular
+\begin{equation}\label{distinct}
+ |\supp\mu|\le a-1+5a\log_2 a\le2aL,
+\end{equation}
+by the definition of $L$.
+
+\paragraph{Positive letters.}
+The equations $E_{v-1,v}F=0$ still hold for all $v\ge2$,
+since every such deletion is retained and its histogram
+identifies the decreased letter. Hence all lowerings between
+positive letters hold. Slice on the occupied set as in
+Proposition~\ref{multi}, taking $j=1$. Lemma~\ref{support}
+with the alphabet shifted by one gives
+\[
+ r_1\ge\cdots\ge r_h,\qquad
+ \prod_{l=1}^h l^{r_l}\le2a!\le a^a.
+\]
+
+For $j\ge L$ the same slices as in Proposition~\ref{multi}
+now give $n_j\le350L^2 r_j/\ell$, since
+$|R|\le2aL\le 4a^3$ and $n_j\le 2^L$.
+The product above implies $n_L\le a\log_2 a/\ell$.
+Summing and using $\ell^2\le4L$ yields
+\[
+ b\le2aL^2+350L^2 a\log_2 a/\ell^2\le B(a),
+\]
+a contradiction.
+\end{proof}
+
+\begin{remark}
+There is an obstruction at $b=a+1$ for every $a\ge3$ to using
+only the connected cards of Proposition~\ref{connected}.
+Take the neighborhoods on $A=\{1,\ldots,a\}$ to be the consecutive
+pairs, the singleton $\{1\}$, and an extra copy of one end pair.
+Duplicating $\{1,2\}$ or $\{a-1,a\}$ gives distinct orbits:
+the singleton distinguishes the ends of the path of pairs.
+But only three deletions leave a connected graph. Removing
+either copy of the duplicated pair gives the same card in
+both constructions. Removing the singleton gives cards related
+by path reversal. This example concerns just the restricted deck.
+\end{remark}
+
+\begin{proof}[Completion of Theorem~\ref{headline}]
+A connected graph has at least two connected cards by the leaves
+of a spanning tree, while a disconnected graph of order at least
+three has at most one. A disconnected graph is reconstructed
+by recovering its components in decreasing order from connected
+induced subgraph counts. Each such proper count is determined
+by summing over cards and dividing by the number of omitted
+vertices, and one subtracts contributions of larger components.
+
+Now suppose the given graph is connected. Any mate is connected
+and bipartite: otherwise a shortest odd cycle must span, so the
+mate is an odd cycle. The vertex deck gives the degree list
+by summing card edge counts and dividing by the order minus
+two to find the original edge count, then taking differences.
+Thus the original graph would also be a cycle of odd order.
+
+At least one connected card has parts $(a,b-1)$ by the spanning
+tree argument. A mate has parts $(a,b)$ or $(a+1,b-1)$.
+The latter would give a connected card with parts $(a+1,b-2)$
+by the same argument, impossible since $b\ge a+4$.
+Thus the connected cards of sizes $(a,b-1)$ are identified in
+both decks and Proposition~\ref{connected} applies.
+\end{proof}
+
+\section{Components and the two graph decks}
+
+For Theorem~\ref{graph} use $J=G[A]$ and label each vertex of $B$
+by its neighborhood in $A$. Count the indicated components of $G[B]$
+as a multiset of types, taking $X$ to contain all possible counted
+types on at most $|B|$ vertices. Write $\lambda=0$ for the vertex
+case. In the edge case take $\lambda(L)$ to count all vertices
+of $B$ with label $L$, including those isolated in $G[B]$.
+
+We recall the component reduction of \cite{Cog,components}. Suppose
+two multisets of types have the same multiplicities of underlying
+graphs, called shapes. Assume their decks from deleting a vertex
+or edge within a counted component agree up to $\Gamma=\Aut(J)$,
+with any uncounted pieces discarded. Then their ordinary multiset
+decks agree. Indeed use the polynomial $P$ above and for a type $x$
+write $R_x$ for the sum, over allowed deletions in that component,
+of the monomials for the counted pieces left from it. Use one for
+an empty product. Equivariance gives
+\[
+ \sum_x R_x\partial_x P=0.
+\]
+Grade by the count of each shape. There is precisely one decreased
+shape count, identifying the input shape $Q$, and the increases
+record the multiset of replacement shapes $M$. Each new shape is
+smaller in vertex count for vertex deletion, in edge count for
+edge deletion. Thus the identity holds separately at each $Q,M$.
+
+Write $D_Q=\sum_{x:\,\mathrm{shape}(x)=Q}\partial_x$.
+In order of increasing size prove $D_QP=0$. Pick any replacement
+pattern $M$ possible from $Q$, of multiplicities $m_S$. On the
+corresponding part of the identity apply $\prod_S D_S^{m_S}$.
+All derivatives hitting $\partial_x P$ vanish by induction.
+Those hitting only the restricted $R_x$ yield the number of
+deletions of $Q$ giving $M$, times $\prod_S m_S!$, independent of
+the labels. This positive factor times $D_QP$ is zero. Summing
+over $Q$ proves the reduction.
+
+\paragraph{Vertex deck.}
+The degree gap identifies $A,B$ among surviving vertices on
+every card, since a degree can fall by at most one. Each mate has
+the same degree list, so use the same degree classes for $A$.
+Deletion in $A$ displays $G[B]$ and hence all shapes, while
+deletion in $B$ displays $J$ and the required deck up to
+$\Gamma$. Thus a nonisomorphic mate gives a collision: matching
+the type multisets up to $\Gamma$ would extend to an isomorphism.
+The size bound now proves the vertex assertion.
+
+\paragraph{Edge deck.}
+The deck determines all ordinary subgraph counts for graphs with
+fewer than $m=|E(G)|$ edges, by summing their counts in the cards
+and dividing by $m$ minus their edge count. This includes stars,
+giving all binomial moments of the degree list through order $m-1$
+(the order and degree sum give the first two). A star of size $m$
+with possible isolates is recognized by the absence of a disjoint
+pair of edges, since $m\ge4$ and a pairwise intersecting family
+without a common vertex has size at most three. Otherwise all
+degrees are below $m$, and triangular inversion gives the list.
+
+Cards deleting within $B$ are precisely those retaining
+$\sum_v\max(0,d_G(v)-D_0+1)$. Their high sets stay fixed.
+Match one such card to identify $J$ including $\lambda$.
+These cards also give the edge deck of $G[B]$. Its counted shapes
+are determined. Indeed with $m_B$ edges and at least three counted
+components, $G[B]$ has no connected subgraph of $m_B-1$ edges.
+A mate with one counted component would contain one, by removing
+a cycle edge or trimming a leaf. So every counted component of
+either graph has fewer than $m_B$ edges. Recover these components
+in decreasing edge order from ordinary connected subgraph counts
+by subtracting the contributions of larger components.
+
+Every matched card of this kind induces a permutation in $\Gamma$.
+Matching the original counted types up to $\Gamma$ would recover
+the other labels by subtraction from $\lambda$, giving an isomorphism.
+Thus a nonisomorphic mate yields a collision by the component
+reduction. Any positive label of $\lambda$ absent from the counted
+types occurs among the isolated vertices of $G[B]$. Hence the
+hypothesis on those vertices gives the label condition of
+Proposition~\ref{multi}, completing Theorem~\ref{graph}.
+
+\section*{Scope and review}
+
+This improves an asymptotic bound for the single-occurrence
+multiset problem and for certain graph separators. Both unrestricted
+graph reconstruction conjectures remain open here. The proof uses
+classification-dependent group results. The computations accompanying
+this paper test finite parts of the proof and do not establish the
+general claims. The Lean file checks the subgroup induction in
+Lemma~\ref{relations} assuming splitting, projection, terminal
+generation and transport as detailed in its statement. 
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:07 UTC (11:07 PST).
+Original manuscript completed 17 December 2026, 19:06 UTC (11:06 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/deck-lifting}{\texttt{problems/deck-lifting}}.
+
+\begin{thebibliography}{99}
+\bibitem{Iva} S. Ivanov,
+\href{https://arxiv.org/abs/2608.11930}{Nonisomorphic Graphs
+Can Share an Arbitrarily Large Fraction of Their Vertex-Deleted
+Cards}, arXiv:2608.11930.
+\bibitem{CE} T. Church and J. S. Ellenberg,
+\href{https://arxiv.org/abs/1506.01022}{Homology of FI-modules},
+Geom. Topol. \textbf{21} (2017), 2373--2418.
+\bibitem{pairs} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/deck-pairs}{Pairs and graph reconstruction},
+Open Conjectures preprint, 17 December 2026.
+\bibitem{Bab} L. Babai,
+\href{https://arxiv.org/abs/1512.03547}{Graph Isomorphism in
+Quasipolynomial Time}, arXiv:1512.03547.
+\bibitem{DM} J. D. Dixon and B. Mortimer,
+\href{https://doi.org/10.1007/978-1-4612-0731-3}{Permutation Groups},
+Springer, 1996.
+\bibitem{Pok} S. Pokutta,
+\href{https://lemmata.iol.berlin/small-index-subgroups/}{Subgroups
+of small index in the symmetric and alternating groups},
+Lemmata Repository, 2 December 2026.
+\bibitem{RS} A. J. Radcliffe and A. D. Scott,
+\href{https://doi.org/10.1007/s00373-006-0675-y}{Reconstructing
+under group actions}, Graphs Combin. \textbf{22} (2006).
+\bibitem{Cog} Cogentic,
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf}{Unconditional Edge Reconstruction of Simple Graphs of Linear Density},
+Google Research manuscript, 25 November 2026.
+\bibitem{Dug} Dugongue,
+\href{https://github.com/Dugongue/MathProofs/blob/192307d9a80fbdb705dfec7c7cfdc3a71d76225b/AtlasExtensions/Decks.md}{Repeated neighborhoods in an edge deck},
+GitHub research note.
+\bibitem{components} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/deck-components}{Multisets and components in graph reconstruction},
+Open Conjectures preprint, 17 December 2026.
+\bibitem{earlier} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/deck-symmetry}{Alternating groups and graph reconstruction},
+Open Conjectures preprint, 17 December 2026.
+\bibitem{CST} P. J. Cameron, R. Solomon and A. Turull,
+\href{https://doi.org/10.1016/0021-8693(89)90256-1}{Chains of
+subgroups in symmetric groups}, J. Algebra \textbf{127} (1989),
+340--352.
+\bibitem{Mar} A. Mar\'oti,
+\href{https://doi.org/10.1016/S0021-8693(02)00646-4}{On the orders
+of primitive groups}, J. Algebra \textbf{258} (2002), 631--640.
+\bibitem{AI}
+\href{https://arxiv.org/abs/2605.22763}{Advancing Mathematics
+Research with AI-Driven Formal Proof Search}, arXiv:2605.22763.
+\end{thebibliography}
+\end{document}

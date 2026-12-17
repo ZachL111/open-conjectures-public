@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T19:06:05Z` (`17 December 2026, 19:06 UTC` / `11:06 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 170 public preprints (1305 pages total), 52 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T19:07:04Z` (`17 December 2026, 19:07 UTC` / `11:07 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 178 public preprints (1369 pages total), 59 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -24,15 +24,15 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 21 papers
+- **Extremal Graph Theory and Graph Complexity:** 25 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
-- **Convex Geometry:** 12 papers
-- **Diophantine Equations:** 20 papers
-- **Extremal and Additive Number Theory:** 18 papers
+- **Convex Geometry:** 13 papers
+- **Diophantine Equations:** 21 papers
+- **Extremal and Additive Number Theory:** 20 papers
 
 ## Lean 4.33.1 Formalizations
 
-All 52 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 59 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -88,8 +88,15 @@ All 52 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [A common divisor of divisor sums and a uniqueness theorem](problems/erdos470-i/shared/shared.pdf) | [`problems/erdos470-i/shared/lean`](problems/erdos470-i/shared/lean/) | Divisibility of geometric sums, the extra determinant factor from exclusive primes, and the local cost inequalities. The distribution estimates and uniqueness theorem are on paper. |
 | [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | [`problems/erdos470-i/boundary/lean`](problems/erdos470-i/boundary/lean/) | The last-prime gap for exponent one and for all higher exponents, combined with acceptance of the integer test. The search tree and initial reduction remain outside Lean. |
 | [The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/third.pdf) | [`problems/erdos470-i/third/lean`](problems/erdos470-i/third/lean/) | The last-prime gap and the integer acceptance test for an upper bound on admissible primes. The reductions, rounding analysis and runs remain outside Lean. |
+| [Squarefree values of the arithmetic derivative](problems/derivative-squarefree/derivative-squarefree.pdf) | [`problems/derivative-squarefree/lean`](problems/derivative-squarefree/lean/) | Reduced fractions and a determinant identity, the packing estimate and the divisor omission calculation. The asymptotics and prime estimates are outside Lean. |
+| [Sharp prime means for ternary Egyptian fractions](problems/erdos-straus-sharp-means/erdos-straus-sharp-means.pdf) | [`problems/erdos-straus-sharp-means/lean`](problems/erdos-straus-sharp-means/lean/) | Determinant, covariance and separation identities for quadratic points. The spectral estimates, sieve and mean value results are written proofs. |
+| [A sharp threshold for graph expansion under relative fractional packing](problems/relative-packing/relative-packing.pdf) | [`problems/relative-packing/lean`](problems/relative-packing/lean/) | The universal product comparison and failure of a complement map for the two-pentagon example, and the simultaneous rounding lemma for saturated edges. The threshold argument is on paper. |
+| [Directional intersections for the nine-cycle](problems/c9-directional/c9-directional.pdf) | [`problems/c9-directional/lean`](problems/c9-directional/lean/) | The excess threshold, pattern counting, closed walk persistence, partner colors and projection arithmetic. The slice enumeration, labels and numerical certificate are checked separately. |
+| [Alternating sections and reconstruction](problems/deck-lifting/deck-lifting.pdf) | [`problems/deck-lifting/lean`](problems/deck-lifting/lean/) | The subgroup elimination induction assuming the stated support and transport properties. The permutation group and reconstruction arguments are on paper. |
+| [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | [`problems/erdos-moser-three-pairs/lean`](problems/erdos-moser-three-pairs/lean/) | The completion identity, common-divisor congruence, polynomial identity, invariance under shear and a three-minor identity. The number theoretic estimates are written proofs. |
+| [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | [`problems/hadwiger-stability/lean`](problems/hadwiger-stability/lean/) | The scaling inequality, two growth steps, explicit costs and two scalar code-size bounds. Geometry and the sampling proof remain on paper. |
 
-## Published Papers (170 Preprints)
+## Published Papers (178 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -265,6 +272,14 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 168 | [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | Every odd weird number has at least three distinct prime factors greater than 31. The three largest are at least 101, 67 and 37 | [Code & checks](problems/erdos470-i/boundary/) | 4 | `2026-12-17 18:47:01Z` | `2026-12-17 18:47:00Z` |
 | 169 | [The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/third.pdf) | Any odd weird square on at most eight distinct primes has third-smallest prime 11, 17 or 19. The exponent of 3 is exactly two in the first case and at least twelve in the others | [Code & checks](problems/erdos470-i/third/) | 8 | `2026-12-17 19:06:05Z` | `2026-12-17 19:04:24Z` |
 | 170 | [A size bound for odd weird squares on eight primes](problems/erdos470-i/ninety/ninety.pdf) | Every odd weird square with at most eight distinct prime factors exceeds 10^90. Six lifts passing a product divisibility test are excluded by explicit small divisors | [Code & checks](problems/erdos470-i/ninety/) | 5 | `2026-12-17 19:06:05Z` | `2026-12-17 19:05:22Z` |
+| 171 | [Squarefree values of the arithmetic derivative](problems/derivative-squarefree/derivative-squarefree.pdf) | A two-term asymptotic for squarefree inputs with squarefree arithmetic derivative. The proposed positive secondary term contradicts the prediction in Phillips C36. Includes five OEIS means. | [Code & checks](problems/derivative-squarefree/) | 11 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 172 | [Sharp prime means for ternary Egyptian fractions](problems/erdos-straus-sharp-means/erdos-straus-sharp-means.pdf) | The sum of representation counts for 4/p over primes up to X has order X log² X. The corresponding sum over all positive numerators has order X log³ X. No pointwise conclusion. | [Code & checks](problems/erdos-straus-sharp-means/) | 15 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 173 | [A sharp threshold for graph expansion under relative fractional packing](problems/relative-packing/relative-packing.pdf) | The relative fractional packing comparison forces graph expansion for every source exactly when the target has independence number at most two. A sharp infimum and an edge-weighted bound. | [Code & checks](problems/relative-packing/) | 3 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 174 | [Mixed products of the nine-cycle with complements of cycles](problems/c9-mixed/c9-mixed.pdf) | For the square of the nine-cycle times a cycle complement the independence number is 36 except at lengths 3, 5 and 7. The nine-cycle complement gives 162 and 729 for the next two powers. | [Code & checks](problems/c9-mixed/) | 4 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 175 | [Directional intersections for the nine-cycle](problems/c9-directional/c9-directional.pdf) | Directional intersection certificates give upper bounds of 338 and 1,521 on the fourth and fifth strong powers of the nine-cycle. | [Code & checks](problems/c9-directional/) | 5 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 176 | [Alternating sections and reconstruction](problems/deck-lifting/deck-lifting.pdf) | A near-linear threshold in the smaller part for bipartite vertex reconstruction, with applications to component criteria for vertex and edge decks. | [Code & checks](problems/deck-lifting/) | 14 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 177 | [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | A joint obstruction on three shifts of the Erdős–Moser equation. With nine missing primes either the smallest penultimate prime is smaller by a fixed power or two shifts have prescribed relations and large shared divisors. | [Code & checks](problems/erdos-moser-three-pairs/) | 6 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
+| 178 | [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | For simple signed polymatroids the paired illumination ratio decays exponentially in the minimum number k of coordinates whose deletion leaves a box. A minimal obstruction must have 4 ≤ k ≤ 66. | [Code & checks](problems/hadwiger-stability/) | 6 | `2026-12-17 19:07:04Z` | `2026-12-17 19:06:55Z` |
 
 ## Supporting Shared Verification Directories
 
