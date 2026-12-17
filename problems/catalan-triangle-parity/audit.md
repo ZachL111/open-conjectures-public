@@ -38,3 +38,7 @@ A fourth reader confirmed the changes after that report, the abstract, the READM
 ## What is checked by machine
 
 [Lean](lean/README.md) proves the chain identity, the parity of the chain sums for odd n, the corrected statement for s = 1 and the failure of the printed Conjecture 7.3, with no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. Conjectures 7.2 and 7.4 are proved in Lean for odd n under the divisibility theorem of Guo and Wang as a hypothesis. The case of even n is proved on paper only. The corrected conjecture for s at least 2 is open. No human referee has read the paper.
+
+## Version 3 clarification, 17 December 2026
+
+The proof of the corrected 7.3 is for s = 1. For higher s the article gives evidence on two finite ranges. The statement about the valuation at n = 2^a − 1 uses a = 2 through 8, s = 1 through 3 and r = 0, 1, 2. The index and summary now distinguish the refutation of the printed conjecture from the open extension. Both exact verification transcripts were reproduced.

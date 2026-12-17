@@ -16,7 +16,9 @@ V. J. W. Guo and J. Zeng, [Factors of binomial sums from the Catalan triangle](h
 
 Write $Q=\binom{2n-1}{n}^{-1}\sum_kk^mB_{n,k}^p$ for $m+p$ odd and $p\ge2$; it is an integer by Guo and Wang. Then $Q$ is odd exactly when $n=2^a-2^b$ (for $m=0$), when $n=2^a-1$ (for even $m\ge2$), and when $n=1$ (for odd $m$). This proves 7.2 and 7.4.
 
-Conjecture 7.3 fails at the $n$ it singles out. This is proved for $s=1$ and computed for $s\le4$, $n\le420$. The smallest case is $n=3$, $r=0$, $s=1$: $B_{3,k}=5,4,1$, $\sum_kkB_{3,k}^2=60\equiv0\pmod{20}$, not $10$. For $s=1$ it fails at every $n=2^a+1$ and every $r$; for $n\le300$ and $s\le3$ it fails exactly at the singled-out $n$ ($15,17,33,\dots$ for $s=2$; $63,65,129,257$ for $s=3$) and holds elsewhere. Replacing $4^{s-1}$ by $2^{2s-1}$ in both the residue and the modulus gives a statement that holds in every case computed ($n\le420$, $s\le4$, three values of $r$); it is proved here for $s=1$ and open for larger $s$.
+The smallest counterexample to 7.3 has $n=3$, $r=0$, $s=1$. The entries $5,4,1$ give the sum $60\equiv0\pmod{20}$, whereas 7.3 predicts $10$. For $s=1$ it fails at every $n=2^a+1\ge3$ for every $r\ge0$. For $s=2,3$ the first failures at $r=0$ are $15,63$, respectively.
+
+**The proposed correction is proved for $s=1$ and remains open for $s\ge2$.** It replaces $4^{s-1}$ by $2^{2s-1}$ in the residue and the modulus. The two programs confirm it on $4^s-1\le n\le300$, $1\le s\le3$, $r\in\{0,1,2\}$ and on $4^s-1\le n\le420$, $1\le s\le4$, $r\in\{0,1,3\}$, respectively.
 
 The printed example $\sum_kB_{16,k}^3\equiv0\pmod{601080390}$ under 7.2 is a misprint: the sum is odd, and its residue is $300540195=\binom{31}{16}$, as 7.2 predicts.
 
