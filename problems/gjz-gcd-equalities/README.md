@@ -54,7 +54,7 @@ Higher powers of 7, 13 and 3 need more. The chain sum is written in terms of $p$
 
 - [lean/](lean/README.md): Lean 4.33.1 with Mathlib checks `GJZ.second_equality_false`, the negation of the second equality stated faithfully over all $n\ge1$ and $r\ge1$. The digit statistics are defined from `Nat.digits`. Axioms: `propext`, `Classical.choice`, `Quot.sound`. The other results are not formalized.
 - [verify.py](verify.py) performs every finite computation the proofs use, with exact integers and the standard library: the $n=74$ data, the $s=10$ tables at 7 and 13, the 73 certificate and the minimality search, the ternary block weights, and the exponent table for the primes below 200. It also runs sanity checks for small $n$ that no proof uses. Its output is [expected.log](expected.log).
-- [second.py](second.py) is a separately written program sharing no code with the first. It uses Pascal rows, regular expressions for the digit statistics, chain matrices over $\mathbb F_p$ for the local factors, the multinomial form of the chain sum, and a depth-first search for the minimal 73 witness.
+- [second.py](second.py) is a separately written program sharing no code with the first. It uses Pascal rows, regular expressions for the digit statistics, chain matrices over $\mathbb F_p$ for the local factors, the multinomial form of the chain sum, and a search over all admissible carry paths for the 73 witnesses. It recovers the minimum and the count of 3648 seven-digit witnesses. Its independent gcd check for $1\le n<400$ uses $R=6$ in the first progression and $R=5$ in the second, extended to $R=7$ at $74,75,76$. Its output is [second.log](second.log).
 
 ## Reproduction
 

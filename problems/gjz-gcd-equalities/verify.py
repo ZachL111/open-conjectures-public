@@ -9,6 +9,9 @@ Section [8] repeats some theorems numerically for small n; it is a sanity check 
 import sys
 from math import comb, factorial
 
+if not __debug__:
+    raise RuntimeError("Run these checks with Python assertions enabled")
+
 if sys.version_info < (3, 9):
     raise SystemExit("Python 3.9 or later is needed")
 

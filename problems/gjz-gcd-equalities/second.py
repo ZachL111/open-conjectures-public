@@ -4,10 +4,12 @@ It shares no code with verify.py and uses different methods where possible:
 binomial coefficients come from Pascal rows, the digit statistics are read with regular
 expressions on digit strings, local factors come from the chain matrix (M^t 1)_0 over F_p,
 the ternary block weights come from the multinomial form of the chain sum, and the
-minimality of the 73 witness is decided by a depth-first search over digit strings.
+73 witnesses are counted by a memoized search from the leading digit down.
 Standard library only, exact integers only. Python 3.9 or later.
 Run:  python3 -I second.py
 """
+from functools import lru_cache
+from math import gcd
 import re
 import sys
 from itertools import combinations_with_replacement, permutations
@@ -68,6 +70,51 @@ print("  beta(74) = 1, gamma(74) = 0; the six printed examples agree")
 print()
 
 
+def prefix_checks():
+    """Build even Pascal rows by convolution and use symmetry to pair opposite k."""
+    row = [1]
+    exceptions = []
+    max_first = max_second = 0
+    for n in range(1, 400):
+        # Multiply by (1 + x)^2. Only the columns up to the centre are needed below.
+        v = [0, 0] + row + [0, 0]
+        row = [v[i] + 2 * v[i + 1] + v[i + 2] for i in range(2 * n + 1)]
+        mid = row[n]
+
+        def h(s):
+            total = mid ** s + 2 * sum((-1 if (n - j) % 2 else 1) * c ** s
+                                       for j, c in enumerate(row[:n]))
+            q, rem = divmod(total, mid)
+            need(rem == 0, "nonintegral normalized sum at n=%d, s=%d" % (n, s))
+            return q
+
+        first = 3 ** alpha_re(n)
+        # A carry enters a 1 exactly if the less significant digits start with 3*[456].
+        corrected = len(re.findall(r"1(?!3*[456])", to_base(n, 7)))
+        second = 7 ** corrected * 13 ** gamma_re(n)
+        if corrected != beta_re(n):
+            exceptions.append(n)
+            need(h(4) % 7 != 0, "expected a counterexample at n=%d" % n)
+        for offset, target, length in ((0, first, 6), (1, second, 7 if n in exceptions else 5)):
+            g, hit = 0, None
+            for r in range(1, length + 1):
+                g = gcd(g, h(3 * r + offset))
+                if g == target and hit is None:
+                    hit = r
+            need(g == target, "prefix gcd at n=%d, offset=%d" % (n, offset))
+            if offset == 0:
+                max_first = max(max_first, hit or 0)
+            elif n not in exceptions:
+                max_second = max(max_second, hit or 0)
+    need(exceptions == [74, 75, 76] and (max_first, max_second) == (6, 5), "prefix bounds")
+    print("  399 rows, first progression through R = %d, second through R = %d" % (max_first, max_second))
+    print("  second progression through R = 7 at", exceptions, "gives the corrected gcd")
+
+
+prefix_checks()
+print()
+
+
 def local_matrix(x, y, p):
     w = min(x, y) + 1
     bn = pascal(p)
@@ -122,12 +169,16 @@ pairs = [(x, (2 * x + c) % p) for x, c in zip(digs, carries)]
 print("  digits of n0 (units first):", digs, "carries:", carries)
 period = p * (p - 1)
 killed = set()
+at_four = []
 for x, y in pairs:
     vals = chain_values(x, y, p, period + 2)
+    at_four.append(vals[2])  # t = s - 2
     for t in range(period):
         if vals[t] == 0:
             killed.add(t)
     need(vals[period] == vals[0] and vals[period + 1] == vals[1], "period")
+need(at_four == [11, 71, 32, 0, 56, 64, 7], "residues at s = 4")
+print("  seven residues at s = 4, units digit first:", at_four)
 need(all(t in killed for t in range(2, period, 3)), "n0 covers every t = 2 mod 3")
 print("  all %d classes t = 2 mod 3 modulo %d are zeros of some local factor of n0"
       % (len(range(2, period, 3)), period))
@@ -174,63 +225,45 @@ print("  for every pair, a residue mod 72 is either covered in full or in at mos
 ALL = (1 << 24) - 1
 
 
-def search(L):
-    """Smallest n with exactly L base-73 digits whose full covers reach all 24 residues."""
-    memo = {}
+# These seven columns have pairwise disjoint sets of full covers. Check that fact
+# directly before using it to bound the number of digits needed by a partial word.
+required = sum(1 << (c // 3) for c in (4, 10, 16, 22, 40, 58, 70))
+need(all(bin(mask & required).count("1") <= 1 for mask in fullmask.values()), "disjoint covers")
 
-    def feasible(i, carry_out, mask):
-        key = (i, carry_out, mask)
-        if key in memo:
-            return memo[key]
-        res = False
+
+def search(length):
+    """Count all witnesses and minimize their value over every consistent carry path."""
+    @lru_cache(None)
+    def suffix(i, carry_out, mask):
+        # The carry into the units digit is zero. All columns must be covered.
         if i < 0:
-            res = carry_out == 0 and mask == ALL
-        else:
-            for x in range(p):
-                for b in (0, 1):
-                    if (2 * x + b >= p) == bool(carry_out) and feasible(i - 1, b, mask | fullmask[(x, b)]):
-                        res = True
-                        break
-                if res:
-                    break
-        memo[key] = res
-        return res
+            return (1, 0) if carry_out == 0 and mask == ALL else (0, None)
+        if bin(required & ~mask).count("1") > i + 1:
+            return 0, None
+        total, least = 0, None
+        for x in range(1 if i == length - 1 else 0, p):
+            for b in (0, 1):
+                if (2 * x + b) // p != carry_out:
+                    continue
+                count, lower = suffix(i - 1, b, mask | fullmask[x, b])
+                if count:
+                    total += count
+                    value = x * p ** i + lower
+                    if least is None or value < least:
+                        least = value
+        return total, least
 
-    best = None
-    for top_carry in (0, 1):
-        i, co, mask, val = L - 1, top_carry, 0, 0
-        if not feasible(L - 1, top_carry, 0):
-            continue
-        while i >= 0:
-            done = False
-            for x in range(1 if i == L - 1 else 0, p):
-                for b in (0, 1):
-                    if (2 * x + b >= p) == bool(co) and feasible(i - 1, b, mask | fullmask[(x, b)]):
-                        val = val * p + x
-                        mask |= fullmask[(x, b)]
-                        co = b
-                        done = True
-                        break
-                if done:
-                    break
-            if not done:
-                val = None
-                break
-            i -= 1
-        if val is not None and (best is None or val < best):
-            best = val
-    return best
+    # Different leading carries give disjoint sets of integers.
+    results = [suffix(length - 1, carry, 0) for carry in (0, 1)]
+    return sum(count for count, _ in results), min((v for count, v in results if count), default=None)
 
 
-found, tried = None, []
-for L in range(1, 8):
-    tried.append(L)
-    r = search(L)
-    print("  smallest witness with %d digits: %s" % (L, r))
-    if r is not None:
-        found = r
-        break
-need(found == n0 and tried == list(range(1, 8)), "minimal 73 witness, lengths 1 to 7 searched")
+outcomes = []
+for length in range(1, 8):
+    count, least = search(length)
+    outcomes.append((count, least))
+    print("  length %d: %d witnesses, smallest %s" % (length, count, least))
+need(outcomes == [(0, None)] * 6 + [(3648, n0)], "full count and minimum at 73")
 print()
 
 print("[D] ternary block weights from the multinomial form")

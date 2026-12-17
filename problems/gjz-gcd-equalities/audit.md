@@ -34,3 +34,7 @@ A fourth reader confirmed the changes after that report, the abstract, the READM
 ## What is checked by machine
 
 [Lean](lean/README.md) proves the negation of the second equality, by n = 74, with no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. Everything else is proved in the paper, with finite checks by two separate programs. No human referee has read the paper.
+
+## Version 3 verification, 17 December 2026
+
+In version 2 the finite gcd check below 400 was in the first program only. The second computed a minimum at 73 without counting all witnesses. The revised second program uses even Pascal rows and symmetric pairs for both gcds. At n = 43 the first progression needs the sixth term, as its gcd falls from 15 to 3. For the 73 search the program considers both possible incoming carries for each digit and caches the number and least value of all completions. It finds no shorter witness and 3648 of length seven, with minimum 164157502843. The zero sets of the seven local factors cover the exponent classes collectively. For s = 4 only the fourth factor vanishes.
