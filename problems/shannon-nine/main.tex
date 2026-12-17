@@ -1,0 +1,322 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The fourth and fifth strong powers of the nine-cycle},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.966}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The fourth and fifth strong powers of the nine-cycle}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z/9\mathbb Z}
+\newcommand{\G}[1]{C_9^{\boxtimes #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The fourth and fifth strong powers\\[2pt] of the nine-cycle\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:56 UTC (07:56 PST)\par}
+\end{center}
+
+\begin{abstract}
+A computer-assisted argument gives upper bounds of 342 and 1539 on the
+independence numbers of the fourth and fifth strong powers of the nine-cycle.
+We enumerate independent sets in the third power down to size 77, finding
+482,644,656 labelled sets of that size, of which 91,364,112 are
+inclusion-maximal. A set of size 77 may have a two-dimensional slice that
+has margin at least four for both slope types. We show that each such
+set has at most one slice where both types of slope are plausible. A parity
+argument in dimension four then controls the exceptional slices. The exact
+fourth-power value and the Shannon capacity remain open.
+\end{abstract}
+
+\section{A finite-block problem}
+
+A word of length $d$ over $\Z$ is a vertex of $\G d$. Two distinct
+words are adjacent if their difference lies in $\{-1,0,1\}^d$ modulo nine.
+Thus an independent set is a code whose messages can be distinguished with
+zero error when these pairs of words are confusable. Write $a_d=\alpha(\G d)$.
+Shannon’s graph capacity~\cite{Shannon} in this normalization is $\sup_d a_d^{1/d}$.
+
+The code $z=2x+4y$ over $\Z$ has size 81. No nonzero combination of
+$1,2,4$ with coefficients in $\{-1,0,1\}$ vanishes modulo nine. The slice
+bound below shows $a_3=81$, and one may take a product with an independent
+four-set of the cycle to obtain $a_4\ge324$. Bohman, Holzman and Natarajan
+\cite[p.~4]{BHN} conjecture that the capacity is attained in the third
+power. They report an unpublished upper bound of 350 for $a_4$.
+
+A draft by Mergen \cite{Mergen} reports $a_4\le346$ and $a_5\le1557$
+using stability down to size 78. We build on the idea of assigning slopes
+to slices of large codes. The argument here has its own exhaustive
+verification starting in dimension two.
+\begin{theorem}\label{thm}
+One has $324\le a_4\le342$ and $a_5\le1539$.
+\end{theorem}
+
+These bounds concern two specified block lengths. In particular, a bound
+from above for one term in the supremum does not give a capacity upper
+bound. The principal new ingredient is the control of exceptions at
+size 77 in Lemma~\ref{cert}.
+
+\section{Slices and their two types}
+
+Given an independent set $S$, restrict coordinate $i$ to $t,t+1$ and
+delete that coordinate. Write $P_i(t)$ for the resulting set, keeping
+the remaining coordinates in their original order. Projection here
+preserves cardinality and independence, since any two values in the
+deleted pair are at distance at most one. It also commutes with the
+same operation on another coordinate. Each word is counted twice in
+a given direction. Consequently
+\[
+  \sum_{t\in\Z}|P_i(t)|=2|S|,\qquad a_d\le \lfloor9a_{d-1}/2\rfloor .
+\]
+In particular $a_1=4$ gives $a_2\le18$ and $a_3\le81$.
+
+The maximum squares, meaning independent 18-sets in $\G 2$, are the
+following 36 sets with $s\in\{2,4,5,7\}$ and $c\in\Z$,
+\[
+   L(s,c)=\{(y,z)\mid z-sy\in\{c,c+e_s\}\},\qquad
+   e_{\pm2}=4,\quad e_{\pm4}=2 .
+\]
+This is a particular case of the classical description reviewed in
+\cite[Lemma~9]{BHN}. For a small direct check, each two adjacent rows
+must together have four points. The odd row cycle forces each row to
+have two. Enumerate stable two-element masks in each row, requiring
+consecutive masks, including the last and first, to be disjoint with
+stable union. The verifier checks that this gives exactly the displayed list.
+
+Call the type of a square 0 for $s=\pm2$ and 1 for $s=\pm4$.
+Squares of different types intersect in at most six points, as is
+checked on the same list. For a set $P$ and square $Q$ define its margin
+\[
+   h(P,Q)=2|P\cap Q|-|P|.
+\]
+Two squares of opposite type have margins on the same $P$ summing
+to at most 12, since only points in their intersection can contribute
+positively. Call a slice \emph{ambiguous} if squares of both types have
+margin at least four on it.
+
+A model in three dimensions is one of the 72 planes
+\[
+   M=\{(x,y,z)\mid z=ux+vy+c\},\qquad
+   \{|u|,|v|\}=\{2,4\},\qquad c\in\Z,
+\]
+where absolute values use representatives in $[-4,4]$.
+Its slices in the three directions are squares with respective slopes
+$v,u,-u/v$. Their types alternate, since $2/4=-4$ modulo nine.
+Thus the types depend only on the first type and the position
+of the deleted coordinate.
+
+\begin{lemma}[Finite verification]\label{cert}
+Every independent set of size at least 77 in $\G 3$ admits a model
+for which each of the 27 slices has margin at least four on the
+corresponding model square. At most one slice is ambiguous. There are
+no ambiguous slices for sizes at least 78.
+\end{lemma}
+The exhaustive proof is given in Section~\ref{search}. We first explain
+how the one possible exception affects the bound.
+
+\section{A two-colouring of the large slices}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Suppose $S$ in $\G4$ has at least 343 words. In each of the four
+directions select all paired slices of size at least 77. Each direction
+has at least one selected slice, since $2|S|>9\cdot76$. If all selected
+slices in a direction have size 77, there are at least two in that
+direction, since $2|S|\ge9\cdot76+2$.
+
+Number the coordinates from 1 to 4. Fix a model as in Lemma~\ref{cert}
+for each selected slice. If its first model type is $b$ and the
+direction deleted to form that slice is $i$, give the slice colour
+$b+i$ modulo two. Two selected slices from directions $i<j$ share a
+two-dimensional projection. Coordinate $j$ is at position $j-1$ after
+deleting $i$, and $i$ is still at position $i$ after deleting $j$.
+Hence their predicted types on the shared projection are
+\[
+     b_i+j-2\quad\text{and}\quad b_j+i-1\pmod2 .
+\]
+These predictions disagree exactly when the colours agree. In that case
+the shared projection is ambiguous in both selected slices, by the
+margin condition. Distinct selected slices in other directions give
+distinct slice indices within a fixed selected slice. Thus any selected
+slice has at most one same-colour partner in other directions, and a
+slice of size at least 78 has none.
+
+It follows that each colour occurs in at most two directions. Since
+all four directions occur, each colour occurs in exactly two and each
+direction uses just one colour. Both directions of a colour can then
+contain only slices of size 77, and each must contain at least two.
+This gives at least two partners for every slice, a contradiction.
+The slicing bound now yields $a_5\le 9\cdot342/2=1539$.
+\end{proof}
+
+\section{Exhaustive proof of Lemma~\ref{cert}}\label{search}
+
+For a three-dimensional set of size $n\ge77$, the deficits
+$d_j=18-|P_x(j)|$ are nonnegative and sum to $162-2n\le8$.
+The same holds in each direction. There is a full square in every
+direction. Also each single layer has between 5 and 13 points. Indeed
+the eight other layers can be paired off, giving the lower bound
+$77-4\cdot18=5$, and pairing with one neighbour gives the upper bound.
+
+\paragraph{Choosing the three full squares.}
+Choose the starting $x$ pair so that every nonempty prefix of length
+$k\le9$ has total deficit at most $k-1$. For existence, take the
+partial sums of $1-d_j$ beginning with zero and start just after their
+last minimum. The total sum is positive, so the rotated partial sums
+are strictly positive, also after wrapping around. Choose any full
+pair in each of $y,z$. Translate the three starts to zero. With these
+origins fixed, we may exchange $y,z$ and reflect either by $t\mapsto1-t$.
+Exchanging inverts the slope on $P_x(0)$ and reflections change its sign.
+We therefore impose slope $2$ on $P_x(0)$. Simultaneous reflection of
+$y,z$ preserves this slope and negates the slope on $P_y(0)$, so we can
+also impose slope 2 or 4 on $P_y(0)$. These choices preserve the prefix
+condition. The type distinction, the family of models, and ambiguity are
+preserved under these transformations, allowing a common interchange
+of the two types when an ordered pair is reversed.
+
+Enumerate triples of full squares $A,D,E$, in coordinate order $yz,xz,xy$,
+with these slopes. Keep the 22 triples that agree on their three common
+paired projections. This is the outer loop in \texttt{main}.
+
+\paragraph{Extending a prefix.}
+Represent each $yz$ layer $T_i$ by 81 bits. Split $A$ into $T_0,T_1$
+in all ways compatible with the layer bounds and the masks on $D,E$.
+For $i=2,\ldots,8$, exclude the closed neighbourhood of $T_{i-1}$ and,
+at the last step, also that of $T_0$. In $T_i$ the strip $y\in\{0,1\}$
+projects to row $i$ of $D$ on the $z$ axis, and the strip $z\in\{0,1\}$
+projects to row $i$ of $E$ on the $y$ axis. The procedure
+\texttt{fill\_strips} chooses the first remaining demand and branches on
+the two possible positions, deleting the chosen closed neighbourhood.
+A point in both strips must meet two outstanding demands and removes
+both. All points outside the strips are then tried in strictly increasing
+order of bit index by \texttt{fill\_interior}. These steps generate every
+admissible completion once for this choice of origins and slopes.
+
+\paragraph{Pruning.}
+The routine \texttt{search} uses the prefix deficit bound, the five-point
+minimum, and the fact that an even number of unfilled layers contributes
+at most 18 per pair. To bound the possible addition from any mask of
+available cells, \texttt{capacity} sums the maximum stable sizes on the
+unions of all adjacent row masks and divides by two, rounding down.
+
+For each transverse plane in a fixed direction let $k_j$ be its count
+in layer $T_j$. Consecutive counts sum to at most four. After $T_i$ has
+been chosen let $r=8-i$. The plane has total size at most
+\[
+ U=\sum_{j=0}^i k_j+4\lfloor r/2\rfloor
+       +\mathbf{1}_{r\text{ odd}}(4-\max(k_0,k_i)).
+\]
+For odd $r$, the unpaired layer may be left at either end. Another
+upper bound is $18-|2-k_i|$, by pairing the eight other layers when
+$k_i\le2$, or bounding both neighbours by $4-k_i$ and pairing the
+remaining six layers when $k_i\ge2$. Thus \texttt{possible} rejects a
+prefix if $\sum\max(18-U,|2-k_i|)>8$ over the nine planes of either
+transverse direction.
+
+\paragraph{Testing the conclusion.}
+For each completed code, \texttt{audit} checks independence directly
+and constructs all 27 paired projections. It tests models with the
+chosen first square $A$ and at least 65 common points with the code.
+These are merely search restrictions on the witness. Failure to find
+a witness stops the program. For a proposed model it checks all margins
+and searches all opposite-type squares whenever the model margin is at
+most eight. Larger margins rule out ambiguity by the sum bound above.
+The resulting counts are as follows.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Size & Normalized & With exception & Labelled & Maximal\\
+\midrule
+81 & 9 & 0 & 72 & 72\\
+80 & 343 & 0 & 5,832 & 0\\
+79 & 7,265 & 0 & 285,768 & 52,488\\
+78 & 108,033 & 0 & 11,747,592 & 1,527,984\\
+77 & 880,737 & 1,755 & 482,644,656 & 91,364,112\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exception column counts normalized cases with one ambiguous slice.
+All runs found witnesses and no larger exception count. This proves
+Lemma~\ref{cert} subject to the finite computation.
+
+\paragraph{Counting labelled sets.}
+Let $r_x$ count admissible prefix starts and let $f_y,f_z$ count full
+pairs. Each normalized leaf contributes $8\cdot9^3/(r_x f_y f_z)$
+labelled sets, counted with rational weights. Indeed each labelled
+set has $r_x f_y f_z$ choices of marked origins. Conversely, undoing
+the normalization of a leaf and its marks gives $9^3$ translations
+and eight signed permutations on $y,z$. The slope restrictions select
+exactly one of these eight operations in the forward direction, even
+for sets with symmetries. The product of the three counts is invariant.
+The program uses common denominator $2520^3$ and checks maximality by
+testing coverage by the closed neighbourhoods. The first four rows
+agree with the counts in \cite{Mergen}.
+
+\paragraph{Reproduction and status.}
+The accompanying \texttt{verify.cpp} uses only integer arithmetic.
+Build with GNU C++17, optimization enabled and assertions active.
+The exact command and output are supplied alongside the source.
+Independent review of
+the enumeration and its translation to code is outstanding.
+
+The finite enumeration treats three-dimensional codes from size 77 onward. Paper 94 gives stronger bounds with a different argument.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:56 UTC (07:56 PST).
+Original manuscript completed 17 December 2026, 11:51 UTC (03:51 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/shannon-nine}{\texttt{problems/shannon-nine}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://doi.org/10.37236/2598}{On the independence numbers of the cubes of odd cycles}.
+\emph{Electron. J. Combin.} 20(3), P10 (2013).
+\bibitem{Mergen} G. Mergen.
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/shannon-capacity-c9-bounds.html}{Near-maximum stability, improved finite-power upper bounds, and product local rigidity for the nine-cycle}.
+Agentic Information Theory, preprint summary dated 16 December 2026.
+\bibitem{Shannon} C. E. Shannon.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel}.
+\emph{IRE Trans. Inform. Theory} 2 (1956), 8--19.
+\end{thebibliography}
+\end{document}

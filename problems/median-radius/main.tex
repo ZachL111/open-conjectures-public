@@ -1,0 +1,466 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local descent for weighted centers of median graphs},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.961}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Centers of median graphs}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rad}{r_\pi}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\cube}{\{-1,1\}}
+\newcommand{\one}[1]{\lVert#1\rVert_1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Local descent for weighted centers\\[.12em] of median graphs\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:56 UTC (07:56 PST)\par}
+\end{center}
+\begin{abstract}
+How far must one look to find a strictly better center in a median graph?
+We characterize the graphs on which a given search radius suffices for every
+multiplicative vertex profile. The test uses only two central ranks
+in finitely many interval types. In cube dimension at most $d$, the
+worst first-improvement distance $P(d)$ is the same for weighted radius
+and ordinary eccentricity. We express it as an integer problem on boxes.
+Using a sign-matrix circuit construction of Kuhlmann, Oertel and Wengiel,
+we obtain $\log_2 P(d)=\tfrac12d\log_2d-d+o(d)$. A finite computation
+gives $(P(1),\ldots,P(5))=(1,2,4,8,16)$.
+\end{abstract}
+
+\section{The local search question}
+In a connected graph $G$ with unit edge lengths, write $d_G$ for distance
+and $I(x,y)$ for the vertices on shortest paths between $x$ and $y$.
+A graph is \emph{median} if every triple of vertices has a unique vertex
+in its three pairwise intervals. Its cube dimension is the supremum of
+the dimensions of its isometric cubes. We allow infinite graphs.
+For a nonnegative, finitely supported
+profile $\pi$ on the vertices define
+\[
+  \rad(x)=\max_u\pi(u)d_G(x,u).
+\]
+Zero weights may be ignored. The zero profile has constant value zero.
+Ordinary eccentricity corresponds to unit weights on a finite graph.
+At a vertex $x$ that does not minimize $\rad$, define
+\[
+ \rho_\pi(x)=\min\{d_G(x,y):\rad(y)<\rad(x)\}.
+\]
+For an integer $p\ge1$, $G^p$-unimodality means that any vertex
+minimizing the function within its closed $p$-ball is a global minimum.
+Equivalently $\rho_\pi(x)\le p$ whenever defined. Let $P(d)$ be the
+supremum of these distances over all such profiles and median graphs
+of cube dimension at most $d$, for integers $d\ge1$. For a singleton
+the least positive search radius is one.
+
+Ducoffe \cite[Open Problem 2]{Du} asks for a characterization and, in
+particular, whether a search radius linear in dimension suffices.
+Chalopin et al.\ \cite[Corollary 6.3]{CCD} prove that radius two works
+in dimension two. The Evidence Press preprint \cite{EP} already refutes
+the linear bound, using sign inequalities on grids and pendant paths.
+It leaves the general upper bound open. We address the characterization
+and determine the worst distance up to a subexponential factor.
+The results concern immediate strict improvement. They give no
+running-time lower bound for center algorithms.
+
+The proof proceeds by restricting attention to the interval from the
+current vertex to any better vertex. We organize the separating cuts of
+the interval into at most $d$ chains. This reduces the analysis to boxes,
+where the condition for simultaneous improvement is a system of signed
+inequalities. Equality constraints in this system are what allow large
+integer dependencies to force long jumps.
+
+\newpage
+\section{A finite list of interval obstructions}
+We recall the interval structure needed below and why it applies
+to infinite graphs. An \emph{ideal} of a poset is a subset closed under
+taking predecessors. Write $S\sym A$ for symmetric difference.
+
+\begin{lemma}\label{interval}
+For an ordered pair $(x,y)$ in a median graph the interval $I(x,y)$
+is isometric to the ideals of a poset $Q$ on $N=d_G(x,y)$ elements,
+with width at most the cube dimension and distance $|S\sym A|$.
+The endpoints correspond to $\varnothing,Q$. For each vertex $u$ in $G$
+there are an ideal $A$ and a constant $c\ge0$ with
+$d_G(u,S)=c+|S\sym A|$ for all ideals $S$ in this representation.
+\end{lemma}
+\begin{proof}
+We recall the hypercube embedding argument. For an edge $ab$ each vertex
+lies one step closer to one endpoint, since its median with $a,b$ is an
+endpoint. The side $H_a$ nearer $a$ contains $I(u,a)$ for every $u\in H_a$
+by the triangle inequality. We claim $H_a$ is convex. Otherwise take
+closest $u,v\in H_a$ with a shortest path leaving the side. All internal
+vertices of this path lie in $H_b$. For any such $z$, the median of
+$u,z,a$ lies in $H_a\cap I(u,z)$. It must be $u$, since otherwise its
+interval to $v$ gives a shorter counterexample through $z$. Similarly
+the median of $v,z,a$ is $v$. Consequently
+\[
+ d_G(z,a)=d_G(z,u)+d_G(u,a)=d_G(z,v)+d_G(v,a).
+\]
+This fixes the position of $z$ on the path, which therefore has length
+two. Now $z$ lies in $I(u,b)\cap I(v,b)$ since it is nearer $b$.
+The median of $u,v,a$ also lies in these two intervals and in $H_a$,
+contradicting uniqueness for $u,v,b$.
+
+Use one bit for each distinct unordered cut into these two convex sides.
+Any edge joining opposite sides of such a cut induces that very cut,
+by convexity and the one-step distance difference. Hence each edge
+changes exactly one bit and a shortest path changes each bit at most once.
+This gives the isometry into binary strings with Hamming distance.
+
+Orient the $N$ differing bits from zero at $x$ to one at $y$.
+The remaining bits are fixed on the interval. The median is coordinatewise
+majority, so the family of subsets of the $N$ bits represented there is
+closed under intersection and union by taking medians with $x$ and $y$.
+Order the bits by $i\le j$ if every represented set containing $j$ contains
+$i$. A shortest path adds bits one at a time, proving antisymmetry.
+The intersection of sets containing $j$ is its principal ideal.
+Unions now give every ideal. All strict predecessors of an antichain,
+together with arbitrary subsets of that antichain, give a cube, so the
+width is at most the cube dimension. Finally take the median of $u,x,y$. It retains
+the bits of $u$ on the $N$ coordinates and fixes the others, giving
+$A$ and the distance formula with $c$ the number of fixed-bit discrepancies.
+\end{proof}
+
+Call a function $p$-\emph{weakly peakless} if every pair $x,y$ at
+distance greater than $p$ has an interior interval point $z$ with
+$f(z)\le\max(f(x),f(y))$, strictly so when $f(x)\ne f(y)$.
+The general metric witness in \cite[Theorem 9.1]{CCD} motivates the
+following test. Its reduction to short intervals uses the local principle
+in \cite[p.~8]{CCD}, for which we include the argument.
+\begin{theorem}\label{test}
+For a median graph and an integer $p\ge1$ the following are equivalent.
+\begin{enumerate}
+\item Every radius function is $G^p$-unimodal.
+\item Every radius function is $p$-weakly peakless.
+\item For every ordered interval of length $p<N\le 2p$, its poset $Q$
+has a nonempty proper ideal $S$ satisfying
+\begin{equation}\label{cond}
+ |S\sym A|\le\max\{ |A|-1,\ N-|A|\}
+\end{equation}
+for every ideal $A$ of size $\lfloor N/2\rfloor$ or
+$\lfloor N/2\rfloor+1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $|A|\le N/2$ condition \eqref{cond} reads $|S|+2|A\setminus S|\le N$.
+Enlarge $A$ to rank $\lfloor N/2\rfloor$ to check it. Above $N/2$ the
+condition reads $|S|-2|A\cap S|\le-1$, so shrink $A$ to rank
+$\lfloor N/2\rfloor+1$. Add minimal missing elements or remove maximal
+present elements to perform these operations.
+
+Assume (1). Give each interval point $A$ weight
+$1/\max\{|A|,N-|A|+1\}$ and all other vertices weight zero.
+Then $\rad(x)=1$ by $A=Q$, while $\rad(y)<1$. By (1) there is an
+improving vertex within $p$ of $x$. Its projection to the interval,
+given by Lemma~\ref{interval}, is no farther from any supported vertex
+or from $x$. The resulting ideal $S$ is nonempty, has $|S|\le p<N$,
+and satisfies \eqref{cond} by integrality of distances. This proves (3).
+
+Assume (3), orienting the pair so that $f(x)\ge f(y)$ for $f=\rad$.
+For $p<N\le2p$, the point $z$ of $S$ satisfies
+\[
+ d_G(z,u)\le\max\{d_G(x,u)-1,\ d_G(y,u)\}
+\]
+for every $u$, by projection. Multiplying by each positive weight gives
+$f(z)\le f(x)$, strictly if $f(x)>f(y)$ by finite support.
+
+To see why this suffices, take a shortest violating pair, oriented as
+above. Among interior points choose $w$ minimizing $f$, breaking ties
+by proximity to $x$. Then $f(w)\ge f(x)$, strictly if $f(x)=f(y)$.
+If $d_G(x,w)>p$, apply weak peaklessness to the shorter pair $x,w$.
+This gives an interior point of $I(x,y)$ of smaller value or of equal
+value closer to $x$. If $d_G(w,y)>p$, the shorter pair $w,y$ gives a
+strictly smaller interior value since $f(w)>f(y)$. Both alternatives
+are impossible, so the violating pair has length at most $2p$, already
+covered. This proves (2). Finally (2) gives (1) by applying it to $x$
+and a closest strictly better point if their distance exceeds $p$.
+\end{proof}
+
+Thus for fixed $p$ one can list the forbidden ordered intervals by testing
+all posets of sizes $p+1$ through $2p$. A copy must occur as a full
+interval of the ambient graph for this test to apply.
+
+\paragraph{Cubes in an ambient graph.}
+An isometric $k$-cube with $k\ge1$ forces search radius at least $k$.
+Its antipodes span an interval containing all $2^k$ cube vertices,
+and Lemma~\ref{interval} allows no others. Modify the profile of
+\cite[Example 7.3]{CCD} by giving weight one to all cube vertices except
+one vertex $x$, and zero elsewhere. Every cube vertex except the
+antipode $y$ of $x$ has value $k$, witnessed by its own antipode,
+whereas $y$ has value $k-1$. Any improvement from $x$ projects to
+an improvement in this interval, necessarily $y$, so it has distance
+at least $k$. Together with Theorem~\ref{bound}, this shows
+that a single median graph admits a finite uniform search radius for
+all finite profiles exactly when its cube dimension is finite.
+
+\section{Exactly how far a better center can be}
+For a vector $n\in\Z_{>0}^k$ define $b(n)$ to be the least $\one{s}$ for
+an integer vector $0\le s\le n$ with
+\begin{equation}\label{sign}
+ \sigma\cdot s\le\max\{-1,\sigma\cdot n\}
+ \qquad(\sigma\in\cube^k).
+\end{equation}
+The all-negative row excludes zero and $s=n$ always works.
+Using opposite rows, each signed sum for $s$ lies between zero and
+the corresponding sum for $n$, keeping its sign strictly when nonzero.
+In particular, every tie remains a tie.
+
+\begin{theorem}\label{box}
+For $d\ge1$,
+\[
+ P(d)=\sup_{1\le k\le d,\ n\in\Z_{>0}^k} b(n).
+\]
+The same supremum is obtained with ordinary eccentricity on finite
+median graphs. Section~\ref{bounds} shows these are maxima.
+\end{theorem}
+\begin{proof}
+Take $x,y$ with $\rad(y)<\rad(x)$. Partition the interval poset into
+$k\le d$ chains of lengths $n_i$ by Dilworth's theorem. Let $s$ attain
+$b(n)$ and let $S_0$ consist of the first $s_i$ elements of chain $i$.
+An ideal $A$ occupies an initial segment of length $a_i$ in each chain.
+Thus, with $N=\one{n}$,
+\[
+ |S_0\sym A|=\sum_i|s_i-a_i|=\max_{\sigma\in\cube^k}\sigma\cdot(s-a).
+\]
+If $\sigma\cdot n\ge0$, its term is at most
+$\sigma\cdot(n-a)\le N-|A|$. Otherwise it is at most $-1-\sigma\cdot a\le |A|-1$.
+This proves \eqref{cond} simultaneously for every $A$.
+
+The union $S_0$ need not be an ideal. Whenever a chosen element has
+an unchosen predecessor, exchange them. The sum of positions in a linear
+extension decreases, so this ends at an ideal $S$ of the same size.
+Intersection size with any ideal never decreases, preserving
+\eqref{cond}. The projection argument in Theorem~\ref{test} shows
+that $S$ strictly improves $x$ at distance $b(n)$.
+
+Conversely take the grid box $\prod_i\{0,\ldots,n_i\}$, with unit
+coordinate steps. It is median by coordinatewise medians. Its cube
+dimension is $k$, since a cube through a vertex cannot use two
+opposite directions on one axis in a square, and a unit $k$-cube exists.
+For row $\sigma$ choose corner $a$ with $a_i=0$ for $\sigma_i=1$
+and $a_i=n_i$ otherwise. Then
+\[
+ \one{s-a}-\one{a}=\sigma\cdot s,\qquad
+ N-2\one{a}=\sigma\cdot n.
+\]
+So \eqref{sign} is exactly \eqref{cond} for these corners, using
+grid distances and $|A|=\one{a}$.
+
+Attach a separate pendant path of length
+$L_a=N+1-\max\{\one{a},N-\one{a}+1\}$ at each corner $a$,
+allowing length zero. This adapts the construction in \cite[Section 3]{EP}
+to a box with varying side lengths and different required margins.
+The use of additive offsets at a fixed threshold also appears in
+Kriebel's algorithm for weighted centers \cite{Kr}.
+Attaching a path at one vertex preserves the median property. For
+triples with one point on the new path, replace it by the attachment
+when the other two are in the old graph. For two or more points on
+the path the middle point on that path, counting any outside point
+at the attachment, is the median. Bridges create no new squares.
+
+The origin has eccentricity $N+1$, witnessed by the path at $n$.
+All distances within the box are at most $N$. Thus a box point
+improves precisely when $\one{s-a}+L_a\le N$ for every corner,
+which is \eqref{sign}. Any improving point outside the box projects to
+an improving attachment vertex closer to the origin. Distances outside
+its own path decrease and its own path has length at most $N$.
+This realizes $b(n)$ for ordinary eccentricity.
+\end{proof}
+
+\section{Bounds from sign matrices}\label{bounds}
+For $m\ge1$ let $\gamma_m$ be the largest $\ell_1$-norm of a primitive
+integer dependence of minimal support among columns of the matrix with
+one column for each vector in $\cube^m$. Here primitive means the nonzero
+coefficients have greatest common divisor one. This is the circuit
+parameter $\gamma(S_m)$ in \cite[Eq.~(2.2)]{KOW}. Opposite columns show
+$\gamma_m\ge2$.
+
+\begin{theorem}\label{bound}
+We have $P(1)=1$. For $d\ge2$,
+\[
+ \gamma_{d-1}\le P(d)\le d\,\gamma_{d-1}
+   \le \frac{d^{1+d/2}}{2^{d-2}} .
+\]
+In particular, using the circuit lower bound of \cite[Section 3.1]{KOW},
+\[
+ \log_2 P(d)=\tfrac12d\log_2d-d+o(d).
+\]
+\end{theorem}
+\newpage
+\begin{proof}
+For $k=1$, take $s=1$, proving $P(1)=1$. Let $d\ge2$.
+
+\emph{Lower bound.} To force a large step, choose a circuit realizing
+$\gamma_{d-1}$. Its support has size $k\le d$ since removing a column
+there leaves an independent set. Reverse column signs as needed to
+obtain a sign matrix $B$ with primitive positive dependence $n$.
+Each row and its negative in \eqref{sign} force $Bs=0$ because $Bn=0$.
+The kernel is one-dimensional, so $s$ is a multiple of $n$. The multiple
+is integral by primitivity and lies in $(0,1]$, hence $s=n$.
+
+\emph{Upper bound.} Fix $n$ as in Theorem~\ref{box}. Consider the cone
+\[
+ C=\{z\in\mathbb R_{\ge0}^k:
+  \sigma\cdot z\ge0\text{ for all }\sigma\in\cube^k
+  \text{ with }\sigma\cdot n\ge0\}.
+\]
+Each extreme ray has a primitive nonnegative integral generator $r$.
+Indeed, on the $j$ positive coordinates of a point on the ray the
+active sign rows have rank $j-1$, as otherwise a small perturbation
+in both directions would contradict extremality. For $j=1$ take the
+unit vector. For $j\ge2$, retain $j-1$ independent active rows on this
+support. Their kernel is one-dimensional with a full-support positive
+vector, so after clearing denominators and removing the gcd we have
+a circuit. No two columns coincide, since their difference would give
+another dependence. Repeating a row as needed embeds the matrix into
+$d-1$ rows without changing its kernel. Hence $\one{r}\le\gamma_{d-1}$.
+
+By intersecting with $\sum z_i=1$ and applying Carath\'eodory's theorem
+in this affine hyperplane, write $n=\sum_{j=1}^t\lambda_j r_j$
+with $t\le k$ positive coefficients on such generators. Put
+\[
+ s=\sum_{j=1}^t(\lambda_j-\lceil\lambda_j\rceil+1)r_j.
+\]
+This is integral since the amount removed is an integer combination.
+Both $s$ and $n-s$ are in $C$. Every sign inequality strict at $n$
+is strict on some used ray and stays strict at $s$, since each retained
+coefficient lies in $(0,1]$. Thus \eqref{sign} holds and
+$\one{s}\le d\,\gamma_{d-1}$.
+
+\emph{Determinant estimate.} We include the argument of \cite[Lemma 3.1]{KOW}.
+For a circuit on $j$ columns orient the signs as in the lower bound
+and keep $j-1$ independent rows. The signed maximal minors give a
+kernel vector whose entries all have the same sign. Appending an
+all-ones row therefore gives a determinant of absolute value equal to
+the sum of their magnitudes. Each minor is divisible by $2^{j-2}$,
+by subtracting its first row from each other row. Dividing by their gcd
+and applying Hadamard's inequality gives circuit norm at most
+$j^{j/2}/2^{j-2}$. This increases for integers $j\ge2$, so $j\le d$
+gives the asserted bound.
+
+\emph{Asymptotics.} The sign-cube construction in the proof of Theorem~1.1 of
+\cite[pp.~9--10]{KOW} yields $\gamma_m\ge m^{m/2}2^{-m-o(m)}$.
+It is important that the lower bound is achieved by circuits, which
+have support at most $m+1$. A lower bound for general irreducible
+zero-sum sequences would not suffice here. Take $m=d-1$ and compare
+the two bounds to obtain the formula.
+\end{proof}
+
+\newpage
+\section{Finite search and small dimensions}
+Pad vectors with zeros to length $d$ and permit nonnegative nonzero
+inputs. This does not change $b$, since a zero coordinate forces zero
+in the selected vector. For $d\ge2$ let $B_d=\lfloor d^{1+d/2}/2^{d-2}\rfloor$
+and set $B_1=1$. Feasibility of $s$ for $n$ is a transitive relation
+by the description in terms of opposite rows. If $s$ attains $b(n)$
+then $b(s)=\one{s}$, since any smaller choice for $s$ would work
+for $n$. Hence it suffices to find the largest norm at most $B_d$ of
+a vector admitting no strictly smaller choice.
+
+We can enumerate in nondecreasing coordinate order. For sorted $n$,
+if $i<j$ and $s_i>s_j$, swap these entries. For a row with signs
+$+,-$ at $i,j$ and the row with these signs exchanged, the two
+left sides in \eqref{sign} are in decreasing order and their upper
+bounds in nondecreasing order. Thus the swap preserves both inequalities.
+The component bounds are preserved too, since $s_j<s_i\le n_i\le n_j$.
+Repetition sorts $s$. A representative may therefore be discarded as
+soon as a previously retained sorted vector is feasible for it.
+Transitivity ensures no subsequent test needs the discarded vector.
+
+\begin{center}
+\begin{tabular}{rrrrlr}
+\toprule
+$d$ & $B_d$ & Inputs & $P(d)$ & Example $n$ & Graph order \\
+\midrule
+1 & 1 & 1 & 1 & $(1)$ & 3 \\
+2 & 4 & 8 & 2 & $(1,1)$ & 7 \\
+3 & 7 & 30 & 4 & $(1,1,2)$ & 23 \\
+4 & 16 & 358 & 8 & $(1,2,2,3)$ & 115 \\
+5 & 34 & 8836 & 16 & $(2,2,3,4,5)$ & 1251 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{verify.py} enumerates these inputs and checks
+the displayed witnesses by breadth-first search on the actual graphs
+of Theorem~\ref{box}. For example, for $(1,1,2)$ a tie requires
+$s_3=s_1+s_2$. The rows $(1,-1,-1)$ and $(-1,1,-1)$ then force
+$s_2,s_1>0$. This gives distance four. The asymptotic formula rules
+out extending the doubling pattern indefinitely.
+
+The program checks small dimensions. The sharp asymptotic uses the unrefereed circuit lower bound of Kuhlmann, Oertel and Wengiel.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:56 UTC (07:56 PST).
+Original manuscript completed 17 December 2026, 10:27 UTC (02:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/median-radius}{\texttt{problems/median-radius}}.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{Du}
+G.~Ducoffe. Radius functions in median graphs. In
+\href{https://ems.press/content/serial-article-files/53603\#page=20}{\emph{Median
+Geometry and Applications}}, Oberwolfach Report 8/2026, 504--507.
+Open Problem 2, p.~506. \href{https://doi.org/10.4171/OWR/2026/8}{doi:10.4171/OWR/2026/8}.
+\bibitem{CCD}
+J.~Chalopin, V.~Chepoi, F.~Dragan, G.~Ducoffe and Y.~Vaxès.
+\href{https://arxiv.org/abs/2503.15011}{On $G^p$-unimodality of radius functions in graphs:
+structure and algorithms}. arXiv:2503.15011v1 (2025).
+\bibitem{EP}
+Anonymous. \href{https://doi.org/10.5281/zenodo.22878369}{Superexponential
+strict-improvement distances in median graphs}. Evidence Press, version
+0.1.0-candidate, 21 September 2026, unrefereed.
+\href{https://github.com/ipitchford/median-radius-obstructions/blob/4b96b7d2cce61f7b23322bd83c898bd7b1a618b7/paper.md}{Manuscript and code}.
+\bibitem{Kr}
+A.~Kriebel. \href{https://aleckriebel.com/research/multiplicatively-weighted-centers-median-graphs/}{Multiplicatively
+weighted centers of median graphs in quasilinear time}. Zenodo, version 1.0, 14 October 2026.
+\bibitem{KOW}
+S.~Kuhlmann, T.~Oertel and N.~Wengiel.
+\href{https://arxiv.org/pdf/2611.14140\#page=10}{Davenport constants of
+high-dimensional integer sets}. arXiv:2611.14140v1 (2026),
+Eq.~(2.2), Lemma~3.1 and the proof of Theorem~1.1, Section~3.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,244 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Divisibility and denominator digits in the Erdős–Moser equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The Erdős--Moser equation}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Divisibility and denominator digits\\[.15em] in the Erdős--Moser equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:56 UTC (07:56 PST)\par}
+\end{center}
+
+\begin{abstract}
+If $1^k+\cdots+(m-1)^k=m^k$ with $k\ge2$, an integer calculation forces $k$ to be divisible by every integer through $5000$ and every prime factor of $m$ to exceed $200\,000$. We give a checkable reduction using multiplication of residues and a finite Fourier transform. Independently, for every $N\mid k$ we restrict the prime powers in the reduced denominator of $(k/N)/(2m-3)$. In the high-valuation case we determine its unit part modulo $p^{1+v_p(N)}$. These are necessary conditions. The Erdős--Moser conjecture remains open.
+\end{abstract}
+\newcommand{\vp}{v_p}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\section{Two restrictions on a putative solution}
+Write $S_k(x)=\sum_{j=0}^{x-1}j^k$. Throughout, $m,k$ are integers with
+\begin{equation}\label{eq}
+ S_k(m)=m^k,\qquad m>1,\quad k\ge2 .
+\end{equation}
+For odd $k$, pairing terms modulo $m-1$ shows that $m-1$ divides $2S_k(m)$, hence divides $2$. Neither $m=2$ nor $m=3$ works for $k\ge2$. Thus $k$ is even.
+
+Moree, te Riele and Urbanowicz \cite{MTU} excluded prime factors of $m$ below $10\,000$ and obtained an explicit multiple of $\lcm(1,\dots,200)$ dividing $k$. Kellner's extension to all primes below $1000$ is recorded in \cite[pp.~1--2]{GMZ}. Our first result increases both ranges.
+\begin{theorem}[Computer-assisted]\label{main}
+Under \eqref{eq},
+\[
+ D=\lcm(1,\dots,5000)\mid k,\qquad \gcd(m,200\,000!)=1.
+\]
+\end{theorem}
+Here $D$ has $2171$ decimal digits. Our second result concerns the fraction that Gallot, Moree and Zudilin \cite[Theorem 2]{GMZ} show must be a convergent of $(\log 2)/(2N)$. It applies without Theorem~\ref{main} and uses no search over convergents.
+\begin{theorem}\label{digits}
+Suppose $N\mid k$ is positive and write
+\[
+ \frac{P}{Q}=\frac{k/N}{2m-3},\qquad \gcd(P,Q)=1,\quad Q>0 .
+\]
+Every prime $p\mid Q$ exceeds $3$. Put $h=\vp(N)$ and $w=\vp(3^{p-1}-1)$. Then $\operatorname{ord}_p(3)\mid k$, where $\operatorname{ord}_p(3)$ denotes multiplicative order. If $p-1\nmid k$, then $\vp(Q)\le w$. If $p-1\mid k$, then
+\begin{equation}\label{unit}
+ \vp(Q)=h+w+1,\qquad
+ \frac{Q}{p^{h+w+1}}\equiv
+ \frac{2P(N/p^h)}{(p-1)^2}
+ \frac{3^{(p-1)p^h}-1}{p^{w+h}}\pmod {p^{h+1}} .
+\end{equation}
+\end{theorem}
+The equality for $\vp(Q)$ in \eqref{unit} is already in the proof of \cite[Theorem 2 and Lemma 2]{GMZ}. The extra information is the unit residue and the alternative for primes outside this case. For example, $5\mid Q$ and $5\nmid N$ force $\vp(Q)=2$ and $Q/25\equiv 2PN\bmod 5$, since $3$ has order $4$ and $(3^4-1)/5=16$. The theorem gives a local test. We claim no improvement to the lower bound on $m$.
+
+\section{A block of powers}
+Let $t$ be positive and $A=\vp(t)\ge1$, $b=\vp(k)$. For every $j\ge1$ with $j\le k$ we have
+\[
+ \vp\binom{k}{j}\ge b-\vp(j).
+\]
+In particular, arguments that agree modulo $p^A$ have $k$th powers agreeing modulo $p^{A+b}$. For odd $p$ the terms of degree $j\ge2$ in the shift by a multiple of $p^A$ vanish even modulo $p^{A+b+1}$.
+
+\begin{lemma}\label{block}
+For odd $p$,
+\[
+ S_k(t)\equiv
+ \begin{cases}
+ (p-1)t/p&\text{if }p-1\mid k,\\
+ 0&\text{if }p-1\nmid k
+ \end{cases}
+ \pmod {p^{A+b}}.
+\]
+When $p-1\nmid k$, choose a primitive root $g$ modulo $p$ and put
+\[
+ T_p(r)=\sum_{i=1}^{p-1}\left\lfloor\frac{gi}{p}\right\rfloor i^{r-1}\pmod p,
+ \qquad r=k\bmod (p-1),\quad 1\le r<p-1.
+\]
+Then $p\mid m$ in \eqref{eq} implies $T_p(r)=0$.
+\end{lemma}
+\begin{proof}
+First suppose $p-1\mid k$. Set $M=t/p$. In the sum over $i+pu$ for $0\le i<p$ and $0\le u<M$ the constant terms contribute $M\sum_i i^k$. Each nonzero $i$ has $i^k\equiv1\bmod p^{b+1}$. The linear terms vanish modulo $p^{A+b}$ since $\sum u=M(M-1)/2$. For $j\ge2$ the sum $\sum_{u<M} u^j$ is divisible by $p^{\max(0,A-2)}$. Indeed, the sum over a block of $p^a$ consecutive integers is divisible by $p^{a-1}$ for $a\ge1$, by grouping into $p$ equal blocks and reducing modulo $p^{a-1}$. Now $j-\vp(j)\ge2$ for $j\ge2$, proving the claim.
+
+Suppose $p-1\nmid k$. Lift $g$ to a positive $G$ coprime to $t$ by the Chinese remainder theorem. Multiplication by $G$ permutes the residues modulo $t$. Expanding the least nonnegative representatives to first order gives
+\begin{equation}\label{perm}
+ (G^k-1)S_k(t)\equiv ktG^{k-1}
+ \sum_{j=0}^{t-1}\left\lfloor Gj/t\right\rfloor j^{k-1}\pmod {p^{A+b+1}}.
+\end{equation}
+Since $G^k-1$ is a unit, the second block assertion follows. With $t=m$ we have $\vp(S_k(t))=kA\ge A+b+1$, so the sum on the right must vanish modulo $p$.
+
+Write $j=i+pu$ and $M=t/p$. Since $Gu\bmod M$ runs through all residues,
+\[
+ \sum_{u=0}^{M-1}\left\lfloor\frac{G(i+pu)}{pM}\right\rfloor
+ =\frac{(G-1)(M-1)}2+\left\lfloor Gi/p\right\rfloor .
+\]
+The first term disappears after summing against $i^{k-1}$ modulo $p$ because $k-1$ is odd. Replacing $G$ by $g$ changes the answer by a multiple of $\sum_{i=1}^{p-1}i^k=0$ in the field. This proves the test.
+\end{proof}
+
+No odd prime $p$ with $p-1\mid k$ can divide $m$, by the first case of Lemma~\ref{block}. Also $m$ is odd. Indeed, if $2^a\Vert m$ with $a\ge1$, then $S_k(2^a)\equiv2^{a-1}\bmod 2^a$ by induction, since pairing $j$ with $j+2^{a-1}$ doubles the sum at the previous level modulo $2^a$ for even $k$ and $a\ge2$. Hence $\vp(S_k(m))$ with $p=2$ would be $a-1$.
+
+\section{The denominator test}
+\begin{proof}[Proof of Theorem~\ref{digits}]
+Write $\Delta=2m-3$. The prime $2$ cannot divide $\Delta$, and $3\mid\Delta$ would imply $3\mid m$. For $p\mid Q$ set $A=\vp(\Delta)$, $b=\vp(k)$ and $d=\gcd(k/N,\Delta)$, so $\vp(d)=b-h$. Pairing $j$ with $\Delta-j$ gives
+\begin{align*}
+ S_k(\Delta)&\equiv2S_k(m-1)=2(m^k-(m-1)^k)\\
+ &\equiv2^{1-k}(3^k-1)\pmod{p^{A+b}} .
+\end{align*}
+If $p-1\nmid k$, Lemma~\ref{block} implies $\vp(3^k-1)\ge A+b$. Otherwise it gives $\vp(3^k-1)=A-1$. In this latter case $3^k\equiv1\bmod p$ by Fermat's theorem. Thus in both cases the order divides $k$ and lifting the exponent gives $\vp(3^k-1)=w+b$. This follows by expanding from the order of $3$, which divides $p-1$ and is prime to $p$. We obtain $A\le w$ in the first case and $A=w+b+1$ in the second. Subtract $\vp(d)$ to get the bounds for $Q$.
+
+In the second case $2^{1-k}\equiv2\bmod p^{b+1}$. Put $H=(p-1)p^h$. We obtain
+\[
+ (p-1)\frac{dQ}{p}
+ \equiv 2(3^k-1)\equiv 2\frac{k}{H}(3^H-1)\pmod {p^{A+h}} .
+\]
+For the last step, expand $(1+(3^H-1))^{k/H}$. With $j\ge2$ the valuation of its $j$th term is at least $b-h-\vp(j)+j(w+h)\ge A+h$. Now substitute $k=dPN$ and divide by $d p^{h+w}$, which has valuation $b+w=A-1$. Rearrangement gives \eqref{unit}.
+\end{proof}
+
+\section{Forcing divisors of the exponent}
+We give the reduction for the finite part of the proof. It is a version of the helpful-pair method of \cite{MTU}. The floor sum in Lemma~\ref{block} allows verification without a table of irregular primes.
+
+Let $q$ be an odd prime, $r$ a nonzero even residue modulo $q-1$ and $k\equiv r\bmod(q-1)$. If $q\nmid m$, complete blocks of $q$ consecutive terms have sum zero modulo $q$, hence
+\begin{equation}\label{ordinary}
+ S_r(i)\equiv i^r\bmod q\quad\text{for }i=m\bmod q,\quad 1\le i<q .
+\end{equation}
+If $q\mid m$, Lemma~\ref{block} requires $T_q(r)=0$. Thus $r$ is excluded if \eqref{ordinary} has no solution and $T_q(r)\ne0$. For $1\le i\le(q-1)/2$ the two positions $i,q-i$ are both checked by comparing $S_r(i)$ with $i^r$ and $-2i^r$, since $S_r(q-i)\equiv-S_r(i)-i^r$.
+
+Suppose now that $R=\ell^{a-1}\mid k$ and we want to prove $\ell^a\mid k$, for a prime $\ell$. Choose a positive power $L$ of $\ell$ and start with every unit $s\bmod L$ as a candidate for $k/R$. Take $c\mid k$ with $\ell\nmid c$ and $q=1+cRL$ prime. The uniquely determined exponent is
+\begin{equation}\label{force}
+ r=cR\,((s c^{-1})\bmod L),\qquad 0<r<q-1 .
+\end{equation}
+Indeed $cR\mid k$. All applications have $2\mid cR$. Remove each $s$ whose $r$ is excluded by $q$. When the list empties we have $\ell\mid k/R$.
+
+\paragraph{Starting divisors.}
+Each row of \texttt{seed.inc} records $(\ell,\ell^a,L)$ and a list of values $c$. Starting with $2\mid k$, the verifier checks in order that $R$ and every $c$ are already known divisors, checks primality, and empties all 64 lists using 464 auxiliary primes counted with multiplicity. It checks directly that every integer through $200$ now divides $k$. The seed also includes a few higher prime powers.
+
+\paragraph{Remaining divisors.}
+In each chain $200<\ell^a\le5000$ we take $L=16$ for $\ell=2$, $L=9$ for $\ell=3$ and $L=\ell$ otherwise. Test in ascending order all eligible $c\le1000$ dividing the product of the prime powers established in the seed, using $q<10^7$ and stopping as soon as the list empties. The antecedent $R\mid k$ is justified by induction on $a$, so the computations can run in parallel. Each of the 651 lists empties. This uses $11\,714$ auxiliary prime tests with multiplicity, the largest prime being $4\,816\,897$. The paired comparisons in \eqref{ordinary} run over $199\,066\,528\,592$ pairs of positions across the exponent lists. This proves $D\mid k$.
+
+\section{Excluding small prime divisors of the base}
+Let $p\le200\,000$ be an odd prime. Set
+\[
+ H=\gcd(D,p-1),\qquad L=(p-1)/H .
+\]
+If $L=1$, Lemma~\ref{block} already excludes $p\mid m$. Otherwise $p\mid m$ requires $k\bmod(p-1)=Ha$ for some $1\le a<L$ with $T_p(Ha)=0$. We compute all such indices at once.
+
+Choose a primitive root $g$ modulo $p$. In the field define
+\[
+ C_j=\sum_{\substack{1\le i<p\\ \log_g i\equiv j\bmod L}}
+ \frac{\lfloor gi/p\rfloor}{i},
+ \qquad
+ T_p(Ha)=\sum_{j=0}^{L-1}C_j (g^H)^{aj}.
+\]
+The first equality defines the coefficients using the index of $i$ in the cyclic group. The second follows by substitution. The verifier also uses the same grouping for the auxiliary primes in \eqref{force} with $H=cR$.
+
+\paragraph{Exact transform.}
+Here $H$ is even. Put $z=g^{H/2}$ and let $n$ be the least power of two at least $2L$. In arrays of length $n$ set
+\[
+ U_j=C_jz^{j^2}\quad(0\le j<L),\qquad
+ V_{j\bmod n}=z^{-j^2}\quad(-L<j<L)
+\]
+and fill all remaining entries with zero. For $0\le a<L$, the cyclic convolution entry $(U*V)_a$ equals $z^{-a^2}T_p(Ha)$ modulo $p$ when $a>0$, by $j^2-(a-j)^2=2aj-a^2$.
+
+Use representatives between $0$ and $p-1$. Each integer convolution entry is at most $L(p-1)^2$, strictly below the product of the primes $998244353$ and $1004535809$. We compute the convolution separately modulo each prime by a radix-two number-theoretic transform, then use the Chinese remainder theorem before reducing modulo $p$. The verifier checks the size bound, the primality of the moduli and the nonsquare condition on $3$ that ensures $3^{(q-1)/n}$ has order $n$ for each transform modulus $q$. In both cases $2^{21}\mid q-1$ and $n\le2^{21}$. The proof uses no floating-point arithmetic.
+
+\paragraph{Remaining indices.}
+Across $17\,983$ odd primes we obtain $3801$ transforms and $92\,758\,866$ nonzero indices. The zero tests leave $836$ pairs $(p,r)$ on $712$ primes, where $r=Ha$. Each row of \texttt{helpers.txt} gives $p,r,c$ in this order. The verifier matches the entire ordered output before accepting the certificate, with a check for trailing data.
+
+For each such pair take $\ell$ to be the smallest prime dividing $L$ and $R=\ell^{v_\ell(r)}$. The verifier checks $\ell R\mid p-1$ explicitly. Thus $k/R\equiv r/R\bmod\ell$. Using \eqref{force} with $L$ there replaced by $\ell$ and the supplied $c\le5000$, we have $c\mid k$ from the first part of the theorem. The code checks $\ell\nmid c$, primality of $1+cR\ell$ and exclusion of the indicated residue. All $836$ pairs are excluded. The largest auxiliary prime is $20\,934\,691$. Together with oddness of $m$ this proves Theorem~\ref{main}.
+
+\section{A consequence and the remaining gap}
+Let $B$ be the product of the primes up to $5000$. The first part of Theorem~\ref{main} restricts $m$ to at most $\varphi(B)$ classes modulo $2DB^2$. To see this, for odd $p\mid B$ put $a=\vp(D)$ and $m=tp+r$, $1\le r<p$. Each unit has $k$th power $1$ modulo $p^{a+1}$, while each multiple of $p$ contributes zero. Counting gives
+\[
+ t(p-1)+r-1\equiv1\pmod {p^{a+1}},
+\]
+fixing $t$ modulo $p^{a+1}$ for each $r$. At $2$, since $2^{12}\mid k$, every odd $k$th power is $1$ modulo $2^{14}$. This follows by squaring from the fact that odd squares equal $1$ modulo $8$. Thus $(m-1)/2\equiv1\bmod 2^{14}$, consistent with the stronger exact valuation in \cite{MTU}. Combining the classes gives the asserted modulus. The fraction of allowed classes is below $10^{-4305}$.
+
+Even a very small fraction of a fixed residue system can support infinitely many candidates. The exponent sieve would exclude every positive $k$ if it forced divisibility by arbitrarily large prime powers. The finite computations here provide no such uniform statement.
+
+\paragraph{Verification and disclosure.}
+The accompanying \texttt{verify.cpp} checks the certificate with exact integer arithmetic. Its direct regression tests compare the transforms and residue tests to ungrouped sums for odd primes through $257$. The supplemental \texttt{check\_digits.py} tests identities used in the proof of Theorem~\ref{digits} and checks the two decimal size statements by integer comparison. External review of the mathematics and the finite calculation remains pending.
+
+The C++ verifier checks the divisibility certificate and the excluded prime divisors. Python checks sizes and local identities. The analytic argument remains on paper.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:56 UTC (07:56 PST).
+Original manuscript completed 17 December 2026, 11:51 UTC (03:51 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser}{\texttt{problems/erdos-moser}}.
+
+\begin{thebibliography}{9}
+\bibitem{MTU} P. Moree, H. J. J. te Riele and J. Urbanowicz.
+\href{https://ir.cwi.nl/pub/1498/1498D.pdf}{Divisibility properties of integers $x,k$ satisfying $1^k+\cdots+(x-1)^k=x^k$}.
+\emph{Math. Comp.} 63 (1994), 799--815.
+\bibitem{GMZ} Y. Gallot, P. Moree and W. Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation $1^k+2^k+\cdots+(m-1)^k=m^k$ revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\end{thebibliography}
+\end{document}

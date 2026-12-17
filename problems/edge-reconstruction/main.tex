@@ -1,0 +1,771 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Edge reconstruction at average degree fifty-eight},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Edge reconstruction at average degree fifty-eight}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Edge reconstruction at average degree fifty-eight\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:56 UTC (07:56 PST)\par}
+\end{center}
+
+\begin{abstract}
+We propose that every finite simple graph on $n$ vertices with at least
+$29n$ edges is determined by the multiset of its single-edge deletions.
+The conjectured range begins at four edges. The argument builds on
+the degree-ordered spanning tree and component polynomials of Cogentic,
+whose November 2026 manuscript gives $1000n$. A later GitHub note
+proposes $40n$ conditional on structural arguments there. We use a triangular
+matrix estimate for multiplicities, a simultaneous count for vertices
+with identical neighborhoods, and a summation over the largest degrees of
+nested components. The proof includes an elementary check on 62 integers.
+\end{abstract}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\lgp}{\log_+}
+\newcommand{\wh}{\widehat}
+\newcommand{\ellone}{\ell^1}
+\section{Counting embeddings of one tree}
+
+\begin{theorem}
+A finite simple undirected graph on $n\ge 4$ vertices with $m\ge 29n$
+edges is reconstructible from its edge deck.
+\end{theorem}
+The deck retains all vertices on every card, with card multiplicities.
+This is a partial result on Harary's conjecture \cite{harary}. The
+bound concerns average degree alone, with no regularity condition.
+Two recent GitHub notes address related arguments.
+The $40n$ refinement \cite{forty} likewise charges excess over a
+per-child allowance. The repeated-neighborhood argument \cite{colors}
+uses color changes and the decreasing histogram property also seen
+below. We give the argument in detail, specifying which ingredients we use
+from \cite{google}. In particular, we do not assume its density theorem.
+
+All logarithms are to base two unless denoted by $\ln$. Write
+$\lgp x=\max(0,\log x)$. Suppose there is a counterexample. Strip
+isolates from the two nonisomorphic graphs with identical edge decks
+and call the resulting graphs $G,H$, now of order $n$ and size
+$m\ge29n$. We use the classical reductions and M\"uller counting argument \cite{muller} collected in
+\cite[Proposition 2.1 and Lemmas 2.2--2.3]{google}.
+Both graphs are connected, have identical edge decks, degree sequences
+and vertex decks, and $m<n\log n$. For every spanning tree $T$ of $G$,
+at least $2^{m-n}|\Aut G|$ permutations of $V(G)$ map the edges of $T$
+into $G$. Indeed, the difference of the numbers of bijections into $G$
+and $H$ preserving an edge subset vanishes on all proper subsets.
+Inversion gives difference $(-1)^{m-|S|}|\Aut G|$ for those preserving
+exactly $S$. Sum the positive differences for $S\supseteq E(T)$.
+In particular $n>2^{29}$.
+
+Take the tree of \cite[Lemma 3.1]{google}, built by Kruskal's algorithm
+in ascending order using a total order refining vertex degrees and comparing the larger
+endpoint first, then the smaller. Root it at the greatest vertex.
+Put
+\[
+ D=2^{18},\qquad D_p=2^pD,\quad L_p=\log D_p,\quad
+ A_p=\{v:d(v)\ge D_p\},\quad a_p=|A_p|,\quad B_p=V\setminus A_p .
+\]
+Here $V=V(G)$ and $d(v)$ denotes degree in $G$. Levels $p\ge0$ with $A_p$ empty
+are omitted. Set $U_p=A_p\setminus A_{p+1}$.
+The tree restricts to a spanning tree of each component of $G[B_p]$.
+Contract these components. A component incident to at least two tree
+edges is called a bridge at this level. Otherwise it hangs from its
+least neighboring vertex in $A_p$, by the edge ordering. Deleting
+the hanging components leaves a tree with at most $2a_p-2$ edges,
+since the bridges form an independent set of degree at least two.
+In fact at most $a_p-1$ of the surviving edges leave high parents.
+Charge an edge to its high child, or, if the child is a bridge,
+to a high child of that bridge. Such a child exists since the
+bridge is not a leaf, and all charges reach distinct nonroot vertices.
+
+Let $\mathcal P_p$ be the hanging components with parent in $U_p$.
+The type of a component records its graph and every vertex's exact
+set of neighbors in $A_p$, up to label-preserving isomorphism. Use $t$
+for the number of copies of a type in $\mathcal P_p$. Write $C$ for
+one such copy and $h(C)=\max_{v\in C}d(v)$, constant within the type.
+At all levels jointly,
+\begin{equation}\label{auto}
+ |\Aut G|\ge\prod_{p,\mathrm{types}} t!,\qquad
+ \sum_{p,C\in\mathcal P_p}h(C)\le2m,\qquad
+ \sum_p D_pa_p\le4m.
+\end{equation}
+For the first bound one can exchange copies by fixed isomorphisms.
+At any level $q$, lower-level exchanges stabilize each member $C$ of
+$\mathcal P_q$ setwise. Indeed, if $C$ meets the lower high set, a
+vertex of $C$ is fixed. Otherwise $C$ is itself a lower component
+with parent in $U_q$, so is untouched. Thus ordered products of these
+exchanges are distinct. For the second bound, components from different
+levels are disjoint or nested. If a lower component in the list lies
+inside a higher one, its parent also lies inside, of degree strictly
+greater than its maximum. Hence chosen maximizing vertices are distinct.
+The last bound follows by summing the geometric sequence at each vertex.
+
+Set
+\[
+ R=\sum_{q\ge1,\,\mathrm{types}} t\lgp\frac{D_q}{Dt}.
+\]
+Writing $d=2m/n$, the tree count implies
+\begin{equation}\label{main}
+ m-n\le\log n+n\log d+n\log(2eD)+
+ \sum_qa_q(L_q+1)+R .
+\end{equation}
+Write $c_u$ for the number of children of $u$. Exposing the vertices
+in tree order gives at most $n\max_\sigma\prod_u d(\sigma u)^{c_u}$ choices.
+One may always bound the number of leaves of a finite decision tree by
+the largest product of branching bounds along a path, by splitting
+unit mass equally at each branch. The sum of
+$c_u\log(d(\sigma u)/c_u)$ over $c_u>0$ is at most $n\log d$ by
+concavity and $d\ge58$. In $\sum c_u\log c_u$, each child of a
+vertex below degree $2D$ costs at most $\log(2D)$. For $q\ge1$ a child
+of a vertex in $U_q$ costs at most $L_q+1$. At most $a_q$ such edges survive
+in the contracted tree after removing hanging components. For the rest
+subtract $\log(t!)\ge t\log(t/e)$ using \eqref{auto}. After
+allowing $\log(2eD)$ per child, a group has excess at most
+$t\lgp(D_q/(Dt))$. This gives
+\eqref{main}.
+
+\section{A common bound for permutations on the high vertices}
+
+We give an estimate for level $p$ and write $A=A_p$, $B=B_p$.
+Let $S=\Aut(G)|_A$ denote the group of restrictions. Define
+\begin{align}
+ \Lambda_p={}&1+\log n+4a_pL_p+
+ \sum_{q\ge p}a_q(L_q+1)+M_p,\label{lambda}\\
+ M_p={}&\sum_{q>p}\sum_{\substack{\mathrm{types\ in}\ \mathcal P_q\\
+ |C|\ge2,\ h(C)\ge D_p}}
+ t\log\frac{2eD_q}{t}.\notag
+\end{align}
+\begin{lemma}\label{count}
+Let $\Sigma$ be any set of permutations $\sigma$ of $A$ preserving
+$G[A]$ and meeting the following bridge condition. Each bridge with at least two vertices must have a copy among components
+of $G[B]$ with labels mapped by $\sigma$. For a singleton bridge it
+suffices that its mapped label occur at some vertex of $B$.
+Suppose for every such permutation
+$\sum_{u\in A}(d(\sigma u)-d(u))_+\le D_p^2 J$.
+Then
+\[
+ \log(2|\Sigma|/|S|)\le\Lambda_p+J/100 .
+\]
+\end{lemma}
+
+\begin{proof}
+This uses the tree pruning of \cite[Lemma 3.4 and Proposition 6.4]{google}
+with a degree allowance. Remove also the set $Z$ of high vertices that
+are singleton members of $\mathcal P_q$ for $q>p$. These are tree
+leaves, independent in $G$ with all neighbors in $A\setminus Z$.
+Once a permutation has been recorded on $A\setminus Z$, the number
+of possible extensions is at most the order of the subgroup $S_0$ of
+$S$ fixing $A\setminus Z$ pointwise. Indeed two extensions differ by
+an automorphism of $G[A]$ permuting $Z$ only, extending by the identity.
+Also $|S|/|S_0|$ is at least the product of $t!$ over the types in
+$M_p$. Each such component contains a vertex in $A\setminus Z$,
+since vertices in $Z$ have no neighbors in $B$ or each other. Thus
+the ordered exchanges in \eqref{auto} remain distinguishable on
+$A\setminus Z$ by the same stabilization argument.
+
+Traverse the remaining tree from its root, with at most $n$ initial
+choices. Each edge leaving a high parent $u$ needs at most $d(\sigma u)$
+choices, recording a high neighbor or the image of the entry vertex of
+a bridge in a witnessing copy. When a bridge is reached, record the
+images of all its still unrecorded high neighbors. If their number is
+$s$, this costs at most $(16D_p)^s$ by
+\cite[Lemma 5.1(2)]{google}. In detail, the entry image determines
+the target component in the nonsingleton case. Relative to any one
+witness, alternatives act by automorphisms fixing the entry and
+permuting the boundary, fixing already recorded points. For a singleton,
+its image vertex has fewer than $D_p$ neighbors.
+
+For completeness, the nonsingleton group bound follows as in the
+cited lemma. Every prime $l$ dividing the group induced on the $s$
+unrecorded neighbors is less than $D_p$. Otherwise Cauchy's theorem
+gives an element of order $l$ on those neighbors. Lift it to the
+automorphism group acting on the component with its boundary and take
+a power removing the prime-to-$l$ part of its order. It still moves
+a boundary point. But from the fixed entry, a permutation of
+$l$-power order must fix all neighbors of each fixed component vertex
+since there are fewer than $l$ of them. Connectivity gives a
+contradiction. The restriction group has order dividing $s!$.
+Legendre's formula therefore bounds its log order by
+$s\sum_{l\le D_p}\log l/(l-1)$ over primes.
+
+To check the constant, $\prod_{l\le x} l\le4^x$ for integers $x\ge1$
+by induction. For $x=2k+1$ the primes above $k+1$ divide
+$\binom{2k+1}{k}\le4^k$, and even $x>2$ introduces no new prime.
+Using $\lfloor x/l\rfloor\ge x/l-1$ in $x!$ yields
+$\sum_{l\le x}(\ln l)/l\le\ln(4x)$. Moreover, summation by parts gives
+\[
+ \sum_{j\ge2}\frac{\ln j}{j(j-1)}
+ =\ln2+\sum_{j\ge2}\frac{\ln(1+1/j)}{j}
+ \le\ln2+\frac14+\frac19+\frac1{16}+\int_4^\infty\!y^{-2}\,dy
+ <\ln4 .
+\]
+This proves the stated bound. Thus all bridges together cost at most
+$a_p(L_p+4)$ bits.
+
+If $c_u'$ edges leave $u$ in this traversal, then $c_u'\le d(u)$
+and $\sum c_u'\le a_p$. Put $\epsilon=(256D_p^2)^{-1}$. From
+$1+x\le\epsilon^{-1}\exp(\epsilon x)$ for $x\ge0$,
+\[
+ \sum c_u'\log\frac{d(\sigma u)}{d(u)}\le
+ a_p(8+2L_p)+J/(256\ln 2).
+\]
+For $u\in U_q$, the remaining charge per edge is at most $L_q+1$.
+At most $a_q$ edges survive pruning at level $q$. The others are
+precisely the entry edges of the copies counted by $M_p$. Indeed a
+hanging branch at $q$ survives pruning at $p$ precisely when it
+contains a high vertex at $p$, and the extra deletion of $Z$ removes
+exactly the singleton cases. If such a branch contains no high vertex,
+it is a hanging component already at $p$. If it does, its path to a
+high vertex survives contraction and pruning. Subtract the factorials
+above to get $M_p$. The two overhead terms in $a_p$ are bounded by
+$4a_pL_p$. This proves the estimate.
+\end{proof}
+
+\section{Multiplicity estimates by triangular matrices}
+
+We need a calculation for arrays of coefficients indexed by words
+$a=(a_i)$ of integer colors between $0$ and $N$. At position $i$ only
+colors $a_i\ge e_i$ are allowed, for fixed floors $e_i$. For $b<c$
+let $E_{bc}$ send a word to the sum of words obtained by changing one
+$c$ to $b$ wherever the floor allows. Extend linearly. If an array
+$F$ is killed by all $E_{c-1,c}$, it is killed by all $E_{bc}$, by
+$[E_{bj},E_{jc}]=E_{bc}$ for $b<j<c$. It is invariant under the
+simultaneous action of any unit upper triangular matrix $U$, acting at
+each position by its submatrix on the permitted colors. Indeed elementary
+upper triangular shears act by $\exp(\lambda E_{bc})$, and restriction
+to a final segment respects triangular products.
+
+\begin{lemma}\label{matrix}
+Suppose $F$ is as above, all its words have the same color histogram,
+and $F_a\ne0$. Choose disjoint integer intervals $[b,c]$ of colors.
+For every position $i$ with $a_i\in[b,c]$ require either $e_i\le b$
+or $a_i=e_i$. Writing $s(j)$ for the number of ones in the binary
+expansion of $j$, we have
+\[
+ \log\frac{\|F\|_1}{|F_a|}\ \ge \sum_{[b,c]}\sum_{i:\ b\le a_i\le c,\ e_i\le b}s(a_i-b).
+\]
+\end{lemma}
+\begin{proof}
+In each interval use the Vandermonde matrix $V_{jk}=z_k^j$ with indices
+starting at zero. The sequence begins $z_0=1$ and is extended in blocks
+by $z_{2^r+k}=\exp(\pi\mathrm i/2^r) z_k$ for $0\le k<2^r$.
+Thus the first $2^r$ points are the $2^r$th roots of unity. Put
+$P_j(z)=\prod_{k<j}(z-z_k)$. Recursion, removing the first full
+power-of-two block, gives
+\[
+ \max_{|z|=1}|P_j(z)|=|P_j(z_j)|=2^{s(j)}.
+\]
+Indeed the removed factor is $z^{2^r}-1$ of modulus two at $z_j$,
+and the remaining points and evaluation point are rotated together.
+Writing the monomials in the monic Newton basis gives $V=LDU$,
+with $L$ unit lower triangular, $D_{jj}=P_j(z_j)$, and
+$U_{jk}=P_j(z_k)/D_{jj}$ unit upper triangular with entries of modulus
+at most one. Combine these matrices blockwise and use identity
+elsewhere.
+
+At each position multiply the three restricted factors in that order.
+The rightmost factors fix $F$. The diagonal factors act by a common
+scalar because the histogram is fixed. The lower factors can only
+increase the sum of the colors, so the coefficient at $a$ is unchanged
+after this last step. In row $a_i$ the product has entries bounded by
+one if the entire block is present. If the block is cut by a floor,
+$a_i=e_i$ and this row has entries bounded by the corresponding
+diagonal modulus. Apply the triangle inequality and cancel those
+diagonal factors.
+\end{proof}
+
+\section{Components containing edges}
+
+\begin{lemma}\label{multi}
+At every level $p$ the types in $\mathcal P_p$ with at least two
+vertices satisfy
+\[
+ \sum_{\mathrm{types}:\ |C|\ge2}\log(1+t)\le11\Lambda_p.
+\]
+\end{lemma}
+\begin{proof}
+Use all components of $G[B_p]$ containing edges, with multiplicity
+$\mu_i$ for type $i$. Include zero coordinates for missing types.
+The corresponding unlabeled connected graph is called its shape.
+If there is only one such component or fewer than four internal edges
+the assertion is immediate. Otherwise we recall the polynomial
+construction from \cite[Lemma 6.1]{google}. Its proof needs only
+the equality of edge decks and degree lists, and the component and
+edge counts just specified.
+
+Write $A=A_p$, $B=B_p$. The cards losing an edge internal to $B$
+are recognized by retaining the full value of
+$\sum_v(d(v)-D_p+1)_+$. Thus $G[B]$ and its counterpart in $H$
+have equal edge decks. Removing isolates leaves a disconnected graph,
+so they are isomorphic by the same classical reductions as above.
+Matching one such card identifies $G$ and $H$ outside the internal
+edges of $B$. Let $\Gamma$ consist of automorphisms of $G[A]$
+preserving the multiset of labels of all vertices of $B$, with a label
+equal to the vertex's full neighborhood in $A$. This group preserves
+every high degree. The component multiplicity vectors $\mu,\nu$
+of $G,H$ on types with edges lie in disjoint $\Gamma$-orbits. Indeed
+the singleton labels can be recovered by subtraction. The stabilizer
+of $\mu$ is $S=\Aut(G)|_A$.
+
+Form the signed polynomial
+\[
+ P=\sum_{\pi\in\Gamma}(x^{\pi\mu}-x^{\pi\nu}).
+\]
+The degree in each shape is the number of components of that shape,
+the same for all monomials. For each shape $Q$ it satisfies
+$\sum_{i:\,\mathrm{shape}(i)=Q}\partial_i P=0$.
+To recall why, deleting an edge in a component replaces its variable
+by the monomial for the remaining components with edges. The sum of
+these replacements applied as a derivation to $P$ vanishes by the
+card bijection, since the induced high permutation lies in $\Gamma$.
+The unique decreased shape degree identifies the input shape $Q$.
+The total output degree then distinguishes the number of components
+with edges produced. By induction the sum of partial derivatives on
+all smaller shapes kills $P$. Commuting this sum with the replacement
+derivation once or twice, according as one or two components remain,
+gives a positive constant times the desired derivative sum. The case
+of no remaining component is immediate.
+
+For a shape of degree at least three, all terms have the same
+histogram of multiplicities in its coordinates. To see this, set all
+other variables to one separately on the positive and negative sums.
+The derivative identity gives equality of the histograms after
+deleting one occurrence, weighted by the number of deletions. For
+total degree $l$, the average of $\sum_i\binom{a_i}{j}$ after deletion
+is $(1-j/l)\sum_i\binom{a_i}{j}$. Thus these sums are known for $j<l$.
+The case of a single occupied coordinate is recognized by $j=2$.
+Otherwise downward substitution gives all multiplicities. In such
+a shape the derivative identity splits by the source color $j$,
+as different $j$ give different resulting histograms. Dividing by
+$j$ gives precisely the annihilators $E_{j-1,j}$.
+
+Call the shapes of degree at least three large. We estimate three
+parts of the target $x^\mu$. In each estimate all positive contributors
+must have at least one copy at every type of a nonsingleton bridge.
+Their permutations $\sigma=\pi^{-1}$ then meet Lemma~\ref{count}
+with $J=0$, since singleton bridge labels are preserved in the
+aggregate. In particular the number of positive contributors counted
+with multiplicity is at most $2^{\Lambda_p-1}|S|$. The coefficient
+of the target in $P$ is $|S|$.
+
+\smallskip
+\noindent\emph{Large shapes with multiplicities at least two.}
+Fix all small shapes at their target values, and in each large shape
+fix the set of positive coordinates to its target. These projections
+commute with all color changes between positive colors. Apply
+Lemma~\ref{matrix} on $[1,N]$, taking $N$ large enough. Here the
+norm is at most twice the positive mass if any target color is at
+least two. Indeed an annihilator $E_{j-1,j}$ with $j\ge2$ then has
+constant positive column sum on these words, forcing the signed sum
+to vanish. Thus
+\[
+ \sum_{i\ \mathrm{large}:\ \mu_i>0}s(\mu_i-1)\le\Lambda_p.
+\]
+Let $r_j$ count occurrences of color $j\ge1$ in this array's common
+histogram. Then $r_j\ge r_{j+1}$. In fact with $E=E_{j,j+1}$
+the commutator $[E,E^*]$ acts by $r_j-r_{j+1}$, and its inner product
+against the array is nonnegative since $E$ kills the array. Here the
+adjoint is on the full word space over positive colors at occupied
+positions. Now
+$2\sum_{i=0}^{l-1}s(i)\ge\log(l!)$ for all $l$.
+Splitting into even and odd indices proves this by induction, using
+$\binom{2j}j\le 2^{2j}$ and
+$\binom{2j+1}j\le2^{2j}$. Summing the inequality with weights
+$r_l-r_{l+1}$ yields
+\[
+ \sum_{i\ \mathrm{large}:\ \mu_i\ge2}\log(1+\mu_i)
+ \le2\sum_{j\ge1}r_j\log j\le4\Lambda_p .
+\]
+
+\smallskip
+\noindent\emph{Large shapes with multiplicity one.}
+Fix all small shapes, all positions with target color at least two,
+and exclude colors above one elsewhere. Also fix at one each bridge
+position of target color one. The remaining array is killed by
+$E_{0,1}$, since a lowering at a pinned one cannot produce that one.
+With at least one remaining target one, the signed sum is zero as
+before. Lemma~\ref{matrix} on $[0,1]$ bounds the number of remaining
+ones by $\Lambda_p$. At most $a_p$ were pinned.
+
+\smallskip
+\noindent\emph{Small shapes.}
+Fix the large shapes, then differentiate once at each distinct small
+bridge type, at most $a_p$ times in total. This ensures bridge coverage,
+inflates any positive contribution by at most $2^{a_p}$, and retains
+a target coefficient of at least $|S|$. The derivative sums on small
+shapes still vanish. If the remaining degree is positive, the signed
+sum vanishes, so the logarithm of the norm divided by the target
+coefficient is at most $\Lambda_p+a_p$. Each active shape of degree
+one or two costs at least $\log(4/3)$ bits of this budget. Here is
+the coefficient argument explicitly. On an exponent vector $u$ use
+the following linear functional on monomials, specified by its value
+at $x^u$, for the indicated target in that shape.
+\[
+ \begin{array}{c|c}
+ x_i&u_i-1/2\\
+ x_i^2&\binom{u_i}{2}-u_i/2+1/4\\
+ x_ix_j,\ i\ne j&(u_i-1/2)(u_j-1/2)
+ \end{array}
+\]
+The leading binomial product selects the target in a fixed degree.
+Every lower-degree term sums to zero in that shape with all other
+coordinates fixed, by translating all variables of the shape by the
+same scalar and taking coefficients. Multiply the functionals for
+all active shapes. Each has modulus at most $3/4$, proving the claim.
+Since $2/\log(4/3)<5$, the total original degree of small shapes
+is at most $a_p+5(\Lambda_p+a_p)$, also when no degree remains.
+Together the three estimates give the lemma, since $t\le\mu_i$ and
+$7a_p\le\Lambda_p$ by $L_p\ge18$.
+\end{proof}
+
+\section{Summing the cost of nested components}
+
+\begin{lemma}\label{sum}
+For $\alpha_p=D_p/L_p$ we have
+$\sum_p\alpha_p\Lambda_p\le36m$.
+\end{lemma}
+\begin{proof}
+Write $Y$ for this sum. The ratio
+$\alpha_{p-1}/\alpha_p\le19/36$ gives
+$\sum_{p\le q}\alpha_p\le(17/8)\alpha_q$.
+Also $\sum_p\alpha_p\le (17/8)n/\log n$ since $x/\log x$ is increasing
+in this range and $D_p<n$. The terms in \eqref{lambda} before $M_p$
+therefore contribute at most $3n+16m+9m$, by \eqref{auto}.
+For the last summand use $(17/8)(19/18)\cdot4<9$.
+
+Consider a type at level $q$ with $h=h(C)\ge D$ and $|C|\ge2$.
+Put $z=\log(2eD_q/t)$. The sum of $\alpha_p$ over levels with
+$D_p\le h$ is at most $(17/8)h/\log h$, so this type contributes
+at most $(17/8)htz/\log h$. If $z\le2\log h$ this is at most
+$(17/4)ht$, summing to at most $8.5m$ by \eqref{auto}. Otherwise
+\[
+ \frac{17htz}{8(\log h)\alpha_q\log(1+t)}
+ \le\frac{17e h}{4\log h}\,2^{-z}z(1+z)
+ \le\frac{17e(1+2\log h)}{2h}<0.004 .
+\]
+Indeed $L_q\le\log(1+t)+z$, and $2^{-z}z(1+z)$ decreases for
+$z\ge36$. Lemma~\ref{multi} bounds this last part by $0.044Y$.
+Thus $Y\le3n+33.5m+0.044Y$, as required.
+\end{proof}
+
+\section{Singleton components}
+
+We handle all degrees within a level at once. Set $q=p+1$. Among
+singleton types of $\mathcal P_q$ consider any collection satisfying
+\[
+ d(v)<D_p,\qquad t\le u<2t,\qquad u\le D_p ,
+ \tag{*}
+\]
+where $u$ is the size of the entire open twin class of $v$, meaning
+the vertices with exactly the same open neighborhood. They are
+isolated in $G[B_p]$ and $G[B_q]$, with all neighbors in $A_q$.
+\begin{lemma}\label{single}
+For any such collection,
+$\sum_{\mathrm{types}}\log(1+u)\le12\Lambda_p$.
+\end{lemma}
+\begin{proof}
+Write $A=A_p$ and $B=B_p$. Choose some of the types, say $J$ of
+them. In a first application, all chosen types have $u\ge2$ and we
+remove $\lfloor u/2\rfloor$ vertices per type from its $t$ hanging
+copies. Each high vertex loses at most half its neighbors, since it is adjacent to all or none of each selected twin class. In a second application, only types with $u=1$ are chosen
+and removed, in such a way that each vertex of $A_q$ loses at most
+half its neighbors. In both cases, writing $W$ for the removed set,
+the graph $K=G-W$ has high vertices at threshold $D_p$ precisely $A$.
+Also $W$ avoids every bridge at level $p$ because all its vertices
+are singleton tree leaves. Assume $J>0$.
+
+For a graph $X=G,H$, sum over all induced embeddings $f:K\to X$.
+Index variables by subsets $i$ of $A$. The exponent $r_i$ counts
+vertices outside the image whose neighborhood in $f(A)$ pulls back
+to $i$. Write $P_X=\sum_f x^{r(f)}$ and $P=P_G-P_H$.
+This is the induced-embedding polynomial of
+\cite[Lemma 8.1]{google}. It has degree $|W|$ and is killed by
+$\sum_i\partial_i$, because marking one omitted vertex and forgetting
+it is exactly summation over single-vertex cards. Thus the positive
+and negative masses before cancellation agree.
+
+Every $f$ maps $A$ bijectively onto the high vertices of $X$, by
+degree and cardinality. The number of edges among the low vertices of
+$X$ is the same for $G,H$, by the edge-deck test of
+Lemma~\ref{multi}. They are all present in $K$, so each omitted
+vertex is isolated among the low vertices of $X$. The nontrivial
+low components are mapped isomorphically onto those of $X$.
+For each $i$, write $e_i$ for the number of isolated low vertices
+of $K$ with label $i$, and $a_i=e_i+r_i$ for the full number in
+$X$ under this labeling. The target word $a^0$ comes from the
+inclusion in $G$. Its coefficient in $P$ is positive, as any embedding
+with this word extends to an isomorphism.
+
+For $X=G$, the restrictions $\sigma=f|_A$ meet Lemma~\ref{count}.
+All bridges survive, and total positive degree excess is at most the
+number of edges lost, at most $D_p^2 J$ by (*).
+For a fixed restriction the number of embeddings is
+\begin{equation}\label{weight}
+ C_X\prod_i\binom{a_i}{e_i}.
+\end{equation}
+Indeed the nontrivial low components can be matched in a constant
+number of ways whenever a match exists, by composition with
+label-preserving automorphisms of the corresponding part of $K$.
+The remaining choices are injections into the isolated classes, with
+$\prod_i e_i!$ absorbed into $C_X$. Exactly $|S|$ restrictions into
+$G$ give the target. In particular, if each positive restriction is
+given the same weight and total negative mass equals total positive
+mass, the logarithmic norm ratio at the target is at most
+\[
+ B(J)=\Lambda_p+J/100. \tag{**}
+\]
+
+\smallskip
+\noindent\emph{Several vertices per class.}
+Suppose first that $G$ has an open twin class of size at least three
+anywhere. We detail why the histogram of $a$ is the same in every
+word. This uses the twin observation of \cite[Lemma 7.1]{google}.
+Deleting a vertex of a nonsingleton twin class keeps the number of
+classes unchanged, as a remaining twin witnesses any old distinction.
+Deleting a singleton decreases the class count. Also $H$ has a
+nonsingleton class, since deleting a vertex outside a triple of
+twins in $G$ gives a triple in the matched card, which can split into
+at most two classes on restoring a vertex. Such an outside vertex
+exists by connectedness. Thus the maximum class count among the cards
+equals the common original count $s$.
+
+The multiset of all twin sizes is determined in this case. One direct
+way to see this is to use the cards retaining $s$ classes. If the
+original sizes are $w_i+1$ with $l=\sum w_i=n-s$, each deletion from
+position $i$ has weight $w_i+1$ and gives excess vector $w-\mathbf1_i$
+when $w_i>0$. Weighting each such card by the product of its class
+sizes changes the weights to $w_i\prod_j(w_j+1)$. Normalizing gives
+ordinary deletion of one of $l$ occurrences. For $l\ge3$ the
+binomial-moment argument of Lemma~\ref{multi} applies. If $l=2$,
+the number of cards retaining $s$ is three for one triple and four
+for two pairs.
+
+In the present removal of partial classes, $K$ still has $s$ classes.
+Consequently any embedding into either graph meets every twin class
+and no two classes merge on restriction. Every isolated low vertex
+of $K$ has degree below $D_p$ and all its neighbors in $A$, so its
+twins also lie among these isolated low vertices. The same holds in
+the full graph. Since only these classes gain vertices, the common
+full histogram with the fixed unaffected classes removed gives exactly
+the histogram of the positive $a_i$, and hence also of their zeros.
+
+Reindex $P$ by $a=e+r$ and divide its coefficients by
+$\prod_i\binom{a_i}{e_i}$ to form the array $F$. Its positive
+restrictions now have identical weight. In the derivative identity
+at word $a-\mathbf1_i$, the factor
+$(a_i-e_i)\binom{a_i}{e_i}=a_i\binom{a_i-1}{e_i}$
+leaves, after division at the output word, only the factor $a_i$.
+Splitting by source colors as before proves
+$E_{j-1,j}F=0$ with the floors $e_i$.
+The positive and negative masses of this rescaled array still agree.
+Indeed $\sum_{b<c}E_{bc}$ kills $F$ and has constant positive column
+sum $\sum_i(a_i-e_i)=|W|$.
+Thus (**) applies.
+
+For $T=2^j\le u<2T$, $j\ge1$, form two groups according as
+$u<3T/2$ or $u\ge3T/2$. Use a separate $K$ for each group across
+all scales, removing half, rounded down, at all its positions.
+In the first group take blocks $[b,3T/2-1]$ with $b$ uniform on
+$[3T/4,T-1]$ for $T\ge4$, and $b=1$ for $T=2$. In the second
+take $[b,2T-1]$ with $b$ uniform on $[T,3T/2-1]$. Endpoints are
+integers. Within each group the blocks are disjoint, since the next
+lower endpoint is at least $3T/2$ or $2T$, respectively.
+Every selected position has $e_i=\lceil u/2\rceil\le b$,
+and every other position has target equal to its floor.
+
+We claim $\E\,s(u-b)\ge(2/7)\log(1+u)$.
+For $j\ge6$ the random difference ranges over a consecutive
+interval of length divisible by $2^{j-2}$. Its last $j-2$ bits
+therefore contribute $(j-2)/2\ge 2(j+1)/7$ in expectation.
+For $j=1,\ldots,5$ this requires only the 62 integers $2\le u<64$.
+Explicitly, let $M$ be the number of choices of $b$, and
+$T_u=\sum_b s(u-b)$. Check $2^{7T_u}\ge(1+u)^{2M}$ using
+$s(0)=0$ and $s(2k+r)=s(k)+r$ for $r=0,1$.
+The minima of $7T_u-2M\log(1+u)$ are positive. The accompanying
+verifier checks the integer inequalities.
+Averaging Lemma~\ref{matrix} over these blocks gives in each group
+\[
+ \tfrac27\sum\log(1+u)\le B(J).
+\]
+Since $J\le\sum\log(1+u)$, the two groups together cost at most
+$2\Lambda_p/(2/7-1/100)<8\Lambda_p$.
+
+If instead all twin classes of $G$ have size at most two, only
+$u=2$ is needed here. Select all such positions and remove one from
+each. For positive restrictions $a_i\le2$, and at every position
+$2^{-a_i}\binom{a_i}{e_i}$ is maximized at the target among the
+permitted values. For $e_i=0$ the target is zero, for $e_i=1$ the
+two values tie, and for $e_i=2$ there is only one choice. Thus
+\eqref{weight} is bounded by its target value since $\sum a_i$ is
+fixed. The norm ratio of the original $P$ satisfies (**).
+The target residual word has $J$ ones. The functional
+$\prod_{i:\,r_i^0=1}(r_i-1/2)$ extracts its coefficient, by the
+translation argument of Lemma~\ref{multi}. Its modulus is at most
+$(\sqrt3/2)^J$ since $|k-1/2|\le(\sqrt3/2)(\sqrt3)^{k-1}$
+for every nonnegative integer $k$, and $\sum r_i=J$.
+Hence $J\log(2/\sqrt3)\le B(J)$, giving
+$J\log 3< 9\Lambda_p$.
+
+\smallskip
+\noindent\emph{One vertex per class.}
+Among the $u=1$ positions we can select at least $35\%$ for the
+second application. Sample independently with probability $2/5$
+then discard every chosen vertex incident to a high neighbor losing
+more than half its degree. Conditional on sampling a vertex, the risk
+at a neighbor of degree $d'\ge2D_p$ is at most
+$2(7/5)^{d'}2^{-d'/2}$ by applying Markov's inequality to two to the
+power of the sampled count. There are fewer than $D_p$ neighbors,
+so the conditional loss probability is at most $2D_p(49/50)^{D_p}<1/8$.
+
+Now for embeddings into $G$, $a$ permutes the target multiplicities,
+since the high set is preserved. Every target class of size at least
+two is fully retained, so $a\ge e$ forces those multiplicities to
+remain exactly fixed, by descending size. The omitted vertices
+therefore have distinct labels with floor zero. Each positive
+restriction has the same weight in \eqref{weight}, and $P_G$ is
+squarefree in each variable. If $J\ge3$, so is $P_H$, because a
+repeated variable in a monomial of degree at least three would survive
+in some term of its derivative sum with positive coefficient.
+The same coefficient functional as above is now bounded by $2^{-J}$.
+Thus $J\le B(J)$, and the entire contribution is at most
+$\Lambda_p/(0.35\cdot0.99)<3\Lambda_p$. For $J<3$ the bound follows directly
+from $\Lambda_p\ge4a_p L_p$. This proves the lemma.
+\end{proof}
+
+\section{The remaining sum}
+
+For $X=D_p$, $L=L_p$, $t\ge1$ and $c\in\{1,2\}$, we have
+\begin{equation}\label{ratio}
+ t\lgp\frac{cX}{Dt}\le \frac{11.5c}{D}\frac X L\log(1+t).
+\end{equation}
+Indeed, if $z=\log(cX/(Dt))>0$, then
+$L\le\log(1+t)+18+z$. Use
+$2^{-z}z(19+z)\le11.5$, from the maxima
+$1/(e\ln2)<0.532$ and $4/(e\ln2)^2<1.14$ of $2^{-z}z$ and $2^{-z}z^2$.
+Lemma~\ref{multi} and \eqref{ratio} with $c=1$ bound the contribution
+of nonsingletons to $R$ by $11.5\cdot11\cdot36m/D$.
+
+For singletons, the copies of degree at least $D_q/2$ in
+$\mathcal P_q$ cost at most $2(L_q+1)/D_q$ times their degree.
+At $q\ge1$ take the class size $u$ of each remaining singleton type.
+Exactly $u-t$ of its copies are bridges at level $q$, because all
+hanging copies have the same parent. Thus terms with $u\ge2t$ cost
+at most $a_q(L_q+1)$ in total. For $u<2t$ a positive term requires
+$u<2D_q/D\le D_{q-1}$, so (*) holds at $p=q-1$. Apply
+\eqref{ratio} directly to $t$ with $c=2$, then use
+$\log(1+t)\le\log(1+u)$ and Lemma~\ref{single}.
+Since $(L_q+1)/D_q\le19/D$, \eqref{auto} and Lemma~\ref{sum} give
+\[
+ R+\sum_q a_q(L_q+1)\le
+ \frac{11.5(11+2\cdot12)36+76+76+76}{D}\,m
+ < 0.057m .
+\]
+Putting $x=m/n\ge29$ now gives
+\[
+ 0.943x\le 1+\frac{\log n}{n}+\log(2x)+\log(2eD).
+\]
+The right side is below $27.32$ at $x=29$ since $n>2^{29}$,
+$\log 58<5.86$ and $\log e<1.45$. Its derivative is
+$1/(x\ln2)<0.05$ thereafter. The left side is already $27.347$
+at $x=29$. This contradiction proves the theorem.\hfill$\square$
+
+\section*{Scope and verification}
+The argument concerns the edge deck. It leaves the unrestricted
+edge problem and the vertex reconstruction conjecture open.
+The structural reductions, tree choices, graph polynomials and
+bounded-degree stabilizer estimate come from \cite{google}. The
+triangular matrix estimate, simultaneous treatment of partial twin
+classes and summation by maximum degrees are the proposed new steps.
+The accompanying code tests the tree counts on all 771 connected
+labeled graphs of orders two through five. It also checks 128 diagonal
+norms in a cyclotomic ring, 16,382 integer averages and rational bounds
+for the constants. The checks cover finite instances only.
+
+The program tests finite tree instances, norms and constants. The general proof uses structural results in the cited Cogentic manuscript.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:56 UTC (07:56 PST).
+Original manuscript completed 17 December 2026, 11:53 UTC (03:53 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/edge-reconstruction}{\texttt{problems/edge-reconstruction}}.
+
+\begin{thebibliography}{9}
+\bibitem{google} Cogentic, \emph{Unconditional Edge Reconstruction of
+Simple Graphs of Linear Density}, Google Research, November 25, 2026.
+\href{https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf}{Manuscript on GitHub}.
+\bibitem{forty} Dugongue, \emph{Edge reconstruction by counting only the
+excess above a fixed entropy budget}.
+\href{https://github.com/Dugongue/MathProofs/blob/6273b5a54f9de518d21485f56debcad3a9251686/AtlasDiscrete/edge/Proof.md}{Research note on GitHub}, accessed December 17, 2026.
+\bibitem{colors} Dugongue, \emph{Repeated neighborhoods in an edge deck}.
+\href{https://github.com/Dugongue/MathProofs/blob/6273b5a54f9de518d21485f56debcad3a9251686/AtlasExtensions/Decks.md}{Research note on GitHub}, accessed December 17, 2026.
+\bibitem{harary} F. Harary, On the reconstruction of a graph from a
+collection of subgraphs, \emph{Theory of Graphs and its Applications},
+Prague, 1964, 47--52.
+\bibitem{muller} V. M\"uller, The edge reconstruction hypothesis is true
+for graphs with more than $n\log_2 n$ edges,
+\emph{J. Combin. Theory Ser. B} \textbf{22} (1977), 281--283.
+\end{thebibliography}
+\end{document}

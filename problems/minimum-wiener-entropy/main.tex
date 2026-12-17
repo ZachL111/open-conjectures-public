@@ -1,0 +1,490 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Minimum Wiener entropy in trees and graphs},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Minimum Wiener entropy}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\av}{\operatorname{av}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Minimum Wiener entropy in trees and graphs\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:56 UTC (07:56 PST)\par}
+\end{center}
+\begin{abstract}
+For all sufficiently large orders, the entropy of the normalized vertex
+transmissions is minimized by a broom among trees and by a clique joined
+by one edge to a path among connected graphs. We give a proof of both
+assertions of a conjecture of Cambie and Dong. The proof first determines
+the entropy through its constant term. Almost all the excess transmission
+is then forced onto one shortest path. A weighted comparison of distances
+removes the remaining vertices outside the path and its dense end.
+\end{abstract}
+
+\section{Statement}
+
+For a finite, simple, connected graph on $n\ge 2$ vertices put
+\[
+ t_v=\sum_x\dist(v,x),\quad S=\sum_v t_v,\quad p_v=t_v/S,
+ \qquad H=-\sum_v p_v\log p_v.
+\]
+This is Wiener entropy, with natural logarithms throughout. Write $G_{n,k,j}$
+for a path on $k$ vertices with its first vertex adjacent to $j$ vertices
+of a disjoint clique of order $n-k$, with no other edges across.
+In a broom a path is attached at the center of a star.
+Cambie and Dong \cite[Section 4 and Conjecture 31]{CD}
+determined the leading asymptotic $(3/4+o(1))\log n$ for the minimum
+among graphs and conjectured that the following two shapes attain the
+minima (Conjecture~5.2 in the journal version).
+
+\begin{theorem}\label{thm}
+For all sufficiently large $n$, every minimizer of $H$ among trees is
+a broom, and every minimizer among connected graphs is isomorphic to some
+$G_{n,k,1}$.
+In either problem, put $a=1$ for trees and $a=1/2$ for graphs, and write
+$L=\log n$. The minimum is
+\[
+ \frac34 L+\frac14\log L+\log 2+\frac14\log(a/2)+\frac12+o(1).
+\]
+The length of the attached path in these minimizing constructions
+is asymptotic to $\sqrt{2anL}$.
+\end{theorem}
+We do not estimate the first order from which the conclusion holds.
+All estimates below concern arbitrary sequences of minimizers as
+$n\to\infty$. Bounds involving vertices are uniform in the stated ranges.
+
+\section{Concentration along one path}
+We maximize $D=L-H$. Set
+\[
+ u=S/(2n^2),\qquad z_v=t_v/n-u,\qquad K=\sqrt{2nu}.
+\]
+The triangle inequality gives
+\begin{equation}\label{tri}
+ z_v=\frac{1}{2n^2}\sum_{x,y}
+    \big(\dist(v,x)+\dist(v,y)-\dist(x,y)\big)\ge0.
+\end{equation}
+Also $\sum_v z_v=nu$, $u\ge(n-1)/(2n)$ and $|z_v-z_w|\le\dist(v,w)$.
+With $F(s)=(u+s)\log(1+s/u)$,
+\begin{equation}\label{eqD}
+ D=-\log 2+\frac{1}{2nu}\sum_v F(z_v).
+\end{equation}
+
+\subsection*{A lower bound on the maximum}
+Take a star or a clique of size $n-k$, and extend its center or a chosen
+vertex $P_0$ by a path $P_1,\ldots,P_k$ with
+$k=\lfloor\sqrt{2anL}\rfloor$. Within the original part the ordered
+distance sum is $2a n^2+O(nk)$, across the two parts it is
+$nk^2+O(nk+k^3)$ counting both directions, and the path contributes
+$O(k^3)$. Thus $u=a+k^2/(2n)+o(1)$.
+In the original part except at $P_0$ we have $z_v=a+o(1)$.
+Along the path $t_{P_i}-t_{P_0}=ni-2ki+i(i-1)$, giving $z_{P_i}=i+O(L)$.
+Consequently
+\[
+ \sum_v F(z_v)=\frac{k^2}2\big(\log(k/u)-1/2\big)+o(nL).
+\]
+Indeed the original part contributes $O(n)$, and replacing the other terms
+by $i\log(i/u)$ and then integrating costs $O(kL^2)$, by
+$F'(s)=1+\log(1+s/u)$ and
+$0\le F(s)-s\log(s/u)\le u(1+\log(1+s/u))$.
+Substitution into \eqref{eqD} gives
+\begin{equation}\label{bench}
+ D\ \ge\ -\log2+\tfrac14(L-\log(aL)+\log2-2)+o(1)
+\end{equation}
+for any maximizer. Here the factor $k^2/(2nu)=1-a/u+o(1/u)$ accounts
+for one of the two subtracted units inside the parentheses.
+
+\subsection*{A sharp upper bound}
+In decreasing order the $z_v$ have consecutive differences at most one
+by connectedness. If $Z=\max z_v$, then $Z\le n-1$ and the sum of the
+entries is at least $Z^2/2$ by comparison with a triangle. Thus $Z\le K$.
+Convexity gives $\sum F(z_v)\le nu F(K)/K$. As $u\le(n-1)/2$,
+$K/u\ge2$ and $F(K)/K\le\log(K/u)+O(1)$, so \eqref{bench} implies
+$u=O(L)$.
+
+It matters how much mass is retained away from the largest values.
+Put $Q=L^3$, $y_v=(z_v-Q)_+$ and
+\[
+ \ell=n^{-1}\sum_v\min(z_v,Q),\qquad m=\sum_v y_v=n(u-\ell).
+\]
+For graphs, take $C_0=\{v:z_v\le Q\}$, of order $n-o(n)$.
+Keeping just $v,x,y\in C_0$ in \eqref{tri} gives
+\[
+ \ell\ge\frac{|C_0|}{2n^3}\sum_{x,y\in C_0}\dist(x,y)
+ \ge 1/2-o(1).
+\]
+If $\ell\to 1/2$, the graph has $o(n^2)$ missing edges.
+
+For trees root at a centroid, so every branch there has size at most
+$n/2$. Such a vertex minimizes $t_v$, since moving across an edge
+towards a component of order $s$ changes $t_v$ by $n-2s$.
+For each edge $e$, let $s_e(v)$ be the order of the side away from $v$.
+Summing the contribution of each edge to \eqref{tri} gives
+$z_v=\sum_e (s_e(v)/n)^2$.
+The sum of the descendant subtree sizes over nonroot vertices is the
+transmission of the root, at most $2nu$. Thus for all but $o(n)$ vertices
+the parent edge contributes $1-o(1)$, by taking subtree sizes at most
+$\sqrt n$. If the largest branch at the root has size $\delta n$, its
+initial edge contributes a further $\delta^2$ outside that branch.
+These lower bounds survive truncation at $Q$, so
+$\ell\ge1+\delta^2/2-o(1)$.
+
+The $y_v$ still have consecutive gaps at most one. For $1\le i\le n$ let
+$r_i=(c-i)_+$, with $c\ge1$ chosen so $\sum r_i=m$.
+The decreasing rearrangement of $y$ is majorized by $r$.
+Indeed $y_i-r_i$ in that order is nondecreasing as long as $r_i>0$,
+then nonnegative. Equal totals give the partial-sum inequalities.
+In particular $\sum(y_i-s)_+\le\sum(r_i-s)_+$ for each $s\ge0$, by
+maximizing partial sums after subtracting $s$ per entry.
+Integrating against $F''(s)=1/(u+s)$ gives $\sum F(y_i)\le\sum F(r_i)$.
+Since $c=\sqrt{2m}+O(1)$ and $c\le K+O(1)=o(n)$ by summing the triangle,
+\[
+ \sum_i F(r_i)\le m\big(\log(K/u)-1/2\big)+o(n).
+\]
+Here comparison with the integral up to $\sqrt{2m}$ costs
+$O((K+1)L)$ by monotonicity. Replacing $F(s)$ inside it by
+$s\log(s/u)$ costs $O((K+1)L^2)$, and $\sqrt{2m}\le K$.
+
+For $z_v\le L^8$ the difference $F(z_v)-F(y_v)$ is at most
+$O(\log L)\min(z_v,Q)$ by the derivative. Above that cutoff there
+are $O(nL/L^8)$ terms, each costing $O(QL)$. Hence
+\begin{equation}\label{upper}
+ D\le -\log2+\tfrac14(L-\log u+\log2-1)
+       -\frac{\ell L}{4u}\big(1+O(\log L/L)\big)+o(1).
+\end{equation}
+Writing $q=u/(aL)$, comparison with \eqref{bench} gives
+$\log q+(\ell/a)(1+o(1))/q\le1+o(1)$.
+Since $\ell\ge a-o(1)$, $q$ stays away from zero and infinity,
+then $q\to1$ and $\ell\to a$ by the unique minimum of $\log q+1/q$.
+This proves the expansion in Theorem~\ref{thm}. In particular
+$\delta=o(1)$ for trees.
+
+\subsection*{Consequences of near equality}
+The gap $\sum_i(F(r_i)-F(y_i))$ is $o(nu)$, since \eqref{upper} and
+\eqref{bench} now agree to $o(1)$. We have $c\sim K$. If $Z\le(1-\eta)K$
+for fixed $0<\eta<1$, then for
+$(1-\eta/2)K\le s\le(1-\eta/4)K$ all $(y_i-s)_+$ vanish, whereas
+$\sum(r_i-s)_+\gg_\eta K^2$. Integration against $F''$ would cost
+$\gg_\eta K^2$, a contradiction. Therefore $Z\sim K$.
+
+A shortest path from a vertex with $z=o(K)$ to one with $z\sim K$
+has $z$-mass at least $(1-o(1))K^2/2$, by the unit bound on differences
+starting from the high end. Thus the total off this path is $o(nu)$.
+For a path starting at a minimizer of $z$ and ending at a maximizer
+we can take just its last $\lfloor Z-\min z\rfloor+1=O(K)$ vertices
+for this mass bound, since $\min z\le u$.
+Jensen's inequality on the remaining vertices now shows
+\begin{equation}\label{same}
+ n^{-1}\sum_v\log(1+z_v/u)=o(1),
+\end{equation}
+the $O(K)$ exceptional vertices contributing $O(KL/n)=o(1)$.
+
+\section{An exact comparison}
+Set $\beta=\sum p_v\log t_v=\log(2nu)+D$, $g_v=\log t_v-\beta$ and
+$\bar g=n^{-1}\sum g_v$. The estimates above give
+\begin{equation}\label{weights}
+ e^{2\beta}=(1+o(1))n^2uK/e,\quad
+ \bar g=\log(nu)-\beta+o(1),\qquad
+ g_v+\bar g=\log\big(e t_v/(nK)\big)+o(1).
+\end{equation}
+In particular $|g_v|=O(L)$, and $g_v=-(1/4+o(1))L$ whenever $z_v=o(u)$.
+For another graph on the same vertices denote its data by primes.
+Direct expansion gives
+\begin{equation}\label{compare}
+ S'(D'-D)=\sum_{\{v,w\}}(g_v+g_w)
+     \big(\dist'(v,w)-\dist(v,w)\big)+S'\KL(p'\Vert p),
+\end{equation}
+where $\KL(p'\Vert p)=\sum_v(p'_v\log(p'_v/p_v)-p'_v+p_v)$.
+Each summand is nonnegative, with equality only at $p'_v=p_v$.
+Thus the distance sum in \eqref{compare} cannot be positive at a maximizer.
+
+\section{Trees}
+Root a minimizing tree at the centroid as before.
+Suppose a nonroot vertex $v$ has at least two children.
+Take two incident branches, the parent side and one child side, and let $A$
+be the union of all remaining branches. Detach the branches in $A$ from $v$
+and attach them to the neighbor of $v$ in the parent side. Also consider
+the separate alternative of attaching them to the selected child.
+The two linear gains in \eqref{compare} sum to
+$2\sum_{i\in A}(g_i+g_v)$, since distance changes to the two selected sides
+cancel and only distances to $v$ increase twice. Both gains are nonpositive.
+As transmissions increase strictly away from the root for large $n$
+(all descendant sides have size $o(n)$), $g_v<0$.
+
+Now let $i$ be a leaf at depth at least two, with parent $v$ and grandparent
+$w$. Write $B$ for the descendant subtree at $v$ including $v$, and $s=|B|$.
+Move the leaf from $v$ to $w$. Its distances to $B\setminus\{i\}$ increase by
+one and those to the complement decrease by one. Nonpositive gain yields
+\[
+ n(g_i+\bar g)\ \ge\ 2(s-1)g_i+2\sum_{j\in B}g_j .
+\]
+As $s=o(n)$, the right side is at least $-o(nL)$.
+By \eqref{weights}, $t_i\ge n^{3/2-o(1)}$. Therefore $g_v>0$ since
+$t_v\ge t_i-n$ and $\beta=(5/4+o(1))L$. Every $g_j$ in $B$ is positive.
+Using the inequality again gives $z_i\ge(1/e-o(1))K$.
+
+A path from the root to a vertex of maximum transmission absorbs all but
+$o(nu)$ of the $z$-mass. The root has $z\le u=o(K)$.
+A second leaf at depth at least two would split from this path at the
+root or at a vertex with $g<0$, hence with $z=o(K)$ by \eqref{weights}.
+Its separate branch would carry $\Omega(K^2)$ mass by the unit difference
+bound. This is impossible. Thus the tree is a broom. Along its long path
+each transmission increases by $n-o(n)$ per edge, so its length is
+$(1+o(1))K$.
+
+\section{Graphs}
+
+Fix a minimizing graph. Take $C$ to be the vertices of degree at least
+$0.9n$. Since there are $o(n^2)$ missing edges, $|C|=n-o(n)$, and any
+two vertices of $C$ have distance at most two. By \eqref{same}, some
+vertex there has $z=o(u)$, hence all do. Put $d_v=\dist(v,C)$. We have
+\begin{equation}\label{dv}
+ |C|d_v\le t_v\le n(d_v+u+o(u)),\qquad
+ d_v\le \av_{c\in C}\dist(v,c)\le d_v+2.
+\end{equation}
+Choose $v_*$ maximizing this last average distance to $C$ and choose a
+shortest path $P_0,\ldots,P_d=v_*$ from $C$ to it.
+By $Z\sim K$ and \eqref{dv}, $d\sim K$, $d_v\le d+2$, and $z_{v_*}\sim K$.
+For $P_s$ we have $d_{P_s}=s$. The path absorbs all but $o(nu)$ mass.
+
+Let $A$ and $U$ partition the vertices outside both the path and $C$,
+according as $d_v\le 0.6d$ or $d_v>0.6d$.
+Write
+\[
+ r=|U|,\qquad b=|\{v\in A:d_v\ge0.2d\}|,\qquad
+ \Phi=\sum_{v\in U}(d-d_v)_+,\qquad
+ J=\sum_{v\in A}(1+d_v).
+\]
+Then $r+b=o(d)$ by the off-path mass estimate and \eqref{dv}, and
+$|A|=o(n)$. Put $C'=C\setminus\{P_0\}$ and let $E$ count missing edges
+inside $C'$. In the following estimates $o(X)$ for $X\ge0$ denotes a
+quantity bounded in absolute value by $\epsilon_n X$ with $\epsilon_n\to0$,
+including when $X=0$.
+
+\subsection*{The comparison family}
+Keep the path, extending it by the $r$ vertices of $U$ in any order,
+now called $P_{d+j}$, $1\le j\le r$. Put $N=d+r$ and form a clique
+on $C'\cup A$. We will choose between two constructions.
+\begin{enumerate}
+\item Include $P_0$ in the clique. Join $P_1$ also to a chosen subset of
+$C'\cup A$.
+\item Keep $P_0$ on the path, joining it to a nonempty subset of $C'\cup A$.
+\end{enumerate}
+These are graphs $G_{n,k,j}$ with $k=N$ or $N+1$. In the first case each
+$c\in C'\cup A$ has distance $1$ to $P_0$ and distance $s+q_c$ to
+$P_s$ for $s\ge1$, where $q_c\in\{0,1\}$. In the second its distance is
+$s+q_c$ for all $s\ge0$, with $q_c\in\{1,2\}$ and at least one $1$.
+Use $q_c=1$ on $A$ in either case. Every such comparison has
+$S'/S\to1$ since $k\sim K$, $S'=nk^2+O(n^2+k^3)$ and $S=nK^2$.
+
+We estimate the distance gain in \eqref{compare} by groups of unordered
+pairs. All weights are from the original graph.
+
+\subsection*{Vertices moved into the clique}
+For $v\in A$, $c\in C'$, we have
+\[
+ g_v+g_c\le \log\big(e(d_v+u+o(u))/K\big)+o(1)
+\]
+by \eqref{weights} and \eqref{dv}. If $d_v<0.2d$ this is at most
+$-0.5$ for large $n$. Moving $v$ into the clique saves at least a fixed
+positive multiple of $n(1+d_v)$ in the linear comparison. Indeed all
+old distances are at least $d_v$, and at least $0.1n-o(n)$ are at least
+two because $v\notin C$. For $0.2d\le d_v\le0.6d$, the weight is at most
+$0.6$, so the linear loss is at most $0.6n(d_v+1)$.
+But $t_v\sim nd_v$ and $t'_v=O(n+N^2)=o(nd_v)$. Its individual term
+in $S'\KL(p'\Vert p)$ is $(1-o(1))nd_v$, since $p'_v/p_v=o(1)$.
+Together these gains are at least $c_1 n J$ for some constant $c_1>0$.
+
+The other pairs involving $A$ cost $o(nJ)$ in total, as follows.
+Within $A$ only positive weights can cost anything.
+For $v,w\in A$,
+\[
+ (g_v+g_w)_+\le O(1)+\log(1+\min(d_v,d_w)/u)
+\]
+by \eqref{weights} and \eqref{dv}. The sum over $w\in A$ is $o(n)$
+uniformly in $v$ by concavity of the logarithm, since
+$\sum_w d_w\le S/|C|=O(nu)$ and $|A|=o(n)$. The old distance is at most
+$d_v+d_w+2$, giving the required estimate by symmetry.
+For each $v\in A$, distances to the old path change by $O(d_v+1)$
+using the triangle inequality via $P_0$. For pairs with $U$ the weight
+is positive by $t_v\ge nu$, \eqref{dv} and \eqref{weights}.
+Any distance decrease is at most $d_v+4$ by routing through $C$ in the
+old graph. These two costs are $O((N+1)LJ)=o(nJ)$.
+
+\subsection*{Tip extensions and distances on the path}
+For $v=P_{d+j}\in U$ and $c\in C'$, first compare its original distance
+to $j+\dist(v_*,c)$, postponing the final choice of clique attachments.
+We have $0.4\le g_v+g_c=O(1)$ by \eqref{weights} and \eqref{dv},
+and these weights vary by $o(1)$ over $c$.
+The mean of $\dist(v_*,c)-\dist(v,c)$ over $C$ is at least
+$\max(0,d-d_v-2)$ by choice of $v_*$. Its range has length at most four,
+so deleting $P_0$ changes this mean by $O(1/n)$. After subtracting the
+mean, the remaining distance differences cost at most $o(n)$ per $v$,
+by subtracting the mean weight as well.
+The total gain at this stage is at least $c_2 n(r^2+\Phi)$ for a constant
+$c_2>0$, using $j\ge1$ and summing over $j$.
+
+The original path distances are already correct. Pairs within $U$ cost at
+most $O(r^2dL)$ since all distances are $O(d)$.
+A shortest path from $v\in U$ to $C$ hits the original path in at most
+$b+r$ steps. Otherwise its first $b+r+1$ vertices are off the path at
+distances greater than $0.2d$ from $C$, impossible since $b+r=o(d)$.
+At the hitting point $P_i$ after $h$ steps we have $i=d_v-h$.
+Thus for $0\le s\le d$ the old distance to $P_s$ differs from $|d_v-s|$
+by at most $2h$. The new distance is $d+j-s$. Summing these costs gives
+\[
+ O\big(dL(r(b+r)+\Phi)\big)=o\big(n(J+r^2+\Phi)\big),
+\]
+since $|d-d_v|\le(d-d_v)_++2$, $r=o(d)$, $bd\le5J$, and $dL=o(n)$.
+
+\subsection*{Choosing the clique attachments}
+For $c\in C'$ write $f_s=\dist(P_s,c)-s$ for $0\le s\le d$ and
+$f_s=f_d$ for $d<s\le N$, consistent with the first comparison for
+tips. These numbers are nonincreasing, in $\{0,1,2\}$, and
+$f_0\in\{1,2\}$. Set
+\[
+ w_s=g_{P_s}+g_c,\qquad B_c=\sum_{s=1}^N w_s.
+\]
+Every partial sum $\sum_{s=1}^i w_s$ is at most $\max(0,B_c)$.
+Indeed for $s\le0.2d$ the weights are negative as before.
+For $0.6d\le s\le N$ they are positive. For the intermediate cutoffs,
+uniformly for $0.2d\le i\le0.6d$,
+\[
+ \frac1d\sum_{s=1}^i w_s
+ \le \int_0^{i/d}(1+\log x)\,dx+o(1)
+ = (i/d)\log(i/d)+o(1)<0 .
+\]
+This follows from $w_s\le 1+\log((s+2u)/d)+o(1)$.
+For the increasing logarithm the upper sum differs from its integral by
+$O(L/d)$ and the shift $2u/d\to0$ changes the integral by $o(1)$.
+
+For $1\le j\le f_0$ the set of $s\in[1,N]$ with $f_s\ge j$ is an
+initial segment, possibly empty. Thus the weighted score $\sum_{s=0}^N w_s f_s$ is bounded by
+the largest of
+\[
+ w_0,\qquad w_0+B_c,\qquad 2w_0+2B_c ,
+\]
+since $w_0=-(1/2+o(1))L<0$. These are precisely the scores of the three
+constant choices $q_c=0,1,2$ with distance $\max(1,q_c)$ at $P_0$.
+If $c$ is adjacent to $P_0$, the first two suffice.
+
+Let $M_c$ be the number of missing neighbors of $c$ within $C'$.
+Choose an anchor $c_*\in C'$ adjacent to $P_0$ minimizing $M_c$, so
+$M_*=M_{c_*}=O(E/n)$ since $P_0$ has at least $0.9n$ neighbors.
+If $B_{c_*}\le L/4$ use the first construction, otherwise the second,
+choosing the better allowed score separately at each $c$.
+In the second construction force $q_{c_*}=1$, which dominates the old
+score there. A loss in the first construction requires $B_c>-w_0$,
+and in the second requires $B_c<0$. Either loss is at most
+$|B_c-B_{c_*}|$ and requires this difference to exceed $L/5$.
+But
+\[
+ |B_c-B_{c_*}|
+ =N|\log t_c-\log t_{c_*}|
+ \le O(1)+O\big((|A|+M_c+M_*)/d\big).
+\]
+Indeed within $C'$ the total transmission difference is bounded by
+$M_c+M_*$ since distances are one or two and the diagonal terms cancel.
+For each remaining vertex the distance difference is at most two, and
+$t_c,t_{c_*}\ge nu\asymp d^2$.
+For the losing vertices the constant can be absorbed by the second term.
+Summing gives a loss at most $O((n|A|+E)/d)=o(nJ+E)$.
+Completing $C'$ to a clique gains at least $LE/3$.
+
+Combining all pair groups and \eqref{compare} gives
+\[
+ S'(D'-D)\ \ge\ c_1 n J+c_2 n(r^2+\Phi)+LE/3
+                  -o\big(n(J+r^2+\Phi)+E\big).
+\]
+Thus for large $n$ some $G_{n,k,j}$ does at least as well as the
+maximizer. Its $k$ is asymptotic to $K$.
+
+In fact equality requires $A=U=\varnothing$ and $E=0$. Each chosen score
+then dominates the old score individually, since
+$|B_c-B_{c_*}|=O(1)$ and no column can lose. Thus every column has equal
+score. Every nonempty proper prefix of the weights from $1$ to $N$ gives
+strict inequality in the partial-sum bound, by the same estimates.
+Consequently each $f_s$ is constant for $s\ge1$, say $q_c$, with
+$f_0=\max(1,q_c)$ because $w_0<0$.
+The values $0$ and $2$ cannot both occur, as one requires $B_c\le0$
+and the other $B_c\ge-w_0$, exceeding the bounded spread of the $B_c$.
+There is a neighbor of $P_0$ in $C'$. Thus these distances, together with
+the path and completed clique, already describe one of the two
+constructions, with $k\sim K$.
+
+\section{One joining edge}
+Fix that $k$ and put $m=n-k$. In $G_{n,k,j}$ the transmissions on the
+path, indexed from its attachment, are
+\[
+ T_i=mi+m-j+\tfrac12 i(i-1)+\tfrac12(k-i)(k-i+1)
+ \qquad(1\le i\le k).
+\]
+The clique transmissions are $c=m-1+k(k+1)/2$ with multiplicity $j$
+and $c+k$ with multiplicity $m-j$. Interpolate these multiplicities
+and the formulas for $S$ and $R=\sum_v t_v\log t_v$ to real $1\le j\le m$.
+With derivatives in $j$, $S'=-2k$, $R''=\sum_i1/T_i$ and
+\[
+ (S^2 H')'=4k^2-S\sum_i1/T_i .
+\]
+Since $S\ge mk^2$ by the cross distances and
+$T_i\le n(i+1+k^2/n)$, we have
+$n\sum_i 1/T_i\to\infty$ uniformly in $j$, by comparison with the
+harmonic sum and $k\to\infty$, $k=o(n)$.
+Thus $S^2 H'$ is strictly decreasing. The minimum is at $j=1$ or
+$j=m$, and $G_{n,k,m}$ is isomorphic to $G_{n,k-1,1}$. This completes
+the proof.
+
+Finite graphs and rational inequalities test parts of the argument. The proof gives no explicit threshold.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:56 UTC (07:56 PST).
+Original manuscript completed 17 December 2026, 10:27 UTC (02:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/minimum-wiener-entropy}{\texttt{problems/minimum-wiener-entropy}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{CD}
+Stijn Cambie and Yanni Dong.
+\href{https://arxiv.org/abs/2208.12209}{On the main distance-based
+entropies: the eccentricity- and Wiener-entropy}.
+\href{https://doi.org/10.26493/1855-3974.3042.4c5}{Ars Mathematica Contemporanea
+26 (2026), P1.06}. Numbering follows
+\href{https://arxiv.org/pdf/2208.12209\#page=13}{arXiv:2208.12209}, Sections 4 and 5.
+\end{thebibliography}
+\end{document}

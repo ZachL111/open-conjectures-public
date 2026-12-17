@@ -1,0 +1,399 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Illuminating convex bodies with graph constraints},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Illuminating a class of convex bodies with graph constraints}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Illuminating convex bodies \\[2pt] with graph constraints\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:56 UTC (07:56 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a partial result on Hadwiger's covering conjecture in every
+dimension. Suppose a convex body lies between a cube and its concentric
+half-sized copy. We prescribe the contact of the inner cube by a graph,
+allowing arbitrary asymmetric cuts away from those contacts.
+A recursive rule using the parity of signs on a closed neighborhood
+gives $2^n$ translations. A vertex of degree $\Delta\ge2$ reduces
+the count to $2^{n-1}+2^{n-\Delta}$. We give a more general estimate
+using independent sets and show sharpness on products of stars.
+\end{abstract}
+
+\section{The contact condition}
+
+Hadwiger asked whether every convex body in $\R^n$ can be covered by
+at most $2^n$ translates of a smaller positive homothet~\cite{Had}.
+A related question asks if only parallelotopes require that many.
+Write $I(K)$ for the least number of translates of $\lambda K$ covering
+$K$, allowing any common $0<\lambda<1$. We use the equivalent language
+of illumination~\cite{SV}. The proof gives translations explicitly.
+
+Let $Q=[-1,1]^n$ and let $G$ be a simple graph on $[n]$. Put
+\[
+ P_G=\{x\in Q: |x_i|+|x_j|\le1 \text{ for every }ij\in E(G)\}.
+\]
+Let $K$ be a convex body satisfying
+\begin{equation}\label{eq:sandwich}
+ \tfrac12 Q\subseteq K\subseteq P_G .
+\end{equation}
+For each $a$ with $\max_{x\in K}\langle a,x\rangle=1$ and
+$\sum_i|a_i|=2$ require
+\begin{equation}\label{eq:tight}
+ G[\operatorname{supp}(a)]\ \text{has no isolated vertices}.
+\end{equation}
+Here $\operatorname{supp}(a)=\{i:a_i\ne0\}$, and brackets denote an
+induced graph. These $a$ are precisely the height-one supporting
+normals of $K$ that also support the inner cube.
+Only the locations of their nonzero entries matter.
+
+In particular, intersecting $P_G$ with any convex body containing
+$\tfrac12 Q$ in its interior gives an example. Indeed the tight normals
+are convex combinations of signed edge normals. At $\ell_1$ norm two
+there is no cancellation, so their supports are unions of edges.
+More generally, one may impose additional cuts
+$\langle a,x\rangle\le1$ with $\sum_i|a_i|=2$ satisfying
+\eqref{eq:tight}, by the same argument for finitely many cuts.
+For a star on three vertices, the cut with center coefficient $2/5$
+and leaf coefficients $4/5$ each removes the point $(0,1,1)$
+while preserving the hypotheses.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:sandwich} and \eqref{eq:tight}, for every independent
+set $A$ of $G$ we have
+\begin{equation}\label{eq:main}
+ I(K)\le 2^{n-|A|}\sum_{H\subseteq A}2^{|H|-|N(H)|},
+ \qquad N(H)=\{j:ij\in E(G)\ \text{for some }i\in H\}.
+\end{equation}
+In particular $I(K)\le2^n$, and for any vertex of degree $\Delta$
+the upper bound $2^{n-1}+2^{n-\Delta}$ holds.
+\end{theorem}
+
+The theorem applies to every unconditional convex body with unit
+coordinate intercepts whose nonnegative polar has only extreme
+points supported on at most two coordinates. Indeed the entries of
+each such point lie in $[0,1]$, so its sum is at most two. At sum two
+the point is $e_i+e_j$. Sign symmetry supplies all four inequalities,
+and decomposing a maximizer of the sum into extreme points gives
+\eqref{eq:tight}. Here unconditional means invariant under every
+coordinate sign change.
+
+Sun and Vritsiou~\cite{SV} treated unconditional bodies in dimensions
+three and four and several classes in arbitrary dimension.
+For the cycle $G=C_n$ with odd $n\ge5$, $P_G$ has the extreme point
+$(1/2,\ldots,1/2)$, since the successive edge equations determine all
+its coordinates. Its coordinate cubes have dimension at most
+$\lfloor n/2\rfloor$, and it also has vertices with zero coordinates,
+obtained from maximal independent sets. This example illustrates
+the difference from the high-dimensional hypotheses in
+\cite[Theorems 2 and 5, Proposition 3]{SV} and from the setting
+of signed zero-one vertices~\cite{Sauers}.
+
+\section{A signed construction}
+
+We first give a family depending only on a graph $F$ on a finite set
+$V$. Each sign vector $s\in\{-1,1\}^V$ produces one vector $d$.
+For determinism, fix a linear order on $V$.
+
+\begin{enumerate}
+\item If there are no edges, put $d_i=s_i$ on all remaining vertices.
+This includes the empty graph on no vertices.
+\item Otherwise take the first nonisolated vertex $b$ in the
+current graph. Write $L$ for its current set of neighbors. If
+$s_b\prod_{j\in L}s_j=1$, put
+$d_b=3s_b/2$ and $d_j=s_j/2$ for $j\in L$. Delete $b$ and $L$.
+\item If the product is $-1$, put $d_b=s_b/2$ and delete only $b$.
+In either case continue on the induced graph on the remaining vertices.
+\end{enumerate}
+
+\begin{lemma}\label{lem:sign}
+Suppose $|x_i|\le1$ and $|x_i|+|x_j|\le1$ on each edge of $F$.
+There is a sign vector for which
+\begin{align}
+ &|2x_i-d_i|\le1 &&(i\in V),\label{eq:box}\\
+ &\sigma d_i+\tau d_j>0 &&
+ (ij\in E(F),\ \sigma,\tau\in\{-1,1\},\
+ \sigma x_i+\tau x_j=1).\label{eq:edge}
+\end{align}
+Moreover
+\[
+ |2x_i-d_i|=1\quad\Longrightarrow\quad
+ |x_i|\in\{0,1/4,1\}.
+\]
+If $|x_i|=1$ and $|2x_i-d_i|=1$, then $|d_j|<1$ at every neighbor
+$j$ of $i$.
+\end{lemma}
+
+\begin{proof}
+Call $C=\{i:|x_i|\ge3/4\}$ and $Z=\{i:|x_i|\le1/4\}$.
+Every neighbor of a member of $C$ belongs to $Z$.
+We choose the signs so that
+\begin{itemize}
+\item $s_i$ agrees with the sign of $x_i$ unless $i\in Z$
+and $|d_i|=1/2$, with either sign allowed at zero,
+\item $|d_i|\ge1$ on $C$, $|d_i|\le1$ on $Z$, and
+$|d_i|>|d_j|$ for every edge with $i\in C$.
+\end{itemize}
+These requirements hold by matching signs in the edgeless case.
+For the induction step there are four cases.
+\begin{enumerate}
+\item If $b\in Z$, use the negative product. First solve the problem
+on the graph without $b$, then choose $s_b$ to give the required
+product. Any neighbor in $C$ has magnitude at least one.
+\item If $b\in C$, match $s_b$ and use the positive product.
+The neighbors are all in $Z$ and at least one is available to set
+the product. They receive magnitude $1/2$. Recurse on the rest.
+\item If $1/4<|x_b|<3/4$ and $L$ meets $Z$, match $s_b$
+and use the positive product, assigning the matching signs to
+$L\setminus Z$ and using a neighbor in $Z$ to set the product.
+No member of $L$ belongs to $C$. Recurse on the rest.
+\item In the remaining case, match all signs on $\{b\}\cup L$
+and use the branch determined by their product. No member of $L$
+belongs to $C$ or $Z$. In the negative branch, the signs on $L$
+match automatically in the recursive solution, so the product
+is unchanged.
+\end{enumerate}
+In the positive branches all deleted neighbors have magnitude $1/2$,
+strictly below that of any member of $C$ in the remaining graph.
+This proves the inductive claims.
+
+A magnitude of $3/2$ occurs only with a matching sign and
+$|x_i|>1/4$. A magnitude of $1/2$ occurs only at $|x_i|<3/4$,
+and a sign mismatch there requires $|x_i|\le1/4$.
+These facts give \eqref{eq:box}. In \eqref{eq:edge} the two
+absolute values sum to one. Either both exceed $1/4$, so both
+contributions are positive, or one vertex belongs to $C$ and
+its positive contribution strictly dominates the other.
+
+For equality in \eqref{eq:box}, magnitude $3/2$ is impossible,
+since a matching coordinate would have to be $1/4$ or $5/4$ in
+absolute value. Magnitude $1/2$ allows only a mismatch at $1/4$,
+as a match would require $3/4$. Magnitude one requires zero or one
+in absolute value. In the last case $|x_i|=1$ forces $i\in C$ and
+every neighbor has magnitude smaller than one.
+\end{proof}
+
+\section{The covering and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each $H\subseteq A$ put
+$R=[n]\setminus(A\cup N(H))$.
+Use every vector $d$ obtained by taking arbitrary signs of
+magnitude one on $H$, zeros on $(A\setminus H)\cup N(H)$,
+and the signed construction on the induced graph $G[R]$.
+This gives at most $2^{|H|+|R|}$ choices. Summation gives the
+right side of \eqref{eq:main}.
+
+Given $x\in K$, take $H=\{i\in A:|x_i|>1/2\}$. Match the signs on $H$
+and apply Lemma~\ref{lem:sign} on $R$. Every coordinate dropped to
+zero has $|x_i|\le1/2$, strictly so on $N(H)$.
+It follows that $y=x-d/2$ belongs to $\tfrac12 Q$.
+
+The midpoint $x-d/4$ must lie in $\operatorname{int}K$.
+Otherwise some height-one supporting functional $a$ attains one at
+both $x$ and $y$. Since $y\in\tfrac12 Q\subseteq K$, the normal
+has $\ell_1$ norm two, and $|2x_i-d_i|=1$ at every index of
+$S=\operatorname{supp}(a)$. We record the consequences.
+\begin{enumerate}
+\item On $R$ the possible $|x_i|$ in $S$ are $0,1/4,1$ by
+Lemma~\ref{lem:sign}. On $H$ only one is possible. On the dropped
+coordinates only $1/2$ is possible, and this can occur only in
+$A\setminus H$.
+\item If $|x_i|=1$ for some $i\in S$, every neighbor $j$ has $x_j=0$.
+For $i\in H$ all these neighbors have been dropped. For $i\in R$
+each neighbor is either dropped or has $|d_j|<1$ by the lemma, since
+no edge joins $R$ to $H$. Hence $|2x_j-d_j|<1$ in every case.
+This makes $i$ isolated in $G[S]$, contradicting \eqref{eq:tight}.
+\item We now have $|x_i|\le1/2$ on $S$. Since
+$\langle a,x\rangle=1$ and $\sum_i|a_i|=2$, every $|x_i|$ on $S$
+must equal $1/2$. This puts $S$ inside the independent set $A$,
+again contradicting \eqref{eq:tight}.
+\end{enumerate}
+Thus the translates $d/4+\operatorname{int}K$ cover $K$.
+The minimum over the finite family of the Minkowski gauges
+$\|x-d/4\|_K$ is continuous, with maximum on $K$ below one.
+Any positive common scale between that maximum and one works.
+Take $A=\varnothing$ or a single vertex for the last assertions.
+\end{proof}
+
+\begin{corollary}
+If the vertices of $A$ have pairwise graph distance at least three,
+then
+\[
+ I(K)\le 2^n\prod_{i\in A}(1/2+2^{-\deg(i)}).
+\]
+Equality holds for $K=P_G$ when $G$ is a disjoint union of stars
+with centers $A$, each having at least one leaf, and isolated
+vertices outside $A$.
+\end{corollary}
+
+\begin{proof}
+The neighborhoods are disjoint, so the sum factors.
+For a star with $r$ leaves, the $2^r$ points having center zero
+and leaf coordinates $\pm1$, together with the two points having
+center $\pm1$ and all leaves zero, are pairwise antipodal.
+Two leaf patterns differing at a coordinate are separated by the
+opposite supports there. A center point and a leaf pattern are
+separated by opposite supports of a signed edge inequality.
+The two center points use the center coordinate.
+For a product of stars and intervals take the product of these
+sets, using both endpoints on every interval. Two distinct
+points remain antipodal in at least one factor. A translate of
+a strictly smaller homothet has strictly smaller width in that
+direction, so each translate covers at most one point. The count
+equals the stated bound.
+\end{proof}
+
+\section{Other contacts}
+
+The argument can also handle some contact normals with isolated
+vertices. Write $K^\circ=\{a:\langle a,x\rangle\le1\ (x\in K)\}$,
+$w_a(B)=\sum_{i\in B}|a_i|$.
+
+\begin{proposition}\label{prop:limit}
+Assume only $\tfrac12Q\subseteq K\subseteq P_G$.
+Fix an independent set $A$. For every extreme point $a$ of $K^\circ$
+with $\sum_i|a_i|=2$, let $S=\operatorname{supp}(a)$. Consider
+disjoint sets $U,B\subseteq S$ such that
+\begin{itemize}
+\item every member of $U$ is isolated in $G[S]$, and $B\subseteq A$,
+\item there is an $x\in K$ with $x_i=\sg(a_i)$ on $U$,
+$x_i=\sg(a_i)/2$ on $B$, and $x_i=0$ on $S\setminus(U\cup B)$.
+\end{itemize}
+If none of these choices satisfies
+\begin{equation}\label{eq:partition}
+ w_a(U)+\tfrac12w_a(B)=1 ,
+\end{equation}
+then the bound \eqref{eq:main} holds for this $A$.
+In particular $I(K)\le2^n$ if no subset of the isolated vertices of
+any such support has weight exactly one.
+\end{proposition}
+
+\begin{proof}
+Keep the independent-set step. In the signed construction take
+$0<t<1/2$ and replace the thresholds $1/4,3/4$ by $t,1-t$ and
+magnitudes $1/2,3/2$ by $1-2t,1+2t$. The choice of signs is
+unchanged in form since neighbors of $C$ still lie in $Z$.
+For low magnitude, a mismatch at $|x_i|\le t$ gives
+$|2x_i-d_i|\le2t+1-2t=1$, and a match gives strict inequality since
+$|x_i|<1-t$. For high magnitude the matching coordinate has
+$|x_i|>t$, also giving strict inequality. Thus on $R$ equality
+requires $|x_i|\in\{0,t,1\}$. At value $t$ one has $2x_i-d_i$
+of the same sign as $x_i$. The argument for a coordinate of
+absolute value one and its neighbors still holds.
+
+If the proposed families fail for a sequence $t\downarrow0$, take
+corresponding uncovered points $x$ and common normals $a$ of
+$x$ and $y$ as before. Pass to a subsequence on which the supports
+and signs of $a$ and the coordinate types $0,t,1/2,1$ on those
+supports are fixed and $x,a$ converge. Write $\bar x,\bar a$ for
+their limits. Then $\|\bar a\|_1=2$ and
+$\langle\bar a,\bar x\rangle=1$. On the support of $\bar a$,
+the unit coordinates of $\bar x$ occur at isolated vertices, since
+this holds before passage to the limit and the support can only
+shrink. The half coordinates lie in $A$, all other coordinates
+on the support vanish, and the nonzero ones match $\bar a$ in sign.
+
+Decompose $\bar a$ as a convex combination of extreme points of
+$K^\circ$. Each participating point has $\ell_1$ norm two since
+all norms are at most two. There is no cancellation. Thus each
+support lies in that of $\bar a$, with signs inherited there, and
+every term attains one at $\bar x$. Restricting the unit and half
+coordinates to any such support gives \eqref{eq:partition}, a
+contradiction. Take $A=\varnothing$ for the final assertion.
+\end{proof}
+
+The case of a matching and isolated vertices gives $2^n$.
+Here $P_G$ is itself a parallelotope. For a proper subbody in this
+case the argument gives no strict improvement. For an unrestricted
+convex body there need not be a half-sized cube in an affine
+normalization inside a cube, and other contact normals can occur
+even when the two inclusions hold.
+
+Integer tests cover small graph constraints and grid examples. The proof requires a condition on the supporting normals.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:56 UTC (07:56 PST).
+Original manuscript completed 17 December 2026, 11:51 UTC (03:51 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-graph}{\texttt{problems/hadwiger-graph}}.
+
+\begin{thebibliography}{9}
+\bibitem{Had}H. Hadwiger, \emph{Ungel\"oste Probleme Nr.~20},
+Elem.\ Math.\ \textbf{12} (1957), 121.
+\bibitem{SV}W.~R. Sun and B.-H. Vritsiou,
+\emph{Illuminating $1$-unconditional convex bodies in $\R^3$ and $\R^4$,
+and certain cases in higher dimensions},
+Canadian J. Math., \href{https://doi.org/10.4153/S0008414X25101260}
+{doi:10.4153/S0008414X25101260}. Preprint
+\href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\bibitem{Sauers}SauersML, \emph{Hadwiger's covering bound holds in
+$\R^5$ for $1$-unconditional bodies whose extreme points have
+coordinates $0,1$ and $-1$, and in every $\R^d$ for the flag ones},
+\href{https://github.com/SauersML/group-approximation/blob/207742b144367e10006a9774ed6bbf014eaae74c/research/op-hadwiger-zero-one-unconditional.md}
+{GitHub research note, commit 207742b}.
+\end{thebibliography}
+\end{document}

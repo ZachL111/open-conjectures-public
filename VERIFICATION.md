@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T15:49:16Z` (`2026-12-17T07:49:16-08:00`)
+Last updated: `2026-12-17T15:56:12Z` (`2026-12-17T07:56:12-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 94 PDFs from LaTeX source, re-verify all 20 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 101 PDFs from LaTeX source, re-verify all 20 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -227,6 +227,30 @@ sh problems/c9-votes/verify.sh 6
 | [93. Cover time on dense weighted expanders](problems/clique-cover/) | The program checks occupation, capacity and transform identities on examples. The large-order estimates require the analytic proof. |
 | [94. Signed votes and finite powers of the nine-cycle](problems/c9-votes/) | The C++ searches and reduction to votes are essential to the fourth-power upper bound. Replaying the search can take substantial time. |
 
+### Preprints 95–101
+
+Run from the repository root. Use Python 3.11 or later with assertions enabled. Papers 95 and 98 need a 64-bit system with g++ supporting C++17. Paper 95 uses OpenMP and runs the complete prime sieve. Paper 101 uses the direct lattice-count option.
+
+~~~sh
+sh problems/erdos-moser/verify.sh
+sh problems/edge-reconstruction/verify.sh
+sh problems/hadwiger-graph/verify.sh
+sh problems/shannon-nine/verify.sh
+sh problems/minimum-wiener-entropy/verify.sh
+sh problems/median-radius/verify.sh
+sh problems/rank-two-nonreal/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [95. Divisibility and denominator digits in the Erdős–Moser equation](problems/erdos-moser/) | The C++ verifier checks the divisibility certificate and the excluded prime divisors. Python checks sizes and local identities. The analytic argument remains on paper. |
+| [96. Edge reconstruction at average degree fifty-eight](problems/edge-reconstruction/) | The program tests finite tree instances, norms and constants. The general proof uses structural results in the cited Cogentic manuscript. |
+| [97. Illuminating convex bodies with graph constraints](problems/hadwiger-graph/) | Integer tests cover small graph constraints and grid examples. The proof requires a condition on the supporting normals. |
+| [98. The fourth and fifth strong powers of the nine-cycle](problems/shannon-nine/) | The finite enumeration treats three-dimensional codes from size 77 onward. Paper 94 gives stronger bounds with a different argument. |
+| [99. Minimum Wiener entropy in trees and graphs](problems/minimum-wiener-entropy/) | Finite graphs and rational inequalities test parts of the argument. The proof gives no explicit threshold. |
+| [100. Local descent for weighted centers of median graphs](problems/median-radius/) | The program checks small dimensions. The sharp asymptotic uses the unrefereed circuit lower bound of Kuhlmann, Oertel and Wengiel. |
+| [101. Arbitrarily many nonreal zeros in rank two](problems/rank-two-nonreal/) | The verifier checks 28 exact Laguerre certificates and two sets of direct lattice counts. The asymptotic proof uses stationary phase and complex analysis. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -244,4 +268,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 94 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 101 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

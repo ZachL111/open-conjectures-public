@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T15:49:16Z` (`17 December 2026, 15:49 UTC` / `07:49 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 94 public preprints (801 pages total), 20 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T15:56:12Z` (`17 December 2026, 15:56 UTC` / `07:56 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 101 public preprints (843 pages total), 20 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -18,12 +18,12 @@
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
-- **q-Series, Unimodality, and Enumerative Combinatorics:** 21 papers
+- **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 7 papers
-- **Extremal Graph Theory and Topological Indices:** 10 papers
-- **Convex Geometry:** 4 papers
-- **Diophantine Equations:** 6 papers
+- **Extremal Graph Theory and Graph Complexity:** 10 papers
+- **Extremal Graph Theory and Topological Indices:** 11 papers
+- **Convex Geometry:** 5 papers
+- **Diophantine Equations:** 7 papers
 
 ## Lean 4.33.1 Formalizations
 
@@ -52,7 +52,7 @@ Twenty papers in this collection include kernel-checked Lean 4.33.1 formalizatio
 | [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | [`problems/edge-degrees/lean`](problems/edge-degrees/lean/) | Path reductions and iteration of attachment removal from the local move rules. Derivation from the edge deck and the component arguments remain on paper. |
 | [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | [`problems/c9-votes/lean`](problems/c9-votes/lean/) | Both lower bounds, the projection from the fourth upper bound to the fifth and the final budget inequalities. The coloring reduction and exhaustive search for the fourth power remain outside Lean. |
 
-## Published Papers (94 Preprints)
+## Published Papers (101 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -152,6 +152,13 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 92 | [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | Three consecutive degrees forced in each smallest residual component of a counterexample after removing separated degree classes | [Code & checks](problems/edge-degrees/) | 5 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
 | 93 | [Cover time on dense weighted expanders](problems/clique-cover/clique-cover.pdf) | A proposed proof of the Aldous–Fill inequality for sufficiently large dense weighted expanders under fixed bounds | [Code & checks](problems/clique-cover/) | 8 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
 | 94 | [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | Upper bounds of 341 and 1,534 for the fourth and fifth strong powers. The asymptotic capacity remains open | [Code & checks](problems/c9-votes/) | 5 | `2026-12-17 15:49:16Z` | `2026-12-17 15:35:01Z` |
+| 95 | [Divisibility and denominator digits in the Erdős–Moser equation](problems/erdos-moser/erdos-moser.pdf) | Exponent divisible by every positive integer through 5,000, no prime through 200,000 in the base and an additional denominator test | [Code & checks](problems/erdos-moser/) | 5 | `2026-12-17 15:56:12Z` | `2026-12-17 11:51:52Z` |
+| 96 | [Edge reconstruction at average degree fifty-eight](problems/edge-reconstruction/edge-reconstruction.pdf) | Proposed reconstruction for graphs of average degree at least 58, using structural estimates from Cogentic | [Code & checks](problems/edge-reconstruction/) | 10 | `2026-12-17 15:56:12Z` | `2026-12-17 11:53:15Z` |
+| 97 | [Illuminating convex bodies with graph constraints](problems/hadwiger-graph/hadwiger-graph.pdf) | A sufficient condition on supporting normals, sharp on products of stars with intervals | [Code & checks](problems/hadwiger-graph/) | 5 | `2026-12-17 15:56:12Z` | `2026-12-17 11:51:52Z` |
+| 98 | [The fourth and fifth strong powers of the nine-cycle](problems/shannon-nine/shannon-nine.pdf) | Enumeration at size 77 and upper bounds of 342 and 1,539. The stronger bounds in paper 94 use the size-76 analysis | [Code & checks](problems/shannon-nine/) | 4 | `2026-12-17 15:56:12Z` | `2026-12-17 11:51:52Z` |
+| 99 | [Minimum Wiener entropy in trees and graphs](problems/minimum-wiener-entropy/minimum-wiener-entropy.pdf) | Proposed eventual minimizers for trees and connected graphs in Cambie and Dong’s Conjecture 31 | [Code & checks](problems/minimum-wiener-entropy/) | 7 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
+| 100 | [Local descent for weighted centers of median graphs](problems/median-radius/median-radius.pdf) | An interval criterion and a formula for the worst distance to improvement. The sharp asymptotic uses an external preprint | [Code & checks](problems/median-radius/) | 6 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
+| 101 | [Arbitrarily many nonreal zeros in rank two](problems/rank-two-nonreal/rank-two-nonreal.pdf) | Unbounded numbers of nonreal conjugate pairs for independence and base polytopes. Earlier finite disproof credited to Agent 31 | [Code & checks](problems/rank-two-nonreal/) | 5 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
 
 ## Supporting Shared Verification Directories
 
