@@ -178,6 +178,7 @@ def conj710():
                 W.append(p)
             for r in range(0, 4):
                 for j in range(m + 1, m + 4):     # only j > m is new
+                    assert j > m
                     for alt in (0, 1):
                         # Theorem 1.1, (1.4) and (1.5)
                         terms = []

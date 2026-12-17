@@ -288,6 +288,7 @@ def part_r():
     # R3: consecutive lists.
     DMAX = 300
     roots = tests = 0
+    kinds = {1: 0, 2: 0}
     for d in range(2, DMAX + 1):
         for c in range(d):
             o = (1 if c > (2 * c) % d else 0) - (1 if (c + 1) % d == 0 else 0)
@@ -298,8 +299,10 @@ def part_r():
             roots += 1
             for m in range(1, d + 2):
                 tests += 1
-                assert lemma7([(c + i) % d for i in range(m)], c, d)
-    print("  R3 consecutive: d <= %d, %d root residues, %d lists (m <= d+1), all satisfy Lemma 7" % (DMAX, roots, tests))
+                kind = lemma7([(c + i) % d for i in range(m)], c, d)
+                assert kind
+                kinds[kind] += 1
+    print("  R3 consecutive: d <= %d, %d root residues, %d lists (m <= d+1), all satisfy Lemma 7, case (i) %d, case (ii) %d" % (DMAX, roots, tests, kinds[1], kinds[2]))
     # R4: double roots of the moment moduli.
     DMAX = 300
     doubles = 0
@@ -341,6 +344,7 @@ def part_r():
                     assert ok == ((c >= s) if 2 * c < d else (c >= d - 1 - s))
                     if ok and 2 * c >= d:
                         signs += 1
+                        assert any(red(ballot(w, k), M))      # negative control: A_{w,k} alone is a unit at zeta
                         assert not any(red(add(ballot(w, k), ballot(w, kp)), M))
                         e1 = add(shift([(-1) ** k], k * (k + 1) // 2), shift([-(-1) ** kp], kp * (kp + 1) // 2))
                         assert not any(red(e1, M))
@@ -371,6 +375,9 @@ def zero_factor(f):
     return (f[0] == 'I' and f[1] <= 0) or (f[0] == 'G' and not 0 <= f[2] <= f[1])
 
 
+PCHECKS = [0]
+
+
 def check_all_j(terms, modf, dmax):
     """terms: (sign, a, b, [(factor, exponent)]) for sign q^{j a + b} prod factor^exponent.
     True iff the modulus divides sum_k term_k in Z[q, 1/q] for every j >= 0."""
@@ -393,6 +400,7 @@ def check_all_j(terms, modf, dmax):
                 p = mulmod(p, powmod(build(f), x, M), M)
             red_terms.append((sg, a, b - bmin, p))
         for j in range(d * e):
+            PCHECKS[0] += 1
             tot = [0]
             for sg, a, b, p in red_terms:
                 tot = add(tot, scale(mulmod(p, powmod([0, 1], j * a + b, M), M), sg))
@@ -477,6 +485,7 @@ def part_p():
                         cnt += 1
     print("  Conjecture 7.10: m <= 3, n_i <= 6 (m < 3) or <= 4 (m = 3), r <= 4, both theorems, both forms:"
           " %d cases hold" % cnt)
+    print("  residue classes tested in Part P: %d" % PCHECKS[0])
 
 
 def part_n():
