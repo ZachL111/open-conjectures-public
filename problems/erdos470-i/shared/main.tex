@@ -1,0 +1,657 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A common divisor of divisor sums and a uniqueness theorem},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Divisor sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A common divisor of divisor sums\\[3pt]and a uniqueness theorem\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:47:01 UTC (10:47:01 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $B$ tend to infinity. For any fixed number of weird integers
+$n_i$ with least prime factors at least $B$ and
+$\log(n_i/(\sigma(n_i)-2n_i))=O(B^2)$, we show that their
+divisor sums have a common divisor of size $\exp(\Omega(B^2))$
+supported on primes below $B$. We apply the same argument to
+prime powers occurring in just one of two integers close to
+perfect. It gives an extra factor in a determinant of Regnier
+and a strict increase in the threshold for uniqueness of the
+divisor-sum ratio. Both signs of the error are allowed. A moving-target version
+also applies with prescribed small prime powers.
+\end{abstract}
+
+\section{Statements}
+
+Write $\sigma(n)$ for the sum of positive divisors,
+$I(n)=\sigma(n)/n$ and $E(n)=\sigma(n)-2n$.
+A weird integer has $E(n)>0$ and has no representation as a
+sum of distinct proper divisors. We call an integer \emph{$B$-rough}
+if all its prime factors are at least $B$. Throughout,
+$Y=B^2$, logarithms are natural and $B$ tends to infinity.
+
+\begin{theorem}\label{common}
+Fix $K>0$ and a positive integer $s$. Suppose $n_1,\ldots,n_s$
+are $B$-rough weird numbers with
+\[
+                    \log(n_i/E(n_i))\le K Y .
+\]
+For $B$ sufficiently large, there is an odd integer $D$ with
+all prime factors below $B$ such that
+\[
+       \log D\gg_{K,s}Y,\qquad D\mid\sigma(n_i),\qquad
+       \gcd(D,n_iE(n_i))=1\quad(1\le i\le s).
+\]
+Thus $D$ divides every $E(n_i)n_j-E(n_j)n_i$. In particular
+if the excesses coincide, all the $n_i$ lie in one residue
+class modulo $D$.
+\end{theorem}
+
+The lower bound can be replaced by $\log D\gg_K Y/\sqrt{\log B}$
+when $s\le c_K\log\log B$ for a sufficiently small $c_K>0$.
+In the special case $K=2$ we also prove
+\[
+ \sum_{\substack{p<B,\ p\equiv1\bmod3\\ p\mid E(n_i)}}\frac1{p-1}<3
+\]
+for each $i$. Here and below $p,q$ in prime sums denote primes.
+
+For a prime $q$ drawn uniformly from $(ux,vx]$ define
+\[
+ \alpha=\inf_{0<u<v}\liminf_{x\to\infty}
+       \Pr\big(\text{some prime }p>\sqrt{x}\text{ divides }q+1\big),
+ \qquad A=2^\alpha .
+\]
+The shifted-prime theorem in \cite{shift} gives $\alpha\ge0.5606$.
+We work with the infimum itself to separate the effect of the
+extra divisor from numerical estimates for $\alpha$.
+
+\begin{theorem}\label{unique}
+There is an absolute $\eta>0$ such that for large $B$ all
+$B$-rough integers $w$ satisfying
+\begin{equation}\label{range}
+ Y/2\le\log w\le (2A/\sqrt3+\eta)Y,\qquad
+             0<|E(w)|\le e^B
+\end{equation}
+have the same value of $I(w)$. In particular, among $B$-rough
+composite numbers through $\exp((2A/\sqrt3+\eta)Y)$ at most
+one has $0<|E(w)|<B$.
+\end{theorem}
+
+This is a uniqueness statement, with no assertion that there
+is a solution. Regnier's two-integer determinant and the
+associated estimate for the cost of prime factors
+\cite{det,density,pair} lead to the threshold $2A/\sqrt3$.
+The improvement in Theorem~\ref{unique} comes from a common
+factor left after all the local geometric sums used in that
+determinant have been divided out. Regnier also established
+simultaneous valuation constraints under different hypotheses
+\cite{val}. In particular, Run 227 \cite{smooth} gives a large
+smooth divisor of the divisor sum of one abundant number when
+its logarithm is at most a constant times the square of its
+least prime factor. Our argument adapts its valuation estimate
+to several sets of primes, including those exclusive to one side
+of a determinant. We use the unrestricted prefix and exponent bounds
+of \cite{pressure}. A consequence for the exceptional set in
+\cite{cover} appears in the last section. The question of
+existence in Erd\H{o}s Problem 470(i) \cite{ep} remains open.
+
+\section{Common factors from sets of primes}
+
+Write $v_p$ for the exponent of $p$ in an integer.
+
+\begin{lemma}\label{prod}
+Fix $L,\delta>0$ and an integer $h\ge1$. For each $i$ let
+$\mathcal Q_i$ be a set of at least $\delta Y/\log B$ primes
+through $LY$, and let $1\le a_i\le h$. Put
+\[
+             F_i=\prod_{q\in\mathcal Q_i}\sigma(q^{a_i}).
+\]
+If there are $s$ such products, with $s$ fixed, they have a
+common divisor $D$ supported on odd primes below $B$ with
+$\log D\gg_{L,\delta,h,s}Y$. For
+$s\le c_{L,\delta,h}\log\log B$ we may take
+$\log D\gg_{L,\delta,h}Y/\sqrt{\log B}$.
+\end{lemma}
+
+\begin{proof}
+Take $M=(h+1)!$ and put $N=\pi(LY)$.
+Choose a constant $0<d<1$ such that
+$|\mathcal Q_i|\ge dN$ eventually. Fix $i$ and a prime
+$r\mid a_i+1$. For every prime $p\le B^{1/3}$ with
+$p\equiv1\bmod M$, choose one reduced class of order $r$
+modulo $p$. This is possible by cyclicity. A prime $q$
+in that class satisfies $p\mid \sigma(q^{a_i})$ by the
+geometric series identity.
+
+Call $p$ exceptional for $i$ when
+$v_p(F_i)<dN/(2(p-1))$. Write $\mu=\sum 1/(p-1)$ over this
+exceptional set. For $q$ uniform among the $N$ primes, let
+$Z$ count the chosen classes at exceptional primes containing
+$q$. Then
+\[
+              \mathbb E Z=\mu+o(1),\qquad
+              \operatorname{Var}(Z)\le\mu+o(1).
+\]
+Indeed Bombieri--Vinogradov \cite{BV} applies to the primes
+$p$ and to distinct pairs with product at most $B^{2/3}$.
+Each product specifies a single reduced class by the Chinese
+remainder theorem and occurs at most twice. We may take the
+total normalized error $O(1/\log^3 B)$ in each expansion,
+which also absorbs the factor $\mu=O(\log\log B)$ when
+squaring the mean. The bounds are uniform in the exceptional
+set and the chosen classes.
+Since
+\[
+ \frac{d\mu}{2}\ \ge\
+       \mathbb E[\mathbf1_{\mathcal Q_i} Z]
+       \ \ge\ d\mu-\sqrt{\mu+o(1)}-o(1)
+\]
+by Cauchy--Schwarz, $\mu$ is bounded by a constant $H$
+depending only on the fixed parameters.
+
+For fixed $s$, take $\lambda\in(0,1/3)$ so small that
+$\log(1/(3\lambda))/\varphi(M)>sH+2$. By the prime number
+theorem in this fixed progression and partial summation, the
+primes $B^\lambda<p\le B^{1/3}$ in the progression which
+are exceptional for no $i$ have $\sum 1/(p-1)>1$. Thus
+\[
+              D=\prod_p p^{\lfloor dN/(2(p-1))\rfloor}
+\]
+over these primes works. Its logarithm is at least
+$(dN/4)\lambda\log B$ for large $B$.
+For growing $s$ take $\lambda=1/\sqrt{\log B}$. The sum
+before exclusions is then
+$(\frac12\log\log B-\log 3)/\varphi(M)+o(1)$ by Mertens'
+formula for the fixed progression. This suffices for the
+stated range after decreasing the positive constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{common}]
+Let $P_i$ be the least prime factor of $n_i$. By
+\cite[Theorem 1]{pressure},
+$K Y\ge (2^{0.5606}-o(1))P_i^2$, so $P_i\ll_K B$.
+Take an integer $m>2$ with $t=m^{0.5606}>K$.
+The same theorem gives $\gg_K Y/\log B$ primes through
+$tP_i^2$ occurring to positive even exponents below $m$.
+For each $i$ choose one exponent $a_i$ occurring on
+$\gg_K Y/\log B$ such primes. The products in
+Lemma~\ref{prod} divide the corresponding $\sigma(n_i)$
+by multiplicativity. Apply the lemma and note that
+$E(n_i)\equiv-2n_i\bmod D$. This gives coprimality and
+the two conclusions about congruences.
+\end{proof}
+
+\section{A restriction on the excess}
+
+\begin{proposition}\label{three}
+If $n$ is $B$-rough and weird with $\log(n/E(n))\le2Y$,
+then for all sufficiently large $B$,
+\[
+ \sum_{\substack{p<B,\ p\equiv1\bmod3\\
+          v_p(\sigma(n))<Y/(1000(p-1)\log B)}}\frac1{p-1}<3 .
+\]
+In particular the same bound holds when the valuation condition
+is replaced by $p\mid E(n)$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the result with $B$ equal to the least
+prime factor, since $B^2/\log B$ is increasing for large $B$.
+Put $t=4^{0.5606}$, $X=tY$, $N=\pi(X)$. The primes $q\le X$
+with $q^2\parallel n$ have proportion at least
+\[
+              \frac{t-2}{2t}-o(1)>0.04
+\]
+by \cite[Theorem 1]{pressure}, and $N>Y/\log B$ eventually.
+
+Suppose the sum in the proposition is at least three.
+The portion above $B^{1/13}$ is at most
+$\frac12\log 13+o(1)$ by Mertens' formula in the progression.
+Thus we can select a set $\mathcal P$ of the remaining primes
+such that
+\[
+              3.4\le\mu=\sum_{p\in\mathcal P}\frac2{p-1}
+                         \le 3.4+1/3 .
+\]
+Indeed $6-\log 13>3.4$ and each increment is at most $1/3$.
+For each $p$ take the two classes of order three modulo $p$.
+A prime $q$ hitting either class has $p\mid q^2+q+1$.
+Consequently the proportion of all $q\le X$ that have
+$q^2\parallel n$ and hit at least one class is at most
+$\sum_{p\in\mathcal P}v_p(\sigma(n))/N\le\mu/2000$.
+
+To bound the proportion that avoid all classes use the upper
+Bonferroni inequality through order twelve. For every product
+of $j\le12$ distinct selected primes there are $2^j$ reduced
+classes. The moduli are at most $B^{12/13}$, and the factor
+$2^{12}$ is fixed. Thus Bombieri--Vinogradov makes the total
+error $o(1)$ compared with the corresponding truncated
+inclusion-exclusion for independent events of probabilities
+$2/(p-1)$. In that model the order-twelve bound is at most
+the true avoidance probability plus the sum of the order-thirteen
+intersections. It follows that the total proportion with
+$q^2\parallel n$ is at most
+\[
+ \frac{\mu}{2000}+e^{-\mu}+\frac{\mu^{13}}{13!}+o(1)
+ \ \le\ \frac{56/15}{2000}+e^{-17/5}
+                 +\frac{(56/15)^{13}}{13!}+o(1)<0.04.
+\]
+For the last comparison bound $e^{17/5}$ below by its Taylor
+sum through degree twelve. This contradiction proves the claim.
+Every odd $p<B$ dividing $E(n)$ is coprime to $\sigma(n)$.
+\end{proof}
+
+\section{Increasing the uniqueness threshold}
+
+We give the details because the new common divisor must divide
+the residual factors of the two divisor sums. A lower bound
+on the gcd of the full sums would allow the same factors to
+be counted twice.
+
+\begin{proof}[Proof of Theorem~\ref{unique}]
+Put $K=2A/\sqrt3$. If there is no such $\eta$, take a
+sequence $B\to\infty$ with two integers $w_1,w_2$ of
+distinct index satisfying \eqref{range} with upper bound
+$(K+o(1))Y$. For each prime $q$ write $i,j$ for the two
+exponents, including zeros, and put
+\[
+  d_q=\gcd(i+1,j+1),\quad
+  G=\gcd(w_1,w_2),\quad
+  T=\prod_q \sigma(q^{d_q-1}),\quad
+  R_\nu=\sigma(w_\nu)/T\quad(\nu=1,2).
+\]
+The product $T$ is finite after omitting unit factors, and
+each local geometric sum divides both local sums. With
+$D=\gcd(R_1,R_2)$ we therefore have
+\begin{equation}\label{det}
+ G T D\ \mid\ E(w_1)w_2-E(w_2)w_1
+         =\sigma(w_1)w_2-\sigma(w_2)w_1\ne0.
+\end{equation}
+This divisibility follows by factoring each product, without
+any coprimality requirement. Set
+\[
+          W=\sum_q (i+j+\min(i,j)+d_q-1)\log q .
+\]
+Since $\log T\ge\sum_q(d_q-1)\log q$, comparison of
+\eqref{det} with $2e^B\max(w_1,w_2)$ gives
+\begin{equation}\label{budget}
+                        W+\log D\le(3K+o(1))Y .
+\end{equation}
+
+\subsection*{The cost of the two supports}
+
+Write $b_q=\log(q/(q-1))$. Mark a prime $q$ if both exponents
+are even, and set $c_q=2$ at marked primes, $c_q=1$ elsewhere.
+In each fixed interval $(uY,vY]$ with $0<u<v$, the marked
+proportion is at least $\alpha-o(1)$. To recall the argument
+of \cite{pair,density,pressure}, we have
+$\log I(w_\nu)=\log 2+o(1/\log B)$ by the bounds on the
+signed errors. The missing primes between $B$ and $vY$
+contribute $O_v(1/\log B)$ to the reciprocal sum by Mertens'
+estimate and the contribution $O_v(1/\log B)$ of primes
+above $vY$ to the logarithmic index. Also
+\[
+ \log\gcd(w_\nu,\sigma(w_\nu))\le\log |E(w_\nu)|\le B.
+\]
+Hence the primes dividing each gcd have reciprocal sum
+$O(1/\log B)$. Apply the definition of $\alpha$ to $q+1$
+and discard the union of the missing and common-factor sets
+for the two integers. The final paragraph of the proof of
+\cite[Lemma 3]{pressure} shows that this discards proportion
+$o(1)$ because the reciprocal mass is $o(1)$. A remaining
+factor $p>B$ of $q+1$ is at most $vY$ for large $B$ and divides
+both integers but neither divisor sum. Thus $q$ is marked.
+
+Here is the cost expansion used below. For fixed $Z>0$ put
+$X=ZY$, $\lambda=1/(X\log X)$. For fixed $r>0$ we have
+\begin{equation}\label{expand}
+ \sum_{q\ge B}(b_q-r\lambda c_q\log q)_+
+   \le \log 2+
+    \frac{\log(Z/r)-1-\log A+o(1)}{\log X}.
+\end{equation}
+Indeed with $c_q=1$ everywhere the cutoff is
+$(1+o(1))X/r$, since $b_q\sim1/q$. Summation up to this
+cutoff by Mertens' formula with classical prime number
+theorem error and the prime number theorem gives the claimed
+expansion without $-\log A$. On marking, the saving times
+$X$ converges uniformly on compact subintervals of
+$y=q/X>0$ to
+\[
+                 (1/y-r)_+-(1/y-2r)_+ .
+\]
+Its integral is $\log 2$, so lower sums on compact intervals
+and the marked proportion save at least
+$(\alpha\log2-o(1))/\log X$, as in \cite{density}.
+
+At each prime in the union of the two supports, the local
+weight in $W$ is at least $c_q$. At a shared prime it is
+at least $4c_q$. For equal positive exponents this follows
+from $d_q=i+1$. For unequal positive exponents the larger
+is at least $2c_q$ and the smaller at least $c_q$.
+Applying \eqref{expand} with $r=1,3$ to the first and
+second appearances gives
+\[
+  2\log2\le\lambda W+2\log2+
+     \frac{2\log Z-\log3-2-2\log A+o(1)}{\log X}.
+\]
+Indeed each appearance contributes at most its assigned
+weight times $\lambda\log q$ plus the corresponding positive
+part, using $\log I(w_\nu)\le\sum_{q\mid w_\nu} b_q$.
+Taking $Z=\sqrt3 A$ proves
+\[
+           W\ge(2\sqrt3 A-o(1))Y=(3K-o(1))Y.
+\]
+Thus \eqref{budget} requires $\log D=o(Y)$.
+
+\subsection*{The residual divisor sums}
+
+For a fixed large $L$ put
+\[
+ U_\nu=\sum_{\substack{q\mid w_\nu\\ q\le LY}}c_q\log q .
+\]
+With $Z=A$, $r=1$ in \eqref{expand}, the same one-appearance
+bound gives
+\[
+                    U_\nu\ge(A-O(1/L)-o(1))Y .
+\]
+In fact the omitted primes contribute at most
+$O(KY/(LY\log(LY)))$ to $\log I(w_\nu)$, and dividing
+by $\lambda$ gives $O(Y/L)$ for fixed $L$.
+
+Let $V_\nu$ be the part of $U_\nu$ from primes absent in the
+other integer. The shared primes in $U_\nu$ contribute at
+least four times their cost to $W$, so $W\ge4U_\nu-3V_\nu$.
+As $4A-3K=(4-2\sqrt3)A>0$, first choosing a sufficiently
+large fixed $L$ now forces $V_\nu\gg Y$ on \emph{each} side.
+Consequently each side has $\gg Y/\log B$ exclusive primes
+through $LY$. For any $h\ge1$, at most
+$(K+o(1))Y/(h\log B)$ primes on either side have exponent
+above $h$. Taking $h$ sufficiently large and pigeonholing
+the positive exponents through $h$, each side has
+$\gg Y/\log B$ exclusive primes of one fixed exponent,
+possibly different on the two sides.
+
+At every exclusive prime $d_q=1$. Therefore the two products
+in Lemma~\ref{prod} from these sets divide $R_1,R_2$
+respectively. The lemma gives $\log D\gg Y$, contradicting
+$\log D=o(Y)$. This proves the asserted strict improvement.
+
+A $B$-rough composite with $0<|E(w)|<B$ has $w\ge B^2$.
+Thus $I(w)=2+O(1/B)$ and $\log w\ge(1-o(1))Y$ by the
+usual comparison with the smallest possible primes, as in
+\cite[Proposition 2]{pressure}. It also has
+$\gcd(w,\sigma(w))=\gcd(w,E(w))=1$, so its reduced index
+denominator determines $w$ uniquely. This proves the last
+assertion.
+\end{proof}
+
+\section{One divisor outside an exceptional set}
+
+\begin{corollary}\label{cover}
+For some absolute $C>2A/\sqrt3$ and all sufficiently large
+$B$ there is an integer $b$ with $\log b\ge(A-o(1))Y$
+dividing every $B$-rough weird $n$ with $\log(n/E(n))\le CY$.
+Among all $B$-rough weird integers through $x$, at most
+\[
+                         x\exp(-(C-o(1))Y)
+\]
+fail to be divisible by $b$, uniformly in $x\ge1$.
+Every such exception is a multiple of a member of a set
+$\mathcal D$ independent of $x$ with
+\[
+     \sum_{w\in\mathcal D} w^{-s}
+        \le\exp(-(\min\{sC,2A(2s-1)\}-o(1))Y)
+                             \qquad(1/2<s\le1)
+\]
+for each fixed $s$. We can take $C<4A/3$, so the minimum
+is $sC$ for $3/4\le s\le1$.
+\end{corollary}
+
+\begin{proof}
+Choose $C$ strictly between $2A/\sqrt3$ and
+$\min(2A/\sqrt3+\eta,4A/3)$. Let $\mathcal S_B$ be the
+$B$-rough integers $w$ with no perfect divisor,
+$H=\log w\ge Y/2$ and $0<|E(w)|\le\exp(H^{2/5})$.
+Every $B$-rough weird $n$ has a divisor $w\in\mathcal S_B$
+with $\log(n/E(n))\ge H-H^{2/5}$ by
+\cite[Proposition 2]{pressure}. Indeed apply that proposition
+at the actual least prime with $\delta=1/3$, and recall
+that a representation of a divisor would scale to one of $n$.
+
+The elements of $\mathcal S_B$ with $H\le CY+B$ lie in
+\eqref{range} eventually, so take $b$ to be the common
+reduced denominator of their indices. Each such $H$ is at
+least $(A-o(1))Y$ by the single-integer bound \eqref{expand}
+with $Z=A$, $r=1$, marking even exponents of that integer.
+Since the gcd with its divisor sum is at most $|E(w)|$,
+the denominator has the claimed size. In case of an empty
+set take $b=\lceil e^{AY}\rceil$. For $\log(n/E(n))\le CY$
+we necessarily have $H\le CY+B$, as $H-H^{2/5}$ is increasing
+and $(CY+B)^{2/5}=o(B)$. This proves the pointwise assertion.
+
+For clarity we give the adaptation of \cite[Theorem 2]{cover}
+to the present constants. Take
+$\mathcal D=\{w\in\mathcal S_B:\log w>CY+B\}$.
+Uniformly for $V\le e^{4AY}$ the number of $w\in\mathcal S_B$
+through $V$ is at most
+\[
+                   e^{o(Y)}(1+V e^{-2AY}).
+\]
+Indeed let $a$ retain the full powers on primes through
+$Y\log B$ in $w$. The omitted contribution to $\log I(w)$
+is $O(1/\log^2 B)$, and $\gcd(a,\sigma(a))\mid E(w)$.
+The single-integer bound again gives $\log a\ge(A-o(1))Y$.
+There are $\exp(o(Y))$ choices of $a$, by distributing at most
+$4AY/\log B$ exponent units among $O(Y)$ primes using the
+binomial coefficient bound $\binom{r+k}k\le(e(r+k)/k)^k$.
+There are also $\exp(o(Y))$ choices of $d=E(w)$.
+For $w=av$, the congruence $2av\equiv-d\bmod\sigma(a)$
+places $v$ in one class of modulus at least $a/|d|$ if
+soluble, giving at most $1+V|d|/a^2$ possibilities.
+
+Summing over dyadic intervals $V/2<w\le V$ from $e^{4AY}$
+down to $e^{CY+B}$ thus gives the claimed bound from the
+terms $V^{-s}$ and $V^{1-s}e^{-2AY}$. Above $e^{4AY}$
+use \cite[Theorem 1 and Remark 1]{app}, as in \cite{cover}.
+For each nonzero $d$ in the permitted range the number of
+sporadic solutions of $\sigma(w)\equiv d\bmod w$ through
+$V$ is at most $V^{1/2+o(1)}$, uniformly as $|d|\le V^{1/4}$
+eventually. A regular solution $w=mp$ with $p\nmid m$ prime
+and $\sigma(m)=d$ would give $2mp+d=d(p+1)$ and make $m$
+perfect. There are only $V^{o(1)}$ possible $d$. The resulting
+dyadic sum of $V^{1/2-s+o(1)}$ is at most
+$\exp(-(2A(2s-1)-o(1))Y)$. Taking $s=1$ and counting
+multiples proves the uniform exceptional bound.
+\end{proof}
+
+\section{A moving target and a prescribed part}
+
+The extra common factor works also in the moving-target setting
+of \cite{tail}. The shift estimate for primes above $B$ is no
+longer required.
+
+\begin{theorem}\label{moving}
+Suppose $1<\tau=\tau(B)\le2$, $Y'=B^\tau$, and $Y'/B\to\infty$.
+Let $f=f(B)\ge0$ satisfy $f=o(Y')$. There is an absolute
+$\eta_0>0$ such that eventually all $B$-rough integers $h$ with
+\[
+   Y'/2\le \log h\le (2/\sqrt3+\eta_0)Y',\qquad
+                  |I(h)-\tau|\le e^f/h
+\]
+have the same index. This includes targets tending to one
+under the stated growth condition.
+\end{theorem}
+
+\begin{proof}
+In the proof of Theorem~\ref{unique} take the two indices
+within $e^f/h$ of $\tau$ and use $Y'$ in place of $Y$.
+For distinct indices the same determinant is nonzero,
+and its absolute value is at most $e^f(h_1+h_2)$ by subtracting
+$\tau h_i$ from each $\sigma(h_i)$. Use $c_q=1$ at all primes
+and $A=1$, so that $K=2/\sqrt3$. The index errors are
+$O(\exp(f-Y'/2))=o(1/\log B)$. With $X=ZY'$ the right
+side of \eqref{expand} becomes
+\[
+           \log\tau+\frac{\log(Z/r)-1+o(1)}{\log X}.
+\]
+In fact $\log Y'=\tau\log B$ gives the first term by Mertens'
+formula. The omitted lower endpoint in the prime log sum
+costs $O(B/(X\log X))=o(1/\log X)$, since $Y'/B\to\infty$.
+These estimates hold uniformly along any such sequence.
+Thus $Z=\sqrt3$ again forces $\log D=o(Y')$ at a putative
+sequence of distinct indices with upper coefficient
+$2/\sqrt3+o(1)$. The one-appearance estimate at $Z=1$
+forces $\gg Y'/\log B$ exclusive primes up to $LY'$ on both
+sides, of bounded exponent as before. Lemma~\ref{prod} with
+parameter $\sqrt{Y'}$ in place of $B$ contradicts this, since
+$\frac12\log B\le\log\sqrt{Y'}\le\log B$.
+All constants in the contradiction are absolute. Equivalently,
+if no absolute increment worked, at step $j$ one could choose
+a violating pair at coefficient $2/\sqrt3+1/j$ with $B\ge j$,
+$Y'/B\ge j$ and $f/Y'\le1/j$. This gives the excluded sequence.
+\end{proof}
+
+Let $w$ be a deficient integer supported below $B$, possibly
+varying, and take $\tau=2/I(w)$ with $B^\tau/B\to\infty$.
+Among $B$-rough composite $h$ with
+$\log h\le (2/\sqrt3+\eta_0)B^\tau$ there is at most one
+satisfying $0<|E(wh)|<B$, even allowing the signed error to vary.
+Indeed $I(h)-\tau=E(wh)/(\sigma(w)h)$, so $f=\log B$ suffices.
+Also $h\ge B^2$ gives $I(h)=\tau+O(1/B)$, hence
+$\log h\ge(1-o(1))B^\tau$. To see this, even the saturated
+factors from $B$ to $cB^\tau$ for any fixed $0<c<1$ have
+logarithmic sum
+$\log\tau+(\log c)/\log(B^\tau)+O(1/\log^2 B)$, whereas their
+log product of primes is $(c+o(1))B^\tau$.
+The common index forces $E(wh_1)h_2=E(wh_2)h_1$.
+Each error is coprime to both $h_i$, giving $h_1=h_2$.
+
+For a fixed nonzero signed error, $h>1$ suffices in this
+conclusion, since $h\ge B$ already gives the same index
+estimate. For $w=3,105,315,1155$ the divisor sums are
+$4,192,624,2304$, respectively, giving exponents
+$3/2,35/32,105/104,385/384$. Each example requires all the
+primes in the remaining part to be at least $B$.
+
+\section*{Verification and scope}
+
+The companion program checks the rational comparisons, local
+weights, residual divisibility and finite examples of the
+inclusion-exclusion bounds. The proof does not rely on these
+tests. The definition of $\alpha$ and the strict improvement
+in Theorem~\ref{unique} require no numerical certificate for a
+specific shifted-prime proportion. The numerical statements
+using $0.5606$, including Proposition~\ref{three}, use the
+analytic argument and certificate in \cite{shift}. No effective
+starting $B$ or numerical value of $\eta$ is asserted.
+
+This unrefereed preprint has not undergone independent human
+peer review. Zachary J. Lewis is the sole human author. OpenAI
+Codex assisted with derivations, programming, internal review
+and manuscript preparation. The Lean companion verifies geometric
+divisibility, the extra determinant factor from the exclusive
+products and the local cost inequalities. The distribution
+estimates, the counting arguments and the full theorems are
+outside that formalization. Independent mathematical review
+and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:47:01 UTC (10:47:01 PST).\\
+Original manuscript completed 17 December 2026, 18:46:10 UTC (10:46:10 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/shared}{\texttt{problems/erdos470-i/shared}}.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}
+\bibitem{ep} T.~F.~Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470},
+part I.
+
+\bibitem{app} A.~Anavi, P.~Pollack and C.~Pomerance,
+\href{https://math.dartmouth.edu/~carlp/sigmacongruence.pdf}
+{On congruences of the form $\sigma(n)\equiv a\pmod n$},
+Int. J. Number Theory \textbf{9}, 115--124.
+
+\bibitem{shift} Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/shift}
+{A mixed moment for the prime factors of shifted primes},
+companion preprint and certificate (2026).
+
+\bibitem{pressure} Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/pressure}
+{Shifted primes and the excess of a weird number},
+companion preprint (2026).
+
+\bibitem{cover} Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/cover}
+{Short lists of divisors for rough weird numbers},
+companion preprint (2026).
+
+\bibitem{density} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/roughdensity.md}
+{A common divisor outside a small exceptional set},
+research note, GitHub revision \texttt{7580fed}.
+
+\bibitem{pair} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/pairmajor.md}
+{Forced powers of three in the divisor sum of a rough weird integer},
+research note, same revision.
+
+\bibitem{det} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/taildet.md}
+{Uniqueness with shared primes at unequal exponents},
+research note, same revision.
+
+\bibitem{smooth} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/constructive/smooth227.md}
+{Smooth divisors with arbitrary exponents}, Run 227,
+GitHub note, revision \texttt{7580fed}.
+
+\bibitem{val} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/constructive/run228.md}
+{Spread of a fourth-power tail and cubefree valuations},
+research note, same revision.
+
+\bibitem{tail} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/tailcover.md}
+{Concentration with a prescribed small-prime part},
+research note, same revision.
+
+\bibitem{BV} R.~C.~Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}
+{The Bombieri--Vinogradov theorem}, lecture notes.
+\end{thebibliography}
+\end{document}

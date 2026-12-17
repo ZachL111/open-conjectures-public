@@ -1,0 +1,304 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three prime factors above 31 in an odd weird number},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Three prime factors above 31}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three prime factors above 31\\[3pt]in an odd weird number\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:47:01 UTC (10:47:01 PST)\par}
+\end{center}
+
+\begin{abstract}
+Every odd weird number has at least three distinct prime factors
+greater than $31$. A previous reduction left two lists of small
+primes at the boundary. We exclude both by an integer calculation
+with unrestricted exponents. For a possible final prime $r$, a
+single rational expression detects both $r$ and $r+1$. A separate
+estimate controls the alternative of small deficiency before
+adjoining $r$. The argument has no size cutoff on the number or
+its largest prime. It does not decide whether any odd weird
+number exists.
+\end{abstract}
+
+\section{The two remaining lists}
+
+Let $S(n)=\sigma(n)$ be the sum of all positive divisors,
+$E(n)=S(n)-2n$ and $D(n)=-E(n)$. A weird number is abundant
+and is not a sum of distinct proper positive divisors. Let
+$P_1>P_2>P_3$ denote the three largest distinct prime factors
+when they exist.
+
+\begin{theorem}
+For every odd weird number the three largest distinct prime
+factors exist and satisfy
+\[
+             P_1\ge101,\qquad P_2\ge67,\qquad P_3\ge37.
+\]
+\end{theorem}
+
+The first two estimates and $P_3\ge31$ are
+\cite[Theorem 1]{largest}. Regnier \cite{reg} gives an earlier
+third-prime bound. We eliminate $P_3=31$, extending the result
+of \cite[Theorem 5]{largest} for excess two to all excesses.
+This is a necessary condition for Erd\H{o}s Problem 470(i)
+\cite{ep}.
+
+Take a least nondeficient divisor $n$ of a putative counterexample
+with $P_3=31$. A representation would scale to the original
+integer, so $n$ is weird and all its proper divisors are
+deficient. By the preceding bound $n$ still has third prime $31$.
+Write $n=bq^a r^v$ where $q=P_2$, $r=P_1$ and $31$ is the largest
+prime in $b$. By \cite[Theorem 5]{largest} the possibilities
+satisfy the following restrictions. A plus sign denotes a
+lower bound on an integer exponent.
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+ & Small prime powers of $b$ & Range of $q$\\
+\midrule
+A & $3^{9+}11^{4+}13^{4+}23^{3+}29^{3+}31^{3+}$ &
+ $100000<q<479748998$\\
+B & $5\cdot7^{7+}11^4 13^{4+}17^2 19^{3+}29^{3+}31$ &
+ $100000<q<128398866$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In A either $E(n)\in\{6,18\}$ or $1\le D(bq^a)\le10$.
+In B we have $E(n)=10$. The displayed minimum products are
+both greater than $5\cdot10^{25}$. We use the full earlier
+computer-assisted reduction as an input.
+
+\section{Intervals and necessary conditions}
+
+For each selected base the exponent is fixed or open from
+a given minimum. Let $m$ be the minimum product, $s=S(m)$,
+$d=2m-s$. Let $f$ be the product of the fixed geometric sums.
+Write $h/g$ for the product of the fixed indices and $p/(p-1)$
+at each open base $p$, and put $\Delta=2g-h$.
+
+At any stage through $bq^a$ the gcd of $m$ and $f$ must divide
+$18$ in A or $10$ in B. Indeed it divides the relevant excess
+or deficiency. In the deficiency alternative the only prime on
+this support at most ten is three, so this gcd is one, three
+or nine. The same test applies after adjoining $r$ when seeking
+the stated excesses. In particular in A the powers of three
+with exponent $9,10,11$ and of $31$ with exponent $3,4$ are
+impossible. For each, the code verifies that the gcd of its
+geometric sum and the minimum product fails the test.
+This raises the lower exponents to $12$ and $5$ respectively.
+
+A split takes an open $p^j$ with least $p^{j+1}$, fixes the
+exponent at $j$ in one child and increases the open minimum by
+one in the other. The gcd test applies when fixing. These
+branches cover all positive exponents from the given minima.
+
+\subsection*{The penultimate prime}
+
+While choosing $b$, discard $d\le0$. Put
+\[
+ \lambda=\frac{2b}{D(b)},\qquad
+ \alpha=\frac{2m}{d},\qquad \beta=\frac{2g}{\Delta}
+               \quad(\Delta>0).
+\]
+Thus $\alpha\le\lambda\le\beta$ when defined. Until
+$\Delta>0$ split again. The prime $q$ must satisfy
+\[
+                   s/d<q<2\beta.
+\]
+The lower bound uses deficiency of $mq$. The upper follows
+from $2<(h/g)(1-1/q)^{-2}$ since $r>q$.
+Intersect the integer range with the row in the table.
+Discard an empty interval and split until $\beta-\alpha\le1/C$,
+where $C$ is a chosen precision parameter. Enumerate every prime
+in the remaining interval by Eratosthenes. A prime dividing $f$
+can be discarded by the gcd condition.
+
+\begin{lemma}\label{gap}
+Put $M=bq^a$, $S=\sigma(M)$, $D=2M-S$. Suppose $q\ge\beta+1$.
+Then $D>q$ and
+\[
+ R_a=\frac{\lambda(q-1)}{q-\lambda+(\lambda-1)/q^a}
+     =1+\frac SD .
+\]
+In a solution with final excess in $\{6,10,18\}$, there is an
+integer $z>q$ with $0<R_a-z\le19/q$.
+\end{lemma}
+\begin{proof}
+Since $\sigma(q^a)/q^a<q/(q-1)$, we have
+\[
+ D>\frac{2b q^a(q-\lambda)}{\lambda(q-1)}
+     >\frac{2b}{\lambda}>q
+\]
+by the size of $b$ and $\lambda<q<5\cdot10^8$. Thus this
+range cannot contain the small-deficiency alternative.
+The formula for $R_a$ follows by summing the geometric series.
+Abundance gives $r<R_a$ by the limiting index.
+If $v=1$, take $z=r+1$. Then $S-rD=E(n)$ gives
+$R_a-z=E(n)/D\le18/q$. If $v\ge2$, take $z=r$.
+Here $Mr^2$ is either $n$ or deficient, so
+\[
+ S+r(S-rD)\le18,\qquad
+ (r+1)(S+D-rD)\le18+D.
+\]
+This gives the asserted bound in the other case.
+\end{proof}
+
+\section{The integer filter}
+
+Put $H=2^{32}$ and compute $x=\lfloor H\alpha\rfloor$,
+$y=\lfloor H\beta\rfloor+1$. If $Hq<y+H$ use the exact
+test below immediately. Otherwise put $A=x(q-1)$, $B=y(q-1)$
+and use these three intervals for the denominator of $R_a$
+after scaling by $H$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+ & Lower endpoint $G$ & Upper endpoint $F$\\
+\midrule
+$a=i\in\{1,2\}$ &
+ $Hq-y+\lfloor(x-H)/q^i\rfloor$ &
+ $Hq-x+\lfloor(y-H)/q^i\rfloor+1$\\
+$a\ge3$ & $Hq-y$ & $Hq-x+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row $H(\lambda-1)/q^a<H/q^2<1$ since $q>10^5$.
+We have $A/F\le R_a\le B/G$. Hence at least one row must pass
+the following integer test with $u=\lfloor B/G\rfloor$.
+\[
+          u>q,\qquad uF+19(\lfloor F/q\rfloor+1)\ge A .
+\]
+Indeed Lemma~\ref{gap} gives $u\ge z$ and $z+19/q\ge A/F$.
+
+The program uses GMP for the initial endpoints. It checks
+$H<x<y<2^{61}$ and $y-x<H/1024$. We have $q<2^{29}$,
+$Hq<2^{61}$, $q^2<2^{58}$ and $F<2^{62}$. Before division
+the program checks $H\le G\le F\le2G$. Thus $B<2^{90}$,
+$u<2^{58}$ and $uF\le2B$. The products and the final sum
+fit in unsigned 128-bit integers. No floating-point test
+is used.
+
+\section{Exact completion and results}
+
+Adjoin a surviving $q$ at open exponent one, without any
+constraint from which test passed. Update $m,s,d,h,g,\Delta$.
+Discard a nondeficient minimum and split while $\Delta\le0$.
+For $\Delta>0$ we have $D(M)\ge m\Delta/g$. In A if
+$m\Delta/g\le10$, check that the minimum does not already
+give $1\le d\le10$ and split again. Consequently the remaining
+task is to test an excess at most $18$.
+
+The final prime lies in
+\[
+    \max\{q+1,\lceil(s-18)/d\rceil\}\le r
+                 \le\lfloor(2g-1)/\Delta\rfloor .
+\]
+For the lower bound, $E(Mr)\le18$ implies
+$r\ge(S(M)-18)/D(M)$. This ratio is increasing in both
+$M$ and $S(M)/M$ while $S(M)>18$. The upper bound uses
+the strict limiting index. Discard an empty range, split
+if the endpoints differ by more than two, and otherwise
+try every odd integer in it. Including composites can only
+add branches. All formulas for a trial base are geometric,
+without factoring it.
+
+Adjoin each trial at open exponent one. A nondeficient minimum
+must itself be the solution if any exists above it, by the
+proper deficiency condition. Check its excess and return.
+A deficient minimum with $\Delta\ge0$ cannot reach abundance.
+Otherwise split. An attempted split with no open exponent or
+any failed assertion invalidates the run. Finite completion
+of the traversals verifies that no other stopping rule is needed.
+
+The two runs give the following counts. A trial is counted once
+per prime per interval, including repetitions across branches.
+The third column counts the intervals presented to the sieve,
+and the last counts calls after adjoining the final base.
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+List & $C$ & Intervals & Trials of $q$ & Filter passes & Final nodes\\
+\midrule
+A & 50000 & 10540 & 1632594269 & 9272463 & 55452254\\
+B & 50000 & 961 & 1035571635 & 3184143 & 17041505\\
+A & 180000 & 12262 & 2307538533 & 5535464 & 32746379\\
+B & 180000 & 1093 & 1068179706 & 1939939 & 11604196\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all runs the search exhausted the states without a solution.
+In particular the small-deficiency branch was excluded before
+any extra split at $m\Delta\le10g$ was needed.
+
+The two search precisions change the exponent partitions
+and the number of trials. They use the same mathematical
+argument. The positive controls check artificial exact excess
+identities for both final exponent cases, including open
+intervals for $\lambda$. These tests do not supply examples
+of odd weird numbers. Together with the input theorem the
+successful exclusions prove the stated result.
+
+\section*{AI assistance and verification}
+Zachary J. Lewis is the sole human author. OpenAI Codex assisted
+with the derivation, implementation, checks and manuscript.
+The Lean companion proves the two integer gap implications and
+the acceptance test from rational enclosures. The prior reduction,
+search tree, enclosure construction and actual program runs still
+require independent review. The preprint is unrefereed.
+Searches of GitHub, arXiv and public problem discussions did
+not establish priority.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:47:01 UTC (10:47:01 PST).\\
+Original manuscript completed 17 December 2026, 18:47:00 UTC (10:47:00 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/boundary}{\texttt{problems/erdos470-i/boundary}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T.~F.~Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s problem 470},
+part I.
+\bibitem{largest} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/largest}
+{The three largest prime factors of an odd weird number},
+version 2, preprint and programs, 17 December 2026.
+\bibitem{reg} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/third_largest23.md}
+{A third distinct prime above 23}, GitHub research note,
+revision \texttt{7580fed}.
+\end{thebibliography}
+\end{document}

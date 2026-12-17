@@ -1,0 +1,502 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Odd exponents and large prime supports},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Large prime supports}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Odd exponents and\\[3pt]large prime supports\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:47:01 UTC (10:47:01 PST)\par}
+\end{center}
+
+\begin{abstract}
+Suppose the least prime factor of a weird integer $n$ is $B$
+and every positive prime exponent in $n$ is odd. We obtain
+$\log(n/(\sigma(n)-2n))>B^{2.0308}$ for all sufficiently
+large $B$. Without the exponent assumption, failure of the
+bound forces a positive reciprocal sum of primes with even
+exponent in a specified interval. We also show that a composite
+integer with $\varphi(n)\mid n+a$ for fixed $a\ne0$ has more
+than $B^{2.0308}$ distinct prime factors for large $B$.
+The argument counts prime pairs $p,q$ with $p\mid q\pm1$.
+A varying upper cutoff for $p$ limits the total reciprocal weight
+that can be charged to each missing prime.
+\end{abstract}
+
+\section{Results}
+
+Let $\sigma(n)$ be the sum of positive divisors of $n$,
+$\varphi(n)$ Euler's totient, $E(n)=\sigma(n)-2n$, and
+$\omega(n)$ the number of distinct prime factors.
+A weird integer has positive excess $E(n)$ and no representation
+as a sum of distinct proper divisors. Write $B$ for a lower
+bound on all prime factors of the integer under consideration.
+Throughout put
+\[
+     a_0=1.932,\qquad r=2.0308,\qquad
+     \kappa=0.000014,\qquad \alpha=0.5606 .
+\]
+Use natural logarithms and write
+\[
+ R_B(n)=\sum_{\substack{B^{a_0}<q\le B^r,\ q\ {\rm prime}\\
+                    v_q(n)>0,\ v_q(n)\ {\rm even}}}\frac1q .
+\]
+
+\begin{theorem}\label{weird}
+For all sufficiently large $B$, if $n$ is weird, then
+\[
+       \log(n/E(n))>B^r\qquad\text{or}\qquad R_B(n)>\kappa .
+\]
+In particular the first alternative holds if all positive prime
+exponents in $n$ are odd, including when $n$ is squarefree.
+The second alternative requires more than $\kappa B^{a_0}$
+distinct primes of positive even exponent in the indicated interval.
+\end{theorem}
+
+\begin{theorem}\label{cong}
+Fix an integer $a\ne0$ and let $n$ be composite.
+For all sufficiently large $B$ the following implications hold.
+\begin{align*}
+ \varphi(n)\mid n+a &\quad\Longrightarrow\quad \omega(n)>B^r,\\
+ \sigma(n)\equiv a\pmod n,\quad R_B(n)\le\kappa
+                 &\quad\Longrightarrow\quad \omega(n)>B^r .
+\end{align*}
+In particular the second bound applies to $E(n)=\pm2$ with
+only odd positive exponents. Both conclusions imply
+$\log n>B^r\log B$.
+\end{theorem}
+
+Here $B$ may be the least prime factor. Theorems~\ref{weird}
+and~\ref{cong} concern Erd\H{o}s problems 470(i) and 828
+\cite{ep,et}. The latter asks whether $\varphi(n)\mid n+a$
+holds infinitely often for every fixed integer $a$. For $a=-1$
+the composite case is Lehmer's totient problem. The results give
+necessary conditions and do not decide these existence questions.
+
+Regnier \cite{roughcost,roughglobal} proved a lower bound of
+order $B^{2+10^{-7}}$ for the log relative excess reciprocal
+of weird numbers with odd positive exponents. We use his idea
+of accounting for missing primes by means of shifted primes.
+We combine a stronger estimate near the square-root threshold
+\cite{shift} with a sieve near the upper endpoint. The main
+change in the counting argument is to vary the permitted range
+of $p$ with the size of $q$, then sum in the reverse order.
+
+\section{The large-factor endpoint}
+
+Write $P^+(m)$ for the largest prime factor of $m>1$.
+Fix $0<v<1$ and choose $q$ uniformly among primes in $(vX,X]$.
+Fix either $\epsilon=1$ or $\epsilon=-1$ throughout.
+We will use
+\begin{equation}\label{shift}
+       \Pr(P^+(q+\epsilon)>\sqrt X)\ge\alpha-o(1)
+\end{equation}
+from \cite[Theorem 1]{shift}. We need an upper estimate when
+the factor is much larger.
+
+\begin{lemma}\label{sieve}
+For fixed $0<\eta<1/2$,
+\[
+ \limsup_{X\to\infty}\Pr(P^+(q+\epsilon)>X^{1-\eta})
+                  \le -2\log(1-2\eta).
+\]
+\end{lemma}
+\begin{proof}
+Put $\Delta(t)=\Pr(t\mid q+\epsilon)-1/\varphi(t)$.
+For each fixed $\xi>0$ with $2\xi<1/2-\eta$ we have
+\begin{equation}\label{bv}
+ \sum_{t\le X^{1/2-2\xi}}\tau(t)^3|\Delta(t)|=o(1),
+\end{equation}
+where $\tau$ counts positive divisors. Indeed the
+Bombieri--Vinogradov theorem \cite{bv} at the two endpoints,
+normalized by the prime count, gives the unweighted sum with
+arbitrary fixed logarithmic saving. Normalizing the main term
+uses the prime number theorem with classical error and
+$\sum_{t\le X}1/\varphi(t)\ll\log X$. Brun--Titchmarsh
+\cite{bt} gives $|\Delta(t)|\ll_v1/\varphi(t)$ in this
+range. The Euler product bound
+$\sum_{t\le X}\tau(t)^6/\varphi(t)\ll(\log X)^{64}$ follows
+from local factors $1+64/p+O(1/p^2)$. Cauchy--Schwarz proves
+\eqref{bv}.
+
+Write $q+\epsilon=mp$ for a prime $p>X^{1-\eta}$.
+Here $m$ is even and at most $2X^\eta$. For each such $m$ set
+\[
+ z=X^{1/4-\xi}m^{-1/2},\quad
+ g(d)=\frac{\varphi(m)}{\varphi(md)},\qquad
+ h(d)=\prod_{\ell\mid d}\frac{g(\ell)}{1-g(\ell)}
+\]
+on squarefree $d$, with the product over primes.
+The function $g$ is multiplicative, with $g(\ell)=1/\ell$ if
+$\ell\mid m$ and $g(\ell)=1/(\ell-1)$ otherwise. Evenness
+of $m$ ensures $g(\ell)<1$. Let
+\[
+ G_m(z)=\sum_{d\le z}^{*}h(d),
+\]
+where the star restricts sums to squarefree integers.
+
+For completeness, use Selberg weights $\lambda_d$ on
+squarefree $d\le z$ defined by
+\[
+ \lambda_d g(d)=
+ \frac{\mu(d)}{G_m(z)}\sum_{\substack{j\le z\\d\mid j}}^* h(j),
+\]
+where $\mu$ denotes the M\"obius function. Then $\lambda_1=1$
+and $|\lambda_d|\le1$, since
+\[
+ \frac{h(d)}{g(d)}\sum_{\substack{k\le z/d\\(k,d)=1}}^* h(k)
+   =\prod_{\ell\mid d}(1+h(\ell))
+       \sum_{\substack{k\le z/d\\(k,d)=1}}^* h(k)\le G_m(z).
+\]
+On $m\mid q+\epsilon$ the square
+$(\sum_{d\mid(q+\epsilon)/m,\ d\le z}^*\lambda_d)^2$
+majorizes the event that the cofactor is prime above
+$X^{1-\eta}$, since $z<X^{1-\eta}$. In the expectation of
+this square with the divisibility indicator, the main term is
+$1/(\varphi(m)G_m(z))$. In fact, with $[d,e]$ denoting lcm,
+\[
+ \sum_{d,e\le z}^*\lambda_d\lambda_e g([d,e])
+ =\sum_{j\le z}^*\frac1{h(j)}
+       \left(\sum_{\substack{d\le z\\j\mid d}}^*\lambda_d g(d)\right)^2
+ =\frac1{G_m(z)}.
+\]
+The first equality expands $1/g(\gcd(d,e))$ over its divisors,
+and the inner sum is $\mu(j)h(j)/G_m(z)$ by inversion.
+All errors over all $m,d,e$ cost $o(1)$ by \eqref{bv}, since
+$t=m[d,e]\le mz^2=X^{1/2-2\xi}$ and at most $\tau(t)^3$
+triples produce $t$.
+
+We track the leading constant as $m$ varies. Fix $L\ge3$ and put
+\[
+ C_L(m)=\prod_{\substack{2<\ell\le L\\\ell\nmid m}}
+             \left(1+\frac1{\ell(\ell-2)}\right)
+\]
+over primes. Then
+\begin{equation}\label{den}
+              G_m(z)\ge C_L(m)\log z-O_L(1).
+\end{equation}
+Indeed, grouping by the product of distinct prime factors,
+\[
+ G_m(z)\ge\sum_{j\le z}\frac1j
+       \prod_{\substack{\ell\mid j,\ \ell\le L\\\ell\nmid m}}
+                     \frac{\ell-1}{\ell-2}.
+\]
+For each squarefree product $d$ the unrestricted reciprocal
+sum for that group before the correction is
+$\prod_{\ell\mid d}1/(\ell-1)$. Multiplication by the displayed
+factors keeps it at most $h(d)$. Expanding the finite product
+and summing harmonically proves \eqref{den}.
+
+For real $T\ge2$,
+\begin{equation}\label{average}
+ \sum_{\substack{m\le T\\2\mid m}}\frac1{\varphi(m)C_L(m)}
+ =K_L\log T+O_L(1),\qquad
+ K_L=\prod_{\ell>L}\left(1+\frac1{\ell(\ell-1)}\right).
+\end{equation}
+To see the cancellation, for even $m$ write
+\[
+ \frac{m}{\varphi(m)C_L(m)}
+ =\frac{2}{C_L(2)}
+  \prod_{\substack{2<\ell\le L\\\ell\mid m}}
+       \left(1+\frac1{\ell-2}\right)
+  \prod_{\substack{\ell>L\\\ell\mid m}}
+       \left(1+\frac1{\ell-1}\right).
+\]
+Expand over odd squarefree divisors $d$. The harmonic sum over
+multiples of $2d$ is $(\log T+O(\log(2d)))/(2d)$, with this
+error valid even for $2d>T$. The weighted errors converge
+because $\sum_{\ell>L}\log\ell/(\ell(\ell-1))<\infty$.
+The small prime factors in the main term cancel $C_L(2)$.
+
+Now $\log z\gg_{\eta,\xi}\log X$. Apply \eqref{den} and
+partial summation in \eqref{average}. The upper limit of the
+probability is at most
+\[
+           K_L\int_0^\eta\frac{dt}{1/4-\xi-t/2}.
+\]
+Let $L\to\infty$, so $K_L\to1$, then $\xi\downarrow0$.
+The integral tends to $-2\log(1-2\eta)$.
+\end{proof}
+
+\section{Charging each missing prime at most once}
+
+Take $\lambda=0.6487$, so $2\log(1+\lambda)<1$. Define
+\[
+ u(t)=\min\{a_0,t-(r-t)/\lambda\},\qquad
+ \eta(t)=1-u(t)/t,\qquad a_0\le t\le r.
+\]
+The range of $\eta$ is contained in a compact subinterval of
+$(0,1/2)$ and $u(t)>\max(1,t/2)$. For $B^{a_0}<q\le B^r$,
+call a prime $q$ selected if some prime $p$ satisfies
+\begin{equation}\label{edge}
+ p\mid q+\epsilon,\qquad
+ \max(B,\sqrt q)<p\le B^{u(t)},\qquad t=\frac{\log q}{\log B}.
+\end{equation}
+Thus selected primes lie in a higher interval than their
+witnesses $p$. Put
+\[
+ F(t)=\alpha+2\min\{\log(t-1),0\}+2\log(1-2\eta(t)).
+\]
+
+\begin{lemma}\label{charge}
+With $B$ tending to infinity we have
+\begin{align}
+ \sum_{q\ {\rm selected}}\frac1q
+       &\ge \int_{a_0}^r F(t)\frac{dt}{t}-o(1),
+                                                    \label{lower}\\
+ \sum_{\substack{q\ {\rm prime}\\q,p\ {\rm satisfy}\ \eqref{edge}}}
+       \frac1q &\le \frac{1+o(1)}p
+                 \qquad(B<p\le B^{a_0},\ p\ {\rm prime}).
+                                                    \label{upper}
+\end{align}
+The second estimate is uniform in $p$.
+\end{lemma}
+\begin{proof}
+Fix $0<v<1$. On an interval $(vX,X]\subset(B^{a_0},B^r]$,
+write $t_0=\log X/\log B$. Start with primes $q$ counted in
+\eqref{shift}. If $t_0<2$, removing factors in
+$(\sqrt X,B]$ loses at most a proportion
+\[
+ \sum_{\sqrt X<p\le B}
+  \frac{2+o(1)}{(p-1)(1-\log p/\log X)}
+   =2\int_{1/2}^{1/t_0}\frac{dz}{z(1-z)}+o(1)
+   =-2\log(t_0-1)+o(1).
+\]
+This uses Brun--Titchmarsh on the interval for $q$, the prime
+number theorem and partial summation. The error is uniform
+because $1/t_0\le1/a_0<1$. There is no such loss for $t_0\ge2$.
+
+For $q\in(vX,X]$ we have
+$B^{u(t)}\ge v^{1+1/\lambda}X^{1-\eta(t_0)}$ by the slopes of
+$u$. Lemma~\ref{sieve} therefore bounds the loss at the upper
+endpoint by $-2\log(1-2\eta(t_0))+o(1)$. This estimate is
+uniform over the intervals. Indeed the fixed factor
+$v^{1+1/\lambda}$ changes the exponent by $O_v(1/\log X)$,
+and the bound extends uniformly over a compact subinterval
+of $(0,1/2)$ by monotonicity and a finite mesh, using continuity
+of the limiting bound.
+
+We obtain a proportion at least $F(t_0)-o(1)$ in each interval.
+Subdivide downwards from $B^r$ in ratio $v$ and ignore the
+last incomplete interval. In a full interval the reciprocal
+sum over selected $q$ is at least
+$(F(t_0)-o(1))(1-v)/\log X$ by using $1/q\ge1/X$.
+Since the step in $t_0$ is $(-\log v)/\log B$, the sum has
+lower limit at least
+\[
+             \frac{1-v}{-\log v}\int_{a_0}^r F(t)\frac{dt}{t}.
+\]
+Let $v\uparrow1$ to obtain \eqref{lower}.
+
+For the other direction fix $p=B^y$ with $1<y\le a_0$.
+By \eqref{edge}, the permitted $q$ satisfy
+\[
+         q\ge B^g,\qquad
+         g=\max\left\{a_0,\frac{r+\lambda y}{1+\lambda}\right\}.
+\]
+In particular $g-y\ge(r-a_0)/(1+\lambda)>0$. Applying
+Brun--Titchmarsh to $q\equiv-\epsilon\pmod p$ and using
+partial summation gives
+\[
+ \sum_{\substack{B^g\le q\le B^r\\p\mid q+\epsilon}}\frac1q
+ \le \frac2{p-1}\int_{B^g}^{B^r}\frac{dz}{z\log(z/p)}
+      +O\left(\frac1{p\log B}\right)
+ =\frac2{p-1}\log\frac{r-y}{g-y}
+      +O\left(\frac1{p\log B}\right).
+\]
+Here and below $q$ denotes a prime. By construction
+$(r-y)/(g-y)\le1+\lambda$. The choice of $\lambda$
+gives \eqref{upper}.
+\end{proof}
+
+\begin{lemma}\label{numeric}
+The constants satisfy
+\[
+        \int_{a_0}^r F(t)\frac{dt}{t}>0.015298,\qquad
+                \log(r/2)<0.015283 .
+\]
+\end{lemma}
+\begin{proof}
+The accompanying program uses exact rational arithmetic.
+On each of $2000$ equal intervals $[l,h]$ in $[a_0,r]$ use
+$\min\{\log(l-1),0\}$ for the first logarithmic term, and
+$\eta_*=\max(\eta(l),\eta(h))$ for the second. This bounds
+$F$ below since $\eta(t)$ is the maximum of one increasing
+and one decreasing function. For $0\le z<1$ the upper bound
+\[
+       -\log(1-z)\le\sum_{j=1}^{12}\frac{z^j}{j}
+                                  +\frac{z^{13}}{13(1-z)}
+\]
+gives rational lower estimates for both negative logarithms.
+The program checks positivity on each interval, divides by $h$
+and multiplies by $h-l$. Rounding each summand down to a
+multiple of $10^{-12}$ proves the first bound. Use $z=1-2/r$
+in the same upper estimate for the second. The comparison
+$1+\lambda<\exp(1/2)$ follows by summing through degree six.
+\end{proof}
+
+\section{From reciprocal sums to prime factors}
+
+\begin{proposition}\label{support}
+Let $w$ be integers with all primes at least $B$, where
+$B\to\infty$. Suppose
+\begin{equation}\label{data}
+ \omega(w)\le B^r,\quad
+ \sum_{q\mid w}\frac1q\ge\log 2-o(1),\quad
+ \log\gcd(w,F_\epsilon(w))=o(B\log B)
+\end{equation}
+where $F_1=\sigma$, $F_{-1}=\varphi$. Then for
+$\epsilon=1$ we have $R_B(w)>\kappa$ eventually.
+For $\epsilon=-1$ the hypotheses are impossible.
+\end{proposition}
+\begin{proof}
+Let $\mathcal M$ be the set of primes in $[B,B^r]$ missing from
+$w$. The contribution of primes of $w$ above $B^r$ is $o(1)$.
+Indeed use Mertens' estimate up to $B^r\log^2 B$ and the
+support size thereafter. Hence
+\begin{equation}\label{missing}
+             \sum_{p\in\mathcal M}\frac1p
+                 \le\log(r/2)+o(1).
+\end{equation}
+The primes dividing $\gcd(w,F_\epsilon(w))$ have reciprocal sum
+at most $\log\gcd(w,F_\epsilon(w))/(B\log B)=o(1)$.
+
+Consider a selected $q$ which divides $w$. For $\epsilon=1$,
+set aside $q$ with positive even exponent at a total reciprocal
+cost at most $R_B(w)$. For every other selected divisor $q$
+a witness $p$ in \eqref{edge} divides $F_\epsilon(w)$.
+Indeed $q+1$ divides $\sigma(q^j)$ for odd $j$, and $q-1$
+divides $\varphi(q^j)$ for every $j\ge1$. Thus either
+$p\in\mathcal M$ or $p\mid\gcd(w,F_\epsilon(w))$.
+Sum \eqref{upper} over these possible witnesses, all at most
+$B^{a_0}$. The selected primes missing from $w$ themselves
+belong to $\mathcal M$ above $B^{a_0}$, so no part of the
+missing reciprocal sum is spent twice. We conclude
+\[
+  \sum_{q\ {\rm selected}}\frac1q
+   \le \log(r/2)+
+     \begin{cases}
+         R_B(w)&\epsilon=1,\\
+         0&\epsilon=-1
+     \end{cases}
+     +o(1).
+\]
+Lemmas~\ref{charge} and \ref{numeric} give a difference greater
+than $0.000015$ before the vanishing errors. This proves both
+claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{weird}]
+Suppose $\log(n/E(n))\le B^r$. Apply the prefix proposition of
+\cite{pressure} with parameter $1/3$ at the actual least prime
+$P\ge B$. It supplies a divisor $w$ retaining the full powers
+of all its primes, with $H=\log w$ satisfying
+\[
+ H\ge(1-o(1))P^2,\quad 0<|E(w)|\le\exp(O(H^{1/3})),\quad
+ H-O(H^{1/3})\le\log(n/E(n)).
+\]
+Thus $H\le(1+o(1))B^r$, $\omega(w)\le H/\log B\le B^r$
+and $\log\gcd(w,\sigma(w))\le\log|E(w)|=o(B\log B)$.
+Since $\sigma(w)/w=2+o(1)$, the Euler product upper bound and
+$\sum_{j\ge B}j^{-2}=o(1)$ give the reciprocal condition in
+\eqref{data}. Proposition~\ref{support} yields
+$R_B(n)\ge R_B(w)>\kappa$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cong}]
+In either congruence the relevant gcd divides $a$. In the
+totient case $(n+a)/\varphi(n)$ is a positive integer for large
+$B$, and in the divisor-sum case so is $(\sigma(n)-a)/n$.
+Neither quotient equals one because $n$ is composite and both
+$n-\varphi(n)$ and $\sigma(n)-n$ are at least $\sqrt n$,
+using the least prime factor. Consequently either
+$n/\varphi(n)\ge 2-o(1)$ or $\sigma(n)/n\ge 2-o(1)$ in the
+respective case. Both ratios are at most
+$\prod_{q\mid n}(1-1/q)^{-1}$. This proves the reciprocal
+condition. If $\omega(n)\le B^r$ then Proposition~\ref{support}
+applies with $w=n$, giving the required contradictions.
+\end{proof}
+
+\section*{Scope and verification}
+These arguments are asymptotic. They give no explicit starting
+point for $B$. The accompanying exact program checks the
+numerical comparisons in Lemma~\ref{numeric} and illustrates
+the sieve identities with finite examples. The analytic inputs
+and arguments have not been formally verified. In particular
+\eqref{shift} relies on the separate certificate of \cite{shift}.
+Searches on GitHub, arXiv and public mathematical sites on
+17 December 2026 did not locate these exponent bounds.
+No priority claim is made.
+
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with mathematical derivations,
+programming, internal review and manuscript preparation.
+Independent human review remains outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:47:01 UTC (10:47:01 PST).\\
+Original manuscript completed 17 December 2026, 18:39:23 UTC (10:39:23 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/oddpowers}{\texttt{problems/erdos470-i/oddpowers}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{et} T.~F. Bloom, \href{https://www.erdosproblems.com/828}
+{Erd\H{o}s Problem 828}.
+\bibitem{pressure} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/pressure}
+{Shifted primes and the excess of a weird number},
+companion preprint (2026).
+\bibitem{shift} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/shift}
+{A mixed moment for the prime factors of shifted primes},
+companion preprint (2026).
+\bibitem{bt} H.~L. Montgomery and R.~C. Vaughan,
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\bibitem{roughcost} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/roughcost.md}
+{A larger least possible size for rough weird numbers},
+research note in \emph{Erd\H{o}s Problem 470(i)}.
+\bibitem{roughglobal} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/roughglobal.md}
+{An unrestricted relative-excess bound from shifted primes},
+research note in the same repository.
+\bibitem{bv} R.~C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}
+{The Bombieri--Vinogradov theorem}, lecture notes.
+\end{thebibliography}
+\end{document}

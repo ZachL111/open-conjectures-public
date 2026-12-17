@@ -11,32 +11,38 @@ Write $\sigma(n)$ for the sum of all positive divisors and $E(n)=\sigma(n)-2n$. 
 | Question | Proposed result | Paper and verification |
 |---|---|---|
 | How large can the excess be? | $0<E(n)/n<19902/4998799<0.004$ for every odd weird number. | [Prime pairs](packing/), improving the [one percent bound](abundancy/) |
-| How large must the three largest distinct primes be? | In decreasing order, at least 101, 67 and 31. If the third is 31 there are only two possible lists through 31. | [Three largest prime factors, version 2](largest/) |
+| How large must the three largest distinct primes be? | In decreasing order, at least 101, 67 and 37. There is no restriction on the exponents. | [Three largest prime factors, version 2](largest/) and [exclusion of 31](boundary/) |
 | What if the number is squarefree? | At least eleven distinct primes, or at least seventeen if 3 is absent. | [Squarefree case](squarefree/) |
 | Can a new prime power keep changing weirdness? | For $c>0$ and prime $q\nmid c$, the answer for $cq^a$ is constant once $a\ge\lfloor(\sigma(c)-1)/(q-1)\rfloor$. | [Stabilization](carries/) · [Lean theorem](carries/lean/) |
 | What if the least prime $P$ grows? | $\log(n/E)\ge(2^{0.5606}-o(1))P^2$ as $P\to\infty$. The coefficient is about 1.47488. | [Asymptotic bound](pressure/) and [shifted-prime certificate](shift/) |
 | How frequent can small excess be? | For every fixed $K$, the sum of $1/\sqrt n$ over weird numbers with $E(n)\le (\log n)^K$ converges. | [Counting theorem](balancing/) |
 
+## When the least prime is large
+
+Let $B$ be a lower bound on the prime factors of $n$. These results hold for sufficiently large $B$. They give no numerical starting value.
+
+- If every positive prime exponent is odd, then $\log(n/E(n))>B^{2.0308}$. This applies to squarefree numbers. If the inequality fails, [odd exponents and large supports](oddpowers/) forces a positive lower bound on the reciprocal sum of primes having positive even exponent in a specified interval.
+- A [list of at most 25 divisors](cover/) covers every such weird number with $\log(n/E(n))\le 2B^2$. Each divisor is at least $\exp(1.47487 B^2)$. For the two equations $\sigma(n)=2n\pm2$ there are at most 25 solutions in total with $\log n\le2B^2$.
+- When $\log(n/E(n))\le1.703B^2$, one common divisor suffices. A [shared factor of the divisor sums](shared/) also gives a uniqueness theorem for the ratio $\sigma(n)/n$ near 2 and a variant with prescribed small prime powers.
+
 ## Ways to search for an example
 
 **Excess two.** Any odd solution of $\sigma(n)=2n+2$ is weird. The only odd positive divisor below 2 is 1, which may be used only once. Such a solution would have at least twelve prime factors counted with multiplicity and its third largest distinct prime would be at least 37. The [multiplicity bounds](multiplicity/) also treat deficiency two. See the [earlier distinct-prime restrictions](bridges/).
 
-**Eight-prime squares.** Every odd weird square on at most eight distinct primes must be divisible by 15. For a primitive example with exactly eight primes the [four-row reduction](squares/), [excess-five exclusion](five/) and [excess-fifteen exclusion](fifteen/) leave two rows. The exclusions have no bound on the size of the integer. All exponents in the table are even and positive.
+**Squares on at most eight primes.** Any odd weird square in this range must have exactly eight distinct prime factors, all to even powers. Its two smallest primes are 3 and 5. The [four-row reduction](squares/), [excess-five exclusion](five/), [excess-fifteen exclusion](fifteen/) and [height bounds](height/) give the following remaining cases.
 
-| Excess | Initial primes | Possible third primes |
-|---|---|---|
-| 7 | 3, 5 | 11, 17, 19, 23 or 29 |
-| 11 | 3, 5 | 17, 19, 23 or 29 |
+| Excess | Initial primes | Possible third primes | Necessary size |
+|---|---|---|---|
+| 7 | 3, 5 | 11, 17, 19, 23 or 29 | $n>10^{90}$ |
+| 11 | 3, 5 | 17, 19, 23 or 29 | $n>10^{80}$ |
 
-For a number with exactly eight prime factors counted without multiplicity, either row together with its stated excess suffices. At excess 7 the only available proper divisors up to 7 are 1, 3 and 5. At excess 11 the list is 1, 3, 5 and 9. Neither list pays the excess.
+An odd number with exactly eight distinct prime factors satisfying either row would be an example. At excess 7 the only available proper divisors through 7 are 1, 3 and 5. At excess 11 the list is 1, 3, 5 and 9. Neither list pays the excess. The seven-prime and almost-perfect exclusions needed to reach these two rows were checked without a size cutoff. The bounds in the last column concern eight-prime squares only.
 
 **Almost-perfect bases.** If $\sigma(m)=2m-1$, a [prime-pair test](windows/) gives sufficient conditions for $mpq$ to be primitive weird. For all but $O_\varepsilon(X^{0.13+\varepsilon})$ square parameters $m\in[X,2X)$, the number of pairs passing the test has order $X/\log X$. The estimate counts all square parameters. Whether any odd almost-perfect $m>1$ exists and passes the test remains unknown.
 
-**Third largest prime 31.** The [boundary theorem](largest/) gives two possible sets of small primes. If the least prime is 5, the excess must be 10. A solution of that equation on the indicated support would be weird because the only divisors at most 10 are 1, 5 and 7. If the least prime is 3, a minimal example has excess 6 or 18 or a deficiency between 1 and 10 after the full power of the largest prime is removed. For the excess equations, the only available divisors through 18 lie in $\{1,3,9,11,13\}$. None of their subset sums is 6 or 18. The deficiency alternative alone is insufficient.
-
 ## How to check the arguments
 
-The [repository verification guide](../../VERIFICATION.md) distinguishes six Lean projects here. The [stabilization theorem](carries/lean/) is formalized in full. The [interval](largest/lean/), [pairing](packing/lean/), [square](squares/lean/), [last prime](fifteen/lean/) and [prime costs](pressure/lean/) projects cover specific steps. The unrestricted index estimate uses [grp06's arguments and code](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). The large square computation uses an AVX-512F filter with explicit rounding margins and integer checks.
+The [repository verification guide](../../VERIFICATION.md) distinguishes eight Lean projects here. The [stabilization theorem](carries/lean/) is formalized in full. The [interval](largest/lean/), [pairing](packing/lean/), [square](squares/lean/), [last prime](fifteen/lean/), [prime costs](pressure/lean/), [unrestricted last exponents](boundary/lean/) and [common factors](shared/lean/) projects cover specific steps. The unrestricted index estimate uses [grp06's arguments and code](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). The large square computation uses an AVX-512F filter with explicit rounding margins and integer checks.
 
 Earlier methods in this collection include the [six-prime](arithmetic/) and [seven-prime](arithmetic/seven/) searches, [divisor cutoffs](columns/), [common divisors](structure/gcd/), [new primes](structure/three/), [offsets](structure/cluster/), [least-prime bounds](rough/) and special multiples [of three starting numbers](structure/), [with ten or more primes](structure/nine/) and [with an odd exponent at 13](odd-thirteen/).
 

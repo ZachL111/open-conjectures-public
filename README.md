@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T18:30:46Z` (`17 December 2026, 18:30 UTC` / `10:30 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 163 public preprints (1260 pages total), 49 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T18:47:01Z` (`17 December 2026, 18:47 UTC` / `10:47 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 168 public preprints (1292 pages total), 51 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -20,7 +20,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 
 [Research guide to Erdős 470(i)](problems/erdos470-i/)
 
-- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 25 papers
+- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 30 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
@@ -32,7 +32,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 
 ## Lean 4.33.1 Formalizations
 
-All 49 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 51 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -85,8 +85,10 @@ All 49 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | [`problems/hadwiger-local/lean`](problems/hadwiger-local/lean/) | A growth inequality, an exponent implication, the threshold calculation at 27, an integer count and a covariance sign. Geometry, sampling and the table reduction remain outside Lean. |
 | [Excess fifteen and the prime factors of odd weird numbers](problems/erdos470-i/fifteen/fifteen.pdf) | [`problems/erdos470-i/fifteen/lean`](problems/erdos470-i/fifteen/lean/) | The last prime gap inequality and acceptance by the integer filter from exact enclosures. The program runs, floating-point inequalities and long intervals remain outside Lean. |
 | [Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/pressure.pdf) | [`problems/erdos470-i/pressure/lean`](problems/erdos470-i/pressure/lean/) | Subtraction at a divisor cutoff, divisibility for odd exponents, finite prime costs and the covariance implication for the auxiliary 11/20 estimate. The asymptotic theorem and shifted-prime certificate are separate. |
+| [A common divisor of divisor sums and a uniqueness theorem](problems/erdos470-i/shared/shared.pdf) | [`problems/erdos470-i/shared/lean`](problems/erdos470-i/shared/lean/) | Divisibility of geometric sums, the extra determinant factor from exclusive primes, and the local cost inequalities. The distribution estimates and uniqueness theorem are on paper. |
+| [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | [`problems/erdos470-i/boundary/lean`](problems/erdos470-i/boundary/lean/) | The last-prime gap for exponent one and for all higher exponents, combined with acceptance of the integer test. The search tree and initial reduction remain outside Lean. |
 
-## Published Papers (163 Preprints)
+## Published Papers (168 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -255,6 +257,11 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 161 | [Balancing divisors in two arithmetic congruences](problems/erdos470-i/balancing/balancing.pdf) | The count of sporadic solutions to two divisor and totient congruences saves every fixed power of the logarithm below the square root. Applications include weird numbers of small excess | [Code & checks](problems/erdos470-i/balancing/) | 7 | `2026-12-17 18:30:46Z` | `2026-12-17 18:16:54Z` |
 | 162 | [Prime pairs for almost-perfect bases](problems/erdos470-i/windows/windows.pdf) | A test for prime pairs producing primitive weird numbers from almost-perfect bases, with a bound on the exceptional square parameters | [Code & checks](problems/erdos470-i/windows/) | 6 | `2026-12-17 18:30:46Z` | `2026-12-17 18:24:01Z` |
 | 163 | [Weak quadratic tails and peak sizes for thin additive bases](problems/erdos1192-tail/erdos1192-tail.pdf) | Erdős 1192. Uniform weak quadratic tails and a sharp tradeoff between the second moment and the largest representation count within an affine construction | [Code & checks](problems/erdos1192-tail/) | 8 | `2026-12-17 18:30:46Z` | `2026-12-17 18:26:41Z` |
+| 164 | [Height bounds for odd weird squares of excess seven or eleven](problems/erdos470-i/height/height.pdf) | Every odd weird square on at most eight primes has exactly eight. Its excess is 7 and it exceeds 10^90, or its excess is 11 and it exceeds 10^80 | [Code & checks](problems/erdos470-i/height/) | 7 | `2026-12-17 18:47:01Z` | `2026-12-17 18:32:17Z` |
+| 165 | [Short lists of divisors for rough weird numbers](problems/erdos470-i/cover/cover.pdf) | Short lists of divisors capture weird numbers with large least prime, with bounds on the exceptional counts uniformly in the counting cutoff | [Code & checks](problems/erdos470-i/cover/) | 6 | `2026-12-17 18:47:01Z` | `2026-12-17 18:31:39Z` |
+| 166 | [A common divisor of divisor sums and a uniqueness theorem](problems/erdos470-i/shared/shared.pdf) | A large common divisor of several divisor sums strengthens uniqueness for numbers with small signed excess. The argument also applies to a prescribed deficient part | [Code & checks](problems/erdos470-i/shared/) | 8 | `2026-12-17 18:47:01Z` | `2026-12-17 18:46:10Z` |
+| 167 | [Odd exponents and large prime supports](problems/erdos470-i/oddpowers/oddpowers.pdf) | With all positive exponents odd and least prime P sufficiently large, an odd weird number has log(n/E) greater than P^2.0308. Includes a prime-count obstruction for Erdős 828 | [Code & checks](problems/erdos470-i/oddpowers/) | 7 | `2026-12-17 18:47:01Z` | `2026-12-17 18:39:23Z` |
+| 168 | [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | Every odd weird number has at least three distinct prime factors greater than 31. The three largest are at least 101, 67 and 37 | [Code & checks](problems/erdos470-i/boundary/) | 4 | `2026-12-17 18:47:01Z` | `2026-12-17 18:47:00Z` |
 
 ## Supporting Shared Verification Directories
 

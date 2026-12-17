@@ -1,0 +1,480 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Short lists of divisors for rough weird numbers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Rough weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Short lists of divisors for\\[3pt]rough weird numbers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:47:01 UTC (10:47:01 PST)\par}
+\end{center}
+
+\begin{abstract}
+Write $E(n)=\sigma(n)-2n$. For all sufficiently large $B$ there
+are at most $25$ integers of size at least $\exp(1.47487 B^2)$
+such that every weird integer $n$ with no prime factor below $B$
+and $\log(n/E(n))\le 2B^2$ is divisible by a member of the list.
+Among all such rough weird integers up to $x$, dropping the
+restriction on the excess leaves at most
+$x\exp(-(2-o(1))B^2)$ exceptions, uniformly in $x$.
+We prove versions for twelve list lengths and give bounds on
+sums of powers of reciprocals of the exceptional divisors.
+The argument combines a prefix with small signed excess, a
+bound for families of abundancy indices, and counting in
+arithmetic progressions.
+\end{abstract}
+
+\section{The lists}
+
+Write $\sigma(n)$ for the sum of positive divisors,
+$I(n)=\sigma(n)/n$, and $E(n)=\sigma(n)-2n$. A weird number is
+an integer with $E(n)>0$ which cannot be written as a sum of
+distinct proper divisors. A representation of a divisor would
+scale to one of the number. In particular, a weird number has
+no perfect divisor. Let $\mathcal W_B$ consist of all weird
+numbers whose prime factors are at least $B$. Put
+\[
+             Y=B^2,\qquad A=1.47487 .
+\]
+We use natural logarithms. All asymptotic errors below are
+as $B\to\infty$.
+
+\begin{theorem}\label{lists}
+For each column of the table, there exists a list
+$\mathcal L_C(B)$ of at most $J$ integers, each at least
+$\exp(AY)$, with the following properties for all sufficiently
+large $B$.
+\[
+\begin{array}{c|rrrrrr}
+ C &1.703&1.786&1.911&1.962&2&2.023\\ \hline
+ J &1&2&7&13&25&47\\[3pt]
+ C &2.030&2.037&2.041&2.046&2.049&2.050\\ \hline
+ J &63&95&127&255&511&1023
+\end{array}
+\]
+\begin{enumerate}
+\item If $n\in\mathcal W_B$ and $\log(n/E(n))\le CY$, some
+member of $\mathcal L_C(B)$ divides $n$.
+\item Uniformly for real $x\ge1$, the number of $n\in\mathcal W_B$
+up to $x$ divisible by no member of $\mathcal L_C(B)$ is at most
+\[
+                     x\exp(-(C-o(1))Y).
+\]
+\end{enumerate}
+The lists can be chosen nested as $C$ increases.
+\end{theorem}
+
+\begin{theorem}\label{weights}
+For the same lists, all the exceptions in part (2) are multiples
+of members of a single set $\mathcal D_C(B)$ independent of $x$.
+Each member exceeds $\exp(CY)$. For any fixed $1/2<s\le1$,
+\[
+ \sum_{d\in\mathcal D_C(B)} d^{-s}
+ \le \exp\!\left(-\big(\min\{sC,2A(2s-1)\}-o(1)\big)Y\right).
+\]
+In particular, for $77/100\le s\le1$ the minimum is always $sC$.
+\end{theorem}
+
+The result concerns a finite union of sets of multiples. It makes
+no claim that the lists are nonempty, or that the exceptional
+count is small relative to the number of weird integers.
+Erd\H{o}s Problem 470(i) \cite{ep} remains open.
+
+Regnier \cite{density} obtains a single common divisor outside an
+exceptional set of upper density at most
+$\exp(-(1.7-o(1))Y)$, and also gives a pointwise conclusion
+at the same threshold. His lower bound on its size uses the
+coefficient $2^{0.55802}$ \cite{pair}. For a prescribed
+small-prime part see also \cite{tail}.
+Theorem~\ref{lists} uses a stronger shifted-prime estimate
+\cite{shift} and a refinement of a previous
+bound for families of indices of weird integers with
+$\log n\le CY$ \cite{multi}. Here a list of divisors works even
+when $\log n$ is arbitrarily large. We count all the exceptional
+divisors together, using the progression idea in \cite{density}
+and a general estimate of Anavi, Pollack and Pomerance \cite{app}.
+
+\begin{corollary}\label{two}
+For each column in Theorem~\ref{lists} there are at most $J$
+integers $n$ with no prime factor below $B$,
+$|\sigma(n)-2n|=2$ and $\log n\le CY$, counting both signs
+together, for sufficiently large $B$.
+\end{corollary}
+
+\section{Reduction to almost perfect indices}
+
+Let $\mathcal S_B$ consist of integers $w$ with no prime factor
+below $B$, no perfect divisor, and
+\begin{equation}\label{near}
+ H=\log w\ge Y/2,\qquad 0<|E(w)|\le\exp(H^{2/5}).
+\end{equation}
+Every $n\in\mathcal W_B$ has a divisor $w\in\mathcal S_B$ with
+\begin{equation}\label{prefix}
+                 \log(n/E(n))\ge H-H^{2/5}.
+\end{equation}
+Indeed, apply the prefix proposition of \cite{pressure} with
+$\delta=1/3$ at the actual least prime $P\ge B$. It gives
+a prefix with $H\ge(1-o(1))P^2$, $0<|E(w)|\le\exp(O(H^{1/3}))$
+and $\log(n/E(n))\ge H-O(H^{1/3})$, which suffices uniformly.
+
+\begin{lemma}\label{indices}
+If $w\in\mathcal S_B$ and $H\le 4AY$, then $H\ge(2^{0.5606}-o(1))Y$.
+For each column in Theorem~\ref{lists}, the number of distinct
+values $I(w)$ with $w\in\mathcal S_B$ and $H\le CY+B$ is at
+most $J$.
+\end{lemma}
+\begin{proof}
+We specify the extension of the family argument in
+\cite[Sections on even exponents and determinants]{multi}.
+There the small errors are bounded by $B^7$. Here on
+$H\le4AY$ the bound is $\exp(O(B^{4/5}))$. We check both
+uses of that hypothesis.
+
+Consider a fixed number $k$ of such $w_i$ with pairwise distinct
+indices, $\log w_i\le (C'+o(1))Y$. The lower size bound gives
+$I(w_i)=2+o(1/\log B)$. In every fixed interval $(uY,vY]$,
+$0<u<v$, a proportion at least $\alpha-o(1)$ of the primes have
+even exponent in every $w_i$, counting zero as even, where
+$\alpha=0.5606$. In fact, the missing primes in $[B,Y]$ for each
+$w_i$ have reciprocal sum $O(1/\log B)$ by
+$I(w_i)\le\prod_{p\mid w_i}(1-1/p)^{-1}$, Mertens' estimate
+and the $O(1/\log B)$ contribution of primes above $Y$.
+Also the primes dividing $\gcd(w_i,\sigma(w_i))$ have reciprocal
+sum at most
+\[
+ \frac{\log|E(w_i)|}{B\log B}=o(1).
+\]
+Apply \cite[Theorem 1]{shift} to $p+1$ for $p\in(uY,vY]$,
+with residue modulus one and threshold $\sqrt Y$. At least a proportion $\alpha-o(1)$ of these
+primes have a prime factor $\ell>B$ of $p+1$. Factors exceeding
+$Y^{1-\eta}$ cost $O_{u,v}(\eta)+o(1)$ in proportion for each
+fixed $0<\eta<1/4$ by the endpoint estimate of \cite{multi}. For the remaining factors,
+Brun--Titchmarsh bounds the loss from the union of the missing
+and common-factor sets above by $o(1)$ for fixed $\eta$.
+Sending $\eta$ down to zero gives the claim, since at a positive
+odd exponent $\ell\mid p+1\mid\sigma(w_i)$.
+
+For $w_i,w_j$ distinct in index, the nonzero determinant
+$E(w_i)w_j-E(w_j)w_i$ has logarithmic absolute value at most
+$(C'+o(1))Y$. The divisibility from \cite{det,multi} therefore
+gives
+\[
+ \sum_p D(v_p(w_i),v_p(w_j))\log p\le(C'+o(1))Y,\qquad
+ D(a,b)=\min(a,b)+\gcd(a+1,b+1)-1 .
+\]
+Indeed both products in $\sigma(w_i)w_j-\sigma(w_j)w_i$ are
+divisible by $\gcd(w_i,w_j)$ times the product of the common
+geometric sums of lengths $\gcd(v_p(w_i)+1,v_p(w_j)+1)$.
+This is the second use of the error bound.
+
+We now strengthen the local cost argument of \cite{multi}.
+Put $k=J+1$ and use the parameter $\lambda$ in the corresponding
+column of the following table.
+\[
+\begin{array}{c|rrrrrr}
+ k&2&3&8&14&26&48\\ \hline
+ \lambda&1&1&2.33&2.85&3.55&4.15\\[2pt]
+ k&64&96&128&256&512&1024\\ \hline
+ \lambda&4.25&4.45&4.60&4.60&4.70&4.70
+\end{array}
+\]
+Set $\theta=\lambda/(k-1)$. For a single integer take
+$k=1$, $\lambda=\theta=0$. Mark a prime when it has even
+exponent in every $w_i$. Put $c_p=2$ at marked primes and
+$c_p=1$ elsewhere. Write the local exponents as $c_p a_i$
+and set
+\[
+  l=\#\{i:a_i\ge1\},\quad m=\#\{i:a_i\ge2\},\quad
+  h=\#\{i:a_i\ge3\},\quad r=\#\{i:a_i\ge4\}.
+\]
+For $b(z)=\binom z2$, $\epsilon\in\{0,1\}$ define
+\begin{align*}
+ G_l^\epsilon
+ &=\min_{0\le r\le h\le m\le l}
+   \big\{ l+m+h+r+\theta\big(
+       b(l)+b(m)+b(h)+b(r)\\
+ &\hspace{16mm}{}+b(l-m)+2b(m-h)+3b(h-r)
+                        +\epsilon(l-m)(h-r)\big)\big\},
+\end{align*}
+taking integer minima. With $\epsilon=2-c_p$ we have
+\begin{equation}\label{local}
+  \sum_i c_p a_i+\theta\sum_{i<j}D(c_pa_i,c_pa_j)
+           \ge c_p G_l^\epsilon .
+\end{equation}
+Indeed each exponent pays for the first four levels it reaches
+in units of $c_p$. Each pair pays again at every level reached
+by both exponents, from the minimum term of $D$. A pair with
+$a_i=a_j=z$ for $z=1,2,3$ pays an extra $c_pz$ by the gcd
+term. At an unmarked prime the pair of exponents $1,3$ pays
+one extra unit since $\gcd(2,4)=2$. These contributions are
+disjoint. This proves \eqref{local}.
+
+Define the successive differences
+\[
+       U_j=G_j^1-G_{j-1}^1,\qquad V_j=G_j^0-G_{j-1}^0
+       \qquad(1\le j\le k).
+\]
+In the table, the accompanying exact calculation verifies that
+both sequences are positive and nondecreasing and
+$U_j\le2V_j$. For $k=1$ both values are one.
+Set
+\[
+  Z=\left(\prod_{j=1}^k U_j^{\,1-\alpha}(2V_j)^\alpha\right)^{1/k},
+ \qquad X=ZY,\qquad \rho=\frac1{X\log X},\qquad
+ b_p=-\log(1-1/p).
+\]
+Write $L_j(p)=2V_j$ at marked primes and $L_j(p)=U_j$ elsewhere.
+At a prime in $l$ supports, the charge in \eqref{local} pays
+for $\sum_{j=1}^l L_j(p)$. Multiply by $\log p$ and sum over
+primes. The size bounds for $w_i$ and the determinants give a
+total budget $k(1+\lambda/2)(C'+o(1))Y$. Using the upper bound
+$\log I(w_i)\le\sum_{p\mid w_i}b_p$ then yields
+\[
+ k\log2\le \rho k(1+\lambda/2)(C'+o(1))Y
+       +\sum_{j=1}^k\sum_{p\ge B}(b_p-\rho L_j(p)\log p)_+
+       +o(1/\log B),
+\]
+where $(z)_+=\max(z,0)$.
+
+For fixed $U_j$ the inner sum with $L_j(p)$ replaced everywhere
+by $U_j$ equals
+$\log2+(\log(Z/U_j)-1+o(1))/\log X$. Indeed its cutoff is
+$(1+o(1))X/U_j$. Sum $b_p$ through the cutoff by Mertens'
+estimate with classical error term and subtract the Chebyshev
+sum times $\rho U_j$. Marking subtracts a further
+$(\alpha\log(2V_j/U_j)-o(1))/\log X$ or more. On compact
+positive intervals of $y=p/X$ the saving times $X$ tends
+uniformly to
+\[
+          (1/y-U_j)_+-(1/y-2V_j)_+ .
+\]
+This is nonnegative with integral $\log(2V_j/U_j)$ over
+$(0,\infty)$. Use lower Riemann sums, the marked proportion,
+and the prime number theorem as in \cite{multi}.
+The log terms cancel by the choice of $Z$, giving
+\[
+                     C'\ge Z/(1+\lambda/2)-o(1).
+\]
+For $k=1$ this gives the first claim.
+
+For reproducibility put $P_1=\prod_j U_j$, $P_0=\prod_j V_j$.
+The program verifies $P_1\ge P_0$, $2^\alpha>A$ and
+\[
+         A^{16k} P_1^7P_0^9 > (C(1+\lambda/2))^{16k}
+\]
+by integer arithmetic after clearing denominators.
+Since $1-\alpha>7/16$, the left side is at most $Z^{16k}$.
+This excludes $C'=C$, proving the second claim.
+For the finite minima let $u=100\lambda$, $d=100(k-1)$,
+so $\theta=u/d$. For fixed $l,m,h$ the forward difference in
+$r$ multiplied by $d$ is
+$d+u(4r-3h+3-\epsilon(l-m))$. Thus the first nonnegative
+difference, or the endpoint $r=h$, gives the minimum.
+The script omits branches only when nonnegative terms already
+reach the current minimum.
+\end{proof}
+
+For each $C$ take the reduced denominators of all indices in
+Lemma~\ref{indices} with $H\le CY+B$ as $\mathcal L_C(B)$.
+These sets are nested. Since $\gcd(w,\sigma(w))\le|E(w)|$,
+the denominator divides $w$ and has logarithm at least
+$H-H^{2/5}>AY$ eventually. If $\log(n/E(n))\le CY$, then
+\eqref{prefix} forces $H\le CY+B$ by monotonicity and
+$(CY+B)^{2/5}=o(B)$. This proves Theorem~\ref{lists}(1).
+For the other numbers we may use
+\[
+          \mathcal D_C(B)=\{w\in\mathcal S_B:\log w>CY+B\}.
+\]
+
+\begin{proof}[Proof of Corollary~\ref{two}]
+Such $n$ are odd and greater than one. Suppose a perfect
+divisor $m$ existed. It would be proper and have at least two
+distinct prime factors, since prime powers are deficient.
+Take a prime $p\mid n/m$ and write $n=p^a u$ with $p\nmid u$.
+Then $n/p$ is a multiple of $m$, so $E(n/p)\ge0$ by scaling
+the divisors of $m$. But $u>1$ and
+$E(n)=pE(n/p)+\sigma(u)>2$, a contradiction. Also
+$I(n)=2+O(1/B)$, so $\log n\ge(1-o(1))Y$ by the prime number
+theorem and Mertens' estimate. Indeed for fixed $0<c<1$,
+all Euler factors from $B$ to $cY$ together have log sum
+$\log2+(\log c)/(2\log B)+O(1/\log^2 B)$. Using the smallest
+possible primes maximizes the sum for each support size and
+minimizes the log product. Thus $n\in\mathcal S_B$.
+Since $\gcd(n,\sigma(n))=\gcd(n,2)=1$,
+the reduced denominator of $I(n)$ is $n$ itself. Distinct $n$
+therefore give distinct indices and Lemma~\ref{indices} applies.
+\end{proof}
+
+\section{Counting the exceptional divisors}
+
+The following estimate retains the size of the small-prime part
+even when the remaining primes contribute substantially to the
+size of the integer.
+
+\begin{lemma}\label{progression}
+Uniformly for $V\le\exp(4AY)$, the number of
+$w\in\mathcal S_B$ with $w\le V$ is at most
+\[
+             \exp(o(Y))\left(1+V\exp(-2AY)\right).
+\]
+\end{lemma}
+\begin{proof}
+Let $a$ be the product of the full powers in $w$ on bases at
+most $U=Y\log B$. It is coprime to $w/a$. Since
+$\log w\le4AY$, the omitted contribution to the log index is
+\[
+ 0\le\log I(w)-\log I(a)
+ \ll \frac{Y}{U\log U}=O(1/\log^2 B).
+\]
+Also $\gcd(a,\sigma(a))\mid E(w)$.
+The single-integer cost calculation of Lemma~\ref{indices}
+therefore gives $\log a\ge (2^\alpha-o(1))Y>AY$. More
+explicitly, the same common even-exponent primes for $w$
+have even exponent in $a$, and $\log I(a)=\log2+o(1/\log B)$.
+These are the only inputs to that calculation for $k=1$.
+
+There are $\exp(o(Y))$ possibilities for $a$. Indeed the number
+of primes through $U$ is $O(Y)$ by the prime number theorem and
+the sum of all exponents is at most $4AY/\log B$. For $r=O(Y)$
+available primes and $h=\lfloor4AY/\log B\rfloor$ the number of
+vectors of nonnegative exponents of sum at most $h$ is
+$\binom{r+h}{h}\le(e(r+h)/h)^h=\exp(o(Y))$.
+There are also only $\exp(o(Y))$ choices of $d=E(w)$ by
+\eqref{near}.
+
+For fixed $a,d$ write $w=av$. Multiplicativity gives
+\[
+                    2av\equiv-d\pmod{\sigma(a)} .
+\]
+The gcd of $2a$ and $\sigma(a)$ divides $d$ in any soluble case.
+Hence $v$ lies in one residue class modulo a number at least
+$a/|d|$. For $av\le V$ this leaves at most
+$1+|d|V/a^2$ possibilities. Summing proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{weights}]
+For $CY+B<\log w\le4AY$ use intervals $V/2<w\le V$,
+beginning at the upper limit and halving $V$. On each such
+interval Lemma~\ref{progression} bounds the sum of $w^{-s}$ by
+\[
+ \exp(o(Y))\left(V^{-s}+V^{1-s}\exp(-2AY)\right)
+ \le \exp(o(Y))\left(\exp(-sCY)+\exp(-2A(2s-1)Y)\right).
+\]
+There are $O(Y)$ intervals and all errors are uniform.
+
+For $\log w>4AY$ we use \cite[Theorem 1 and Remark 1]{app}.
+Uniformly in integers $d$ with $0<|d|\le V^{1/4}$, the number
+of sporadic solutions $w\le V$ of
+$\sigma(w)\equiv d\pmod w$ is at most $V^{1/2+o(1)}$.
+In our application $d=E(w)$. A regular solution would have
+$w=mp$ with $p$ prime, $p\nmid m$ and $\sigma(m)=d$.
+Since then $\sigma(w)=d(p+1)=2mp+d$, we would have $d=2m$
+and $m$ perfect. This is excluded in $\mathcal S_B$.
+The number of permitted offsets is at most
+$2\exp((\log V)^{2/5})=V^{o(1)}$, all within the required range.
+On $V/2<w\le V$ the total contribution is thus at most
+$V^{1/2-s+o(1)}$. Taking $V=2^j\exp(4AY)$ for $j\ge1$
+and summing geometrically gives
+$\exp(-(2A(2s-1)-o(1))Y)$, since $s>1/2$ is fixed.
+The numerical assertion follows from
+$2A/(4A-2.050)<77/100$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{lists}]
+For every $x\ge1$, the number of exceptions is at most
+\[
+          \sum_{d\in\mathcal D_C(B)}\lfloor x/d\rfloor
+            \le x\sum_{d\in\mathcal D_C(B)}1/d .
+\]
+Apply Theorem~\ref{weights} at $s=1$.
+\end{proof}
+
+\section*{Scope and verification}
+The asymptotic bounds are uniform in the counting cutoff. They
+give no explicit starting $B$ or numerical list for a given $B$.
+The accompanying script checks the finite inequalities for the
+family constants, the weighted exponents, and instances of the
+progression count. The analytic arguments and dependencies have
+not been formally verified or independently peer reviewed.
+Searches on GitHub, arXiv and public mathematical sites on
+17 December 2026 did not locate this combination of list sizes
+and exceptional estimates. No priority claim is made.
+
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with mathematical derivations,
+programming, internal review and manuscript preparation.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:47:01 UTC (10:47:01 PST).\\
+Original manuscript completed 17 December 2026, 18:31:39 UTC (10:31:39 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/cover}{\texttt{problems/erdos470-i/cover}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{app} A. Anavi, P. Pollack and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/sigmacongruence.pdf}
+{On congruences of the form $\sigma(n)\equiv a\pmod n$},
+Int. J. Number Theory \textbf{9}, 115--124.
+\bibitem{shift} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/shift}
+{A mixed moment for the prime factors of shifted primes},
+companion preprint (2026).
+\bibitem{pressure} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/pressure}
+{Shifted primes and the excess of a weird number}, companion preprint (2026).
+\bibitem{multi} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/multiplicity}
+{Prime multiplicities and short lists for the two-unit divisor equations},
+preprint (2026).
+\bibitem{density} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/roughdensity.md}
+{A common divisor outside a small exceptional set},
+research note in \emph{Erd\H{o}s Problem 470(i)}.
+\bibitem{pair} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/pairmajor.md}
+{Forced powers of three in the divisor sum of a rough weird integer},
+research note in the same repository.
+\bibitem{tail} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/tailcover.md}
+{Concentration with a prescribed small-prime part},
+research note in the same repository.
+\bibitem{det} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/taildet.md}
+{Uniqueness with shared primes at unequal exponents},
+research note in the same repository.
+\end{thebibliography}
+\end{document}

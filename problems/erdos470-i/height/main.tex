@@ -1,0 +1,449 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Height bounds for odd weird squares of excess seven or eleven},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Height bounds for odd weird squares\\[3pt]of excess seven or eleven\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:47:01 UTC (10:47:01 PST)\par}
+\end{center}
+
+\begin{abstract}
+We reduce odd weird squares with at most eight distinct prime
+factors to two equations on exactly eight primes. Both begin
+with the primes $3,5$. At excess seven the number must exceed
+$10^{90}$, and at excess eleven it must exceed $10^{80}$.
+The computer-assisted proof uses interval bounds on the final
+primes and a congruence on the square root of the remaining
+factor. It includes separate checks of the seven-prime exclusions
+needed for the reduction. The existence of an odd weird number
+remains open.
+\end{abstract}
+
+\section{The two equations}
+Let $S(N)=\sigma(N)$ be the sum of all positive divisors, and put
+$E(N)=S(N)-2N$. A weird integer has $E(N)>0$ and is not a sum
+of distinct proper positive divisors. By complementation its excess
+cannot be such a sum either. We consider Erd\H{o}s Problem~470(i)
+\cite{ep}. Write $p_1<\cdots<p_k$ for the distinct prime divisors.
+
+\begin{theorem}\label{main}
+Let $N$ be odd with $k\le8$. Then $N$ is a weird square if and
+only if $k=8$, $(p_1,p_2)=(3,5)$ and one of the following holds.
+\begin{enumerate}
+\item $S(N)=2N+7$ and $7\nmid N$.
+\item $S(N)=2N+11$ and $\gcd(N,77)=1$.
+\end{enumerate}
+The first case requires $N>10^{90}$, the second $N>10^{80}$.
+In both, $p_3\le29$ and $13\nmid N$.
+\end{theorem}
+
+Regnier \cite{small,seven} reports a $10^{60}$ bound for odd
+weird squares of excess at most $31$, without a restriction on $k$,
+and an exclusion on at most seven primes. Shnoudi
+\cite[Theorem~11.19]{shn} reports that an odd almost-perfect
+number greater than one needs at least eight prime factors.
+Here we recheck the seven-prime cases needed from both
+exclusions. The proof uses the earlier reductions \cite{eight,five}
+and the companion excess-fifteen exclusion \cite{fifteen}.
+
+For sufficiency, $S(N)$ is odd, forcing even exponents. The
+available divisors through the target are contained in $\{1,3,5\}$
+or $\{1,3,5,9\}$, respectively, so the excess cannot be
+represented. Necessity and the size bounds occupy the rest
+of the paper.
+
+\newpage
+\section{Inputs and the seven-prime checks}
+
+By \cite[Theorem~1]{eight}, $k\ge7$. If the first two primes
+are $3,7$, then $k=8$ with excess five or fifteen. These cases
+are excluded in \cite{five,fifteen}. Otherwise $p_1=3,p_2=5$,
+and the only possible excesses are seven and eleven, apart from
+two types of extensions $N=cq^a$ with $q$ the largest prime
+and $c$ on seven bases. In one type $c$ itself is an odd weird
+square of excess seven or eleven. In the other $S(c)=2c-1$,
+the third prime of $c$ is $17$ or $19$, and $q=c+2$.
+In both cases the first two primes of $c$ are $3,5$.
+We therefore search the following rows, calling the number
+under test $N$ in every row and writing $e=S(N)-2N$.
+\begin{center}\small
+\begin{tabular}{ccll}
+\toprule
+$k$ & $e$ & Third prime & Upper bound on $N$\\
+\midrule
+7 & $-1$ & $17,19$ & none\\
+7 & $7$ & $11$ or at least $17$ & none\\
+7 & $11$ & at least $17$ & none\\
+8 & $7$ & $11,17,19,23,29$ & $10^{90}$\\
+8 & $11$ & $17,19,23,29$ & $10^{80}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All rows have even exponents by parity. In the positive rows
+$e\nmid N$ since $e$ would represent itself. For $e=11$ the
+prime $7$ is also absent because $1+3+7=11$. In every row
+$\gcd(S(N),N)=1$, and every proper divisor is deficient.
+For the latter claim only the positive rows need explanation.
+If a proper divisor were nondeficient, monotonicity of $S(N)/N$
+under divisibility would give $E(N/p)\ge0$ for some $p\mid N$
+prime. Writing $N=p^a A$ with $p\nmid A$ gives
+$e=pE(N/p)+S(A)\ge(3\cdot5)^2$, a contradiction.
+If $3^2\parallel N$ then $13=S(9)$ cannot divide $N$.
+With a larger exponent the presence of $13$ gives the
+abundant divisor $3^4 5^2 13^2$.
+At $k=8$, \cite[Theorem~2]{five} gives $p_3\le29$.
+
+\begin{lemma}\label{sat}
+In all rows, replacing the contribution $S(p^a)/p^a$ of
+any one complete power by $p/(p-1)$ gives an index strictly
+greater than two.
+\end{lemma}
+\begin{proof}
+Only $e=-1$ requires proof. Write $N=Mp^a$ and $d=2M-S(M)$.
+Multiplying the equation by $p-1$ yields
+\[
+   (2M-pd)p^a=S(M)-(p-1).
+\]
+A negative coefficient gives a left side at most $-p^2$,
+but the right side exceeds $-p$. If the coefficient is zero,
+then $S(M)=p-1$ and $2M=pd$, forcing $d=1$ and $p=2M$,
+impossible. Hence $2M-pd>0$ as required.
+\end{proof}
+\newpage
+\section{Splitting the search}
+The program \texttt{pairs.cpp} adapts the two-prime interval search
+of \cite{five}. Each selected exponent is fixed or ranges over
+the even values starting at a specified minimum. Write $m$ for
+the product of the minimum powers and $s=S(m)$, $d=2m-s$.
+The product of the exact indices $S(p^a)/p^a$ at fixed powers
+and $p/(p-1)$ at open powers is denoted by $h/g$.
+Set $\Delta=2g-h$. When $d\le0$, check $m$ itself and stop.
+With no bases left, also test $d=1$ if $e=-1$.
+For a solution strictly above $m$ on this complete support
+we need $\Delta<0$ by Lemma~\ref{sat}.
+
+If $j\ge1$ bases are still to be chosen, let $q$ be the next
+one. Since $mq$ is a proper divisor, we have $q>s/d$.
+Using Lemma~\ref{sat}, we have $2<(h/g)(1-1/q)^{-j}$ and hence Bernoulli's inequality gives
+$q\Delta<2jg$. For $\Delta>0$ take the integer bounds
+\[
+ L=\max\{p_{k-j}+2,\lfloor s/d\rfloor+1\},
+ \qquad U=\lfloor(2jg-1)/\Delta\rfloor.
+\]
+At rank eight let $X$ be the relevant bound from
+Theorem~\ref{main} and suppose $N\le X$. Require
+$mL^{2j}\le X$, using just $p_{k-j}+2$ in place of $L$ when
+$\Delta\le0$. In particular $m\le X$ with no bases left.
+
+For a power $p^a$ to be fixed, $J=S(p^a)$ must be coprime
+to $em$. Conversely any further base must be coprime to the
+already fixed sums. For every divisor $v>1$ of $J$,
+\[
+   (2\sqrt N)^2\equiv-2e\pmod v
+\]
+forces Jacobi symbol $(-2e/v)=1$. We test $J$, the first $200$
+odd primes where applicable, and the divisors listed in
+\texttt{roots.txt}, checking divisibility and the negative symbol
+of each witness. A split takes the open power with least $p^{a+1}$
+and either fixes the minimum or raises it by two. Failed local
+tests can skip further minima. Stopping such skips at $26$ or
+$42$ leaves the next exponent open, with no upper bound imposed.
+
+With $j=3$ at rank eight, if $\Delta\le0$ or $U>10000$, keep
+splitting the open powers while this condition holds. If all
+five powers become fixed with $U>10000$, defer the resulting
+tuple to Section~\ref{crt}. Otherwise split when $\Delta\le0$, when $j=1$ and $U-L>2$,
+when $j>1$ and $p^{a+1}d<20m$, or when $j=2$ and
+$p^{a+1}d^3<2m^3$, provided a power is open.
+Otherwise enumerate the next base in $[L,U]$.
+The search at rank seven has no size cut or deferral.
+
+For $e=-1$, any deficient proper divisor has excess at most
+$-1$, so the minimum-excess test in \cite{five} still applies.
+When just $q<r$ remain and $\Delta>0$, put $\alpha=2m/d$,
+$\beta=2g/\Delta$. At $q>\beta$ we use
+\[
+ \frac{\alpha(q-1)}{q-\alpha+1/q}-\frac{16}{q}
+ \le r < \frac{\beta(q-1)}{q-\beta}.
+\]
+For the upper bound use the saturated contributions of both primes.
+For the lower, set $S=s(q^2+q+1)$ and $D=2mq^2-S>0$.
+The excess at $mq^2r^2$ is $S+r(S-rD)\le e$, giving
+\[
+ \frac{\alpha(q-1)}{q-\alpha+(\alpha-1)/q^2}
+ =1+S/D\le r+\frac{1+e/D}{r+1}.
+\]
+Use $\alpha-1<q<r$ and $D\ge1$.
+The vector filter and outward error bounds,
+followed by an unsigned 128-bit interval check, are unchanged
+from \cite[Sections~4--6]{five}. In particular $U<2^{40}$
+is checked before use. Surviving cases go through the exact
+exponent recursion. For the last prime $r$, the minimum-excess
+test is $s+r(s-rd)\le e$ with the updated $s,d$. Its left
+side decreases for $r>s/d$.
+
+\newpage
+\section{Congruences for three remaining primes}\label{crt}
+For each deferred tuple write $N=mx^2$ and $Y=\lfloor\sqrt{X/m}\rfloor$.
+Now $s$ is the divisor sum of the first five \emph{complete}
+powers. The necessary conditions are
+\begin{equation}\label{eq}
+  L^3\le x\le Y,\qquad s\mid 2mx^2+e.
+\end{equation}
+In \texttt{batch.cpp}, take a set of certified odd primes $v$
+dividing $s$, and let $P$ be the product of their full powers
+$V=v^{\nu_v(s)}$. Any nonresidue of $-2e$ rejects the tuple.
+Otherwise a square root $z$ of $-2e$ is verified by squaring
+modulo each $V$. The only roots modulo $V$ are $\pm z$,
+since $v\nmid 2z$. Thus the residues for $x$ are
+\[
+      x\equiv\pm z\,(2\sqrt m)^{-1}\pmod V.
+\]
+Combine both choices at each prime by the Chinese remainder
+theorem. If $P=1$, $\lfloor Y/P\rfloor>10000$, or
+$2^{\omega(P)}(1+\lfloor Y/P\rfloor)>10^6$, instead return
+the complete tuple to the pair search, disabling deferral.
+
+The data file \texttt{moduli.txt} supplies prime factors of
+individual sums $S(p^a)$. Divisibility is checked. No claim of
+complete factorization is needed. Primes through $10^{12}$ can
+be checked by trial division. For larger primes \texttt{cert.txt}
+provides a recursive certificate. For a proposed prime $v$,
+take distinct previously proved primes $l$ with powers
+$l^a$ whose product $F$ divides $v-1$, and require $F^2>v$.
+For each such $l$ verify
+\[
+ b^{v-1}\equiv1\pmod v,\qquad
+ \gcd(b^{(v-1)/l}-1,v)=1.
+\]
+For each prime $w\mid v$ the order of $b$ modulo $w$ then
+contains the full $l$-part of $v-1$. Thus $F\mid w-1$.
+A composite $v$ would have a prime divisor at most $\sqrt v$,
+which is impossible.
+
+For tuples retained by the congruence search, enumerate all
+nonnegative lifts through $Y$ and test both conditions in
+\eqref{eq}. Delete even lifts and those with any prime factor
+less than $3000$. This is valid since $L\ge3000$, which is
+also checked. For all remaining $x$, one still needs to
+locate a possible sixth prime in $[L,U]$.
+
+\begin{lemma}\label{batch}
+For a dyadic interval $[A,2A)$ meeting $[L,U]$, let $G$
+be the product of all primes in this interval through a common
+upper endpoint covering every relevant $U$ within it.
+Set $g_x=\gcd(x,G)$. If $1<g_x<A^2$ then $g_x$ is the
+unique prime in the product dividing $x$. For any sixth prime
+$q\mid g_x$ with $b=\nu_q(x)$ one must have
+\[
+  x/q^b>q^2,\qquad sS(q^{2b})\mid 2mx^2+e .
+\]
+\end{lemma}
+\begin{proof}
+The product is squarefree and each prime is at least $A$.
+For $q=p_6$, the two remaining primes are both greater than
+$q$. Multiplicativity and the full equation give the second
+condition.
+\end{proof}
+
+To evaluate the gcds simultaneously, build a binary product tree
+of the active lifts in each interval, padding by ones. At the
+root take $G$ modulo the product. At each child reduce the
+parent remainder modulo the child's product. Induction gives
+$G\bmod x$ at every leaf, even if several lifts share factors.
+The primes making up $G$ are obtained by the segmented sieve
+of Eratosthenes. For $g_x\ge A^2$ test all primes of this
+product in $[L,U]$ for divisibility. Apply Lemma~\ref{batch}
+to every hit in range. This avoids a separate scan of a long
+prime interval for each of millions of lifts.
+\newpage
+\section{Finite results}
+
+For $k=7$, \texttt{pairs} is invoked with a zero height parameter
+to remove the cutoff. For $k=8$, the initial run outputs a file
+of deferred tuples. The congruence run returns a shorter file
+for the same pair program. The following counts include
+repetitions across exponent ranges. Trial counts refer to the
+penultimate prime. Some composites are retained in long intervals.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Run & $e$ & Pair ranges & Trial values & Largest $U$ at a pair\\
+\midrule
+Seven primes & $-1$ & 627747 & 66074339556 & 47550854669\\
+Seven primes & 7 & 958062 & 75156254381 & 47550854669\\
+Seven primes & 11 & 1167194 & 141697907109 & 10178206677\\
+Eight, initial & 7 & 6395791 & 3964456880 & 2029917408\\
+Eight, initial & 11 & 6032819 & 3393982650 & 436613869\\
+Eight, returned & 7 & 91107 & 20216175980 & 42672913376\\
+Eight, returned & 11 & 11345 & 197559094 & 328383368\\
+\bottomrule
+\end{tabular}
+\end{center}
+The separate inventory of deferred tuples gives the following
+counts. A hit means one active lift and one prime in its interval
+dividing the lift.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+ & $e=7$ & $e=11$\\
+\midrule
+Deferred five-prime tuples & 142917 & 162745\\
+Excluded by a nonresidue & 106448 & 83284\\
+Processed by congruences & 36428 & 79454\\
+Returned to pair search & 41 & 7\\
+Residue classes & 6737280 & 62304480\\
+Lifts through $Y$ & 17337291 & 70181283\\
+Active lifts & 1007634 & 3961107\\
+Hits & 98092 & 320806\\
+\bottomrule
+\end{tabular}
+\end{center}
+No hit satisfies both necessary conditions of Lemma~\ref{batch}.
+No pair search reaches the requested excess. This proves
+Theorem~\ref{main} subject to the computations.
+
+The accompanying Python check reconstructs every deferred
+power from $m$, verifies the primality of its bases by trial
+division, recomputes the divisor sum and prime interval, and
+checks the returned tuples against the initial file.
+The pair filter retains $7630$ synthetic equalities by the method of
+\cite{five}. On a further $2688$ test lifts, including repeated
+values and composite gcds, the product-tree calculation matches
+all $2625$ hits from direct division. These checks supplement
+the proof and do not establish completeness by themselves.
+
+\newpage
+\section{Two further restrictions}
+There is a short independent check that the almost-perfect
+extension alone cannot contribute below $10^{90}$.
+Write $c$ for its seven-prime part. Each odd divisor $v>1$ of
+a complete local sum must have Jacobi symbol $(2/v)=1$.
+For $3$ at exponents $2,4,6,8,10$, respective divisors
+$13,11,1093,13,3851$ violate this. For $17$ at exponents
+$2,4$ take $307,88741$, and for $19$ at exponent $2$ take $3$.
+Hence $c$ is divisible by one of
+\[
+  m=3^{12}5^2 17^6,\qquad m=3^{12}5^2 19^4.
+\]
+Let $x_1,\dots,x_4$ be the four larger primes and put
+$s=S(m)$, $d=2m-s$. Deficiency at $m\prod x_i$ gives
+\[
+   d/s>\sum_{i=1}^4 1/x_i\ge 4/(\textstyle\prod x_i)^{1/4}.
+\]
+Thus $c>m(4s/d)^8>10^{30}$ in both cases, the last comparison
+following by integer multiplication. Since $a\ge2$ is even,
+$c(c+2)^a>10^{90}$.
+
+\begin{corollary}
+An odd weird square $N\le10^{90}$ on at most eight primes
+has excess eleven. Some $p\mid N$ has $p\equiv1\pmod3$
+and $\nu_p(N)\equiv4\pmod6$. Such a $p$ is at least $31$
+unless $p=19$ and $\nu_{19}(N)\ge40$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} gives $3\mid N$ and $S(N)\equiv2\pmod3$.
+At least one local sum must be $2$ modulo $3$. For an even
+exponent $a$, this requires $p\equiv1\pmod3$ and $a+1\equiv2
+\pmod3$. The first possible such prime is $19$. At $19$ the
+sums for $a=4,10,16,22,28,34$ have respective divisors
+\[
+   151,\quad 62060021,\quad 3044803,\quad 2347,\quad 59,\quad 151
+\]
+with Jacobi symbol $(-22/v)=-1$. All six exponents are excluded.
+\end{proof}
+
+\newpage
+\section*{Scope and verification}
+Searches of GitHub, arXiv and public problem discussions on
+17 December 2026 located the earlier work cited above. We
+did not find the two stated height bounds there. Priority is
+uncertain. Theorem~\ref{main}
+does not decide whether either of its two rows has a solution.
+Larger prime counts and nonsquare odd weird numbers remain open.
+
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex helped develop and run the
+calculations, check the arguments and prepare the manuscript.
+The programs share code and assumptions with \cite{five}.
+The work has not received independent human review or full
+formal verification. Run \texttt{sh verify.sh} as described in
+the README. Incomplete execution gives no certificate.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:47:01 UTC (10:47:01 PST).\\
+Original manuscript completed 17 December 2026, 18:32:17 UTC (10:32:17 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/height}{\texttt{problems/erdos470-i/height}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T.~F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470}, part I.
+
+\bibitem{eight} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/squares/squares.pdf}
+{Odd weird squares with eight distinct prime factors},
+preprint and verification programs, 17 December 2026.
+
+\bibitem{five} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/five/five.pdf}
+{Excess five and the prime factors of odd weird squares},
+preprint and verification programs, 17 December 2026.
+
+\bibitem{fifteen} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/fifteen}
+{Excess fifteen and the prime factors of odd weird numbers},
+preprint and verification programs, 17 December 2026.
+
+\bibitem{small} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/pilot/oddprimegap.md}
+{Small odd excesses in odd weird numbers},
+GitHub research note and programs, accessed 17 December 2026.
+
+\bibitem{seven} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/squareclosure.md}
+{Seven-prime square exclusion and the support $3,7,11,29$},
+GitHub research note and programs, accessed 17 December 2026.
+\bibitem{shn} I.~A.~N. Shnoudi,
+\href{https://ai.vixra.org/pdf/2610.0070v1.pdf}
+{On the Almost Perfect Number Conjecture, Structure and Explicit
+Bounds for Odd Solutions, with a Lean 4 Formalisation},
+ai.viXra:2610.0070v1, 2026.
+\end{thebibliography}
+\end{document}
