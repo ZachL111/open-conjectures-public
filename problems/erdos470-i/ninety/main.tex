@@ -1,0 +1,348 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A size bound for odd weird squares on eight primes},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A size bound for odd weird squares\\[3pt]on eight primes\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:06:05 UTC (11:06:05 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+We exclude odd weird squares through $10^{90}$ on at most eight
+distinct prime factors. The new computation concerns excess
+eleven. It uses pairs of opposite square roots modulo a divisor
+sum. A congruence for the sixth prime turns each pair into two
+shorter arithmetic progressions. In one of them, two modular
+additions at a time test divisibility by the geometric sum for
+the sixth prime. Larger numbers, larger sets of prime factors
+and nonsquares remain open.
+\end{abstract}
+
+\section{Statement}
+
+Let $S(n)=\sum_{d\mid n}d$ and $E(n)=S(n)-2n$.
+A positive integer $n$ is weird when $E(n)>0$ and no set
+of distinct proper positive divisors sums to $n$. Taking
+complements gives the same condition with target $E(n)$.
+Erd\H{o}s Problem 470(i) asks whether any odd weird number
+exists \cite{ep}.
+
+\begin{theorem}\label{main}
+Every odd weird square with at most eight distinct prime
+factors exceeds $10^{90}$.
+\end{theorem}
+
+This is a computer-assisted result. By \cite[Theorem~1]{height},
+only eight primes need be considered. The two smallest
+are $3,5$. The case of excess seven already satisfies the
+stated bound. At excess $e=11$, the previous bound was
+$10^{80}$. By the third-prime exclusion \cite{third}, the
+third prime is $17$ or $19$ and $3^2\parallel n$ is impossible
+in this case.
+
+We explain the remaining exponent restriction. Here $11\nmid n$,
+since it would pay the excess, and $\gcd(n,S(n))=1$. Every
+divisor $v>1$ of $S(n)$ is odd and satisfies
+\[
+       (2\sqrt n)^2\equiv-22\pmod v.
+\]
+Hence $\gcd(v,22)=1$ and the Jacobi symbol $(-22/v)=1$.
+For $a=4,6,8,10,12,14$, the sums $S(3^a)$ have respective divisors
+\[
+                 11,\quad1093,\quad757,\quad3851,\quad797161,\quad11.
+\]
+The four middle entries have symbol $-1$. Thus the exponent
+of $3$ is even and at least $16$.
+
+\section{Reducing to five complete prime powers}
+
+We use the bounded search in \cite[Sections~2--4]{height}
+with $e=11$, the ceiling $X=10^{90}$ and the preceding
+restrictions. For clarity, its initial open power now starts
+at $3^{16}=43046721$, with sum $64570081$ and limiting
+index $3/2$. The third prime has upper bound $19$.
+
+Here are the features of the reduction used below. Every
+proper divisor of a candidate $n$ is deficient. Otherwise
+monotonicity of $S(a)/a$ along multiples gives
+$E(n/p)\ge0$ for some prime $p\mid n$. With $n=p^bA$,
+$p\nmid A$, this gives $11=pE(n/p)+S(A)>11$. For a product
+$m$ of minimum chosen powers set $s=S(m)$ and $d=2m-s$.
+If $j>0$ primes remain and $h/g$ bounds the index of the
+chosen powers above, the next prime $q$ satisfies
+\[
+                 q>s/d,\qquad q(2g-h)<2jg .
+\]
+The first bound uses deficiency of $mq$. For the second,
+$2<(h/g)(1-1/q)^{-j}$, and we use Bernoulli's inequality.
+The index bound uses the exact factor at each fixed power and
+$p/(p-1)$ at each open power. An open exponent is split by
+fixing the minimum or raising it by two. The prime and
+exponent tests and the rounding margins of the last-pair
+search are unchanged from \cite{height}.
+
+Suppose five complete powers have been fixed. Denote their
+product by $m$ and the fifth prime by $p$. The sixth prime
+lies between
+\[
+ L=\max\{p+2,\lfloor s/d\rfloor+1\},\qquad
+ U=\lfloor(6m-1)/d\rfloor.
+\]
+Records with $U>10000$ are deferred to a separate calculation.
+Write the remaining factor as $x^2$ and set
+$Y=\lfloor\sqrt{X/m}\rfloor$. We require
+\begin{equation}\label{lift}
+         L^3\le x\le Y,\qquad s\mid 2mx^2+11.
+\end{equation}
+In particular $L\ge3000$ in every deferred record, as checked
+directly.
+
+Choose a set of certified prime divisors of $s$. As in
+\cite[Section~4]{height}, each prime certificate is verified by
+trial division or recursively using orders modulo a divisor
+of the proposed prime. Use the full powers of the chosen
+primes in $s$ and let their product be $P$. No complete
+factorization of $s$ is required. A nonresidue of $-22$
+discards the record. Otherwise verify a root $z$ of $-22$
+at each chosen prime power $V$ by direct squaring. The only
+roots there are $\pm z$ since $\gcd(2z,V)=1$. Combining
+$\pm z(2\sqrt m)^{-1}\pmod V$ by the Chinese remainder theorem
+gives all the permitted residues of $x$ modulo $P$.
+
+\section{An arithmetic progression for the sixth prime}
+
+Put $K=\lfloor Y/P\rfloor$ and assume $P>1$. Each residue
+$b$ with $0<b<P/2$ pairs with $P-b$. For both signs together
+it suffices to consider
+\[
+       x=|b+kP|,\qquad -K-1\le k\le K.
+\]
+For positive lifts of $P-b$ write $P-b+jP=|b+(-j-1)P|$.
+The interval can include extra lifts at its ends.
+
+\begin{lemma}\label{test}
+Let $q$ be a prime in $[L,U]$ with $q\nmid P$. Put
+$c=-bP^{-1}\pmod{q^2}$ and $J=q^2+q+1$.
+If $q$ is the sixth prime of a solution from this pair of
+residues, one of the following holds.
+\begin{enumerate}
+\item $k\equiv c\pmod{q^2}$.
+\item $k\equiv c\pmod q$, $q\not\equiv1\pmod3$,
+$\gcd(J,22)=1$ and every divisor $v>1$ of $J$ satisfies
+$(-22/v)=1$. Moreover
+\[
+              2m(b+kP)^2+11\equiv0\pmod J .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A prime dividing $P$ cannot divide $n$. For any other sixth
+prime $q$ we have $q\mid x$, giving the second congruence on
+$k$ modulo $q$. If $q^2\mid x$ we have the first case.
+Otherwise $q^2\parallel n$, and $J$ divides $S(n)$.
+This gives the conditions on $J$ by Section~1. If $q\equiv1
+\pmod3$, then $3\mid J$, contradicting $3\mid n$ and
+$\gcd(n,S(n))=1$.
+\end{proof}
+
+The first progression visits every lift satisfying the
+congruence modulo $q^2$. In the second, test $J$ itself and
+its prime divisors through $2000$ for negative symbol.
+The remaining polynomial test can use finite differences.
+For the first $k$ in the interval in a given class modulo $q$
+let $u=b+kP$ and $w=qP$. Initialize, modulo $J$,
+\[
+       V=2mu^2+11,\qquad D=2mw(2u+w),\qquad C=4mw^2 .
+\]
+On advancing $k$ by $q$, first replace $V$ by $V+D$ and then
+$D$ by $D+C$, reducing each sum modulo $J$. Expanding
+$(u+w)^2$ proves the recurrence. Only zeros of $V$ need
+further testing.
+
+For either progression, take the absolute value of the
+signed lift, require it to be odd and at most $Y$, and check
+divisibility in \eqref{lift}. If $a=\nu_q(x)$ and $x/q^a>q^2$,
+the final test is
+\[
+            s\,S(q^{2a})\mid 2mx^2+11 .
+\]
+The inequality is necessary since two larger primes remain.
+The divisibility uses the whole product of the two sums,
+including any common factors. Every solution must pass. We
+do not assume that a lift passing this test would be a solution.
+
+\section{Implementation and checks}
+
+The verifier splits the ordered output into the first $84000$
+records, the next $306000$ and the rest. These groups are
+disjoint. We describe the choice between the two congruence
+tests to make the calculation reproducible. Let
+$H=2^{\omega(P)}(K+1)$. After the nonresidue test the program
+requires $P>1$, $K\le2\cdot10^9$ and $\omega(P)\le20$.
+It uses the progressions when
+\[
+          H>200000,\qquad U\le250000000,\qquad P<2^{128}.
+\]
+Otherwise it uses direct lifts and requires $H\le10^6$.
+Any record returned as unresolved causes the verifier to fail.
+
+In the direct calculation, enumerate all lifts in \eqref{lift}.
+Remove even lifts and those divisible by any prime below $3000$.
+As in \cite[Section~4]{height}, take products of the primes in
+dyadic intervals meeting $[L,U]$. Compute the gcd of each
+remaining lift with the relevant products by a remainder tree.
+Each prime factor of a nontrivial gcd in $[L,U]$ is tested
+by the final product divisibility condition of Section~3.
+
+For the progressions the sieve of Eratosthenes covers all odd
+primes through $250000000$. Both $q^2$ and $J$ are less than
+$6.26\cdot10^{16}$. Reduced products use unsigned 128-bit
+integers, first reducing the possibly much larger inputs.
+The unreduced sums entering the recurrence are below $3J$.
+The signed starting index for step $t=q$ or $q^2$ is
+\[
+             ((c+K+1)\bmod t)-(K+1),\qquad 0\le c<q^2.
+\]
+This and the index after the last step fit in signed 64 bits.
+The larger integers, including the signed lifts, use GMP.
+Before the threaded computation the program checks an upper
+bound on its counters. With $h=2^{\omega(P)-1}$, sum
+\[
+  2h\left(K+1+(U-L+1)
+        \left(1+\left\lfloor(2K+1)/L\right\rfloor\right)\right)
+\]
+over the progression records. This is less than $2^{63}$ in
+each group. Indeed each of two progressions has step at least
+$L$, and there are at most $U-L+1$ primes to visit.
+
+\section{Results}
+
+Before deferral, the search visited $11368003$ last-pair
+intervals and tested $9341733223$ penultimate primes with
+multiplicity. No equality survived. Of the $427768$ deferred
+records, all were resolved. The table gives counts by group.
+The last row counts visits in the second progression,
+including those discarded by the polynomial test.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+& A & B & C\\
+\midrule
+Five-power records & 84000 & 306000 & 37768\\
+Nonresidues & 28892 & 195302 & 22892\\
+Progression records & 7901 & 328 & 17\\
+Direct lifts & 137992585 & 18091739 & 876951\\
+Polynomial tests & 62873834982 & 220795901 & 123656886\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Six lifts passed the final divisibility test. Each has a factor
+smaller than the proposed sixth prime. For example, the choice
+$q=7451$ for $m=3^{16}5^6 17^2 281^2 2663^2$ gives a surviving
+lift
+\[
+           x=92338379952771368602954346288637.
+\]
+Here $3\mid x$, contrary to the fixed exponent of $3$.
+The transcript gives a divisor strictly between $1$ and $q$
+for every lift passing the product divisibility test. The
+independent integer check verifies those divisors, the
+exponents of $q$, the divisibilities and the size bounds.
+Thus no such lift is possible. This finishes the
+computer-assisted proof of Theorem~\ref{main}.
+
+\paragraph{Positive controls.}
+The tests replace the final reporting step by an equality
+recorder. They choose synthetic data $s=P$ and
+$m\equiv-11(2x^2)^{-1}\pmod{sS(q^{2a})}$ with $a=\nu_q(x)$,
+so the final divisibility holds by construction. All $233$
+planted lifts in range were retained and $114$ clipped cases
+were rejected. For $312$ small tests, evaluating every signed
+index gives the same counts and hits as the progression
+calculation. The tests include $128$-bit periods, a prime
+near the sieve limit, and $K=2\cdot10^9$. These are tests of
+the arithmetic. They do not presuppose $s=S(m)$ or verify
+the search tree.
+
+\section*{Scope and verification}
+
+The new exclusion concerns squares of excess eleven on exactly
+eight primes. The reductions in \cite{height,third} are essential
+to the statement for all squares with at most eight primes.
+A search of GitHub, arXiv and public discussions on 17 December
+2026 did not locate the same combined bound. Earlier work
+by Regnier \cite{reg} treats small excesses without the
+eight-prime restriction. We make no priority claim.
+
+This is an AI-assisted, unrefereed preprint. Zachary J. Lewis
+is the sole human author. OpenAI Codex helped develop the
+argument, write the programs, check the calculations and
+prepare the manuscript. The calculations share code with
+\cite{height}. The theorem has not undergone independent
+human review or full formal verification. The accompanying
+README describes the programs and the comparison with the
+reference transcript.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:06:05 UTC (11:06:05 PST).\\
+Original manuscript completed 17 December 2026, 19:05:22 UTC (11:05:22 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/ninety}{\texttt{problems/erdos470-i/ninety}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+
+\bibitem{height} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/dfaea76615758d0001694a5c7cc404b015bef30e/problems/erdos470-i/height/height.pdf}
+{Height bounds for odd weird squares of excess seven or eleven},
+preprint and programs, 17 December 2026.
+
+\bibitem{third} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/third}
+{The third prime of an odd weird square on at most eight bases},
+preprint and programs, 17 December 2026.
+
+\bibitem{reg} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/oddprimegap.md}
+{Small odd excesses in odd weird numbers},
+GitHub research note and programs, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

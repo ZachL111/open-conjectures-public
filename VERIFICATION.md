@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T18:47:01Z` (`2026-12-17T10:47:01-08:00`)
+Last updated: `2026-12-17T19:06:05Z` (`2026-12-17T11:06:05-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 168 PDFs from LaTeX source, re-verify all 51 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 170 PDFs from LaTeX source, re-verify all 52 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (51 Papers)
+## 2. Lean 4.33.1 Formalizations (52 Papers)
 
-All 51 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 52 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -78,6 +78,11 @@ All 51 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/pressure.pdf) | [problems/erdos470-i/pressure/lean](problems/erdos470-i/pressure/lean/) | Mathlib `0df444a360ea` | Subtraction at a divisor cutoff, divisibility for odd exponents, finite prime costs and the covariance implication for the auxiliary 11/20 estimate. The asymptotic theorem and shifted-prime certificate are separate. |
 | [A common divisor of divisor sums and a uniqueness theorem](problems/erdos470-i/shared/shared.pdf) | [problems/erdos470-i/shared/lean](problems/erdos470-i/shared/lean/) | Mathlib `0df444a360ea` | Divisibility of geometric sums, the extra determinant factor from exclusive primes, and the local cost inequalities. The distribution estimates and uniqueness theorem are on paper. |
 | [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | [problems/erdos470-i/boundary/lean](problems/erdos470-i/boundary/lean/) | Mathlib `0df444a360ea` | The last-prime gap for exponent one and for all higher exponents, combined with acceptance of the integer test. The search tree and initial reduction remain outside Lean. |
+| [The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/third.pdf) | [problems/erdos470-i/third/lean](problems/erdos470-i/third/lean/) | Mathlib `0df444a360ea` | The last-prime gap and the integer acceptance test for an upper bound on admissible primes. The reductions, rounding analysis and runs remain outside Lean. |
+
+### Checking the Lean companion to preprint 169
+
+The directory instructions describe the individual scopes. From each new Lean directory run `lake update`, `lake exe cache get` and `lake env sh verify.sh`. Each uses the pinned toolchain, treats warnings as errors and reports axiom dependencies.
 
 ### Checking the Lean companions to preprints 164–168
 
@@ -591,6 +596,15 @@ Each link below leads to the instructions and dependencies for that paper.
 | [167. Odd exponents and large prime supports](problems/erdos470-i/oddpowers/) | Rational interval bounds and finite checks of the sieve algebra. The exponent depends on the shifted-prime and prefix estimates in preprints 159 and 160. |
 | [168. Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/) | Two integer searches at different precisions, positive controls and a Lean companion. Starts from Theorems 1 and 5 of version 2 of paper 103. |
 
+### Preprints 169–170
+
+Each link below leads to the instructions and dependencies for that paper.
+
+| Paper | What the checks cover |
+|---|---|
+| [169. The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/) | Unbounded third-prime and exponent exclusions, fourth-prime intervals and planted equalities. See the directory for the AVX-512F and GMP requirements. |
+| [170. A size bound for odd weird squares on eight primes](problems/erdos470-i/ninety/) | Bounded excess-eleven search using the preceding third-prime and exponent bounds. Includes a second calculation of every deferred prefix and each of six final obstructions. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -608,4 +622,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 168 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 170 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

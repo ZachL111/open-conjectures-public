@@ -29,12 +29,14 @@ Let $B$ be a lower bound on the prime factors of $n$. These results hold for suf
 
 **Excess two.** Any odd solution of $\sigma(n)=2n+2$ is weird. The only odd positive divisor below 2 is 1, which may be used only once. Such a solution would have at least twelve prime factors counted with multiplicity and its third largest distinct prime would be at least 37. The [multiplicity bounds](multiplicity/) also treat deficiency two. See the [earlier distinct-prime restrictions](bridges/).
 
-**Squares on at most eight primes.** Any odd weird square in this range must have exactly eight distinct prime factors, all to even powers. Its two smallest primes are 3 and 5. The [four-row reduction](squares/), [excess-five exclusion](five/), [excess-fifteen exclusion](fifteen/) and [height bounds](height/) give the following remaining cases.
+**Squares on at most eight primes.** Any odd weird square in this range has exactly eight distinct prime factors and exceeds $10^{90}$. Its two smallest primes are 3 and 5. The [four-row reduction](squares/), [excess-five exclusion](five/), [excess-fifteen exclusion](fifteen/), [height bounds](height/), [third-prime search](third/) and [sixth-prime computation](ninety/) give the following remaining cases.
 
 | Excess | Initial primes | Possible third primes | Necessary size |
 |---|---|---|---|
-| 7 | 3, 5 | 11, 17, 19, 23 or 29 | $n>10^{90}$ |
-| 11 | 3, 5 | 17, 19, 23 or 29 | $n>10^{80}$ |
+| 7 | 3, 5 | 11, 17 or 19 | $n>10^{90}$ |
+| 11 | 3, 5 | 17 or 19 | $n>10^{90}$ |
+
+The third-prime exclusions have no size cutoff. When the third prime is 11, the exponent of 3 is exactly two, both 5 and 11 have exponents at least ten, and the fourth prime is between 149 and 701. In the other cases the exponent of 3 is at least twelve for excess 7 and at least sixteen for excess 11.
 
 An odd number with exactly eight distinct prime factors satisfying either row would be an example. At excess 7 the only available proper divisors through 7 are 1, 3 and 5. At excess 11 the list is 1, 3, 5 and 9. Neither list pays the excess. The seven-prime and almost-perfect exclusions needed to reach these two rows were checked without a size cutoff. The bounds in the last column concern eight-prime squares only.
 
@@ -42,7 +44,7 @@ An odd number with exactly eight distinct prime factors satisfying either row wo
 
 ## How to check the arguments
 
-The [repository verification guide](../../VERIFICATION.md) distinguishes eight Lean projects here. The [stabilization theorem](carries/lean/) is formalized in full. The [interval](largest/lean/), [pairing](packing/lean/), [square](squares/lean/), [last prime](fifteen/lean/), [prime costs](pressure/lean/), [unrestricted last exponents](boundary/lean/) and [common factors](shared/lean/) projects cover specific steps. The unrestricted index estimate uses [grp06's arguments and code](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). The large square computation uses an AVX-512F filter with explicit rounding margins and integer checks.
+The [repository verification guide](../../VERIFICATION.md) distinguishes nine Lean projects here. The [stabilization theorem](carries/lean/) is formalized in full. The [interval](largest/lean/), [pairing](packing/lean/), [square](squares/lean/), [last prime](fifteen/lean/), [prime costs](pressure/lean/), [unrestricted last exponents](boundary/lean/), [common factors](shared/lean/) and [rounded upper bounds](third/lean/) projects cover specific steps. The unrestricted index estimate uses [grp06's arguments and code](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound). The large square computation uses an AVX-512F filter with explicit rounding margins and integer checks.
 
 Earlier methods in this collection include the [six-prime](arithmetic/) and [seven-prime](arithmetic/seven/) searches, [divisor cutoffs](columns/), [common divisors](structure/gcd/), [new primes](structure/three/), [offsets](structure/cluster/), [least-prime bounds](rough/) and special multiples [of three starting numbers](structure/), [with ten or more primes](structure/nine/) and [with an odd exponent at 13](odd-thirteen/).
 

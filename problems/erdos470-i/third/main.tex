@@ -1,0 +1,620 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The third prime of an odd weird square on at most eight bases},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The third prime of an odd weird square\\[3pt]on at most eight bases\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 19:06:05 UTC (11:06:05 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof that the three smallest prime
+factors of an odd weird square on at most eight prime bases must
+be $3,5,t$, with $t$ equal to $11$, $17$ or $19$. At excess
+eleven the choice $t=11$ is excluded. The proof closes the
+previous choices $23$ and $29$ and gives explicit bounds for
+the fourth prime in the remaining cases of excess seven or eleven.
+Three occurs exactly twice if and only if the third prime is
+eleven. In every other case its exponent is at least twelve.
+No upper limit is placed on the number or its exponents.
+\end{abstract}
+
+\section{Result and preliminary reductions}
+
+Write $S(n)=\sigma(n)$ for the sum of the positive divisors and
+$E(n)=S(n)-2n$ for the excess. A number is weird if $E(n)>0$
+and $n$ cannot be written as a sum of distinct proper positive
+divisors. By taking complements, $E(n)$ must also lack such a
+representation. Let $p_1<\cdots<p_k$ be the distinct prime factors
+of $n$ and write $v_i=v_{p_i}(n)$. We study Erd\H{o}s Problem
+470(i) \cite{ep}.
+
+\begin{theorem}\label{main}
+If $n$ is an odd weird square with $k\le8$, then
+\[
+ (p_1,p_2)=(3,5),\qquad p_3\in\{11,17,19\}.
+\]
+If $E(n)=11$ then $p_3\in\{17,19\}$.
+\end{theorem}
+
+We use the eight-prime reduction \cite[Theorem~1]{eight} and the
+exclusions of excess five \cite[Theorem~1]{five} and excess
+fifteen \cite[Theorem~1]{fifteen}. These give $7\le k\le8$
+and $p_1=3,p_2=5$. With seven bases the excess is $7$ or $11$.
+With eight the same alternatives apply except possibly for
+$n=cP^a$ where $P$ is its largest prime, $P\nmid c$, and
+$c$ has seven bases. Here $c$ is an odd weird square of excess
+$7$ or $11$, or it has deficiency one with third prime $17$ or
+$19$. Neither extension changes the third prime. In particular
+we can prove the theorem by treating $k=7,8$ and the two stated
+excesses only. An odd weird number of excess $11$ cannot have
+$11$ itself as a divisor, since the excess would be attained.
+
+\begin{corollary}
+Let $n$ be odd with exactly eight distinct prime factors.
+Then $n$ is a primitive weird square if and only if one of
+the following rows holds.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$E(n)$ & $(p_1,p_2)$ & $p_3$\\
+\midrule
+$7$ & $(3,5)$ & $11,17,19$\\
+$11$ & $(3,5)$ & $17,19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+Here primitive means that there is no weird proper divisor.
+Necessity follows from \cite[Corollary~2]{eight},
+\cite{five,fifteen} and Theorem~\ref{main}. Each row still
+satisfies the sufficient conditions of \cite[Corollary~2]{eight}.
+In fact $S(n)$ is odd, which forces every exponent even. The
+possible divisors through the target are $1,3,5$ at excess seven
+and $1,3,5,9$ at excess eleven. Neither target is attainable.
+Proper deficiency follows below.
+\end{proof}
+
+Write $e=E(n)\in\{7,11\}$. Every proper divisor of such a
+square on seven or eight bases must be deficient. Otherwise
+$n/t$ is nondeficient for some prime $t$ by monotonicity of
+$S(n)/n$ on multiples. Writing $n=t^v A$, $t\nmid A$, gives
+$e=tE(n/t)+S(A)\ge S(A)>11$.
+The prime $7$ is absent, since it would give $7$ or $1+3+7$.
+Also $13$ is absent if it would be the third prime. Indeed
+$v_1=2$ gives $13=S(9)\mid S(n)$, impossible for $13\mid n$.
+Otherwise $3^4 5^2 13^2$ would be a nondeficient proper divisor.
+
+For $k=8$, \cite[Theorem~2]{five} gives $p_3\le29$. It remains
+to exclude the following ranges, writing $t=p_3$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$k$ & $e$ & $t$\\
+\midrule
+$7$ & $7,11$ & All primes at least $23$\\
+$8$ & $7,11$ & $23,29$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Regnier \cite{reg} reports a stronger seven-prime exclusion.
+We include the seven-prime cases needed here in our computation.
+
+\section{The exponent search}
+
+For the selected bases take each exponent either fixed at an even
+$v\ge2$ or open through all even values from $v$ upwards. Let
+$m$ be the product of the minimum powers, $s=S(m)$, $d=2m-s$.
+Let $h/g$ be the product of $S(x^v)/x^v$ for fixed powers and
+$x/(x-1)$ for open ones. Write $\Delta=2g-h$, $f$ for the
+product of fixed geometric sums and $j$ for the number of bases
+still to come.
+
+The program \texttt{third.cpp} starts with an open $3^2$ and
+requires $5$ next, then the specified choice of $t$. For a
+power $x^v$ to be fixed, $J=(x^{v+1}-1)/(x-1)$ must divide
+$S(n)$. As $e\nmid n$, $J$ is coprime to $em$. For any
+divisor $u>1$ of $J$, the congruence
+$(2\sqrt n)^2\equiv-2e\pmod u$ forces Jacobi symbol
+$(-2e\mid u)=1$. We test $J$ itself, its divisors among the
+first $200$ odd primes, and additional divisors from
+\texttt{roots.txt} for bases under $50$. Each listed witness
+is checked for divisibility and negative symbol. A fresh prime
+cannot divide $f$. All of these are necessary conditions.
+
+If $d\le0$ the only possible solution is $m=n$. The code
+checks for $j=0,d=-e$ and stops this branch. When $d>0$ and
+$j=0$, abundance requires $\Delta<0$.
+For $j>0$ the next prime $x$ must satisfy
+\[
+   x>s/d,\qquad x\Delta<2jg .
+\]
+Indeed $mx$ is a proper divisor, and
+$2<(h/g)(1-1/x)^{-j}$ implies the second inequality by
+Bernoulli's inequality. For $\Delta>0$ this gives a finite
+interval after also imposing increasing order. For $j=1$ use
+\begin{equation}\label{quadratic}
+   s+x(s-xd)\le e
+\end{equation}
+by considering $mx^2$. The left side decreases on $x>s/d$,
+so it can also be tested at the upper endpoint.
+
+A split selects an open power $x^v$ minimizing $w=x^{v+1}$.
+It fixes the minimum if permitted, and separately raises it by
+two with the exponent still open. When $\Delta\le0$ we split
+every unresolved case. For $\Delta>0$ split when $j=1$ and
+the endpoints differ by more than two, when $j>1$ and $wd<20m$,
+or when $j=2$ and $wd^3<2m^3$. These are choices for efficiency
+whenever a split is available. We may skip successive minima
+failing a local test, stopping at exponent $26$ on introduction
+for $j\ge3$, or $42$ on a split for a base below $10000$ and
+$j\ge2$. No such threshold closes the open tail.
+
+In all remaining cases enumerate the possible next primes and
+adjoin each with an open exponent. For the last base take all
+odd integers in the interval and reject only certified
+composites in the GMP probable-prime test before the remaining
+arithmetic checks. A composite passing a test can add branches.
+The splitting and exact checks use multiple-precision integers.
+An unresolved branch or a nonterminating traversal would give
+no certificate. The only prefilters needing an additional
+argument are those for $j=2$ below.
+
+\section{The last two primes}
+
+Write $q<r$ for the last two primes and $M$ for the product
+of the complete powers before them. Take $n=Mq^a r^b$.
+Use $m,s,d,g,h$ as above at $j=2$ with $d,\Delta>0$, and set
+\[
+ \alpha=\frac{2m}{d},\quad
+ \lambda=\frac{2M}{2M-S(M)},\quad
+ \beta=\frac{2g}{\Delta}.
+\]
+Then $\alpha\le\lambda\le\beta$ and $\lambda-1<q<2\lambda$.
+Write $s'=S(Mq^a)$, $d'=2Mq^a-s'>0$. A geometric sum gives
+\begin{equation}\label{ra}
+ R_a=\frac{s'+d'}{d'}
+     =\frac{\lambda(q-1)}{q-\lambda+(\lambda-1)/q^a}.
+\end{equation}
+
+\begin{lemma}\label{gap}
+In the search ranges above, $d'>e$ and
+$R_a-2/q<r<R_a$.
+\end{lemma}
+\begin{proof}
+Put $G_0=s'+d'-rd'$. Abundance requires $G_0>0$ by the
+limiting index at $r$, so this integer is at least one.
+By \eqref{quadratic} on the completed prefix,
+\[
+  r+1\le (r+1)G_0=d'+s'+r(s'-rd')\le d'+e .
+\]
+Here $r>q>23\ge2e$. Hence $d'>e$ and
+$qG_0<d'+e<2d'$, giving both bounds.
+\end{proof}
+
+\subsection*{Scaled integer intervals}
+Take $H=2^{47}$, $X=\lfloor H\alpha\rfloor$ and
+$Y=1+\lfloor H\beta\rfloor$. When $Hq<Y+H$ or $Y-X\ge H/2$
+bypass the integer filter and do the full exact test. Otherwise
+put $A=X(q-1)$ and $B=Y(q-1)$. For the denominator of
+\eqref{ra} multiplied by $H$ use the following enclosures $[G,F]$.
+\[
+\begin{array}{c|cc}
+&G&F\\ \hline
+ a=2&Hq-Y+\lfloor(X-H)/q^2\rfloor&
+ Hq-X+\lfloor(Y-H)/q^2\rfloor+1\\
+ a\ge4&Hq-Y&Hq-X+\lfloor H/q^3\rfloor+1
+\end{array}
+\]
+The second row uses $\lambda<q$. Thus
+$A/F\le R_a\le B/G$. Normally take $z=\lfloor B/G\rfloor$.
+Any upper bound $z$ on admissible $r$ in this interval
+must pass
+\begin{equation}\label{accept}
+  z>q,\qquad zF+C(\lfloor F/q\rfloor+1)\ge A
+\end{equation}
+for $C\ge2$ by Lemma~\ref{gap}. Survivors of either row go to
+the full exact search. The Lean companion proves the integer
+implication in Lemma~\ref{gap} and the acceptance test given
+the stated rational enclosures.
+
+We use $C=5$ except for $k=8,e=11,t=23$, where we use
+$C=3$ and two further tests. The row $a=2$ is impossible if
+$q\equiv1\pmod3$, since then $3\mid S(q^2)$. For
+$z<2^{64}$ first round down to the largest odd integer at most
+$z$ and then down to the largest such integer coprime to
+$255255=3\cdot5\cdot7\cdot11\cdot13\cdot17$. If none is above
+$q$ the row fails. The program tabulates the required even
+decrement in each residue class. Every possible prime $r$
+survives this rounding as an allowed choice at or below the
+new bound.
+
+In these direct searches the program checks $q<2^{39}$, $Y<2^{86}$ and $0<G\le F\le2G$
+when needed. Thus $q^3<2^{117}$, $A,B<2^{125}$, $F<2^{87}$
+and $zF\le2B$. The operations in \eqref{accept} fit unsigned
+128 bits, as do the products forming the intervals.
+
+\subsection*{Floating-point prefilter}
+This follows the vector search of \cite[Section~3]{fifteen}.
+Convert $X/H$ downwards to binary64, obtaining $l$, and
+$Y/H$ downwards then one step upwards, obtaining $u$.
+The conversions use truncation in GMP and exact scaling by a
+power of two. For $q\le u+2$ use the integer filter directly.
+For a batch starting at $x>u+2$ put
+\[
+   T(q)=\frac{u(q-1)}{q-u},\qquad
+   W=\frac{4u^2(u-l+1/x)}{(x-u)^2}+\frac{16}{x}.
+\]
+Then $0\le T(q)-r\le W$ for a true pair. Indeed by
+\eqref{ra} and Lemma~\ref{gap} we have
+$r\ge l(q-1)/(q-l+1/q)-2/q$. Subtraction gives numerator
+$(q-1)(q(u-l)+u/q)$ for the difference of the two fractions.
+Use $x\le q<2u$. Also $T(q)\le T(x)$.
+
+Use binary64 with round-to-nearest, no contraction, and
+$\epsilon=2^{-53}$. The input primes are exact and the
+positive operands lie in the normal range. We have $q-u>2$
+and $u-l\ge2^{-47}$. Computing $T(q)$ incurs relative error
+below $6\epsilon$ by multiplying the roundoff factors for
+the two differences, product and division. Put $\eta$ equal
+to the computed $2^{-48}(T(x)+1)$, so
+$\eta\ge30\epsilon(T(x)+1)$. The computed
+$V=T(q)+2\eta$ lies between $T(q)$ and $T(q)+4\eta$.
+Replace $4,16$ in $W$ by $4.01,16.1$, multiply the result
+by $1.001$ and add $8\eta$. This upper allowance exceeds
+$W+4\eta$ after rounding. All terms are positive, with
+relative losses bounded by the factor $(1-\epsilon)^{30}$
+including the initial differences, constants and reciprocals.
+For an integral $r$ to be possible, $V-\lfloor V\rfloor$
+cannot exceed that allowance. This final subtraction is exact
+by Sterbenz's lemma. The integer filter receives all passing
+lanes and all scalar remainders.
+
+\section{Execution and results}
+
+We use the sieve of Eratosthenes up to $2\cdot10^8$, checking
+that every prime interval with $j>2$ lies below this threshold.
+For $j=2$ any interval extending above it is processed in full
+by a segmented sieve. Each segment contains $510510$ odd
+integers, a multiple of $255255$. The pattern of residues
+coprime to $255255$ therefore repeats exactly. All used
+segments start above $17$. For each prime from $19$ up to
+the square root of the segment endpoint, mark the odd multiples
+starting at its square or the first odd multiple in the segment,
+whichever is larger. The precomputed sieve suffices since the
+upper endpoints are below $2^{39}$.
+
+The table counts trials with multiplicity. A pair interval is one
+call to the penultimate-prime search on a specified exponent
+range. The exact column counts calls adjoining a proposed $q$.
+The seven-base search includes all $t\ge23$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccrrrr}
+\toprule
+$k$ & $e$ & $t$ & Pair intervals & Max. $q$ bound & Trials of $q$ & Exact\\
+\midrule
+7&7&$\ge23$&$9\,143$&$512\,511$&$3\,201\,626$&$38\,242$\\
+7&11&$\ge23$&$22\,112$&$1\,337\,959$&$12\,104\,435$&$136\,459$\\
+8&7&29&$3\,503\,473$&$75\,565\,201\,471$&$396\,393\,391\,097$&$79\,528\,989$\\
+8&11&29&$6\,458\,306$&$454\,288\,770\,294$&$1\,932\,944\,814\,989$&$263\,841\,179$\\
+8&7&23&$4\,706\,951$&$114\,753\,779\,711$&$1\,917\,955\,943\,641$&$140\,597\,909$\\
+8&11&23&$24\,781\,962$&$248\,412\,177\,757$&$3\,032\,463\,741\,925$&$229\,446\,143$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No equality survives. This proves Theorem~\ref{main}.
+The control program also plants exact algebraic equalities.
+Choose odd $q<r$ and even $a,b$, write $J=S(q^a)S(r^b)$
+using geometric sums even for artificial bases, and
+$D=2q^a r^b$. For $\gcd(J,D)=1$ choose $sJ\equiv e\pmod D$
+and set $m=(sJ-e)/D$. Here $s,m$ are independent synthetic
+inputs. We choose the bases to pass the applicable local tests
+and disable the extra witness and small-prime products.
+The controls recover all $2304$ targets per excess and per
+filter version, covering every vector position. They check the
+filters and final recursion, leaving the earlier reduction and
+prime enumeration outside this test.
+
+\section{Consequences for the fourth prime}
+
+For $k=7,8$ at excess seven or eleven, the local tests
+also restrict the first three exponents. For each base
+the table gives a superset of its allowed exponents below
+$40$ when the base is present. A dash excludes the base.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$e$ & $v_3(n)$ & $v_5(n)$ & $v_{11}(n)$ & $v_{17}(n)$ & $v_{19}(n)$\\
+\midrule
+$7$ & $2,12,16$ & $10$ & $10,22$ & $2,6,30$ & $4,12,16,28$\\
+$11$ & $2,16,18,22$ & $2,6,10,32$ & --- & $2,8,36$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the subscripts on $v_p(n)$ denote primes. For each omitted
+even exponent, the verifier finds $\gcd(J,15e)>1$, a negative
+Jacobi symbol for $J$, or a divisor of $J$ with negative symbol
+from \texttt{local.txt}. For instance, at excess seven the
+exponents $2,4,6,8$ of five all give negative symbol, and
+$S(3^4)=121$ is excluded because $(-14\mid11)=-1$.
+
+Returning to $v_i=v_{p_i}(n)$, a superscript $+$ denotes
+an open lower bound on the even exponent, still subject to
+the exclusions above. For $t=11$ the divisor $3^4 5^2 11^2$
+is already abundant, so $v_1=2$.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$e$ & $t$ & $v_1$ & $v_2$ & $v_3$ & Interval for $p_4$\\
+\midrule
+$7$&$11$&$2$&$10^+$&$10^+$&$[149,701]$\\
+$7$&$17$&$2$&$10^+$&$2^+$&$[29,107]$\\
+$7$&$17$&$12^+$&$10^+$&$2^+$&$[251,1259]$\\
+$7$&$19$&$2$&$10^+$&$4^+$&$[23,97]$\\
+$7$&$19$&$12^+$&$10^+$&$4^+$&$[97,463]$\\
+\midrule
+$11$&$17$&$2$&$2$&$2^+$&$[23,89]$\\
+$11$&$17$&$2$&$6^+$&$2^+$&$[29,107]$\\
+$11$&$17$&$16^+$&$2$&$2^+$&$[83,401]$\\
+$11$&$17$&$16^+$&$6^+$&$2^+$&$[251,1259]$\\
+$11$&$19$&$2$&$2$&$6^+$&$[23,79]$\\
+$11$&$19$&$2$&$6^+$&$6^+$&$[23,97]$\\
+$11$&$19$&$16^+$&$2$&$6^+$&$[59,257]$\\
+$11$&$19$&$16^+$&$6^+$&$6^+$&$[97,463]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $L,U$ be the minimum and upper
+indices of the first three powers in a row. For a candidate
+$p_4=x$ write $x=x_1<x_2<\cdots<x_5$ for five consecutive
+primes. Then
+\[
+ L(1+1/x+1/x^2)<2,\qquad
+ U\prod_{i=1}^5\frac{x_i}{x_i-1}>2.
+\]
+The first inequality uses proper deficiency and the second
+bounds the index of every completion. The upper product
+decreases with $x$. The short program \texttt{fourth.py}
+checks these inequalities and the exponent exclusions with
+integers and rational arithmetic.
+
+\section{The power of three}
+
+We can remove several of the rows just listed by the same method.
+The following statement covers the possible extensions as well.
+
+\begin{theorem}\label{power}
+Let $n$ satisfy the hypotheses of Theorem~\ref{main}.
+If $t=11$ then $v_1=2$ and $v_2,v_3\ge10$.
+If $t=17$ or $19$ then $v_1\ge12$.
+At excess eleven we have $v_1\ge16$.
+
+\end{theorem}
+
+\begin{proof}
+First suppose that $E(n)=7$ or $11$. The local calculations
+already give $v_1=2$ or $v_1\ge12$ and the bounds at $t=11$.
+Rerun the search with $t\in\{17,19\}$ and $3^2$ fixed,
+initializing $m=g=9$, $s=h=f=13$. The only change beyond
+the initial choices is to record and set aside any interval
+for the next prime when $j=3$ and the upper endpoint exceeds
+$250000$. The threshold is a choice about which cases to
+retain explicitly. For each retained case the program
+checks the five bases, reads each minimum exponent from $m$,
+and marks the open ones. In seven bases none is retained.
+In eight bases the retained cases have excess eleven,
+$(p_3,p_4,p_5)=(19,41,43)$ and exactly the following bounds.
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+$(v_1,v_2,v_3,v_4,v_5)$& Interval for $p_6$\\
+\midrule
+$(2,10^+,6^+,2,4^+)$&$[327255,990976]$\\
+$(2,6,6^+,8^+,4^+)$&$[754232,2276295]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No other branch survives. Here are the counts for $t=17,19$
+together, before searching the two retained cases.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccrrrr}
+\toprule
+$k$ & $e$ & $t$ & Pair intervals & Max. $q$ bound & Trials of $q$ & Exact\\
+\midrule
+7&7&17,19&$1\,125$&$61\,657$&$139\,458$&$4\,716$\\
+7&11&17,19&$2\,774$&$1\,517\,530$&$949\,761$&$9\,189$\\
+8&7&17,19&$401\,537$&$14\,727\,133\,714$&$11\,428\,019\,104$&$3\,293\,235$\\
+8&11&17,19&$800\,265$&$14\,727\,133\,714$&$19\,347\,203\,887$&$5\,137\,978$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two ranges can be exhausted as well. The build
+\texttt{FINAL3} of \texttt{third.cpp} starts independently
+with the two tabulated five-base states and no separate
+restriction on $p_6$. It applies the optimized integer filter
+with $C=3$ from Section~3. Exactly one sixth-prime choice is
+deferred, namely $p_6=758767$ in the second row.
+The remaining choices give $1\,319\,042$ pair intervals and
+$706\,643\,945\,341$ trials of $q$, with no surviving equation.
+
+For this deferred choice \texttt{near11.cpp} uses the sum and
+product search of \cite[Section~4]{fifteen}. We detail why
+its estimates transfer. The input state is now
+\[
+ 3^2\cdot5^6\cdot19^{6+}\cdot41^{8+}\cdot43^{4+}\cdot758767^{2+}.
+\]
+Apply the local tests with excess eleven, using $(-22\mid u)$
+on fixed sums and their prime factors below $2000$.
+As in that search, split exponents until
+$\beta-\alpha\le K^{-5/2}$ with $K=\lfloor\beta\rfloor$,
+checking $10^8<K<3\cdot10^{12}$. Directly sieve from $K-1$
+through $K+3\lfloor\sqrt K\rfloor+4$, using the exact
+last-prime and quadratic tests with $e=11$.
+
+For larger $q$ write $c=q+r-1$, $u=qr$ and use
+\[
+ \lambda c-u=(\lambda-1)
+ \left(\frac{r}{q^a}+\frac{q}{r^b}-\frac1{q^ar^b}\right)
+ +\frac{11\lambda(q-1)(r-1)}{2M q^ar^b}.
+\]
+This follows by multiplying the equation for $S(n)$ by
+$\lambda(q-1)(r-1)/(2n)$. Only the last term changes from
+\cite{fifteen}, and it remains positive and smaller than
+$1/\lambda$ in this range. Thus the approximation lemma there
+applies with unchanged constants. With $\delta,\varepsilon$
+the indicators of $a=2,b=2$, respectively, set
+$\gamma=\beta-\delta(\beta-1)/\beta^2$. Then
+\[
+ \left|u-\gamma c-3\delta
+    -(\delta-\varepsilon)\frac{(q-K)^2}{Kq}\right|\le24/K .
+\]
+The program uses the same continued-fraction congruences on
+$(u-c)/4$, discriminant tests, and rounding allowances proved
+in that section. It visits $68$ refined intervals and
+$58\,423\,991$ blocks. No solution survives. The separate controls
+recover all $324$ planted targets using excess eleven.
+
+Consequently for $t\in\{17,19\}$ the exponent $v_1$ is at least
+$12$ at excess seven and at least $16$ at excess eleven.
+
+It remains to consider the extensions $n=cP^a$ described in
+Section~1. When $c$ is a seven-base odd weird square of
+excess $7$ or $11$, its first three primes and their exponents
+are unchanged in $n$. The seven-base tests just given therefore
+apply. In the other case $t\in\{17,19\}$ and $S(c)=2c-1$.
+Now $c$ is a square and for every divisor $u>1$ of $S(c)$
+we have $(2\sqrt c)^2\equiv2\pmod u$. The powers
+$3^2,3^4,3^6,3^8,3^{10}$ as exact powers of $3$ in $c$
+are excluded using the respective divisors
+\[
+ 13,\quad 11,\quad 1093,\quad 13,\quad 88573
+\]
+of their geometric sums. Each is $3$ or $5$ modulo eight,
+so $(2\mid u)=-1$. Thus $v_1\ge12$ in this extension.
+\end{proof}
+
+\begin{corollary}\label{heightrows}
+Let $n$ be odd with $k\le8$. With the additional exclusion
+of seven-base squares and exceptional extensions in
+\cite[Theorem~1]{height}, $n$ is a weird square if and only if
+$k=8$, $(p_1,p_2)=(3,5)$ and one of the following rows holds.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$E(n)$ & $p_3$ & $v_1$ & Further necessary bounds\\
+\midrule
+$7$ & $11$ & $2$ & $v_2,v_3\ge10$, $n>10^{90}$\\
+$7$ & $17,19$ & $\ge12$ & $v_2\ge10$, $n>10^{90}$\\
+$11$ & $17,19$ & $\ge16$ & $n>10^{80}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+\begin{proof}
+The eight-base conclusion, the two excesses and the size bounds
+are from \cite{height}. The third prime and exponent bounds
+follow from Theorems~\ref{main} and~\ref{power} and the
+local tests of Section~5. Sufficiency in every row follows
+from Corollary~2. The earlier arguments in this paper do
+not require the height bounds or the extra exclusions in
+\cite{height}.
+\end{proof}
+
+\section*{Scope and verification}
+Searches on GitHub, arXiv and public discussions on 17 December
+2026 did not locate this third-prime bound. Priority remains
+uncertain. The theorem leaves the displayed prime choices,
+larger supports and nonsquares unresolved. It does not decide
+whether any odd weird number exists.
+
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the arguments, calculations
+and manuscript. The programs share methods with
+\cite{five,fifteen}. The calculations and their prerequisites
+have not undergone independent human review or full formal
+verification. Lean checks two integer implications, leaving
+the other reductions, rounding analysis and program executions
+outside its scope. See the README for replay instructions.
+An assertion failure, resource limit or unfinished traversal
+gives no certificate.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 19:06:05 UTC (11:06:05 PST).\\
+Original manuscript completed 17 December 2026, 19:04:24 UTC (11:04:24 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/third}{\texttt{problems/erdos470-i/third}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep}
+T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+
+\bibitem{eight}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/squares/squares.pdf}
+{Odd weird squares with eight distinct prime factors},
+version 2, preprint and programs, 17 December 2026.
+
+\bibitem{five}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/five/five.pdf}
+{Excess five and the prime factors of odd weird squares},
+preprint and programs, 17 December 2026.
+
+\bibitem{fifteen}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/037cbc98fd53bd1ee29adc3f510d4d0e71216e22/problems/erdos470-i/fifteen/fifteen.pdf}
+{Excess fifteen and the prime factors of odd weird numbers},
+preprint and programs, 17 December 2026.
+
+\bibitem{height}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/dfaea76615758d0001694a5c7cc404b015bef30e/problems/erdos470-i/height/height.pdf}
+{Height bounds for odd weird squares of excess seven or eleven},
+preprint and programs, 17 December 2026.
+
+\bibitem{reg} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/squareclosure.md}
+{Seven-prime square exclusion and the support $3,7,11,29$},
+GitHub research note and programs, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}
