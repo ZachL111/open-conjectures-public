@@ -38,7 +38,11 @@ Run `sh verify.sh` here. The committed transcripts were reproduced with Python 3
 | Joint endpoint markers | 816 nonzero coefficients through degree 15, then 1,436 through degree 9 on the sparse alphabet | Compare a weighted count of guesses to direct propagation of reachable sets. Letter weights are distinct primes. This is a numerical specialization in the letter variables. |
 | Residues and type masks | 37,682 transitions, including 28,572 above the large-height threshold | A separate implementation propagates sets of actual heights. It checks deletion, bounded offsets, reconstruction, two successive prunings and the high-state update. |
 
-The last check explores every set reachable while the prefix maximum stays at most 16 for $B=1$ and 42 for $B=2$, including every outgoing edge of those sets. Each alphabet contains all nonempty subsets of $[-B,B]$ of spread at most $B$. There are 153 and 1,387 visited sets, respectively. For $B=3$ there are 16,112 further transitions from deterministic stress cases with seed 231103234. An intentionally incorrect interval rule misses the minimum 150 times. In a wide state the second program compares actual extrema and offsets directly, leaving the elementary update of the width modulo $L$ to the proof.
+The last check explores every set reachable while the prefix maximum stays at most 16 for $B=1$ and 42 for $B=2$, including every outgoing edge of those sets. Each alphabet contains all nonempty subsets of $[-B,B]$ of spread at most $B$. There are 153 and 1,387 visited sets, respectively. For $B=3$ there are 16,112 further transitions from deterministic stress cases with seed 231103234. An intentionally incorrect interval rule misses the minimum 150 times.
+
+**Additional checks, 17 December 2026.** The original high-state test passed the exact minimum to the predictor and omitted the update of the width modulo $L$. The revised test supplies only the finite record and the permitted minimum test. It uses the value $B+1$ to represent every $m>B$. The predictor returns the change in the minimum. In a narrow state there is no clipping, so the test translates the old set to have minimum $B$ before extending it.
+
+In all 20,652 transitions from wide states with $h>H$, the program checks the predicted residue $(d+c-(m'-m))\bmod L$ against the width of the explicit new set. Of these, 4,762 use the branch $m>B$. A sign error in this update is invisible when $L=2$. The mixed-residue test with $B=3$ and $L=6$ detects it.
 
 ### Additional fault tests
 
@@ -52,6 +56,7 @@ In separate in-memory copies, each of the following changes triggered an asserti
 | verify.py, win | Check lower endpoints even for signed bridges | exhaustive, Motzkin |
 | verify.py, window | Return only $M$ | lower_bound() |
 | second.py, predict | Replace `y %= self.L` by `y = 0` | exhaustive(2, 42) |
+| second.py, predict | Add the change in the minimum instead of subtracting it in the width update | mixed_residues() |
 
 The finite checks test consequences and implementation details. The universal statements rely on the arguments in the paper. No efficient bound on the number of states or explicit minimal polynomial for a particular alphabet is claimed.
 

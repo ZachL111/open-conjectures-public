@@ -27,7 +27,7 @@ class Check:
         K = B * (C + L)
         T = C + K + 2 * B + L
         H = T + L + B
-        self.L, self.C, self.K, self.T, self.H = L, C, K, T, H
+        self.B, self.L, self.C, self.K, self.T, self.H = B, L, C, K, T, H
         self.count = Counter()
 
     def encode(self, points):
@@ -41,7 +41,7 @@ class Check:
             offsets[r] = min(p - x, offsets.get(r, p - x))
         assert max(offsets.values()) <= self.K
         if d < self.T:
-            return x, frozenset(D), None
+            return frozenset(D), None, None
         fringe = frozenset(i for i in D if i < self.C)
         # For deficits >= C, membership uses only a residue and its offset.
         recovered = {h - i for i in fringe}
@@ -63,15 +63,22 @@ class Check:
         hi = max(base)
         base -= {hi - a for a in top}
         assert {p + x for p in base} == points
-        return x, fringe, offsets
+        return fringe, offsets, rem
 
-    def predict(self, state, s):
-        """Input consists only of the minimum x, finite state and letter."""
-        x, small, offsets = state
+    def predict(self, state, s, x):
+        """For h > H use only a finite record and the guard min(m, B+1).
+
+        Here x = B+1 represents the whole branch m > B. The first output
+        is the change in the minimum, independent of its absolute value.
+        """
+        assert 0 <= x <= self.B + 1
+        small, offsets, rem = state
         c = max(s)
         if offsets is None:
-            h = x + max(small)
-            return self.encode(extend({h - i for i in small}, s))
+            # No clipping. Translate so that the old minimum is at B.
+            h = self.B + max(small)
+            nxt = {h - i + v for i in small for v in s}
+            return min(s), self.encode(nxt)
         best = {}
         for r, offset in offsets.items():
             for step in s:
@@ -86,7 +93,9 @@ class Check:
         low = frozenset(i + c - step for i in small for step in s
                         if i + c - step < self.C)
         z = min(best.values())
-        return z, low, {r: y - z for r, y in best.items()}
+        shift = z - x
+        width = (rem + c - shift) % self.L
+        return shift, (low, {r: y - z for r, y in best.items()}, width)
 
     def test(self, points, state, s):
         following = extend(points, s)
@@ -101,12 +110,14 @@ class Check:
         assert actual == predicted
         assert bool(following) == (g >= 0)
         if h > boundary:
-            expected = self.encode(following)
-            got = self.predict(state, s)
+            expected = min(following) - min(points), self.encode(following)
+            got = self.predict(state, s, min(min(points), self.B + 1))
             assert got == expected, (state, s, expected, got)
-            mode = 'wide' if state[2] is not None else 'narrow'
+            mode = 'wide' if state[1] is not None else 'narrow'
             self.count['high ' + mode] += 1
             if mode == 'wide':
+                self.count['width residues checked'] += 1
+                self.count['minimum above B'] += int(min(points) > self.B)
                 # Replacing all nonempty sets by intervals gives this wrong rule.
                 wrong = max(0, min(points) + min(s))
                 self.count['interval errors'] += int(wrong != min(following))

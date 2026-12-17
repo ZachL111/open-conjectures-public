@@ -5,7 +5,7 @@ Zachary J. Lewis · Independent researcher · [zachthinksmedia@gmail.com](mailto
 **Candidate solution · Unrefereed preprint · Version 1**  
 Published 2026-12-17T10:11:18Z · Original manuscript completed 2026-12-17T09:53:57Z
 
-[Five-page paper](nondeterministic-excursions.pdf) · [LaTeX](main.tex) · [Proof audit and tests](audit.md) · [Sources and novelty search](sources.md)
+[Paper (PDF)](nondeterministic-excursions.pdf) · [LaTeX](main.tex) · [Proof audit and tests](audit.md) · [Sources and novelty search](sources.md)
 
 Élie de Panafieu and Michael Wallner ask whether the generating function of N-excursions is always algebraic. They describe this as the [main conjecture of their paper](https://arxiv.org/pdf/2311.03234v2#page=46). We take a finite alphabet, as in their Section 7.
 
@@ -13,9 +13,9 @@ Each letter gives a set of allowed integer steps. Count a word once if some choi
 
 | Question in [de Panafieu and Wallner, v2](https://arxiv.org/abs/2311.03234v2) | Proposed answer | Where to check |
 |---|---|---|
-| Conjecture 6.7 | Algebraic for every finite alphabet, also with letter weights. The meander series can simultaneously mark the minimum and maximum reachable heights. | Theorem 1, pp. 1–3 |
+| Conjecture 6.7 | Algebraic for every finite alphabet, also with letter weights. The meander series can simultaneously mark the minimum and maximum reachable heights. | Theorem 1 and its proof in Sections 2–3 |
 | Sections 1.2 and 7 | Unambiguous grammars exist for excursions, bridges and meanders. | Section 3 |
-| Conjecture 6.4 | Finitely many types suffice for the reachable sets of meanders. | Theorem 5 and Lemma 6, pp. 4–5 |
+| Conjecture 6.4 | Finitely many types suffice for the reachable sets of meanders. | Theorem 5 and Lemma 6 in Section 4 |
 | Conjecture 6.6 | A deterministic automaton can assign those types using only the permitted comparisons. | End of Section 4 |
 
 The distinction between counting words and counting paths matters whenever several choices encode the same input. For combinatorialists the result gives a generating function with both endpoint markers. For researchers in formal languages it gives a way to recognize the successful words with exactly one accepting computation per word.
