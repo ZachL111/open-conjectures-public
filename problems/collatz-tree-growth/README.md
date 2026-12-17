@@ -2,8 +2,10 @@
 
 Zachary J. Lewis · Independent researcher · [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-**Asymptotic bounds for inverse trees · Unrefereed preprint · Version 1**  
+**Asymptotic bounds for inverse trees · Unrefereed preprint · Version 2**  
 Published 2026-12-17T17:29:56Z · Original manuscript completed 2026-12-17T17:17:13Z
+
+Revised 2026-12-17T17:49:25Z · Adds the earlier inverse-pressure work of skryl and clarifies the scope of the maximum-count result.
 
 [Paper (PDF)](collatz-tree-growth.pdf) · [Source](main.tex) · [Exact checks](verify.py) · [Transcript](verify.txt)
 
@@ -31,6 +33,8 @@ pdflatex -no-shell-escape -halt-on-error -jobname=collatz-tree-growth main.tex
 The script compares the cleared-numerator word formula with direct predecessor trees over every unit residue through depth seven. It also checks the exact average at each weight, repeats the comparison at signed sample targets through depth fourteen, and verifies all congruence repairs for three small block choices. The latter test exercises the identity for particular words even though the asymptotic alphabet-size inequality needs much larger blocks. These checks have no bearing on the validity of the entropy limits. The new arguments have no formal verification.
 
 ## Priority and scope
+
+- [skryl’s 12 December work on entropy and inverse cost](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzFullEntropy.md) and [uniform pressure](https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzCarryTransfer.md) precede this paper. We claim no priority for minimum-count consequences of those estimates. The two-branch maximum at prescribed weight is the focus here. [Preprint 145](https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-inverse-cost) treats prescribed gap processes.
 
 - [Applegate and Lagarias (1995)](https://doi.org/10.1090/S0025-5718-1995-1270612-0) defined the weight vectors and their extrema. Their Conjectures B and C ask about **total** tree growth. See also [Kontorovich and Lagarias, Section 6](https://arxiv.org/abs/0910.1944).
 - [Palmqvist's October 2026 draft](https://github.com/dpalmqvist/kollatz/blob/d475a8ae6f899f9c7e4a2dc711a2d28b2c572159/paper/preimage.md) gives tight explicit exponential bounds on the total counts.

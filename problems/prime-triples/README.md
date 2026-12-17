@@ -2,8 +2,10 @@
 
 Zachary J. Lewis · Independent researcher · [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-**Proposed proof of Ufnarovski and Åhlander’s Conjectures 11 and 9 · Unrefereed preprint · Version 1**  
+**Proposed proof of Ufnarovski and Åhlander’s Conjectures 11 and 9 · Unrefereed preprint · Version 2**  
 Published 2026-12-17T17:41:42Z · Original manuscript completed 2026-12-17T17:39:47Z
+
+Revised 2026-12-17T17:49:25Z · Uses the journal numbering of Fouvry and Shparlinski’s almost-prime result.
 
 [Paper (PDF)](prime-triples.pdf) · [Source](main.tex) · [Algebra in Lean](lean/PrimeTriples.lean) · [Lean transcript](lean.txt) · [Python checks](verify.py) · [Python transcript](verify.txt)
 
@@ -27,7 +29,7 @@ Theorem 1 gives a mean absolute error estimate for the count of the two primes $
 
 ## Related work
 
-- [Fouvry and Shparlinski, Corollary 1](https://www.imo.universite-paris-saclay.fr/~etienne.fouvry/Fou-Shpar-Ternary-form.pdf) studied exactly this ternary form in the same box. They obtained many outputs with at most two prime factors. The question in their introduction about representing every sufficiently large admissible integer goes beyond this paper.
+- [Fouvry and Shparlinski, Corollary 1.3](https://www.impan.pl/shop/publication/transaction/download/product/82801) studied exactly this ternary form in the same box. They obtained many outputs with at most two prime factors. The question in their introduction about representing every sufficiently large admissible integer goes beyond this paper.
 - [Green and Sawhney](https://arxiv.org/abs/2410.04189) and [Achenjang and Woo](https://arxiv.org/abs/2611.16062) study positive definite binary norms with additional prime conditions. The ternary form here has only one positive eigenvalue. A direct restriction to a plane cannot produce a positive definite binary quadratic part.
 - [Zorin-Kranich, Theorems 5.3 and 5.4](https://arxiv.org/pdf/1403.4085) gives the classical prime exponential sum and Siegel–Walfisz inputs together. The mean square and sieve estimates used here are derived in the paper.
 - [A189759](https://oeis.org/A189759) lists input products and [A087054](https://oeis.org/A087054) lists prime outputs. Searches across web, arXiv and GitHub code and commits covered the arithmetic derivative, both conjecture numbers, the two OEIS entries, the polynomial and Fouvry–Shparlinski. The relevant GitHub matches included [sequence data](https://github.com/africamonkey/OEIS-Spider/blob/7cbc069b47ea504c99a845a429ac9b1bdab96139/prepare/data/data/A189759.txt). No matching proof was located. Coverage is incomplete and priority is unassessed.

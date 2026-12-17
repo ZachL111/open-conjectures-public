@@ -9,10 +9,12 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T17:47:59Z` (`17 December 2026, 17:47 UTC` / `09:47 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Last updated:** `2026-12-17T17:49:25Z` (`17 December 2026, 17:49 UTC` / `09:49 PST`). Each paper's own publication time is in its row below and in its PDF.
 - **Collection:** 147 public preprints (1148 pages total), 39 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
+
+Version 2 of papers 122, 136 and 137 updates citations and priority notes. The table retains the first publication dates. See each paper’s README for its revision history.
 
 ## Topic Overview
 
@@ -216,7 +218,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 134 | [Subgraphs of minimum degree two on 21, 27, 33 or 39 vertices](problems/erdos614/erdos614.pdf) | Erdős 614. Sharper bounds and stability for forbidden subgraphs of minimum degree two on 21, 27, 33 and 39 vertices | [Code & checks](problems/erdos614/) | 8 | `2026-12-17 17:40:52Z` | `2026-12-17 17:12:48Z` |
 | 135 | [Thin additive bases with two representation bounds](problems/erdos1192/erdos1192.pdf) | Erdős 1192. A joint upper bound on the second moment and the maximum number of representations by a thin basis | [Code & checks](problems/erdos1192/) | 8 | `2026-12-17 17:40:52Z` | `2026-12-17 17:15:24Z` |
 | 136 | [Prime triples and the arithmetic derivative](problems/prime-triples/prime-triples.pdf) | An asymptotic count of prime triples with pq + pr + qr prime. This implies infinitely many n with second arithmetic derivative one | [Code & checks](problems/prime-triples/) | 9 | `2026-12-17 17:41:42Z` | `2026-12-17 17:39:47Z` |
-| 137 | [Parity tests and dissociated columns](problems/davenport-codes/davenport-codes.pdf) | Two exact families of plus-minus Davenport constants, including value eight for C₃³ ⊕ C₉. A bound for certain subgroup codes of the nine-cycle | [Code & checks](problems/davenport-codes/) | 7 | `2026-12-17 17:41:42Z` | `2026-12-17 17:40:05Z` |
+| 137 | [Parity tests and dissociated columns](problems/davenport-codes/davenport-codes.pdf) | A proof of the formula reported by Baginski in 2014, a sharp family in exponent nine and a classification at C₃³ ⊕ C₉ | [Code & checks](problems/davenport-codes/) | 7 | `2026-12-17 17:41:42Z` | `2026-12-17 17:40:05Z` |
 | 138 | [A converse for Pomerance’s counting conjecture](problems/carmichael-converse/carmichael-converse.pdf) | Pomerance’s proposed count forces many shifted primes smooth apart from one common factor. The converse assumes GRH for Dirichlet L-functions | [Code & checks](problems/carmichael-converse/) | 4 | `2026-12-17 17:41:42Z` | `2026-12-17 17:36:51Z` |
 | 139 | [Counting counterexamples to the Giuga primality test](problems/giuga-rankin/giuga-rankin.pdf) | An implicit exponent retaining the fourth iterated logarithm and higher orders for a family of Giuga congruences with residue −1 | [Code & checks](problems/giuga-rankin/) | 4 | `2026-12-17 17:41:42Z` | `2026-12-17 17:38:06Z` |
 | 140 | [An interval test for unit fractions without gcds](problems/erdos-straus-packets/erdos-straus-packets.pdf) | Quasi-linear interval tests for unit fractions using groups of primes and rows, without gcd computations or smooth and rough splits | [Code & checks](problems/erdos-straus-packets/) | 5 | `2026-12-17 17:41:42Z` | `2026-12-17 17:32:12Z` |

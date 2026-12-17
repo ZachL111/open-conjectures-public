@@ -2,8 +2,10 @@
 
 Zachary J. Lewis · Independent researcher · [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-**Exact plus-minus Davenport constants and a finite classification · Unrefereed preprint · Version 1**  
+**Exact plus-minus Davenport constants and a finite classification · Unrefereed preprint · Version 2**  
 Published 2026-12-17T17:41:42Z · Original manuscript completed 2026-12-17T17:40:05Z
+
+Revised 2026-12-17T17:49:25Z · Credits the all-rank formula from Baginski’s 2014 Fairfield presentation and the known general upper bound. Adds context on earlier work and retained equality cases.
 
 [Paper (PDF)](davenport-codes.pdf) · [LaTeX](main.tex) · [Lean](lean/ParityBound.lean) · [Lean transcript](lean.txt) · [Verifier](verify.py) · [Verification transcript](verify.txt)
 
@@ -19,7 +21,7 @@ A sequence in a finite abelian group is dissociated if its subset sums are all d
 | $C_3^r\oplus C_9$ | $r+3$ for $r<3$, then $r+4$ |
 | $C_9^s$, $s\le31$ | $3s$ by rounding the classical theta bound |
 
-The answer for one binary factor also gives the longest sequence in $C_3^r$ with no nonempty **even** signed zero-sum. The ordinary subset-sum upper bound is strict for the mixed group exactly when $r\ge4$. At ranks 2 and 3 the bound is attained, so the small-rank qualification matters.
+The answer for one binary factor proves the formula proposed in [Paul Baginski’s 2014 Graz talk, slide 28](https://imsc.uni-graz.at/ideals2014/slides/baginski.pdf#page=28). It also gives the longest sequence in $C_3^r$ with no nonempty **even** signed zero-sum. The ordinary subset-sum upper bound is strict for the mixed group exactly when $r\ge4$. At ranks 2 and 3 the bound is attained, so the small-rank qualification matters.
 
 For $C_3^3\oplus C_9$, all seven-column extremizers are equivalent up to signs, order and group automorphisms. This classification uses a finite calculation. The seven columns themselves and the upper bound give $D_{\pm}(C_3^3\oplus C_9)=8$ without relying on the classification.
 
@@ -37,11 +39,12 @@ A subgroup of the length-$m$ word space is an independent code in the strong pow
 
 ## Context and priority
 
+- [Baginski (2014), slides 2 and 27–29](https://imsc.uni-graz.at/ideals2014/slides/baginski.pdf#page=27) reports the Fairfield summer project with Abraham Bekele, Katie Lynn Rosenberg and Benjamin Wright. It gives values through $r=10$ and predicts $D_{\pm}=r+k+1$ on $(3^k-1)/2-k\le r<(3^{k+1}-1)/2-(k+1)$. This is the first formula above after converting from $d$ to $D_{\pm}$. The 2014 slides already give examples strictly between the two classical bounds.
 - [Marchan, Ordaz and Schmid, §6](https://arxiv.org/abs/1308.3316) single out $C_3^3\oplus C_9$, ask for families beyond elementary 3-groups with an unbounded gap below the subset-sum bound, and discuss examples strictly between the cyclic and counting bounds. Taking $r=4s$ gives lengths $8s$ strictly between $7s$ and $\lfloor6s\log_2 3\rfloor$, with both gaps unbounded.
-- [Perez-Lavin's 2021 dissertation abstract](https://uknowledge.uky.edu/math_etds/79/) discusses the even constant and asks whether the elementary bound stays unattained as the rank grows. Our all-rank formula resolves the eventual comparison for $r$ copies of $C_3$ and one $C_2$. The abstract's notation is ambiguous and its small-rank wording needs care. The full text was inaccessible during the search, so overlap with the dissertation remains an open review item.
-- The proof builds on [Olson's group algebra method](https://doi.org/10.1016/0022-314X(69)90021-3). The [seven-cycle notes by Casey-allard](https://github.com/Casey-allard/shannon/blob/006ed6b350f1ce90826d5f814b3eb83e03a5e6f0/research/socratic_step19_blackboard/blackboard/L1_linear_state.md) describe the connection with linear codes and [Lovász's bound](https://doi.org/10.1109/TIT.1979.1055985) for prime cycles. [Bohman, Holzman and Natarajan](https://doi.org/10.37236/2598) give the nine-cycle capacity conjecture.
+- [Perez-Lavin's 2021 dissertation abstract](https://uknowledge.uky.edu/math_etds/79/) discusses the even constant and asks whether the elementary bound stays unattained as the rank grows. Our all-rank formula resolves the eventual comparison for $r$ copies of $C_3$ and one $C_2$. The abstract's notation is ambiguous and its small-rank wording needs care. The full text was inaccessible during the search, so overlap with the dissertation remains an open review item. [Baginski’s 2025 conference abstract](https://www.theoryofnumbers.com/cant/CANT2025-abstracts.pdf#page=2) announces an update without specifying the results.
+- The upper bound $r+4s$ is a special case of the Troi–Zannier and Brink theorem as stated by [Clark, Theorem 3.3](https://arxiv.org/pdf/1506.06743#page=13). We give a short group algebra proof to track the equality case. Stein’s [1977 paper](https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=PASCAL7830023023) connects modified linear dependence and capacity. The [seven-cycle notes by Casey-allard](https://github.com/Casey-allard/shannon/blob/006ed6b350f1ce90826d5f814b3eb83e03a5e6f0/research/socratic_step19_blackboard/blackboard/L1_linear_state.md) describe the connection with linear codes and [Lovász's bound](https://doi.org/10.1109/TIT.1979.1055985) for prime cycles. [Bohman, Holzman and Natarajan](https://doi.org/10.37236/2598) give the nine-cycle capacity conjecture.
 
-The 17 December search covered web results, arXiv and GitHub files and commits. Terms included plus-minus weighted Davenport constant, even signed sums, dissociated sets, mixed groups of exponent nine, simplex codes, odd weights, linear Shannon capacity, Marchan, Schmid and Perez-Lavin. No priority claim is made. The search was incomplete and related literature uses several conventions for the same lengths.
+The 17 December search covered web results, arXiv and GitHub files and commits. Terms included plus-minus weighted Davenport constant, even signed sums, dissociated sets, mixed groups of exponent nine, simplex codes, odd weights, linear Shannon capacity, Marchan, Schmid, Baginski, Bekele, Rosenberg, Wright and Perez-Lavin. No priority claim is made. The search was incomplete and related literature uses several conventions for the same lengths.
 
 ## Reproduction
 
