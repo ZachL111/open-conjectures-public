@@ -42,7 +42,7 @@ Run in this directory with Python 3.9 or later. Both programs use the standard l
 ./verify.sh
 ~~~
 
-This runs [verify.py](verify.py), which checks Lemma 4, Theorem 3 and Lemma 8 of the paper on finite ranges and the parities for $n\le96$, $p\le11$, and [second.py](second.py), an independent program that decides parity through $2$-adic valuations and enumerates chains one by one, and compares their outputs with [verification.txt](verification.txt) and [second.txt](second.txt). The formal proof is rechecked by [lean/verify.sh](lean/verify.sh).
+This runs [verify.py](verify.py), which checks Lemma 5, Theorem 4 and Lemma 9 of the paper on finite ranges and the parities for $n\le96$, $p\le11$, and [second.py](second.py), an independent program that decides parity through $2$-adic valuations and enumerates chains one by one, and compares their outputs with [verification.txt](verification.txt) and [second.txt](second.txt). The formal proof is rechecked by [lean/verify.sh](lean/verify.sh).
 
 Build the paper with
 

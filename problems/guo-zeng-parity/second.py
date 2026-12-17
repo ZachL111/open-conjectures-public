@@ -109,6 +109,19 @@ def main():
     value = total(6, 3, 0, -1)
     assert value % 924 == 0
     print("n = 6, a = 1, r = 0, alternating quotient:", value // 924)
+    # Closed forms at a = 1, r = 0 (Remark in the paper): N_{-1}(n) = (3n+1)!/n!^3 up to sign, so the quotient
+    # is (2n+1) C(3n+1, n); N_1(n) = (2n+1) C(2n, n) sum_k C(n+k, k)^2, and the last factor has the parity of C(2n+1, n).
+    from math import factorial, comb
+    closed = 0
+    for n in range(1, 301):
+        alt = total(n, 3, 0, -1)
+        assert abs(alt) == factorial(3 * n + 1) // factorial(n) ** 3
+        assert abs(alt) // comb(2 * n, n) == (2 * n + 1) * comb(3 * n + 1, n)
+        pos = total(n, 3, 0, 1)
+        last = sum(comb(n + k, k) ** 2 for k in range(n + 1))
+        assert pos == (2 * n + 1) * comb(2 * n, n) * last and last % 2 == comb(2 * n + 1, n) % 2
+        closed += 1
+    print("closed forms at a = 1, r = 0 checked for n <= 300:", closed, "values of n")
     print("second check passed")
 
 

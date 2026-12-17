@@ -9,6 +9,10 @@ if not __debug__:
     raise RuntimeError("run without -O: the checks use assert")
 
 
+R_CHAIN = (0, 1, 2, 5)
+R_PAR = (0, 1, 3, 7)
+
+
 def numerator(n, p, r, alt):
     """sum_{k=0}^n e^k (2k+1)^(2r+1) C(2n+1, n-k)^p."""
     return sum(
@@ -74,11 +78,11 @@ def main():
     for alt in (False, True):
         for n in range(0, 25):
             for p in (3, 5, 7, 9):
-                for r in (0, 1, 2, 5):
+                for r in R_CHAIN:
                     G = chain(n, r, p - 2, alt)[n]
                     assert numerator(n, p, r, alt) == (2 * n + 1) * comb(2 * n, n) * G
                     count += 1
-    print("chain identity N = (2n+1) C(2n,n) G:", count, "cases")
+    print("chain identity N = (2n+1) C(2n,n) G:", count, "cases, r in", list(R_CHAIN))
 
     # 3. Closed forms of the chain sums modulo two on every z whose bits lie in those of n.
     count = 0
@@ -95,7 +99,7 @@ def main():
                     if (S - Z) <= B:
                         want = ((c0 + t) ** len(Z & B) * c0 ** len(Z - B)) % 2
                         assert G[z] % 2 == want, (alt, n, t, z)
-                    count += 1
+                        count += 1
     print("closed forms of G_t(z) mod 2:", count, "cases")
 
     # 4. The two parity statements directly from the quotients.
@@ -103,7 +107,7 @@ def main():
     for n in range(0, 97):
         C = comb(2 * n, n)
         for p in (3, 5, 7, 9, 11):
-            for r in (0, 1, 3, 7):
+            for r in R_PAR:
                 for alt in (False, True):
                     N = numerator(n, p, r, alt)
                     q, rem = divmod(N, (2 * n + 1) * C)
@@ -111,7 +115,7 @@ def main():
                     Q = N // C
                     assert Q % 2 == (alt_rule(n) if alt else pos_rule(n))
                     count += 1
-    print("parity of the quotients for n <= 96:", count, "cases")
+    print("parity of the quotients for n <= 96:", count, "cases, r in", list(R_PAR))
 
     # 5. The printed alternating criterion.
     for n in (3, 6, 42):
