@@ -4,6 +4,10 @@
 
 ## Priority
 
+**Correction, 17 December 2026.** The searches recorded below missed two earlier sources. [TrureTuring pull request 41819](https://github.com/the-omega-institute/trureturing/pull/41819) merged on 8 December. Its Lean refutation uses 3^21 + 3^6 + 3 = 10460353935 and the same ternary obstruction as the first member of Theorem 4. A [manuscript dated 11 December](https://github.com/FlareZ123/sniper/blob/ec436cd6304a65cf404f0cbc6f7b869e13f1aefb/problems/chung-central-binomial-extra-exponent/im-results/unbounded-every-prime-agent50.md) reports unbounded excess valuations at each fixed odd prime on odd rows, which would also give infinitely many odd exceptions. The present paper gives the smaller witness 4782975, evaluates its gcd, checks minimality and constructs two explicit families. A [companion manuscript](https://github.com/FlareZ123/sniper/blob/e40a4532901db769b32147be0b123534153fa885/problems/chung-central-binomial-extra-exponent/im-results/exact-every-prime-agent111.md) claims exact excess valuations. None of these earlier results is needed in the proofs here.
+
+### Original search record
+
 Searches on 16 December 2026 (17 December, 05:06 to 05:20 UTC), after the counterexample was found: the issues and pull requests of formal-conjectures, whose main branch still listed the statement as open; OpenAlex; Zenodo; the arXiv listings of math.NT and math.CO for 10 to 16 December; the Left to Solve registry. No earlier refutation was found. One Zenodo note of 12 December 2026 (Zixuan He, 10.5281/zenodo.25128932) answers a different question of the same paper, on even n, with a similar construction; the paper cites it. The third referee repeated the search on 17 December, 06:29 to 06:32 UTC, with the same outcome; OpenAlex was not part of that repeat.
 
 ## Round one, 16 December 2026
@@ -40,3 +44,9 @@ A fifth reader confirmed the changes after that report, the abstract, the README
 ## What is checked by machine
 
 The negation of the formal statement, and of the statement with the gcd taken over a set as in the paper, is proved in [Lean](lean/README.md) with no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The exact value of the gcd at 4782975 and the two families are proved in the paper. Minimality is computed by two separate searches and uses two results of the source. No human referee has read the paper.
+
+## Version 2 verification, 17 December 2026
+
+The direct computation through 2401 covers the 819 odd integers above 2 that are not prime powers. At n = 3 the gcd would be 3 and np would be 9. The example s = 10 belongs in the proof of Theorem 3. The single index k = 4 excludes divisibility by 9 there. A separate upper bound follows from the five admissible indices 4, 7, 19, 37 and 29527, whose coefficients have gcd 3487374915. Corollary 3.6 gives the matching lower bound.
+
+At 4782975 the Lean theorem proves the refutation. The exact gcd, the computed minimality statement and the families each have the different scope specified in the paper.

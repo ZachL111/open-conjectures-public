@@ -45,7 +45,7 @@
 {\small Independent researcher\quad
   \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
 \vspace{.35em}
-{\small Published 17 December 2026, 07:01 UTC (23:01 PST)\par}
+{\small Published 17 December 2026, 10:09 UTC (02:09 PST)\par}
 \end{center}
 
 \begin{abstract}
@@ -53,15 +53,16 @@ For $n\ge2$ let $p^e$ be the largest prime power not exceeding $n$, let
 $b(n)=n-p^e$, and let $B_1(n)$ be the set of binomial coefficients
 $\binom nk$ with $b(n)<k<n-b(n)$ and $\gcd(n,k)=1$. Chung conjectured
 that $\gcd B_1(n)=np$ for every odd $n>2$ that is not a prime power, and
-checked this for all odd $n\le 20000$. We show that
+checked the conjecture through $20000$. A previous Lean refutation used
+$n=10460353935$ \cite{TT}. We show that
 $\gcd B_1(4782975)=3np$ with $p=4782971$, so the conjecture fails at
 $n=3^{14}+6$. The failure follows from the primality of $p$, the factorizations of
 the next four integers and the base $3$
 expansion $n-1=3^{14}+3+2$, and it is also proved in Lean. Two separate searches show
 that $4782975$ is the smallest odd counterexample and that there is no
 other odd counterexample up to $10^8$. We describe two families of
-counterexamples. The first, $n=3^s+6$ with $s\equiv2\pmod4$, is a counterexample whenever
-$3^s+2$ is a prime power and $3^s+4$ is not. The second, $n=3^{r+15}+3^r+3$ with $r\equiv 6\pmod{84}$, is a
+counterexamples. The first, $n=3^s+6$ with $s\ge2$ and $s\equiv2\pmod4$, is a counterexample whenever
+$3^s+2$ is a prime power and $3^s+4$ is not. The second, $n=3^{r+15}+3^r+3$ with $r\ge6$ and $r\equiv 6\pmod{84}$, is a
 counterexample as soon as a prime lies between $3^{r+15}$ and
 $3^{r+15}+3^r$, so by the prime number theorem there are infinitely
 many odd counterexamples.
@@ -95,7 +96,7 @@ power (Corollary 3.6), and that for odd $n$ that are not prime powers
   \delta_q(n)=\nu_q(\gcd B_1(n))-\nu_q(np)\ge0
 \end{equation}
 (Theorem 4.3). So Conjecture 5.2 says that every $\delta_q(n)$ vanishes. The
-source verifies this for all odd $n\le 20000$. The statement is formalized in
+source verifies the conjecture through $20000$. The statement is formalized in
 Lean in the formal-conjectures repository \cite{fc}, as the theorem
 \texttt{gcdCoprimeBand\_odd} in the namespace
 \texttt{Arxiv.\guillemotleft 2612.11603\guillemotright}; its definitions agree with the
@@ -150,7 +151,7 @@ $\gcd B_1(n)\neq np$.
 The next family needs no special primes, only a prime in a short interval.
 
 \begin{theorem}\label{th:famB}
-Let $r\equiv 6\pmod{84}$, put $s=r+15$ and $n=3^s+3^r+3$. If some prime power
+Let $r\ge6$ with $r\equiv 6\pmod{84}$. Put $s=r+15$ and $n=3^s+3^r+3$. If some prime power
 lies in the interval $(3^s,\,n]$, then $n$ is odd, is not a prime power, and
 $9$ divides every element of $B_1(n)$, while $\nu_3(np)=1$. Hence
 $\gcd B_1(n)\ne np$.
@@ -172,10 +173,19 @@ division shows that $10460353873$ is prime and that none of the integers from
 $10460353874$ to $n$ is a prime power.
 \end{proof}
 
+The earlier Lean refutation \cite{TT} gives exactly the case $r=6$ and
+uses the same base $3$ obstruction. That proof only needs the bound
+$p^e\ge10460353697$. Here we identify $p^e$ exactly and use
+the explicit family in Theorem~\ref{th:famB} to prove Corollary~\ref{cor:inf}.
+Two manuscripts \cite{FZ,FZ2} report unbounded excess valuations at
+each fixed odd prime even when $n$ is restricted to odd integers. This
+would also imply infinitely many odd exceptions. Our argument does not
+depend on these claims.
+
 The computations of Section~\ref{sec:verification} give the following.
 
 \begin{proposition}[computed]\label{prop:min}
-Conjecture 5.2 holds for every odd $n<4782975$ that is not a prime power, and
+Conjecture 5.2 holds for every odd $n$ with $2<n<4782975$ that is not a prime power, and
 $4782975$ is the only odd counterexample up to $10^8$.
 \end{proposition}
 
@@ -315,10 +325,11 @@ Theorem~\ref{th:famA} instead uses the lower end $b(n)=4$ of the band to remove 
 
 \section{Verification}\label{sec:verification}
 
-The proofs above do not use a computer beyond factorizations, the
-primality of $4782971$ and $10460353873$, the list of admissible $s\le50$
-after Theorem~\ref{th:famA}, the further examples of Section 2 and the prime $n-112$ in the Remark. The following files reproduce
-everything; \texttt{verify.sh} runs the Python checks and both searches.
+The proofs use finite arithmetic checks for the factorizations, primality
+of $4782971$ and $10460353873$, the list of admissible $s\le50$ following
+Theorem~\ref{th:main}, the further examples in Section~2 and the prime
+$n-112$ in the Remark. The script \texttt{verify.sh} runs the Python checks and
+both searches. Use \texttt{./verify.sh full} for the full range through $10^8$.
 
 \texttt{verify.py} (transcript \texttt{verify.txt}) works with exact integers.
 For $n=4782975$ it factors $n-4,\dots,n$, scans all $2550874$ indices $k$ with
@@ -331,8 +342,9 @@ Theorems~\ref{th:famA} and~\ref{th:famB}. \texttt{second.py} (transcript
 \texttt{second.txt}) was written separately. It uses Legendre's formula
 instead of borrow counts, sieving and trial division instead of Miller--Rabin,
 and Lucas's theorem \cite{lucas} to list the candidate indices. It also computes
-$\gcd B_1(n)$ directly from the binomial coefficients for all odd $n\le2401$
-(all equal to $np$) and reproduces the table of values $\gcd B_1(34)$,
+$\gcd B_1(n)$ directly from the binomial coefficients for the $819$ odd
+integers $3\le n\le2401$ that are not prime powers. Each gcd equals $np$.
+The program also reproduces the table of values $\gcd B_1(34)$,
 $\gcd B_1(246)$, $\gcd B_1(630)$, $\gcd B_1(2196)$ in Section 4 of the source.
 
 The minimality statement rests on two facts proved in the source for odd
@@ -369,11 +381,12 @@ Mathlib commit \texttt{0df444a3}, with warnings as errors, and uses only the
 axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 It does not formalize the exact value $3np$ or the families.
 
-The counterexample to Conjecture 5.2, the exact value of
-$\gcd B_1(4782975)$ and the two families are, as far as we know, not in the
-source or in later work; a search of arXiv, OpenAlex, Zenodo and the
-issues and pull requests of \cite{fc} on 17 December 2026 found no earlier
-report. Lemma~\ref{lem:31}, the reduction \eqref{eq:reduction} and the facts
+The refutation \cite{TT} and the manuscripts \cite{FZ,FZ2} predate the
+first version of this paper. The results here include the smaller example
+$4782975$, its exact gcd, an exhaustive minimality check and the two explicit
+families of Section~2. We regard the refutation itself as a rediscovery.
+
+Lemma~\ref{lem:31}, the reduction \eqref{eq:reduction} and the facts
 quoted from Sections 2 to 4 of \cite{source} are due to Chung, and so is the mechanism behind
 our examples: Chung explains the even exception $n=42$ by listing the few indices $k$ with
 $k-1\preceq_2n-2$ and observing that none is admissible \cite[Section 5]{source}. The member
@@ -381,17 +394,33 @@ $k=8$ in the proof of Theorem~\ref{th:main} is an index of the kind used in Lemm
 \cite{source}. A note of He \cite{he} answers the last question of \cite[Section 5]{source}, on
 even $n$, with a construction of the same kind; it does not concern odd $n$.
 
+\section*{Note added in version 2}
+Version 2 (17 December 2026) corrects the priority statement in version 1.
+The refutation at $10460353935$ and claims of infinitely many odd exceptions
+predate this paper \cite{TT,FZ,FZ2}. It also corrects the description
+of the direct gcd check and clarifies the parameter ranges. Both searches
+were rerun through $10^8$. The first now reports the largest value of
+$4b(n)-n$ and the second reports the number of band scans.
+The program \texttt{verify.py} also checks the case $s=10$ in the proof
+of Theorem~\ref{th:famA}. At $n=59055$ the single index $k=4$ rules out
+divisibility by $9$. To check the full gcd, the program takes the gcd
+over $k=4,7,19,37,29527$. These five admissible indices give $np=3487374915$,
+matching the lower bound of Corollary 3.6 of \cite{source}. The mathematical
+results are unchanged.
+
+\newpage
 
 \section*{AI assistance and verification}
-This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex and Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
 
-Status of the main result: verified solution, the failure of the conjecture at 4782975 is proved in Lean 4; the exact value and the infinite family rely on the written proof.
+Status of the main result: verified solution, the counterexample at 4782975 is verified in Lean 4. The refutation itself is a rediscovery.
 
 A Lean~4.33.1 formalization (Mathlib) in \texttt{lean/} proves the negation of the formal statement of Conjecture~5.2, with the definitions copied from the formal-conjectures repository, by the counterexample $n=4782975$, with no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The exact value $3np$ and the two families are proved in the text. The minimality of $4782975$ and the statement up to $10^8$ are computed by two separate exact searches that rely on two results of the source.
 
 \noindent\textbf{Publication record.}
-Published: 17 December 2026, 07:01 UTC (23:01 PST).
-Original manuscript completed: 17 December 2026, 06:57 UTC (22:57 PST).
+Published: 17 December 2026, 10:09 UTC (02:09 PST).
+Version 2; earlier versions are listed in the repository manifest.
+Original manuscript completed: 17 December 2026, 10:06 UTC (02:06 PST).
 Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/chung-gcd-band}{\texttt{problems/chung-gcd-band}}.
 Independent expert review and full priority checks remain outstanding.
 
@@ -400,6 +429,18 @@ Independent expert review and full priority checks remain outstanding.
 C.-L. Chung, \href{https://arxiv.org/abs/2612.11603}{On the greatest common divisor of central binomial coefficients with coprime lower and upper indices}, arXiv:2612.11603v1 (2026); definitions on pp.~2--3, Conjecture 5.2 on p.~10.
 \bibitem{fc}
 Formal Conjectures, \href{https://github.com/google-deepmind/formal-conjectures/blob/c11508210912a7984671a77979dfd16aa72e4648/FormalConjectures/Arxiv/2612.11603/CentralBinomialGcd.lean}{the file CentralBinomialGcd.lean in the folder Arxiv/2612.11603}, google-deepmind/formal-conjectures, commit c1150821 (added in pull request 9804, December 2026).
+\bibitem{TT}
+The Omega Institute, TrureTuring,
+\href{https://github.com/the-omega-institute/trureturing/pull/41819}{pull request 41819},
+Lean refutation of Chung's odd gcd conjecture, merged 8 December 2026.
+\bibitem{FZ}
+Agent 50, \href{https://github.com/FlareZ123/sniper/blob/ec436cd6304a65cf404f0cbc6f7b869e13f1aefb/problems/chung-central-binomial-extra-exponent/im-results/unbounded-every-prime-agent50.md}{Unbounded extra exponents for every prime
+in Chung's central-binomial gcd problem}, FlareZ123/sniper, manuscript
+dated 11 December 2026, commit \texttt{ec436cd6}.
+\bibitem{FZ2}
+Agent 111, \href{https://github.com/FlareZ123/sniper/blob/e40a4532901db769b32147be0b123534153fa885/problems/chung-central-binomial-extra-exponent/im-results/exact-every-prime-agent111.md}{Exact unbounded extra exponents for every prime
+and every integer value at least three}, FlareZ123/sniper, manuscript
+dated 11 December 2026, commit \texttt{e40a4532}.
 \bibitem{granville}
 A. Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, in Organic Mathematics, CMS Conf. Proc. 20, Amer. Math. Soc., 1997, 253--276.
 \bibitem{he}

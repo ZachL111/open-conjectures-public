@@ -17,11 +17,13 @@ Part 1 computes gcd B1(4782975) = 3 n p exactly, from Kummer's theorem only:
 Part 2 certifies further counterexamples by Lemma 3.1 of the source paper, with primality by
 deterministic Miller-Rabin (valid below 3.3 * 10^24).
 Part 3 checks the arithmetic facts used in the two families of the paper.
+Part 4 checks s = 10 in the proof of Theorem 3, including a five-index gcd certificate.
 """
 import sys
-from math import gcd, isqrt
+from math import comb, gcd, isqrt
 
-
+if not __debug__:
+    raise RuntimeError("Run these checks with Python assertions enabled")
 
 def say(*a):
     print(*a, flush=True)
@@ -235,4 +237,28 @@ for r in (34, 70):
     assert (3 ** r + 1) % 5 == 0 and (3 ** r + 2) % 19 == 0 and N % 5 == 0 and N % 19 == 0
 say("  remark: 5 | 3^11 - 2, 19 | 2*3^11 - 1; for r = 34, 70 the primes 5, 19 divide 3^r+1, 3^r+2 and n")
 assert certify(3 ** 45 + 3 ** 34 + 3, 3)
+say("\nPart 4: the example s = 10 in the proof of Theorem 3 (3^10 + 2 and 3^10 + 4 both prime)")
+def v3(x):
+    c = 0
+    while x % 3 == 0:
+        x //= 3
+        c += 1
+    return c
+def small_prime(x):
+    return x > 1 and all(x % d for d in range(2, isqrt(x) + 1))
+n10 = 3 ** 10 + 6
+assert small_prime(n10 - 4) and small_prime(n10 - 2) and not small_prime(n10 - 1) and not small_prime(n10)
+assert (n10 - 1) % 4 == 2 and n10 % 3 == 0 and n10 % 5 == 0  # n - 1 = 2 mod 4 is no prime power above 2; n is composite
+say(f"  n = {n10}: {n10 - 4} and {n10 - 2} are prime, so p^e = {n10 - 2} and b(n) = 2")
+assert v3(comb(n10, 4)) == 1 and v3(n10 * (n10 - 2)) == 1
+indices = (4, 7, 19, 37, 29527)
+g10 = 0
+for k in indices:
+    assert 2 < k < n10 - 2 and gcd(n10, k) == 1
+    g10 = gcd(g10, comb(n10, k))
+assert g10 == n10 * (n10 - 2)
+say("  k = 4 is admissible and v_3 C(n, 4) = 1, so the hypothesis on 3^s + 4 is needed for divisibility by 9.")
+# Corollary 3.6 gives np as a common divisor. The subset gives a matching upper bound.
+say(f"  The gcd at k in {indices} is {g10} = n p. With Corollary 3.6 this proves gcd B1(n) = n p.")
+
 say("\nAll checks passed")

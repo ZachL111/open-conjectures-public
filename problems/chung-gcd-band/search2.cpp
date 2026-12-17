@@ -36,7 +36,7 @@ int main(int argc, char **argv) {
         for (ll j = i * i; j <= N; j += i) comp[j] = 1;
         for (ll m = i; m <= N; m *= i) { ppow[m] = 1; if (m > N / i) break; }
     }
-    ll pe = 2, fails = 0, tested = 0;
+    ll pe = 2, fails = 0, tested = 0, scans = 0;  // scans = number of (n, prime) band scans
     for (ll n = 3; n <= N; n++) {
         if (ppow[n]) { pe = n; continue; }
         if (!(n & 1)) continue;
@@ -55,6 +55,7 @@ int main(int argc, char **argv) {
         for (ll r : ls) if (r == p) pin = true;
         if (!pin) ls.push_back(p);
         for (ll l : ls) {
+            scans++;
             int target = 0;
             for (ll y = n; y % l == 0; y /= l) target++;
             if (l == p) target++;
@@ -68,6 +69,6 @@ int main(int argc, char **argv) {
             if (!ok) { fails++; printf("FAIL n=%lld prime=%lld p=%lld b=%lld\n", n, l, p, b); fflush(stdout); }
         }
     }
-    printf("search2: odd n <= %lld that are not prime powers: %lld tested, %lld failures\n", N, tested, fails);
+    printf("search2: odd n <= %lld that are not prime powers: %lld tested, %lld prime scans, %lld failures\n", N, tested, scans, fails);
     return 0;
 }

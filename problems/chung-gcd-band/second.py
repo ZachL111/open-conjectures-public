@@ -10,7 +10,8 @@ Standard library only, Python 3.8 or later, exact integers only.  The methods di
 """
 from math import gcd, isqrt
 
-
+if not __debug__:
+    raise RuntimeError("Run these checks with Python assertions enabled")
 
 def say(*a):
     print(*a, flush=True)
@@ -88,6 +89,7 @@ for n in range(3, 2402, 2):
     g, p, b = gcd_B1(n)
     assert g == n * p, n
     count += 1
+assert count == 819
 say(f"  odd n <= 2401, not prime powers: gcd B1(n) = n p for all {count} of them")
 
 # ------------------------------------------------------------------ B. n = 4782975 by Legendre's formula

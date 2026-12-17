@@ -38,13 +38,14 @@ int main(int argc, char **argv) {
         while (m % r == 0) m /= r;
         return m == 1 ? r : 0;
     };
-    ll pe = 2, fails = 0, tested = 0;
+    ll pe = 2, fails = 0, tested = 0, worst = -N;  // worst = max of 4b - n over the tested n
     for (ll n = 3; n <= N; n++) {
         if (prime_of_pp(n)) { pe = n; continue; }
         if (n % 2 == 0) continue;
         tested++;
         ll p = prime_of_pp(pe), b = n - pe;
         if (4 * b > n) { printf("ERROR n=%lld b=%lld > n/4\n", n, b); return 1; }
+        if (4 * b - n > worst) worst = 4 * b - n;
         vector<ll> qs;
         for (ll m = n; m > 1;) { ll q = spf[m]; qs.push_back(q); while (m % q == 0) m /= q; }
         bool pdivn = false;
@@ -91,6 +92,6 @@ int main(int argc, char **argv) {
             if (!ok) { fails++; printf("FAIL n=%lld prime=%lld (=p, p does not divide n) b=%lld\n", n, p, b); fflush(stdout); }
         }
     }
-    printf("search1: odd n <= %lld that are not prime powers: %lld tested, %lld failures, b <= n/4 at each\n", N, tested, fails);
+    printf("search1: odd n <= %lld that are not prime powers: %lld tested, %lld failures, b <= n/4 at each (max of 4b - n is %lld)\n", N, tested, fails, worst);
     return 0;
 }
