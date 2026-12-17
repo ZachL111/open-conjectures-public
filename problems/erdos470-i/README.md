@@ -11,9 +11,11 @@ Write $\sigma(n)$ for the sum of all positive divisors and $E(n)=\sigma(n)-2n$. 
 | Question | Proposed result | Paper and verification |
 |---|---|---|
 | How large can the excess be? | $0<E(n)/n<19902/4998799<0.004$ for every odd weird number. | [Prime pairs](packing/), improving the [one percent bound](abundancy/) |
-| What if the number is primitive? | With $L=\log(2n/E)$ and $d=\omega(n)$, one has $d\log d\le(2+o(1))L$ and $\log n\le(1+o(1))L^2/\log L$. The least prime may stay fixed. | [Excess and distinct prime factors](excess/) |
+| Can a large example produce a smaller one? | Yes for a sufficiently large primitive weird $n$ with $\log(2n/E)=O(\sqrt{\log n\log\log n})$. One can keep its parity and the exponents at any fixed finite set of primes. | [Descent and a converse](descent/) |
+| What if the number is primitive? | With $L=\log(2n/E)$ and $d=\omega(n)$, one has $d\log d\le(2+o(1))L$ and $\log n\le(1+o(1))L^2/\log L$. The least prime may stay fixed. | [Excess and distinct prime factors](excess/). The [descent theorem](descent/) also gives $L>\sqrt{2\log n\log\log n}$ for sufficiently large $n$. |
 | How large must the three largest distinct primes be? | In decreasing order, at least 101, 67 and 37. There is no restriction on the exponents. | [Three largest prime factors, version 2](largest/) and [exclusion of 31](boundary/) |
 | What if $\sigma(n)$ has at most one odd prime factor? | An odd weird $n$ in this class must be squarefree and divisible by 3, with $\sigma(n)=2^A3^B$ and $B\ge2$. | [One odd prime in the divisor sum](single/) |
+| What if every prime factor occurs at least twice? | An odd weird number of this type requires at least three distinct odd primes in $\sigma(n)$. In particular every odd square with at most two distinct prime factors in its divisor sum is deficient. | [Odd powerful numbers](powerful/) |
 | What if the number is squarefree? | At least eleven distinct primes, or at least seventeen if 3 is absent. | [Squarefree case](squarefree/) |
 | Can a new prime power keep changing weirdness? | For $c>0$ and prime $q\nmid c$, the answer for $cq^a$ is constant once $a\ge\lfloor(\sigma(c)-1)/(q-1)\rfloor$. | [Stabilization](carries/) · [Lean theorem](carries/lean/) |
 | What if the least prime $P$ grows? | $\log(n/E)\ge(2^{0.5606}-o(1))P^2$ as $P\to\infty$. The coefficient is about 1.47488. | [Asymptotic bound](pressure/) and [shifted-prime certificate](shift/) |
@@ -24,6 +26,7 @@ Write $\sigma(n)$ for the sum of all positive divisors and $E(n)=\sigma(n)-2n$. 
 
 Let $B$ be a lower bound on the prime factors of $n$. These results hold for sufficiently large $B$. They give no numerical starting value.
 
+- Write one vector of prime exponents for each local divisor sum $\sigma(p^a)$, with $p^a$ the exact power in $n$. For any fixed prime $\ell$, their rank modulo $\ell$ divided by $\log B$ tends to infinity, even for abundant numbers in general. The [rank theorem](localrank/) also bounds geometric sums of varying length in a coset modulo cubes.
 - If every positive prime exponent is odd, then $\log(n/E(n))>B^{2.0308}$. This applies to squarefree numbers. If the inequality fails, [odd exponents and large supports](oddpowers/) forces a positive lower bound on the reciprocal sum of primes having positive even exponent in a specified interval.
 - A [list of at most 25 divisors](cover/) covers every such weird number with $\log(n/E(n))\le 2B^2$. Each divisor is at least $\exp(1.47487 B^2)$. For the two equations $\sigma(n)=2n\pm2$ there are at most 25 solutions in total with $\log n\le2B^2$.
 - When $\log(n/E(n))\le1.703B^2$, one common divisor suffices. A [shared factor of the divisor sums](shared/) also gives a uniqueness theorem for the ratio $\sigma(n)/n$ near 2 and a variant with prescribed small prime powers.
@@ -31,6 +34,8 @@ Let $B$ be a lower bound on the prime factors of $n$. These results hold for suf
 ## Ways to search for an example
 
 **Three new primes.** Let $m$ be odd and deficient, $d=2m-\sigma(m)$ and $h(v)$ the sum of its positive divisors strictly below $v$. For sufficiently large $m$, the inequality $d+3h(v)<v$ at an integer $1\le v\le m^{1/10000}$ suffices to make $mpqr$ primitive weird for some distinct new odd primes. In particular, a least prime factor at least $d+4$ suffices. The [three-prime theorem](ternary/) also handles unequal cutoffs and proves a converse for its certificate. The prime existence step is unconditional. Finding an odd base that works remains open.
+
+**A converse for large excess.** Let $Z(n)=\sqrt{\log n\log\log n}$. The [descent theorem](descent/) characterizes when there are arbitrarily large odd primitive weird $n$ satisfying $\log(2n/E)=O(Z(n))$. This happens exactly when there are arbitrarily large odd deficient integers $u=vb$ with $b>1$, $2u-\sigma(u)=O(v)$ and least prime factor of $b$ at least $c v\log u/\log\log u$ for a fixed $c>0$. The theorem also shows that $\log(2n/E)\le2Z(n)$ forces a growing odd almost-perfect square divisor. No such family is produced here.
 
 **Excess two.** Any odd solution of $\sigma(n)=2n+2$ is weird. The only odd positive divisor below 2 is 1, which may be used only once. Such a solution would have at least twelve prime factors counted with multiplicity and its third largest distinct prime would be at least 37. The [multiplicity bounds](multiplicity/) also treat deficiency two. For either sign in $\sigma(n)=2n\pm2$, every odd solution $n>3$ needs [at least two distinct odd primes in the divisor sum](single/). See the [earlier distinct-prime restrictions](bridges/).
 

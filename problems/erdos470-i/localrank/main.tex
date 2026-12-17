@@ -1,0 +1,880 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Geometric sums of varying length and the rank of local divisor sums},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Geometric sums and divisor sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Geometric sums of varying length\\[3pt] and the rank of local divisor sums\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 23:18:25 UTC (15:18:25 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $P$ be the least prime factor of an abundant integer $n$.
+We prove that the multiplicative rank of the numbers
+$\sigma(p^a)$ for $p^a\parallel n$, divided by $\log P$, tends
+to infinity with $P$. The same holds for the number of distinct
+primes dividing $\sigma(n)$. The argument uses the classical
+$abc$ inequality over the integers. We compare two products of
+geometric sums whose prime valuations agree modulo a large prime.
+Using the joint radical bound on marked lines, we obtain the same
+rank growth modulo $\ell$th powers for every fixed prime $\ell$
+and count all integer pairs $u\ge2$, $m\ge3$ for which $(u^m-1)/(u-1)$ belongs
+to a prescribed coset modulo cubes. That count is subexponential in
+the dimension of the coset. We also give bounds for
+solutions of $\sigma(n)=2n+E$. The existence of odd weird numbers
+remains open.
+\end{abstract}
+
+\section{The question and the results}
+
+Erd\H{o}s Problem 470(i) asks \textquotedblleft Are there any odd
+weird numbers?\textquotedblright\ \cite{ep}.
+Write $\sigma(n)=\sum_{d\mid n}d$, $I(n)=\sigma(n)/n$
+and $E(n)=\sigma(n)-2n$. A positive integer is abundant when
+$E(n)>0$ and weird when in addition no subset of its distinct proper
+divisors sums to $n$. Complementation shows that the missing target
+can equivalently be taken to be $E(n)$. In particular, any odd solution
+of $\sigma(n)=2n+2$ would be weird. Odd $E(n)$ forces an odd $n$
+to be a square, since each odd prime power $p^a$ has
+$\sigma(p^a)\equiv a+1\pmod 2$.
+
+For a prime $\ell$, let $V_\ell=\mathbb Q_{>0}^{\times}/
+(\mathbb Q_{>0}^{\times})^\ell$ and denote the class of $z>0$ by
+$[z]_\ell$. Prime valuations modulo $\ell$ identify this space with
+$\bigoplus_q\mathbb F_\ell$, indexed by primes $q$. By a coset of
+dimension $r$ we mean a translate of an $r$-dimensional subspace.
+Define
+\[
+ G_m(u,v)=\frac{u^m-v^m}{u-v},\qquad
+ r_\ell(n)=
+ \dim_{\mathbb F_\ell}\left\langle
+     [\sigma(p^a)]_\ell:p^a\parallel n
+ \right\rangle .
+\]
+Here $p^a\parallel n$ denotes an exact prime power with $a\ge1$, so
+$\sigma(p^a)=G_{a+1}(p,1)$. Write $r(n)$ for the multiplicative
+rank of these local sums, namely the dimension over $\mathbb Q$ of
+the span of their prime valuation vectors. Then
+\[
+ r_\ell(n)\le r(n)\le\omega(\sigma(n)),
+\]
+where $\omega$ counts distinct prime factors. For the first
+inequality, a minor of an integer matrix that is nonzero modulo
+$\ell$ is nonzero over $\mathbb Q$. The second follows by
+multiplicativity of $\sigma$.
+
+\begin{theorem}\label{thm:main}
+Let $P$ denote the least prime factor of $n>1$. Fix $\gamma>0$
+and let $P$ tend to infinity among integers $n$ with
+$I(n)\ge1+\gamma$. For every prime $\ell\ge7$ we have
+\[
+ \liminf\frac{r_\ell(n)}{\log P}\ge
+ \frac{\lfloor\ell/6\rfloor}{\log \ell}.
+\]
+Consequently $r(n)/\log P$ and $\omega(\sigma(n))/\log P$
+both tend to infinity.
+\end{theorem}
+
+The theorem applies to every abundant integer, with no restriction
+on the exponents. Its only deep input is the classical integer
+$abc$ inequality from \cite{abc}, stated precisely in
+Section~\ref{sec:scalar}. For the following results we use the joint
+radical bound of \cite{joint}, stated for rational numbers in
+Proposition~\ref{hyp:v}. This also strengthens the conclusion
+at each fixed prime $\ell$, including $2$ and $3$.
+
+\begin{theorem}\label{thm:g}
+Fix a prime $\ell$ and a coset $W\subset V_\ell$ of dimension $r$.
+For every $\epsilon>0$, there are at most $C_\epsilon e^{\epsilon r}$
+triples $(u,v,m)$ of positive integers with $u>v$, $\gcd(u,v)=1$
+and $[G_m(u,v)]_\ell\in W$ satisfying the following lower bounds
+on $m$.
+\[
+\begin{array}{c|ccc}
+ &\ell=2&\ell=3&\ell\ge5\\ \hline
+ v=1&4&3&3\\
+ v>1&6&5&4
+\end{array}
+\]
+The constant is independent of $\ell$, the coset, the bases and the
+lengths.
+\end{theorem}
+
+\begin{theorem}\label{thm:rank}
+For $n>1$ let $P$ be its least prime divisor. For every
+$\epsilon>0$ we have
+\begin{align}
+ \#\{p^a\parallel n:a\ge 2\}&\ll_\epsilon e^{\epsilon r_3(n)},
+       \label{eq:high}\\
+ \log I(n)&\ll_{\epsilon,\ell} P^{-1+1/\ell}e^{\epsilon r_\ell(n)}
+                     \qquad(\ell\text{ prime}).
+       \label{eq:index}
+\end{align}
+Thus $r_3(n)/\log\omega(n)$ tends to infinity along powerful integers
+with $\omega(n)$ tending to infinity. For each fixed prime
+$\ell$ and each fixed $\alpha>0$, the ratio $r_\ell(n)/\log P$
+tends to infinity uniformly as $P$ tends to infinity
+among integers $n$ with $I(n)\ge1+\alpha$.
+\end{theorem}
+
+An integer is powerful if every positive prime exponent is at least
+two. The second conclusion applies to all abundant integers, with no
+condition on their exponents. A separate result in
+Section~\ref{sec:affine} counts solutions of $\sigma(n)=2n+E$.
+For example, for any prescribed odd $E$ the number of solutions
+with $[\sigma(n)]_5$ in a given coset of dimension $r$ is
+$O_\epsilon(e^{\epsilon r})$, uniformly in $E$.
+
+\paragraph{Related work.}
+Wang \cite[\S9]{wang} studies the rank modulo two of local
+valuation vectors in the Euler factorization of an odd perfect number.
+He bounds odd perfect numbers of bounded parity rank, compares
+squarefree parts of geometric sums by $abc$, and uses joint
+truncation for the independence of long rows. Here we treat
+integers with $I(n)$ bounded away from one on the high side and
+give growth estimates for every fixed prime modulus.
+
+Yamada \cite[Theorem 1.6]{yamada} bounds the contribution of large
+primes to reciprocal sums when the prime divisors of $\sigma(n)$ are
+restricted. In the context of Problem~470(i), Regnier
+\cite{regnier} proves unconditionally that abundant integers satisfy
+\[
+ \omega(\sigma(n))\ge(1/2-o(1))\frac{\log P}{\log\log P}
+\]
+and proves finiteness results at bounded $\omega(\sigma(n))$.
+Theorem~\ref{thm:main} strengthens this growth estimate using two
+applications of the integer $abc$ inequality. First we control the
+prime powers in each long geometric sum. We then compare products
+from two subsets of the bases. Their quotient after a normalization
+is close to one, while agreement of valuation vectors modulo $\ell$
+bounds the weight of its prime factors.
+
+The count in
+Theorem~\ref{thm:g} uses the rank argument and the polynomial
+argument of Goel \cite[Lemmas 2.4 and 6.2]{goel}, who deduces
+subexponential bounds for unit equations and for Thue--Mahler
+equations of fixed degree from \cite{vojta}.
+We use linear maps over finite fields and estimate separately the
+primes whose multiplicities vanish in those fields. This permits
+unrestricted lengths in a single estimate.
+
+\section{A bound from the integer \texorpdfstring{$abc$}{abc} inequality}
+\label{sec:scalar}
+
+For a positive integer $u$, write $\operatorname{rad}(u)$ for the
+product of its distinct prime factors. We use the following
+result as an external theorem. For each $\xi>0$ there is a
+constant $C_\xi$ such that whenever $a+b=c$ for coprime positive
+integers $a,b,c$,
+\begin{equation}\label{eq:abc}
+ \log c \le (1+\xi)\log\operatorname{rad}(abc)+C_\xi.
+\end{equation}
+This is the logarithmic form of the classical $abc$ result
+\cite{abc}. The formal statement, proof version and independent
+checks reported for that version are identified in
+\cite{abcformal,abccheck}. We need only existence of the constant.
+
+\begin{proposition}\label{prop:scalar}
+Let $\ell\ge7$ be a fixed prime and put
+\[
+ h=\lfloor\ell/6\rfloor,\qquad
+ \alpha=\frac12\left(\frac1\ell+\frac1{\ell-1}\right).
+\]
+Let $W\subset V_\ell$ be a subspace of dimension $r$, and
+$\mathcal P$ a set of primes $p\ge P\ge2$. Assign to each prime
+one length $m_p\ge2$ such that $[G_{m_p}(p,1)]_\ell\in W$.
+Then
+\begin{align}
+ \#\{p\in\mathcal P:m_p\ge\ell\}
+    &\ll_\ell (1+r)\ell^{r/h},\label{eq:long}\\
+ \sum_{\substack{p\in\mathcal P\\m_p<\ell}}\frac1p
+    &\ll_\ell P^{-1/(2\ell)}
+             \exp\!\left(C_\ell'(1+r)^{1-\alpha}\right)
+               \label{eq:short}
+\end{align}
+for a constant $C_\ell'$ depending only on $\ell$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove uniform estimates for finite sets.
+For the short lengths, each class in $W$ has a unique positive
+integer representative $d$ with prime exponents in
+$\{0,\ldots,\ell-1\}$. Let $\mathcal D$ be the set of these
+representatives. Choose primes $q_1<\cdots<q_r$ so that projecting
+to their valuation coordinates is injective on $W$. They exist
+by choosing a nonsingular $r$-column minor of a basis matrix.
+The part of $d$ on these primes divides $d$ and determines it, so
+\[
+ \sum_{d\in\mathcal D}d^{-\alpha}
+ \le\prod_{j=1}^r(1-q_j^{-\alpha})^{-1}
+ \le\exp\!\left(C_\ell'(1+r)^{1-\alpha}\right).
+\]
+Indeed $q_j\ge j+1$ and $-\log(1-z)\ll_\ell z$ on
+$0\le z\le 2^{-\alpha}$.
+
+For fixed $2\le m<\ell$, the distinct values
+$G=G_m(p,1)$ are of the form $d z^\ell$ with $d\in\mathcal D$
+and $z$ a positive integer. Since $G\le p^{\ell-1}$ and
+$(\ell-1)\alpha=1-1/(2\ell)$, we have
+\[
+ \sum_{m_p=m}\frac1p
+ \le P^{-1/(2\ell)}\sum_{m_p=m}G_m(p,1)^{-\alpha}
+ \le P^{-1/(2\ell)}\zeta(\ell\alpha)
+                       \sum_{d\in\mathcal D}d^{-\alpha}.
+\]
+Here $\ell\alpha>1$. Summing over the short lengths proves
+\eqref{eq:short}.
+
+Now suppose $m=m_p\ge\ell$ and write
+\[
+ H_p=m\log p,\qquad G_p=G_m(p,1),\qquad
+ D_p=G_p/\operatorname{rad}(G_p).
+\]
+Applying \eqref{eq:abc} to $1+(p-1)G_p=p^m$ gives
+\[
+ \log D_p\le \frac{\xi}{1+\xi}H_p+\log p+O_\xi(1),
+\]
+using $\log G_p+\log(p-1)\le H_p$. With $\xi=1/(2\ell)$,
+for all sufficiently large $H_p$ we therefore have
+\begin{equation}\label{eq:repeat}
+                    \log D_p\le2H_p/\ell.
+\end{equation}
+Let $B_p$ be the set of primes having nonzero coordinate in
+$[G_p]_\ell$. A prime dividing $G_p$ but missing from $B_p$
+contributes at least $\ell-1$ copies to $D_p$. Thus
+\begin{equation}\label{eq:weight}
+ \sum_{q\in B_p}\log q
+ \ge\log G_p-\frac{\ell}{\ell-1}\log D_p
+ \ge\left(1-\frac1\ell-\frac{2}{\ell-1}\right)H_p
+ >\frac12H_p.
+\end{equation}
+
+Choose $\beta>1$ so that $6h\beta<\ell$, possible since
+$\ell$ is a prime greater than $3$. Divide the sufficiently large
+heights into successive intervals $[H,\beta H)$ with endpoints
+in geometric progression. Only $O_\ell(r)$ intervals are occupied.
+In fact, choose an integer $j$ with $\beta/(\beta^j-1)<1/2$ and
+consider intervals whose indices have a fixed residue modulo $j$.
+Take one representative from each occupied interval in this class.
+Before an interval starting at $H$, the combined weight of the
+earlier representatives' sets $B_p$ is at most
+$\beta H/(\beta^j-1)$. By \eqref{eq:weight} the new vector has
+a nonzero coordinate absent from all the earlier ones. The vectors
+are linearly independent, giving at most $r$ such intervals in
+each residue class.
+
+Consider the $N$ primes in one interval $[H,\beta H)$.
+We claim $\binom Nh\le\ell^r$. Otherwise two distinct $h$-element
+subsets give the same sum of the vectors $[G_p]_\ell$. Cancel
+common entries, leaving two disjoint nonempty sets $A,B$ of size
+at most $h$. Form
+\[
+ T=
+ \prod_{p\in A}\frac{p^{m_p}}{p^{m_p}-1}
+ \ \bigg/\!
+ \prod_{p\in B}\frac{p^{m_p}}{p^{m_p}-1}.
+\]
+To prove $T\ne1$, take the largest prime $p_0$ in $A$. Its power
+in the displayed numerator contributes at least $H$ to the
+logarithm. In the denominator, $p_0$ divides none of the prime
+powers from $B$, none of the factors $p-1$ for $p\in A$, and
+does not divide $G_{p_0}$. For $p\in A\setminus\{p_0\}$,
+\[
+ v_{p_0}(G_p)\log p_0
+ \le\log D_p+\log p_0\le3\beta H/\ell
+\]
+by \eqref{eq:repeat}. All possible cancellation therefore costs
+at most $3h\beta H/\ell<H/2$.
+
+Write $T=a/b$ in lowest terms and put $M=\max(a,b)$. The products
+and the bound $|\log(1-z)|\le 2z$ for $0<z\le1/2$ give
+\[
+ \log M\le2h\beta H,\qquad
+ 0<|a-b|\le M|\log T|\le4hM e^{-H}.
+\]
+Every prime of $ab$ divides some $p(p-1)$ with $p\in A\cup B$
+or the reduced numerator or denominator of
+$\prod_{p\in A}G_p/\prod_{p\in B}G_p$. The first group costs at
+most $4h\beta H/\ell$ in logarithmic weight. In the latter quotient
+all valuations are multiples of $\ell$ by construction. The
+numerator and denominator together have logarithm at most
+$2h\beta H$, so their prime support costs at most $2h\beta H/\ell$.
+Consequently, with $\kappa=1-6h\beta/\ell>0$,
+\[
+ \log\operatorname{rad}(ab|a-b|)
+ \le \log M-\kappa H+\log(4h).
+\]
+Apply \eqref{eq:abc} to $\min(a,b)+|a-b|=M$ with
+$\xi=\kappa/(4h\beta)$. Since $\xi\log M\le\kappa H/2$,
+this is impossible for sufficiently large $H$, proving the claim.
+It follows that $N\le h\ell^{r/h}$, using
+$\binom Nh\ge(N/h)^h$ when $N\ge h$. The bounded initial heights
+contribute $O_\ell(1)$ primes. Summing over the occupied intervals
+proves \eqref{eq:long}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Proposition~\ref{prop:scalar} to the prime divisors of $n$,
+assigning $m_p=a+1$ at $p^a\parallel n$ and taking $W$ to be the
+space of local sums modulo $\ell$th powers. We have
+\[
+ \log I(n)\le2\sum_{p\mid n}\frac1p.
+\]
+If $r_\ell(n)\le c\log P$ for any fixed $c<h/\log\ell$, the
+short-length bound \eqref{eq:short} tends to zero. The long lengths
+contribute at most
+$O_\ell((1+r_\ell(n))P^{-1+c(\log\ell)/h})$, which also tends
+to zero. This contradicts $\log I(n)\ge\log(1+\gamma)$ for large
+$P$. Finally $h/\log\ell$ is unbounded over primes $\ell$,
+and $r(n)\ge r_\ell(n)$ for every one of them.
+\end{proof}
+
+\begin{corollary}\label{cor:long}
+For every $\epsilon>0$ there is an integer $M_\epsilon$ such that
+uniformly in $n$,
+\[
+ \#\{p^a\parallel n:a\ge M_\epsilon\}\ll_\epsilon e^{\epsilon r(n)}.
+\]
+\end{corollary}
+\begin{proof}
+Choose $\ell$ with $(\log\ell)/\lfloor\ell/6\rfloor<\epsilon/2$
+and apply \eqref{eq:long} with $M_\epsilon=\ell-1$. The linear
+factor is absorbed by the remaining exponential.
+\end{proof}
+
+\section{Counting rational numbers with restricted valuations}
+
+For $x=a/b\in\mathbb Q\setminus\{0,1\}$ in lowest terms with $b>0$,
+write
+\[
+ h(x)=\log\max(|a|,b),\qquad
+ T(x)=\{q\ \text{prime}:q\mid ab(a-b)\},\qquad
+ w(B)=\sum_{q\in B}\log q.
+\]
+The following input is the joint radical bound for marked lines
+over $\mathbb Q$. We state it in the form used below.
+
+\begin{proposition}\label{hyp:v}
+For each $k\ge1$ and $0<\xi<1$ there is a nonzero polynomial
+$P\in\mathbb Q[X_1,\ldots,X_k]$ such that every
+$(x_1,\ldots,x_k)\in(\mathbb Q\setminus\{0,1\})^k$ with
+$P(x_1,\ldots,x_k)\ne0$ satisfies
+\begin{equation}\label{eq:v}
+ (1-\xi)\sum_{i=1}^k h(x_i)
+ \ \le\ w\left(\bigcup_{i=1}^k T(x_i)\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The external theorem in \cite{joint} used here is
+\[
+ \text{\small\ttfamily OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound}.
+\]
+We specify the normalization since it matters
+that a prime common to many coordinates is counted only once.
+Take the index set to be $\{1,\ldots,k\}$, take $\eta=\xi/2$,
+the rate parameter $u=1$, and the field $K=\mathbb Q$.
+The theorem gives a nonzero polynomial over $\mathbb Q$ and
+a constant $C$ such that, away from its zero set,
+\[
+  (1-\xi/2)\sum_i h(x_i)
+     \le w\left(\bigcup_i T(x_i)\right)+C.
+\]
+Indeed the field cost is one since the degree is one and the
+discriminant is one. The height of $x_i=a_i/b_i$ is the projective
+logarithmic height of $(1,x_i)$ over $\mathbb Q$, equal to
+$\log\max(|a_i|,b_i)$. The archimedean step in the mean of
+\texttt{jointRad} is zero. At a finite prime $q$ the weight is one
+and the step is $\log q$. This step is charged precisely when
+some $x_i$ or $1-x_i$ is not a $q$-adic unit, equivalently
+$q\mid a_i b_i(a_i-b_i)$ for some $i$. This proves the displayed
+specialization. When $\sum_i h(x_i)\ge2|C|/\xi$ it implies
+\eqref{eq:v}. The remaining rational tuples form a finite set,
+so multiplying the polynomial by factors $X_1-x_1$ for them
+proves the proposition.
+\end{proof}
+
+The cited result is an intermediate theorem in the source for
+the higher $abc$ proof. In that source the joint radical bound
+feeds into \texttt{relativeJacobianBound}, which is used for
+\texttt{sharp\_higher\_abc}. The independent verification report
+\cite{abccheck} covers the \texttt{SharpHigherABC} challenge and
+the replay of its imported modules. It did not check the present
+specialization as a separate challenge. The proposition is also
+the specialization of \cite[Theorem A]{vojta} to the product of
+$k$ projective lines marked at $0,1,\infty$.
+
+\begin{lemma}\label{lem:compress}
+Let $C>0$ and $0<\eta<1$ be fixed rational numbers.
+Let $U\subset\mathbb Q\setminus\{0,1,-1\}$. For each $x\in U$
+suppose a finite set of primes $B(x)$ satisfies
+\[
+ w(B(x))\le C h(x),\qquad
+ w(T(x)\setminus B(x))\le(1-\eta)h(x).
+\]
+Suppose there are vectors $z_j(x)$ in vector spaces over fields
+$F_j$ for $1\le j\le s$, and linear maps $L_{q,j}$, such that
+\[
+ q\in B(x)\quad\Longleftrightarrow\quad
+ L_{q,j}(z_j(x))\ne0\text{ for some }j,\qquad
+ \sum_{j=1}^s\dim_{F_j}\langle z_j(x):x\in U\rangle\le R.
+\]
+For every $\epsilon>0$,
+\[
+ \#U\ll_{C,\eta,\epsilon}e^{\epsilon R}.
+\]
+\end{lemma}
+
+\begin{proof}
+We give the adaptation of \cite[Lemmas 2.4 and 6.2]{goel}.
+It suffices to bound every nonempty finite subset of $U$, so take
+$U$ finite. Choose a rational $0<\delta<1/2$ with $2\delta\le\epsilon$.
+If a prime occurs in $B(x)$ for a positive fraction less than
+$\delta$ of the current set, discard all these $x$. At least one
+map $L_{q,j}$ is nonzero on the old span and zero on the new one.
+Thus the sum of the dimensions drops by at least one. After at most
+$R$ steps we retain $M\ge(1-\delta)^R\#U$ elements. Each prime still
+present occurs at least $\delta M$ times.
+
+Order the survivors by increasing height, put
+$j_0=M-\lfloor\delta M/2\rfloor$, and let $t>0$ be the height at
+position $j_0$. Each remaining prime occurs at least $\delta M/2$
+times in the first $j_0$ positions. Summing their weights over these
+positions bounds the weight of the entire union of the remaining
+$B(x)$ by $2Ct/\delta$. Let $U_*$ consist of positions $j_0$
+through $M$. It has at least $\delta M/2$ elements, all of height
+at least $t$.
+
+Choose an integer $k>4C/(\delta\eta)$ and use
+Proposition~\ref{hyp:v} with $\xi=\eta/2$. For every tuple in
+$U_*^k$,
+\[
+ w\left(\bigcup_i T(x_i)\right)
+ \le \frac{2Ct}{\delta}+(1-\eta)\sum_i h(x_i)
+ < (1-\xi)\sum_i h(x_i).
+\]
+Consequently the nonzero polynomial of
+Proposition~\ref{hyp:v}, say of degree $D_0$, vanishes on $U_*^k$. If $\#U_*>D_0$, successive univariate root
+bounds in the $k$ variables would force that polynomial to vanish
+identically. Hence
+\[
+ \#U\le(2D_0/\delta)(1-\delta)^{-R}
+ \le (2D_0/\delta)e^{\epsilon R},
+\]
+using $-\log(1-\delta)\le 2\delta$. The polynomial depends only
+on the fixed choices in the proof.
+\end{proof}
+
+\section{Geometric sums}
+
+\begin{proof}[Proof of Theorem~\ref{thm:g}]
+First count the distinct values
+\[
+ x=(u/v)^m,\qquad h(x)=m\log u.
+\]
+Choose one triple for each such value. Put $G=G_m(u,v)$ and
+let $B(x)$ consist of the primes $q$ for which the valuation of $G$
+is nonzero modulo $\ell$. The vector $[G]_\ell$ detects $B(x)$ by
+coordinate projections. The span has dimension at most $r+1$,
+allowing for the translate. Also
+$w(B(x))\le\log G\le h(x)$.
+
+Since $u^m-v^m=(u-v)G$, the primes of $T(x)$ outside $B(x)$
+divide $uv(u-v)$ or occur in $G$ to multiplicity at least $\ell$.
+Hence, putting $j=1$ for $v=1$ and $j=2$ for $v>1$, we get
+\begin{align*}
+ w(T(x)\setminus B(x))
+ &\le \log(uv)+\log(u-v)+\ell^{-1}\log G\\
+ &\le j\log u +(1-\ell^{-1})\log(u-v)+\ell^{-1}h(x)\\
+ &\le \left(\frac{1}{\ell}+\frac{j+1-1/\ell}{m}\right)h(x).
+\end{align*}
+In every entry of the table the coefficient is at most $11/12$.
+Lemma~\ref{lem:compress} with $\epsilon/2$ therefore bounds the
+number of distinct $x$ by $O_\epsilon(e^{\epsilon r/2})$.
+
+Fix one such $x=A/B$ in lowest terms. Every representation has
+$u^m=A$ and $v^m=B$. We apply the lemma again, now to $y=u/v$.
+The rational valuation vectors of $y$ span a space of dimension
+at most one, as each is $1/m$ times the vector of $x$. Further,
+\[
+ [u-v]_\ell=[A-B]_\ell-[G]_\ell
+\]
+in additive notation, so the vectors on the left span dimension
+at most $r+1$ over $\mathbb F_\ell$. Take as the distinguished
+primes all divisors of $uv$ and the primes having nonzero
+coordinate in $[u-v]_\ell$. The two sets of vectors detect their
+union, of weight at most $3h(y)$. The remaining primes of $T(y)$
+have weight at most $\ell^{-1}\log(u-v)\le h(y)/2$.
+Lemma~\ref{lem:compress} with $\epsilon/2$ bounds the number of
+$y$ by $O_\epsilon(e^{\epsilon r/2})$. Each reduced fraction
+$y>1$ determines $u,v$ and the exponent in $y^m=x$ uniquely.
+Multiplying the two estimates gives the assertion.
+\end{proof}
+
+\begin{remark}
+For $v=1$ the lower bounds on $m$ are necessary. At $m=2$ take
+$u=t^\ell-1$ for integers $t\ge2$. At $m=3$ there are infinitely
+many $u$ with $u^2+u+1=3z^2$. Indeed, starting with $(X,z)=(3,1)$
+and repeatedly multiplying $X+z\sqrt{12}$ by $7+2\sqrt{12}$
+preserves $X^2-12z^2=-3$ and oddness of $X$. Each positive
+iterate gives $u=(X-1)/2\ge2$.
+\end{remark}
+
+\begin{corollary}\label{cor:group}
+Suppose $\Gamma\subset\mathbb Q_{>0}^{\times}$ is a multiplicative
+group of rank $r$. In any fixed coset of $\Gamma$ the number of
+triples as in Theorem~\ref{thm:g} with $G_m(u,v)$ in that coset
+is $O_\epsilon(e^{\epsilon r})$ for $m\ge4$, also allowing $m=3$
+when $v=1$.
+\end{corollary}
+
+\begin{proof}
+The valuation vectors of elements of $\Gamma$ span dimension $r$
+over $\mathbb Q$. Reduction modulo $5$ gives dimension at most $r$,
+since a minor nonzero modulo $5$ is nonzero over $\mathbb Q$.
+Apply Theorem~\ref{thm:g} with $\ell=5$.
+\end{proof}
+
+For example, if $\sigma(n)$ has $s$ distinct prime factors,
+all $G_m(p,1)$ for $p^a\parallel n$ and $m\mid a+1$ lie in the
+group generated by those $s$ primes. This follows by factoring the
+geometric sum into blocks of length $m$. The corollary gives
+\[
+ \sum_{p^a\parallel n}\#\{m\ge3:m\mid a+1\}
+ \ll_\epsilon e^{\epsilon s}.
+\]
+
+\section{Local divisor sums}
+
+The estimate for $\log I(n)$ needs the two lengths missing from
+the squareclass count. The following elementary gap handles
+length three.
+
+\begin{lemma}\label{lem:pell}
+For any squarefree positive $d$, the positive integers $p$ for which
+$p^2+p+1=d z^2$ for some positive integer $z$ increase by a factor
+greater than $4/3$ between any two consecutive terms.
+\end{lemma}
+
+\begin{proof}
+Write $X=2p+1$, so $X^2=4dz^2-3$. For two solutions $p<p'$,
+write $X'=2p'+1$ and use the corresponding $z'>z$.
+Since $X/z$ strictly increases with $z$, the integer
+$X'z-Xz'$ is positive. Thus
+\[
+ 1\le X'z-Xz'
+ =\frac{3(z'^2-z^2)}{X'z+Xz'}
+ \le \frac{3}{2\sqrt d}
+       \left(\frac{z'}z-\frac z{z'}\right),
+\]
+where $X\ge\sqrt d\,z$ and likewise for $X'$. At $z'/z=4/3$
+the right side is at most $7/8$. Hence $X'/X>z'/z>4/3$,
+which implies $p'/p>4/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Use Theorem~\ref{thm:g} with $v=1$, $m=a+1$ and $u=p$ for
+each exact prime power $p^a\parallel n$. Taking the subspace
+generated by the local sums modulo cubes proves \eqref{eq:high}.
+For fixed $\ell\ge3$, the same argument bounds the number of
+primes $p$ with $a\ge2$ by $O_\epsilon(e^{\epsilon r_\ell(n)})$.
+Their contribution to $\sum_{p\mid n}1/p$ is therefore
+$O_\epsilon(P^{-1}e^{\epsilon r_\ell(n)})$. For $a=1$ write
+$p+1=dz^\ell$ using the positive representatives $d$ with
+exponents below $\ell$ of the subspace of local classes.
+For each $d$, the contribution is at most
+\[
+   \frac{2}{d}\sum_{z\ge(P/d)^{1/\ell}} z^{-\ell}
+     \ll_\ell P^{-1+1/\ell}d^{-1/\ell}.
+\]
+This follows by summing from the first integer at least
+$\max(1,(P/d)^{1/\ell})$. The projection estimate at the start of
+Proposition~\ref{prop:scalar}, now with exponent $1/\ell$, gives
+\[
+   \sum_d d^{-1/\ell}
+     \le \exp\big(O_\ell((1+r_\ell(n))^{1-1/\ell})\big)
+     \ll_{\epsilon,\ell} e^{\epsilon r_\ell(n)} .
+\]
+Since $\log I(n)\le2\sum_{p\mid n}1/p$, this proves
+\eqref{eq:index} for $\ell\ge3$.
+
+Using squareclasses instead shows that the number of terms with
+$a\ge3$ is $O_\epsilon(e^{\epsilon r})$, where $r=r_2(n)$.
+Their contribution to $\sum_{p\mid n}1/p$ is
+$O_\epsilon(P^{-1}e^{\epsilon r})$.
+
+Let $\mathcal D$ be the set of positive squarefree representatives
+of the subspace of squareclasses generated by all local sums.
+There are $r$ primes $q_1<\dots<q_r$ such that projecting to these
+coordinates is injective on this space. Indeed, choose a nonsingular
+$r$-column minor of a matrix whose rows form a basis.
+Since $\prod_{i:q_i\mid d}q_i$ divides $d$, we have
+\begin{equation}\label{eq:sumd}
+ \sum_{d\in\mathcal D}d^{-1/4}
+ \le\prod_{i=1}^r(1+q_i^{-1/4})
+ \le\exp\left(\sum_{i=1}^r(i+1)^{-1/4}\right)
+ \ll_\epsilon e^{\epsilon r}.
+\end{equation}
+The last sum in the exponential is $O(r^{3/4})$.
+
+For $a=1$ write $p+1=d z^2$ with $d\in\mathcal D$.
+For each fixed $d$ the sum of reciprocals of such primes is at most
+\[
+ \frac{2}{d}\sum_{z\ge\sqrt{P/d}} z^{-2}
+ \ll P^{-1/2}d^{-1/2}.
+\]
+For $a=2$ write $p^2+p+1=d z^2$. Then
+$p\ge\sqrt{d/3}$, and Lemma~\ref{lem:pell} bounds the sum at
+each fixed $d$ by
+\[
+ \frac{4}{\max(P,\sqrt{d/3})}\ll P^{-1/2}d^{-1/4}.
+\]
+Summing both estimates using \eqref{eq:sumd} and adding the terms
+with $a\ge3$ proves \eqref{eq:index}, since
+$\log I(n)\le\sum_{p\mid n} -\log(1-1/p)\le 2\sum_{p\mid n}1/p$.
+
+For powerful $n$ the left side of \eqref{eq:high} is $\omega(n)$.
+Taking logarithms and letting $\epsilon$ be arbitrarily small
+proves the first limit. If $r_\ell(n)\le K\log P$ with $K>0$ fixed,
+taking $\epsilon=1/(4K)$ in \eqref{eq:index} gives
+$\log I(n)\ll_{K,\ell} P^{-1/4}$. This proves the second limit.
+\end{proof}
+
+\section{Divisor sums at fixed excess}\label{sec:affine}
+
+The following count uses classes of the whole divisor sum.
+The subspaces in its statement must be fixed across the solutions.
+
+\begin{theorem}\label{thm:affine}
+Fix nonzero integers $L,E$, primes $\ell,k$, and cosets
+$W\subset V_\ell$, $W'\subset V_k$ of respective dimensions
+$r,t$. Suppose either
+\[
+ \frac1\ell+\frac1k+\frac1{\operatorname{lcm}(\ell,k)}<1
+\]
+or $\{\ell,k\}=\{2,3\}$ and $E$ is sixth-power-free.
+For every $\epsilon>0$ the number
+of positive integers $n$ satisfying
+\[
+ \sigma(n)=Ln+E,\qquad [\sigma(n)]_\ell\in W,\qquad
+ [n]_k\in W'
+\]
+is $O_\epsilon(e^{\epsilon(r+t)})$ with a constant independent of
+$L,E,\ell,k,W,W'$.
+\end{theorem}
+
+\begin{proof}
+Put $x=\sigma(n)/E=a/b$ in lowest terms with $b>0$.
+Then $x-1=Ln/E$, so $x$ determines $n$ and $x\ne0,1$.
+Discard the bounded number of rational numbers of height below
+$6\log 2$. The vectors $[|x|]_\ell$ and $[|x-1|]_k$ span spaces
+of dimensions at most $r+1$ and $t+1$, respectively, because the
+two given cosets are translated by fixed classes.
+
+Let $B(x)$ consist of primes for which at least one of these
+two vectors has nonzero coordinate. This is a subset of $T(x)$,
+so $w(B(x))\le3h(x)+\log 2\le4h(x)$. Put
+$M=\operatorname{lcm}(\ell,k)$. Outside $B(x)$, primes dividing
+$a$ have multiplicity at least $\ell$, those dividing $a-b$
+have multiplicity at least $k$, and those dividing $b$ have
+multiplicity at least $M$. Indeed, $a,b,a-b$ are pairwise
+coprime and $x$ and $x-1$ have the same denominator. Thus
+\[
+ w(T(x)\setminus B(x))
+ \le \frac{\log|a|}{\ell}
+     +\frac{\log|a-b|}{k}
+     +\frac{\log b}{M}.
+\]
+If $\{\ell,k\}=\{2,3\}$ and $E$ is sixth-power-free, the last
+term can be dropped since $b\mid E$. In this case the sum of the
+remaining coefficients is $5/6$. Under the strict inequality of
+the theorem the sum of all three coefficients is at most $4/5$,
+by considering equal and distinct primes separately. In either
+case the weight is at most
+$(5/6)h(x)+(\log 2)/2\le(11/12)h(x)$.
+Lemma~\ref{lem:compress} with $R=r+t+2$ proves the result.
+\end{proof}
+
+\begin{corollary}\label{cor:odd}
+For every odd $E$, the number of $n$ satisfying $\sigma(n)=2n+E$
+and $[\sigma(n)]_5$ in a prescribed coset of dimension $r$
+is $O_\epsilon(e^{\epsilon r})$, uniformly in $E$ and the coset.
+For sixth-power-free odd $E$ one may use classes modulo cubes
+in place of fifth powers. At $E=\pm2$ the cube-class conclusion
+holds for any one prescribed squareclass of $n$, uniformly in
+that squareclass.
+\end{corollary}
+
+\begin{proof}
+For odd $E$, the divisor sum is odd, so every odd prime has even
+exponent in $n$. Thus $[n]_2$ lies in the space of dimension one
+generated by $[2]_2$. Apply Theorem~\ref{thm:affine} with $L=2$,
+$k=2$ and $\ell=5$ or $3$ as appropriate. For $E=\pm2$ take
+$k=2$, $\ell=3$ and $t=0$.
+\end{proof}
+
+For a different consequence, we can let the space generated by the
+local divisor sums vary with $n$ while bounding its dimension.
+
+\begin{corollary}\label{cor:fin}
+Fix $R$ and a nonzero odd $E$. There are only finitely many odd
+$n$ with $\sigma(n)=2n+E$ and $r_3(n)\le R$. For each fixed $R$
+there are also only finitely many odd abundant squares $n$ with
+$r_3(n)\le R$ whose proper divisors $d$ all satisfy $I(d)<2$.
+\end{corollary}
+
+\begin{proof}
+In both assertions $n$ is an odd square, so \eqref{eq:high} gives
+a bound $H$ for $\omega(n)$ depending only on $R$. We recall the
+index gap argument for odd squares, as used in \cite{regnier}.
+The values $I(n)$ for odd squares with $\omega(n)\le H$ stay a
+positive distance from $2$. Otherwise take a sequence with $I(n)$
+tending to $2$, pass to a fixed number of prime factors and order
+them increasingly. After passing to subsequences each prime is fixed
+or tends to infinity, and at each fixed prime the even exponent
+is fixed or tends to infinity. A prime tending to infinity has
+limiting factor $1$. At a fixed prime $p$ the limiting factor is
+$I(p^a)$ for some even $a$ or $p/(p-1)$. All these fractions have
+odd numerator, so their product cannot be $2$.
+
+The first assertion follows from $|I(n)-2|=|E|/n$. For the second,
+take any $p^a\parallel n$. Deficiency of $n/p$ gives
+\[
+ I(n)=I(n/p)\left(1+\frac1{p\sigma(p^{a-1})}\right)
+ < 2+2/p^a.
+\]
+The gap bounds each $p^a$, giving finiteness.
+\end{proof}
+
+\section{Scope of the argument}
+
+Theorem~\ref{thm:main}, Proposition~\ref{prop:scalar} and
+Corollary~\ref{cor:long} use the integer inequality \eqref{eq:abc}.
+We rely on the external theorem and cite the published checks of
+its formal statement. No independent replay of that proof is claimed
+here. The results using Lemma~\ref{lem:compress} use a
+second external result, the joint radical bound of \cite{joint}.
+The published checks of the external sources do not constitute
+a verification of this paper. Our arguments require no numerical search.
+They give no numerical value for the constants in the counting
+estimates. In Problem~470(i) the ranks can grow, and for even excess
+the squareclass of $n$ can vary. In particular the count at $E=2$
+does not exclude an odd solution.
+
+The accompanying program compares ranks on finite sets of
+valuation vectors, checks the geometric-sum weights on small
+bases and tests the quadratic gap. Run \texttt{sh verify.sh} to
+reproduce \texttt{check.txt}. No estimate relies on these examples.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+The proof uses the cited integer $abc$ theorem and an intermediate joint radical bound in the proof of higher $abc$. The upstream Lean verification does not check this application.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 23:18:25 UTC (15:18:25 PST).\\
+Original manuscript completed 17 December 2026, 23:18:21 UTC (15:18:21 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/localrank}{\texttt{problems/erdos470-i/localrank}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep}
+T. F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem \#470}.
+
+\bibitem{abc}
+OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}
+{The $abc$ conjecture}, preprint, 11 December 2026,
+Theorem A, classical consequence.
+
+\bibitem{abcformal}
+OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Main.lean}
+{Classical $abc$ over the integers}, formal proof in revision
+\texttt{d8a83e95f278}, declaration
+\texttt{OAI.NumberTheory.ABC.abc.variants.lt\_constant\_mul}.
+
+\bibitem{abccheck}
+A. Sutherland, \href{https://math.mit.edu/~drew/abc/}
+{The $abc$ conjecture}, independent verification report,
+15 December 2026, ClassicalABC and SharpHigherABC,
+Lean 4.34.1, Mathlib \texttt{d13f23b7}.
+
+\bibitem{joint}
+OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Unbounded}
+{Joint radical bound on the product of marked lines}, formal proof
+in revision \texttt{d8a83e95f278}. See \texttt{LinearForms/JointRadical.lean}
+for the statement and \texttt{LinearForms/Bounds.lean} for the
+proof. See also \texttt{RelativeJacobian.lean} and
+\texttt{SharpHigherAbc.lean}.
+
+\bibitem{goel}
+D. Goel,
+\href{https://hexagonmath.org/2612.01636v1}
+{$S$-unit counts are subexponential; minimal elliptic integral
+points are uniformly bounded}, preprint, 13 December 2026,
+Lemmas 2.4 and 6.2.
+
+\bibitem{vojta}
+OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026, Theorem A.
+
+\bibitem{regnier}
+A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/uniform_smooth_sigma.md}
+{A uniform count of prime bases with smooth geometric sums}, research note on
+Erd\H{o}s Problem 470, accessed 17 December 2026.
+
+\bibitem{wang}
+H. Wang, \href{https://zenodo.org/records/25226831}
+{Height, valuation rank, and prime support in odd perfect numbers},
+version 2.0, 15 December 2026, \S9.
+\bibitem{yamada}
+T. Yamada,
+\href{https://doi.org/10.5802/jtnb.1121}
+{On finiteness of odd superperfect numbers},
+J. Th\'eor. Nombres Bordeaux 32 (2020), 259--274, Theorem 1.6.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,833 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Odd powerful numbers with two odd primes in the divisor sum},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd powerful numbers and geometric sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Odd powerful numbers with two odd primes\\[3pt] in the divisor sum\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 23:18:26 UTC (15:18:26 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $n$ be odd and powerful, and suppose that $\sigma(n)$ has at
+most two distinct odd prime divisors. We prove that
+$\sigma(n)\ge2n$ if and only if $3$ and $7$ both have exponent
+three in $n$ and $25\mid n$. In particular no such $n$ is weird.
+Every odd square with at most two distinct prime divisors in its
+divisor sum is deficient. The proof bounds a product of
+$p/(p-1)$ over odd primes admitting geometric sums of odd prime
+length supported on two given primes. A weighted height inequality,
+two applications of Matveev's theorem and exact lattice calculations
+reduce the remaining comparisons to a finite computation.
+The existence of odd weird numbers remains open.
+\end{abstract}
+
+\section{Results}
+
+Write $\sigma(n)$ for the sum of the positive divisors of $n$ and
+$\omega(n)$ for its number of distinct prime factors. A positive
+integer is deficient if $\sigma(n)<2n$ and abundant if
+$\sigma(n)>2n$. A weird number is abundant and has no representation
+as a sum of distinct proper divisors. Erd\H{o}s Problem~470(i)
+asks whether any odd weird number exists \cite{ep}.
+
+An integer is powerful if every prime factor occurs with exponent
+at least two. Write $p^e\parallel n$ for an exact power, meaning
+$p^e\mid n$ and $p^{e+1}\nmid n$.
+
+\begin{theorem}\label{main}
+Let $n$ be an odd powerful integer and suppose $\sigma(n)$ has
+at most two distinct odd prime divisors. Then
+\[
+       \sigma(n)\ge2n \quad\Longleftrightarrow\quad
+              3^3\parallel n,\quad 7^3\parallel n,\quad 25\mid n.
+\]
+In this case $3,5,7$ are the only prime divisors of $n$ below
+$10000$, and $n$ is a sum of distinct proper divisors.
+\end{theorem}
+
+The nondeficient case occurs. For example
+$3^3\cdot5^2\cdot7^3=231525$ has divisor sum $496000=2^7\cdot5^3
+\cdot31$.
+
+\begin{corollary}\label{cor}
+Every odd square with $\omega(\sigma(n))\le2$ is deficient.
+If an odd weird number has at most two distinct odd primes in
+its divisor sum, then some prime occurs in it to exponent one.
+\end{corollary}
+\begin{proof}
+An odd square is powerful and the exponents of its primes are even.
+The second assertion follows from the representation in
+Theorem~\ref{main}.
+\end{proof}
+
+In particular, an odd solution of $\sigma(n)=2n+E$ with $E>0$
+odd requires at least three distinct prime factors of $2n+E$.
+Indeed $\sigma(n)$ is odd exactly when all the exponents of the
+odd number $n$ are even.
+
+For $m\ge2$ write
+\[
+                G_m(p)=1+p+\cdots+p^{m-1}.
+\]
+Throughout, a number supported on a set of primes has all its
+prime divisors in that set. Our main estimate for geometric sums
+is the following.
+
+\begin{theorem}\label{product}
+Let $q<r$ be odd primes and $\mathcal P$ a finite set of odd primes.
+Suppose that for every $p\in\mathcal P$ there is an odd prime
+$\ell_p$ such that $G_{\ell_p}(p)$ is supported on $\{q,r\}$.
+Then
+\[
+                 \prod_{p\in\mathcal P}\frac p{p-1}<\frac{999}{500}.
+\]
+\end{theorem}
+
+At each exact power $p^e\parallel n$ with an odd prime
+$\ell_p\mid e+1$ we can use
+$G_{\ell_p}(p)\mid G_{e+1}(p)=\sigma(p^e)$.
+Also $\sigma(p^e)/p^e<p/(p-1)$.
+This already explains the assertion about squares. The margin
+below two in Theorem~\ref{product} will let us include large
+bases where $e+1$ is a power of two.
+
+
+\paragraph{Earlier work.}
+Yamada \cite[Theorem~1.1 and Lemmas~3.1--3.4]{yam} solves
+the simultaneous divisor-sum equations on two primes for
+the three prescribed bases $2,3,5$. His proof uses signed
+minors of a valuation matrix, a second logarithmic estimate
+and lattice reduction. We require estimates uniform in the bases.
+
+For a fixed number of allowed primes Regnier \cite{uniform}
+gives a uniform reciprocal tail estimate. He uses two applications
+of Matveev's theorem, including a dependence of the prime valuation
+vectors of geometric sums. We use that dependence and his argument
+with the largest active base. We also use his observation that
+a large prime power in a geometric sum restricts other bases of
+the same length \cite{packing}. His work on two primes at excess
+three \cite{mixed} gives restrictions on the smaller prime, the
+lengths and the local factorizations. The one-prime calculation in
+\cite{single} treats an odd divisor sum supported on a single
+prime as well as the case with a factor of two.
+
+Here we need small explicit constants for two allowed primes. We
+compare two geometric sums whose quotient is a prime power and
+use a weighted height inequality to bound the number of long
+lengths even as $q,r$ vary. At shorter lengths we bound successive
+bases directly. We then use the logarithmic dependence on just
+the first three bases. Even when $q$ is much smaller than $r$,
+a second comparison involving $q$ itself bounds the coefficients
+in the dependence.
+
+\section{The height input}
+
+All logarithms are natural. For $a\ne0$ an integer put
+\[
+ D(a)=\sum_{t\mid a}\max\{0,1-v_t(a)/3\}\log t,\qquad
+ L(a)=\sum_{v_t(a)\ge29} v_t(a)\log t ,
+\]
+where both sums are over primes and $v_t(a)$ denotes the
+exponent in $|a|$. We use the following external estimate
+from \cite[Lemma~3]{single}. If $X,Y$ are coprime nonzero
+integers, $|X|\ne|Y|$, then
+\begin{equation}\label{height}
+ \frac{1463}{2000}L(X-Y)\le
+ \max\{9,\log(|X|^{2/3}+|Y|^{2/3})\}+D(XY)+1.586 .
+\end{equation}
+This uses the intermediate statement
+$\texttt{Cyclic.Global Shape.Local}$ in the proof of Beal's
+conjecture at the revision in \cite{beal}. The formalization in
+\cite{single} treats the implication from that statement.
+The independent checks described in \cite{mit} concern the
+upstream results on Beal's conjecture and Fermat's Last Theorem.
+
+Fix one length $\ell=\ell_p$ for each base and set
+\[
+ G=G_\ell(p)=q^a r^b,\quad Q=\log q,\quad R=\log r,\quad
+ H=\ell\log p,\quad c=389/4000.
+\]
+Put $f(1)=1$, $f(2)=1/2$ and $f(j)=0$ for all other nonnegative
+integers $j$. A pure value is one with $ab=0$. A mixed value has
+$a,b>0$.
+
+\begin{lemma}\label{singlevalue}
+If $\ell\ge29$, then
+\[
+               cH\le\log p+f(a)Q+f(b)R+2.4.
+\]
+A pure value is prime, with the sole possible exception
+$G_5(3)=11^2$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{height} to $X=p^\ell-1=(p-1)G$ and $Y=-1$.
+We have $L(X-Y)=H$ and
+\[
+        D(XY)\le (2/3)(\log p+f(a)Q+f(b)R).
+\]
+Indeed $D$ is subadditive on products and
+$D(t^j)=(2/3)f(j)\log t$ for primes $t$.
+The maximum in \eqref{height} is at most $2H/3+0.001$,
+since $p^\ell\ge3^{29}$. Multiplying by $3/2$ gives the result.
+
+For the second assertion we recall the specialization of the
+positive Nagell--Ljunggren equation in \cite{single}.
+By Theorem NL and Lemma~3 of Bugeaud and Mih\u{a}ilescu
+\cite{bm}, a further perfect power at an odd prime base and
+odd prime length must have exponent at least three, $p\ge10^6$
+and $\ell\ge29$. In that case $(29c-1)\log p\le2.4$ by the
+first assertion, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{comparison}
+Suppose $p,s$ are distinct bases, $\ell,m\ge127$ their lengths,
+and $G'=G_m(s)=q^tG_\ell(p)$ for an integer $t\ge0$.
+Then $t>0$. If also $p,s\ge100$, then
+\[
+                   \log G'>\frac{30}{29}\log G_\ell(p).
+\]
+\end{lemma}
+\begin{proof}
+Write $G=G_\ell(p)$ and $H'=m\log s$. Set
+\[
+ X=(s-1)q^t p^\ell,\qquad Y=(s-1)q^t-(p-1),\qquad
+ Z=X-Y=(p-1)s^m .
+\]
+Here $Y\ne0$ since otherwise $p^\ell=s^m$. Put $g=\gcd(X,Z)$.
+As $p\ne s$ and $s\nmid G'$, we have
+$g=\gcd((s-1)q^t,p-1)$. In particular $s^m\mid Z/g$.
+Also
+\[
+       \frac{|Y|}{Z}\le \frac1{(p-1)G}+\frac1{s^m}<10^{-6}.
+\]
+Thus $|X|\ne |Y|$, and in \eqref{height} applied to $X/g,Y/g$
+the maximum is at most $(2/3)\log(Z/g)+0.001$.
+For the term involving $D$ we have
+\[
+ \begin{aligned}
+ D(X/g)&\le D(X)+\tfrac13\log g
+       \le\tfrac23(\log s+f(t)Q)+\tfrac13\log g,\\
+ D(Y/g)&\le\tfrac23(\log|Y|-\log g).
+ \end{aligned}
+\]
+The first inequality follows prime by prime since removing a
+copy raises the coefficient by at most $1/3$. The factor $p^\ell$
+has zero cost. Using $\log|Y|\le\max(\log p,\log s)+tQ$
+and dropping nonpositive terms gives
+\[
+ cH'\le \log p+\log s+\max(\log p,\log s)+(t+f(t))Q+2.4.
+\]
+Now $(\ell-1)\log p<\log G\le\log G'<H'$ and
+$\log s\le H'/127$. Since $c-3/126-2.4/127>0$ and
+$\log s>1$, we must have $t>0$. For $s\ge100$ use
+$\log s>4$ to get
+\[
+ \tfrac1{15}\log G'<(t+f(t))Q\le2tQ=2(\log G'-\log G),
+\]
+as desired.
+\end{proof}
+
+
+\section{Locating three bases}
+
+\begin{lemma}\label{long}
+At most $130$ bases $p\ge100$ have $\ell_p\ge127$.
+\end{lemma}
+\begin{proof}
+For these bases Lemma~\ref{singlevalue} gives
+\[
+              aQ+bR=\log G<H<12(f(a)Q+f(b)R),
+\]
+since $c-1/127-2.4/(4\cdot127)>1/12$.
+There is at most one base for each pair $(a,b)$ by
+Lemma~\ref{comparison} at $t=0$.
+
+For $a\ge3$ one must have $b=1$ or $2$. For each such $b$,
+in order of increasing $a$ the numbers $aQ+bR$ grow by factors
+exceeding $30/29$ by Lemma~\ref{comparison}. The ratio of the
+upper to lower endpoint is at most $12 f(b)/b$.
+Since $(30/29)^{74}>12$ and $(30/29)^{33}>3$, this gives at
+most $74+33$ bases. When $b\ge3$ there are at most $9+3$
+pairs, since $b<12f(a)$ with $a=1$ or $2$. There are at most
+eight remaining pairs.
+\end{proof}
+
+\begin{lemma}\label{short}
+For each odd prime length $\ell$, partition the bases of that
+length by a prime $z\in\{q,r\}$ such that
+$z^{v_z(G)}\ge\sqrt G$. In either part the following bounds hold.
+\begin{enumerate}
+\item If $\ell=3$ there are at most two bases in each $[x,2x)$
+for $x\ge2$.
+\item If $\ell=5$ or $7$ there are at most $\ell-1$ bases in
+$[x,x^2)$ for $x\ge2$.
+\item If $\ell\ge11$ then any two bases $p<s$ satisfy $s\ge p^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The chosen power exceeds $p^{(\ell-1)/2}$. We have $p^\ell=1$
+modulo this power. If $p\equiv1\pmod z$, then $z=\ell$ and binomial
+expansion gives $G_\ell(p)\equiv\ell\pmod{\ell^2}$. This would give
+$z^{v_z(G)}=\ell\le3^{(\ell-1)/2}$, a contradiction.
+Hence $p$ has order $\ell$ modulo $z$ and $z\ne\ell$.
+Modulo any positive power of $z$, each root of $X^\ell-1$
+modulo $z$ lifts uniquely since its derivative is a unit.
+
+In a nonempty interval in part 1 or 2, use the smallest chosen
+power in that interval. It exceeds the length of the interval
+and there are at most $\ell-1$ possible residues, proving both
+claims. For part 3 put $M$ equal to the smaller of the two chosen
+powers. Then $M>p^{(\ell-1)/2}$. The nontrivial roots modulo $M$
+are the powers $p^k$ for $1\le k\le\ell-1$, hence
+$s\equiv p^k\pmod M$ for such a $k$.
+
+Suppose $s<p^2$. For $k\le(\ell-3)/2$, the congruence is an
+equality, impossible for distinct primes. For
+$k\ge(\ell+5)/2$ we would have $1<sp^{\ell-k}<M$ and
+$sp^{\ell-k}\equiv1\pmod M$. At the three remaining indices
+$(\ell-1)/2,(\ell+1)/2,(\ell+3)/2$, respectively, we have
+\[
+      s^2p\equiv1,\qquad s^2\equiv p,\qquad s^2\equiv p^3\pmod M .
+\]
+In each case both
+sides are below $M$ since $s^2p<p^5\le p^{(\ell-1)/2}$.
+None is an equality of integers.
+\end{proof}
+
+\begin{lemma}\label{prefix}
+Put $B=10000$. At most $255$ bases have $p<B$ or $\ell_p\ge127$.
+The remaining bases have reciprocal sum below $8/1000$.
+The geometric values at bases below $B$ are distinct.
+
+If Theorem~\ref{product} fails, the first three bases lie below
+$B$ and belong to an explicit list of $3758$ triples.
+Their coordinate maxima on that list are $37,313,3581$.
+At least two of their geometric values contain $r$, and at
+least one is mixed.
+\end{lemma}
+\begin{proof}
+Retain all bases below $B$ and all bases of length at least
+$127$. There are $24$ odd primes below $100$. In $[100,B)$
+length three gives at most $28$ bases by seven doublings.
+For lengths five and seven use one interval $[100,100^2)$.
+For each of the $26$ prime lengths from $11$ to $113$ use
+Lemma~\ref{short}(3). These last two groups give at most
+$2(4+6+26)=72$ bases. With Lemma~\ref{long}, at most
+$24+28+72+130\le255$ bases were retained.
+
+Every prime at least $B$ is at least $B_0=10003$, since
+$10001=73\cdot137$. The omitted bases have total reciprocal sum
+at most
+\[
+  \frac8{B_0}+72\left(\frac1{B_0}+\frac2{B_0^2}\right)<\frac8{1000}.
+\]
+Indeed use dyadic intervals for length three and the intervals
+$[B_0^{2^j},B_0^{2^{j+1}})$ for the other lengths. For any group
+of bases the product of $1-1/p$ is at least one minus their
+reciprocal sum. Thus if there were at most two bases below
+$B$, the full product in Theorem~\ref{product} would be at most
+\[
+          \frac{(3/2)(5/4)}{1-8/1000-130/B}<\frac{999}{500} .
+\]
+
+Let $p_1<p_2<p_3$ be the first three bases and let $\mathcal R$
+consist of $253$ consecutive primes starting at $p_3$.
+Replace all retained primes from the third one onward by
+$\mathcal R$, inserting extra factors if necessary.
+Since $(999/500)(1-8/1000)>1982/1000$, a failure requires
+\begin{equation}\label{triples}
+ \frac{p_1p_2}{(p_1-1)(p_2-1)}
+       \prod_{p\in\mathcal R}\frac p{p-1}\ge\frac{1982}{1000}.
+\end{equation}
+The left side decreases in each coordinate. Direct integer
+comparisons give the stated list size and maxima.
+
+By Lemma~\ref{comparison}, equal geometric values at any two bases
+below $B$ would have at least one length below $127$, so the common
+value would be below $B^{127}$. Since $3^{1100}>B^{127}$,
+lengths through $1100$ suffice for the comparison. The $42177$
+values below $B^{127}$ at odd prime bases below $B$ and odd prime
+lengths are all distinct. By Lemma~\ref{singlevalue}, a pure
+value belonging to a given prime is unique, since $11$ itself
+is below the minimum geometric value $13$. This proves the
+last two assertions.
+\end{proof}
+
+\section{Bounding the larger prime}
+
+Throughout this section suppose $R>350$ and fix an admissible
+triple from Lemma~\ref{prefix}. Use subscripts $i$ on
+$G,\ell,a,b,H$ for its three bases. Put $H_*=\min_i H_i$.
+We first obtain
+\begin{equation}\label{size}
+              Q\le H_*,\qquad H_i<24R .
+\end{equation}
+Indeed $G_i\ge q$ and the second bound follows from
+Lemma~\ref{singlevalue} since $\log p_i<10$. For
+$\ell_i<29$ use $H_i<290$. Consequently
+$a_i,\ell_i<24R$ and $b_i<24$.
+
+\begin{lemma}\label{logs}
+There are integers $u_i$, not all zero, with $|u_i|\le576R$ and
+\begin{equation}\label{linear}
+ 0<|\Lambda|\le3456 R e^{-H_*},\qquad
+ \Lambda=\sum_{i=1}^3 u_i\bigl(\ell_i\log p_i-\log(p_i-1)\bigr).
+\end{equation}
+Also
+\begin{equation}\label{mat}
+ H_*\le 10^{25}\log R,\qquad R\le 10^{22}Q\log R,\qquad
+ R<10^{54}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $u_i$ giving an integral dependence of the rows
+$(a_i,b_i)$. In rank two take the signed minors. Each is a
+difference of two numbers between zero and $576R$. In rank
+one, two rows with $b_i>0$ give a dependence with coefficients
+of absolute value below $24$. The largest $p_i$ with $u_i\ne0$
+contributes a nonzero valuation to the rational number
+$\exp\Lambda$, since the active denominators $p_j-1$ are
+all smaller. On the other hand, the dependence gives
+\[
+ \Lambda=\sum_i u_i\log\frac{p_i^{\ell_i}}{p_i^{\ell_i}-1}.
+\]
+Each logarithm is at most $2e^{-H_i}$, proving \eqref{linear}.
+
+We use Matveev's inequality in the form of
+\cite[Theorem~9.4, p.~989]{bms}. For a nonzero linear form
+$W$ in $d$ logarithms of positive integers $x_j>1$, with
+integer coefficients of absolute value at most $U\ge1$, it gives
+\[
+ \log|\exp W-1|>
+ -1.4\cdot30^{d+3}d^{4.5}(1+\log U)\prod_j\log x_j .
+\]
+Apply it to $\Lambda$ with $d=6$ and $U=20000R^2$ by
+\eqref{size}. The constant multiplying $1+\log U$ is below
+$10^{24}$. When $|\Lambda|<1$ use $|\exp\Lambda-1|\le3|\Lambda|$
+to obtain
+\[
+ H_*\le\log(10368R)+10^{24}(1+\log(20000R^2)).
+\]
+This holds also if $|\Lambda|\ge1$ by \eqref{linear}.
+As $\log R>5$ we get the first bound in \eqref{mat}.
+
+Relabel two bases with $b_i>0$ as the first two for the next
+calculation. Put $W_i=\ell_i\log p_i-\log(p_i-1)$ and form
+\[
+ W=b_2W_1-b_1W_2-(a_1b_2-a_2b_1)\log q.
+\]
+Then
+\[
+    W=b_2\log\frac{p_1^{\ell_1}}{p_1^{\ell_1}-1}-
+      b_1\log\frac{p_2^{\ell_2}}{p_2^{\ell_2}-1}.
+\]
+This cannot vanish. The positive powers of the two reduced
+fractions have numerators supported on different primes.
+Since $H_i>R$ here, $|W|\le96e^{-R}$. Apply the same
+inequality with $d=5$, $U=576R$. Its constant is below
+$10^{21}Q$, so
+\[
+ R\le \log 288+10^{21}Q(1+\log(576R))\le10^{22}Q\log R .
+\]
+Finally $Q\le H_*$ gives $R\le10^{47}(\log R)^2$. The function
+$R/(\log R)^2$ increases here and already exceeds $10^{47}$
+at $10^{54}$. This finishes \eqref{mat}.
+\end{proof}
+
+
+\subsection{Short vector calculations}
+
+The calculations use the six integers $p_i,p_i-1$. They depend
+only on the triple of bases, independently of the unknown primes,
+lengths and exponents.
+
+\begin{lemma}\label{lattice}
+In each row of the table, $R<R_0$ implies $H_*\le T$.
+\[
+\begin{array}{rrrr}
+R_0 & U & k & T\\ \hline
+10^{54}&10^{113}&2520&2000\\
+10^{28}&10^{61} &1470&1150\\
+1150   &10^{11} &432 &350
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+In each row $20000R_0^2<U$, so the six integer coefficients in
+\eqref{linear} have absolute value at most $U$. If $H_*>T$,
+then
+\[
+               0<|\Lambda|<\frac{2^{-k}}{4096}
+\]
+since $4096\cdot3456 R_0\,2^k<e^T$. We describe exact tests
+excluding any such nonzero form.
+
+Factor the six integers and select a maximal independent subset
+$y_1,\ldots,y_d$ of their valuation vectors over $\mathbb Q$,
+writing $y_j$ for the corresponding integer. Every minor of the
+six valuation rows has absolute value at most $4096$. Indeed the
+absolute row sums for $p_i$ are one, and each of the other three
+is at most $13$ since $p_i<10000$. Apply Hadamard's inequality.
+In the independent rows choose $d$ columns giving a nonzero minor
+with absolute value $D$. By Cramer's rule we can write
+\[
+                 D\Lambda=\sum_{j=1}^d v_j\log y_j,\qquad
+           v_j\in\mathbb Z,\qquad |v_j|\le6\cdot4096 U .
+\]
+This follows by representing each valuation vector separately
+and using the same selected columns throughout.
+
+Take integers $L_j$ within one of $2^k\log y_j$, and let $L$
+be their column. The integer row span of $[I_d\mid L]$ contains
+the nonzero vector
+\[
+               (v_1,\ldots,v_d,\sum_j v_j L_j)
+\]
+of Euclidean length below $10^6 U$. Indeed
+$|2^kD\Lambda|<1$, so the last coordinate has absolute value at
+most $1+\sum_j|v_j|$.
+
+For each row of the table and every triple in \eqref{triples},
+the calculation finds an integer matrix $A$ and checks
+\[
+ |\det A|=1,\qquad
+    D_i>(10^6U)^2D_{i-1}\quad(1\le i\le d),
+\]
+where $D_0=1$ and $D_i$ is the Gram determinant of the first
+$i$ rows of $A[I_d\mid L]$. These are a basis of the same
+lattice when all $d$ rows are used. The squared distance from
+row $i$ to the span of its predecessors is $D_i/D_{i-1}$.
+Projecting a nonzero combination orthogonally to the predecessors
+of its last active row gives the contradiction.
+There are $146,1601,2011$ triples in ranks $4,5,6$ respectively.
+The strategy for finding $A$ does not enter the certificate.
+
+For completeness, the integer logarithms are computed as
+follows. Write $y=2^a w$, $1\le w<2$. For $w$ and also for $2$,
+use $z=(w-1)/(w+1)\le1/3$ in
+\[
+                 \log w=2\sum_{j\ge0}\frac{z^{2j+1}}{2j+1}.
+\]
+Take $K=k+32$ and $N=\lceil K/3\rceil$ terms at scale $2^K$.
+The scaled omitted tail is below one, by the geometric bound
+$2^{K+1}(1/3)^{2N+1}/(1-1/9)$.
+Starting with $\lfloor2^K z\rfloor$, multiply by $z^2$ at
+each step and round down. Each power then has scaled error at
+most $9/8$. Divide by $2j+1$, round down and double, with total
+error under five per term. The program checks
+$(a+1)(5N+1)<2^{31}$, so rounding to the nearest integer after
+division by $2^{32}$ gives the required accuracy.
+\end{proof}
+
+The first row gives $Q\le H_*\le2000$, so \eqref{mat} implies
+$R\le10^{22}\cdot2000\cdot125<10^{28}$. The second row now
+gives $Q\le H_*\le1150$. If all three values contain $r$ then
+$R<H_*\le1150$ and the last row gives $R<350$, contrary to the
+assumption. We are left with one pure power of $q$ among the
+three values and at least one mixed value.
+
+\subsection{The remaining case with \texorpdfstring{$R>350$}{R above 350}}
+
+Since $q\le e^{1150}<2^{1660}$, Lemma~\ref{singlevalue}
+gives a short list for $q$ at the pure base $u$. Take $11$
+if $u=3$ and also list all possible prime values
+$G_j(u)\le2^{1660}$, where $j$ runs through odd primes.
+For a geometric value below or equal to the $1200$th prime
+we test primality by a sieve. Above it we require coprimality
+to the first $1200$ primes and Fermat's congruence at base two.
+These are necessary tests only. Over all bases of admissible
+triples there are $598$ candidates counted with their bases.
+Placing them in triples gives $46565$ cases.
+
+For either other base $p$ to be mixed it must differ from $q$.
+If $p\equiv1\bmod q$, its length must be $q$. Otherwise the length
+$\ell$ is the order of $p$ modulo $q$, so $\ell\mid q-1$.
+Let $d$ be the part of $q-1$ left after removing all prime
+factors up to $10000$. A length above $10000$ in the order
+case would give $p^d\equiv1\bmod q$. The program checks this
+possibility and examines all smaller candidate lengths directly,
+including the case $p\equiv1\bmod q$.
+
+In the direct check the geometric value must exceed $q2^{500}$
+and be divisible by $q$. After dividing out the full power of
+$q$, the remainder must be a positive power of a prime
+$r>e^{350}>2^{500}$. In particular it exceeds $2^{500}$ and
+is coprime to the first $1200$ primes. If below $2^{1000}$ it
+must itself be prime and pass the Fermat test. Neither of the
+two remaining bases passes the necessary tests in any placement.
+This proves $R\le350$.
+
+\section{Finite comparisons}
+
+Now for every one of the first three bases we have
+\[
+                H_i<7500,\qquad p_i^{\ell_i}<2^{10850}.
+\]
+Indeed Lemma~\ref{singlevalue} gives $cH_i<10+700+2.4$
+for $\ell_i\ge29$, and shorter lengths are immediate.
+It suffices to list lengths through $7000$ since
+$3^{7000}>2^{10850}$.
+
+\paragraph{Two mixed values.}
+For every base pair $p,s$ in some triple, list the pairs
+$G_m(p),G_j(s)$ up to the power cutoff. If both are mixed,
+their sets of prime factors coincide. Every prime dividing
+$G_m(p)$ is either $m$ itself or one modulo $m$, by the
+prime-length order argument. Hence
+\[
+     G_j(s)\bmod m\in\{0,1\},\qquad
+     G_m(p)\bmod j\in\{0,1\}.
+\]
+These conditions are inexpensive to check by modular powers.
+For surviving pairs, take the gcd $g$ of the two values.
+All prime factors of a positive integer $x$ divide $g$
+exactly when repeatedly replacing $x$ by $x/\gcd(x,g)$
+reaches one. Apply this test to each value. The counts are
+\[
+\begin{array}{lr}
+\text{Distinct base pairs}&3410\\
+\text{Length pairs}&306778532\\
+\text{After the first congruence}&7898061\\
+\text{After both congruences}&1496958\\
+\text{Equal prime supports}&0
+\end{array}
+\]
+
+\paragraph{One mixed value.}
+The two other bases must be pure, one for each prime.
+Form the pure lists as before with the bound $2^{510}$, since
+$e^{350}<2^{510}$. There are $440$ candidates counted with
+their bases. For each placement of the mixed base, take the
+other two in order and write $z,w$ for their candidate primes,
+with no size ordering. For every possible mixed length $m$
+require $z\bmod m\in\{0,1\}$ and divisibility of the mixed
+value by $z$. Pairing each survivor with candidates $w$ gives
+$9871$ tests. Requiring $w\ne z$ and divisibility by $w$
+leaves $37$. None has all prime factors dividing $zw$.
+This contradicts Lemma~\ref{prefix} and proves
+Theorem~\ref{product}.
+
+\section{Powerful numbers}
+
+We now prove Theorem~\ref{main}. Let $n$ be odd and powerful
+with the odd part of $\sigma(n)$ supported on $\{q,r\}$.
+We can allow an unused prime if necessary. Suppose
+$\sigma(n)\ge2n$.
+Call a prime base $p$ at $p^e\parallel n$ ordinary if $e+1$
+has an odd prime factor, and exceptional otherwise. The ordinary
+bases satisfy the hypotheses of Theorem~\ref{product}.
+At an exceptional base $e+1$ is a power of two at least four.
+Writing $\operatorname{odd}(x)$ for the odd part of $x$, put
+\[
+       B_p=\operatorname{odd}(p+1)\,\frac{p^2+1}{2}.
+\]
+This is the odd part of $G_4(p)$ and divides $\sigma(p^e)$.
+
+\subsection{The exceptional bases above the cutoff}
+
+For each exceptional base choose a prime $z\in\{q,r\}$ whose
+power in $(p^2+1)/2$ is at least $\sqrt{(p^2+1)/2}>7p/10$.
+In any interval $[x,17x/10)$, the bases with the same $z$
+solve $p^2\equiv-1$ modulo the smallest such power there.
+This modulus exceeds the length of the interval and the two
+possible roots modulo $z$ lift uniquely since $z$ is odd.
+Thus at most four exceptional bases occur in this interval.
+Summing reciprocals gives
+\[
+        \sum_{\substack{p\ge B\\ p\ {\rm exceptional}}}\frac1p
+        \le\frac4B\sum_{j\ge0}(10/17)^j
+        =\frac{68}{7B}<\frac1{1000},\qquad B=10000.
+\]
+If no smaller exceptional base occurred,
+Theorem~\ref{product} would give
+$\sigma(n)/n<(999/500)/(1-1/1000)=2$.
+Hence a smaller one occurs. Moreover all prime divisors of
+$n$ at least $B$ have total reciprocal sum less than
+\begin{equation}\label{largeloss}
+            \frac{130}B+\frac8{1000}+\frac1{1000}
+                       =\frac{22}{1000},
+\end{equation}
+using the estimates for ordinary bases in Lemmas~\ref{long}
+and~\ref{prefix}.
+
+\subsection{The exceptional bases below the cutoff}
+
+Factor $B_p$ for each of the $1228$ odd primes $p<B$.
+The two factors in its definition are below $5\cdot10^7$,
+so trial division by primes up to $10000$ suffices.
+There are exactly $34$ bases for which $B_p$ has two prime
+factors counted without multiplicity. The only bases with
+one prime factor are $3,7$, with values $5,25$ respectively.
+
+If a base from the list of $34$ occurs, its two primes are
+$q,r$ and $R<18$. An ordinary $t<B$ must then have a
+witnessing length $m<500$. Otherwise Lemma~\ref{singlevalue}
+gives
+\[
+         500c<cm\log t\le10+36+2.4,
+\]
+which is false. For each of the $34$ choices of support, list
+all $t<B$ for which $B_t$ or some $G_m(t)$ of odd prime length
+$m<500$ is supported on those two primes. There are $3924688$
+ordinary comparisons. The product of $t/(t-1)$ over each list
+is at most $15/8$. By \eqref{largeloss} this is insufficient,
+since $(15/8)/(1-22/1000)<2$.
+
+The smaller exceptional bases therefore belong to $\{3,7\}$.
+One allowed prime must be $5$. Write $z$ for the other.
+No ordinary value can be a power of $5$ by
+Lemma~\ref{singlevalue}. By the distinctness calculation in
+Lemma~\ref{prefix}, at most one ordinary base below $B$ can
+give a pure power of $z$.
+
+Suppose a smaller ordinary base $p$ gives a mixed value. Since
+no odd prime divides $5-1$, the prime-length order argument at
+$5$ forces
+\[
+                   p\equiv1\pmod5,\qquad K=G_5(p)=5z^b
+                   \quad(b\ge1).
+\]
+Any different ordinary base $t<B$ must give a value $G_m(t)$
+with $m\le45$. Indeed a mixed value has $m=5$, and a pure
+one is $z\le K<10^{20}$ or $121$, whereas $3^{46}>10^{20}$.
+Every prime divisor of $G_m(t)$ must divide $K$, and every
+prime divisor of $K$ must divide $5G_m(t)$, since $z$ occurs
+at $t$. The $306$ possible bases $p$ give $4881006$ triples
+$(p,t,m)$ to test. The first condition leaves $172$, and none
+passes both. Thus in every
+case there is at most one ordinary base below $B$.
+
+As $(15/8)/(1-22/1000)<2$, at least three bases below $B$ are
+required. These must be the exceptional bases $3,7$ and a single
+ordinary base. If the latter were at least $11$ then
+\[
+             \frac{\sigma(n)}n
+              <\frac{(3/2)(7/6)(11/10)}{1-22/1000}<2 .
+\]
+Thus the ordinary base is $5$ and $25\mid n$. The geometric
+value there is pure and hence $z=G_m(5)$ for an odd prime $m$.
+At either exceptional base $p=3,7$, an exponent at least seven
+would require $8\mid e+1$ and therefore $(p^4+1)/2\mid\sigma(n)$.
+The two possible factors $41,1201$ are coprime to $5$.
+Neither is divisible by $G_3(5)=31$ or $G_5(5)=781$, and
+$G_7(5)>1201$. This proves that both exceptional exponents
+are exactly three.
+
+Conversely $3^3\cdot5^2\cdot7^3$ is abundant, hence so is
+every multiple by monotonicity of the divisor index under
+divisibility. To see the representation assertion,
+$b=3^2\cdot5^2\cdot7^2$ has
+\[
+ \sigma(b)-2b=921
+   =3+9+25+45+49+63+75+105+147+175+225.
+\]
+The summands are distinct proper divisors. Complementing them
+among the proper divisors of $b$ gives a sum equal to $b$.
+Scaling the summands by $n/b$ proves the assertion for $n$.
+
+
+
+\section*{Verification}
+
+Run \texttt{sh verify.sh} with Python~3.9 or later. The program
+uses the standard library and integer or rational arithmetic.
+The prefix enumeration, short comparisons, lattice certificates,
+large-prime tests, finite comparisons and exceptional-base tests enter the proof.
+No upper bound on the integer $n$ or on its exponents is used.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+The proof uses the weighted height lemma of the cited one-prime paper, Matveev's theorem and exact integer calculations in \texttt{check.py}. The existence of odd weird numbers in general remains open.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 23:18:26 UTC (15:18:26 PST).\\
+Original manuscript completed 17 December 2026, 23:18:21 UTC (15:18:21 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/powerful}{\texttt{problems/erdos470-i/powerful}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep}
+T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{uniform}
+A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/uniform_smooth_sigma.md}
+{A uniform count of prime bases with smooth geometric sums},
+research notes.
+\bibitem{packing}
+A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/smooth_length_escape.md}
+{A restriction on unbounded smooth divisor-sum lengths},
+research notes.
+\bibitem{mixed}
+A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/mixed_rank_two.md}
+{Two-prime divisor sums at excess three}, research notes.
+\bibitem{yam}
+T.~Yamada, \href{https://doi.org/10.5486/PMD.2018.7992}
+{On the simultaneous equations
+$\sigma(2^a)=p^{f_1}q^{g_1}$, $\sigma(3^b)=p^{f_2}q^{g_2}$,
+$\sigma(5^c)=p^{f_3}q^{g_3}$},
+Publ. Math. Debrecen \textbf{93} (2018), 57--71.
+\bibitem{single}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/tree/410d6658d634404b10f46a72c08ffb8a6b7e966f/problems/erdos470-i/single}
+{One odd prime in the divisor sum}, preprint (2026).
+\bibitem{beal}
+OpenAI, \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}
+{Beal's conjecture, mathematical source},
+revision \texttt{d8a83e95f278}.
+\bibitem{mit}
+A. Sutherland, \href{https://math.mit.edu/~drew/beal/}
+{Independent verification of Beal's conjecture and Fermat's Last
+Theorem}, family 385, source revision \texttt{d8a83e95f278}.
+\bibitem{bm}
+Y. Bugeaud and P. Mih\u{a}ilescu,
+\href{https://doi.org/10.7146/math.scand.a-15038}
+{On the Nagell--Ljunggren equation $(x^n-1)/(x-1)=y^q$},
+Math. Scand. \textbf{101} (2007), 177--183.
+\bibitem{bms}
+Y. Bugeaud, M. Mignotte and S. Siksek,
+\href{https://doi.org/10.4007/annals.2006.163.969}
+{Classical and modular approaches to exponential Diophantine
+equations I. Fibonacci and Lucas perfect powers},
+Ann. of Math. \textbf{163} (2006), 969--1018.
+\end{thebibliography}
+\end{document}
