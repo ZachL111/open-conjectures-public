@@ -1,0 +1,403 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Unambiguous nondeterministic excursions},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Nondeterministic excursions}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Unambiguous nondeterministic excursions\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 10:11 UTC (02:11 PST)\par}
+\end{center}
+
+\begin{abstract}
+A letter specifies a finite set of possible integer increments. We count a word
+once if some choice stays nonnegative and returns to zero. For every finite
+alphabet we construct an unambiguous one-counter automaton for these words.
+The key is a quadratic bound on the distance to a better choice whenever the
+current choice is not canonical. This proves algebraicity even for the joint
+series of both extreme reachable heights. A separate argument gives finitely
+many types of reachable sets and a deterministic meander automaton. These
+results address Conjectures 6.4, 6.6 and 6.7 and the language questions in
+Sections 1.2 and 7 of de Panafieu and Wallner.
+\end{abstract}
+
+\section{One word, many realizations}
+As in \cite[Section 7]{PW}, fix a finite family $\Sc$ of nonempty finite subsets of $\Z$.
+A realization $X=(u_1,\ldots,u_n)$ of $w=s_1\cdots s_n$ chooses $u_i\in s_i$.
+Write $X_i=\sum_{j\le i}u_j$, with $X_0=0$. A witness has all $X_i\ge0$.
+The set $R(w)$ of final heights of witnesses determines whether $w$ is an
+N-meander ($R(w)\ne\varnothing$) or an N-excursion ($0\in R(w)$)
+\cite[Definitions 1.1--1.3]{PW}. For example, $\{0,1\}\{0,-1\}$ admits
+two returns to zero and contributes just once to the excursion series.
+
+For a meander let $m=\min R(w)$ and $h=\max R(w)$.
+Give each letter an indeterminate $p_s$ and put $\wt(w)=\prod_i p_{s_i}$.
+\begin{theorem}\label{main}
+For every such $\Sc$, the languages of N-excursions, N-meanders and N-bridges are unambiguous context-free languages.
+The two series
+\[
+ D^+(x,y;t)=\sum_{R(w)\ne\varnothing}\wt(w)x^{m}y^{h}t^{|w|},
+ \qquad
+ E(t)=\sum_{0\in R(w)}\wt(w)t^{|w|}
+\]
+are algebraic over $\mathbb Q(\mathbf p,x,y,t)$ and $\mathbb Q(\mathbf p,t)$,
+respectively. The same holds with all letter weights set to one.
+\end{theorem}
+
+An N-bridge requires a return to zero but allows negative intermediate heights. This answers \cite[Section 1.2, Conjecture 6.7 and Section 7]{PW}. The authors prove
+the Dyck and Motzkin cases and give a conditional result assuming a suitable
+meander automaton exists and every letter contains a nonpositive step \cite[Theorems 3.7, 4.6, 6.8]{PW}. Their
+Theorem 6.1 tracks the maximum via the realization choosing all maxima.
+The minimum is harder because a small partial sum may preclude the next step.
+Our proof of Theorem~\ref{main} is independent of the type construction below.
+
+\section{A better witness within bounded distance}
+Prefer a witness with smaller final height. Among ties prefer the
+lexicographically larger increment sequence. Each meander has a unique
+preferred witness. Set
+\[
+ M=\max\bigl(\{1\}\cup\{\max s-\min s:s\in\Sc\}\bigr),\qquad
+ W=3M^2+M .
+\]
+Here $M$ measures differences within a letter. A singleton of very large
+magnitude causes no difficulty.
+
+\begin{lemma}\label{balance}
+Two lists, each of at least $2M$ integers from $[1,M]$, have nonempty
+sublists of equal sum at most $M^2$.
+\end{lemma}
+\begin{proof}
+Start at zero. When the current value is nonpositive, add the next
+unused entry of the first list. Otherwise subtract the next unused
+entry of the second. The first $2M$ moves stay in $[1-M,M]$.
+Among the $2M+1$ values including the initial zero, two agree. The
+intervening moves use both signs and balance. One sign occurs at most
+$M$ times in that interval, giving the bound on the common sum.
+\end{proof}
+
+\begin{lemma}[Bounded comparison]\label{better}
+If a witness $X$ is not preferred, there is a better witness $Y$ with
+$|Y_i-X_i|\le W$ for all $i$.
+\end{lemma}
+\begin{proof}
+Choose a better $Y$ differing from $X$ in as few positions as possible.
+Let $D_i=Y_i-X_i$ and $a_i=D_i-D_{i-1}$, so $|a_i|\le M$.
+We have $-M\le D_n\le0$. Indeed, if $D_n<-M$, resetting any one position
+with $a_i<0$ to the choice of $X$ raises all subsequent heights by at most
+$M$, still giving a smaller final height with fewer changes.
+
+Suppose $\epsilon D_j>W$ for $\epsilon\in\{1,-1\}$. Write $Z_i=\epsilon D_i$.
+Let $\ell$ be the last index before $j$ with $Z_\ell\le M^2$ and $r$ the first
+after $j$ with $Z_r\le M^2$. Both exist by the endpoint bounds. We have
+$Z_{\ell+1},Z_{r-1}\le M^2+M$. The positive increments with indices $\ell+2,\ldots,j$ therefore total
+more than $2M^2$. The negative increments with indices $j+1,\ldots,r-1$
+have total magnitude more than $2M^2$.
+Each list has at least $2M$ entries since each magnitude is at most $M$.
+
+By Lemma~\ref{balance}, select equal totals $q\le M^2$ on the two sides.
+Reset exactly those positions of $Y$ to the choices of $X$. Because the
+positive increments of $Z$ selected all precede the negative ones, the
+new $Z$ decreases by between $0$ and $q$ inside the interval and is
+unchanged outside. Where affected it stays positive. For $\epsilon=1$
+the modified walk therefore stays above $X$ there. For $\epsilon=-1$
+its heights only increase. The final height is unchanged. The first
+difference between $X$ and $Y$ occurs by $\ell+1$ and was left intact, so
+a lexicographic win also survives. This contradicts minimality.
+\end{proof}
+
+\begin{remark}
+The quadratic order is necessary. For $M\ge2$ take $M-1$ copies of
+$\{0,M\}$ followed by $M$ copies of $\{1-M,0\}$. The all-zero witness
+has only one better rival. Coprimality forces every step of that rival
+to be nonzero, giving a peak of $M(M-1)$.
+\end{remark}
+
+\section{Selecting and counting}
+Guess the choices of $X$ from left to right, keeping $X_i$ in a nonnegative
+counter. Reject a move below zero. In finite control keep a set of pairs
+$(d,\lambda)$ with $-W\le d\le W$ and $\lambda\in\{<,=,>\}$.
+Initially the set is $\{(0,{=})\}$. A pair records a feasible rival prefix
+at height $X_i+d$ and its lexicographic comparison to $X$, subject to the
+distance bound at every prefix.
+
+On letter $s$, after guessing $u\in s$, take the union over old pairs and
+$v\in s$. Form $d'=d+v-u$ and retain the pair only when
+\[
+ |d'|\le W,\qquad X_i+u+d'\ge0 .
+\]
+Keep a strict comparison once made, and otherwise compare $v$ with $u$.
+The invariant follows by extending and truncating rival prefixes.
+All tests use fixed thresholds on a single counter. This union is one
+deterministic update per guess, even if many rivals yield the same pair.
+
+Accept the guess exactly when there is no $d<0$ in the final set and
+$(0,{>})$ is absent. Every recorded improvement is real, and
+Lemma~\ref{better} supplies a recorded improvement for every nonpreferred
+guess. This gives one accepting run per meander. For excursions require $X_n=0$ too.
+
+For bridges, guess a signed walk ending at zero. Omit both nonnegativity
+tests and reject if a lexicographically larger return exists within the
+band. If there is any larger return, choose one with the fewest changes.
+Now $D_n=0$ from the outset and the interval argument of
+Lemma~\ref{better} applies unchanged. Use the absolute height as counter
+and store its sign in finite control with a unique sign for zero. Sign
+changes involve only bounded heights.
+
+For a related comparison with bounded lag in finite transducers,
+see Sakarovitch and de Souza \cite[Section 3.3, Property 3.9]{SS}.
+For meanders the intermediate nonnegativity tests are essential and the
+number of possible final heights can be unbounded. Lemma~\ref{better} supplies the bound
+that makes the finite comparison sufficient.
+
+\subsection*{Algebraicity with endpoint weights}
+For completeness we give the generating function argument explicitly.
+On a guess $u$ for $s$, assign weight $t p_s x^u y^{\max s}$.
+For a meander the successive maxima themselves give a witness by
+prefixwise domination \cite[Theorem 6.1]{PW}. The accepted weight thus
+has the two exponents in Theorem~\ref{main}. Work over the field
+$F=\mathbb Q(\mathbf p,x,y)$ so individual Laurent monomials are allowed.
+For excursions use the zero test and weights $t p_s$ over $\mathbb Q(\mathbf p)$
+directly. Either calculation also works with $p_s=1$.
+
+Write the counter as $bq+r$, $0\le r<b$, with $b$ larger than all absolute
+increments and all counter test thresholds. Store $r$ in finite control.
+At positive levels $q$ the rules are homogeneous and change the level by
+at most one. Let $U,A,D$ be the transition matrices for up, flat and down
+moves there, with rows indexed by the old control and columns by the new.
+Let $U_0,A_0$ be the bottom matrices. All entries are multiples of $t$.
+Let $f,f_0$ be the columns of acceptance indicators at positive levels
+and at the bottom, respectively.
+
+Let $P$ count paths from a positive level to itself staying at or above it,
+and $V$ count paths from that level ending anywhere at or above it without
+going below it, with the final acceptance test. Write $V_0$ for the latter
+column at the bottom. Splitting at the first step and, after an up step,
+at the first return when it exists gives
+\begin{align*}
+ P &= I + AP + UPDP,\\
+ V &= f + AV + UPDV + UV,\\
+ V_0 &= f_0 + A_0V_0 + U_0PDV_0 + U_0V .
+\end{align*}
+The last term in each column equation counts an up step with no return.
+The desired series is the initial entry of $V_0$.
+
+These recursions also specify a grammar for each acceptance rule, including
+bridges. Expand products by indices, using one nonterminal per unknown entry.
+Replace each transition $e$ on letter $s$ by its own nonterminal
+$T_e$ with sole rule $T_e\to s$, and each constant $1$ by the empty word. Take the initial
+entry as start symbol. Every parse specifies a run. Conversely, the first
+step and the first return uniquely decompose a run, so induction on length
+gives one parse per accepting run. The start language is unambiguous.
+
+These polynomial equations, with right sides moved to the left, have
+Jacobian equal to the identity at $t=0$ in the unknown entries. To see
+algebraicity, any derivation of the field generated by the entries over
+$F(t)$ fixing $F(t)$ must annihilate the entries by invertibility of that
+Jacobian. If there were positive transcendence degree, differentiating
+with respect to a transcendence basis element would give a nonzero such
+derivation. It extends through each finite algebraic adjunction by
+differentiating its minimal polynomial, whose derivative is nonzero at the
+root in characteristic zero. This proves Theorem~\ref{main}.
+
+\section{Finitely many shapes for the reachable set}
+We turn to the structural questions of \cite[Conjectures 6.4 and 6.6]{PW}.
+\begin{theorem}
+For a finite family $\Sc$, all nonempty $R(w)$ lie in finitely many
+types. A deterministic meander automaton in the sense of
+\cite[Definition 6.5]{PW} accepts exactly the words with $R(w)\ne\varnothing$.
+Each state has an associated type containing $R(w)$ for every accepted
+word $w$ ending in that state.
+\end{theorem}
+Here a transition reads one letter and tests each of the two old extrema
+against an integer constant. The state reached must identify a type
+containing the current set. The finite family convention matters. Allowing
+all letters $\{0,n\}$ for $n\ge1$ would already give infinitely many
+one-letter excursions. These two-point sets would also require infinitely
+many types. In a fixed type of positive period with nonempty base, the
+cardinality tends to infinity with the number of periods, since the two
+prunings remove at most a fixed number of points. Thus a type can cover
+only finitely many two-point spans. A period-zero type fixes the span.
+
+For a meander write
+\[
+ D=h-R(w)=\{h-a:a\in R(w)\},\qquad d=\max D=h-m .
+\]
+Here $D$ denotes a set of deficits. With $c=\max s$, appending $s$ gives
+\begin{equation}\label{extend}
+ h'=h+c,\qquad D'=(D+\{c-v:v\in s\})\cap[0,h'] .
+\end{equation}
+Reject if $h'<0$. A deficit is a sum of nonnegative increments, each at
+most $B=\max(\{M\}\cup\{|v|:v\in s,\ s\in\Sc\})$, with every partial
+sum bounded above by the corresponding prefix maximum. Each increment
+may be replaced by zero, preserving every prefix constraint. Set
+\[
+ L=\operatorname{lcm}(1,\ldots,B),\quad C=BL,\quad K=B(C+L).
+\]
+For each residue $r$ modulo $L$ represented in $D$, let $M_r$ be its
+largest representative and $o_r=d-M_r$.
+
+\begin{lemma}\label{residue}
+If $a\in D$ and $a\ge C$, then $a-L\in D$. For every represented residue,
+$0\le o_r\le K$.
+\end{lemma}
+\begin{proof}
+If each positive value $j\le B$ occurred fewer than $L/j$ times in a
+realization of $a$, the total would be less than $BL$. Otherwise zero out
+$L/j$ occurrences of one such $j$. This proves the first assertion.
+
+By repetition choose a feasible sum $e<C$ of residue $r$. Take increment
+sequences for $d$ and $e$. In the former discard the prefix up to the
+first cumulative sum at least $e$ (empty for $e=0$), losing at most $e+B$.
+In the suffix discard every increment at a position used positively by
+the sequence for $e$, losing at most $Be$. From the remaining positive
+increments retain a subcollection of sum divisible by $L$, discarding
+at most $L-1$ entries. Indeed, while at least $L$ remain, set aside a
+nonempty zero-sum block modulo $L$ among the first $L$ by repeated prefix
+residues. Keep all blocks set aside and discard the final remainder.
+
+Superpose the retained increments in their original positions on the
+sequence for $e$. The positive supports are disjoint. Up to the cut this
+sequence follows the one for $e$. Thereafter each partial sum is at most
+the original partial sum for $d$, since the sum discarded at the start
+is at least $e$. The resulting feasible sum has residue $r$ and is at least
+\[
+ e+d-(e+B)-Be-B(L-1)\ \ge\ d-K .
+\]
+\end{proof}
+
+Set $T=C+K+2B+L$ and $H=T+L+B$. If $d<T$ store $D$ exactly.
+Otherwise store just
+\[
+ d\bmod L,\qquad D\cap[0,C-1],\qquad (r,o_r)_{r\text{ represented}} .
+\]
+These are finite data. With $m,h$ known they recover $R(w)$, since for
+$a\in[C,d]$ of residue $r$ we have $a\in D$ precisely when $r$ is
+represented and $a\le d-o_r$, by Lemma~\ref{residue}.
+
+\subsection*{Translation to the types of the conjecture}
+A type in \cite[p.~35]{PW} starts with $\{0,L,\ldots,jL\}+b$ for
+$j\ge k$, deletes specified offsets from the bottom and then from the top,
+and allows translation. The period-zero case is a fixed set up to translation,
+which handles $d<T$ using $d-D$. For $d\ge T$ take
+\[
+ b=\{(d-r)\bmod L:r\text{ represented}\},\qquad j=\lfloor d/L\rfloor,
+ \qquad k=\lfloor T/L\rfloor .
+\]
+Work relative to $m$. Since $0,d\in D$, the base has minimum zero and
+maximum $J=jL+\max b$ with $0\le J-d<L$. In the class corresponding
+to $r$, delete every base point below $o_r$. This is a fixed bottom mask
+given by the data, and leaves the top unchanged since $J\ge d>K$.
+For the top mask put $\delta=J-d$, itself known from the data. Delete
+offsets $0,\ldots,\delta-1$ and offsets $\delta+a$ for
+$0\le a<C$ missing from $D$. The result is exactly $R(w)-m$ by the
+recovery criterion. This gives one type per record and proves the finite
+family assertion.
+
+\subsection*{Transitions using only the allowed tests}
+For $h\le H$, test the exact values of $m,h$ in this finite range,
+recover the set and apply \eqref{extend}. For $h>H$ and $d<T$, there is
+no clipping since $L\ge B$ and $d+B<T+L<h'$. Compute $D'$ directly and encode it.
+
+Suppose now $h>H$ and $d\ge T$. Each old class $r$ and choice $v\in s$
+predict a least new height
+\[
+ y=m+o_r+v,\qquad r'=(r+c-v)\bmod L .
+\]
+If $y<0$, replace it by its least nonnegative residue modulo $L$.
+Indeed, adding $L$ repeatedly to the old height means subtracting $L$
+from $M_r$. This is legal until reaching nonnegativity, since the total
+subtracted is at most $B+L$ and $M_r\ge T-K$. No smaller nonnegative
+candidate in that class is possible. For each $r'$ keep the smallest
+candidate, then take the overall minimum $m'$. Subtracting $m'$ gives
+the new offsets. Update the small deficits by \eqref{extend} using just
+the old small deficits, and update $d\bmod L$ by adding $c-(m'-m)$.
+
+The large record remains applicable. If $d\le h'$, the old deficit $d$
+survives using $v=c$. Otherwise subtract $L$ repeatedly from $d$ until
+it fits, obtaining a feasible deficit greater than $h'-L>T$.
+Finally the candidate comparisons require only $m=0,\ldots,B$ or $m>B$,
+since in the last case no adjustment is needed and all candidates have
+common summand $m$. Together with the disjoint tests on $h$, these are
+exactly the guards permitted by \cite[Definition 6.5]{PW}. Starting at
+$D=\{0\}$, absent transitions reject invalid extensions. This proves the
+automaton assertion and completes the argument.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex, including parallel research agents, developed the arguments,
+wrote the verification programs, reviewed the proofs internally and prepared
+the manuscript. Independent human peer review and full priority checks
+remain outstanding.
+
+The results are candidate solutions. Both proofs are mathematical and
+do not depend on computation. The first program compares the selected
+realizations with exhaustive enumeration on 23{,}514 word cases
+(337{,}883 choices), tests the lower-bound family for $2\le M\le40$,
+and checks joint coefficients at selected letter weights.
+The second checks 37{,}682 transitions against explicit reachable sets.
+The repository includes the programs, ranges, expected outputs and
+a discussion of related work. No result here has been formalized in a
+proof assistant.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 10:11 UTC (02:11 PST).
+Original manuscript completed 17 December 2026, 09:53 UTC (01:53 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/nondeterministic-excursions}{\texttt{problems/nondeterministic-excursions}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{PW}
+\'Elie de Panafieu and Michael Wallner.
+\href{https://arxiv.org/abs/2311.03234v2}{Combinatorics of nondeterministic walks}.
+arXiv:2311.03234v2, 12 May 2026. See especially
+\href{https://arxiv.org/pdf/2311.03234v2\#page=45}{pp.~45--48}.
+\bibitem{SS}
+Jacques Sakarovitch and Rodrigo de Souza.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2008.1324}{On the decomposition
+of $k$-valued rational relations}. STACS 2008, LIPIcs 1, pp.~621--632.
+\end{thebibliography}
+\end{document}

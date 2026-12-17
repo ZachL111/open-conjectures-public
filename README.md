@@ -9,15 +9,15 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T10:09:17Z` (`17 December 2026, 10:09 UTC` / `02:09 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 64 public preprints (626 pages total), 11 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T10:11:18Z` (`17 December 2026, 10:11 UTC` / `02:11 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 65 public preprints (632 pages total), 11 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
-- **q-Series, Unimodality, and Enumerative Combinatorics:** 19 papers
+- **q-Series, Unimodality, and Enumerative Combinatorics:** 20 papers
 - **Extremal Graph Theory and Topological Indices:** 10 papers
 - **Extremal Graph Theory and Graph Complexity:** 4 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 16 papers
@@ -41,7 +41,7 @@ Eleven papers in this collection include kernel-checked Lean 4.33.1 formalizatio
 | [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | [`problems/gjz-gcd-equalities/lean`](problems/gjz-gcd-equalities/lean/) | Lean 4.33.1 (Mathlib): negation of the second equality, by n = 74 |
 | [Parity conjectures of Guo and Zeng on the Catalan triangle](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | [`problems/catalan-triangle-parity/lean`](problems/catalan-triangle-parity/lean/) | Lean 4.33.1 (Mathlib): failure of 7.3 and corrected form for s = 1; 7.2 and 7.4 for odd n given the Guo and Wang divisibility |
 
-## Published Papers (64 Preprints)
+## Published Papers (65 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -111,6 +111,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 62 | [Chung's gcd conjecture for binomial coefficients (v2)](problems/chung-gcd-band/chung-gcd-band.pdf) | For Chung's Conjecture 5.2, the smallest odd counterexample is 4782975 with gcd 3np. Two searches establish minimality. An explicit infinite family contains the earlier TrureTuring example | [Lean 4](problems/chung-gcd-band/lean/) + [Files](problems/chung-gcd-band/) | 7 | `2026-12-17 10:09:13Z` | `2026-12-17 10:06:20Z` |
 | 63 | [The gcd conjecture of Guo, Jouhet and Zeng (v3)](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | For Guo, Jouhet and Zeng 5.4 the second equality fails at n = 74 and the third holds. Only primes larger than 200 congruent to 1 modulo 3 remain open for the first equality | [Lean 4](problems/gjz-gcd-equalities/lean/) + [Files](problems/gjz-gcd-equalities/) | 16 | `2026-12-17 10:09:16Z` | `2026-12-17 10:05:15Z` |
 | 64 | [Parity conjectures of Guo and Zeng on the Catalan triangle (v3)](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | Guo and Zeng 7.2 and 7.4 on the Catalan triangle are proved. Conjecture 7.3 fails at n = 3. Its proposed correction is proved for s = 1 and remains open for s >= 2 | [Lean 4](problems/catalan-triangle-parity/lean/) + [Files](problems/catalan-triangle-parity/) | 8 | `2026-12-17 10:09:17Z` | `2026-12-17 10:06:20Z` |
+| 65 | [Unambiguous nondeterministic excursions](problems/nondeterministic-excursions/nondeterministic-excursions.pdf) | Algebraicity of the excursion series, unambiguous grammars and finitely many reachable-set types for all finite step families (de Panafieu and Wallner, Conjectures 6.4, 6.6 and 6.7) | [Code & checks](problems/nondeterministic-excursions/) | 6 | `2026-12-17 10:11:18Z` | `2026-12-17 09:53:57Z` |
 
 ## Supporting Shared Verification Directories
 
