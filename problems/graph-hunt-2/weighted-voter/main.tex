@@ -1,0 +1,451 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp error bounds for the weighted voter model on complete graphs},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Error bounds for the weighted voter model}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp error bounds for the weighted\\[3pt] voter model on complete graphs\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 06:25 UTC (22:25 PST)\par}
+\end{center}
+
+\begin{abstract}
+Ganesh, Hauert and Valla conjectured an upper bound on the probability
+that a weighted voter process reaches consensus on a suboptimal option.
+On every complete graph with at least three options initially present,
+the inequality goes strictly in the opposite direction. We determine
+the entire range of possible error probabilities when the initial
+counts and the two best rates are fixed. Its lower endpoint is the
+two-option error averaged over a P\'olya urn. Exchangeability of the
+descendant counts in this urn supplies a submartingale for the
+original process. On other regular graphs the comparison depends on the
+placement of the options. On the five-cycle with two vertices of each of the
+two best options, one vertex of a third option and rates $1,4,1024$, one
+arrangement satisfies the conjectured inequality strictly and the other three
+violate it.
+\end{abstract}
+
+\section{Question and first counterexample}
+
+Consider the noise-free weighted voter model of Ganesh, Hauert and
+Valla \cite{GHV}. On a connected $d$-regular graph with $d\ge2$ and $N$ vertices,
+each vertex currently holding option $c$ updates at rate $\lambda_c$,
+choosing a uniform neighbor and taking its option. Graphs have no loops, as in the
+transition rates of \cite{GHV}. Allowing the vertices of a complete graph to
+copy themselves would multiply every transition rate between distinct states
+by the same constant and would not change the error probabilities. Assume
+\[
+  1=\lambda_1<\lambda_2=r<\lambda_3<\cdots<\lambda_h
+\]
+and that all $h\ge2$ options occur initially. The process reaches
+consensus almost surely. From any nonconstant state it has positive
+probability to spread one existing option along a spanning tree in
+the next $N-1$ updates. The state space is finite, so the minimum of
+these positive probabilities is positive.
+
+Error means consensus on any option except option one. Write $i,j$
+for the numbers holding options one and two respectively,
+$m=i+j$, $k=N-m$, and put
+\[
+  H(x)=\frac{r^{N-x}-1}{r^N-1}
+      =\frac{a^x-a^N}{1-a^N},\qquad a=r^{-1}.
+\]
+For two options, the error probability is $H(i)$
+\cite[Theorem~1]{GHV}. Indeed along each edge with different options
+the two changes in $i$ have relative rates $1$ down and $r$ up,
+so $a^i$ is a martingale. Evaluating at consensus gives the formula.
+With more options, Corollary~1 of \cite{GHV} gives the upper bound
+$H(i)$. Conjecture~1 of the same paper proposes the stronger bound
+\begin{equation}\label{eq:target}
+           \mathbb P(\mathrm{error})\le H(Ni/m).
+\end{equation}
+We show that \eqref{eq:target} is false on every complete graph with at least
+three options, where the strict opposite inequality holds. This concerns the
+inequality only. The same expression is used in \cite{GHV} as an
+approximation, and Theorem~\ref{th:range} says how far it can be from the
+error.
+
+On the triangle take one vertex of each of the three rates $1,4,5$.
+The first update eliminates one option. The table gives the conditional
+error after this update. It is one if option one has vanished. Otherwise it is
+given by the two-option formula with $r$ replaced by the rate of the other
+surviving option.
+\[
+\begin{array}{c|ccc}
+ \text{rate of updating vertex}\ \backslash\
+ \text{rate copied}&1&4&5\\ \hline
+ 1&-&1&1\\
+ 4&1/31&-&6/31\\
+ 5&1/21&5/21&-
+\end{array}
+\]
+Each entry in the row of rate $\mu$ has probability $\mu/20$.
+Consequently the error is $47/217$, whereas \eqref{eq:target}
+gives $1/9$. The following result explains why this failure persists.
+
+\section{The exact range on complete graphs}
+
+For $i,j\ge1$ define
+\begin{equation}\label{eq:lower}
+ L(i,j)=
+ \sum_{u=i}^{N-j}
+ \frac{\binom{u-1}{i-1}\binom{N-u-1}{j-1}}
+      {\binom{N-1}{m-1}}\,H(u).
+\end{equation}
+
+\begin{theorem}\label{th:range}
+On the complete graph, fix all the initial counts, with $i,j\ge1$, and $r>1$.
+If $k\ge1$, then for all finite rates ordered as above
+\[
+ H(Ni/m)< L(i,j)<\mathbb P(\mathrm{error})<H(i).
+\]
+As the remaining rates vary subject to their ordering, the attainable
+error probabilities form precisely the open interval $(L(i,j),H(i))$.
+The lower endpoint is approached when $\lambda_3$ tends
+to infinity. With $H_k^{\rm harm}=\sum_{s=1}^k 1/s$, the error exceeds
+$L(i,j)$ by at most
+\[
+       \frac{r(N-1)}{\lambda_3}H_k^{\rm harm}.
+\]
+When $k=0$ the two-option formula applies and all four quantities
+in the chain of inequalities coincide.
+\end{theorem}
+
+\subsection*{The process with the two leading options held fixed}
+
+The heuristic for \eqref{eq:target} in \cite[Section~2.1]{GHV}
+temporarily freezes vertices of options one and two. Freeze also
+each new adopter of either of those options, until all vertices
+have joined one of the two groups. On the complete graph a new
+adopter chooses uniformly among the currently frozen vertices, of which
+there are $m+t$ after $t$ adoptions, conditional on joining them. Thus these adoptions follow the classical
+P\'olya urn rule. The mean final count of option one is $Ni/m$.
+We will need the full law.
+
+Give the $m$ original frozen vertices distinct colors, with the first
+$i$ representing option one. At each adoption the new vertex takes
+the color of the vertex it copies. Write $W_1,\ldots,W_m$ for the
+final sizes of the colors. The vector is uniform on positive ordered
+compositions of $N$ into $m$ parts. Indeed every color sequence
+with end sizes $w_b$ has probability
+\[
+     \frac{\prod_b(w_b-1)!}{m(m+1)\cdots(N-1)},
+\]
+and there are $k!/\prod_b(w_b-1)!$ such sequences.
+Consequently $Y_i=W_1+\cdots+W_i$ has the law used in
+\eqref{eq:lower}, and $\mathbb E Y_i=Ni/m$ by exchangeability.
+When $k>0$ this law is nonconstant. Since $H$ is strictly convex,
+\[
+             H(Ni/m)<\mathbb E H(Y_i)=L(i,j).
+\]
+Even the frozen approximation therefore gives a larger error than
+\eqref{eq:target}. To relate it to the actual dynamics we need a
+second comparison.
+
+\subsection*{An urn submartingale}
+
+Define $F(i,j)=\mathbb E a^{Y_i}$ for all $m=i+j>0$, using the urn
+with $m$ starting colors. In particular $F(0,j)=1$ and
+$F(i,0)=a^N$ for $i>0$. Put $F(0,0)=1$ since option one has then
+disappeared. For $m<N$ and $m>0$ the first urn draw gives
+\begin{equation}\label{eq:urn}
+ m F(i,j)=i F(i+1,j)+j F(i,j+1).
+\end{equation}
+One can see this directly by counting options only, since after the
+first adoption the remaining draws depend just on the two totals.
+
+\begin{lemma}\label{lem:drift}
+For $i,j>0$,
+\[
+ F(i-1,j+1)-F(i,j)\ \ge\
+ r\bigl(F(i,j)-F(i+1,j-1)\bigr).
+\]
+This is strict for $m<N$.
+\end{lemma}
+\begin{proof}
+Use the same $m$ exchangeable positive parts for all three counts.
+With $Y_0=0$, the left side equals
+$\mathbb E[a^{Y_{i-1}}(1-a^{W_i})]$. The right side is
+\[
+ \mathbb E\left[
+  a^{Y_{i-1}}a^{W_i-1}(1-a^{W_{i+1}})\right]
+ \le \mathbb E\left[a^{Y_{i-1}}(1-a^{W_{i+1}})\right].
+\]
+By exchanging $W_i$ and $W_{i+1}$ the last expectation equals the
+left side. Strictness follows since $W_i>1$ has positive probability
+if $m<N$.
+\end{proof}
+
+Let $\mathcal G$ be the generator of the full voter process.
+It acts on $F$ through the current counts $i,j$, regardless of the
+other counts. Write
+$D_-=F(i-1,j+1)-F(i,j)$ and
+$D_+=F(i+1,j-1)-F(i,j)$ for $i,j>0$.
+All adoptions of the first two options by holders of the other
+options contribute zero in total to $\mathcal G F$, by
+\eqref{eq:urn}. Exchanges of the first two options contribute
+$ij(D_-+rD_+)/(N-1)$. If a vertex leaves one of these groups for
+another option, use \eqref{eq:urn} at the smaller total $m-1$ to get
+\[
+ F(i-1,j)-F(i,j)=\frac{j}{m-1}D_-,
+ \qquad
+ F(i,j-1)-F(i,j)=\frac{i}{m-1}D_+ .
+\]
+These losses occur at rates $ik/(N-1)$ and $rjk/(N-1)$ respectively.
+Combining the contributions gives
+\[
+  \mathcal G F
+   =\frac{ij}{N-1}\left(1+\frac{k}{m-1}\right)(D_-+rD_+)
+   \ \ge\ 0 .
+\]
+This is strictly positive when $i,j,k$ are all positive by
+Lemma~\ref{lem:drift}. At $i=0$ the function stays one.
+At $j=0<i$ it is at its minimum, so the drift is nonnegative there
+as well. The resulting bounded submartingale has terminal value
+$a^N$ at success and one at error. Taking expectations at consensus,
+with strict increase already at the first update for positive
+$i,j,k$, yields
+\[
+  \mathbb P(\mathrm{error})>
+        \frac{F(i,j)-a^N}{1-a^N}=L(i,j).
+\]
+
+\subsection*{Both endpoints are sharp}
+
+Couple the original process to the frozen one until any frozen vertex
+attempts to update. With $s$ vertices outside the frozen set, adoption
+into it has total rate at least $\lambda_3 s(N-s)/(N-1)$, whereas
+frozen vertices attempt updates at total rate at most $r(N-s)$.
+These inequalities persist through exchanges within the outside set.
+Conditioning on the next event of either kind therefore bounds the
+probability of an attempted frozen update before the next adoption
+by $r(N-1)/(\lambda_3 s)$. Sum this bound
+over $s=k,k-1,\ldots,1$. Outside an event whose probability is at most this sum, the two processes
+coincide until only options one and two remain. From that time on let both
+follow the same two-option dynamics, so that they reach the same consensus.
+The error in the process that freezes and then
+releases is $L(i,j)$. This proves the quantitative estimate and the
+lower endpoint assertion.
+
+For the upper endpoint, the usual two-option martingale $a^i$ becomes
+a supermartingale. On an edge joining option one to an option of
+rate $\mu\ge r$, its drift divided by $a^i/(N-1)$ is
+\[
+             (a^{-1}-1)+\mu(a-1)=(r-1)(1-\mu/r)\le0 .
+\]
+There is a strict contribution initially from each edge between
+option one and an option of rate $\mu>r$. Thus the upper bound of
+\cite[Corollary~1]{GHV} is strict in the present setting.
+When all other rates approach $r$ the error tends to $H(i)$.
+Indeed the absorption probabilities are continuous at all positive
+finite rates, including equal rates. Let $P$ be the matrix of one attempted update, restricted to
+nonconstant states. Then $P^t\to0$ by the spanning-tree argument, so
+$\mathrm{Id}-P$ is invertible and the first-step equations depend
+continuously on the rates. At equality of the other rates these
+options merge into one group. Finally the admissible strictly ordered
+rate vectors form a connected set. Their continuous image in the
+real line includes every value strictly between the two limits.
+This proves Theorem~\ref{th:range}.
+
+\section{How the graph changes the comparison}
+
+The reversal of \eqref{eq:target} on complete graphs does not extend
+to all regular graphs. For a general connected regular graph one has
+\begin{equation}\label{eq:reg}
+  \frac{r^j-1}{r^N-1}\le \mathbb P(\text{consensus on option two})
+  \le \mathbb P(\mathrm{error})\le H(i).
+\end{equation}
+Indeed $r^j$ is a submartingale. Across an edge from option two to
+some other option of rate $\mu\ge1$, its drift divided by $r^j/d$ is
+$r(r^{-1}-1)+\mu(r-1)=(\mu-1)(r-1)\ge0$. The terminal value gives the
+first bound. The upper bound follows as before, replacing $N-1$ by $d$.
+
+For $i\ge2$ the lower bound on the error in \eqref{eq:reg} can be
+approached on a cycle. Arrange the $j$ vertices of option two
+consecutively, flank them on both sides by option one and place the
+remaining $i-2$ vertices of option one and all vertices of the other options
+in the remaining arc, in any order. In the frozen process all new
+adopters join option one, since no outside vertex can be adjacent to
+option two. At every stage before completion an edge leads from
+outside to the frozen set and the adoption rate is at least
+$\lambda_3/2$. The same coupling as above gives a failure probability
+at most $2kNr/\lambda_3$, tending to zero for fixed $N,r$. The
+remaining two-option error is exactly $H(N-j)$, the lower endpoint
+in \eqref{eq:reg}.
+
+For a finite example take the cycle in order $1,2,2,1,3$ with rates
+$1,4,1024$. Unless one of the four vertices of the first two options
+updates before the last vertex, the latter copies option one.
+That exceptional probability is $10/1034$. Hence the error is at most
+\[
+       \frac{15}{1023}+\frac{10}{1034}
+       <\frac{31}{1023}=H(5/2).
+\]
+Putting the same counts and rates on the complete graph makes the
+error strictly greater than $H(5/2)$ by Theorem~\ref{th:range}.
+The placement on the cycle matters as well. Up to rotation and reflection
+there are three other cyclic arrangements of these counts. If the vertex of
+option three updates first, which has probability $1024/1034$, then in the
+order $1,2,3,2,1$ it joins option two, and in the orders $1,2,1,2,3$ and
+$1,1,2,2,3$ it joins each of the first two options with probability $1/2$.
+The error is therefore at least
+\[
+ \frac{1024}{1034}\cdot\frac{63}{1023}>\frac{31}{1023}
+ \qquad\text{and}\qquad
+ \frac{1024}{1034}\cdot\frac12\left(\frac{15}{1023}+\frac{63}{1023}\right)
+ >\frac{31}{1023}
+\]
+respectively, so all three violate \eqref{eq:target}.
+
+\begin{proposition}\label{prop:identity}
+On a connected $d$-regular graph with $N$ vertices let $n_c$ be the initial
+number of vertices holding option $c$, and let $\pi_c$ be the probability of
+consensus on $c$. Then for arbitrary positive rates
+\[
+     \sum_{c=1}^h \lambda_c^{N}\,\pi_c=\prod_{c=1}^h\lambda_c^{n_c}.
+\]
+\end{proposition}
+\begin{proof}
+Let $M$ be the product of $\lambda_{c}$ over the options $c$ held by the vertices
+at the present time. Across an edge whose ends hold options $c\ne e$, the end
+with $c$ takes option $e$ at rate $\lambda_c/d$ and the other end takes
+option $c$ at rate $\lambda_e/d$. The contribution to the drift of $M$ is
+$(M/d)\bigl(\lambda_c(\lambda_e/\lambda_c-1)
++\lambda_e(\lambda_c/\lambda_e-1)\bigr)=0$. So $M$ is a bounded martingale, and at
+consensus on $c$ it equals $\lambda_c^N$.
+\end{proof}
+The martingale $M$ is the form for several options of the martingale used for
+two options in \cite[Appendix~A]{GHV}.
+
+For two options this identity and $\pi_1+\pi_2=1$ give the two-option formula. For
+more options it is one linear relation that holds on every regular graph and is
+independent of the placement, while the error itself is not, as the five-cycle shows.
+
+\section{Verification and prior work}
+The model in this form, the upper bound $H(i)$ for several options, the
+conjecture and the idea of freezing the two leading options are taken from
+Ganesh, Hauert and Valla \cite{GHV}. The two-option formula is older. As
+\cite{GHV} points out, the two-option process is the biased voter model studied
+by Mukhopadhyay, Mazumdar and Roy \cite{MMR} and, on complete graphs, the Moran
+model with selection, for which \cite{GHV} refers to Durrett \cite{Dur}. The
+heuristic in \cite{GHV} replaces the random final counts of the frozen process
+by their means.
+
+On the complete graph the model is a Moran process with several types and
+selection at death, the mechanism called Scheme~III by Braha and de Aguiar \cite{BA}, who study
+its stationary law under mutation. For selection at birth and three types,
+Ferreira and Neves \cite[Theorem~4]{FN} bound the fixation probability of the
+fittest type by two-type values, and Goldberg, Roth and Schwarz \cite{GRS} give
+a coupling of this kind on general graphs. Those comparisons correspond to the
+bound $H(i)$. In the diffusion limit, Yuzbashyan, Feigel and Morozov
+\cite[Eq.~(60)]{YFM} derive from a fluctuation theorem the linear constraint
+$\sum_j P^j e^{-2Nf_j}=e^{-2N\sum_j f_j x_j}$ on the fixation probabilities $P^j$
+of alleles with fitnesses $f_j$ and initial frequencies $x_j$. This is the
+diffusion counterpart of Proposition~\ref{prop:identity}, with $e^{-2f_c}$ in
+the role of $\lambda_c$. They also find numerically that replacing several
+competitors by one averaged type is not exact.
+We found no earlier source for the urn average as a bound, for the exact range
+in Theorem~\ref{th:range}, or for the failure of \eqref{eq:target}. The steps added here are the comparison through strict
+convexity, the use of the classical exchangeable description of the urn, the
+submartingale built on Lemma~\ref{lem:drift}, the coupling that shows the lower
+endpoint to be sharp, and the continuity argument for the upper endpoint.
+
+The proofs above do not use a computer. Two programs and a Lean file check
+the finite statements. The program \texttt{check.py} solves the absorption equations in
+exact rational arithmetic on the triangle, the five-cycle and complete graphs
+with up to eight vertices, for 350 vectors of counts and rates, and tests the
+chain of inequalities in Theorem~\ref{th:range} and the estimate in terms
+of $\lambda_3$. The program
+\texttt{second.py} was written separately from the description of the model.
+It follows labelled configurations on an arbitrary graph, enumerates the urn
+draw by draw, tests Proposition~\ref{prop:identity}, and gives the same exact fractions on the triangle, the
+five-cycle and the complete graph with five vertices, as well as the exact
+errors for the other three arrangements on the five-cycle. The file
+\texttt{lean/Triangle.lean} proves in Lean~4 that the first-step equations on
+the triangle with rates $1,4,5$ have a solution, that every solution takes the
+value $47/217$ at the labelled configuration $(1,2,3)$, and that this
+exceeds the proposed bound. Running \texttt{verify.sh} repeats the two
+programs and compares their output with the recorded transcripts.
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint and has not undergone independent human peer review. Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex and Anthropic Claude) assisted in developing derivations, writing verification programs, performing internal adversarial checks, and preparing the manuscript.
+
+Status of the main result: candidate solution, the triangle counterexample is checked by two exact programs and in Lean 4; the exact range on complete graphs relies on the written proof.
+
+The file \texttt{lean/Triangle.lean} (Lean~4.33.1, Mathlib) proves that the first-step equations on the triangle with rates $1,4,5$ have a solution and that every solution exceeds the conjectured bound at the configuration with three different options, with no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Two separate exact programs check the examples and the inequalities on the ranges stated above. The theorem on complete graphs, the statements on other graphs and the linear identity rely on the written proofs.
+
+\noindent\textbf{Publication record.}
+Published: 17 December 2026, 06:25 UTC (22:25 PST).
+Original manuscript completed: 17 December 2026, 06:24 UTC (22:24 PST).
+Repository: \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/graph-hunt-2/weighted-voter}{\texttt{problems/graph-hunt-2/weighted-voter}}.
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{GHV}
+A.~Ganesh, S.~Hauert and E.~Valla,
+Consensus in the weighted voter model with noise-free and noisy observations,
+\emph{Swarm Intelligence} \textbf{19} (2025), 173--214.
+\href{https://doi.org/10.1007/s11721-025-00248-z}{doi:10.1007/s11721-025-00248-z}.
+See Section~2.1, Theorem~1, Corollary~1 and Conjecture~1.
+\bibitem{MMR}
+A.~Mukhopadhyay, R.~R.~Mazumdar and R.~Roy,
+Voter and majority dynamics with biased and stubborn agents,
+\emph{Journal of Statistical Physics} \textbf{181} (2020), 1239--1265.
+\href{https://doi.org/10.1007/s10955-020-02625-w}{doi:10.1007/s10955-020-02625-w}.
+\bibitem{FN}
+E.~M.~Ferreira and A.~G.~M.~Neves,
+Fixation probabilities for the Moran process with three or more strategies: general and coupling results,
+\emph{Journal of Mathematical Biology} \textbf{81} (2020), 277--314.
+\href{https://arxiv.org/abs/1811.09552}{arXiv:1811.09552}.
+\bibitem{GRS}
+L.~A.~Goldberg, M.~Roth and T.~C.~Schwarz,
+Parameterised approximation of the fixation probability of the dominant mutation in the multi-type Moran process,
+\emph{Theoretical Computer Science} \textbf{1016} (2024), 114785.
+\href{https://arxiv.org/abs/2303.08118}{arXiv:2303.08118}.
+\bibitem{BA}
+D.~Braha and M.~A.~M.~de Aguiar,
+Selection mechanisms, stationary distributions, and reversibility in multiallelic Moran models,
+\href{https://arxiv.org/abs/2607.06732}{arXiv:2607.06732} (2026).
+\bibitem{YFM}
+E.~A.~Yuzbashyan, A.~Feigel and A.~V.~Morozov,
+Fluctuation theorems and exact multi-allele fixation probabilities,
+\href{https://arxiv.org/abs/2610.04090}{arXiv:2610.04090} (2026).
+\bibitem{Dur}
+R.~Durrett,
+\emph{Probability Models for DNA Sequence Evolution}, 2nd ed.,
+Springer, 2008.
+\end{thebibliography}
+\end{document}
