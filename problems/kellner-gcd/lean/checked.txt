@@ -1,0 +1,88 @@
+Checking Kellner
+'Kellner.small_seed' does not depend on any axioms
+'Kellner.lift_polynomial_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kellner.hit_digits_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kellner.gcd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seed
+'Seed37.seed' depends on axioms: [propext, Quot.sound]
+'Seed37.simple_root' depends on axioms: [propext, Quot.sound]
+Checking Split
+'split_coprime' depends on axioms: [propext, Quot.sound]
+Checking CRT
+'KellnerCRT.witness' depends on axioms: [propext, Quot.sound]
+Checking Num
+'numerator_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Periodic
+'KellnerPeriodic.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scale
+Checking ScaleSeed
+'scale_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Growth
+'KellnerGrowth.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerGrowth.numerator_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerGrowth.progression_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerGrowth.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerGrowth.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerGrowth.bernoulli_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerGrowth.bernoulli_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assemble
+'Kellner.assemble' depends on axioms: [propext, Quot.sound]
+Checking Lift
+'KellnerLift.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transport
+'KellnerTransport.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Family
+'KellnerFamily.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerFamily.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerFamily.no_eventual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerFamily.exponential_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KellnerWitness
+'_private.KellnerWitness.0.KellnerWitness.checked' depends on axioms: [propext]
+'_private.KellnerWitness.0.KellnerWitness.computed' depends on axioms: [propext]
+'KellnerWitness.exact_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerWitness.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def KellnerScale.S : ℕ → ℕ → ℕ :=
+fun k m => ∑ i ∈ Finset.range m, i ^ k
+def KellnerFamily.powerSum : ℕ → ℕ → ℕ :=
+fun k m => ∑ i ∈ Finset.Ico 1 m, i ^ k
+def KellnerFamily.normalized : ℕ → ℕ → ℝ :=
+fun k m => ↑((KellnerFamily.powerSum k m).gcd (KellnerFamily.powerSum k (m + 1))) / ↑m
+KellnerFamily.divisible (n : ℕ) :
+  have k := 284 + 36 * 37 ^ 3 * n;
+  ∃ m, 0 < m ∧ m * (bernoulli k).num.natAbs * 37 ^ (k - 3) ∣ (KellnerScale.S k m).gcd (KellnerScale.S k (m + 1))
+KellnerFamily.counterexamples (r C : ℕ) :
+  ∃ k m,
+    10 ≤ k ∧
+      C < k ∧
+        Even k ∧
+          0 < m ∧ ↑(bernoulli k).num.natAbs * Real.log ↑(bernoulli k).num.natAbs ^ r < KellnerFamily.normalized k m
+KellnerFamily.no_eventual_bound :
+  ¬∃ r C,
+      0 < r ∧
+        ∀ (k : ℕ),
+          10 ≤ k →
+            C ≤ k →
+              Even k →
+                ∀ (m : ℕ),
+                  0 < m →
+                    KellnerFamily.normalized k m ≤ ↑(bernoulli k).num.natAbs * Real.log ↑(bernoulli k).num.natAbs ^ r
+KellnerFamily.exponential_failure (r : ℕ) (A b : ℝ) (hA : 0 < A) (hb : 0 < b) (hlt : b < 37) :
+  ∃ K,
+    ∀ (n : ℕ),
+      have k := 284 + 36 * 37 ^ 3 * n;
+      K ≤ k →
+        ∃ m,
+          0 < m ∧
+            ↑(bernoulli k).num.natAbs * (A * b ^ k * Real.log ↑(bernoulli k).num.natAbs ^ r) <
+              KellnerFamily.normalized k m
+KellnerWitness.exact_gcd :
+  (KellnerWitness.S 284 KellnerWitness.witness).gcd (KellnerWitness.S 284 (KellnerWitness.witness + 1)) =
+    KellnerWitness.witness * (bernoulli 284).num.natAbs * 37 ^ 281
+KellnerWitness.cutoff (r : ℕ) :
+  have N := ↑(bernoulli 284).num.natAbs;
+  have g :=
+    ↑((KellnerWitness.S 284 KellnerWitness.witness).gcd (KellnerWitness.S 284 (KellnerWitness.witness + 1))) /
+      ↑KellnerWitness.witness;
+  N * Real.log N ^ r < g ↔ r ≤ 151
+'KellnerFamily.no_eventual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KellnerWitness.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

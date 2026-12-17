@@ -1,0 +1,223 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Uniform bounds for integer ratios of consecutive power sums},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Consecutive power sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Uniform bounds for integer ratios\\[.15em] of consecutive power sums\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\begin{abstract}
+Suppose $a\sum_{1\le j<m}j^k=m^k$ with positive integers $a,k$ and $m\ge4$. We obtain $k\le m^{1+o(1)}$ uniformly in $a$. For fixed $m$, each nonsingular irregular pair at any prime divisor of $m$ admits at most one solution $(k,a)$ in its exponent class. The first bound uses the prime support of the multiplier in a linear form in logarithms. The second compares it with the precision gained by varying the exponent in the power-sum polynomial. Neither bound establishes nonexistence.
+\end{abstract}
+
+\section{Results}
+Write $S_k(m)=\sum_{j=1}^{m-1}j^k$. The ratio $S_k(m+1)/S_k(m)$ is an integer exactly when there is a positive integer $a$ with
+\begin{equation}\label{eq}
+ a S_k(m)=m^k .
+\end{equation}
+Kellner \cite[Conjecture 2]{K} predicts that for $m\ge3$ the only instances have $m=3$ and $k=1,3$. The case $a=1$ is the Erdős--Moser equation. We study solutions with $m\ge4$.
+
+An irregular pair $(p,r)$ consists of a prime $p$ and an even index $2\le r\le p-3$ with $p\mid B_r$, where $B_r$ is the Bernoulli number. Such a pair is called nonsingular if
+\[
+ \Delta_{p,r}=\frac1p\left(\frac{B_{r+p-1}}{r+p-1}-\frac{B_r}r\right)
+ \not\equiv0\pmod p.
+\]
+This quotient is integral at $p$ by the Kummer congruences. We use the following results of Baoulina and Moree \cite[Section 3, Corollary 5 and Theorem 6]{BM}. For a solution of \eqref{eq} with $m\ge4$, the exponent is even and at least $50$, every prime $p\mid m$ is irregular, and $k\equiv r\pmod{p-1}$ for some irregular pair $(p,r)$. In particular $p\ge37$ and $r\ge12$.
+
+\begin{theorem}\label{bounds}
+Every such solution satisfies $k<m^{11}$ and, uniformly in $a$,
+\[
+ k\le m^{1+o(1)},\qquad \log a\le m^{o(1)}
+ \quad (m\to\infty).
+\]
+For each fixed $h\ge0$, if $a$ has at most $h$ distinct prime factors then $k\ll_h m(\log m)^{h+2}$.
+\end{theorem}
+
+\begin{theorem}\label{unique}
+Fix $m\ge4$ and $p\mid m$. For any nonsingular irregular pair $(p,r)$, there is at most one pair $(k,a)$ of positive integers satisfying \eqref{eq} with $k\equiv r\pmod{p-1}$. Thus if every irregular pair at $p$ is nonsingular, the number of integral ratios at this $m$ is at most the number of irregular pairs at $p$.
+\end{theorem}
+
+Baoulina and Moree \cite[Proposition 1]{BM} establish uniqueness of $k$ for fixed $a,m$, also immediate from strict monotonicity of $S_k(m)/m^k$. Here the multiplier may change with $k$. For example, $37$ has just the irregular index $32$, with $\Delta_{37,32}\equiv21\pmod{37}$. Thus any fixed multiple of $37$ admits at most one exponent giving an integer ratio. We make no assumption that nonsingularity holds for all irregular pairs.
+
+\section{An upper bound with a variable multiplier}
+\begin{proof}[Proof of Theorem~\ref{bounds}]
+Since $a\mid m^k$, all primes dividing $a$ divide $m$. Also
+\[
+ a<\left(\frac m{m-1}\right)^k<2^k,
+ \qquad
+ 0<\Lambda:=\left(\frac m{m-1}\right)^k
+               \prod_{p\mid a}p^{-v_p(a)}-1
+ =\sum_{j=1}^{m-2}\left(\frac j{m-1}\right)^k
+ <m e^{-k/(m-1)} .
+\]
+Write $d$ for the number of distinct prime factors of $a$. Apply Matveev's bound in the real case \cite[Theorem 9.4]{BMS} to the $d+1$ positive rationals in the product. The field is $\mathbb Q$, the largest absolute exponent is $k$, and the modified heights are $\log m$ and $\log p$ for $p\mid a$. We obtain
+\begin{align}
+ \frac{k}{m-1}&<\log m+C(1+\log k), \label{explicit}\\
+ C&=1.4\cdot 30^{d+4}(d+1)^{9/2}\log m\prod_{p\mid a}\log p .\notag
+\end{align}
+Here $37^d\le m$, $d+1\le2^d$, and $\prod_{p\mid a}\log p\le m$. Since $1.4\cdot30^4<37^4$ and $30\cdot2^{9/2}<37^2$, we have $C<m^8$. Thus $k<m^9(2+\log k)$. The function $x/(2+\log x)$ increases for $x\ge1$ and $2+11\log m<m^2$ for $m\ge37$, giving $k<m^{11}$.
+
+Now set $L=\log m$. Since $(d+1)!\le m$, we have $d=O(L/\log L)$. If $d\ge1$, the arithmetic-geometric mean inequality gives
+\[
+ \prod_{p\mid a}\log p\le(L/d)^d,\qquad
+ \log C=O\left(\frac{L\log\log L}{\log L}\right)=o(L)
+\]
+as $m\to\infty$, since $x\log(L/x)$ increases up to $L/e$. The estimate for $C$ also holds for $d=0$. Substitution of $\log k<11L$ in \eqref{explicit} gives the result, using $\log a<k/(m-1)$. For $d\le h$ we can use $C\ll_h L^{h+1}$ directly.
+\end{proof}
+
+\section{Comparing two exponents}
+
+All valuations below are additive, with $v_p(p)=1$ and $v_p(0)=+\infty$. Put $\B_j=(1-p^{j-1})B_j$ for $j\ge1$ and use $B_1=-1/2$.
+
+\begin{lemma}\label{padic}
+Let $p\ge37$ be a prime, $n'>n\ge1$, $p-1\mid n'-n$ and $s=v_p(n'-n)$. Then
+\[
+ v_p(\B_{n'}-\B_n)\ge s.
+\]
+If $n\equiv r\pmod{p-1}$ for a nonsingular irregular pair $(p,r)$, then
+\[
+ v_p\left(\frac{\B_{n'}}{n'}-\frac{\B_n}{n}\right)=s+1.
+\]
+\end{lemma}
+
+\begin{proof}
+The second assertion is the usual nonsingular Kummer lifting law, as in \cite[Theorem 4.10]{IK}. We include proofs to keep track of indices in the denominator class as well.
+
+For $b\ge1$ let $U_b$ be the integers in $[1,p^b)$ prime to $p$. Faulhaber's formula gives
+\[
+ \B_j=\lim_{b\to\infty}p^{-b}\sum_{x\in U_b} x^j
+\]
+in $\mathbb Q_p$, by subtracting the contribution of multiples of $p$. Put $E_b=\sum_{x\in U_b}(x^{n'}-x^n)$. Fermat's theorem and the binomial theorem give $v_p(E_1)\ge s+1$. In passing from $U_b$ to $U_{b+1}$, expand at $x+tp^b$, $0\le t<p$. The constant terms give $pE_b$. The coefficient of $(tp^b)^j$ for $j\ge1$ has valuation at least $s-v_p(j!)$. Indeed, it equals
+\[
+ x^{n-j}\left(\binom{n'}j x^{n'-n}-\binom nj\right).
+\]
+Here $x$ is a unit even when $j>n$ and $\binom nj=0$. Use $x^{n'-n}\equiv1\pmod{p^{s+1}}$ and the integral polynomial $j!\binom Xj$. For $j=1$ summing $t$ gives a factor $p$. For $j\ge2$, $bj-v_p(j!)\ge b+1$ by $v_p(j!)\le j/(p-1)$. Thus $v_p(E_b)\ge s+b$ by induction, as required.
+
+For the second assertion choose a positive primitive root $c$ modulo $p$. For $j\equiv r\pmod{p-1}$ put
+\[
+ L_j=\lim_{b\to\infty}\sum_{x\in U_b}x^{j-1}\lfloor cx/p^b\rfloor,
+ \qquad D_j=\frac{c^{j-1}}{c^j-1}.
+\]
+Permuting the units by $x\mapsto cx-p^b\lfloor cx/p^b\rfloor$, expanding the $j$th power and dividing the sum by $p^b$ gives $\B_j/j=D_j L_j$. This also proves existence of the limit by division by the fixed nonzero $jc^{j-1}$. All $D_j$ here are units, and all $L_j$ are divisible by $p$, since they agree with $L_r$ modulo $p$.
+
+Write $n'-n=(p-1)p^s t$ with $p\nmid t$. Expanding $x^{n'-n}=(1+(x^{p-1}-1))^{p^s t}$ gives
+\[
+ L_{n'}-L_n\equiv p^s t(L_{r+p-1}-L_r)\pmod{p^{s+2}}.
+\]
+Indeed terms of degree $j\ge2$ have valuation at least $s+j-v_p(j)\ge s+2$, and $x^{n-1}$ can be replaced by $x^{r-1}$ in the linear term. As $D_{n'}\equiv D_n\pmod{p^{s+1}}$ and $D_n\equiv D_r\pmod p$, the same congruence holds for $D_j L_j$. The difference on the right before multiplication by $p^s t$ has valuation one by nonsingularity, since $r\ge12$. This proves the second assertion.
+\end{proof}
+
+\begin{lemma}\label{local}
+Suppose the second case of Lemma~\ref{padic} holds, $p\mid m$, $n\ge50$ and $s\le2n/3$. Put $R_j=S_j(m)/(jm)$. Then
+\[
+             v_p(R_{n'}-R_n)=s+1 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $u=n,n'$ expand
+\[
+ R_u=\frac{B_u}u+
+    \sum_{j=2}^{u}\binom{u-1}{j-1}\frac{B_{u-j}m^j}{j(j+1)} .
+\]
+The linear term vanishes. By von Staudt--Clausen all Bernoulli valuations are at least $-1$. Replacing $B_u/u$ by $\B_u/u$ costs an error of valuation at least $u-2-v_p(u)\ge s+2$, since $v_p(u)\le u/p$. Hence the constant terms differ to valuation exactly $s+1$.
+
+For $2\le j<n$ Lemma~\ref{padic} gives
+\[
+ v_p(B_{n'-j}-B_{n-j})\ge \min(s,n-j-2).
+\]
+The difference of the two binomial coefficients has valuation at least $s-v_p((j-1)!)$. For $j=2$ the Bernoulli factors are integral since $r\ne2$, so the difference of quadratic terms has valuation at least $s+2$. For $3\le j<n$ the difference has valuation at least
+\[
+ j-v_p((j+1)!)+\min(s-1,n-j-2)\ge s+2 .
+\]
+For the last inequality use $v_p((j+1)!)\le(j+1)/36$, integrality when $j=3$, and $s\le2n/3$. Finally each term with $j\ge n$ has valuation at least $j-1-v_p((j+1)!)\ge s+2$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{unique}]
+Suppose two solutions have exponents $n<n'$ in the specified class and put $s=v_p(n'-n)$. For any solution with exponent $u$, compare the right endpoint sum with the integral of $(x/m)^u$ on $[0,m]$ to obtain $1+1/a>m/(u+1)$. Thus $m<2(n+1)$. Theorem~\ref{bounds} gives
+\[
+ s<11\frac{\log m}{\log 37}\le\frac{11m}{37}<\frac{2n}3 ,
+\]
+since $(\log x)/x$ decreases for $x\ge37$ and $n\ge50$. But each solution gives $R_u=m^{u-1}/(ua)$. Using $v_p(a)<u/((m-1)\log p)$ we get
+\[
+ v_p(R_u)>u-1-\frac u{37}-\frac u{36\log37}>s+1
+ \qquad(u=n,n').
+\]
+This contradicts Lemma~\ref{local}. The multiplier is determined by the exponent, which completes the proof.
+\end{proof}
+
+\paragraph{Scope and checks.} The upper bound is effective for fixed $m$. The argument does not preclude a single exponent in an allowed class. The companion script checks the small irregular pairs through $500$ by exact Bernoulli arithmetic. The proofs of the two general results do not depend on that computation.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:27 UTC (07:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/kellner-ratios}{\texttt{problems/kellner-ratios}}.
+
+\begin{thebibliography}{9}
+\bibitem{BM} I. N. Baoulina and P. Moree.
+\href{https://arxiv.org/abs/1510.06064}{Forbidden integer ratios of consecutive power sums}. arXiv:1510.06064.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte and S. Siksek.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf}{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}.
+\emph{Ann. of Math.} 163 (2006), 969--1018.
+\bibitem{IK} B. C. Kellner.
+\href{https://arxiv.org/abs/math/0409223}{On irregular prime power divisors of the Bernoulli numbers}.
+\emph{Math. Comp.} 76 (2007), 405--441.
+\bibitem{K} B. C. Kellner.
+\href{https://arxiv.org/abs/1003.1646}{On stronger conjectures that imply the Erdős--Moser conjecture}.
+\emph{J. Number Theory} 131 (2011), 1054--1061.
+\end{thebibliography}
+\end{document}

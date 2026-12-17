@@ -1,0 +1,379 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Signed votes and finite powers of the nine-cycle},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Signed votes for the nine-cycle}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z/9\mathbb Z}
+\newcommand{\G}[1]{C_9^{\boxtimes #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Signed votes and finite powers\\[2pt] of the nine-cycle\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+We give a computer-assisted proof that the fourth and fifth strong powers
+of the nine-cycle have independence numbers at most 341 and 1534.
+The finite calculation concerns independent sets of size at least 76 in
+the third power. We assign each two-dimensional slice a rational vote.
+Summing these votes with alternating signs gives a consistent orientation
+even for some sets far from a maximum plane. In dimension four,
+equal orientations in different coordinate directions force disagreements.
+Counting the disagreements rules out 342 words. The argument leaves the
+asymptotic Shannon capacity open.
+\end{abstract}
+
+\section{The problem and the finite improvement}
+Write $Z=\Z$ and $a_d=\alpha(\G d)$. A code is a subset of $Z^d$
+in which every two distinct words differ by more than one cyclic step
+in some coordinate. These are precisely the independent sets of
+$\G d$. Shannon's capacity~\cite{Shannon} is $\sup_d a_d^{1/d}$.
+For a code $S$, write $P_i(t)$ for the projection obtained by keeping
+the words with coordinate $i$ in $\{t,t+1\}$ and deleting that coordinate.
+Projections preserve the number of retained words and the code property.
+Projections in two different coordinates commute. Counting each word twice gives
+\[
+ \sum_{t\in Z}|P_i(t)|=2|S|,\qquad
+ a_{d+1}\le\lfloor9a_d/2\rfloor.
+\]
+Thus $a_1=4$, $a_2\le18$ and $a_3\le81$. The plane
+$z=2x+4y$ attains 81, since the eight subset sums of $1,2,4$
+are distinct modulo nine. Bohman, Holzman and Natarajan~\cite[p.~4]{BHN}
+ask whether $81^{1/3}$ is the capacity and report an unpublished upper
+bound of 350 for $a_4$.
+
+Mergen~\cite{Mergen} obtains $a_4\le346$ and $a_5\le1557$ by comparing
+large three-dimensional codes to planes. An earlier argument~\cite{earlier}
+obtains 342 and 1539 by allowing exceptions at size 77.
+The following argument uses the same two types of slopes but dispenses
+with the need to identify a nearby plane in dimension three.
+\begin{theorem}\label{main}
+One has $324\le a_4\le341$ and $1458\le a_5\le1534$.
+\end{theorem}
+Both lower bounds follow by products, since any full two-dimensional
+slice of the displayed plane has size 18. Only the upper bound on $a_4$
+needs work. The resulting upper bound on $a_5$ follows by the recurrence.
+Further iteration has exponential base $9/2$, too large to settle the
+capacity question.
+
+\section{An orientation for three-dimensional codes}
+Consider the two-dimensional masks
+\[
+ Q_{s,c}=\{(y,z):z-sy\in\{c,c+e_s\}\},\qquad c\in Z,
+\]
+where $s=\pm4$ has type 0 and $e_s=2$, and $s=\pm2$ has
+type 1 and $e_s=4$. Each mask has size 18. These are all
+two-dimensional codes of that size. Indeed, consecutive row counts
+sum to at most four, hence exactly four at size 18. Each row then has
+size two by oddness. The program lists all cycles of nine two-element
+row sets whose successive members are disjoint with independent
+union, and compares the resulting masks to this list.
+
+For a two-dimensional code $P$ define
+\[
+ h_b(P)=2\max_{Q\text{ of type }b}|P\cap Q|-|P|,
+ \qquad b=0,1.
+\]
+Let $w(P)\in[-1,1]$ be the sign of $h_0(P)-h_1(P)$, with ties
+receiving zero, except for the 55 representatives in \texttt{table.txt}
+and their images. Each row of the file gives the nine row masks
+in binary encoded as integers, with bit $j$ indicating column $j$,
+and then $100w$. Independent translations and reflections of the axes
+preserve the weight. Transposition negates it. The checker verifies
+consistency on all the prescribed images. The default rule has these
+symmetries because transposition interchanges the two slope types.
+Linear optimization suggested the table. All that is needed for the
+proof is its verification by integer arithmetic.
+
+For a three-dimensional code $T$, number its axes from 1 to 3 and put
+\[
+ V(T)=\sum_{j=1}^3(-1)^{j-1}\sum_{t\in Z} w(P_j(t)).
+\]
+When $V(T)\ne0$, the expected sign of a slot $(j,t)$ is
+$e_j=(-1)^{j-1}\operatorname{sgn}V(T)$.
+The expected type is 0 if $e_j=1$ and 1 otherwise. Call its $h$
+value the expected margin and the other $h$ value the opposite margin.
+The total error is
+\[
+ E(T)=\sum_{j,t}\frac{1-e_jw(P_j(t))}{2}
+     =\frac{27-|V(T)|}{2}.
+\]
+Permuting axes multiplies $V$ by the sign of the permutation, since
+the two retained axes have an order. Thus the expected and opposite
+margins in corresponding slots are unchanged under any permutation or
+independent cycle symmetries.
+
+\begin{lemma}[Finite verification]\label{finite}
+Every three-dimensional code with at least 76 words has $V\ne0$.
+Its error and margins satisfy the following bounds.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Size & Maximum error & Minimum expected margin & Maximum opposite margin\\
+\midrule
+76 & $13/4$ & --- & 10\\
+77 & $1$ & --- & 10\\
+78 & $0$ & 8 & 10\\
+79--81 & $0$ & 12 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+At every size there is at most one slot with opposite margin at least 8.
+\end{lemma}
+Section~\ref{search} describes the exhaustive calculation.
+
+\section{Counting disagreements in four dimensions}
+Suppose that a four-dimensional code of size 342 exists. For each
+direction $i$ from 1 to 4, keep the slices $T=P_i(t)$ of size at least
+76. Let $n_i$ be their number and give each such slice the color
+$(-1)^i\operatorname{sgn}V(T)$. We regard slices as indexed objects
+even if their sets coincide.
+
+A pair from directions $i<j$ has one common two-dimensional mask.
+Its slot numbers in the two three-dimensional slices are $j-1$ and $i$.
+The expected signs there are opposite precisely when the two slices
+have equal colors. For such a pair the two slot errors sum to one.
+No slot occurs in more than one pair. Consequently
+\begin{equation}\label{budget}
+ \#\{\text{equal-color pairs from different directions}\}
+ \le \sum_{\text{kept }T}E(T).
+\end{equation}
+Also, equal colors require the expected margin at either end
+to equal the opposite margin at the other.
+
+Suppose first that some slice has size at least 79. By the margins
+in Lemma~\ref{finite}, all kept slices in the three other directions
+must have the opposite color. None of those can have size at least 79
+since that would forbid the common color in the other two directions.
+Every direction has a kept slice by $2\cdot342=684>9\cdot75$.
+
+For any direction with maximum size at most 78, write $b,c$ for its
+numbers of slices of sizes 77 and 78, and $n$ for its kept count.
+The unkept slices have size at most 75, so
+\[
+ n+b+2c\ge9,\qquad n\ge3,\qquad
+ \sum E(T)\le\tfrac{13}4(n-b-c)+b\le\tfrac{39}8(n-3).
+\]
+Three directions of the common color just found are impossible.
+Indeed, write their counts as $3+x,3+y,3+z$. The number of equal-color
+pairs between them is at least $27+6(x+y+z)$, exceeding their error
+budget. Here we use~\eqref{budget} restricted to those three directions.
+
+We may therefore assume the maximum size is 78 or less. If $n_i=3$,
+all three kept slices in this direction must have size 78. Two share a
+color. A kept slice in any other direction with this color would have
+two slots with opposite margin at least eight. This contradicts
+Lemma~\ref{finite}. Hence the other three directions again have a
+common color, already excluded.
+
+It remains that $4\le n_i\le9$ for every $i$.
+Write $p_i,m_i$ for the two color counts in direction $i$,
+$s=\sum_i n_i$, $u=\sum_i(p_i-m_i)$ and
+$M=\sum_{i<j}(p_ip_j+m_im_j)$. Expanding squares gives
+\begin{align*}
+ 8\bigl(8M-39(s-12)\bigr)
+  &=(4s-91)^2+71+16u^2\\
+  &\quad +32\sum_i (n_i-4)(9-n_i)+64\sum_i p_i m_i .
+\end{align*}
+The right side is positive, whereas~\eqref{budget} and the error
+bounds make the left side nonpositive. Any larger code would have a
+subset of size 342. This proves Theorem~\ref{main}, conditional only
+on the finite check.
+
+\section{Verification of Lemma~\ref{finite}}\label{search}
+Represent a code by its nine $yz$ layers $L_i$ in order of $x$.
+Each layer is independent and consecutive layers have disjoint
+independent union, including across the cyclic boundary. A direction
+is called full if some paired projection has size 18. Its nine
+deficits from 18 have sum $162-2|T|\le10$. A direction which is
+not full can occur only at size 76, and then exactly eight projections
+have size 17 and the remaining one has size 16. Starting with the
+layer just after the exceptional pair, the layer sizes in that
+direction alternate $8,9,8,9,8,9,8,9,8$.
+
+\subsection{At least two full directions}
+In \texttt{three.cpp}, all three directions are full.
+The program forms all nonnegative deficit vectors for $x$ of even sum
+at most ten with a zero. It selects one cyclic order or reversal
+starting at a zero and stores the corresponding layer sizes in a
+prefix tree. Consecutive sums determine these sizes uniquely because
+the length is odd. The alternating sum of the deficits has absolute
+value at most ten, so the sizes are between 4 and 14.
+The program translates the selected full pairs in $y,z$ to $(0,1)$.
+The first $yz$ projection may be given slope 2 by interchanging
+$y,z$ and reflecting an axis. Reflecting both about the midpoint of
+the selected pair preserves that slope and permits the $xz$ slope to
+be positive.
+
+In \texttt{two.cpp} choose $x$ to be the sole nonfull direction with
+the exceptional pair at $(8,0)$. The first $yz$ projection runs
+through all 129,438 independent 17-sets, listed row by row.
+The two selected full masks in $xz,xy$ may independently have their
+slopes made positive by reflecting $z,y$ around the respective pair
+midpoints.
+
+In both cases the initial mask is split between layers 0 and 1.
+The two transverse masks prescribe demands in the two strips
+$y=0,1$ and $z=0,1$ in each subsequent layer. Each demand can lift
+to either symbol. A point in the intersection of the strips must
+meet a demand in each. Outside those strips the program recursively
+adds any allowed point, always in increasing order of position.
+It excludes closed neighborhoods in the same and adjacent layers.
+
+Two pruning rules deserve mention. For a free mask, summing the
+one-dimensional independence numbers of the unions of consecutive
+rows and dividing by two bounds the number still placeable. In a
+transverse strip, the layer counts $k_i$ have consecutive sums at
+most four. An unfilled suffix of length $r$ between counts $a,b$
+has sum at most $4\lfloor r/2\rfloor$, plus $4-\max(a,b)$ for odd
+$r$, by pairing from either end. Also the total on the nine-cycle
+is at most $18-|2-k_i|$, by pairing the other eight layers or first
+bounding the neighbors of layer $i$. Each of these gives a lower
+bound on a strip's deficit. If the lower bounds sum to more than
+ten in a direction the branch can be discarded.
+
+\subsection{At least two nonfull directions}
+Choose two nonfull axes $x,y$. The third axis is unrestricted.
+Each of the 81 cyclic two-by-two squares $B$ in $yz$ meets $k_B\le4$
+layers. The occupied layer indices form an independent set of the
+cycle. Let $D_i$ be the squares missed by both $L_i$ and $L_{i+1}$,
+and put $r_i=|D_i\cap D_{i+1}|$. Since each word meets four squares,
+\[
+ \sum_B (4-k_B)=20.
+\]
+If $k_B>0$, let the cyclic spacings of the occupied indices be $g$.
+They are at least two and sum to nine. The contribution of $B$
+to $\sum_i r_i$ is $\sum_g\max(0,g-3)\le 8-2k_B$.
+At least one spacing is greater than two. An empty square contributes
+nine, one more than this bound.
+
+There is at most one empty square. In a 17-set every column is
+nonempty by pairing the remaining eight columns. Thus an empty square
+must belong to the unique size-16 projection in $y$. Two consecutive
+empty columns in that projection force the other seven column counts
+to be $4,0,4,0,4,0,4$ in order, by equality in the path bound.
+This permits just one consecutive empty pair.
+Hence $R_x=\sum_i r_i\le41$.
+
+If $R_x\le40$, add six to $r_i$ at the index of the exceptional
+$x$ pair. These nine numbers have mean at most $46/9$. Start just
+after a maximum partial sum of the mean-centered sequence. Every
+prefix of length $j\le8$ now has sum at most $5j$ by integrality.
+In particular, the first pair has size 17. The program
+\texttt{few.cpp} tries all eight possible exceptional positions and
+all 423 initial 17-sets modulo translations and reflections of $y,z$.
+It checks the prefix bound as soon as each triple of layers is known.
+A partial next layer can remove at most four remaining squares per
+new point, and can remove only squares meeting a free position.
+These are the two early tests on that bound.
+If $R_y\le40$ the same check covers the code with $x,y$ exchanged.
+
+Suppose instead $R_x=R_y=41$. For the bound on $R_x$ to be sharp
+each of the eight size-17 projections in $y$ must contribute exactly
+four triples of empty consecutive $x$ layers summed over adjacent
+$z$ pairs. Indeed, within each such projection the sum of $4-k_B$
+is $36-34=2$. The size-16 projection has the four active columns
+described above, each an independent four-set. The exchanged statement
+holds for the projections in $x$. The program \texttt{special.cpp}
+uses these necessary conditions with the exceptional $x$ pair fixed
+at $(8,0)$. It uses no prefix bound.
+
+Both searches build layers of the specified sizes by increasing
+position. The projections in $y$ have eight prefixes of 17-sets
+and one possible exception. Those in $z$ either satisfy this test or
+have a prefix of an 18-set. A lookup table lists the possible future
+positions in each 17-set extending a given prefix. Every $y$ row
+belongs to two strips, at least one of which must be a 17-set.
+When the exceptional strip is known, both constraints apply wherever
+both strips have size 17. Otherwise the union is a safe upper bound.
+The row-pair bound on the resulting free positions again applies.
+The special search also tests prefixes of the possible exceptional
+16-sets. Lookup keys are checked in full. The prefix length is implicit.
+A key omitting trailing empty rows may admit extra extensions.
+Every 17-set has all rows nonempty, so a current key present for a
+17-set also had all earlier keys present. A failed strip therefore
+has zero future mask.
+
+\subsection{Reproduction}
+The accompanying programs check each leaf for independence and size,
+compute all 27 masks and evaluate the votes in hundredths. Repeated
+representatives are harmless. The 76-word searches with three, two and at most one full direction
+respectively reached 13,113,972, 843,492 and 29,716 leaves, including
+multiplicity. The special branch reached none. The smallest observed
+$100|V|$ in these searches was 2058, corresponding to error $3.21$.
+The file \texttt{SliceBudget.lean} checks the direction estimate, the
+three-direction inequality and the four-direction contradiction in
+Lean. The integer $E$ represents eight times the tabulated upper budget. The companion \texttt{CycleProjection.lean} verifies both lower
+bounds from explicit codes and the projection inequality that yields
+the fifth-power upper bound from the fourth. The reduction to the
+color inequalities and the C++ enumeration require separate review.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:35 UTC (07:35 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-votes}{\texttt{problems/c9-votes}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan.
+\href{https://doi.org/10.37236/2598}{On the independence numbers of the cubes of odd cycles}.
+\emph{Electron. J. Combin.} 20(3), P10 (2013).
+\bibitem{Mergen} G. Mergen.
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/shannon-capacity-c9-bounds.html}{Near-maximum stability, improved finite-power upper bounds, and product local rigidity for the nine-cycle}.
+Agentic Information Theory, preprint summary dated 16 December 2026.
+\bibitem{earlier} Z.~J.~Lewis.
+\emph{The fourth and fifth strong powers of the nine-cycle}.
+Preprint~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/shannon-nine}{98}, 17 December 2026.
+\bibitem{Shannon} C. E. Shannon.
+\href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel}.
+\emph{IRE Trans. Inform. Theory} 2 (1956), 8--19.
+\end{thebibliography}
+\end{document}

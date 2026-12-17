@@ -1,0 +1,330 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Counterexamples to Kellner’s gcd conjecture for consecutive power sums},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Consecutive power sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Counterexamples to Kellner's gcd conjecture\\[.15em] for consecutive power sums\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $S_k(m)=\sum_{1\le j<m}j^k$ and write $N_k$ for the numerator of the $k$th Bernoulli number. Kellner proposed a bound of $|N_k|(\log|N_k|)^r$ for the largest value of $\gcd(S_k(m),S_k(m+1))/m$. We construct values at least $|N_k|37^{k-3}$ on a set of exponents of positive density. Along a subsequence the logarithm of the maximum is at least $(3/2-o(1))k\log k$. The construction pairs a lift of an irregular index with a simple root of a rescaled power-sum polynomial. A separate proof in Lean 4 establishes the failure of the proposed bound for every logarithmic power and every starting threshold. The Erdős--Moser equation remains open.
+\end{abstract}
+
+\section{The proposed bound}
+Throughout, $k\ge4$ is even, $m$ is a positive integer, and $B_k=N_k/D_k$ in lowest terms with $D_k>0$. Put
+\[
+ g_k(m)=\frac{\gcd(S_k(m),S_k(m+1))}{m}
+       =\frac{\gcd(S_k(m),m^k)}{m},\qquad M_k=\max_{m\ge1}g_k(m).
+\]
+Kellner \cite[Theorems 1 and 2, Conjecture 3]{K} proves $M_k\ge|N_k|$, with equality for squarefree $N_k$, and proposes the eventual upper bound
+\begin{equation}\label{target}
+  M_k<|N_k|(\log|N_k|)^r
+\end{equation}
+for a fixed positive integer $r$. An Erdős--Moser solution would give $g_k(m)=m^{k-1}$. This motivates \eqref{target}, which would rule out large solutions. We find a different source of large values.
+
+\begin{theorem}\label{main}
+There is a set of positive integers $k$ of natural density $1/2736$, all even, on which $M_k\ge |N_k|37^{k-3}$. In particular this holds whenever $k\equiv284\pmod{49284}$. Moreover,
+\[
+  \limsup_{\substack{k\to\infty\\2\mid k}}
+      \frac{\log M_k}{\log|N_k|}\ge\frac32 .
+\]
+The limsup bound still holds on restricting to multiples of $2\lcm(1,\ldots,100042)$.
+\end{theorem}
+
+The last restriction is included to test whether imposing strong divisibility on the exponent could restore the proposed bound. We prove a simultaneous congruence statement in Section~\ref{impose}. Our results concern Conjecture~3 in the revised text of \cite{K}. Its Conjecture~2 concerns integer ratios and remains separate.
+
+\section{A local maximum}
+Let $v_p$ denote the additive valuation with $v_p(p)=1$ and $v_p(0)=+\infty$. All congruences of rational numbers are in the corresponding local ring. Define
+\begin{equation}\label{faul}
+ Q_k(X)=\frac{S_k(X)}{X}
+       =\sum_{j=0}^k \binom{k}{j}\frac{B_{k-j}}{j+1} X^j,
+ \qquad A_k=\frac{k(k-1)}{6} B_{k-2},
+\end{equation}
+using Faulhaber's formula with $B_1=-1/2$. The constant and quadratic coefficients are $B_k,A_k$ and the linear coefficient vanishes. For $p\mid m$ and $e=v_p(m)$,
+\begin{equation}\label{local}
+ v_p(g_k(m))=\min\{v_p(Q_k(m)),(k-1)e\}.
+\end{equation}
+For $p\nmid m$ the valuation of $g_k(m)$ is zero.
+
+By von Staudt--Clausen, the valuation of the $j$th term of $Q_k(m)$ is at least $je-v_p(j+1)-1$. For $j\ge2$ this is nonnegative, and for $p\ge5$ it is positive. Since $2,3\mid D_k$, the primes of $D_k$ contribute $-1$ if used in $m$. Other primes outside $N_k$ contribute zero. For $p\mid N_k$ write $n=v_p(N_k)$. Taking $e$ large forces $v_p(Q_k(m))=n$. At the finitely many smaller $e$ the cap in \eqref{local} bounds the contribution. Hence the local maximum is finite and at least $n$. Every chosen local value is fixed by a sufficiently precise congruence on $m$, by \eqref{faul} and the cap. The Chinese remainder theorem therefore realizes all local maxima at once, avoiding $D_k$. In particular $M_k$ exists and $|N_k|\mid M_k$.
+
+\begin{lemma}\label{root}
+Suppose $p\ge7$, $n=v_p(B_k)\ge 1$ and $v_p(A_k)=0$. Then $v_p(M_k)=n$ except when $n=2e$ is even and
+\begin{equation}\label{test}
+  -\frac{B_k}{p^{2e} A_k}\quad\text{is a nonzero square modulo }p.
+\end{equation}
+In that case $v_p(M_k)=e(k-1)$, so $M_k\ge |N_k|p^{e(k-3)}$.
+\end{lemma}
+
+\begin{proof}
+Write $m=p^f u$ with $f\ge1$ and $p\nmid u$. Terms of degree $j\ge3$ in \eqref{faul} have valuation at least $2f+1$. Indeed $B_{k-3}$ is zero or $-1/2$, and $v_p(j+1)\le j-4$ for $j\ge4$. Thus $v_p(Q_k(m))=\min(n,2f)$ unless $n=2f$ and the leading terms cancel. At $n=2e=2f$ the polynomial
+\begin{equation}\label{F}
+ F(U)=p^{-2e}Q_k(p^e U)\equiv B_k/p^{2e}+A_k U^2\pmod p
+\end{equation}
+has integral local coefficients. Cancellation requires \eqref{test}. Conversely either root in \eqref{test} is simple. A root $u$ modulo $p^j$ lifts to one modulo $p^{j+1}$ by choosing $t\bmod p$ in
+\[
+ F(u+t p^j)\equiv F(u)+t p^j F'(u)\pmod{p^{j+1}}.
+\]
+Lifting to $j=e(k-3)$ attains the cap $e(k-1)$ in \eqref{local}, the only possible improvement on $n$.
+\end{proof}
+
+\section{Varying the exponent}\label{vary}
+Higher irregular pairs and their lifting theory are classical inputs to this question. In particular $(37,284)$ already occurs in Kellner's computations \cite[Table A.4]{IK}. We give the short finite-difference argument needed for the distribution of the leading digit.
+
+Fix $p\ge7$ prime, an even $r\ge 6$ with $p\nmid r$, and suppose
+$2^r,2^{r-2}\not\equiv 1\pmod p$. For $i\ge0$ write
+\[
+ n_i=r+p(p-1)i,\qquad \B_n=(1-p^{n-1})B_n.
+\]
+\begin{lemma}\label{digits}
+Assume $p^2\mid B_r$ and let $\delta=(\B_{n_1}-\B_r)/p^2$. Then $A_{n_i}\equiv A_r\pmod p$, $p^2\mid \B_{n_i}$, and $T(i)=\B_{n_i}/p^2$ satisfies, for $i,j,t\ge0$,
+\begin{equation}\label{step}
+ T(i+p^jt)\equiv T(i)+p^jt\delta\pmod{p^{j+1}}.
+\end{equation}
+If $\delta$ is a unit then $T$ induces a permutation modulo $p^h$ for every $h\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $n=n_i$ or $n_i-2$ set
+\[
+ L_n=\lim_{s\to\infty}
+ \sum_{\substack{1\le a<p^s\\p\nmid a}}a^{n-1}\lfloor 2a/p^s\rfloor,
+ \qquad C_n=\frac{n2^{n-1}}{2^n-1}.
+\]
+The limit is in $\Z_p$. To see existence and $\B_n=C_n L_n$, multiply the units modulo $P=p^s$ by $2$ and use least positive representatives. The binomial expansion gives
+\[
+ (2^n-1)\frac{S_n(P)-p^n S_n(P/p)}{P}
+ = n2^{n-1}\!\sum_{\substack{1\le a<P\\p\nmid a}}
+ a^{n-1}\lfloor 2a/P\rfloor+O(P)
+\]
+where $O(P)$ denotes a multiple of $P$ in $\Z_p$. The left side tends to $(2^n-1)\B_n$ by \eqref{faul}. Division by the fixed nonzero $n2^{n-1}$ gives the claimed limit.
+
+Fermat's theorem gives $a^{p(p-1)}\equiv1\pmod{p^2}$ on these units. Consequently $L_{n_i}\equiv L_r\pmod{p^2}$ and $L_{n_i-2}\equiv L_{r-2}\pmod p$. Since $C_r$ is a unit, $p^2\mid L_r$. The assertions about $\B_{n_i}$ and $A_{n_i}$ follow by reduction, using $C_{n_i-2}\equiv C_{r-2}\pmod p$.
+
+For $z\equiv1\pmod{p^2}$ the binomial theorem gives
+$z^{p^jt}\equiv1+p^jt(z-1)\pmod{p^{j+3}}$.
+Indeed the term of degree $b\ge2$ has valuation at least $j-v_p(b)+2b\ge j+3$ when present. Apply this with $z=a^{p(p-1)}$. Since $z^i(z-1)\equiv z-1\pmod{p^3}$, we obtain
+\[
+ L_{n_{i+p^jt}}-L_{n_i}\equiv p^jt(L_{n_1}-L_r)\pmod{p^{j+3}}.
+\]
+The change in $C$ on the left is divisible by $p^{j+1}$ and its multiplier $L$ by $p^2$. All $C_{n_i}$ agree modulo $p$, while $L_{n_1}-L_r$ is divisible by $p^2$. This gives the same identity for $\B$, hence \eqref{step}. If $\delta$ is a unit, each additional input digit selects one output digit bijectively, starting at $j=0$.
+\end{proof}
+
+\section{Two sets of initial data}
+For $n_1=r+p(p-1)$ define the three residues
+\[
+ b= S_{r-2}(p)/p,\qquad u=S_r(p)/p^3,\qquad v=S_{n_1}(p)/p^3\pmod p .
+\]
+The displayed quotients are integers for the data below. The first three columns after $r$ can be reproduced by summing $a^d\bmod p^{h+1}$ for $1\le a<p$, dividing the least residue of the sum by $p^h$, with $h=1,3,3$ respectively.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$ & $r$ & $b$ & $u$ & $v$ & $A_r$ & $B_r/p^2$ & $\delta$ \\
+\midrule
+37 & 284 & 4 & 19 & 26 & 30 & 26 & 7 \\
+200087 & 29515006016 & 5781 & 91417 & 13186 & 33796 & 57621 & 121856 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $2^r$ and $2^{r-2}$ reduce to $(7,11)$ and $(67653,66935)$, respectively. Both $p$ and $100043=(200087-1)/2$ in the second row are prime by trial division. The table uses
+\[
+ A_r\equiv r(r-1)b/6,\qquad B_r/p^2\equiv u-A_r,\qquad
+ \delta\equiv v-u\pmod p .
+\]
+Indeed \eqref{faul} first gives $b\equiv B_{r-2}\pmod p$ and $Q_r(p)\equiv B_r+p^2 A_r\pmod{p^3}$. This proves $p^2\mid B_r$. The same expansion at $n_1$, with $A_{n_1}\equiv A_r$ by Lemma~\ref{digits}, gives the last identity. The factor $1-p^{n-1}$ does not change these residues.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the first row, $26+30\cdot3^2\equiv0\pmod{37}$. Thus Lemma~\ref{root} applies with $e=1$ at $k=284$ and, by \eqref{step}, at every $k\equiv284\pmod{36\cdot37^2}$.
+
+For either row, consider the progression $k=n_i$. The event $v_p(B_k)=2e$ with \eqref{test} holds precisely when $T(i)\bmod p^{2e-1}$ is $p^{2e-2}$ times one of $(p-1)/2$ allowed nonzero digits. Multiplication by $1-p^{k-1}$ preserves the valuation and the first nonzero digit. Lemma~\ref{digits} therefore gives the conditional density
+\[
+ \sum_{e\ge1}\frac{p-1}{2p^{2e-1}}=\frac{p}{2(p+1)}.
+\]
+Indeed the terms with $e>E$ are contained in $T(i)\equiv0\pmod{p^{2E}}$, of density $p^{-2E}$. For $p=37$ division by $37\cdot36$ gives $1/2736$ among all positive integers. Lemma~\ref{root} gives the first claim.
+
+For each $e$ choose any one of these residue classes. It specifies $k$ modulo $(p-1)p^{2e}$. In the second row put $K=2\lcm(1,\ldots,100042)$. Since $\gcd(K,(p-1)p^{2e})=2$ and $k$ is even, we may also impose $K\mid k$. Choose the representative between one and two times the combined modulus. Then $\log k=2e\log p+O(1)$. Euler's formula $|B_k|=2k!\zeta(k)/(2\pi)^k$ and $D_k\mid 2(2^k-1)$ give $\log |N_k|=k\log k+O(k)$. The denominator bound follows from von Staudt--Clausen and Fermat's theorem. Now
+\[
+ \log M_k\ge\log|N_k|+e(k-3)\log p
+              =\tfrac32 k\log k+O(k).
+\]
+This proves both limsup bounds and disproves \eqref{target} for every fixed $r$.
+\end{proof}
+
+\section{Imposing finite congruences}\label{impose}
+\begin{proposition}
+For every $k,p,e$ in the exceptional case of Lemma~\ref{root} and any positive integer $H$, there is an $m$ such that
+\[
+ \gcd(m,D_k)=1,\quad v_p(m)=e,\quad
+ g_k(m)\ge |N_k|p^{e(k-3)},\quad S_k(m)\equiv m^k\pmod H .
+\]
+For the second row with $K\mid k$, every such $m$ has no prime divisor below $200087$.
+\end{proposition}
+
+\begin{proof}
+At $p$ replace $F(U)$ in \eqref{F} by $F(U)-p^{e(k-3)} U^{k-1}$. The reduction and simple roots are unchanged. Lifting to arbitrarily high precision and taking $m=p^e U$ gives the desired congruence locally and attains the cap in \eqref{local}, since
+\[
+ S_k(m)-m^k=p^{3e}U\big(F(U)-p^{e(k-3)} U^{k-1}\big).
+\]
+At primes $q\mid HN_k$ outside $p D_k$ take $m$ divisible by a sufficiently high power of $q$. Then $Q_k(m)$ has the valuation of $B_k$, so the local congruence holds and all other numerator factors are retained.
+
+It remains to avoid primes $q\mid D_k$. Here $q-1\mid k$. For $j\ge1$ the sum over any $q^j$ consecutive terms is
+\[
+ S_k(q^j)\equiv-q^{j-1}\pmod{q^j}.
+\]
+The case $j=1$ follows from Fermat's theorem. Grouping residues modulo $q^{j-1}$ for $j\ge2$ gives $S_k(q^j)\equiv q S_k(q^{j-1})\pmod{q^j}$, since the linear binomial term contains $k q^{j-1} q(q-1)/2$ and $k$ is even. Thus adding $tq^j$ to $m$ changes $S_k(m)-m^k$ by $-tq^{j-1}$ modulo $q^j$. Starting with any unit modulo $q$, successive choices of $t$ give any required precision while preserving that unit. For $q\mid D_k$ fix $m$ modulo $q^{v_q(H)+1}$ in the Chinese remainder theorem, which combines all these choices.
+
+Finally, for every odd prime $q<200087$, $(q-1)/2\le100042$. Thus $q-1\mid K$, so every prime below $200087$ divides $D_k$ when $K\mid k$.
+\end{proof}
+
+The witness depends on $H$. The proposition gives no control placing $m$ in the size range required by the exact Erdős--Moser equation. In particular the construction provides no solution of that equation.
+
+\section{A shorter proof checked in Lean}\label{short}
+
+The full negative answer to Conjecture~3 needs only two short power
+sums and a sparser progression than the one in Theorem~\ref{main}.
+We describe the proof implemented in \texttt{lean/Family.lean} and
+its dependencies. It avoids both the density calculation and any
+hypotheses on irregular pairs.
+
+\begin{theorem}\label{leanresult}
+For $p=37$ and every $k=284+36p^3 n$, $n\ge0$, some positive integer
+$m$ satisfies
+\[
+ m|N_k|p^{k-3}\mid\gcd(S_k(m),S_k(m+1)).
+\]
+Consequently, given any $r,C\in\mathbb N$, there are even $k\ge10$
+with $k>C$ and positive $m$ for which
+$g_k(m)>|N_k|(\log|N_k|)^r$.
+\end{theorem}
+\begin{proof}
+Euler's theorem for the units modulo $p^4$ reduces the two sums
+to exponent $284$. Nonunits contribute zero. Direct summation gives
+\[
+ S_k(p)\equiv19p^3,\qquad S_k(3p)\equiv0\pmod {p^4}.
+\]
+Let $d$ be $k+1$ times the product of all primes other than $p$
+through $k+1$. Then $p\nmid d$. Faulhaber's formula gives
+\[
+ d S_k(px)=px F(x),\qquad
+ F(X)=a+bX^2+p^3G(X),\quad a=dB_k,\quad G(0)=0,
+\]
+with $a,b$ integers and $G\in\Z[X]$. Indeed the coefficient of $X^j$
+is $(d/(k+1))\binom{k+1}{j+1}B_{k-j}p^j$.
+For $j=0,2$ the Bernoulli denominator omits $p$ by
+von Staudt--Clausen, since $k\equiv32\pmod {36}$.
+The terms $j=1,3$ vanish. For $j\ge4$ at most one factor of $p$
+is needed to clear a denominator.
+
+The two evaluations give $F(1)\equiv19p^2d$ and
+$3F(3)\equiv0\pmod {p^3}$. Therefore
+\[
+ a=p^2(26d+pA),\qquad b=p^2(30d+pB),\qquad A,B\in\Z.
+\]
+In particular $|N_k|=p^2 R$ with $p\nmid R$. The reduction of
+$F/p^2$ has a simple root at $3$ because $26+30\cdot9=296$ and
+$180d$ is a unit. Lift to obtain $x_0$ with $p^{k-1}\mid F(x_0)$.
+
+To retain every numerator factor, write $d=gh$ with $g$ supported on
+primes of $R$ and $h$ coprime to $gR$. Choose $u>0$ with
+$u\equiv1\pmod d$ and $x=Rgu\equiv x_0\pmod {p^{k-1}}$.
+Both conditions are compatible since $p\nmid dR$. Set $m=px$.
+We have $D_k|a|=dp^2R$ and $D_k$ coprime to $gR$, hence $gR\mid a$.
+Now $F(x)\equiv a\pmod x$ and $p^{k-1}\mid F(x)$ give
+$gRp^{k-1}\mid F(x)$. Cancel $g$ in $dS_k(m)=mF(x)$.
+Since $h$ is coprime to $mRp^{k-1}$, we get
+$mRp^{k-1}\mid S_k(m)$. This divisor also divides $m^k$, proving
+the assertion about the gcd.
+
+Finally the Bernoulli recurrence gives $D_k\mid(k+1)!$ and
+$|B_k|\le2^{(k+1)^2}$ by induction. For the latter, each term
+of lower index is bounded by $2^{k^2}$ before the binomial factor,
+and those factors sum to at most $2^{k+1}$.
+Thus $\log |N_k|\le4k^2$ for $k\ge3$.
+Every fixed power of the latter bound is eventually smaller than
+$p^{k-3}$. This proves the second assertion, including arbitrarily
+large thresholds. In fact, for any fixed $A>0$ and $0<b<37$ the same
+argument beats the bound with the extra factor $Ab^k$ at every
+sufficiently large $k$ on this progression. Compare
+$37^3 A(4k^2)^r$ with $(37/b)^k$.
+The formal proof includes this refinement.
+\end{proof}
+
+\paragraph{Checks and status.} The accompanying script reconstructs a 791-digit witness at $k=284$ and evaluates the gcd exactly by \eqref{faul}. The file \texttt{lean/Kellner.lean} checks the three short sums, proves two lifting lemmas and combines the local divisibilities. The polynomial lifting lemma applies after clearing local denominators by a common multiple congruent to one modulo $p$.
+The companion \texttt{lean/KellnerWitness.lean} proves from the natural-number power sums and Mathlib's Bernoulli numerator that, at this witness,
+\[
+ g_{284}(m)=|N_{284}|37^{281},\qquad
+ g_{284}(m)>|N_{284}|(\log|N_{284}|)^r\ \Longleftrightarrow\ r\le151
+\]
+for $r\in\mathbb N$. The sharp cutoff pertains to this one witness. Lean 4.33.1 checks Theorem~\ref{leanresult} through the negation of the proposed eventual bound. The density, stronger subsequence estimates and prescribed-modulus result elsewhere in the paper remain written proofs.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:37 UTC (07:37 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/kellner-gcd}{\texttt{problems/kellner-gcd}}.
+
+\begin{thebibliography}{9}
+\bibitem{IK} B. C. Kellner.
+\href{https://arxiv.org/abs/math/0409223}{On irregular prime power divisors of the Bernoulli numbers}.
+\emph{Math. Comp.} 76 (2007), 405--441.
+\bibitem{K} B. C. Kellner.
+\href{https://doi.org/10.1016/j.jnt.2011.01.004}{On stronger conjectures that imply the Erdős--Moser conjecture}.
+\emph{J. Number Theory} 131 (2011), 1054--1061.
+Conjecture numbering and statement taken from
+\href{https://arxiv.org/pdf/1003.1646v2}{arXiv:1003.1646v2}, pp. 3--4.
+\end{thebibliography}
+\end{document}

@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T15:12:16Z` (`2026-12-17T07:12:16-08:00`)
+Last updated: `2026-12-17T15:49:16Z` (`2026-12-17T07:49:16-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 86 PDFs from LaTeX source, re-verify all 15 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 94 PDFs from LaTeX source, re-verify all 20 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (15 Papers)
+## 2. Lean 4.33.1 Formalizations (20 Papers)
 
-All 15 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 20 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -42,6 +42,23 @@ All 15 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/erdos-moser-shifts.pdf) | [problems/erdos-moser-shifts/lean](problems/erdos-moser-shifts/lean/) | Standalone (no Mathlib) | Quadratic forms for the four shifts, separation of the coefficient ratios and the common-divisor bounds from the local identities. |
 | [Minimum degrees and the edge deck](problems/edge-core/edge-core.pdf) | [problems/edge-core/lean](problems/edge-core/lean/) | Standalone (no Mathlib) | Alternation and vanishing of signed path weights from the four- and five-label card equations. |
 | [Robust hitting and cover times on four graph families](problems/walk-robustness/walk-robustness.pdf) | [problems/walk-robustness/lean](problems/walk-robustness/lean/) | Mathlib `0df444a360ea` | Cover comparison from ordered hitting times and the factor-two commute bound for reversible chains, from finite Bellman equations. |
+| [Counterexamples to Kellner’s gcd conjecture for consecutive power sums](problems/kellner-gcd/kellner-gcd.pdf) | [problems/kellner-gcd/lean](problems/kellner-gcd/lean/) | Mathlib `0df444a360ea` | The complete disproof of the eventual upper bound in Kellner’s Conjecture 3 and the exact finite witness. The density and limsup refinements remain written arguments. |
+| [Lifting the Erdős–Moser congruences through every prime up to 5000](problems/erdos-moser-lifts/erdos-moser-lifts.pdf) | [problems/erdos-moser-lifts/lean](problems/erdos-moser-lifts/lean/) | Standalone (no Mathlib) | The second-order expansion, exceptional valuation step and lifting from a scaled isometry. The derivation of the isometry, residue scan and combination of primes are outside Lean. |
+| [Illumination of symmetrized matroid bodies](problems/hadwiger-matroids/hadwiger-matroids.pdf) | [problems/hadwiger-matroids/lean](problems/hadwiger-matroids/lean/) | Mathlib `0df444a360ea` | The simultaneous weight inequality under rank hypotheses, symmetry and numerical thresholds. The geometric reductions and induction remain on paper. |
+| [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | [problems/edge-degrees/lean](problems/edge-degrees/lean/) | Standalone (no Mathlib) | Path reductions and iteration of attachment removal from the local move rules. Derivation from the edge deck and the component arguments remain on paper. |
+| [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | [problems/c9-votes/lean](problems/c9-votes/lean/) | Mathlib `0df444a360ea` | Both lower bounds, the projection from the fourth upper bound to the fifth and the final budget inequalities. The coloring reduction and exhaustive search for the fourth power remain outside Lean. | 
+
+### Checking papers 87, 89, 91, 92 and 94 in Lean
+
+Each project has a local script, a pinned toolchain and an axiom report. For paper 87, the optional replay below checks all fourteen proof modules again with Lean's kernel checker. The theorem on the eventual logarithmic bound is unconditional. Its stronger density and subsequence claims remain written proofs.
+
+~~~sh
+(cd problems/kellner-gcd/lean && lake exe cache get && REPLAY=1 lake env sh verify.sh)
+(cd problems/erdos-moser-lifts/lean && sh verify.sh)
+(cd problems/hadwiger-matroids/lean && lake exe cache get && lake env sh verify.sh)
+(cd problems/edge-degrees/lean && sh verify.sh)
+(cd problems/c9-votes/lean && lake exe cache get && lake env sh verify.sh)
+~~~
 
 ### Checking the Lean projects for papers 76, 77, 78 and 80
 
@@ -184,6 +201,32 @@ sh problems/balanced-splits/verify.sh
 | [85. Multiple illumination of Schejter's body](problems/schejter/) | The verifier checks both tables and three radius inequalities. The argument concerns a specific complex body. The general real illumination question remains open. |
 | [86. Balanced splits of odd polygons with large total chord length](problems/balanced-splits/) | The proof for odd sizes from 15 onward uses two interval certificates. The smaller cases rely on the unrefereed work of Yorgancı and Codex cited above. The nine-cycle examples in the repository are separate from this proof. |
 
+### Preprints 87–94
+
+Run from the repository root. Use Python 3.11 or later with assertions enabled. Papers 88 and 94 need a 64-bit system with g++ supporting C++17. Paper 88 uses OpenMP. The last script accepts a worker count, here set to six. Its replay checks all four searches.
+
+~~~sh
+sh problems/kellner-gcd/verify.sh
+sh problems/forbidden-ratios/verify.sh
+sh problems/erdos-moser-lifts/verify.sh
+sh problems/kellner-ratios/verify.sh
+sh problems/hadwiger-matroids/verify.sh
+sh problems/edge-degrees/verify.sh
+sh problems/clique-cover/verify.sh
+sh problems/c9-votes/verify.sh 6
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [87. Counterexamples to Kellner’s gcd conjecture for consecutive power sums](problems/kellner-gcd/) | The Python script checks the two seed computations and the exact witness. The formal disproof is independent of the script. |
+| [88. Forbidden ratios of consecutive power sums and prime-power coefficients](problems/forbidden-ratios/) | The C++ programs check the arithmetic, branch coverage and prime powers. The Python example handles one ratio separately. This leaves ratio 2 open. |
+| [89. Lifting the Erdős–Moser congruences through every prime up to 5000](problems/erdos-moser-lifts/) | The program classifies all unit residues in the indicated range. The exponent can vary with the precision. |
+| [90. Uniform bounds for integer ratios of consecutive power sums](problems/kellner-ratios/) | The small-prime examples use exact Bernoulli arithmetic. The general estimates are analytic. |
+| [91. Illumination of symmetrized matroid bodies](problems/hadwiger-matroids/) | The proof uses a finite table of rational bounds. Matroid, multigraph and laminar tests check examples. |
+| [92. Three consecutive degrees in edge reconstruction](problems/edge-degrees/) | The program tests graph replacements, the path rules and a family of examples. The proof is combinatorial. |
+| [93. Cover time on dense weighted expanders](problems/clique-cover/) | The program checks occupation, capacity and transform identities on examples. The large-order estimates require the analytic proof. |
+| [94. Signed votes and finite powers of the nine-cycle](problems/c9-votes/) | The C++ searches and reduction to votes are essential to the fourth-power upper bound. Replaying the search can take substantial time. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -201,4 +244,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 86 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 94 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

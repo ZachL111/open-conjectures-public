@@ -1,0 +1,278 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Lifting the Erdős–Moser congruences through every prime up to 5000},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.96}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The Erdős--Moser equation}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Lifting the Erdős--Moser congruences\\[.15em] through every prime up to 5000\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\begin{abstract}
+Fix a base coprime to all primes up to $5000$ and let the exponent vary over multiples of $\operatorname{lcm}(1,\dots,5000)$. We propose an exact criterion for solving the Erdős--Moser congruence simultaneously modulo the $h$th powers of all these primes. Solvability at $h=14$ implies solvability at every precision, with the exponent allowed to change. The threshold is sharp. A finite check finds $669$ exceptional residues where lifting uses a second coefficient. We also obtain necessary valuations for a single exact solution. The Erdős--Moser conjecture remains open.
+\end{abstract}
+\newcommand{\vp}{v_p}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+
+\section{A sharp lifting threshold}
+Write
+\[
+ E_m(k)=\sum_{1\le j<m}j^k-m^k,\qquad
+ R=\prod_{p\le5000}p,\qquad N=\lcm(1,\ldots,5000),
+\]
+where $p$ denotes a prime. We consider $m>1$ coprime to $R$. For $h\ge3$, let $\mathcal K_h(m)$ consist of the integers $k\ge h$ such that $N\mid k$ and $R^h\mid E_m(k)$. The lower limit on $k$ removes the contribution of nonunits at precision $h$.
+
+\begin{theorem}[Computer-assisted]\label{threshold}
+If $\mathcal K_{14}(m)$ is nonempty, then $\mathcal K_h(m)$ is nonempty for every $h\ge3$. Infinitely many $m$ satisfy the premise. Infinitely many others satisfy $\mathcal K_{13}(m)\ne\varnothing$ and $\mathcal K_{14}(m)=\varnothing$.
+\end{theorem}
+
+For an odd $p\mid R$ write $m=ap+r$, $1\le r<p$, and put
+\[
+ B_p=(p-1)a+r-2,\qquad \delta_p=1+\sigma_p(r).
+\]
+The indicator $\sigma_p(r)$ is defined in Section~\ref{coeff}. It vanishes for $p=3$, and equals $1$ at precisely $669$ of the $1\,547\,464$ pairs $(p,r)$ with $5\le p\le5000$. At $2$ put $B_2=(m-3)/2$ and $\delta_2=2$. Write $e_p=\vp(N)$ and $\vp(0)=\infty$.
+
+\begin{theorem}[Exact criterion]\label{criterion}
+The set $\mathcal K_h(m)$ is nonempty if and only if
+\begin{equation}\label{test}
+ \vp(B_p)\ge\min\{h,e_p+\delta_p\}\qquad(p\mid R).
+\end{equation}
+When nonempty, it consists of the integers $k\ge h$ in a single class modulo
+\[
+ C_h=\prod_{p\mid R}p^{\max(e_p,h-\delta_p)}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{exact}
+If $N\mid k$, $k>0$ and $E_m(k)=0$, then for each odd $p\mid R$,
+\begin{equation}\label{valuation}
+ \vp\big((p-1)m+r-2p\big)=\vp(k)+2+\sigma_p(r).
+\end{equation}
+In particular $5\mid 2m-1$ forces $v_5(4m-7)=v_5(k)+3$.
+\end{corollary}
+
+The hypotheses on $m,k$ match the proposed finite restrictions of the companion preprint \cite{Companion}. All results here are independent of that calculation, with those hypotheses explicit. For the example at $5$, the published divisibility $20\mid k$ for nontrivial solutions \cite{MTU} suffices, by the local argument below. At $2$ the exact identity $v_2(m-3)=v_2(k)+3$ is already \cite[Lemma~12]{MTU}. The cases $r=2$ and $r=(p+3)/2$ are related to the familiar orders of $2$ and $3$ in power-sum tests, including \cite{GMZ}. We treat all residues simultaneously.
+
+\section{Two coefficients of the unit sum}\label{coeff}
+For an odd prime $p\nmid m$ define $q(j)=(j^{p-1}-1)/p$ for $p\nmid j$. Use the signed sum
+\[
+ [f]=\sum_{\substack{1\le j<m\\p\nmid j}} f(j)-f(m).
+\]
+Then $[1]=B_p$. Put $D=[q]$, $G=[q^2]$ and
+\[
+ F(t)=[(1+pq)^t]\qquad(t\ge0).
+\]
+If $k=(p-1)t\ge h$, then $F(t)\equiv E_m(k)\pmod{p^h}$.
+
+\begin{lemma}\label{difference}
+Let $t>u\ge0$, $y=t-u$ and $b=\vp(y)$. For $p\ge5$,
+\begin{equation}\label{differenceeq}
+ F(t)-F(u)\equiv pyD+p^2 y\left(u+\frac{y-1}2\right)G\pmod {p^{b+3}}.
+\end{equation}
+For $p=3$ the first term alone holds modulo $p^{b+2}$.
+\end{lemma}
+\begin{proof}
+The identity $i\binom yi=y\binom{y-1}{i-1}$ gives $\vp\binom yi\ge b-\vp(i)$. For $i\ge3$ and $p\ge5$ we have $i-\vp(i)\ge3$. Expand $(1+pq)^y-1$ through degree two and multiply by $(1+pq)^u\equiv1+upq\bmod p^2$. At $3$ use $i-v_3(i)\ge2$ for $i\ge2$.
+\end{proof}
+
+Suppose $p\ge5$. The constant $B_p$ vanishes modulo $p^2$ precisely when
+\begin{equation}\label{achoice}
+ a\equiv a_0=(r-2)(1+p)\pmod{p^2}.
+\end{equation}
+Evaluate $D,G$ at the representative $0\le a<p^2$ specified by \eqref{achoice}. Define $\sigma_p(r)=1$ if $D\equiv0\bmod p$, and $\sigma_p(r)=0$ otherwise. In the former case define
+\[
+ H=G/2,\qquad L=D/p-H \pmod p .
+\]
+These definitions apply to every $a$ satisfying \eqref{achoice}. Indeed for $1\le j<p$,
+\begin{equation}\label{block}
+ q(j+px)\equiv q(j)+(p-1)j^{p-2}x+p\binom{p-1}{2}j^{p-3}x^2
+ \pmod{p^2}.
+\end{equation}
+The square modulo $p$ also has degree at most two. Sum over $0\le x<a$ and then over the last partial block at $x=a$, subtracting the endpoint. The denominators $2,6$ in the sums of $x,x^2$ are invertible modulo $p^2$, so $D\bmod p^2$ and $G\bmod p$ depend only on $a\bmod p^2$.
+
+\begin{lemma}[Finite calculation]\label{finite}
+For $5\le p\le5000$ the exceptional pairs $\sigma_p(r)=1$ occur at $425$ primes, with $669$ pairs in total. Each has $L\ne0$. Exactly $(11,7),(1093,2),(3511,2)$ have $H=0$ among the exceptional pairs.
+\end{lemma}
+\begin{proof}
+The complete calculation is in \texttt{verify.py}, with the list in \texttt{verify.txt}. For each prime, form the three coefficients in \eqref{block} modulo $p^2$ and those for its square modulo $p$. Call either triple $c_j$. Let $U=\sum_{j=1}^{p-1}c_j$ and $A=\sum_{j<r}c_j$. With $a$ from \eqref{achoice}, compute
+\[
+ U\cdot\left(a,\frac{a(a-1)}2,\frac{a(a-1)(2a-1)}6\right)
+ +(A-c_r)\cdot(1,a,a^2).
+\]
+This gives $D$ or $G$ in the respective modulus. Updating $A$ by $c_r$ at each step visits all residues once. Trial division certifies the primes. The $667$ primes give $1\,547\,464$ tests, of which $669$ have $p\mid D$. The script checks $2D/p-G\not\equiv0\bmod p$ at each of these.
+\end{proof}
+
+\section{Proof of the lifting criterion}
+For $p\ge5$, $N\mid k$ implies $t=k/(p-1)\equiv0\bmod p$. Thus $F(t)\equiv B_p\bmod p^2$, so \eqref{achoice} is necessary when $h\ge3$. Assume this preliminary condition. For distinct nonnegative multiples $t,u$ of $p$, Lemmas~\ref{difference} and \ref{finite} give
+\begin{equation}\label{iso}
+ \vp(F(t)-F(u))=\vp(t-u)+\delta_p .
+\end{equation}
+Indeed if $D$ is a unit the first term in \eqref{differenceeq} suffices. Otherwise the coefficient after dividing by $p^2y$ is $D/p-G/2=L$ modulo $p$, a unit. This proof works for larger $p$ whenever the relevant coefficient is a unit.
+
+For $p=3$, $B_3\equiv0\bmod3$ requires $a\equiv r-2\bmod3$. In a block $3x+1,3x+2$ the quotients are $2x,1+x$ modulo $3$, respectively. The complete block contributes $1$. Including the partial block and subtracting $q(m)$ gives $D\equiv1,2\bmod3$ for $r=1,2$, respectively. Thus \eqref{iso} holds with $\delta_3=1$.
+
+For $p=2$ let $t=k/2$ and use $F(t)=[(1+8q)^t]$, where now $q(j)=(j^2-1)/8$ on odd integers. Put $a=(m-1)/2$. Necessarily $F(0)=a-1\equiv0\bmod8$ for solvability at $h\ge3$. Then
+\[
+ [q]=\binom{a+1}{3}-\frac{a(a+1)}2\equiv1\pmod2.
+\]
+The linear binomial term therefore gives $v_2(F(t)-F(u))=v_2(t-u)+3$, since $3i-v_2(i)\ge4$ for $i\ge2$. In the exponent $k$ the increase is $2$.
+
+\paragraph{Lifting one digit.}
+For $k=Nx$ let $f_p(x)$ be the corresponding unit sum. In each case the preliminary condition follows from \eqref{test}, and was shown necessary. We have
+\[
+ f_p(0)=B_p,\qquad
+ \vp(f_p(x)-f_p(y))=\vp(x-y)+e_p+\delta_p
+ \quad(x\ne y).
+\]
+Hence $x\mapsto (f_p(x)-B_p)/p^{e_p+\delta_p}$ induces an injection and therefore a permutation modulo every power of $p$. Solvability at $h$ is exactly the inequality in \eqref{test}, and the allowed $x$ form one class modulo $p^{\max(0,h-e_p-\delta_p)}$. Combine the classes by the Chinese remainder theorem and take $Nx\ge h$. This proves Theorem~\ref{criterion}.
+
+\paragraph{Sharpness and exact solutions.}
+The largest $e_p+\delta_p$ is $14$ at $2$. For each odd $p\mid R$ choose $r=1$ and solve $B_p\equiv0\bmod p^{e_p+2}$ for $a$, possible because $p-1$ is a unit. These conditions specify classes of $m$ modulo powers of distinct odd primes. Combine them with $m\equiv3\bmod 2^{15}$ to obtain infinitely many examples at all levels. Instead choosing $m\equiv3+2^{14}\bmod 2^{15}$ gives $v_2(B_2)=13$. This proves Theorem~\ref{threshold}.
+
+For an exact solution take $h=k$. The unit sum vanishes modulo $p^k$ and $\vp(k)+\delta_p<k$. Comparing with its value at zero gives $\vp(B_p)=\vp(k)+\delta_p$. Since $pB_p=(p-1)m+r-2p$, this proves Corollary~\ref{exact}. At $5$ the residue $r=3$ has $H=L=3$ by Lemma~\ref{finite}, and $5B_5=4m-7$. Only $20\mid k$ is needed to apply the same proof at this prime.
+
+\section{The four classical shifts}
+Moser's argument \cite{Moree} uses $m\pm1$ and $2m\pm1$. For $p\ge5$ let $W=((p-1)!+1)/p$ and $Q=q(2)$. Under $B_p\equiv0\bmod p$, the values of $D$ for the four shifts are as follows.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Divisible by $p$ & $m-1$ & $m+1$ & $2m-1$ & $2m+1$\\
+\midrule
+$D\bmod p$ & $-W-1$ & $-2(W-2)$ & $-W-Q-2$ & $-2(W+Q-4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $q(ij)\equiv q(i)+q(j)\bmod p$, so $\sum_{j=1}^{p-1}q(j)\equiv q((p-1)!)\equiv W$. Since $q(j+ap)\equiv q(j)-a/j$, summing over the blocks gives
+\[
+ D\equiv aW+\sum_{j<r}q(j)-q(r)
+       -a\left(\sum_{j<r}1/j-1/r\right)\pmod p .
+\]
+Here sums start at $1$. Put $n=(p-1)/2$. Expanding $(2^p-2)/p$ binomially gives $2Q\equiv-\sum_{j=1}^n1/j$. Also $q(p-j)\equiv q(j)+1/j$, hence $\sum_{j=1}^n q(j)\equiv(W+2Q)/2$. Substituting $a\equiv r-2$ and $r=1,p-1,n+1,n$ gives the table, using $q(n)\equiv1-Q$ and $q(n+1)\equiv-1-Q$.
+
+There are six exceptional pairs among these shifts through $5000$. The last four columns use $B_p\equiv0\bmod p^2$.
+\begin{center}
+\begin{tabular}{rlrrrrrr}
+\toprule
+$p$ & Shift & $W$ & $Q$ & $D/p$ & $G$ & $H$ & $L$\\
+\midrule
+5 & $2m-1$ &0&3&1&1&3&3\\
+19 & $m+1$ &2&3&16&16&8&8\\
+41 & $2m-1$ &16&23&15&16&8&7\\
+1187 & $m+1$ &2&345&832&524&262&570\\
+1277 & $m-1$ &1276&384&643&318&159&484\\
+2273 & $2m-1$ &754&1517&993&74&37&956\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program checks the table independently by evaluating the complete-block polynomials at $0,1,2$ and summing their finite differences. Sondow and MacMillan \cite{SM} studied the shift $m-1$ through modulus $(m-1)^2$. Their separate block congruence modulo $p^3$ has a posted proof \cite{Principia}. Our lifting argument is independent of the block congruence.
+
+\paragraph{Effect on the number of bases.}
+If one uses only $\delta_p=1$ at odd primes in \eqref{test}, one recovers the elementary unit count at precision $e_p+1$. Let $s_p$ count exceptional residues at $p$. Of the $p-1$ possible residues $r$, exactly $s_p$ now require one more digit of $a$ at full precision. Thus the natural density of bases satisfying the simultaneous tests for every $h$, divided by the density obtained from the elementary unit count with the same test at $2$, is
+\[
+ \prod_{5\le p\le5000}\left(1-\frac{s_p}{p}\right)
+ \in [0.233906,0.233907).
+\]
+This interval follows from a single rational product in the verifier.
+
+\section{An exceptional prime without an exponent restriction}
+There is also a local description if $(p-1)\mid k$ but $p\mid k$ is no longer imposed. Take $p\ge5$ and $B_p\equiv0\bmod p^2$ with $\sigma_p(r)=1$. At precision $h=3$, $t=k/(p-1)$ must satisfy
+\begin{equation}\label{quad}
+ B_p/p^2+Lt+Ht^2\equiv0\pmod p .
+\end{equation}
+For example, if $m\equiv33\bmod625$, then $p=5$ gives $1+3t+3t^2\equiv0\bmod5$, which has no solution. Thus no positive multiple of $4$ solves $E_m(k)\equiv0\bmod125$ at such a base.
+
+\begin{proposition}
+Suppose $H\ne0$ modulo $p$. There are $\tau,c,d\in\Zp$, with $d$ a unit, and an isometry $Y$ of $\Zp$ onto itself such that
+\[
+ F(t)/p^2=c+d\,Y(t-\tau)^2 \qquad(t\in\Zp).
+\]
+Consequently the number of classes of $t$ modulo $p^{h-2}$ giving $p^h\mid F(t)$ equals the number of square roots of $-c/d$ modulo $p^{h-2}$.
+\end{proposition}
+\begin{proof}
+Expand $F(t)$ using the binomial polynomials $\binom ti$. For $i\ge3$ the quantity $i-\vp(i!)$ is at least $3$ and tends to infinity, by $\vp(i!)\le i/(p-1)$. Thus $f=F/p^2$ is a power series with integral coefficients tending to zero, with reduction equal to the left side of \eqref{quad} as a polynomial. The derivative $f'$ reduces to $L+2Ht$. Its unique zero modulo $p$ lifts to a unique $\tau\in\Zp$ by the ordinary simple-root lifting step. Indeed adding $a p^j$ to the argument changes $f'$ by $2Ha p^j$ modulo $p^{j+1}$ for $j\ge1$.
+
+Translating the series gives $f(\tau+x)=c+d x^2(1+p x U(x))$, with $d\equiv H\bmod p$ and $U$ another integral power series with coefficients tending to zero. Let $V(x)$ be the unique square root of $1+p x U(x)$ congruent to $1$ modulo $p$. Subtracting squares shows $v_p(V(x)-V(y))\ge1+v_p(x-y)$, since $xU(x)$ is $1$-Lipschitz. Hence $Y(x)=xV(x)$ is an isometry. It permutes every finite residue ring, so is onto by completeness. This proves both assertions.
+\end{proof}
+
+\paragraph{Scope and verification.}
+Theorem~\ref{threshold} lets $k$ vary with $h$. It gives neither a common integer exponent at all levels nor a bound excluding exact solutions. The file \texttt{MoserLifts.lean} checks the second-order expansion for a multiple of $p^b$, its signed-sum version and the exact valuation step for an exceptional residue with $p\mid t$. The file \texttt{ResidueLifting.lean} deduces the local criterion, the unique residue class and lifting to every precision from the scaled isometry hypothesis. The residue scan, the derivation of that isometry from the original equation, the final Chinese remainder step and the power-series proposition lie outside the formalization.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:27 UTC (07:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-lifts}{\texttt{problems/erdos-moser-lifts}}.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{Companion} Z.~J.~Lewis. \emph{Divisibility and denominator digits in the Erdős--Moser equation}. Preprint~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser}{95}, 17 December 2026.
+\bibitem{GMZ} Y. Gallot, P. Moree and W. Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation $1^k+2^k+\cdots+(m-1)^k=m^k$ revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\bibitem{Moree} P. Moree.
+\href{https://arxiv.org/abs/1011.2940}{Moser's mathemagical work on the equation $1^k+2^k+\cdots+(m-1)^k=m^k$}. arXiv:1011.2940.
+\bibitem{MTU} P. Moree, H. J. J. te Riele and J. Urbanowicz.
+\href{https://ir.cwi.nl/pub/1498/1498D.pdf}{Divisibility properties of integers $x,k$ satisfying $1^k+\cdots+(x-1)^k=x^k$}.
+\emph{Math. Comp.} 63 (1994), 799--815.
+\bibitem{Principia} PrincipiaMathOrg. \href{https://github.com/PrincipiaMathOrg/math-solutions/blob/a1b33719539381f690f2658716ce496d796bd7c9/mathdb/320644/solution.md}{The supercongruence modulo $p^3$}. MathDB 320644, GitHub.
+\bibitem{SM} J. Sondow and K. MacMillan.
+\href{https://math.colgate.edu/~integers/l34/l34.pdf}{Reducing the Erdős--Moser equation $1^n+\cdots+k^n=(k+1)^n$ modulo $k$ and $k^2$}.
+\emph{Integers} 11 (2011), A34.
+\end{thebibliography}
+\end{document}

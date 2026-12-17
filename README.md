@@ -9,25 +9,25 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T15:12:16Z` (`17 December 2026, 15:12 UTC` / `07:12 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 86 public preprints (756 pages total), 15 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T15:49:16Z` (`17 December 2026, 15:49 UTC` / `07:49 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 94 public preprints (801 pages total), 20 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
 - **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 12 papers
-- **Finite-State Clocks, Word Probabilities, and Markov Chains:** 20 papers
+- **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 21 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 5 papers
+- **Extremal Graph Theory and Graph Complexity:** 7 papers
 - **Extremal Graph Theory and Topological Indices:** 10 papers
-- **Convex Geometry:** 3 papers
-- **Diophantine Equations:** 2 papers
+- **Convex Geometry:** 4 papers
+- **Diophantine Equations:** 6 papers
 
 ## Lean 4.33.1 Formalizations
 
-Fifteen papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+Twenty papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -46,8 +46,13 @@ Fifteen papers in this collection include kernel-checked Lean 4.33.1 formalizati
 | [Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/erdos-moser-shifts.pdf) | [`problems/erdos-moser-shifts/lean`](problems/erdos-moser-shifts/lean/) | Quadratic forms for the four shifts, separation of the coefficient ratios and the common-divisor bounds from the local identities. |
 | [Minimum degrees and the edge deck](problems/edge-core/edge-core.pdf) | [`problems/edge-core/lean`](problems/edge-core/lean/) | Alternation and vanishing of signed path weights from the four- and five-label card equations. |
 | [Robust hitting and cover times on four graph families](problems/walk-robustness/walk-robustness.pdf) | [`problems/walk-robustness/lean`](problems/walk-robustness/lean/) | Cover comparison from ordered hitting times and the factor-two commute bound for reversible chains, from finite Bellman equations. |
+| [Counterexamples to Kellner’s gcd conjecture for consecutive power sums](problems/kellner-gcd/kellner-gcd.pdf) | [`problems/kellner-gcd/lean`](problems/kellner-gcd/lean/) | The complete disproof of the eventual upper bound in Kellner’s Conjecture 3 and the exact finite witness. The density and limsup refinements remain written arguments. |
+| [Lifting the Erdős–Moser congruences through every prime up to 5000](problems/erdos-moser-lifts/erdos-moser-lifts.pdf) | [`problems/erdos-moser-lifts/lean`](problems/erdos-moser-lifts/lean/) | The second-order expansion, exceptional valuation step and lifting from a scaled isometry. The derivation of the isometry, residue scan and combination of primes are outside Lean. |
+| [Illumination of symmetrized matroid bodies](problems/hadwiger-matroids/hadwiger-matroids.pdf) | [`problems/hadwiger-matroids/lean`](problems/hadwiger-matroids/lean/) | The simultaneous weight inequality under rank hypotheses, symmetry and numerical thresholds. The geometric reductions and induction remain on paper. |
+| [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | [`problems/edge-degrees/lean`](problems/edge-degrees/lean/) | Path reductions and iteration of attachment removal from the local move rules. Derivation from the edge deck and the component arguments remain on paper. |
+| [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | [`problems/c9-votes/lean`](problems/c9-votes/lean/) | Both lower bounds, the projection from the fourth upper bound to the fifth and the final budget inequalities. The coloring reduction and exhaustive search for the fourth power remain outside Lean. |
 
-## Published Papers (86 Preprints)
+## Published Papers (94 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -139,6 +144,14 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 84 | [Universal laws for independent sets in subcubic trees](problems/tree-deficits/tree-deficits.pdf) | Orders of growth for consecutive failures of strong log-concavity in trees and graphs, with a universality construction | [Code & checks](problems/tree-deficits/) | 7 | `2026-12-17 15:12:16Z` | `2026-12-17 12:19:08Z` |
 | 85 | [Multiple illumination of Schejter's body](problems/schejter/schejter.pdf) | Ordinary and multiple illumination numbers for a specific complex body, including a product with the disc | [Code & checks](problems/schejter/) | 5 | `2026-12-17 15:12:16Z` | `2026-12-17 12:19:08Z` |
 | 86 | [Balanced splits of odd polygons with large total chord length](problems/balanced-splits/balanced-splits.pdf) | Proposed proof of Tomar 10.6 for odd sizes from 15 onward. Smaller cases rely on the Yorgancı–Codex preprint | [Code & checks](problems/balanced-splits/) | 6 | `2026-12-17 15:12:16Z` | `2026-12-17 12:29:08Z` |
+| 87 | [Counterexamples to Kellner’s gcd conjecture for consecutive power sums](problems/kellner-gcd/kellner-gcd.pdf) | Disproof of Kellner’s Conjecture 3, including a Lean proof of failure beyond every threshold for every fixed logarithmic power | [Code & checks](problems/kellner-gcd/) | 6 | `2026-12-17 15:49:16Z` | `2026-12-17 15:37:14Z` |
+| 88 | [Forbidden ratios of consecutive power sums and prime-power coefficients](problems/forbidden-ratios/forbidden-ratios.pdf) | Excludes ratios 3 through 100,001 and one plus any power of a prime up to 200 in the stated ranges for two power sums. Ratio 2 remains open | [Code & checks](problems/forbidden-ratios/) | 4 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
+| 89 | [Lifting the Erdős–Moser congruences through every prime up to 5000](problems/erdos-moser-lifts/erdos-moser-lifts.pdf) | Precision 14 suffices under the exponent and unit conditions, allowing the exponent to vary. Precision 13 can fail | [Code & checks](problems/erdos-moser-lifts/) | 5 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
+| 90 | [Uniform bounds for integer ratios of consecutive power sums](problems/kellner-ratios/kellner-ratios.pdf) | An upper bound for the exponent and uniqueness for fixed base within each nonsingular irregular class | [Code & checks](problems/kellner-ratios/) | 4 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
+| 91 | [Illumination of symmetrized matroid bodies](problems/hadwiger-matroids/hadwiger-matroids.pdf) | Opposite pairs and equality cases for loopless matroids, with extensions to sums of rank functions and laminar constraints | [Code & checks](problems/hadwiger-matroids/) | 8 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
+| 92 | [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | Three consecutive degrees forced in each smallest residual component of a counterexample after removing separated degree classes | [Code & checks](problems/edge-degrees/) | 5 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
+| 93 | [Cover time on dense weighted expanders](problems/clique-cover/clique-cover.pdf) | A proposed proof of the Aldous–Fill inequality for sufficiently large dense weighted expanders under fixed bounds | [Code & checks](problems/clique-cover/) | 8 | `2026-12-17 15:49:16Z` | `2026-12-17 15:27:46Z` |
+| 94 | [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | Upper bounds of 341 and 1,534 for the fourth and fifth strong powers. The asymptotic capacity remains open | [Code & checks](problems/c9-votes/) | 5 | `2026-12-17 15:49:16Z` | `2026-12-17 15:35:01Z` |
 
 ## Supporting Shared Verification Directories
 

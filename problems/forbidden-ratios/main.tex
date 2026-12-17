@@ -1,0 +1,218 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Forbidden ratios of consecutive power sums and prime-power coefficients},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.966}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Forbidden ratios of power sums}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Forbidden ratios of consecutive power sums\\[.15em] and prime-power coefficients\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a finite certificate that no integer from $3$ through $100\,001$ occurs as a ratio of consecutive power sums, either for the first $m-1$ positive integers with $m\ge4$, or for the first $m$ positive odd integers with $m\ge2$. We also exclude $p^s+1$ for every prime $p\le200$ and every positive integer $s$. The results apply uniformly to every positive integral exponent. The certificate uses irregular pairs and the helpful pairs of Baoulina and Moree. In particular it treats the ratio $6780$ discussed in their work. The ratio $2$, including the original Erdős--Moser equation, remains open.
+\end{abstract}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+
+\section{The two equations}
+For integers $m,k\ge1$ put
+\[
+ S_k(m)=\sum_{j=1}^{m-1}j^k,\qquad T_k(m)=\sum_{j=1}^m(2j-1)^k.
+\]
+Kellner \cite{K} conjectured that $S_k(m+1)/S_k(m)$ is never an integer for $m\ge4$. Baoulina and Moree \cite[Theorem~4]{BM} excluded the integers from $3$ to $1501$. Baoulina \cite[Theorem~1]{B} obtained the same range for $T_k(m+1)/T_k(m)$ when $m>1$. We use their method to propose the following extension.
+
+\begin{theorem}[Computer-assisted]\label{main}
+For every integer $2\le a\le100\,000$ and every positive integer $k$, both of the following equations have no solutions in the indicated ranges:
+\begin{align}
+ a S_k(m)&=m^k  &&(m\ge4),\label{ord}\\
+ a T_k(m)&=(2m+1)^k &&(m\ge2).\label{odd}
+\end{align}
+\end{theorem}
+The ratios are obtained by adding $1$ to $a$. The exponent $k$ has no upper bound in Theorem~\ref{main}. The case $a=1$ is outside the range.
+
+\begin{theorem}[Computer-assisted]\label{powers}
+Both conclusions hold also for $a=p^s$ with $p$ prime, $p\le200$ and $s\ge1$ arbitrary.
+\end{theorem}
+The remark at the end of \cite[Section~5]{BM} excludes $37^s+1$ in the ordinary case for $s\equiv0,1,7,9,11\bmod12$. Theorem~\ref{powers} covers all residue classes for both sums.
+
+\paragraph{The example $a=6779$.}
+Baoulina and Moree \cite[Sections 6--7]{BM} single out the ratio $6780$. Their Theorem~6 and Proposition~7 give
+\[
+ k\equiv3994\pmod{6778},\qquad 60\mid k
+\]
+for any solution of \eqref{ord} with this coefficient. These imply $k\equiv119220\bmod203340$. A single auxiliary prime, $q=203341$, now suffices. As verified directly in \texttt{example.py}, the pair $(119220,203341)$ is helpful for $6779$ in the sense defined below. Thus this exponent class is impossible. The general certificate also treats \eqref{odd} at this coefficient, without assuming the divisibility in Proposition~7.
+
+\section{The exclusion test}
+For odd $k$, pairing the integers in $S_k(m)$ modulo $m-1$ gives $m-1\mid 2S_k(m)$. Equation~\eqref{ord} would give $m-1\mid 2$. For the odd bases, pairing terms modulo $2m$ gives $m\mid T_k(m)$ and hence $m\mid1$ under \eqref{odd}. Thus only even $k$ need be considered.
+
+Write $B_r$ for the Bernoulli numbers with $B_1=-1/2$. A prime $p\ge5$ and an even $2\le r\le p-3$ form an irregular pair $(r,p)$ if $p$ divides the numerator of $B_r$. We use the following input from \cite[Theorem~6]{BM} and \cite[Theorem~3]{B}, with theorem numbering as in the arXiv versions.
+
+\begin{lemma}[Baoulina--Moree and Baoulina]\label{input}
+Every prime $p$ dividing the base on the right of \eqref{ord} or \eqref{odd} is at least $5$ and has an irregular pair $(r,p)$ with $k\equiv r\bmod(p-1)$.
+\end{lemma}
+
+In particular this applies to every prime dividing $a$. Call $(t,q)$ helpful for $a$ if $q\ge5$ is prime, $q\nmid a$, $t$ is even with $2\le t\le q-3$, $(t,q)$ is not irregular, and
+\begin{equation}\label{leaf}
+ a S_t(x)\not\equiv x^t\pmod q \qquad(1\le x<q).
+\end{equation}
+The following common test is \cite[Lemma~11]{BM} and \cite[Lemmas 8--9]{B}.
+
+\begin{lemma}
+If $(t,q)$ is helpful for $a$, then neither equation has a solution with $k\equiv t\bmod(q-1)$.
+\end{lemma}
+\begin{proof}
+The sum of all $t$th powers over the field is zero, so $S_t(x)$ is periodic modulo $q$ in its argument. Since $t$ is even, $S_t((q+1)/2)$ vanishes modulo $q$ as well. By matching the odd numbers with twice the residues starting at $(q+1)/2$ we get
+\[
+ T_t(m)\equiv2^tS_t\big(m+(q+1)/2\big)\pmod q.
+\]
+Since $k,t>0$ and $k\equiv t\pmod{q-1}$, the $k$th and $t$th powers agree in the field, even at zero. In \eqref{ord} take $x\equiv m\bmod q$. In \eqref{odd} take $x\equiv m+(q+1)/2\bmod q$ and divide by $2^t$ in the field. In both cases \eqref{leaf} forces $x\equiv0\bmod q$. This puts $q$ in the right-hand base, contrary to Lemma~\ref{input}.
+\end{proof}
+
+\section{Checking the irregular pairs}
+Let $g$ be a primitive root modulo $p\ge5$ with $1<g<p$. For even $2\le r\le p-3$ put
+\[
+ J_p(r)=\sum_{j=1}^{p-1}\floor{gj/p}j^{r-1}\pmod p.
+\]
+We use $J_p(r)=0$ as the irregular-pair test. Indeed the power-sum formula gives $S_r(p)\equiv pB_r\bmod p^2$, since the Bernoulli denominators through $r$ are prime to $p$ and $r+1<p$. Permuting residues by $j\mapsto gj-p\floor{gj/p}$ and expanding modulo $p^2$ gives
+\[
+ (g^r-1)B_r\equiv r g^{r-1}J_p(r)\pmod p .
+\]
+Both multipliers are units. Thus the test is exact.
+
+\paragraph{All indices of one prime.}
+To avoid a quadratic scan in $p$ we use an exact convolution, adapting the implementation from the companion Erdős--Moser paper (Preprint~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser}{95}). Set $L=(p-1)/2$ and
+\[
+ C_j=\sum_{\substack{1\le x<p\\\log_g x\equiv j\bmod L}}
+          \frac{\floor{gx/p}}{x}\pmod p\quad(0\le j<L).
+\]
+Then $J_p(2i)=\sum_j C_j g^{2ij}$ modulo $p$. Take the smallest power of two $n\ge2L$ and two arrays of length $n$, with unspecified positions zero,
+\[
+ U_j=C_jg^{j^2}\ (0\le j<L),\qquad
+ V_{j\bmod n}=g^{-j^2}\ (-L<j<L).
+\]
+Use representatives in $[0,p-1]$. By $j^2-(i-j)^2=2ij-i^2$, cyclic convolution at $1\le i<L$ gives $g^{-i^2}J_p(2i)$ modulo $p$.
+
+The verifier computes this integer convolution using number-theoretic transforms modulo $998244353$ and $1004535809$. It checks the primality of each modulus, that $3$ is a nonsquare in both fields and that $n\le2^{21}$, which divides both group orders. Thus raising $3$ to the group order divided by $n$ gives a root of exact order $n$. Each integer output is at most $L(p-1)^2$, smaller than the product of the two moduli. Chinese remaindering therefore recovers the exact outputs before reduction modulo $p$.
+
+\section{The certificate}
+The file \texttt{trees.txt} has one tree per initial class. Each starts with $a,p,r$, where $p$ is the least prime divisor of $a$ and $(r,p)$ is irregular. We skip $a$ if any prime divisor fails Lemma~\ref{input} for every index. For each remaining $a$ the verifier recomputes the entire list for $p$ and requires exactly one tree per index, in order.
+
+A node represents $k\equiv c\bmod D$, initially $(c,D)=(r,p-1)$. A negative token $-b$ splits it into the $b$ classes
+\[
+ k\equiv c+jD\pmod{bD},\qquad 0\le j<b.
+\]
+The subtrees immediately follow in this order. A positive token $q$ ends the branch. The verifier checks $q-1\mid D$ and every condition of helpfulness at $t=c\bmod(q-1)$. In particular it directly checks $J_q(t)\ne0$ and all $q-1$ inequalities in \eqref{leaf}. It constructs the powers in primitive-root order and accumulates the prefix sums in increasing residue order. The splitting is exhaustive, so induction from the leaves excludes every initial class.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Count or maximum\\
+\midrule
+Primes from $5$ to $100\,000$ & $9590$\\
+Irregular primes and pairs & $3789$ and $4795$\\
+Coefficients surviving the prime test & $4426$\\
+Initial classes & $5465$\\
+Splits and leaves & $12\,693$ and $28\,716$\\
+Maximum depth & $9$\\
+Largest auxiliary prime & $28\,846\,897$\\
+Residues checked at leaves, with multiplicity & $1\,504\,246\,778$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact run is recorded in \texttt{verify.txt}. It verifies the exclusion of every initial class and hence proves Theorem~\ref{main}. The tree also excludes coefficients outside the range whenever the same initial prime divides them and they agree with the original coefficient modulo every leaf prime for all its trees, as in \cite[Corollary~8]{BM}.
+
+\section{An unrestricted exponent in the coefficient}
+For Theorem~\ref{powers} we sieve two variables together. By Lemma~\ref{input} it suffices to consider irregular $p\le200$. Start at modulus $D=p-1$ with every pair $(s,k)\bmod D$ for which $(k\bmod D,p)$ is irregular. Even $s\equiv0\bmod D$ is retained, since the actual $s$ may be a positive multiple of $D$.
+
+For each prime $5\le q\le60\,000$ with $q\ne p$ and $q-1\mid D$, the residue class determines both $a=p^s\bmod q$ and $t=k\bmod(q-1)$. Delete a pair if $(t,q)$ is helpful for this $a$. To pass from $D$ to $bD$, replace each survivor by all $b^2$ lifts, adding $iD$ and $jD$ to its coordinates for $0\le i,j<b$. Sieve first at $D=p-1$, then use the successive factors
+\[
+ 2,\ 2,\ 3,\ 5,\ 7,\ 2,\ 3,\ 5,\ 11,\ 2,\ 13,\ 3
+\]
+until no pair remains. The following table gives the first empty modulus in this procedure.
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+$p$ & Final $D$ & $p$ & Final $D$\\
+\midrule
+37 & $90\,720$ & 103 & $257\,040$\\
+59 & $209\,008\,800$ & 131 & $109\,200$\\
+67 & $55\,440$ & 149 & $372\,960$\\
+101 & $13\,860\,000$ & 157 & $156$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=37$ the successive survivor counts are $15,44,93,334,151,7,5,0$. The file \texttt{powers.cpp} checks this argument independently of the transform and the tree certificate. It tests irregularity by summing powers directly modulo $q^2$, using $S_t(q)\equiv q B_t\bmod q^2$. All products here are smaller than $60\,000^4<2^{64}$. The complete output in \texttt{powers.txt} records the elimination of all eight primes, proving Theorem~\ref{powers}.
+
+\paragraph{Scope.}
+Both calculations extend the helpful-pair method. We claim no new restriction on the remaining case $a=1$. The calculation uses integer arithmetic and has no formal verification.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:27 UTC (07:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/forbidden-ratios}{\texttt{problems/forbidden-ratios}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{B} I. N. Baoulina.
+\href{https://arxiv.org/abs/1804.04646}{On the unsolvability of certain equations of Erdős--Moser type}. arXiv:1804.04646.
+\bibitem{BM} I. N. Baoulina and P. Moree.
+\href{https://arxiv.org/abs/1510.06064}{Forbidden integer ratios of consecutive power sums}. arXiv:1510.06064.
+\bibitem{K} B. C. Kellner.
+\href{https://arxiv.org/abs/1003.1646}{On stronger conjectures that imply the Erdős--Moser conjecture}. arXiv:1003.1646.
+\end{thebibliography}
+\end{document}

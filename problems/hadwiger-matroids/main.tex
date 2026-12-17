@@ -1,0 +1,660 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Illumination of symmetrized matroid bodies},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Illumination of symmetrized matroid bodies}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Illumination of symmetrized matroid bodies\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\begin{abstract}
+We prove Hadwiger's covering bound for the unconditional hull of the
+independence polytope of every loopless matroid. The illuminating
+directions come in opposite pairs. We save at least one pair unless
+the body is a parallelotope, and characterize equality in matroid terms.
+The proof splits off any minimal set of dual density at least two by
+adjusting the weight of a single coordinate. In the remaining case,
+conditioning a random order on its largest element and counting
+basis exchanges suffice. The result extends to matroid rank sums with arbitrary overlapping
+supports by a projection argument.
+\end{abstract}
+
+\section{Statement and background}
+
+A direction $u$ illuminates $x\in\partial K$ if $x+tu\in\operatorname{int}K$
+for some $t>0$. Write $I(K)$ for the least number of directions
+illuminating the boundary. Hadwiger's conjecture~\cite{Had,SV} asks if
+$I(K)\le 2^d$ in dimension $d$, with equality only for parallelotopes.
+Equivalently, one covers $K$ by translates of a common smaller positive
+homothet.
+
+Let $M$ be a loopless matroid of rank $k$ on a set $V$ of size
+$d\ge1$. Its rank function is denoted by $\rho$. Define
+\[
+ K_M=\left\{x\in\R^V:\ \sum_{i\in A}|x_i|\le\rho(A)
+                    \quad(\varnothing\ne A\subseteq V)\right\}.
+\]
+In each orthant this is a reflected copy of the independence
+polytope. We write $Q=M^*$, $q$ for its rank function, and
+$r=q(V)=d-k$.
+
+\begin{theorem}\label{thm:main}
+The body $K_M$ can be illuminated by at most $2^{d-1}$ pairs of
+opposite directions. If $M$ is a direct sum of rank-one matroids
+on one or two elements, then $K_M$ is a parallelotope and
+$I(K_M)=2^d$. In all other cases $2^{d-1}-1$ pairs suffice.
+\end{theorem}
+
+Thus the same bounds on the number of \emph{pairs} hold for the
+X-ray number, the least number of line directions such that through
+every boundary point some line in one of those directions meets
+the interior. This proves the X-ray bound of Bezdek and Zamfirescu
+and answers Lassak's opposite-pair question for this class,
+as discussed in~\cite[Remark 25]{SVS}.
+
+Sun and Vritsiou~\cite{SVS,SV} treat permutation-invariant unconditional
+bodies and several further classes, including all unconditional bodies
+in dimensions three and four. Uniform matroids fall in the first class.
+The immediate predecessor is the GitHub research note~\cite{Sauers},
+which proves the covering bound in several matroid cases and reduces
+the rest to sizes at most 19. We use its idea of assigning orders
+to signs, including its random-order test and its focus on dense
+restrictions of the dual. Our weights for the dense case need not
+arise from orders. The proof below is independent of the finite
+reduction and tables in that note. It leaves the general illumination
+problem open, including the case of arbitrary simplicial complexes
+in place of matroids.
+
+\section{Illumination at a signed basis}
+
+We recall the description by signed bases. For a basis $B$, let
+$x_i=\sigma_i\in\{-1,1\}$ on $B$ and $x_i=0$ otherwise. These points
+generate $K_M$ by convex hull. Indeed, maximize a linear functional
+by ordering the coordinates in decreasing absolute coefficient,
+choosing signs to agree, and greedily extending an independent set
+in that order. The chosen basis saturates the rank bound for every
+prefix. Summation by parts proves optimality. A direction illuminating
+one generator also illuminates every boundary point in a convex
+combination using it with positive coefficient, by scaling the step
+by that coefficient. Thus it suffices to illuminate the generators.
+
+Put $D=V\setminus B$, a basis of $Q$. Call a nonempty $A\subseteq V$
+\emph{tight} at $B$ if
+\[
+ |B\cap A|=\rho(A),\qquad\text{equivalently}\qquad
+ q(V\setminus A)+|D\cap A|=r.
+\]
+The equivalence follows from duality. A direction $u$ works precisely
+when
+\begin{equation}\label{eq:der}
+ \sum_{i\in A\cap B}\sigma_i u_i+\sum_{j\in A\cap D}|u_j|<0
+ \qquad\text{for every tight }A .
+\end{equation}
+These are the right derivatives at zero of the active inequalities.
+For sufficiently small steps all terms are affine and all slack
+inequalities remain strict.
+
+For a choice of signs $s$ on $V$ take $u_i=-s_i w_i$ with $w_i>0$.
+If $s$ agrees with $\sigma$ on $B$, condition~\eqref{eq:der} reduces to
+$2w(A\cap D)<w(A)$, with $w(S)=\sum_{i\in S}w_i$. In particular,
+assign weights $1,2,4,\ldots,2^{d-1}$ in a chosen order. For $j\in D$
+write $C_j$ for the fundamental circuit of $j$ in $B\cup\{j\}$ with
+$j$ removed. A sufficient condition is
+\begin{equation}\label{eq:order}
+ \text{for each }j\in D,\ \text{some }i\in C_j\text{ is above }j
+ \text{ in the order}.
+\end{equation}
+Indeed, $B\cap A$ spans a tight $A$, so $C_j\subseteq B\cap A$ for
+$j\in D\cap A$. The highest element of $A$ belongs to $B$ and its
+weight exceeds the sum of all lower weights.
+
+\section{Reductions and the dense case}
+
+A family of pairs for a product is obtained from the Cartesian
+product of two centrally symmetric families of directions.
+A common small step works in the two factors. In particular a
+coloop splits off an interval. The free matroid gives a cube.
+
+\paragraph{Parallel elements.}
+If $e,f$ are parallel, a direction family for $M\setminus f$
+gives one of twice the size for $M$. Replace the $e$-coordinate $u_e$
+by either $(u_e,0)$ or $(0,u_e)$ on $(e,f)$. Indeed the map
+replacing these two point coordinates by $|x_e|+|x_f|$ and leaving
+the others unchanged has $K_M$ as the preimage of $K_{M\setminus f}$,
+by the rank inequalities. For a signed basis using one of the pair,
+use the direction moving that coordinate, with the old signed basis
+using $e$ with the same sign. When neither occurs either copy works.
+The absolute value on the image coordinate preserves interior by sign
+symmetry, and the preimage of the interior is open. Opposite pairs
+remain opposite.
+
+It therefore suffices to prove the strict saving for every simple
+matroid of positive corank. Indeed, if the simplification is free,
+$K_M$ is a product of cross-polytopes, one for each parallel class.
+A class of size $m\ge3$ uses $2m<2^m$ directions in pairs,
+by illuminating vertices individually. The other factors are intervals
+or parallelograms. A parallelotope needs $2^d$ directions since each
+direction illuminates at most one vertex, as one sees on a cube.
+
+We proceed by induction on $d$ for simple matroids of positive corank.
+After removing any coloops, suppose $Q$ is loopless. For $r=1$,
+$M$ is uniform of rank $d-1$ and $d\ge3$. Use all sign vectors except
+the two constant ones. Among the first three positions, cyclically,
+choose the first $i$ whose sign equals its successor's, and put $i$
+highest. Choose the rest in a fixed order. For a basis missing $j$,
+if its signs are constant, complete them by the opposite sign.
+The chosen highest index cannot be $j$. Otherwise both completions
+are available, and flipping $j$ prevents it from being chosen in
+both. This proves~\eqref{eq:order} and the opposite-pair assertion.
+
+\begin{lemma}\label{lem:split}
+Suppose $r\ge2$ and some nonempty $X\subseteq V$ satisfies
+$|X|\ge2q(X)$. Then the strict saving follows from induction.
+\end{lemma}
+
+\begin{proof}
+Choose $X$ inclusion-minimal and write $b=q(X)\ge1$. Removing any
+one element shows that $|X|=2b$, since $Q$ has no loops.
+Fix $i_0\in X$. For each $s\in\{-1,1\}^X$ assign weights
+\[
+ w_i=2\ (i\ne i_0),\qquad
+ w_{i_0}=2+(-1)^{|\{i\in X:s_i=1\}|}.
+\]
+These weights are invariant under $s\mapsto-s$ because $|X|$ is even.
+
+Fix a signed basis $B$. We claim that we can extend its signs on
+$X\cap B$ to $s$ so that for every tight $A$ meeting $X$, with
+$W=A\cap X$,
+\begin{equation}\label{eq:split}
+                 2w(D\cap W)<w(W).
+\end{equation}
+Tightness means $D\setminus A$ spans $V\setminus A$ in $Q$.
+Independence of $D$ and submodularity give
+\[
+ |D\cap W|\le q\bigl(X\cup(V\setminus A)\bigr)-q(V\setminus A)
+              \le b-q(X\setminus A).
+\]
+If $W\ne X$, minimality gives $2q(X\setminus A)>|X\setminus A|$,
+and hence $2|D\cap W|<|W|$. The margin at weight two is at least
+two and the adjustment changes it by at most one. The same applies
+when $W=X$ and $|D\cap X|<b$. The only tie has $W=X$ and
+$|D\cap X|=b$. Choose the parity to decrease the weight of $i_0$
+if $i_0\in D$ and increase it otherwise. A free sign exists, and this
+one choice works simultaneously for all tight sets.
+
+Combine every direction $(-s_iw_i)_{i\in X}$ with every direction
+for $M\setminus X$ scaled by a sufficiently small positive constant.
+In dimension zero use a single empty vector. For sets meeting $X$,
+\eqref{eq:split} gives a strict margin that survives the perturbation.
+For the other sets, extend $B\setminus X$ to a basis of $M\setminus X$
+with arbitrary signs on added elements. No added element can lie
+in a tight $A$ disjoint from $X$, because $B\cap A$ already spans it.
+Thus~\eqref{eq:der} for the extension supplies exactly the inequalities
+needed there. Finiteness permits a common scale.
+
+The deletion has corank $r-b$. If positive, induction saves a pair.
+Otherwise it is free and we take all sign vectors on $V\setminus X$.
+Each signed basis has $2^r$ completions, at most one parity constraint,
+and therefore at least $2^{r-1}\ge2$ working choices. They cannot be
+opposite because the nonempty basis has prescribed signs.
+We may delete any one opposite pair.
+\end{proof}
+
+\section{Random orders in the remaining case}
+
+We now have $d<2r$, or $k<r$. For $k=2,3$ take a collection of
+$(k-1)$-sets meeting every $k$-set by containment. For $k=2$ use
+all singletons except one. For $k=3$ use all pairs within the parts
+of a balanced bipartition. Put each selected set highest and take
+all its signs with a common sign on the remaining coordinates,
+using $2^k$ directions per set. Since $|C_j|\ge2$ by simplicity,
+\eqref{eq:order} holds for every basis containing the set. The
+counts of sets are $d-1$ for $d\ge5$ and
+$\binom{\lfloor d/2\rfloor}{2}+\binom{\lceil d/2\rceil}{2}$
+for $d\ge7$, respectively. Both are strictly below $2^{d-k}$
+at the smallest dimension and grow by at most a factor two per step.
+Rank one is impossible here.
+
+Assume henceforth $4\le k<r$. Discard one fixed pair of opposite
+full sign vectors. Independently for each remaining pair choose
+a uniform random order and use it for both vectors as in
+\eqref{eq:order}. For a fixed basis $B$ let $p_B$ be the probability
+that one order works. Each of the $2^{k-1}$ sign pairs on $B$ has
+$2^r$ trials, except the pair hit by the deletion, which has one
+fewer. Put
+\begin{equation}\label{eq:u}
+ U_{k,r}(p)=\binom{k+r}k(1-p)^{2^r-1}
+       \bigl(1+(2^{k-1}-1)(1-p)\bigr).
+\end{equation}
+The expected number of missed signed basis pairs is
+$\binom dk^{-1}\sum_B U_{k,r}(p_B)$. It suffices to prove
+\begin{equation}\label{eq:budget}
+                 \sum_B U_{k,r}(p_B)<\binom dk.
+\end{equation}
+
+\begin{lemma}\label{lem:rec}
+Let $f_2(t)=2/(2+t)$ at nonnegative integers $t$. For $k>2$ put
+\[
+        f_k(t)=\frac{k}{k+t}\,
+            \widetilde f_{k-1}\left(\frac{(k-2)t}{k}\right)
+\]
+at those integers, where the tilde denotes linear interpolation between
+successive integer values. Then $p_B\ge f_k(r)$. If at least $a$
+of the sets $C_j$ have size at least three, we have
+\[
+        p_B\ge \frac{k}{k+r}\,
+            \widetilde f_{k-1}\left(r-\frac{2r+a}{k}\right)
+            \qquad(k>2).
+\]
+Also $p_B\ge(2/3)^r$.
+\end{lemma}
+
+\begin{proof}
+The bounds apply to arbitrary lists of $r$ subsets $C_j$ of a
+$k$-set, each of size at least two, with a separate outside element
+$j$ per entry. For $k=2$ the highest element must be in the $2$-set
+and this suffices. For $k>2$ the highest must again lie in the
+$k$-set. If it is $v$, the $t_v$ constraints with $v\in C_j$
+disappear. All others remain unchanged in a uniform order. Thus
+\[
+ p_B\ \ge\ \frac1{k+r}\sum_{v\in B}f_{k-1}(r-t_v).
+\]
+Each interpolant is positive, decreasing and convex by induction.
+Composition with a positive rescaling and multiplication by
+$k/(k+t)$ preserve these properties, since a product of positive
+decreasing convex functions is convex. Sampling on the integers and
+interpolating preserves them as well. Jensen's inequality and
+$\sum_v t_v\ge 2r+a$ give the result. For the last bound, the same
+induction with $(2/3)^{r-t_v}$ uses
+$\sum_v(3/2)^{t_v}\ge\sum_v(1+t_v/2)\ge k+r$.
+The base case follows from $(3/2)^r\ge1+r/2$.
+\end{proof}
+
+For $r\ge11$ the bound $p_B\ge(2/3)^r$ gives
+\[
+ U_{k,r}(p_B)\le 8^r\exp\bigl(-(1-2^{-r})(4/3)^r\bigr)<1 .
+\]
+Indeed $(1-2^{-11})(4/3)^{11}>2.1\cdot11$ and the left side
+grows by a factor greater than $4/3$ per step, while $\log 8<2.1$.
+For $r=10$ substitute $k=9$ and $p=17341/10^6<(2/3)^{10}$ in
+\eqref{eq:u} to obtain $U<1$. At fixed $p$ this expression increases
+with $k$.
+
+For the smaller values, the following table gives strict upper bounds
+on $U_{k,r}(p_B)$. The column $a$ gives the required number of $C_j$
+of size at least three. Each line is a rational calculation from
+Lemma~\ref{lem:rec}.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$k$ & $r$ & $a$ & upper bound\\
+\midrule
+$4$ & $6$ & 0 & $0.19$\\
+$4,\ldots,r-1$ & $7$ & 0 & $0.77$\\
+$4,\ldots,r-1$ & $8$ & 0 & $0.13$\\
+$4,\ldots,r-1$ & $9$ & 0 & $0.005$\\
+$5$ & $6$ & $0,\ 1$ & $1.74,\ 0.96$\\
+$4$ & $5$ & $0,\ 1,\ 2,\ 3$ & $1.98,\ 1.11,\ 0.62,\ 0.25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, one may round every entry of the recurrence
+down to a multiple of $10^{-6}$. Start at $L_2(t)=\lfloor2\cdot
+10^6/(2+t)\rfloor$. For $k>2$ write $2t=kh+c$ with $0\le c<k$,
+and take
+\[
+ L_k(t)=\left\lfloor
+ \frac{(k-c)L_{k-1}(t-h)+c L_{k-1}(t-h-1)}{k+t}
+ \right\rfloor ,
+\]
+omitting a zero term. In the last step use $2t+a$ instead of $2t$
+for the division. For example the last line uses the numerators
+$177777,192592,207407,229629$. Substitution in~\eqref{eq:u}
+verifies the bounds. Only the last two lines need further argument.
+
+\section{Counting exchanges}
+
+Write $m=m(B)$ for the number of $C_j$ of size two, so $a=r-m$
+is available. We first claim that
+\begin{equation}\label{eq:charge}
+       \sum_B \left(1+\frac{(k-2)m(B)}{3r}\right)\le\binom dk .
+\end{equation}
+Indeed, for each of the $m$ indices $j$, replacing any
+$v\in B\setminus C_j$ by $j$ produces a dependent $k$-set with a
+unique circuit, of size three. The resulting set can be reached from
+at most $3r$ bases, since one must remove a circuit element and insert
+an outside element to return to a basis. This proves the claim.
+For $(k,r)=(5,6)$ a basis with $m=6$ contributes $2$ on the left
+and has $U<1.74$. Every other basis has $U<0.96$. Thus
+\eqref{eq:budget} follows.
+
+We finish with $(k,r)=(4,5)$. Put $H(B)=1+2m(B)/15$.
+For $m=5$ regard the five pairs $C_j$ as edges, allowing
+repetitions, on the four vertices of $B$. Call $B$ exceptional
+if $m=5$ and every vertex has at least two \emph{distinct} neighbors.
+
+\begin{lemma}\label{lem:cost}
+If $m=5$ and $B$ is not exceptional, then $p_B\ge 0.184$,
+so $U_{4,5}(p_B)<5/3=H(B)$.
+\end{lemma}
+\begin{proof}
+Write $t_v$ for the degrees, with multiplicity. They sum to ten.
+If the sorted degrees are different from $(2,2,3,3)$, convexity gives
+\[
+ p_B\ge\frac1{9}\sum_v f_3(5-t_v)
+ \ge \frac1{9}\min\{f_3(4)+3f_3(2),\,3f_3(3)+f_3(1)\}>0.184 .
+\]
+Indeed a minimum degree at most one gives the comparison with
+$(1,3,3,3)$ by balancing, and otherwise a maximum of at least four
+gives $(2,2,2,4)$. The values $f_3(1),\ldots,f_3(4)$ are
+$2/3,7/15,1/3,11/42$.
+
+For degrees $(2,2,3,3)$, a vertex with just one neighbor forces either
+two disjoint pairs of multiplicities two and three, or a path of
+multiplicities $2,1,2$. To see this, remove the edges at that vertex.
+Its neighbor has either no degree left or one, which forces the
+remaining edges. Deleting either degree-three vertex leaves a doubled
+edge. Conditional on that vertex coming first from the top, the
+remaining probability is $1/2$ instead of the bound $f_3(2)=7/15$,
+since the largest of two endpoints and two outside elements must
+be an endpoint. Thus
+$p_B\ge 8/45+2(1/2-7/15)/9>0.184$.
+The conclusion follows from~\eqref{eq:u}.
+\end{proof}
+
+Each exceptional basis has ten distinct adjacent bases
+$B'=B-v+j$ with $v\in C_j$. Every one has $m(B')\le4$.
+Indeed, write $C_j=\{v,u\}$ and choose $C_\ell=\{v,w\}$ with
+$w\ne u$. The four-set $\{j,u,\ell,w\}$ is a circuit. It has
+rank three, and any three span $\{v,u,w\}$, since a complete pair
+$\{j,u\}$ or $\{\ell,w\}$ recovers $v$ and then the other missing
+element. This is the fundamental circuit of $\ell$ at $B'$.
+
+Charge $1/30$ to each of these ten neighbors. The excess of an
+exceptional basis over $H$ is less than $1.98-5/3<10/30$.
+A basis with $m\le4$ receives at most $(20-2m)/30$, since $2m$
+of the twenty exchanges give dependent sets. For $m=4,3$ or
+$m\le2$ respectively, the table gives
+\[
+ U_{4,5}(p_B)+\frac{20-2m}{30}
+ \ <\ \begin{cases}
+  1.11+12/30 & (m=4),\\
+  0.62+14/30 & (m=3),\\
+  0.25+20/30 & (m\le2)
+ \end{cases}
+ \ <\ H(B).
+\]
+Lemma~\ref{lem:cost} deals with all remaining bases. Summing and
+using~\eqref{eq:charge} proves~\eqref{eq:budget}, hence the existence
+of an illuminating family with a pair saved. Together with
+Lemma~\ref{lem:split} and the initial reductions this completes
+the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Sums and real submodular functions}
+
+For a convex body $K$ write $N_K(x)$ for its outer normal cone at
+$x$, including zero. A direction illuminates $x$ precisely when it
+pairs strictly negatively with every nonzero normal there, by
+separation of the ray from the open interior.
+
+\begin{corollary}\label{cor:normal}
+Suppose every boundary normal cone of $K$ lies in a normal cone of
+$K_M$, in some common linear coordinates. This includes all Minkowski
+sums $\varepsilon K_M+L$ for $\varepsilon>0$ and any nonempty compact
+convex $L$. Then $I(K)\le 2^d$ with equality only for parallelotopes.
+For centrally symmetric $K$ in dimension $d\ge3$ one can save an
+opposite pair unless $K$ is a parallelotope.
+\end{corollary}
+
+\begin{proof}
+For a sum, a normal at $\varepsilon x+y$ must be a normal at $x$
+to $K_M$. The inclusion of cones transfers any illuminating family,
+so only the strict bounds when $K_M$ is a parallelotope need proof.
+In coordinates making $K_M$ a cube, each normal cone of $K$ is in
+a closed orthant. A direction pointing strictly against its signs
+works there, with arbitrary positive magnitudes.
+
+Suppose $K$ is not a parallelotope. Some corner of its bounding
+coordinate box is missing. By reflections assume it is the positive
+corner. Omit the direction for the positive orthant. In its $j$th
+neighbor take the direction with all entries $-1$ except $+\delta$
+at $j$. For every point with cone in the positive orthant some
+coordinate normal $e_j$ is absent, since otherwise that point is the
+missing corner. Its unit normals have a positive minimum of
+$\sum_{i\ne j}a_i$, so the indicated direction works for small
+$\delta>0$. A common $\delta$ suffices by compactness. If $\delta\downarrow0$ fails for a sequence of such points,
+a convergent subsequence admits for each $j$ an obstructing unit
+normal converging to $e_j$. Closedness of the normal graph gives the
+excluded corner. For centrally symmetric $K$ the opposite corner is
+also missing. For $d\ge3$ the two sets of neighbors are disjoint,
+so one can perform the two changes in opposite pairs.
+\end{proof}
+
+For a nondecreasing submodular function $f:2^V\to\R$ with
+$f(\varnothing)=0$ and positive singleton values, define $K_f$
+by the same inequalities as $K_M$ with $f$ in place of $\rho$.
+Write $\partial_i f(S)=f(S\cup\{i\})-f(S)$ for $i\notin S$ and
+$\Delta_{ij} f(S)=\partial_i f(S)-\partial_i f(S\cup\{j\})$
+for distinct $i,j\notin S$.
+
+\begin{corollary}
+Corollary~\ref{cor:normal} applies to $K_f$ provided
+$\Delta_{ij}f(S)>0$ whenever $\Delta_{ij}\rho(S)>0$ and
+$\partial_i f(V\setminus\{i\})>0$ at each coloop of $M$.
+\end{corollary}
+
+\begin{proof}
+For sufficiently small $\varepsilon>0$ all the elementary differences
+$\Delta_{ij}$ of $g=f-\varepsilon\rho$ are nonnegative and its last
+marginals are nonnegative. Thus it is submodular and nondecreasing.
+Greedy maximization gives $K_f=\varepsilon K_M+K_g$, allowing $K_g$
+to have smaller dimension. Indeed for each ordering, assigning the
+successive increments along prefixes gives a feasible vector by
+diminishing marginals. With the signs and order of a linear
+functional as in Section 2 this attains the upper bound from the
+prefixes. The optimum is linear in the defining set function.
+\end{proof}
+
+The hypotheses hold if $f$ and $\rho$ have the same zero marginals,
+as for $f=h\circ\rho$ with $h$ strictly increasing and concave through
+zero. They allow different zero marginals too, for example
+$f(A)=\rho(A)+|A\cap T|$ for a fixed $T\subseteq V$.
+
+
+A \emph{matroid rank sum}~\cite{DRY} is a finite nonnegative linear
+combination of matroid rank functions. The constituent matroids
+may have loops, so the preceding corollary need not directly apply.
+
+\begin{corollary}\label{cor:mrs}
+If $f$ is a matroid rank sum with positive singleton values, then
+$K_f$ admits $2^{d-1}$ opposite pairs, with one pair saved for
+$d\ge3$ unless it is a parallelotope. The same conclusion holds
+after adding any nonempty centrally symmetric compact convex set.
+\end{corollary}
+
+\begin{proof}
+We first give a projection argument. Suppose $X$ is a nonzero proper
+coordinate subspace, $P$ projects onto $X^\perp$, $A$ is a convex
+body in $X$, and $A+L$ is full dimensional with $L$ compact convex.
+If $\mathcal U$ illuminates $A$ in $X$ and $\mathcal W$ illuminates
+$PL$ in $X^\perp$, then
+\[
+          \{u+\delta w:u\in\mathcal U,\ w\in\mathcal W\}
+\]
+illuminates $A+L$ for all sufficiently small $\delta>0$.
+Otherwise take failing points $a_n+y_n$, with $a_n\in A$, $y_n\in L$,
+along $\delta_n\downarrow0$. Pass to limits $a,y$. Choose $u,w$
+for $a,Py$ respectively, choosing arbitrarily at interior points.
+There are obstructing unit normals $b_n$ with
+$\langle b_n,u+\delta_n w\rangle\ge0$. Pass to a limit $b$.
+The $X$ components of $b_n$ are normal to $A$ at $a_n$, so pair
+nonpositively with $u$ for all large $n$. Otherwise normalizing
+them and passing to a limit gives an obstructing unit normal at $a$.
+Likewise the $X$ component of $b$ must be zero, since it pairs
+nonnegatively with $u$. Thus $b$ is a unit normal to $PL$ at $Py$,
+so $\langle b_n,w\rangle<0$ eventually, a contradiction.
+
+Write $K_f$ as a sum of positive multiples of the constituent
+matroid bodies, as follows from greedy maximization. Each lies in
+the coordinate subspace on its nonloops. If one is not a parallelotope
+in its span, use it first as $A$. A full-dimensional such summand
+suffices by Corollary~\ref{cor:normal}. Otherwise project the rest.
+Each projected matroid body is the body of the restriction, by the
+rank inequalities and extension by zero. Induction on dimension
+therefore applies, since every remaining coordinate is covered.
+The product of the two counts of directions saves at least a pair,
+and the family is centrally symmetric.
+
+If every nonzero constituent is a parallelotope in its span, the
+sum is a sum of segments. Choose $d$ linearly independent generating
+segments to give a parallelotope summand. Corollary~\ref{cor:normal}
+applies again, also in the presence of the additional symmetric set.
+\end{proof}
+
+
+\section{A related bound for laminar constraints}
+
+There is a second extension that permits unequal coefficients within
+an inequality. A family of sets is \emph{laminar} if any two are
+disjoint or one contains the other. The argument uses the idea of
+giving one nonzero coordinate priority, as in the deep illumination
+constructions of Sun and Vritsiou~\cite{SVS,SV}, recursively on sets.
+
+\begin{proposition}\label{prop:lam}
+Let $K$ be a convex body given by finitely many inequalities
+$\sum_{i\in A}c_i|x_i|\le1$ with positive coefficients on each
+nonempty $A$, allowed to vary between inequalities. If the supports
+$A$ form a laminar family, then $2^{d-1}$ opposite pairs suffice.
+\end{proposition}
+
+\begin{proof}
+Add all singletons and $V$ to the family. The inclusion tree has
+leaves the coordinates and the children of each node partition it.
+For each sign vector construct an order, starting at the leaves.
+At a node with children $1,\ldots,m$ in a fixed order, let $t_i$
+be the sign at a fixed representative leaf of child $i$.
+Set $t_{m+1}=-t_1$. Choose the first $i$ with $t_i\ne t_{i+1}$,
+which always exists. Put that child's block highest and concatenate
+the remaining blocks below it in fixed order, keeping the internal
+orders. Opposite sign vectors give identical orders.
+
+For a point with nonempty support $F$, prescribe its signs on $F$.
+We can complete the signs so that the highest leaf in every node
+meeting $F$ belongs to $F$. Indeed, recursively complete all children
+meeting $F$. At a node meeting $F$, the as yet empty children have
+free representative signs. Set $t_i=t_{i+1}$ for each such child,
+with the indicated twist at $m$. These equations can be solved
+backwards along each run of empty children since some child meets
+$F$. The chosen child then meets $F$, proving the assertion.
+
+Give the coordinates the completed signs with opposite orientation
+and magnitudes successive powers of a base larger than the maximum
+ratio $\sum_{i\in A}c_i/\min_{i\in A}c_i$. Every active inequality
+meets $F$, and its highest coordinate has strictly negative derivative
+dominating all the others. This illuminates the point.
+\end{proof}
+
+This includes coordinate boxes intersected with any finite collection
+of positively weighted $\ell_1$ balls. The proposition gives no
+strict saving in general.
+
+The file \texttt{MatroidWeights.lean} verifies the weighted comparison
+in Lemma~\ref{lem:split} under rank hypotheses, together with symmetry
+and the finite numerical thresholds. The full geometric argument
+remains outside the formalization.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:27 UTC (07:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-matroids}{\texttt{problems/hadwiger-matroids}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{DRY}S. Dughmi, T. Roughgarden and Q. Yan,
+\emph{From convex optimization to randomized mechanisms:
+toward optimal combinatorial auctions},
+\href{https://arxiv.org/abs/1103.0040}{arXiv:1103.0040}.
+\bibitem{Had}H. Hadwiger, \emph{Ungel\"oste Probleme Nr.~20},
+Elem.\ Math.\ \textbf{12} (1957), 121.
+\bibitem{Sauers}SauersML, \emph{Covering bound for symmetrized matroid
+bodies}, GitHub research notes, 16 December 2026, commit
+\texttt{dc72386}. \href{https://github.com/SauersML/group-approximation/blob/dc7238667661d3ec738636a346e147265ab33d1c/research/op-hadwiger-matroid-bodies.md}
+{Statement and open cases} and
+\href{https://github.com/SauersML/group-approximation/blob/dc7238667661d3ec738636a346e147265ab33d1c/research/op-hadwiger-matroid-bodies-proof.md}
+{accompanying proof}.
+\bibitem{SVS}W.~R. Sun and B.-H. Vritsiou,
+\emph{On the illumination of $1$-symmetric convex bodies},
+\href{https://arxiv.org/abs/2407.10314}{arXiv:2407.10314}.
+\bibitem{SV}W.~R. Sun and B.-H. Vritsiou,
+\emph{Illuminating $1$-unconditional convex bodies in $\R^3$ and $\R^4$,
+and certain cases in higher dimensions},
+Canadian J. Math., \href{https://doi.org/10.4153/S0008414X25101260}
+{doi:10.4153/S0008414X25101260}. Preprint
+\href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\end{thebibliography}
+\end{document}

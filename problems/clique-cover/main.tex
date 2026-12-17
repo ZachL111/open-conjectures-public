@@ -1,0 +1,674 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.10in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Cover time on dense weighted expanders},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom\linespread{.978}\selectfont
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Cover time on dense weighted expanders}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Cover time on dense weighted expanders\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\begin{abstract}
+We propose the exact Aldous--Fill stationary cover-time inequality
+for all sufficiently large dense weighted expanders, allowing
+irregular degrees, missing edges and arbitrary holding masses.
+After normalizing the average degree to $1-1/n$, we require a
+constant spectral gap of the Laplacian and individual edge weights
+$O(1/n)$. This includes every sufficiently large weighted clique
+with a fixed bound on the ratio of its edge weights.
+We also obtain a formula for the loopless stationary mean with
+additive error $O((\log n)^3/n)$. For equal degrees its main
+term is $H_{n-1}\operatorname{tr}L^+$. A complex Laplace transform
+justifies truncating an alternating sum over target sets.
+\end{abstract}
+
+\section{Statement}
+
+On $n$ vertices write $w_{ij}=w_{ji}\ge0$ for $i\ne j$, $w_{ii}=0$,
+$d_i=\sum_jw_{ij}$ and $s_i\ge0$. At $i$ choose a different vertex
+$j$ with probability $w_{ij}/(d_i+s_i)$ and otherwise stay at $i$.
+The stationary law $\pi_s$ is proportional to $d+s$. Count the
+starting point as visited, write $C$ for the number of steps needed
+to visit every vertex, and put $H_j=\sum_{i=1}^j1/i$.
+
+Normalize $\sum_i d_i=n-1$ by scaling all masses together.
+Write $L=\diag(d)-W$, with $W=(w_{ij})$.
+
+\begin{theorem}\label{main}
+For each $M\ge1$ and $\gamma>0$ there is $N(M,\gamma)$ such
+that for $n\ge N(M,\gamma)$, if
+\[
+ \max_{i\ne j}w_{ij}\le M/n,\qquad \lambda_2(L)\ge\gamma,
+\]
+where $\lambda_2$ is the second-smallest eigenvalue, then
+\[
+ \E_{\pi_s} C\ \ge\ (n-1)H_{n-1}.
+\]
+Equality holds precisely for the uniform complete graph and $s=0$.
+\end{theorem}
+
+\begin{corollary}\label{ratio}
+For each $M\ge1$, the same conclusion holds on all sufficiently
+large cliques with $\max_{i\ne j} w_{ij}\le M\min_{i\ne j}w_{ij}$.
+\end{corollary}
+
+\begin{proof}
+After normalization $1/(Mn)\le w_{ij}\le M/n$ off the diagonal.
+Comparison of Laplacian forms gives $\lambda_2(L)\ge1/M$.
+\end{proof}
+
+Aldous and Fill \cite[Open Problem 6.30]{AF} ask for the inequality
+for all finite irreducible reversible chains. Goel \cite{Goel} gives
+a general leading-constant estimate and exact results including
+rank-one cliques and large unweighted regular expanders of
+linear degree. His Open Problem 9.2 asks for general weighted
+cliques. Long \cite{Long} proves a strict local minimum for each
+fixed order and disproves Goel's proposed Kron-gap inequality.
+Corollary~\ref{ratio} allows an arbitrarily large fixed ratio as
+the order grows. Together with Long's fixed-order theorem it gives
+a single $\delta>0$ such that ratio at most $1+\delta$ suffices
+for \emph{all} $n\ge3$ (use $M=2$, then take a finite minimum).
+Our result leaves the general conjecture open, including arbitrary
+small orders and cliques with unbounded weight ratios outside
+the spectral regime.
+
+Here is the proof strategy. We work with the continuous-time
+occupation matrix up to cover. We select a speed measure that
+keeps the leading diagonal term of a resolvent independent of
+the Laplace variable. The resulting stationary mean is an alternating sum
+of reciprocal capacities with a constant correction. A direct expansion on large sets could diverge. We first
+bound the \emph{signed} coefficients of a truncated series.
+Large times then admit a direct tail estimate. To control short
+times, we use the exponentially small probability of rapid cover
+on a vertical line of the Laplace transform, then carry the
+bound to the origin by the maximum principle.
+
+\section{Occupation and capacity}
+
+In the proof $c,C_0,C_1,\ldots$ denote positive constants
+which may change from line to line and depend only on $M,\gamma$,
+unless specified. All estimates are uniform under the hypotheses
+of Theorem~\ref{main}. Put
+\[
+ z_i=nd_i/(n-1),\quad v=z-\one,\quad Z=\diag(z),\quad
+ u=z/n=\pi_0.
+\]
+Thus $\sum_i z_i=n$, and $z_i$ are bounded above and away from
+zero, since $d_i\ge\gamma(1-1/n)$ by the gap assumption.
+
+Following the occupation approach of \cite{Goel,Long}, for the process of generator $-L$ let $G_{ij}$ be the expected
+time in $j$ before cover from $i$. Write
+\[
+ \cI F=\sum_{\varnothing\ne S\subseteq V}(-1)^{|S|+1}F(S).
+\]
+For $U=V\setminus S$, let $Q(S)$ be the inverse of $L_{UU}$
+extended by zero on $S$, with $Q(V)=0$. This is the matrix of
+occupation before hitting $S$, by the first-step equations. Thus
+$G=\cI Q$ by inclusion--exclusion, applied at each time to the
+events that a vertex remains unvisited. In particular $G$
+is symmetric and entrywise nonnegative. Weighting occupancy by
+$d_i$ counts expected jumps, so
+\begin{equation}\label{lower}
+ \frac{\E_{\pi_0} C}{n-1}= u^\top Gu.
+\end{equation}
+
+For complex $\xi$ near zero put
+\[
+ K_\xi=(1+\xi)(L+\xi Z+zz^\top/n)^{-1},\quad
+ F_\xi(S)=\one_S^\top (K_\xi)_{SS}^{-1}\one_S .
+\]
+Here $\one_S$ is the all-ones vector on $S$. Omit subscripts
+at $\xi=0$. The eigenvalues of $K$ lie in a fixed compact
+subinterval of $(0,\infty)$. Indeed, writing $x=y+b\one$
+for $y\perp\one$, the form of $K^{-1}$ dominates
+$\gamma\|y\|^2+(\sqrt n b+z^\top y/\sqrt n)^2$,
+which controls $\|x\|^2$ since $\|z\|=O(\sqrt n)$.
+The upper bound on the form follows from bounded degrees.
+Consequently $K_\xi=K+O(|\xi|)$ in operator norm on a fixed
+disk $|\xi|\le r$ with the same estimate for inverses of its
+principal submatrices, by the inverse series.
+Taking $r$ sufficiently small, $\Re F_\xi(S)\ge c|S|$.
+
+Write $Q_\xi(S)$ for the inverse of $(L+\xi Z)_{UU}$ extended
+by zero, $U=V\setminus S$. For $\Re\xi\ge0$ in this disk,
+\begin{equation}\label{res}
+ u^\top Q_\xi(S)u
+ =\frac{1+\xi}{n\xi+F_\xi(S)}-\frac1n.
+\end{equation}
+Indeed, adding $zz^\top/n$ before restriction and inversion
+gives the embedded inverse
+\[
+ D_\xi=\frac{K_\xi-K_\xi(:,S)(K_\xi)_{SS}^{-1}K_\xi(S,:)}
+                  {1+\xi}
+\]
+by the block inverse formula. Since $K_\xi z=\one$,
+$u^\top D_\xi u=(n-F_\xi)/(n^2(1+\xi))$. Removing the rank-one
+term divides $D_\xi u$ by $1-nu^\top D_\xi u$, proving
+\eqref{res}. In particular
+\begin{equation}\label{exact}
+ u^\top Gu
+ = \cI\frac{1}{F}-\frac1n.
+\end{equation}
+We need the alternating sum to be at least $H_n$.
+
+\section{The matrix expansion}
+
+Set
+\[
+ A=Z-L-zz^\top/n,\quad R=\sum_{ij} A_{ij}^2,\quad
+ D=\sum_i v_i^2,\quad T=R+D.
+\]
+Then $A\one=0$, $A_{ii}=z_i(1-z_i)/n$, $|A_{ij}|\le C_0/n$,
+$R=O(1)$, and $K_\xi=(Z-A/(1+\xi))^{-1}$.
+The resolvent identity gives
+\[
+ K_\xi=Z^{-1}+Z^{-1}B_\xi Z^{-1},\quad
+ B_\xi=\frac{A}{1+\xi}+\frac{AK_\xi A}{(1+\xi)^2}.
+\]
+Abbreviate $B=B_0$. Uniformly on the disk $B_\xi\one=0$ and
+\begin{equation}\label{matrix}
+ |(B_\xi)_{ij}|\le C_0/n,\qquad
+ \sum_{ij}|(B_\xi)_{ij}|^2\le C_0R,\qquad
+ \sum_i|(B_\xi)_{ii}|^2 \le C_0 T/n.
+\end{equation}
+Indeed $\|A\|_{\op}\le\sqrt R$, and every row has Euclidean
+norm $O(n^{-1/2})$. For the diagonal use
+$\sum A_{ii}^2=O(D/n^2)$ and
+$|(AK_\xi A)_{ii}|\le C_0\sum_j A_{ij}^2$.
+At zero we also have
+\begin{equation}\label{diag}
+ B_{ii}=z_i(1-z_i)/n+b_i,\qquad
+ c\sum_j A_{ij}^2\le b_i=(AKA)_{ii}\le C_0\sum_j A_{ij}^2 .
+\end{equation}
+
+Interpolate by $K_\xi(x)=Z^{-1}+xZ^{-1}B_\xi Z^{-1}$.
+Write $F_\xi(S;x)=\one_S^\top K_\xi(x)_{SS}^{-1}\one_S$ and
+suppress the set argument when clear. Thus $F_\xi(S;1)=F_\xi(S)$.
+Define
+\[
+ \Phi(\xi,t)=(1+\xi)\cI\exp(-tF_\xi),\qquad
+ \Phi_j(\xi,t)=(1+\xi)\cI[x^j]\exp(-tF_\xi(S;x)).
+\]
+Here $[x^j]$ takes a Taylor coefficient at zero. Write
+$\Phi_{\le l}=\sum_{j=0}^l\Phi_j$ and omit $\xi$ at zero.
+Put $p_i=\exp(-z_i t)$, $f=\sum_i p_i$, $P_z=\prod_i(1-p_i)$.
+The terms we retain explicitly are
+\begin{align}
+ L_0(t)&=1-P_z,\nonumber\\
+ L_B(t)&=t\cI\bigg[\Big(\sum_{i,j\in S}B_{ij}\Big)\prod_{i\in S}p_i\bigg].
+ \label{leading}
+\end{align}
+Thus $\Phi_0=L_0$ and $\Phi_1=L_B$ at $\xi=0$.
+The next lemma controls all remaining terms together.
+
+\begin{lemma}\label{series}
+There is a sufficiently small fixed $\eta>0$ such that for
+$l=\lfloor\eta n\rfloor$,
+\begin{equation}\label{err}
+ \int_0^\infty
+ |\Phi_{\le l}-L_0-L_B|\,dt
+ \le C_0\frac{(\log n)^3}{n^2}
+ \begin{cases}
+ T,&D\le n^{-1/2},\\
+ 1,&D> n^{-1/2}.
+ \end{cases}
+\end{equation}
+Uniformly for $|\xi|\le r$, $\Phi_{\le l}(\xi,t)$ is bounded
+on $[0,\infty)$ and equals $1+\xi+O_H(e^{-c_H n})$ on every
+fixed interval $[0,H]$.
+\end{lemma}
+
+\begin{proof}
+Fix $\xi$ in the disk, suppress it in the notation for
+$F,B$ and write $Z_S=Z_{SS}$, $B_S=B_{SS}$. The inverse expansion gives
+\[
+ F(x)=\sum_{i\in S}z_i+
+ \sum_{r\ge1}(-x)^r
+ \one_S^\top B_S(Z_S^{-1} B_S)^{r-1}\one_S.
+\]
+A term of degree $j\ge1$ uses $1\le q\le j$ positive-length
+factors from the exponential, with multiplier $t^q/q!$.
+The $j$ entries of $B$ use $r=j+q$ vertex slots, all restricted
+to $S$.
+There are at most $C_1^j$ choices of lengths for $j\ge1$,
+and all factors $z_i^{-1}$ together cost at most $C_1^j$.
+A fixed assignment with nonempty set $U$ of distinct labels contributes
+the following signed factor upon summing over $S$
+\begin{equation}\label{signed}
+ \cI\left[\one_{U\subseteq S}\prod_{i\in S}p_i\right]
+ =(-1)^{|U|+1}\prod_{i\in U}p_i\prod_{i\notin U}(1-p_i).
+\end{equation}
+The last product is at most $\exp(|U|-f)$. There are at most
+$k^r/k!$ partitions of the slots into $k$ classes of equal labels.
+Summing over their distinct labels costs at most $f^k$ after taking
+the maximum of each matrix entry. By \eqref{matrix},
+a term for a fixed partition is thus bounded by
+\begin{equation}\label{piece}
+ C_1^j n^{-j}\frac{t^q}{q!} f^k e^{-f}.
+\end{equation}
+We have absorbed $e^k$ in the constant to the power $j$.
+
+If $D\le n^{-1/2}$, put $g=n\max_i p_i$. We have
+$g\le 2f+1$ for sufficiently large $n$. For
+$t\le 4\log n$ use $|v_i|\le n^{-1/4}$ and thereafter $g\le1$.
+For $j\ge2$, the bound in
+\eqref{piece} can be replaced by
+\begin{equation}\label{fine}
+ C_1^j T n^{-j}\frac{t^q}{q!} g^k e^{-g/2}.
+\end{equation}
+Indeed bound each $p_i$ by $g/n$ and sum the entries in absolute
+value over all assignments, dropping the distinctness restriction.
+For independent uniform labels, the mean square of any $B$ slot
+pair is $O(T/n^2)$, even for a repeated label, since
+$\sum_i |B_{ii}|^2=O(T/n)$. Use Cauchy--Schwarz on two $B$ entries
+and the maximum bounds on the rest.
+This argument allows repeated pairs and shared labels.
+
+For $y=f$ or $g$, $y\le ne^{-at}$ for a fixed lower bound $a>0$ on $z_i$. With
+$U_k=\log(en/k)$, for $1\le k\le n$ we have
+\begin{equation}\label{mom}
+ \int_0^\infty t^q y^k e^{-y/4}\,dt
+ \le C_1^{k+q+1} k!\,(U_k+q/k)^{q+1}.
+\end{equation}
+Up to time $a^{-1}U_k$, use
+$y^k e^{-y/4}\le4^k k!$. Beyond it use
+$y^k\le k^k\exp(-ak(t-a^{-1}U_k))$, integrate the constant
+and $q$-th power of the excess time using
+$(x+y)^q\le 2^q(x^q+y^q)$, and use $k^k\le e^k k!$.
+
+Multiply by the partition count and sum over $q\le j$ and
+$k\le j+q$. With $U_j=\log(en/j)$ the resulting integral for
+each $1\le j\le l$ (take $\eta<1/2$) is at most
+\begin{equation}\label{maj}
+ C_1^j n^{-j}(jU_j)^jU_j
+\end{equation}
+times $T$ when using \eqref{fine}. To see this, bound
+$k^{j+q}(U_k+q/k)^{q+1}$ by
+$k^{j-1}(kU_k+q)^{q+1}$. Use $k\le2j$,
+$kU_k\le 2jU_j$ and $j^q/q!\le e^j$. Polynomially many choices
+of $k,q$ are absorbed in $C_1^j$.
+For small enough $\eta$ the successive ratios of \eqref{maj}
+up to $\eta n$ are at most $1/2$, since they are bounded by
+$C_2(j+1)U_{j+1}/n$. Starting at $j=2$ gives \eqref{err}.
+
+For the pointwise assertions use \eqref{piece}. The bound
+\eqref{mom} holds pointwise without the integral and with power
+$q$ on the right, by the same split and
+$\sup_{x\ge0}x^q e^{-akx}\le q!/(ak)^q$. This gives a summable
+bound as in \eqref{maj} with half the exponential left over.
+For bounded $t\le H$, $f\ge n\exp(-H\max_i z_i)$ gives the
+additional exponential decay. For degree zero use
+$\Phi_0(\xi,t)=(1+\xi)(1-P_z)$ and $P_z\le e^{-f}$.
+\end{proof}
+
+\section{Justifying truncation}
+
+We now pass from the formal expansion to actual hitting times.
+The issue is that $x=1$ need not lie in the disk of convergence
+on sets of size comparable with $n$.
+
+\begin{lemma}\label{truncate}
+With $l$ as in Lemma~\ref{series},
+\[
+ \cI\frac{1}{F}
+ =\int_0^\infty\Phi_{\le l}(t)\,dt
+ +O\big(e^{-cn}\min(1,T n^4)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+For $k=|S|$ the disk $|x|\le c_0n/k$ has
+$\|xZ_S^{-1/2}(B_\xi)_{SS} Z_S^{-1/2}\|_{\op}\le 1/4$ if $c_0$ is
+small, by \eqref{matrix}. On this disk $\Re F_\xi(S;x)\ge ck$ by the inverse series.
+Cauchy's estimate bounds the absolute value of the
+degree-$j$ coefficient, before applying $\cI$, by
+\begin{equation}\label{analytic}
+ C_0 (C_1 k/n)^j e^{-ckt}.
+\end{equation}
+At $x=1$ the actual function satisfies the same bound with $j=0$,
+by the uniform bounds on $K_\xi$. These estimates hold throughout
+$|\xi|\le r$.
+
+When $T\le n^{-4}$, $\|B\|_{\op}\le C_0\sqrt T$ and the same
+disk argument works on $|x|\le c_0/\sqrt T$ on every set at
+$\xi=0$. The tail integrated in absolute value is at most
+$C_0 2^n(C_1\sqrt T)^{l+1}=O(T e^{-cn})$ for large $n$.
+This includes $T=0$ by exactness. Assume henceforth $T>n^{-4}$.
+
+Choose a small constant $\delta$ such that
+$2(C_1\delta)^\eta<1/2$. For $k\le\delta n$ the absolute
+Taylor tails are exponentially small in sum by \eqref{analytic}.
+For $k>\delta n$ use \eqref{analytic} for the truncation and
+the actual bound for $x=1$. For some sufficiently large fixed
+$H_0$ the factor $e^{-ckt}$ absorbs $2^n$ and all powers $C_1^j$
+for $t\ge H_0$. Thus uniformly on $|\xi|\le r$ the error of
+replacing $\Phi$ by $\Phi_{\le l}$ on $[H_0,\infty)$ is
+$O(e^{-cn})$ in both supremum and integral. By Lemma~\ref{series},
+$\Phi(\xi,t)$ is bounded there and differs from $1+\xi$ by
+$O_H(e^{-c_H n})$ on every fixed $[H_0,H]$.
+
+\smallskip
+\noindent\emph{The physical Laplace transform.}
+Consider the process with generator $-Z^{-1}L$, and call its
+continuous cover time $\tau$. Start it at $u$. On $\Re\xi>0$, $|\xi|\le r$, integrating the killed semigroup
+on $U$ and substituting time $nt$ gives
+\[
+ u^\top Q_\xi(S)u
+ =\int_0^\infty e^{-n\xi t}\Prob_u(\text{miss }S
+       \text{ up to time }nt)\,dt .
+\]
+Indeed $(L+\xi Z)_{UU}^{-1}z_U=(\xi I+(Z^{-1}L)_{UU})^{-1}\one_U$.
+Apply $\cI$ and \eqref{res} to get
+\begin{equation}\label{physical}
+ \int_0^\infty e^{-n\xi t}\big(\Phi(\xi,t)-(1+\xi)\big)\,dt
+ =-\int_0^\infty e^{-n\xi t}\Prob_u(\tau\le nt)\,dt .
+\end{equation}
+The $1/n$ correction in \eqref{res} cancels the integral of
+$\xi e^{-n\xi t}$.
+
+For each fixed $H>0$, $\Prob_u(\tau\le nH)\le e^{-c_H n}$
+for large $n$. Propose uniform vertices at rate $C_0$ and accept
+a different vertex $j$ from $i$ with probability
+$nw_{ij}/(C_0 z_i)$. A sufficiently large fixed $C_0$ gives the
+required rates. Conditional on the initial vertex, covering
+requires that every other label be proposed by time $nH$.
+The proposal counts are independent Poisson variables of mean
+$C_0H$, giving the bound $(1-e^{-C_0H})^{n-1}$.
+
+\smallskip
+\noindent\emph{Transferring the bound to zero.}
+The function
+\[
+ J_n(\xi)=\int_0^{H_0} e^{-n\xi t}
+               \big(\Phi(\xi,t)-(1+\xi)\big)\,dt
+\]
+is analytic and bounded by $e^{C_2 n}$ on the disk, by the
+actual bound following \eqref{analytic}. Here $C_2$ is fixed
+independently of $H>H_0$. For $\Re\xi=\sigma>0$ in the disk,
+\eqref{physical} and the bounds on $[H_0,H]$ and $[H,\infty)$
+give
+\[
+ |J_n(\xi)|\le C_H e^{-c_H n}+C_0 e^{-n\sigma H}/(n\sigma).
+\]
+Fix $d=r/4$, then choose $H>H_0$ so large that
+$H>12(C_2+1)/d$. Finally choose $0<\sigma<d/2$ with
+$\sigma H<\min(c_H,1)$. For large $n$ the right side is at
+most $e^{-n\sigma H/2}$. All these constants are independent of $n$.
+
+On the rectangle $-d\le x\le\sigma$, $|y|\le d$,
+$\xi=x+iy$, the harmonic function
+\[
+ w(x,y)=3(\sigma-x)/d+(y^2-(x-\sigma)^2)/d^2
+\]
+is nonnegative on the right edge and at least one on the other
+three. The maximum principle applied to the subharmonic
+function $n^{-1}\log|J_n|$ (allowing $-\infty$ at zeros)
+therefore gives
+\[
+ n^{-1}\log|J_n(0)|
+ \le-\sigma H/2+(C_2+\sigma H/2)w(0,0)
+ \le-\sigma H/2+3(C_2+1)\sigma/d<-\sigma H/4.
+\]
+By Lemma~\ref{series}, $\int_0^{H_0}\Phi_{\le l}(t)\,dt$ differs
+from $H_0$ by exponentially little as well. This proves the
+required integrated approximation on $[0,H_0]$ and completes the
+proof.
+\end{proof}
+
+\section{The surplus}
+
+Write $p=e^{-t}$, $P_0=(1-p)^n$,
+$g=f-np=\sum_i(p_i-p+tpv_i)$. Convexity gives $g\ge0$.
+Concavity of $x\mapsto\log(1-x)$ gives
+$P_z\le P_0\exp(-g/(1-p))$ for $t>0$, so
+\begin{equation}\label{surplus}
+ P_0-P_z\ge P_z g,\qquad
+ \int_0^\infty (1-P_0)\,dt=H_n.
+\end{equation}
+The integral follows by substituting $p=e^{-t}$ and summing
+a finite geometric series.
+
+For $t>0$ put $q_i=p_i/(1-p_i)$, $q_*=p/(1-p)$.
+Formula \eqref{signed} yields
+\begin{equation}\label{explicit}
+ L_B=tP_z\Big(\sum_i B_{ii}(q_i+q_i^2)-q^\top Bq\Big).
+\end{equation}
+For $t\ge1$ put $p_*=\max(p,\max_i p_i)$. Then
+$p_*\le e^{-a' t}$ for some $a'>0$. We have
+\begin{equation}\label{variance}
+ tpD\le C_0 g,\qquad \|q-q_*\one\|_2^2\le C_0 p_* g .
+\end{equation}
+For the first bound use
+$e^{-x}-1+x\ge c\min(x^2,|x|)$ with $x=tv_i$ and bounded $|v_i|$.
+For the second, $(e^{-x}-1)^2\le C_0\max(1,e^{-x})(e^{-x}-1+x)$,
+as seen near zero by Taylor's formula and on the two tails by
+division. Multiply by $p^2$ and use the bounded derivative of
+$y/(1-y)$ on $[0,e^{-a'}]$.
+Since $B\one=0$,
+$|q^\top Bq|\le C_0 p_* g$.
+The function $q_i+q_i^2$ decreases with $z_i$, so
+\[
+ \sum_i z_i(1-z_i)(q_i+q_i^2)
+ \ge(q_*+q_*^2)\sum_i z_i(1-z_i)=-D(q_*+q_*^2).
+\]
+Its negative contribution in \eqref{explicit}, after applying
+\eqref{diag}, is therefore at most $C_0 P_z g/n$.
+
+Thus for sufficiently large fixed $t_0$ and $t\ge t_0$,
+\[
+ L_B\ge tP_z\sum_i b_iq_i-\tfrac12(P_0-P_z)
+\]
+by \eqref{surplus}, since $tp_*$ decays exponentially.
+
+For $0<t\le t_0$ the integral of $|L_B|$ is $O(Te^{-cn})$.
+Indeed $q_*=O(1/t)$ and
+$\|q-q_*\one\|_2=O(\sqrt D/t)$ by differentiating in $z_i$.
+For the signed diagonal term use $\sum_i z_i(1-z_i)=-D$,
+$\|(z_i(1-z_i))_i\|_2=O(\sqrt D)$ and
+$\|(q_i+q_i^2-q_*-q_*^2)_i\|_2=O(\sqrt D/t^2)$.
+Thus \eqref{matrix}--\eqref{diag} and \eqref{explicit} bound the
+integrand by $C_0 TP_z/t$. Here
+$P_z\le\min(bt,1-e^{-bt_0})^n$ for a fixed upper bound $b$ on $z_i$.
+Combining both time ranges, Lemmas~\ref{series} and
+\ref{truncate} now give
+\begin{align}
+ \cI\frac{1}{F}-H_n
+ &\ge \tfrac12\int_0^\infty(P_0-P_z)\,dt
+ + \int_{t_0}^\infty tP_z\sum_i b_iq_i\,dt
+ -\mathcal E,\label{combined}\\
+ |\mathcal E| &\le C_0\frac{(\log n)^3}{n^2}
+ \begin{cases}
+ T,&D\le n^{-1/2},\\
+ 1,&D> n^{-1/2}.
+ \end{cases}\nonumber
+\end{align}
+
+On $[\log n,\log n+1]$ we have $P_0\ge c$ and
+$g\ge cD\log n/n$, using
+$\min(t^2 v_i^2,t|v_i|)\ge ct v_i^2$ there. Thus the first
+integral in \eqref{combined} is at least
+$c\min(1,D\log n/n)$, which dominates the error when $D>n^{-1/2}$.
+When $D\le n^{-1/2}$, $|v_i|\le n^{-1/4}$ forces all
+$p_i\asymp 1/n$ on this interval, so $P_z\ge c$ and $q_i\ge c/n$.
+By \eqref{diag} the second integral is at least $cR\log n/n$.
+Together the gains dominate the error for every $T>0$.
+Equations \eqref{lower} and \eqref{exact} prove the strict loopless
+bound. At $T=0$, $v=A=0$ gives the uniform clique, where the
+ordinary coupon waiting times give equality.
+
+\section{Adding holding masses}
+
+For $S_0=\sum_i s_i$ the expected number of steps from stationarity
+is $(d+s)^\top G(d+s)/(n-1+S_0)$, by the same occupancy calculation
+as in \eqref{lower}. In the loopless walk all
+mean hitting times are at most $2(n-1)/\gamma$. Indeed the
+mean times to $j$ solve $Lx=d-(n-1)\delta_j$, $x_j=0$,
+by the first-step equations. Adding the two opposite hitting
+times gives $(n-1)(\delta_i-\delta_j)^\top L^+(\delta_i-\delta_j)$,
+where $L^+$ is the inverse on the orthogonal complement of constants.
+By first going to a
+specified start and then covering, any two mean cover times differ
+by at most $C_0 n$. The stationary bound just proved implies that
+every coordinate of $Gd$ exceeds $(n-1)H_{n-1}/2$ for large $n$.
+As $G$ is entrywise nonnegative, the terms $2s^\top Gd+s^\top Gs$
+exceed $S_0(n-1)H_{n-1}$ if $S_0>0$. This completes
+Theorem~\ref{main}.
+
+\section{A formula with vanishing additive error}
+
+Cooper, Frieze and Pegden \cite{CFP} give asymptotics for cover
+times of dense graphs under a conductance condition. Here the
+stationary mean admits an expansion to arbitrary fixed order.
+The coefficients below are finite sums. No convergence of the
+infinite series at $x=1$ is required.
+
+\begin{theorem}\label{expansion}
+Under the hypotheses of Theorem~\ref{main} take $s=0$. For each
+fixed integer $m\ge1$,
+\begin{equation}\label{approx}
+ \E_{\pi_0} C
+ =(n-1)\left(\sum_{j=0}^m\cI[x^j]\frac{1}{F_0(S;x)}-\frac1n\right)
+ +O_m\left(\frac{(\log n)^{m+2}}{n^m}\right).
+\end{equation}
+In particular the first two terms give
+\[
+ \E_{\pi_0} C=(n-1)\left(\int_0^\infty (1-P_z+L_B)\,dt-\frac1n\right)
+ +O\left(\frac{(\log n)^3}{n}\right).
+\]
+When degrees are equal this simplifies to
+\begin{equation}\label{regular}
+ \E_{\pi_0} C=H_{n-1}\operatorname{tr}L^+
+ +O\left(R\frac{(\log n)^3}{n}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each fixed $j$ the integral of $\Phi_j$ equals the corresponding
+coefficient of the reciprocal, by differentiation under the integral
+on the disk used in \eqref{analytic}. Sum the majorant \eqref{maj}
+starting at $j=m+1$ (using \eqref{piece}) and use
+Lemma~\ref{truncate} with \eqref{lower} and \eqref{exact}.
+This gives \eqref{approx}. The two-term formula follows from
+\eqref{leading} and \eqref{explicit}. In the regular case $z=\one$,
+$D=0$, $B=K-I=L^++\one\one^\top/n-I$, and $B\one=0$ gives
+\[
+ L_B=t e^{-t}(1-e^{-t})^{n-2}\operatorname{tr}B .
+\]
+Its integral is $H_{n-1}\operatorname{tr}B/(n-1)$ by integration
+by parts with the bounded primitive
+$((1-e^{-t})^{n-1}-1)/(n-1)$ for the factor multiplying $t$.
+Use $\operatorname{tr}B=\operatorname{tr}L^+-(n-1)$ and
+the refined bound \eqref{err} to obtain \eqref{regular}.
+\end{proof}
+
+\section*{Scope and verification}
+
+The companion
+script checks the occupation and capacity identities, the Laplace transform formula
+and low Taylor coefficients on rational examples. It does not
+certify the analytic estimates. The threshold $N(M,\gamma)$
+is qualitative. The constants deteriorate for vanishing gaps
+or growing maximum normalized weights.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:27 UTC (07:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/clique-cover}{\texttt{problems/clique-cover}}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{AF}
+D. Aldous and J. Fill, \emph{Reversible Markov Chains and Random Walks
+on Graphs}, unfinished monograph, Chapter 6, Open Problem 6.30.
+\href{https://www.stat.berkeley.edu/users/aldous/RWG/Book_Ralph/Ch6.S6.html}{Online text}.
+
+\bibitem{CFP}
+C. Cooper, A. Frieze and W. Pegden,
+\emph{On the cover time of dense graphs}.
+\href{https://arxiv.org/abs/1810.04772}{arXiv:1810.04772}.
+
+\bibitem{Goel}
+D. Goel, \emph{The Aldous--Fill (1994) cover-time conjecture holds
+asymptotically for all weighted chains and exactly for trees, cycles,
+and unicyclic graphs}, preprint, December 2026.
+\href{https://hexagonmath.org/2612.00837v1}{Hexagon 2612.00837v1}.
+
+\bibitem{Long}
+C. D. Long, \emph{A four-state counterexample to Goel's Kron-gap
+conjecture and a strict local minimum for cover time}, preprint,
+December 2026.
+\href{https://hexagonmath.org/2612.00978v1}{Hexagon 2612.00978v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,368 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three consecutive degrees in edge reconstruction},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Three consecutive degrees and the edge deck}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three consecutive degrees in edge reconstruction\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 15:49 UTC (07:49 PST)\par}
+\end{center}
+
+\begin{abstract}
+Myrvold, Ellingham and Hoffman proved that a counterexample to
+Harary's edge reconstruction conjecture must have three consecutive
+degrees. We obtain a related obstruction after deleting entire degree
+classes. Choose any nonempty set of positive degree values, each
+having neither neighboring value among the positive degrees.
+Remove the isolates and all vertices of the chosen degrees.
+In a counterexample every smallest remaining component, minimizing
+vertices and then edges, has three consecutive degrees of its own.
+In fact every component contains the top of a triple of consecutive
+degrees in the remaining graph. We give a local version and a
+shortest path argument using the freedom to move edges at the
+deleted vertices. The test can be iterated on the smallest components
+using one-edge swaps. The general conjecture remains open.
+\end{abstract}
+
+\section{A test after deleting degree classes}
+
+All graphs are finite, simple and undirected. An edge card deletes
+one edge and retains all vertices. The edge deck is the multiset
+of isomorphism types of the cards. Harary's conjecture asks whether
+this multiset determines each graph with at least four edges up to
+isomorphism. We work with a hypothetical nonisomorphic pair with
+equal decks, each having at least four edges. In either graph remove
+the isolates, call the resulting graph $G$, and write $S$ for its
+set of degrees.
+
+Myrvold, Ellingham and Hoffman \cite{bidegree} show that $S$ must
+contain three consecutive integers. We ask what happens to the
+degree condition after entire classes of vertices are deleted.
+Call $a\in S$ separated if neither $a-1$ nor $a+1$ belongs to $S$.
+
+\begin{theorem}\label{main}
+Choose any nonempty set $I$ of separated values.
+Let $A=\{x\in V(G):d_G(x)\in I\}$ and $K=G-A$.
+Then $K$ is nonempty and has no isolates. Moreover,
+\begin{enumerate}
+\item every component minimizing $(|V|,|E|)$ in lexicographic order
+among the components of $K$ has three consecutive degrees,
+\item every component of $K$ contains a vertex of degree $r$ in
+$K$ such that $r-1$ and $r-2$ are degrees in $K$.
+\end{enumerate}
+\end{theorem}
+
+In the first assertion all three degrees occur inside the component.
+In the second assertion the two smaller degrees can occur elsewhere.
+In particular, suppose the least positive degree is $d$ and $d+1$
+is absent. If deleting the isolates and the vertices of degree $d$
+leaves a graph without three consecutive degrees, the original
+graph is edge reconstructible.
+
+\paragraph{Example.}
+For $t\ge6$, take $t$ disjoint copies of $K_4$ in cyclic order,
+with labels $1,2,3,4$ in each copy. Join each vertex to its
+namesakes in the two adjacent copies. Delete the edge joining the
+vertices labeled $1$ in copies zero and one. Add a new vertex
+adjacent just to the vertices labeled $2$ in copies two and four.
+The positive degree set $\{2,4,5,6\}$ contains a triple.
+Removing the vertex of degree two leaves the degrees $4,5$.
+Theorem~\ref{main} proves edge reconstruction for every member of
+this family. The example distinguishes the two degree tests.
+
+\section{Replacements preserving the remaining graph}
+
+We use the idea of moving an edge incident to a minimum degree
+vertex from the notes \cite{layers}. We need a version with
+several degree classes. We include all reductions so that our
+proof does not require the three consecutive degrees theorem
+for the original graph.
+
+The common degree histogram follows by counting stars. If all
+pairs of edges intersect, there is a star plus possible isolates
+since there are at least four edges, and this is visible in the
+cards. Otherwise every star has fewer than the full number $m$ of
+edges. For $1\le j<m$, summing the counts of $j$-edge stars over
+the cards and dividing by $m-j$ counts them in the graph.
+For $j\ge2$ this gives $\sum_v\binom{d_G(v)}{j}$. Use $2m$
+for the degree sum, and the number of vertices for the zeroth
+moment. Triangular inversion recovers the histogram. The two
+original endpoint degrees of a missing edge are then determined
+by comparing the card's degree histogram to the original one.
+Consequently the numbers of edges between every pair of degree
+classes agree.
+
+The original isolates may now be stripped from both graphs and
+from the cards, retaining any new isolates created by an edge
+deletion. Both remaining graphs are connected. Indeed if just one
+were connected, all its edges would be bridges, making it a tree.
+The disconnected graph would have a cycle on fewer than $m$ edges,
+detected by counting proper subgraphs as above. If both were
+disconnected, all connected components would have fewer than $m$
+edges. Counts of connected subgraphs then give the component counts
+in descending order of edge number, by subtracting contributions
+from larger components.
+
+Call a labeled copy of either graph a realization. Deleting any edge
+allows completion to the other type by a different edge, since the
+same card occurs in the other deck. All sets below are recomputed
+in the resulting realization.
+
+For the rest of the proof we allow $I$ to be any nonempty subset
+of $S$ satisfying $a-1\notin S$ for all $a\in I$. Keep the
+definitions of $A,K$ from Theorem~\ref{main} and put
+\[
+ h=1+\max\bigl(\{0\}\cup\{a+1:a\in I,\ a+1\in S\}\bigr).
+\]
+Thus $h=1$ in Theorem~\ref{main}. If $I=\{d\}$ for $d=\min S$
+and $d+1\in S$, then $h=d+2$. For $v\in K$ put
+\[
+ k(v)=d_K(v),\qquad s(v)=|N_G(v)\cap A|.
+\]
+Call $v$ active when $s(v)>0$.
+
+\begin{lemma}\label{move}
+The set $A$ is independent and $K$ is nonempty.
+For an edge $xy$ with $x\in A$, $y\in K$ and $j=d_G(y)\ge h$,
+a completion to the other type after its deletion adds $xz$ with
+\[
+ z\in K,\qquad d_G(z)=j-1,\qquad
+ k(z)=k(y),\qquad s(z)=s(y)-1
+\]
+in the original graph. The labeled $A,K$ stay unchanged.
+\end{lemma}
+\begin{proof}
+Deleting an edge between two vertices of $A$ would uniquely specify
+both ends by degrees outside $S$. This proves independence, and
+there are edges, so $K$ is nonempty. Deleting $xy$ forces $x$ to
+regain an edge by the same degree argument. The other end must have
+degree $j-1$ and differ from $y$. Since $j\in S\setminus I$
+and $j\ge h$, one has $j-1\notin I$. Thus $A$ is unchanged and
+so is $K$. The change in the number of edges between $A$ and the
+degree-$j$ class is $s(z)+1-s(y)$, which must vanish. Subtraction
+from the full degrees gives $k(z)=k(y)$.
+\end{proof}
+
+If $k(y)\ge h$, we can repeat this move at $y$ until $s(y)=0$.
+No vertex of a different remaining degree changes its value of $s$.
+When $h=1$, even a putative vertex with $k(y)=0$ could lose its last
+edge, since $j=1$ at that step. This contradicts positive degrees.
+Thus $K$ has no isolates in this case.
+
+\section{A local criterion}
+
+\begin{theorem}\label{local}
+Suppose $C$ is a component of $K$ of minimum degree at least $h$.
+Assume that for every edge $e$ of $C$, no connected component of
+$C-e$ is isomorphic to any component of $K$. Then $C$ has three
+consecutive degrees.
+\end{theorem}
+
+\begin{proof}
+Since $G$ is connected and $A\ne\varnothing$, the component $C$
+contains an active vertex. Apply Lemma~\ref{move} once there.
+It follows that the two types have isomorphic $K$ and the same
+multiset of pairs $(k(v),s(v))$ on $K$. Indeed the move just
+interchanges the two counts within a single remaining degree.
+
+Now delete an edge of $C$ and complete to the other type. The
+two original degrees $j$ of its ends are at least $h$, so neither
+$j$ nor $j-1$ belongs to $I$. The card therefore has precisely the
+same vertices of $A$. The added edge uses the two corresponding
+decreased degrees, so it also misses $A$. In particular every
+$s(v)$ stays fixed at its label.
+
+Both ends of the new edge must lie in $C$. Otherwise a component
+of $C-e$ survives as a whole component of the new $K$, except
+possibly when $C-e$ is connected and the new edge joins it to
+another component. In that exception the total component count
+drops. Both possibilities contradict the hypotheses and invariance
+of $K$. The new graph on $V(C)$ must be connected and isomorphic
+to $C$, since all other components are unchanged.
+
+Suppose now that $C$ has no three consecutive degrees. Call a
+vertex of $C$ a base vertex if its degree in $C$ has no predecessor
+in the degree set of $C$. All other vertices have degree exactly
+one above a base degree. Two base vertices cannot be adjacent,
+since both would have to regain the deleted edge to avoid a
+missing degree.
+
+For a base vertex $b$ and a neighbor $u$, deleting $bu$ must
+add $bz$ with $z\ne u$ in $C$. The degree histogram in $C$
+forces $k(z)=k(u)-1$ before the move. Thus $z$ was a base vertex
+distinct from $b$, and $u$ becomes a base vertex. Furthermore
+\begin{equation}\label{counts}
+ s(z)=s(u).
+\end{equation}
+Indeed the two vertices exchange remaining degrees, their counts
+$s$ stay fixed, and the joint multiset is invariant. In particular
+$C$ always has at least two base vertices, since a vertex of
+smallest degree has a neighbor.
+
+There is a realization in which $C$ contains an active base vertex.
+Minimize the distance in $C$ between the base vertices and the
+active vertices over all realizations with this component on these
+labels, allowing its internal edges to vary within its isomorphism
+type. This family of realizations is closed under both operations
+just proved, since they preserve $C$ up to isomorphism on its label
+set. If the minimum is positive, take the first edge $bu$ of a
+minimizing path from a base vertex. The preceding replacement makes
+$u$ a base vertex, keeps the active set fixed, and preserves the
+rest of the path. This contradicts minimality.
+
+Finally minimize the distance from an active base vertex $a$ to
+a different base vertex $b$, again allowing all realizations.
+The distance is at least two. Write $bu$ for the first edge from
+$b$ towards $a$. Since $u$ is not a base vertex, $k(u)\ne k(a)$.
+Use Lemma~\ref{move} repeatedly to make $s(u)=0$. This preserves
+$C$ and leaves $a$ active, even if other vertices gain edges.
+Now delete $bu$ and complete as before. Equation~\eqref{counts}
+rules out $z=a$, so $a$ remains an active base vertex. The new
+base vertex $u$ has a shorter path to $a$, the desired contradiction.
+\end{proof}
+
+\section{Component consequences}
+
+When $h=1$, a component of $K$ with lexicographically smallest
+order and size satisfies the hypothesis of Theorem~\ref{local}.
+Every component of $C-e$ has fewer vertices, or the same order
+and fewer edges. This proves the first assertion of Theorem~\ref{main}.
+
+The second assertion requires care because a deletion in a larger
+component could leave a copy of a smaller one. Write $D$ for the
+degree set of $K$ and put
+\[
+ B=\{r\in D:r-1\notin D\ \text{or}\ r-2\notin D\}.
+\]
+Suppose some component has all degrees in $B$. Choose such a
+component $C$ minimizing order and then size. All moves in the
+proof of Theorem~\ref{local} work in this component as well.
+To verify the only extra point, if a component of $C-e$ survives
+unchanged as a component of the new $K$, each of its degrees
+belongs to $D$ by invariance. A degree $r\in B$ either stays the
+same or drops to $r-1\in D$, in which case $r-2\notin D$ and
+$r-1\in B$. Thus the surviving component still has all degrees
+in $B$, contradicting minimality. As before, a merger with no
+surviving component decreases the number of components. Therefore
+all replacements stay inside $C$, which contains no triple by
+definition of $B$. This contradicts the path argument and proves
+Theorem~\ref{main}.
+
+\section{An iterated test}
+
+A graph is \emph{1-swappable} if each edge can be replaced by a
+nonedge to produce a graph isomorphic to the original one
+\cite{swap}. For instance a path on at least three vertices has
+this property. Thus 1-swappability alone need not imply the
+presence of three consecutive degrees.
+
+\begin{corollary}\label{iterate}
+Under the hypotheses of Theorem~\ref{main}, $K$ is 1-swappable,
+as is every component of $K$ minimizing order and then size.
+Both Theorem~\ref{main} and this corollary hold also when the
+initial $G$ is any connected 1-swappable graph with an edge,
+provided a nonempty set of separated degrees is selected.
+\end{corollary}
+\begin{proof}
+When $h=1$ all replacements of edges of $K$ preserve $A$ and
+give an isomorphic $K$, by Lemma~\ref{move} and the proof of
+Theorem~\ref{local}. For a smallest component the same proof
+confines each replacement to that component. In particular the
+resulting component is isomorphic to the old one.
+
+For the second statement use all labeled copies of a single
+connected 1-swappable graph as the realizations. The degree and
+edge counts are now equal by isomorphism. Wherever the proof
+uses a completion to the other type, use a different completion
+to the same type supplied by 1-swappability. Every step after
+the initial deck reductions requires only those equalities and
+the existence of a different completion.
+\end{proof}
+
+Consequently, after testing the degrees of the smallest components,
+one can select any one of them, recompute its separated values,
+and repeat whenever such a value exists. Each repetition strictly
+decreases the number of vertices.
+
+\section*{Scope and checks}
+Theorem~\ref{local} applies even to deletion of the minimum degree
+class when the next degree occurs, subject to its component
+hypotheses. The argument leaves open graphs with consecutive degrees.
+The file \texttt{EdgePaths.lean} proves the two path reductions and
+the repeated removal of attachments from the stated local move
+rules. Deriving those rules from the deck and the component
+arguments remain outside that formalization.
+The computations are independent of the proof. External review
+is pending.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 15:49 UTC (07:49 PST).
+Original manuscript completed 17 December 2026, 15:27 UTC (07:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/edge-degrees}{\texttt{problems/edge-degrees}}.
+
+\begin{thebibliography}{9}
+\bibitem{bidegree}
+W.~J. Myrvold, M.~N. Ellingham and D.~G. Hoffman,
+\href{https://doi.org/10.1002/jgt.3190110304}{Bidegreed graphs are edge reconstructible},
+J. Graph Theory \textbf{11} (1987), 281--302.
+
+\bibitem{layers}
+\texttt{1337isnot1337},
+\href{https://github.com/1337isnot1337/solved-conjectures/tree/66011b0f6f3f049f730395861fbfef963a824fca/results/edge-reconstruction}{Minimum degrees and four-vertex paths in edge reconstruction},
+especially \texttt{CORE.md}, GitHub, accessed December 17, 2026.
+
+\bibitem{swap}
+D. Froncek, A. Hlavacek and S.~J. Rosenberg,
+\href{https://ajc.maths.uq.edu.au/pdf/58/ajc_v58_p001.pdf}{Edge reconstruction and the swapping number of a graph},
+Australas. J. Combin. \textbf{58} (2014), 1--15.
+\end{thebibliography}
+\end{document}
