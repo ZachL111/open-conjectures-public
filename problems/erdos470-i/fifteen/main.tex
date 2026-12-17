@@ -1,0 +1,238 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Excess fifteen and the prime factors of odd weird numbers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Excess fifteen and the prime factors\\[3pt]of odd weird numbers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:30:46 UTC (10:30:46 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof that an odd weird number of
+excess fifteen has at least nine distinct prime factors. Together
+with two earlier reductions this forces every odd weird square
+on at most eight prime bases to be divisible by fifteen. At eight
+bases the primitive square case is reduced to excess seven or
+eleven. The calculation treats arbitrarily large exponents.
+For the longest intervals it replaces a scan of all possible
+penultimate primes by congruences in the sum and product of
+the last two primes.
+\end{abstract}
+
+\section{Statement and input}
+
+Let $S(n)=\sigma(n)$ be the sum of all positive divisors and
+$E(n)=S(n)-2n$ the excess. Write $\omega(n)$ for the number of
+distinct prime factors. An integer is weird if $E(n)>0$ and it
+is not a sum of distinct proper positive divisors. Complementing
+such a sum in the set of proper divisors exchanges $n$ and $E(n)$.
+We consider Erd\H{o}s Problem 470(i) \cite{ep}.
+
+\begin{theorem}\label{main}
+Every odd weird number of excess fifteen has at least nine
+distinct prime factors.
+\end{theorem}
+
+Equivalently, an odd solution of $S(n)=2n+15$ with $\omega(n)\le8$
+must be divisible by $3$ and by at least one of $5,11$. Indeed,
+such a solution exceeds $15$, since the odd integers up to $15$
+are deficient. If $3\nmid n$, its divisors through $15$ belong
+to $\{1,5,7,11,13\}$. If $5,11$ are both absent they belong to
+$\{1,3,7,9,13\}$. Neither set gives $15$. Conversely, divisibility
+by $15$ or $33$ supplies $15$ itself or $1+3+11$.
+
+\begin{corollary}\label{rows}
+Every odd weird square on at most eight prime bases is divisible
+by $15$. If it is primitive and has exactly eight bases, its
+excess is $7$ or $11$.
+\end{corollary}
+\begin{proof}
+By \cite[Theorem~1]{eight}, the two least primes are $3,5$ or
+$3,7$. The latter pair requires excess $5$ or $15$, excluded by
+\cite[Theorem~1]{five} and Theorem~\ref{main}. For a primitive
+example, meaning one with no weird proper divisor, the two
+remaining excesses follow from \cite[Corollary~2]{eight}.
+\end{proof}
+
+Assume for contradiction an odd weird number $n$ of excess $15$
+with $\omega(n)\le8$. Since $S(n)$ is odd, every exponent is even,
+so $n$ is a square. It has at least three prime factors because
+$3\cdot5/(2\cdot4)<2$ bounds $S(n)/n$ on two odd primes.
+Every proper divisor must be deficient. Otherwise $n/t$ is
+nondeficient for some prime $t$ by monotonicity of $S(n)/n$
+under divisibility. Writing $n=t^v A$ with $t\nmid A$ gives
+\[
+ 15=tE(n/t)+S(A)\ge S(A)>(3\cdot5)^2.
+\]
+The primitive reduction of \cite[Theorem~1]{eight} requires at
+least seven bases. At seven bases it requires excess $7$ or $11$
+or an exceptional extension. Both exceptional extensions have
+eight bases. Thus $\omega(n)=8$.
+By \cite[Theorem~2]{five}, writing $p<q<r$ for the last three
+primes, the only remaining case is
+\begin{equation}\label{input}
+ n=3^{10}7^{10+}17^2 19^{10+}53^{6+}p^{2+}q^a r^b,\qquad
+ 1777902\le p\le5338516 .
+\end{equation}
+Here $v+$ means any even exponent at least $v$, and $a,b$ are
+positive even integers. The search below starts from this row.
+
+\section{Exponent ranges and last-prime identities}
+
+For selected primes let $m$ be the product of their minimum powers,
+$s=S(m)$ and $d=2m-s$. Let $h/g$ be the product of $S(t^v)/t^v$
+for fixed powers and $t/(t-1)$ for open exponents. Put
+$\Delta=2g-h$ and denote the product of fixed geometric sums by $f$.
+The upper index $h/g$ bounds all completions on these bases, since
+increasing $v$ increases $S(t^v)/t^v$ to $t/(t-1)$.
+
+\subsection*{Local exclusions}
+By \eqref{input}, $9\mid n$ and $5\nmid n$, so $v_3(S(n))=1$,
+$5\nmid S(n)$ and $\gcd(S(n),n)=3$. For a fixed power $t^v$ its
+geometric sum $J=(t^{v+1}-1)/(t-1)$ divides $S(n)$. Thus a second
+factor $3$ among fixed sums, a factor $5$, or a common factor
+of $J/\gcd(3,J)$ with $m$ excludes the choice. A fresh prime
+larger than $5$ cannot divide $f$. Each divisor $w>1$ of $S(n)$
+coprime to $30$ has Jacobi symbol $(-30\mid w)=1$, since
+$(2\sqrt n)^2\equiv-30\pmod w$.
+
+The file \texttt{exclusions.txt} gives witnesses for fixed
+exponents below the open thresholds in the following table.
+The verifier \texttt{near.cpp} checks the entire list of required
+exclusions. A zero witness means $5\mid J$, $9\mid J$ or
+$\gcd(J,7\cdot17\cdot19\cdot53)>1$. Otherwise it verifies
+$w>1$, $w\mid J$ and $(-30\mid w)=-1$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Base & Fixed exponents retained & Open tail\\
+\midrule
+$7$ & $10,12$ & $46+$\\
+$19$ & $10$ & $36+$\\
+$53$ & $6$ & $22+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This leaves twelve initial classes. For each $p$ we use the two
+options $p^2$ and $p^{4+}$.
+
+\subsection*{The pair of largest primes}
+Let $M$ be the actual product of the first six powers, so
+$n=Mq^a r^b$. Define
+\[
+ \lambda=\frac{2M}{2M-S(M)},\qquad
+ \alpha=\frac{2m}{d},\qquad
+ \beta=\frac{2g}{\Delta},\qquad
+ U=\left\lfloor\frac{4g-1}{\Delta}\right\rfloor,
+\]
+where $m,s,d,g,h$ refer to six bases, $d>0$, and the last two
+quantities are used only if $\Delta>0$. We have $\alpha\le\lambda$
+and then $\lambda\le\beta$ when defined. Since $Mq$ is a proper
+divisor and $2<(S(M)/M)(1-1/q)^{-2}$, we have
+\[
+ \lambda-1<q<2\lambda,\qquad q\le U\quad(\Delta>0).
+\]
+Put $c=q+r-1$ and $u=qr$. Multiplying $S(n)=2n+15$ by
+$\lambda(q-1)(r-1)/(2n)$ gives
+\begin{equation}\label{identity}
+ W:=\lambda c-u
+ =(\lambda-1)\left(\frac{r}{q^a}+\frac{q}{r^b}
+               -\frac1{q^a r^b}\right)
+ +\frac{15\lambda(q-1)(r-1)}{2M q^a r^b}>0 .
+\end{equation}
+In particular if $q>\lambda$ then
+$r<R(\lambda,q):=\lambda(q-1)/(q-\lambda)$. For all $q$ in
+a solution define
+\begin{equation}\label{ra}
+ R_a(\lambda,q)=\frac{\lambda(q-1)}{q-\lambda+(\lambda-1)/q^a},
+ \qquad R_a(\lambda,q)-16/q<r<R_a(\lambda,q).
+\end{equation}
+Indeed put $B=W-(\lambda-1)r/q^a$. Then $0<B<2\lambda/r$
+by \eqref{identity}, using $r>q$ and $2M>15$. The denominator
+of $R_a$ times $r$ equals $\lambda(q-1)-B>\lambda(q-1)/2$.
+Thus $0<R_a-r=rB/(\lambda(q-1)-B)<4/(q-1)<16/q$.
+
+\input{scan}
+\input{near}
+
+\section*{Scope and prior work}
+The calculation depends on the reductions in \cite{eight,five}.
+Regnier's work \cite{reg} already excludes odd weird squares on
+seven bases. Searches of GitHub, arXiv and public discussions
+on 17 December 2026 did not locate a previous exclusion of the
+eight-base excess-fifteen case. Priority remains uncertain.
+The two remaining primitive square rows, the nonsquare case
+and larger supports are outside this calculation. The existence
+of an odd weird number remains open.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the arguments, programs
+and manuscript. The calculation and its prerequisites have not
+undergone independent human review or full formal verification.
+The accompanying Lean proofs concern only specified intermediate
+implications. Run \texttt{sh verify.sh} as described in the
+README. An assertion failure, resource limit or unfinished
+traversal gives no certificate.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:30:46 UTC (10:30:46 PST).\\
+Original manuscript completed 17 December 2026, 18:20:12 UTC (10:20:12 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/fifteen}{\texttt{problems/erdos470-i/fifteen}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep}
+T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+
+\bibitem{eight}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/squares/squares.pdf}
+{Odd weird squares with eight distinct prime factors},
+version 2, preprint and programs, 17 December 2026.
+
+\bibitem{five}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/9f6c390b13ef562ec569f465be5ad43e1fcd8c49/problems/erdos470-i/five/five.pdf}
+{Excess five and the prime factors of odd weird squares},
+preprint and programs, 17 December 2026.
+
+\bibitem{reg} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/squareclosure.md}
+{Seven-prime square exclusion and the support $3,7,11,29$},
+GitHub research note and programs, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

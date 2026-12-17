@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T18:27:12Z` (`17 December 2026, 18:27 UTC` / `10:27 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 157 public preprints (1217 pages total), 47 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T18:30:46Z` (`17 December 2026, 18:30 UTC` / `10:30 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 163 public preprints (1260 pages total), 49 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -20,7 +20,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 
 [Research guide to Erdős 470(i)](problems/erdos470-i/)
 
-- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 20 papers
+- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 25 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
@@ -28,11 +28,11 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 12 papers
 - **Diophantine Equations:** 20 papers
-- **Extremal and Additive Number Theory:** 17 papers
+- **Extremal and Additive Number Theory:** 18 papers
 
 ## Lean 4.33.1 Formalizations
 
-All 47 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 49 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -83,8 +83,10 @@ All 47 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Fractional covers and product stability](problems/c9-fractional/c9-fractional.pdf) | [`problems/c9-fractional/lean`](problems/c9-fractional/lean/) | Counting and competition lemmas for witnesses and the resulting summation. The product theorem and classification are not fully formalized. |
 | [Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/collatz-critical-tilings.pdf) | [`problems/collatz-critical-tilings/lean`](problems/collatz-critical-tilings/lean/) | The Laurent-support contradiction under the stated support and leading-term assumptions. The Mahler reduction and measure arguments are on paper. |
 | [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | [`problems/hadwiger-local/lean`](problems/hadwiger-local/lean/) | A growth inequality, an exponent implication, the threshold calculation at 27, an integer count and a covariance sign. Geometry, sampling and the table reduction remain outside Lean. |
+| [Excess fifteen and the prime factors of odd weird numbers](problems/erdos470-i/fifteen/fifteen.pdf) | [`problems/erdos470-i/fifteen/lean`](problems/erdos470-i/fifteen/lean/) | The last prime gap inequality and acceptance by the integer filter from exact enclosures. The program runs, floating-point inequalities and long intervals remain outside Lean. |
+| [Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/pressure.pdf) | [`problems/erdos470-i/pressure/lean`](problems/erdos470-i/pressure/lean/) | Subtraction at a divisor cutoff, divisibility for odd exponents, finite prime costs and the covariance implication for the auxiliary 11/20 estimate. The asymptotic theorem and shifted-prime certificate are separate. |
 
-## Published Papers (157 Preprints)
+## Published Papers (163 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -247,6 +249,12 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 155 | [Exceptional roots of Collatz inverse trees](problems/collatz-root-spectrum/collatz-root-spectrum.pdf) | Stationary inverse-gap laws determine maximal counts, finite tail rates and dimensions of sets of ternary roots, using preprint 145. | [Code & checks](problems/collatz-root-spectrum/) | 7 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
 | 156 | [Three unit fractions across all numerators](problems/erdos-straus-all-numerators/erdos-straus-all-numerators.pdf) | An upper bound of order X (log X)³ log log X for the total number of triples over all numerators and prime denominators up to X, with a quasi-linear listing algorithm. | [Code & checks](problems/erdos-straus-all-numerators/) | 5 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
 | 157 | [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | The paired illumination bound holds with an additive set missing at most three coordinates. A separate estimate gives fewer than 104 times 2^d directions throughout the class. | [Code & checks](problems/hadwiger-local/) | 9 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 158 | [Excess fifteen and the prime factors of odd weird numbers](problems/erdos470-i/fifteen/fifteen.pdf) | An odd weird number of excess fifteen needs at least nine distinct primes. Every odd weird square on at most eight primes is divisible by fifteen | [Code & checks](problems/erdos470-i/fifteen/) | 9 | `2026-12-17 18:30:46Z` | `2026-12-17 18:20:12Z` |
+| 159 | [A mixed moment for the prime factors of shifted primes](problems/erdos470-i/shift/shift.pdf) | A large prime factor of q+1 occurs for a lower limiting proportion above 56.06% in each fixed reduced class. A rational certificate checks the majorant | [Code & checks](problems/erdos470-i/shift/) | 5 | `2026-12-17 18:30:46Z` | `2026-12-17 18:28:23Z` |
+| 160 | [Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/pressure.pdf) | As the least prime P of a weird number grows, log(n/E) is at least (1.47488 + o(1)) times P squared. A second estimate counts small even exponents | [Code & checks](problems/erdos470-i/pressure/) | 8 | `2026-12-17 18:30:46Z` | `2026-12-17 18:27:33Z` |
+| 161 | [Balancing divisors in two arithmetic congruences](problems/erdos470-i/balancing/balancing.pdf) | The count of sporadic solutions to two divisor and totient congruences saves every fixed power of the logarithm below the square root. Applications include weird numbers of small excess | [Code & checks](problems/erdos470-i/balancing/) | 7 | `2026-12-17 18:30:46Z` | `2026-12-17 18:16:54Z` |
+| 162 | [Prime pairs for almost-perfect bases](problems/erdos470-i/windows/windows.pdf) | A test for prime pairs producing primitive weird numbers from almost-perfect bases, with a bound on the exceptional square parameters | [Code & checks](problems/erdos470-i/windows/) | 6 | `2026-12-17 18:30:46Z` | `2026-12-17 18:24:01Z` |
+| 163 | [Weak quadratic tails and peak sizes for thin additive bases](problems/erdos1192-tail/erdos1192-tail.pdf) | Erdős 1192. Uniform weak quadratic tails and a sharp tradeoff between the second moment and the largest representation count within an affine construction | [Code & checks](problems/erdos1192-tail/) | 8 | `2026-12-17 18:30:46Z` | `2026-12-17 18:26:41Z` |
 
 ## Supporting Shared Verification Directories
 

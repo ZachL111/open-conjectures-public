@@ -1,0 +1,625 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Shifted primes and the excess of a weird number},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Shifted primes and the excess\\[3pt]of a weird number\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:30:46 UTC (10:30:46 PST)\par}
+\end{center}
+
+\begin{abstract}
+Write $P$ for the least prime factor of a weird number $n$
+and $E=\sigma(n)-2n$ for its excess. We propose the bound
+\[
+                  \log(n/E)\ge (2^{0.5606}-o(1))P^2
+\]
+as $P$ tends to infinity, with no restrictions on the prime
+exponents. We first find an initial product of full prime
+powers whose divisor sum differs little from twice the product.
+A companion estimate for prime factors of $q+1$ then
+forces many primes $q$ either to be absent or to occur to even
+exponent. The same argument gives a quantitative lower bound
+for the number of small even exponents when $\log(n/E)$ is of
+order $P^2$. The existence of odd weird numbers remains open.
+\end{abstract}
+
+\section{Results}
+
+Let $\sigma(n)$ be the sum of all positive divisors of $n$,
+$I(n)=\sigma(n)/n$, and $E(n)=\sigma(n)-2n$. A number is
+\emph{weird} if $E(n)>0$ and it has no representation as
+a sum of distinct proper positive divisors. A representation
+at any divisor would scale to one at $n$. We use natural
+logarithms throughout, and $p,q$ in prime sums denote primes.
+
+\begin{theorem}\label{main}
+Let $n$ be weird with least prime factor $P$ and excess $E$.
+Let $\alpha=0.5606$. For each fixed integer $m\ge2$ put
+$t=m^\alpha$, $X=tP^2$ and
+\[
+ A_m(n;X)=\#\{q\le X:\ q^a\parallel n,\ 0<a<m,\ a\text{ even}\}.
+\]
+As $P\to\infty$,
+\begin{equation}\label{target}
+      \log(n/E)+(m-2)A_m(n;X)\log(tP^2)
+                    \ \ge\ (t-o(1))P^2 .
+\end{equation}
+\end{theorem}
+
+Taking $m=2$ gives the unrestricted coefficient
+$2^{0.5606}=1.47488\ldots$ in the abstract. For $m=4$ the
+coefficient is $4^{0.5606}=2.17527\ldots$ when no exponent is
+exactly two. More generally, if $\log(n/E)\le K P^2$ for some
+fixed $K<t$ and $m>2$, then
+\[
+      A_m(n;X)\ge
+      \left(\frac{t-K}{2(m-2)}-o(1)\right)\frac{P^2}{\log P}.
+\]
+For $K=2$ and $m=4$, more than $0.0438P^2/\log P$ primes
+through $4^{0.5606}P^2$ must occur to exponent exactly two
+for sufficiently large $P$.
+
+Benkoski and Erd\H{o}s \cite{BE,EP} asked whether any odd weird
+number exists. The unrestricted coefficient $1$ appears in
+\cite{L} and \cite[Run 245]{R}. Regnier's pilot notes
+\cite{RP} give the stronger unrestricted coefficient
+$2^{0.55802}=1.47224\ldots$, as well as estimates involving
+the valuation of the divisor sum at three. Regnier also has
+stronger growth results for special exponent sets, including
+numbers with only odd exponents \cite{R}.
+
+Theorem~\ref{main} uses the companion shifted-prime estimate
+\cite{S}. With the short analytic proof in this paper alone,
+one can replace $\alpha$ throughout by $11/20$. This gives
+a weaker unrestricted coefficient than \cite{RP}.
+The method of assigning a cost to each prime according to
+whether $q+1$ has a suitable factor is Regnier's \cite{RP}.
+We use a parameter $m$ to quantify the effect of small even
+exponents. We also give a prefix construction based on the
+intervals of \cite{L}, which draw on the methods of grp06
+\cite{G}. Subtracting the contribution of the retained divisor
+from the estimate at each cut gives an initial product with
+small signed excess. Compare the full-power subproduct in
+\cite[Run 245]{R}.
+
+\section{An initial product close to perfect}\label{extract}
+
+A prefix of $n$ retains all powers of its primes through some
+cutoff and drops the larger primes. Put $R(w)=\sigma(w)-w$.
+We say that $w$ has radius $B$ if its sums of distinct proper
+divisors cover all integers of $[B,R(w)-B]$. We take $B\ge 1$
+integral with this interval nonempty. Write
+\[
+              T_w(s)=\sum_{\substack{d\mid w\\ d>s}}\frac1d
+              \qquad (s\ge 1).
+\]
+
+\begin{proposition}\label{prefix}
+Fix $0<\delta<1$. For every weird $n$ of sufficiently large
+least prime $P$ there is a prefix $w$ with $H=\log w$ such that
+\begin{align*}
+       H&\ge(1-o(1))P^2,\\
+       0<|E(w)|&\le \exp(O_\delta(H^\delta)),\\
+       \log(n/E(n))&\ge H-O_\delta(H^\delta).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Two properties of a radius will be useful. First, if $I(w)\ge1.9$,
+$B=o(w)$ and $q$ is a fresh prime with $P\le q\le w/(2B)$,
+then the same radius works on $wq^a$ for every integer $a\ge1$.
+Indeed the proper sums on $w$ have consecutive gaps at most $B$
+including the two endpoints $0,R(w)$. Start with the interval
+on $w$. Insert sets of proper divisors of $w$ scaled successively
+by $q^j$ for $1\le j\le a$. Before each insertion the width
+is at least $q^{j-1}R(w)-2B\ge q^jB$, so the translates
+overlap. The remaining divisors $wq^j$ for $0\le j<a$ are all
+smaller than the resulting width. Adding them finishes the
+interval at the same radius, as in \cite[Run 237]{R}.
+
+Second, for $I(w)\ge1.9$, $s\ge P$ and $s\le w/(2B)$,
+\begin{equation}\label{subtract}
+                    T_w(s)\ge 1/s-1/w .
+\end{equation}
+Indeed $\lceil w/s\rceil-1$ belongs to the covered interval.
+Every divisor in its representation is strictly below $w/s$.
+The sum of all divisors below $w/s$ is $wT_w(s)$.
+
+\subsection*{Descending through large primes}
+
+Take $Z=\exp(0.98(P^2-P))$ and fix an integer $k\ge3$ with
+$2/(k+1)<\delta$. Call a dyadic band $(X/2,X]$, $X=2^\ell$,
+dense if it contains at least $\ell^k$ distinct primes of the
+current integer. Start at $v=n$. We work while the largest
+prime factor of $v$ exceeds $Z$, using its band.
+If the band is sparse, discard it with all powers at a cost
+$O(\ell^k/X)$ in $\log I$. For a dense band use
+\cite[Lemmas 7 and 8]{L} with $\lambda=2$, $c=1$ and
+$\beta=1/100$. Our density requirement implies the one there
+for large $P$. We record the alternatives, keeping an error
+term from the proof of Lemma 7.
+\begin{enumerate}
+\item There is an interval on $v$ of radius $B\le X^{\ell+4}$.
+In this case stop, taking radius one if the loss is zero.
+\item There is a divisor $r$ of $v$ strictly between one and
+the product of the largest $\ell$ distinct prime factors, with
+\[
+                    T_v(r)\le 1/r + S/v,
+                    \qquad S\le X^{\ell+4}.
+\]
+This is the inequality $F<d+S$ there with $d=v/r$ and
+$F=vT_v(r)$. Divide $v$ and $r$ by the current largest
+prime as long as it does not exceed the current real cutoff.
+Write $J$ for the product divided out, $D=v/J$ and $s=r/J$.
+The cited reduction gives $Z<s<p_{\max}(D)\le X$, where
+$p_{\max}$ is the largest prime factor. Fewer than $\ell$
+primes are removed, all above $X/2$. Using the multiples of
+$J$ in $T_v(r)$ gives
+\begin{equation}\label{cut}
+              T_D(s)\le J T_v(r)\le 1/s+S/D .
+\end{equation}
+Let $a$ retain all powers in $D$ of primes at most $s$.
+Continue with $v$ replaced by $a$.
+\end{enumerate}
+
+Here are details of the cost of the second option. Choose
+$h=\ell^k-\ell$ of the remaining band primes in $D$.
+Delete all their powers to form $D_0$. Provided
+$I(v)\ge2-1/\log^2 P$, we have $I(D_0)\ge1.9$ since
+the loss in $\log I$ is $O((h+\ell)/X)$. For each chosen prime
+$p$ and each $d>1$ dividing $D_0$, the product $pd$ exceeds
+$s$, as $p>X/2$ and $d\ge P$. All these products are distinct.
+Hence
+\[
+             0.9h/X\le T_D(s)\le 1/s+S/D .
+\]
+Since $D\ge (X/2)^h$, we have $S/D=o(1/X)$, giving
+$s<X/4$ for large $P$. In particular $a$ is a prefix of
+$v$ and all deleted primes exceed $s$. Successive cutoffs
+$s$ in the descent decrease by at least a factor two,
+since the next band endpoint is at most twice the previous
+cutoff.
+
+For any $w\mid a$ the quantity $T_D(s)-T_w(s)$ is at least
+$h/X$ just from the chosen primes. The cost $O(\ell/X)$ of
+dividing out $J$ is absorbed by this difference. Since every
+divisor lost on passing from $D$ to $a$ is above $s$,
+\begin{align}
+  \log I(v)-\log I(a)
+     &\ll T_D(s)-T_w(s)
+       \le 1/s+S/D-T_w(s).                    \label{cost}
+\end{align}
+In particular each cut costs $O(1/s)$. The total cost of
+all cuts and sparse deletions is $O((\log Z)^k/Z)$ by
+geometric summation. The estimate applies to every partial
+descent, justifying the hypothesis $I(v)\ge2-1/\log^2 P$
+by induction. The process terminates since each deletion
+reduces the largest prime.
+
+\subsection*{Recovering a prefix and estimating its cost}
+
+If the descent stops with largest prime at most $Z$, let $C$
+be the product of the full powers on its dense bands. All
+sparse bands together cost $O((\log P)^k/P)$ in $\log I$,
+so $I(C)\ge 2-1/\log^2P$ for large $P$. In particular $C>1$.
+Let $X=2^\ell$ be the endpoint of its top band. Apply the
+same two lemmas of \cite{L} to $C$. The second alternative would
+give $Z<s<p_{\max}(C)$, impossible. The first gives radius
+$B\le X^{\ell+4}$. Moreover,
+\[
+             C\ge Z(X/2)^{64\ell}.
+\]
+Indeed after removing one copy of each of $64\ell$ distinct
+band primes, the index is still at least $2-O(1/\log^2 P)$.
+Apply \cite[Lemma 5]{L} to the remaining product. Thus
+$C/(2B)>Z$, and the radius propagates through all the sparse
+powers in $v$ by the first property above. This use of $C$
+does not discard any powers from $v$.
+
+In either stopping case $v$ is now a prefix with radius $B$,
+$I(v)\ge2-1/\log^2P$ and
+\[
+       \log v\ge \ell^k\log(X/2),\qquad
+       \log B\le(\ell+4)\log X=O_\delta((\log v)^\delta).
+\]
+Here $X$ refers to the dense band giving the interval.
+The prime number theorem and Mertens' estimate imply
+$\log v\ge (1-o(1))P^2$. In detail, even the upper bounds
+$(1-1/p)^{-1}$ for all the Euler factors from $P$ to
+$cP^2$, with any fixed $0<c<1$, have logarithmic sum
+\[
+    \log 2+\frac{\log c}{2\log P}+O(1/\log^2 P).
+\]
+For a fixed number of distinct primes, taking the smallest
+possible primes maximizes this sum and minimizes the log
+product. Thus $\log v\ge(c+o(1))P^2$. We use the prime
+estimates in \cite{D} throughout.
+
+Now undo deletions, in reverse order, as long as the largest
+prime of the next deleted group is at most the current prefix
+divided by $2B$. Each group contains complete prime powers
+and can be restored at the same radius. Write $w$ for the final
+prefix and $H=\log w$. All deletions still outstanding were
+made before reaching $w$ on the original descent. For every
+outstanding cut, in its own notation $w\mid a$.
+Consequently $D\ge w(X/2)^h$, so $S/D\le1/w$.
+If $s\le w/(2B)$, subtract \eqref{subtract} in \eqref{cost}.
+The resulting cost is $O(1/w)$ per cut, with $O(H)$ such
+cuts. All larger cutoffs together cost $O(B/w)$ by geometric
+summation. Each outstanding sparse band has endpoint
+$X>w/(2B)$ by the restoration rule and the decreasing order
+of the deleted primes. There was at most one sparse deletion
+per dyadic band. We obtain
+\[
+         \log I(n)-\log I(w)\ll_\delta H^k B/w.
+\]
+
+No divisor of $n$ is perfect since every perfect divisor
+would give a representation. If $w$ is deficient,
+$2-I(w)\le 2(\log I(n)-\log I(w))$ by abundance of $n$.
+If $w$ is abundant, $E(w)<B$, since otherwise the interval
+contains $w$. As $\log B=O_\delta(H^\delta)$ these bounds
+give the two estimates for $|E(w)|$ and $\log(n/E(n))$.
+\end{proof}
+
+\section{A second moment for shifted primes}
+
+\begin{lemma}\label{shift}
+Fix $0<u<v$. As $x$ tends to infinity choose $q$ uniformly
+among primes of $(ux,vx]$. Let $\mathcal B_x$ be any set of
+primes with $\sum_{p\in\mathcal B_x}1/p=o(1)$. The lower limit
+of the probability that $q+1$ has a prime divisor
+$p>\sqrt x$ outside $\mathcal B_x$ is at least $11/20$.
+Using the companion bound \cite{S}, it is at least $0.5606$.
+\end{lemma}
+
+\begin{proof}
+We give the details of the prime-distribution inputs. For
+fixed $u,v$ the Bombieri--Vinogradov theorem \cite{BV} gives
+a fixed $b>1$ such that, writing $D=x^{1/2}/\log^b x$,
+\begin{equation}\label{bv}
+   \sum_{2\le d\le D}
+       \left|\Pr(d\mid q+1)-1/\varphi(d)\right|=o(1).
+\end{equation}
+Use the theorem for prime counts at both endpoints with
+arbitrarily large fixed saving in powers of $\log x$, then
+divide by the number of primes. Replacing the logarithmic
+integrals by prime counts in the main term is harmless by
+the prime number theorem with classical error and
+$\sum_{d\le D}1/\varphi(d)\ll\log D$. The latter follows by
+expanding $d/\varphi(d)=\sum_{r\mid d}\mu^2(r)/\varphi(r)$.
+Also, for each fixed $\eta>0$, Brun--Titchmarsh \cite{BT}
+gives
+\begin{equation}\label{bt}
+            \Pr(d\mid q+1)\ll_{u,v,\eta}1/\varphi(d)
+                         \qquad (2\le d\le x^{1-\eta}).
+\end{equation}
+
+Write $t_p=\log p/\log x$. The expected sum of $t_p$ over
+prime factors $p\le\sqrt x$ of $q+1$, with multiplicity,
+is $1/2+o(1)$. Indeed \eqref{bv} and
+$\sum_{p\le y}(\log p)/(p-1)=\log y+O(1)$ give this for
+the first copies through $D$. The remaining first copies
+cost $O((\log\log x)/\log x)$ by \eqref{bt}. Extra copies
+with $p^j\le\sqrt x$ cost $O(1/\log x)$ by \eqref{bt} and
+convergence of $\sum_{p,j\ge2}(\log p)/\varphi(p^j)$, where
+$j\ge2$ and $p$ ranges over primes. For $p^j>\sqrt x$ use
+the integer count $O_v(x/p^j)$ for $p^j\mid q+1$ with
+$p^j\le vx+1$. The cost is bounded by a constant times a
+tail of the same convergent series.
+
+Let $L$ be the event that a prime factor exceeds $\sqrt x$,
+and put $a=\Pr(L)$. Since $\log(q+1)/\log x=1+o(1)$
+uniformly, the expected mass of these larger factors is
+$1/2+o(1)$. In particular $a\ge1/2-o(1)$. To account for
+the smaller factors that occur on $L$ itself, set
+\[
+   c=\tfrac14 e^{-7/22},\qquad f(t)=\min(t,c),\qquad
+   W=\sum_{\substack{p\mid q+1\\p\le\sqrt D}} f(t_p).
+\]
+The factors here are counted once. Equation \eqref{bv} applies
+to every first moment and every pair of distinct primes in
+$W^2$, with at most two ordered pairs for any modulus. For
+distinct primes the main terms factor. Thus
+\begin{align*}
+ \mathbb E W &= M+o(1),&
+       M&=\int_0^{1/4} f(t)\,\frac{dt}{t}=\frac{29}{22}c,\\
+ \operatorname{Var}(W)&=V+o(1),&
+       V&=\int_0^{1/4} f(t)^2\,\frac{dt}{t}=\frac9{11}c^2 .
+\end{align*}
+Indeed, the diagonal subtraction
+$\sum f(t_p)^2/(p-1)^2$ is $o(1)$ by dominated convergence.
+The integrals follow by partial summation, with the range near
+zero controlled by $f(t)\le t$.
+
+The large factors contribute at most $1-W+o(1)$ on $L$.
+Cauchy--Schwarz applied to the covariance gives
+\begin{equation}\label{cov}
+       \tfrac12\le a-\mathbb E[\mathbf 1_L W]+o(1)
+           \le a(1-M)+\sqrt{a(1-a)V}+o(1).
+\end{equation}
+For $0\le a\le1$ the identity
+\[
+  (1/2-a/11)^2-\tfrac9{11}a(1-a)=(10a/11-1/2)^2
+\]
+bounds the square root by $c(1/2-a/11)$. Hence
+\[
+      \tfrac12\le a(1-31c/22)+c/2+o(1).
+\]
+The coefficient of $a$ is positive, and at $a=11/20$ the
+right side without the error is $11/20-11c/40<1/2$,
+since $c>2/11$. Indeed
+$\log(11/8)>2(3/19+(3/19)^3/3)>7/22$.
+Thus the lower limit of $a$ exceeds $11/20$.
+The companion paper \cite{S} gives a lower limit exceeding
+$0.5606$ for the same event $L$ on every such interval,
+taking the trivial modulus and threshold $\sqrt x$.
+
+For each fixed $0<\eta<1/10$, factors in $\mathcal B_x$ up
+to $x^{1-\eta}$ occur with probability $o(1)$ by \eqref{bt}.
+If a factor exceeds $x^{1-\eta}$ then $q+1$ has no prime
+factor in $(x^{2\eta},x^{1/5}]$ for large $x$. The number
+of distinct factors in this interval has mean and variance
+both $\log(1/(10\eta))+o(1)$ by the same expansion as for
+$W$. Chebyshev bounds the upper limit of the exceptional
+probability by $1/\log(1/(10\eta))$. Let $\eta$ decrease
+to zero. This removes the exceptional set with probability
+loss $o(1)$ in either estimate.
+\end{proof}
+
+\begin{corollary}\label{both}
+Fix $1/4\le\beta\le1/2$, and put $c=e^{-7/22}/4$.
+For either fixed choice of sign,
+\[
+ \liminf_{x\to\infty}
+ \frac{\#\{q\le x:\ q\text{ prime},\ q\pm1\text{ has a prime factor }>q^\beta\}}
+      {\pi(x)}
+ \ \ge\ \frac{1-\beta-c/2}{1-31c/22}.
+\]
+In particular the right side exceeds $11/20$ at $\beta=1/2$.
+\end{corollary}
+
+\begin{proof}
+Work on $(ux,x]$ for $0<u<1$. The two progression estimates
+apply in either reduced residue class $1$ or $-1$. In the
+preceding argument replace the threshold $\sqrt x$ by $x^\beta$.
+The mass from primes up to that threshold now has mean
+$\beta+o(1)$, with higher powers still negligible. The variable
+$W$ is unchanged apart from the sign of the shift since
+$\sqrt D\le x^\beta$. Thus the same comparison gives
+$1-\beta\le a(1-31c/22)+c/2+o(1)$ for the probability of a
+factor above $x^\beta$. Use $x^\beta\ge q^\beta$ and let
+$u$ decrease to zero after taking the lower limit.
+\end{proof}
+
+For the negative shift see Yang \cite{Y} on lower bounds for
+this proportion and the much stronger distributional claim of
+\cite{O} for prime predecessors. Neither is needed in our
+proof. The two signs in Corollary~\ref{both} are separate
+estimates. The weird-number application uses the positive shift
+and the exceptional-set provision of Lemma~\ref{shift}.
+
+\section{The cost of missing and repeated primes}
+
+\begin{proposition}\label{arith}
+Let $w$ have all prime factors at least $P$ and suppose
+\[
+  \log I(w)\ge \log 2-o(1/\log P),\qquad
+  \log\gcd(w,\sigma(w))=O(P),\qquad \log w=O(P^2).
+\]
+For fixed $m\ge2$, let $t=m^\alpha$, $X=tP^2$, where
+$\alpha$ is either lower bound in Lemma~\ref{shift}. Then
+\[
+     \log w+(m-2)A_m(w;X)\log(tP^2)\ge(t-o(1))P^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $x=P^2$, $X=tx$, $Y=X\log X$, and $b_q=-\log(1-1/q)$.
+The total reciprocal mass of missing primes in $[P,X]$ is
+$O(1/\log P)$. Indeed
+\[
+  \sum_{P\le q\le X}b_q=\log\frac{\log X}{\log P}
+                   +O(1/\log^2 P)=\log 2+O(1/\log P).
+\]
+The contribution from primes of $w$ above $X$ is
+$O(\log w/(X\log X))$ and $\log I(w)\le\sum_{q\mid w} b_q$.
+The primes dividing $\gcd(w,\sigma(w))$ have reciprocal sum
+at most $\log\gcd(w,\sigma(w))/(P\log P)=O(1/\log P)$.
+Use these two exceptional sets together for $\mathcal B_x$
+in Lemma~\ref{shift}.
+
+Mark each prime $q\in[P,X]$ for which $q+1$ has a prime factor
+$p>P$ dividing $w$ and coprime to $\sigma(w)$. In any fixed
+interval $(uX,vX]$ with $0<u<v\le1$, at least a proportion
+$\alpha-o(1)$ of primes are marked, by Lemma~\ref{shift}
+applied with endpoints $ut,vt$ on scale $x$. Indeed
+$p\le(q+1)/2\le X$ for large $P$ since $q+1$ is even.
+A marked prime occurring in $w$ has even exponent. If
+$q^a\parallel w$ with $a$ odd, then $q+1\mid\sigma(q^a)$,
+contrary to the choice of $p$.
+
+Put $c_q=m$ at marked primes and $c_q=1$ otherwise.
+Counting the logarithmic cost of each prime present gives
+\begin{align}
+  \log w+(m-2)A_m(w;X)\log X
+      &\ge \sum_{q\mid w} c_q\log q \notag\\
+      &\ge Y\log I(w)-\sum_{q\ge P}(Yb_q-c_q\log q)_+ ,
+                                                       \label{dual}
+\end{align}
+where $s_+=\max(s,0)$. In the first line each marked prime
+of positive exponent below $m$ costs at most $(m-2)\log X$
+extra. For the second line, subtract the positive part
+of each possible deficit from the sum of $Yb_q$ over the
+primes present.
+
+If every $c_q$ were one, the sum subtracted on the right
+would be
+\[
+        Y\log\frac{\log X}{\log P}-X+o(X).
+\]
+Indeed $1/q\le b_q\le1/(q-1)$ shows that all primes through
+$X$ contribute and none above $X+1$ contribute. Now apply
+the prime number theorem and the preceding estimate for the
+sum of $b_q$. The resulting lower bound is
+\[
+        Y\left(\log 2-\log\frac{\log X}{\log P}\right)
+                        +X-o(X)=X(1-\log t)-o(X).
+\]
+
+At each marked prime there is a further gain of
+\[
+         (Yb_q-\log q)_+-(Yb_q-m\log q)_+ .
+\]
+Divided by $\log X$, this converges uniformly for
+$z=q/X$ in compact subintervals of $(0,1]$ to
+\[
+             g(z)=\min\{m-1,1/z-1\}.
+\]
+The marked proportions on fixed subintervals and the prime
+number theorem therefore give a total gain at least
+\[
+       \left(\alpha\int_0^1 g(z)\,dz-o(1)\right)X
+             =\left(\alpha\log m-o(1)\right)X.
+\]
+For instance take lower sums first on $[\epsilon,1]$ and then
+let $\epsilon$ tend to zero. The integral splits at $1/m$.
+Since $\log t=\alpha\log m$, adding the gain proves the
+proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the prefix of Proposition~\ref{prefix} with $\delta=1/3$.
+If $H>2tP^2$, the estimate for $\log(n/E)$ already suffices.
+Otherwise
+\[
+   \log\gcd(w,\sigma(w))\le \log|E(w)|=O(P^{2/3}),
+   \qquad |I(w)-2|\le \exp(-H+O(H^{1/3})).
+\]
+Apply Proposition~\ref{arith}. All retained primes have their
+full exponents, so $A_m(w;X)\le A_m(n;X)$. Finally
+$\log(n/E)\ge H-o(P^2)$ in this case.
+\end{proof}
+
+\section*{Scope and verification}
+
+The proof is asymptotic. It gives no effective search cutoff
+and does not rule out a small fixed excess such as two.
+The local program checks numerical comparisons by rational
+arithmetic and tests the interval, subtraction and prime-cost
+inequalities on finite examples. These tests are illustrative.
+The coefficient $0.5606$ depends on the separate certificate
+and analytic argument of \cite{S}. A search of GitHub, arXiv
+and public discussions of the problem on 17 December 2026
+located no earlier matching unrestricted estimate. No priority
+claim is made.
+
+\section*{AI assistance}
+This is an unrefereed preprint and has not undergone independent
+human peer review. Zachary J. Lewis is the sole human author.
+AI research tools (OpenAI Codex) assisted in developing
+derivations, writing verification programs, performing internal
+checks and preparing the manuscript. The Lean companion verifies
+the subtraction of the represented integer at a cut, the
+odd-exponent divisibility test, the finite prime-cost inequality
+and the numerical deduction from the limiting covariance bound.
+The descent, distribution estimates, passage to limits and full
+theorem remain outside this formalization.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:30:46 UTC (10:30:46 PST).\\
+Original manuscript completed 17 December 2026, 18:27:33 UTC (10:27:33 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/pressure}{\texttt{problems/erdos470-i/pressure}}.\\
+Independent expert review and full priority checks remain outstanding.
+
+\begin{thebibliography}{99}\small
+\bibitem{BE} S.~J.~Benkoski and P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{On weird and
+pseudoperfect numbers}, Math. Comp. \textbf{28} (1974), 617--623.
+
+\bibitem{EP} T.~F.~Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s problem 470},
+part I.
+
+\bibitem{D} P. Dusart,
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions
+over primes without R.H.}, arXiv:1002.0442 (2010).
+
+\bibitem{G} grp06, \href{https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/index-bound}
+{How abundant can a weird number be?}, GitHub research notes,
+revision \texttt{186acdf}.
+
+\bibitem{L} Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/05b103e8e4f2bc41690afd281437579ac2c787bb/problems/erdos470-i/rough}
+{An exponential bound on the excess of rough weird numbers},
+preprint, December 2026, revision \texttt{05b103e}.
+
+\bibitem{BT} H.~L.~Montgomery and R.~C.~Vaughan,
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+
+\bibitem{R} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/tree/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/constructive}{Erd\H{o}s 470(i) research notes},
+GitHub revision \texttt{7580fed}. See \texttt{audit221.md},
+\texttt{run237.md}, \texttt{run245.md} and \texttt{squarefree245.md}.
+
+\bibitem{RP} A.~Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/tree/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot}
+{Erd\H{o}s 470 pilot notes}, revision \texttt{7580fed}.
+See \texttt{roughcost.md}, \texttt{roughglobal.md},
+\texttt{shiftpair.md}, \texttt{pairmajor.md} and \texttt{roughdensity.md}.
+
+\bibitem{S} Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/shift}
+{A mixed moment for the prime factors of shifted primes},
+companion preprint and certificate, December 2026.
+
+\bibitem{BV} R.~C.~Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}
+{The Bombieri--Vinogradov theorem}, lecture notes.
+
+\bibitem{Y} Z.~Yang,
+\href{https://arxiv.org/abs/2609.24347}{The lower bound of shifted
+primes with large prime factors}, arXiv:2609.24347 (2026).
+
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026}
+{The Poisson--Dirichlet law for prime predecessors},
+preprint, 24 September 2026.
+\end{thebibliography}
+\end{document}

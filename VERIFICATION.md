@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T18:27:12Z` (`2026-12-17T10:27:12-08:00`)
+Last updated: `2026-12-17T18:30:46Z` (`2026-12-17T10:30:46-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 157 PDFs from LaTeX source, re-verify all 47 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 163 PDFs from LaTeX source, re-verify all 49 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (47 Papers)
+## 2. Lean 4.33.1 Formalizations (49 Papers)
 
-All 47 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 49 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -74,6 +74,12 @@ All 47 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Fractional covers and product stability](problems/c9-fractional/c9-fractional.pdf) | [problems/c9-fractional/lean](problems/c9-fractional/lean/) | Mathlib `0df444a360ea` | Counting and competition lemmas for witnesses and the resulting summation. The product theorem and classification are not fully formalized. |
 | [Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/collatz-critical-tilings.pdf) | [problems/collatz-critical-tilings/lean](problems/collatz-critical-tilings/lean/) | Mathlib `0df444a360ea` | The Laurent-support contradiction under the stated support and leading-term assumptions. The Mahler reduction and measure arguments are on paper. |
 | [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | [problems/hadwiger-local/lean](problems/hadwiger-local/lean/) | Mathlib `0df444a360ea` | A growth inequality, an exponent implication, the threshold calculation at 27, an integer count and a covariance sign. Geometry, sampling and the table reduction remain outside Lean. |
+| [Excess fifteen and the prime factors of odd weird numbers](problems/erdos470-i/fifteen/fifteen.pdf) | [problems/erdos470-i/fifteen/lean](problems/erdos470-i/fifteen/lean/) | Mathlib `0df444a360ea` | The last prime gap inequality and acceptance by the integer filter from exact enclosures. The program runs, floating-point inequalities and long intervals remain outside Lean. |
+| [Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/pressure.pdf) | [problems/erdos470-i/pressure/lean](problems/erdos470-i/pressure/lean/) | Mathlib `0df444a360ea` | Subtraction at a divisor cutoff, divisibility for odd exponents, finite prime costs and the covariance implication for the auxiliary 11/20 estimate. The asymptotic theorem and shifted-prime certificate are separate. |
+
+### Checking the Lean companions to preprints 158–163
+
+The directory instructions describe the individual scopes. From each new Lean directory run `lake update`, `lake exe cache get` and `lake env sh verify.sh`. Each uses the pinned toolchain, treats warnings as errors and reports axiom dependencies.
 
 ### Checking papers 148, 149, 150, 151, 152, 153, 154, 157 in Lean
 
@@ -554,6 +560,19 @@ sh problems/hadwiger-local/verify.sh
 | [156. Three unit fractions across all numerators](problems/erdos-straus-all-numerators/) | Compares the divisor rows with a direct search through denominator 101. The estimates for prime sums and bit complexity are proved on paper. |
 | [157. Local constraints and illumination of signed polymatroids](problems/hadwiger-local/) | Checks the finite direction tables for three exceptional coordinates and selected inequalities, with finite tests of conditional sampling. |
 
+### Preprints 158–163
+
+Each link below leads to the instructions and dependencies for that paper.
+
+| Paper | What the checks cover |
+|---|---|
+| [158. Excess fifteen and the prime factors of odd weird numbers](problems/erdos470-i/fifteen/) | Two direct searches and a continued fraction search with planted controls. The starting row depends on papers 105 and 133. The directory includes AVX-512F and GMP requirements. |
+| [159. A mixed moment for the prime factors of shifted primes](problems/erdos470-i/shift/) | Two rational verifiers check the finite inequalities and integrals using the same knot table. The passage to prime statistics is analytic. |
+| [160. Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/) | Finite tests of constants and inequalities, plus the scoped Lean results above. The main coefficient uses the shifted-prime paper. |
+| [161. Balancing divisors in two arithmetic congruences](problems/erdos470-i/balancing/) | Small solutions check the divisor bounds and model trajectories check the alternating choices. The counting argument is on paper. |
+| [162. Prime pairs for almost-perfect bases](problems/erdos470-i/windows/) | Exact tests on an even almost-perfect base. The exceptional set estimate uses an external theorem about primes in short intervals. |
+| [163. Weak quadratic tails and peak sizes for thin additive bases](problems/erdos1192-tail/) | Finite models check indicator moments, including repeated indices. The asymptotic construction and lower bounds are on paper. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -571,4 +590,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 157 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 163 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

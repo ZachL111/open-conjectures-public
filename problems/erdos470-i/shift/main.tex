@@ -1,0 +1,324 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A mixed moment for the prime factors of shifted primes},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Shifted primes}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A mixed moment for the prime factors\\[3pt]of shifted primes\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:30:46 UTC (10:30:46 PST)\par}
+\end{center}
+
+\begin{abstract}
+Fix a reduced residue class and an interval proportional to $X$.
+Among primes $q$ in both, the lower limiting proportion for which
+$q+1$ has a prime factor exceeding $C\sqrt X$ is greater than
+$0.5606$ for each fixed $C>0$. The argument also works for
+$q-1$. We add a mixed term to a majorant of Regnier. It uses
+the log mass of small factors together with the locations of
+individual larger factors. An accompanying short rational
+calculation certifies the constant. The positive shift is the
+one used to constrain the exponents of odd weird numbers.
+\end{abstract}
+
+\section{The estimate}
+Write $P^+(n)$ for the largest prime factor of $n>1$.
+\begin{theorem}\label{main}
+Fix $0<u<v$, $C>0$, a positive integer $M$, an integer $a$
+coprime to $M$ and $\epsilon\in\{1,-1\}$. Choose a prime $q$
+uniformly in $(uX,vX]$ subject to $q\equiv a\bmod M$. Then
+\[
+  \liminf_{X\to\infty}\Pr\big(P^+(q+\epsilon)>C\sqrt X\big)
+      >0.5606 .
+\]
+\end{theorem}
+
+For the positive shift Regnier \cite{R} gives $0.55802$ in
+this setting using a quadratic majorant and a correction for
+pairs of medium factors. Our extra term accounts for the
+dependence between a medium factor and the sum of the logarithms
+of the small factors. Its mean can be estimated accurately near the
+lower end of the medium range. This is where the numerical
+majorant uses it most.
+
+For the negative shift Yang \cite{Y} obtains a lower bound
+exceeding $0.5436$ at the square-root exponent. The announced
+Poisson--Dirichlet result for prime predecessors \cite{O} would
+give the stronger limit $\log 2$ for the unrestricted class in
+that direction. We use neither that assertion nor any transfer
+between the two signs. Our aim is a bound for the positive shift
+from the Bombieri--Vinogradov and Brun--Titchmarsh theorems.
+
+Here is the connection to Erd\H{o}s Problem~470(i) \cite{EP}.
+If $q$ occurs to odd exponent in $w$, then
+$q+1\mid\sigma(w)$. Hence a prime $p\mid q+1$ dividing $w$
+also divides $\sigma(w)-2w$. In a number with small nonzero
+signed excess there is a limited supply of such common primes.
+Theorem~\ref{main} supplies a lower bound on the frequency of
+the large prime factors that give this obstruction.
+
+\section{Prime-factor statistics}
+It suffices to take $v=1$, upper endpoint $X-1$ and $C=1$.
+Indeed rescaling $X$ changes the threshold by a fixed factor.
+Primes in a fixed multiplicative neighborhood of $\sqrt X$
+have reciprocal sum $o(1)$ by Mertens' theorem, so the chance
+that one divides $q+\epsilon$ is $o(1)$ by Brun--Titchmarsh.
+Moving the endpoint by one costs $o(1)$ as well.
+
+Put $t_p=\log p/\log X$. A small factor has $t_p\le1/4$,
+and a medium factor has $1/4<t_p\le1/2$. Count factors with
+multiplicity. Write $Z$ for the sum of $t_p$ over the small
+factors of $q+\epsilon$, and $x_1,\dots,x_k$ for the medium
+values. Thus $k\le3$ and $Z+\sum x_i\le1$. Write $I=[1/4,1/2]$.
+
+For continuous nonnegative $f,g$ on $I$ and continuous
+nonnegative symmetric $H$ on $I^2$ supported away from $x+y=1$,
+we use the following estimates. Sums over $i,j$ refer to
+medium factors.
+\begin{align}
+ \mathbb E Z&=\tfrac14+o(1),&
+ \mathbb E Z^2&=\tfrac3{32}+o(1), \label{mom}\\
+ \mathbb E\sum_i f(x_i)&=\int_I f(x)\frac{dx}{x}+o(1),
+ \label{one}\\
+ \mathbb E\left[Z\sum_i g(x_i)\right]
+    &\le\int_I g(x)A(x)\frac{dx}{x}+o(1),
+ \label{mix}\\
+ \mathbb E\sum_{i<j}H(x_i,x_j)
+    &\le\iint_{I^2}\frac{H(x,y)}{xy(1-x-y)}\,dx\,dy+o(1),
+ \label{pair}
+\end{align}
+where
+\[
+ A(x)=\tfrac12-x+2\log\frac{1/2}{3/4-x}.
+\]
+
+\begin{proof}
+For moduli $d$ coprime to $M$, the Chinese remainder theorem
+combines $q\equiv-\epsilon\bmod d$ with the prescribed class.
+The resulting residue is a unit modulo $Md$. With
+$D=X^{1/2}/\log^B X$ for a sufficiently large fixed $B$,
+Bombieri--Vinogradov \cite{BV} gives
+\[
+ \sum_{\substack{d\le D\\(d,M)=1}}
+ \left|\Pr(d\mid q+\epsilon)-\frac1{\varphi(d)}\right|=o(1).
+\]
+Apply the prime-counting version at both endpoints, then
+normalize by the prime number theorem in the fixed class. The
+error from normalizing the main term is negligible since
+$\sum_{d\le D}1/\varphi(d)\ll\log D$. For $d\le X^{1-\eta}$
+with $\eta>0$ fixed, Brun--Titchmarsh on the interval
+\cite{BT} gives uniformly
+\[
+ \Pr(d\mid q+\epsilon)\le
+       \frac{2+o(1)}{\varphi(d)(1-\log d/\log X)} .
+\]
+The same two estimates hold for prime counts on the rescaled
+interval in the first paragraph.
+
+It suffices to count each small factor once, ignoring primes
+dividing $M$. Indeed the finitely many first copies removed
+contribute $O_M(1/\log X)$ to $Z$. The expected contribution
+from powers $p^j$ with $j\ge2$, $p^j\le\sqrt X$, is
+$O_M(1/\log X)$ by Brun--Titchmarsh without the class restriction
+and convergence of $\sum_{p,j\ge2}(\log p)/\varphi(p^j)$, with
+$j\ge2$ and all primes $p$ understood. For higher powers
+through $X$ the trivial count $O(X/p^j)$ gives a vanishing
+tail of the corresponding series. All variables are bounded.
+Repeated medium factors have probability $o(1)$ by the integer
+count summed over $p>X^{1/4}$ with $p^2\mid q+\epsilon$.
+
+For first copies the reciprocal measures with weights
+$1/(p-1)$ tend on fixed positive subintervals to $dt/t$
+by Mertens' theorem. We may also integrate down to zero
+against $O(t)$ by partial summation. Thus the first moment in
+\eqref{mom} is $1/4+o(1)$. In the second moment the diagonal
+gives $\int_0^{1/4} t\,dt=1/32$ in the limit and the ordered
+distinct pairs give $1/16$. Here and in \eqref{one}, first
+use Bombieri--Vinogradov below the boundary $1/2$ by any fixed
+margin and then let this margin tend to zero, using the second
+estimate in the intervening strip. The omitted diagonal in the
+product of the two reciprocal measures contributes $o(1)$ since
+$\sum_p t_p^2/(p-1)^2=o(1)$. There are at most two ordered
+pairs per modulus.
+
+For \eqref{mix}, fix the medium coordinate $x$ in the limiting
+integral. The small coordinate $t$ has its reciprocal weight
+canceled by $t$. For $t+x<1/2$ this gives $dt$, and for
+$t+x>1/2$ an upper bound $2\,dt/(1-x-t)$. The boundary has
+measure zero and the same strip argument applies, since
+$x+t\le3/4$. The resulting inner integral is
+\[
+ \int_0^{1/2-x}dt+\int_{1/2-x}^{1/4}\frac{2\,dt}{1-x-t}
+    = A(x).
+\]
+Finally apply Brun--Titchmarsh to the two medium factors
+throughout the support of $H$. The factor two cancels between
+the bound and passage to unordered pairs. This gives
+\eqref{pair}.
+\end{proof}
+
+\section{A finite majorant}
+
+We use a nonnegative quadratic $P(z)=a_0+bz+cz^2$, $c>0$,
+and nonnegative functions $f,g,H$ as above. The certificate
+establishes, for $k\le3$, $x_i\in I$ and
+$z=1-\sum x_i\ge0$,
+\begin{equation}\label{major}
+  P(z)+\sum_i(f(x_i)+zg(x_i))+\sum_{i<j}H(x_i,x_j)\ge1 .
+\end{equation}
+When there is no prime factor above $\sqrt X$ we have
+$Z=z+O_u(1/\log X)$. Substitution of $Z$ therefore costs
+$o(1)$ uniformly. On all other outcomes the expression at
+$Z$ is nonnegative. It follows by \eqref{mom}--\eqref{pair}
+that the upper limiting probability of no large factor is
+at most
+\begin{equation}\label{bound}
+ a_0+b/4+3c/32+\int_I \frac{f+gA}{x}\,dx+
+       \iint_{I^2}\frac{H(x,y)}{xy(1-x-y)}\,dx\,dy .
+\end{equation}
+
+\subsection*{From knots to continuous arguments}
+Put $N=480$ and use knots $i/N$, $N/4\le i\le N/2$.
+The file \texttt{knots.txt} specifies $N$, then $a_0,b,c$,
+then the two entries $F_i,G_i$ at each knot in order and
+finally the nonzero upper triangular entries $i,j,H_{ij}$.
+All values other than the mesh and indices have denominator
+$10^{10}$. Extend $H_{ij}$ symmetrically with unspecified
+entries zero. The verifier checks signs, $4a_0c\ge b^2$ and
+$i+j+2<N$ for every nonzero entry.
+
+For every multiset of $k\le3$ indices $i_1,\ldots,i_k$ with
+$\sum i_j\le N+k$ it checks \eqref{major} at those knots
+using $F,G,H$ and $z=1-\sum i_j/N$, even for negative $z$.
+Use linear interpolation for $G$, bilinear interpolation for
+$H$, and linear interpolation after increasing each $F_i$ by
+\[
+  \frac{c}{4N^2}+
+  \frac{1}{4N}\max\big(\{0\}\cup
+       \{G_j-G_{j+1}: j=i-1,i\text{ in range}\}\big),
+\]
+where only adjacent pairs of available knots enter the maximum.
+
+To see that this gives \eqref{major}, round each $x_i$
+independently to a neighboring knot with its mean preserved.
+The resulting tuple is covered by the checks. The expected
+quadratic increases by $c$ times the sum of the individual
+variances, each at most $1/(4N^2)$. The expected product of
+the rounded $z$ and the rounded $g$ term for one coordinate
+differs from $zg(x_i)$ by minus the slope of its segment times
+its variance. This follows by independence of the other
+coordinates. The two increases are covered by the displayed
+correction at both endpoints. The mean pair term is exactly
+the bilinear interpolant, even when two original coordinates
+coincide. This proves the claim.
+
+\subsection*{Rational upper bounds on the integrals}
+For the single integral replace the positive convex functions
+$A(x)$ and $1/x$ by their secants on each segment. To upper
+bound the logarithm at a knot put $w=2x-1/2$ and use
+\[
+ -\log(1-w)\le \sum_{j=1}^{24}\frac{w^j}{j}
+                 +\frac{w^{25}}{25(1-w)} .
+\]
+The resulting product and sum of linear functions has degree
+at most three, so Simpson's rule integrates it exactly. For
+the double integral an interior linear hat has area $1/N$,
+an endpoint hat $1/(2N)$. On the support of the product of
+hats $i,j$, use
+\[
+ x\ge\max(i-1,N/4)/N,\quad y\ge\max(j-1,N/4)/N,\quad
+ 1-x-y\ge(N-i-j-2)/N .
+\]
+Count both orientations for $i\ne j$.
+
+The 63713 multiset checks and 1036 stored pair entries give
+the following upper bounds, rounded up separately in units
+of $10^{-12}$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quadratic & 102296087829\\
+Single and mixed terms & 335622967548\\
+Pair correction & 1480058401\\
+\midrule
+Total before component rounding & 439399113777\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \eqref{bound} is less than $0.4394$, proving
+Theorem~\ref{main}. The knots were found by numerical linear
+optimization. Their derivation is unnecessary for checking
+the inequalities, which use integers and rational numbers only.
+
+\section*{AI assistance and verification}
+Zachary J. Lewis is the sole human author. OpenAI Codex assisted
+with the mathematics, optimization, writing and checks. This
+unrefereed preprint builds on Regnier's method and remains
+subject to independent mathematical and priority review.
+The script \texttt{check.py} checks the finite majorant and
+integral bounds. The prime distribution results, limiting
+argument and interpolation proof are analytic dependencies.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:30:46 UTC (10:30:46 PST).\\
+Original manuscript completed 17 December 2026, 18:28:23 UTC (10:28:23 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/shift}{\texttt{problems/erdos470-i/shift}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{EP} T.~F.~Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{R} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/pairmajor.md}
+{Forced powers of three in the divisor sum of a rough weird integer},
+GitHub note and rational certificate, revision \texttt{7580fed}.
+\bibitem{BT} H.~L.~Montgomery and R.~C.~Vaughan,
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+
+\bibitem{BV} R.~C.~Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}
+{The Bombieri--Vinogradov theorem}, lecture notes.
+
+\bibitem{Y} Z.~Yang,
+\href{https://arxiv.org/abs/2609.24347}{The lower bound of shifted
+primes with large prime factors}, arXiv:2609.24347 (2026).
+
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026}
+{The Poisson--Dirichlet law for prime predecessors},
+preprint, 24 September 2026.
+\end{thebibliography}
+\end{document}

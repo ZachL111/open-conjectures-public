@@ -1,0 +1,159 @@
+\section{The two direct searches}\label{scan}
+
+We use the following two ranges, after the local tests.
+\begin{enumerate}
+\item For $p>1783500$, \texttt{far.cpp} checks that $d,\Delta>0$
+and $U<1\,600\,000\,000$ on every branch.
+\item For $1777902\le p\le1783500$, \texttt{middle.cpp} discards
+$d\le0$. It processes the branches with $\Delta>0$ and
+$U<20\,000\,000\,000$, passing the others to the next section.
+\end{enumerate}
+In both ranges the options for the sixth exponent are exactly two
+and an open tail starting at four. For exponent two write
+$J=p^2+p+1$. The direct searches require
+$5\nmid J$, $9\nmid J$, $\gcd(J,m_5)\le3$, where $m_5$ is
+the minimum over the first five powers, and Jacobi symbol
+$(-30\mid J/\gcd(3,J))=1$. Each is necessary by the local tests.
+We enumerate primes by the sieve of Eratosthenes, segmented for
+the second range, retaining
+\[
+ \max\{p+1,\lfloor s/d\rfloor+1\}\le q\le U.
+\]
+Indeed if $q\le s/d$ then including even the first power of $q$
+gives a nondeficient proper divisor. The upper bound follows from
+the limiting contribution $(q/(q-1))^2$ of the last two primes.
+
+\subsection*{Final exact test}
+Adjoin $q$ at exponent two with an open tail. For this seven-base
+state recompute $m,s,d,h,g,\Delta$. Discard $d\le0$. For
+$\Delta>0$ the remaining odd integer $r$ lies in
+\[
+ \max\{q+1,\lfloor s/d\rfloor+1\}\le r
+ \le\left\lfloor(2g-1)/\Delta\right\rfloor .
+\]
+For an empty interval return. For an interval of difference at
+most two adjoin each odd candidate with an open tail starting at
+two, even allowing composite bases in the algebraic tests.
+With eight bases a nondeficient minimum must be the desired
+number itself if there is any solution above it, by proper
+deficiency. The program checks its excess and stops this branch.
+For a deficient eight-base minimum, $\Delta\ge0$ rules out
+abundance.
+
+In every unresolved state choose the open power $t^v$ minimizing
+$t^{v+1}$. Split into the fixed power and the open tail starting at
+$v+2$. This covers all even exponents. Completion of the recursion
+is checked by the run itself. An exhausted split list or the depth
+guard in an unresolved search would abort the run. All calculations
+in this final test use multiple-precision integers.
+
+\subsection*{Two integer intervals}
+We detail how to avoid this recursion at most trials. Put
+$H=2^{64}$ for the first range and $H=2^{54}$ for the second.
+Before adjoining $q$ compute
+\[
+ X=\lfloor H\alpha\rfloor,\qquad
+ Y=1+\lfloor H\beta\rfloor .
+\]
+The search checks $H\le X<Y$, $Y-X<H/1024$.
+When $Hq<Y+H$ go directly to the final test. Otherwise use
+$A=X(q-1)$, $B=Y(q-1)$, and the following denominator intervals
+$[G,F]$.
+\[
+\begin{array}{c|cc}
+ &G&F\\ \hline
+ a=2&Hq-Y+\lfloor(X-H)/q^2\rfloor&
+ Hq-X+\lfloor(Y-H)/q^2\rfloor+1\\
+ a\ge4&Hq-Y&Hq-X+\lfloor H/q^3\rfloor+1
+\end{array}
+\]
+By \eqref{ra}, $A/F\le R_a\le B/G$. Here $\lambda<q$ in
+the second row. With $z=\lfloor B/G\rfloor$ at least one row
+must satisfy
+\[
+ z>q,\qquad zF+16(\lfloor F/q\rfloor+1)\ge A.
+\]
+Indeed $q<r\le z$ and $(r+16/q)F\ge A$. All surviving trials
+receive the full exact test with both exponent choices allowed.
+The companion Lean file proves the integer gap estimate and
+this acceptance implication from the stated enclosure hypotheses.
+
+For the first range $Y<H\cdot800000000$ and $q<2^{31}$, so
+$B<2^{125}$. For the second $Y<H\cdot20000000000$ and
+$q<2^{35}$, so $B<2^{124}$. All scaled input integers fit in
+96 bits. In either range $q^3<2^{105}$, $F<2^{97}$,
+$G>0$ and the program checks $F\le 2G$ before forming $zF$.
+Hence $zF\le2B$ and the addition also fits in unsigned 128 bits.
+
+\subsection*{Floating-point enclosure}
+This is the vector test from the excess-five calculation with
+different input scales. We include the rounding argument.
+Write $l$ for $X/H$ rounded downward and $u$ for an upper bound
+on $Y/H$ obtained by converting toward zero with GMP, scaling by
+a power of two and advancing by one binary64 step. The lower bound
+uses the same conversion without the advance. Bypass this filter
+through $q\le u+2$. In a group of later primes starting at $x$
+put
+\[
+ T(v)=u(v-1)/(v-u),\qquad
+ W=\frac{4u^2(u-l+1/x)}{(x-u)^2}+\frac{16}{x}.
+\]
+For any true pair $0\le T(q)-r\le W$. Indeed subtract
+$l(q-1)/(q-l+1/q)-16/q$ from $T(q)$ and use
+$x\le q<2u$. The numerator of the difference of the two
+fractions after removing $q-1$ is $q(u-l)+u/q$.
+Also $T(q)\le T(x)$.
+
+Use round-to-nearest binary64 without contraction. Write
+$\epsilon=2^{-53}$ and let $\eta$ be the computed value of
+$2^{-48}(1+T(x))$. All input primes convert exactly. The
+positive quantities lie in the normal range and the subtractions
+have gaps exceeding one for $v-u$ and at least $2^{-64}$ for
+distinct enclosure endpoints. Each $T$ uses at most four rounded
+operations, with relative error below $6\epsilon$ by multiplying
+the factors $1\pm\epsilon$ and their reciprocals. Thus
+$\eta\ge30\epsilon(1+T(x))$. The computed value $V$ of
+$T(q)+2\eta$ lies between $T(q)$ and $T(q)+4\eta$ including
+addition error.
+
+The program replaces $4,16$ in $W$ with $4.01,16.1$,
+multiplies the result by $1.001$ and adds $8\eta$.
+This gives at least $W+4\eta$. After the initial subtractions
+all sums are positive, so each summand loses at most a factor
+$(1-\epsilon)^{30}$, allowing for the constants, both uses
+of $x-u$, reciprocals and the final operations.
+Since $r$ is an integer at most $V$, its presence requires
+$V-\lfloor V\rfloor\le W+4\eta$. This subtraction is exact
+by Sterbenz's lemma. All lanes passing the enlarged comparison
+receive the integer test. Short remainders bypass the vector test.
+
+\subsection*{Counts}
+The entries count trials with multiplicity across exponent cases.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ &First range&Second range\\
+\midrule
+Distinct sixth primes&236470&406\\
+Intervals scanned&3677744&4572\\
+Trials of $q$&1535514189562&428017164121\\
+Integer filter calls&2067265536&1681856372\\
+Full exact tests&2979545&782123\\
+Trials of $r$&1977823&1388372\\
+Recursive nodes&6428850&5313343\\
+Solutions&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second range also has 1280 failed deficiency tests and 328
+branches passed on, before any additional local tests there.
+
+As positive controls, choose odd $q,r$ and even $a,b$, put
+$C=2q^ar^b$ and let $J$ be the product of the two geometric
+sums. With $\gcd(C,J)=1$ choose $s$ so $sJ\equiv15\pmod C$
+and set $m=(sJ-15)/C$. These are artificial inputs with $s$
+independent of $m$. The equality at the planted exponents is exact.
+The controls exercise every vector position, the integer tests and
+the exponent recursion. They recover all 1728 and 1920 planted
+inputs for the respective scales. They do not test the earlier
+choice of exponents or the separate search below.

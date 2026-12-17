@@ -1,0 +1,523 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Balancing divisors in two arithmetic congruences},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Balancing divisors}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Balancing divisors in two\\[3pt]arithmetic congruences\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:30:46 UTC (10:30:46 PST)\par}
+\end{center}
+
+\begin{abstract}
+For fixed nonzero $c$, the number of sporadic solutions up to $X$ of
+either $\sigma(n)\equiv c\pmod n$ or $n\equiv c\pmod{\varphi(n)}$
+is at most
+$\sqrt X\exp\{-\delta(\log\log X)^2/\log\log\log X\}$
+for an absolute $\delta>0$ and all sufficiently large $X$.
+This saves every fixed power of the logarithm. We prove a uniform
+version for linear equations in $n$ and either arithmetic function.
+In particular, the reciprocal square roots of weird numbers whose
+excess is at most any fixed power of their logarithm form a convergent
+series. The main step alternates between the two sides of a
+factorization. If both choices at each division are nearly tied,
+the logarithms of certain primes on one side obey many simultaneous
+interval restrictions.
+\end{abstract}
+
+\section{Statement and consequences}
+Let $\sigma$ be the sum of positive divisors and $\varphi$ Euler's
+totient. Write $\epsilon_\sigma=1$, $\epsilon_\varphi=-1$, so
+$F(p)=p+\epsilon_F$ at primes for either function $F$.
+Call a solution of
+\begin{equation}\label{eq}
+ bF(n)=an+c
+\end{equation}
+\emph{regular} if $n=mp$ with $p$ prime, $p\nmid m$ and
+$bF(m)=am$. Then $c=\epsilon_F am$.
+Call the remaining solutions \emph{sporadic}. Put
+\[
+ R(X)=\frac{(\log\log X)^2}{\log\log\log X}
+\]
+for sufficiently large $X$. All logarithms are natural.
+
+\begin{theorem}\label{thm}
+Fix $K>0$. Count integers $n\le X$ which are sporadic solutions
+of \eqref{eq} for at least one choice of
+\[
+ F\in\{\sigma,\varphi\},\qquad
+ 1\le a,b,|c|\le(\log X)^K,\qquad a,b,c\in\mathbb Z .
+\]
+The count is at most $\sqrt X\exp(-\delta R(X))$ for some
+absolute $\delta>0$ once $X$ is sufficiently large in terms of $K$.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+For fixed $K>0$ the same conclusion holds for the following sets.
+\begin{enumerate}
+\item Sporadic solutions of either $\sigma(n)\equiv c\pmod n$
+or $n\equiv c\pmod{\varphi(n)}$, for $1\le |c|\le(\log X)^K$.
+\item Composite integers with $\varphi(n)\mid n-1$.
+\item Integers with $|\sigma(n)-2n|=2$, and weird integers with
+$\sigma(n)-2n\le(\log n)^K$.
+\end{enumerate}
+For each of these sets, taking the bound $(\log n)^K$ in place
+of $(\log X)^K$ in the first, the sum of
+$(\log n)^B/\sqrt n$ over its members $n\ge 2$ converges for
+every fixed $B\ge0$.
+\end{corollary}
+
+\begin{proof}
+For $n>X^{1/3}$ the quotients $(\sigma(n)-c)/n$ and
+$(n-c)/\varphi(n)$, when integral, are positive and $O(\log X)$.
+Indeed $\sigma(n)/n\le1+\log n$, and ordering the distinct
+primes shows $n/\varphi(n)\le\prod_{j=1}^{\omega(n)}(j+1)/j
+=\omega(n)+1$, where $\omega$ counts distinct prime divisors.
+The discarded range costs $O(X^{1/3})$.
+The regular families in the two congruences are respectively
+$mp$ with $m\mid\sigma(m)=c$ and $cp$ with $c>0$ and
+$\varphi(c)\mid c$, always with the prime coprime to the other
+factor. For the totient congruence with $c=1$ only primes are regular.
+
+For $\sigma(n)=2n+c$, regularity gives $c=2m$ with $\sigma(m)=2m$,
+impossible for $c=\pm2$. A weird number is abundant and cannot be
+written as a sum of distinct proper divisors. Any multiple of a
+perfect integer has such a representation by scaling. This excludes
+regularity. The final assertion follows by summing over
+$2^{j-1}<n\le 2^j$, since $R(2^j)/\log j\to\infty$.
+\end{proof}
+
+An odd integer of excess two would be weird. Indeed, complementing
+a representation by distinct proper divisors would express two as a
+sum of distinct odd divisors. This case bears on Erd\H{o}s
+Problem~470(i) \cite{ep}. The estimate allows isolated examples and
+does not settle existence.
+
+Anavi, Pollack and Pomerance \cite{app} proved an $X^{1/2+o(1)}$
+bound for the sporadic divisor-sum congruence at fixed offset.
+For the more general $b\sigma(n)$ congruence see Kwan and Miller
+\cite{km}. Luca and Pomerance \cite{lp} obtained
+$\sqrt X/(\log X)^{1/2+o(1)}$ for the composite integers in
+Corollary~\ref{cor}(2). For odd excess-two solutions Regnier
+\cite{rg,rc} gives an upper bound of order $\sqrt X/(\log X)^{0.04}$.
+We follow his use of binary enumeration, reconstruction from
+nearby ratios, and divisibility by powers of two. The argument
+in Sections~\ref{sec:split} and~\ref{sec:count} uses successive
+choices of the side to which a whole initial segment could be
+assigned. This produces the stronger saving in Theorem~\ref{thm}.
+
+\section{Divisors and completions}\label{sec:base}
+Work first on $X/2<n\le X$ with fixed data as in
+Theorem~\ref{thm}. Put
+\[
+ L=\log X,\qquad D=\log L,\qquad T=10^{-5}R(X).
+\]
+Write $U\preceq W$ for $U\ll_K L^{O_K(1)}W$. Only a bounded
+number of such losses will be combined. In particular $D=o(T)$.
+Write
+\[
+ n=H p_1\cdots p_k,\qquad p_1<\cdots<p_k,
+\]
+where the $p_i$ are exactly the primes of exponent one and $H$ is
+the product of the full powers with exponent at least two.
+A unitary divisor is a product of full prime powers, so it is
+coprime to its cofactor.
+
+\begin{lemma}\label{lem:complete}
+For fixed unitary divisor $V$, if the cofactor has at least $l$
+primes of exponent one, then the number of completions satisfies
+\[
+ \#\{n\}\preceq 1+\frac{X}{2^l V^2}.
+\]
+Moreover $\gcd(A,F(A))\mid c$ for every unitary $A$.
+\end{lemma}
+\begin{proof}
+With $n=Vt$, the modulus $2^{\max(0,l-1)}F(V)$ divides $aVt+c$
+since every odd prime of exponent one contributes an even factor
+to $F(t)$. Its gcd with $aV$ divides $c$ in any soluble case.
+After dividing by this gcd, $t$ is restricted to one residue class.
+Use $t\le X/V$ and $V/F(V)\preceq1$. The gcd assertion follows
+from $A\mid n$ and $F(A)\mid F(n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:prefix}
+If $V$ is a proper unitary divisor containing every full power on a
+base below $P$ with $2\le P\le X$, then
+\[
+  \frac{1}{bV}\le\left|\frac{F(V)}V-\frac ab\right|
+   \preceq \frac1P,\qquad P\preceq V .
+\]
+In particular, with $x_i=\log p_i$ and
+$S_i=\log H+\sum_{j\le i}x_j$ for $0\le i\le k$,
+\begin{equation}\label{growth}
+ x_i\le S_{i-1}+O_K(D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $bF(V)=aV$, then for $t=n/V>1$ we have
+$c=aV(F(t)-t)$. Prime $t$ gives regularity. For composite $t$,
+a least prime factor $q\le\sqrt t$ gives
+$|F(t)-t|\ge t/q\ge\sqrt t$ for both functions. Hence
+$|c|\ge\sqrt n$, impossible. This proves the lower bound.
+For each omitted prime power $q^e$, its ratio $F(q^e)/q^e$
+differs from one by at most $2/q$. More directly, the product of
+the omitted ratios for $\varphi$ differs from one by at most
+$\sum_{q\mid t}1/q$, and for $\sigma$ its reciprocal differs
+from one by at most that much. Multiply by the larger of the two
+ratios $F(n)/n,F(V)/V$, which is $O(L)$, and use
+$|F(n)/n-a/b|=|c|/(bn)$. Apply this to $H p_1\cdots p_{i-1}$
+to get \eqref{growth}.
+\end{proof}
+
+A powerful integer is one with every prime exponent at least two,
+allowing also $1$. There are $O(\sqrt Z)$ such integers up to $Z$,
+by writing them as $r^2s^3$ with $s$ squarefree and summing over $s$.
+Let $H(V)$ denote the product of full powers of exponent at least
+two in $V$. Thus $H(n)=H$.
+For $B\le H(V)<2B$ the number of integers $V\le Y$ is
+$O(Y/\sqrt B)$ by first choosing the powerful part.
+
+\begin{lemma}\label{lem:remove}
+Consider the distinct $V\le Y$ arising as in
+Lemma~\ref{lem:prefix} over all solutions, with $P$ fixed.
+\begin{enumerate}
+\item With $B\le H(V)<2B$, their number is
+$\preceq Y/(\sqrt B P^{1/10})$.
+\item With $H\le e^T$, their number is
+$\preceq Y e^T/\sqrt P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $A$ is a unitary factor of $V$ with $A\le\sqrt P$.
+Given $V/A$, Lemma~\ref{lem:prefix} puts $F(A)/A$ in a fixed
+interval of length $\preceq 1/P$, as $(V/A)/F(V/A)\preceq1$.
+Distinct reduced fractions of denominator at most $\sqrt P$ are
+spaced at least $1/P$ apart. Each reduced denominator is
+$A/\gcd(A,F(A))$ and determines at most $|c|$ possible values of
+$A$ by Lemma~\ref{lem:complete}. Hence recovery costs $\preceq1$.
+
+For (1) we may assume $P$ larger than a sufficiently large power of
+$L$ depending on $K$. The full product on bases below $P$ is proper
+and $\succeq P$ by Lemma~\ref{lem:prefix}. Take its initial
+segment in order of increasing base just reaching $P^{1/5}$,
+and let $q^e$ be the last power. Its preceding product is
+$<P^{1/5}$, so $q\preceq P^{1/5}$ by the same lemma. If
+$q^e<P^{1/5}$, remove the entire segment as $A$ and use the
+spacing argument since $A<P^{2/5}$. Otherwise remove $A=q^e$.
+Guess $e\ll L$ and use the same interval for $F(q^e)/q^e$.
+As a function of a real base $z>1$, either $1-1/z$ or
+$1+1/z+\cdots+1/z^e$ is monotone with derivative of magnitude
+at least $1/z^2$. Thus there are $\preceq1$ possibilities for $q$.
+
+Bin $A$ and $H(A)$ in dyadic intervals beginning at $U$ and $J$.
+The powerful part of $V/A$ has size between $B/(2J)$ and $2B/J$.
+The number of possible remainders is
+$\ll (Y/U)\sqrt{J/B}\ll Y/\sqrt{UB}$. Since $U\ge P^{1/5}/2$
+and the number of bins is $O(L^2)$, this proves (1).
+
+For (2), if the product of the exponent-one primes below $P$ is
+less than $\sqrt P$, the full product below $P$ gives
+$P\preceq e^T\sqrt P$ and the bound is trivial. Otherwise list
+the subproducts of those primes in binary order, with smallest
+prime as the lowest bit. At the first crossing of $\sqrt P$
+the consecutive products are $Rw$ and $Rq$ where $w$ contains
+every exponent-one prime smaller than $q$. By \eqref{growth},
+$q\preceq Hw$. Hence $A=Rw$ satisfies
+$\sqrt P/e^T\preceq A<\sqrt P$. Count the remaining integers
+$V/A\preceq Ye^T/\sqrt P$ and recover $A$ by spacing.
+\end{proof}
+
+\section{Large repeated part or many primes}\label{sec:large}
+We show that solutions with $H>e^T$ or $k\ge100T$ contribute
+\begin{equation}\label{discard}
+ \preceq \sqrt X e^{-T/20}.
+\end{equation}
+First take $H\ge\sqrt X$. A powerful unitary divisor in
+$[\sqrt X,X^{0.85}]$ costs $\preceq X^{0.425}$ by
+Lemma~\ref{lem:complete}. We may therefore assume $H>X^{0.85}$
+and some full power $q^e$ with $e\ge2$ exceeds $X^{0.35}$.
+Otherwise multiplying the repeated powers until reaching
+$\sqrt X$ gives the indicated divisor. For $n=mq^e$ we have
+$m<X^{0.65}$ with product of exponent-one primes at most $X^{0.15}$.
+The number of such $m$ is at most
+\[
+ \ll\sum_{d\le X^{0.15}}\sqrt{X^{0.65}/d}\ll X^{0.40}.
+\]
+For fixed $m,e$, \eqref{eq} is a nonzero polynomial in $q$
+of degree at most $e$. For $\sigma$ use the linear coefficient
+and for $\varphi$ the constant term $-c$. Summing over $e\ll L$
+suffices.
+
+For $e^T<H<\sqrt X$, begin with $H$ and enumerate the subproducts
+of the exponent-one primes as before, always retaining $H$.
+At the first crossing of $\sqrt X$ write
+\[
+ V_-=HRw<\sqrt X\le HRp=V_+ ,
+\]
+where $w$ contains all exponent-one primes below $p$. Use dyadic
+bins starting at $B,Y,U,P$ for $H,V_-,V_+,p$. The lower
+divisor contains all powers on bases below $P$, and both have
+powerful part $H$. Lemmas~\ref{lem:complete} and~\ref{lem:remove}(1)
+give the first bound below, and counting $V_+$ by its powerful
+part gives the second. In each bin the count is
+\[
+ \preceq\min\left\{
+ \frac{X}{Y\sqrt B P^{1/10}},\ \frac{U}{\sqrt B}\right\}
+ \le \sqrt{\frac XB}\left(\frac UY\right)^{1/2}P^{-1/20}.
+\]
+By \eqref{growth}, $U/Y\preceq\min(P,B)$. Splitting at $P=B$
+gives $\preceq\sqrt X B^{-1/20}$ in either case. Since
+$B>e^T/2$, summing over the $O(L^4)$ bins proves \eqref{discard}
+in this range.
+
+Finally let $H\le e^T$ and $k\ge100T$. Use the same crossing
+with threshold $W=\sqrt X e^{-T}$. The predecessor $V$ satisfies
+$\sqrt X e^{-2T}\preceq V<W$. If it omits at least $50T$
+exponent-one primes, Lemma~\ref{lem:complete} gives
+$\preceq 1+e^{4T}2^{-50T}\ll1$ completions per $V$.
+Otherwise $\omega(V)\ge50T$. There are $\preceq W2^{-50T}$
+such integers since
+\[
+ \sum_{v\le W}2^{\omega(v)}
+ \le\sum_{d\le W}\lfloor W/d\rfloor\ll W(1+\log W).
+\]
+Even $\preceq e^{4T}$ completions each are harmless. This proves
+\eqref{discard}.
+
+\section{Alternating the two sides}\label{sec:split}
+From now on
+\[
+ H\le e^T,\qquad k<100T,\qquad M=\tfrac12\log n.
+\]
+Consider a divisor $V$ comprising $H$, all $p_i$ with $i<j$,
+and possibly some primes with $i>j$, but omitting $p_j$.
+We first dispose of all solutions for which some such choice has
+\begin{equation}\label{favorable}
+ |\log V-M|\le x_j/2-4T .
+\end{equation}
+In dyadic bins starting at $Y,P$ for $V,p_j$ respectively,
+Lemmas~\ref{lem:remove}(2) and~\ref{lem:complete} bound the count by
+\[
+ \preceq \frac{e^T}{\sqrt P}\left(Y+\frac XY\right)
+ \ll\sqrt X e^{-3T}.
+\]
+Here $|M-\frac12\log X|\le\frac12\log 2$. The number of bins is
+$O(L^2)$. We can thus assume \eqref{favorable} never holds.
+
+We will assign the prime factors of $n$ to two colors, red and
+blue, each with target logarithmic size $M$. The product $H$
+is treated as one indivisible factor. Initially all factors are
+free. After some assignments the free factors are always
+$H,p_1,\ldots,p_m$. One color is active. Write $\alpha$ and
+$\beta$ for the remaining targets of the active and opposite
+colors, so $\alpha+\beta=S_m$. Begin with red active and
+$\alpha=\beta=M$. The procedure lasts
+\[
+ r=\left\lfloor\frac{D}{10\log D}\right\rfloor
+\]
+steps. At step $i$, use $\alpha_i,\beta_i$ for the current
+remaining targets. We verify inductively that
+\begin{equation}\label{inv}
+ \alpha_i\ge M(500T)^{1-i}\ge L^{0.65},
+ \qquad \beta_i\ge\alpha_i-9T .
+\end{equation}
+The middle comparison holds even at $i=r+1$ for large $X$
+because $\log(500T)\le3\log D$ and $M\ge L/3$.
+
+Choose $j$ with $S_{j-1}\le\alpha_i<S_j$, possible since
+$\log H\le T$ and $\beta_i>0$. Put $t_i=x_j$ and
+$d_i=\alpha_i-S_{j-1}$. Then
+\begin{equation}\label{size}
+ t_i\ge\frac{\alpha_i-\log H}{k}
+ \ge\frac{\alpha_i}{200T}\ge\sqrt L.
+\end{equation}
+If we finished the active color with just the free prefix
+through $j-1$, its distance from target would be $d_i$.
+Thus failure of \eqref{favorable} gives $d_i>t_i/2-4T$.
+In particular $j<m$. Indeed if $j=m$ then
+$\beta_i=t_i-d_i<t_i/2+4T$ whereas
+$\alpha_i=S_{j-1}+d_i\ge 3t_i/2-4T-O_K(D)$ by
+\eqref{growth}, contradicting \eqref{inv}.
+We can therefore consider finishing instead through $j$.
+Writing $u_i=x_{j+1}$ now gives
+$t_i-d_i>u_i/2-4T$. Since $u_i\ge t_i$, it follows that
+\begin{equation}\label{ties}
+ |d_i-t_i/2|<4T,\qquad 0\le u_i-t_i<16T .
+\end{equation}
+
+Assign $p_j$ to the active color. Give $p_{j+1},\ldots,p_m$
+to the opposite color, and record
+$E_i=\sum_{h=j+2}^m x_h$, with an empty sum equal to zero.
+Leave $H,p_1,\ldots,p_{j-1}$ free. Switch the active color.
+The new remaining targets are
+\[
+ \alpha_{i+1}=t_i-d_i,\qquad
+ \beta_{i+1}=\alpha_i-t_i.
+\]
+By \eqref{size} and \eqref{ties},
+$\alpha_{i+1}\ge\alpha_i/(500T)$. Also
+$\beta_{i+1}-\alpha_{i+1}=S_{j-1}+2d_i-2t_i
+\ge-8T-O_K(D)$ by \eqref{growth}. This proves \eqref{inv}
+and completes the construction of the $r$ steps.
+
+Finish the assignment so the blue product $V$ contains $H$ and
+\begin{equation}\label{finish}
+ |\log V-M|\le T+O_K(D).
+\end{equation}
+To see this, consider the blue remaining target $y$ in $[0,S_m]$.
+Work downwards from $p_m$. If $y\ge x_m$, include $p_m$ and
+decrease $y$ by $x_m$. Otherwise skip $p_m$. If the latter
+choice leaves $y>S_{m-1}$, take everything still free and stop,
+losing at most $x_m-S_{m-1}\le O_K(D)$ by \eqref{growth}.
+If the process reaches $H$, take it, losing at most $T$.
+This proves \eqref{finish}.
+
+\section{Many restrictions on the same divisor}\label{sec:count}
+For $2\le i\le r-1$, the free sum just after step $i$ is
+both $\alpha_i-d_i$ and
+$\alpha_{i+1}-d_{i+1}+t_{i+1}+u_{i+1}+E_{i+1}$.
+Using $\alpha_i=t_{i-1}-d_{i-1}$ and
+$\alpha_{i+1}=t_i-d_i$ gives
+\[
+ t_{i-1}-d_{i-1}=t_i+t_{i+1}-d_{i+1}+u_{i+1}+E_{i+1}.
+\]
+By \eqref{ties} this implies
+\begin{equation}\label{relation}
+ \left|u_{i-1}-2t_i-3u_{i+1}-2E_{i+1}\right|\le48T .
+\end{equation}
+Indeed $u_{i-1}$ differs from $2(t_{i-1}-d_{i-1})$ by at most
+$24T$, and $u_{i+1}$ differs from $2(t_{i+1}-d_{i+1})$
+by at most $24T$.
+
+Use only $i=2,6,10,\ldots$ up to $r-1$. There are
+$s\ge D/(50\log D)$ such indices for large $X$, and the triples
+of steps $i-1,i,i+1$ are disjoint. At step $i$ blue was active,
+at the adjacent steps red was active. Hence every term in
+\eqref{relation} is a log of a blue prime or a sum of such logs.
+Delete from $V$ the $s$ primes with logs $u_{i-1}$ and call
+the result $V'$. The primes with logs $t_i,u_{i+1}$ survive,
+as do all those in $E_{i+1}$. The latter, when present, form
+a consecutive block in the increasing list of exponent-one
+primes of $V'$, since at their step they were consecutive among
+all exponent-one primes of $n$.
+
+Fix $V'$ and specify for each relation two ranks and two
+endpoints, allowing an empty block. There are at most
+$(1+100T)^4$ choices per relation. Each deleted prime $q$ is
+then restricted to a fixed log interval of length at most $96T$
+with $\log q\ge\sqrt L$. On any such interval,
+\[
+ \sum_q\frac1q\ll\frac{1+T}{\sqrt L}.
+\]
+This follows from Chebyshev's bound $\pi(z)\ll z/\log z$ on
+each of $O(1+T)$ dyadic intervals. The constant is absolute.
+Since all the right sides of \eqref{relation} are determined
+by the surviving primes and the ranks, we can drop any remaining
+dependence between the deleted primes for an upper bound.
+
+Sum over the distinct possible blue products. Using
+$\sum_{V'\le X}1/V'\ll L$ and absorbing the rank choices and
+absolute constants within each factor gives
+\begin{equation}\label{harm}
+ \sum_V\frac1V
+ \ll L\left(\frac{C(1+100T)^5}{\sqrt L}\right)^s
+ \ll L\exp(-sD/3)
+\end{equation}
+for a fixed $C$. The last inequality uses $\log T=o(D)$.
+By Lemma~\ref{lem:complete} and \eqref{finish} the count of
+solutions here is
+\[
+ \preceq \sum_V \left(1+\frac X{V^2}\right)
+ \preceq \sqrt X e^T\sum_V\frac1V
+ \preceq \sqrt X e^{-T},
+\]
+since $sD/3\ge R(X)/150$. Together with \eqref{discard}
+and \eqref{favorable}, this proves the bound
+$\preceq\sqrt X e^{-T/20}$ in the original interval.
+
+There are $L^{O_K(1)}$ choices of the data. For the full range
+discard $n\le X^{1/3}$ and sum over dyadic intervals ending at
+$Z$ with $X^{1/3}<Z\le X$. Their data satisfy the same hypothesis
+with $K+1$ in place of $K$ for large $X$, and
+$R(Z)=(1+o(1))R(X)$ uniformly. Since $\log L=o(T)$, decreasing
+the absolute positive constant in the exponent absorbs all
+remaining losses. This proves Theorem~\ref{thm}.
+
+\section*{Scope and verification}
+The argument is asymptotic and gives no cutoff for finite searches.
+The accompanying script checks the log identities on exact integer
+models, the recovery of the indicated blocks after deletion, and
+the arithmetic reductions on finite examples. These checks are
+illustrative. The proof is analytic and does not require the script.
+Searches on GitHub, arXiv and public mathematical sites on
+17 December 2026 did not locate this bound for the two congruences.
+No priority claim is made.
+
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical derivations,
+programming, internal review and manuscript preparation.
+Independent human review and formal verification remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:30:46 UTC (10:30:46 PST).\\
+Original manuscript completed 17 December 2026, 18:16:54 UTC (10:16:54 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/balancing}{\texttt{problems/erdos470-i/balancing}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{app} A. Anavi, P. Pollack and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/sigmacongruence.pdf}
+{On congruences of the form $\sigma(n)\equiv a\pmod n$},
+Int. J. Number Theory \textbf{9}, 115--124.
+\bibitem{km} C.-H. Kwan and S.~J. Miller,
+\href{https://arxiv.org/abs/2406.06892}{On the within-perfect numbers},
+Q. J. Math. \textbf{75} (2024), 1415--1427.
+\bibitem{lp} F. Luca and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/Lehmer0.5.pdf}
+{On composite integers $n$ for which $\varphi(n)\mid n-1$},
+Bol. Soc. Mat. Mex. \textbf{17} (2011), 13--21.
+\bibitem{rg} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/crossmesh.md}
+{Recovering a factor from a prefix close to perfectness},
+research note in \emph{Erd\H{o}s Problem 470(i)}.
+\bibitem{rc} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/paritycount.md}
+{A logarithmic saving for all odd numbers of excess two},
+research note in the same repository.
+\end{thebibliography}
+\end{document}

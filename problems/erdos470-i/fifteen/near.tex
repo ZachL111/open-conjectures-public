@@ -1,0 +1,255 @@
+\section{The long intervals}\label{near}
+
+The verifier \texttt{near.cpp} independently sieves the sixth
+primes through $1783500$ in \eqref{input}. It discards a fresh
+prime dividing $f$ or making the product of the five minimum powers
+and $p$ nondeficient. For a newly fixed power it uses the local
+tests above, including the Jacobi test on $J/\gcd(3,J)$ and on
+its prime factors below $2000$. For each initial branch retained
+it checks $\Delta>0$ and proceeds if $U\ge20\,000\,000\,000$.
+The number of branches changes from $328$ to $324$. The additional
+exclusions are $p^2$ for $p=1778041$ in the four classes with
+$7^{10}$. Indeed $61\mid p^2+p+1$ and $(-30\mid61)=-1$.
+
+Set $K=\lfloor\beta\rfloor$. Split open exponents as in
+Section~\ref{scan} until
+\begin{equation}\label{narrow}
+ 0\le\beta-\alpha\le K^{-5/2}.
+\end{equation}
+The program compares squared integers after clearing denominators
+and checks $10^8<K<3\cdot10^{12}$. Thus
+$K-K^{-5/2}\le\lambda<K+1$ and $K-1\le q\le2K+1$.
+
+\subsection*{Near the pole}
+Put $x_0=3\lfloor\sqrt K\rfloor+5$. For $K-1\le q<K+x_0$
+sieve out multiples of primes below $10000$. If $q>K$, then
+$r<R(\beta,q)$ by monotonicity, and we can take the integer
+upper bound
+\[
+ R_*=\left\lfloor\frac{2g(q-1)-1}{\Delta q-2g}\right\rfloor.
+\]
+For the minimum after adjoining $q^2$ put
+$s'=s(q^2+q+1)$ and $d'=2mq^2-s'$. We need $d'>0$ and
+\[
+ r>s'/d',\qquad s'+r(s'-rd')\le15 .
+\]
+These follow by considering $mq^2r$ and $mq^2r^2$.
+The left hand side in the second inequality decreases on this
+range, so we can reject if $R_*\le q$ or its substitution fails.
+
+Survivors, including the possible $q\le K$ without this bound,
+go to the exact test of Section~\ref{scan} with the local tests
+when fixing powers. The same quadratic test applies to each new
+seven-base minimum at its upper endpoint when finite, then at
+individual $r$ when the interval is short. Here the verifier
+can retain extra odd $r$ without checking $r>q$. It uses GMP's
+probable-prime routine only to discard inputs identified as
+composite. A composite passing a test can only add work.
+
+\subsection*{An approximation using the sum and product}
+
+For the rest of the range let $x=q-K\ge x_0$, $z=q-\lambda$ and
+$R=R(\lambda,q)$. In particular $z>x-1\ge3\sqrt K$. With
+$W$ as in \eqref{identity}, we have
+\begin{equation}\label{approxr}
+ 0<W<3\lambda/z,\qquad 0<R-r=W/z<3\lambda/z^2.
+\end{equation}
+Indeed $(\lambda-1)R/q^2<\lambda/z$, the second positive term
+$(\lambda-1)q/r^2$ is less than one, and the last term is less
+than $1/\lambda$. Also $z<\lambda$.
+
+\begin{lemma}\label{strip}
+Put $\delta=1$ for $a=2$ and $\delta=0$ otherwise. Define
+$\varepsilon$ in the same way from $b$. Write
+\[
+ \gamma_\delta(L)=L-\delta(L-1)/L^2,\qquad
+ \tau(x)=\frac{x^2}{K(K+x)} .
+\]
+Then
+\begin{equation}\label{stripineq}
+ \left|u-\gamma_\delta(\beta)c-3\delta
+          -(\delta-\varepsilon)\tau(x)\right|\le 24/K .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{identity}, $u-\gamma_\delta(\lambda)c$ differs from
+\[
+ F(r)=(\lambda-1)
+ \left[\delta\left(\frac{q+r-1}{\lambda^2}-\frac{r}{q^2}\right)
+                    -\varepsilon\frac{q}{r^2}\right]
+\]
+by less than $2/K$. Indeed the omitted terms for powers at least
+four are bounded by $1/(\lambda z)$ and $1/\lambda^2$, the cross
+term by $1/\lambda^3$, and the excess term by $1/\lambda$.
+For $v\ge r$, $|F'(v)|\le3/\lambda$ since $v>q>\lambda$.
+By \eqref{approxr} the substitution of $R$ costs at most
+$9/z^2\le1/K$.
+
+At $R$ a cancellation gives, with $t=z^2/(\lambda q)$,
+\[
+ F(R)=(1-1/\lambda)\left[
+ \delta(1-1/q)(3+t)-\varepsilon(1-1/q)^{-2}t\right].
+\]
+For instance the first term uses
+$(q^3-\lambda^3)/(q-\lambda)=q^2+q\lambda+\lambda^2$.
+Since $0<t<1/2$, dropping the factors in parentheses costs
+at most $8/K$ for the positive term and $2/K$ for the negative
+one. For the latter use $(1-1/q)^{-2}-1<2.1/q$.
+The function $q/L-2+L/q$ has derivative of magnitude less than
+$3/K$ between $L=\lambda$ and $L=K$, so $|t-\tau(x)|<3/K$.
+
+Finally $R=\lambda+\lambda(\lambda-1)/z$ implies
+\[
+ c\le2K+x+K(K+1)/(x-1)\le5K^2/(x-1).
+\]
+As $|\gamma_\delta'|<1.01$ here, \eqref{narrow} bounds the
+cost of replacing $\gamma_\delta(\lambda)c$ by
+$\gamma_\delta(\beta)c$ by $2/K$. The sum of the stated errors
+is less than $24/K$.
+\end{proof}
+
+\subsection*{Congruences in short blocks}
+Because $q,r$ are odd, $c$ is odd and
+$w=(u-c)/4=(q-1)(r-1)/4$ is integral.
+Partition the integers $x_0\le x\le K+1$ into consecutive blocks
+$[l,y]$ of length about $\sqrt l+1$. By \eqref{approxr} and
+the formula for $R$, enclose $c$ between
+\begin{align*}
+ C_-&=2K-2+l+\frac{(K-1)(K-2)}{y+1}-\frac{4K}{(l-1)^2},\\
+ C_+&=2K+y+\frac{K(K+1)}{l-1}.
+\end{align*}
+Use integer bounds $L\le C_-$ and $H\ge C_+$, and enclose
+$\tau(x)$ between $\tau(l)$ and $\tau(y)$ by monotonicity.
+
+For each $\delta$ write $(\gamma_\delta(\beta)-1)/4=J_0+\theta$
+with $J_0$ integral and $0\le\theta<1$. Take a reduced fraction
+$P/D$ approximating $\theta$, put $\nu=D\theta-P$, and set
+\[
+ k=D(w-J_0 c)-Pc .
+\]
+The program uses continued fractions of the exact rational
+$\theta$, choosing the last convergent whose denominator is at
+most a computed integer $T$ close to $K^2/l^{3/2}$. Any reduced
+fraction works for correctness. Lemma~\ref{strip} requires
+\begin{equation}\label{band}
+ \left| k-\nu c-\frac{3\delta D}4
+               -\frac{D(\delta-\varepsilon)}4\tau(x)\right|
+ \le \frac{6D}K,\qquad Pc\equiv-k\pmod D .
+\end{equation}
+Take both choices of $\varepsilon$ by using either zero or the
+signed interval for $D\tau(x)/4$. For $\delta=0$ and $\nu\le0$
+we can require $k<0$, since $u<\lambda c\le\beta c$.
+
+Enumerate all integral $k$ in the resulting bounds. For each
+one, $c$ is in a single residue class modulo $D$, found by an
+inverse for $D>1$. On long progressions we also solve the first
+inequality of \eqref{band} for $c$ using the same endpoint bounds
+for $\tau$. For odd $c$ in the intersection compute
+\[
+ w=J_0c+(Pc+k)/D,\qquad j=(c-1)/2,\qquad V=j^2-4w .
+\]
+Here $Pc+k\ge0$ is necessary. Indeed $w-J_0c$ is integral,
+and by \eqref{stripineq} it is at least
+$\theta c-\tau(x)/4-6/K>-1$ since $\tau(x)<0.51$.
+We need $V=((r-q)/2)^2$ and $q=j+1-\sqrt V$ with
+$l\le q-K\le y$. Every recovery goes to the exact last-prime
+test, so overlaps of the intervals cause no problem.
+
+\subsection*{Numerical safeguards}
+We specify the error allowances used in \texttt{near.cpp}.
+As in Section~\ref{scan}, use strict binary64 arithmetic with
+rounding to nearest and unit roundoff $e=2^{-53}$. The block
+endpoints are integers and the blocks cover the full interval
+independently of rounding in the choice of lengths. The program
+checks $(x_0-1)^2\ge9K$, $0<T<2^{54}$, $0<L\le H<4\cdot10^{18}$.
+
+The inputs $K,l,y$ convert exactly. For $C_\pm$, all terms
+before the final subtraction in $C_-$ are nonnegative and
+the subtraction removes less than one from a value above
+$10^8$. Multiplying factors $1\pm e$ and their reciprocals
+through at most twelve operations gives relative error below
+$32e$, including that subtraction. Thus multiplying the computed
+values by $1\mp2^{-44}$ respectively, truncating and padding
+outward by two suffices.
+
+For \eqref{band}, remove $\lfloor3\delta D/4\rfloor$ exactly
+before floating arithmetic. The remaining fraction is a multiple
+of $1/4$. GMP converts $\nu$ toward zero and the sign test uses
+the exact numerator. Each of the products $\nu L,\nu H$ and
+$D\tau(l)/4,D\tau(y)/4$ incurs relative error below $16e$
+by direct operation count, including integer conversions and
+the conversion of $\nu$ with relative error at most $2e$
+for normal values. For a smaller $\nu$ the absolute contribution
+is below $10^{-280}$. The code checks magnitudes below $2\cdot10^7$
+for the first pair and $2\cdot10^6$ for the second upper endpoint.
+Also $6D/K<2000$ from $l\ge3\sqrt K$ and
+$T\le1+1.01K^2/l^{3/2}$. Thus all operands in the reduced bounds
+have magnitude below $3\cdot10^7$. Allowing $100e$ times this
+magnitude covers the accumulated absolute error, less than
+$10^{-6}$. A padding of $10^{-5}$ on both sides is included
+before taking the integer endpoints.
+
+When $H-L>100D$ and the converted $|\nu|$ exceeds $10^{-100}$,
+the code subtracts the appropriate computed extremum of
+$\nu c$ from the corresponding bound to leave the other
+terms. It subtracts those terms from the reduced $k$, widens by
+another $10^{-5}$, divides by the converted $\nu$, and orders
+the results. The extra subtractions have the same absolute
+error allowance. For any true $c$, conversion of the divisor
+and rounding in division cost less than $10e\cdot3\cdot10^7$
+in the numerator scale, so cannot remove it. Clamping to
+$[0,4.1\cdot10^{18}]$ and rounding outwards keeps the whole
+required intersection.
+
+The residue and loop arithmetic uses signed 64-bit integers
+with signed 128-bit products for $Pc$ and modular multiplication.
+Indeed $D<2^{54}$, $0\le P\le D$, $|k|<2^{55}$ and $c<4\cdot10^{18}$.
+For the discriminant $J_0<10^{12}$, $0\le w<5\cdot10^{30}$
+and $j^2<4\cdot10^{36}$, within unsigned 128 bits.
+After testing squares modulo $4096$ and handling zero directly,
+the verifier estimates $\sqrt V$ by binary64 and truncates to
+an integer $b_0$. If $V=t^2>0$, then
+$|b_0-t|\le1+2^{-50}t$, including conversion of $V$.
+The cases $t\le3$ are exact, and for $4\le t<2\cdot10^{18}$
+\[
+ \frac{b_0+t^2/b_0}{2}
+   =t+\frac{(b_0-t)^2}{2b_0}\in[t,t+1).
+\]
+This follows from $2b_0\ge t$ and the error bound above.
+One integer Newton step therefore recovers any square root
+exactly, and its square is checked.
+
+\subsection*{Results}
+The $324$ initial cases give $1603$ leaves after
+\eqref{narrow}. The five lines of totals in \texttt{near.txt}
+use disjoint residue classes of the zero-based index of $p$
+among the $406$ primes in the short interval.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Count\\
+\midrule
+Trials near the pole after sieving & $67\,975\,685$\\
+Seven-base recursive calls & $35\,668\,764$\\
+Eight-base recursive calls & $1\,049\,251$\\
+Blocks away from the pole & $737\,012\,292$\\
+Integral $k$ trials & $4\,253\,533\,019$\\
+Terms of progressions & $16\,576\,926\,412$\\
+Odd $c$ trials & $8\,313\,462\,538$\\
+Discriminants passing the residue test & $2\,780\,750\,252$\\
+Recoveries of $q$ in its block & $0$\\
+Solutions & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The separate control program uses the synthetic construction
+of Section~\ref{scan} with $a,b\in\{2,4,6\}$ and six scales each
+for $q$ and the size of $r$ relative to $q$. It checks the
+target in the direct sieve or the block containing it, stopping
+before the final exponent recursion. All $324$ targets are
+recovered, $54$ near the pole and $270$ in blocks. The latter
+produce $306$ recoveries counting overlapping bands.
+
+This exhausts \eqref{input} and proves Theorem~\ref{main}.

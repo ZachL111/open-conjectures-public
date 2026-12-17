@@ -1,0 +1,441 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Prime pairs for almost-perfect bases},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Prime pairs for almost-perfect bases}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Prime pairs for almost-perfect bases\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:30:46 UTC (10:30:46 PST)\par}
+\end{center}
+
+\begin{abstract}
+Write $S=2m-1$. We construct disjoint pairs of short intervals
+around $2S$ in which any choice of primes $p,q$ makes $mpq$
+primitive weird if $\sigma(m)=S$. The construction works for
+either parity of $m$. If the sum of squared gaps between consecutive
+primes up to $x$, divided by $x\log x$, has a finite limit, then
+every sufficiently large almost-perfect $m$ has
+$\gg_\varepsilon m^{1-\varepsilon}$ such extensions.
+Unconditionally, for all but $O_\varepsilon(X^{0.13+\varepsilon})$
+positive integers $t$ with $X\le t^2<2X$, the parameter
+$m=t^2$ passes the prime-pair test in $\gg_\varepsilon X/\log X$ ways.
+This order is sharp for the test. Whether an odd almost-perfect $m>1$ exists or passes the test remains open.
+\end{abstract}
+
+\section{The divisor test}
+
+An integer $n$ is weird if the sum $\sigma(n)$ of its positive
+divisors exceeds $2n$ and no subset of the proper divisors has
+sum $n$. Taking complements among the proper divisors replaces
+the target $n$ by the excess $\sigma(n)-2n$.
+We call a weird number primitive if none of its proper divisors
+is weird. Our construction gives the stronger property that all
+proper divisors are deficient, meaning $\sigma(d)<2d$.
+
+Melfi \cite{mf} constructs primitive weird numbers from $2^k$
+and two primes on opposite sides of $4\cdot 2^k$. His observation
+on p.~514 treats almost-perfect bases $m$ satisfying
+$\sigma(m)=2m-1$, using offsets from $4m$ below $\sqrt{m/2}$.
+Regnier \cite{rg} gives other prime intervals for odd bases,
+including a construction with the first prime just above $2m-1$.
+Here we take both primes close to $4m$ in relative terms and
+allow offsets much larger than $\sqrt m$. The offsets have to be
+chosen together. A residue condition on their product will give
+many separated choices at each of several scales.
+
+For every positive integer $m$, set $S=2m-1$. For primes
+$p,q$ with $S<p<2S<q$, put
+\[
+ a=2S-p,\qquad b=q-2S,\qquad
+ E=S(p+q+1)-pq=S(1+a-b)+ab .
+\]
+Let $W(m)$ count pairs satisfying
+\begin{equation}\label{test}
+ 0<E<pq,\qquad 4\max(a,b)E<Sp,\qquad
+ \left|ab-(2j+\tfrac12)S\right|<S/4
+ \quad\text{for some integer } j.
+\end{equation}
+These conditions can be tested without factoring $m$.
+
+\begin{lemma}\label{cert}
+If $\sigma(m)=S$, each pair counted by $W(m)$ yields a distinct
+primitive weird number $mpq$.
+\end{lemma}
+\begin{proof}
+The primes exceed $m$, so $E$ is the excess of $n=mpq$.
+Since $E<pq$, any payment of $E$ by divisors has the form
+$u+ip+j'q$ for nonnegative integers $u,i,j'$ with $u\le S$
+and $i+j'\le E/p$. This gives
+\[
+ E-2S(i+j')=u-ia+j'b\in(-S/4,5S/4).
+\]
+But $a,b$ have the same parity, and hence \eqref{test}
+puts $E$ modulo $2S$ in $(5S/4,7S/4)$. This is impossible.
+
+Deleting either of the two new primes leaves a deficient number
+since $\sigma(mr)-2mr=S-r$ for $r=p,q$. For a prime
+$\ell\mid m$ with $\ell^e\parallel m$, the identity
+\[
+ E=\ell\bigl(\sigma(n/\ell)-2n/\ell\bigr)+\sigma(n/\ell^e)
+\]
+and $\sigma(n/\ell^e)\ge pq>E$ give the same conclusion.
+All proper divisors are therefore deficient, since $\sigma(d)/d$
+is increasing under divisibility by its reciprocal divisor sum
+formula. Unique factorization gives distinctness.
+\end{proof}
+
+\section{Many choices of intervals}
+
+Fix $0<\lambda<1/4$. In this section $S$ is sufficiently large
+in terms of $\lambda$. Take
+\[
+ S^{1/2+\lambda}\le A\le S^{1-\lambda},
+ \qquad H=S/A,\qquad w=H/1000.
+\]
+Thus $A=o(S)$, $H=o(A)$ and $H\to\infty$, uniformly.
+
+\begin{lemma}\label{boxes}
+There are $\gg A^2/S$ pairs of open intervals of length $w$,
+the first in $(2S-2A,2S-A)$ and the second in $(2S+A,2S+2A)$.
+All the intervals are disjoint. Any prime from the first interval
+and any prime from its partner pass \eqref{test}.
+\end{lemma}
+
+\begin{proof}
+The curve on which $E=0$ is $b=f(a)$, where
+\[
+ f(z)=\frac{S(z+1)}{S-z},\qquad F(z)=zf(z).
+\]
+On $[A,2A]$, $f(z)=(1+o(1))z$ and
+$1<f'(z)=S(S+1)/(S-z)^2<2$. In particular
+$A<F'(z)<8A$. For each integer $j$ for which there is a root
+\[
+ F(z)=(2j+\tfrac12)S,\qquad 5A/4\le z\le 3A/2 ,
+\]
+use the pair of intervals specified by
+\begin{equation}\label{rect}
+ z<a<z+w,\qquad f(z)-2w<b<f(z)-w .
+\end{equation}
+There are $\gg A^2/S$ roots by the lower derivative bound.
+Distinct roots are separated by at least $H/4$, as are their
+$f$-values. This proves the support and disjointness assertions.
+
+Throughout each rectangle,
+$0<f(a)-b<4w$ and $|ab-F(z)|<6Aw$ by the displayed bounds.
+Consequently
+\[
+ 0<E=(S-a)(f(a)-b)<4Sw<pq,\qquad
+ 4\max(a,b)E<32 ASw<Sp .
+\]
+The product differs from $F(z)$ by less than $S/4$, as needed.
+\end{proof}
+
+\section{The cost of failure in squared prime gaps}
+
+Write $r_i$ for the $i$th prime and $g_i=r_{i+1}-r_i$.
+For an interval $J$ let $|J|$ denote its length and put
+\[
+ B(J)=\sum_i |[r_i,r_{i+1}]\cap J|^2 .
+\]
+This counts only the portions of gaps inside $J$.
+
+\begin{theorem}\label{local}
+For fixed $0<\varepsilon<1/2$ and all sufficiently large $m$,
+the following two bounds cannot both fail.
+\[
+ W(m)\ge S^{1-\varepsilon},\qquad
+ B\bigl([2S-2S^{1-\varepsilon/4},2S+2S^{1-\varepsilon/4}]\bigr)
+ \gg_\varepsilon S\log S.
+\]
+\end{theorem}
+\begin{proof}
+Take powers of two $A$ between $S^{1-\varepsilon/3}$ and
+$S^{1-\varepsilon/4}$. Lemma~\ref{boxes} applies with
+$\lambda=\varepsilon/4$. Each scale gives
+$\gg A^2/S\ge S^{1-2\varepsilon/3}$ pairs of intervals.
+If $W(m)<S^{1-\varepsilon}$, then at least half the pairs
+at each scale have an interval containing no prime. Choose one
+such empty interval from each failed pair.
+
+The chosen intervals are disjoint even across scales. Their
+squared lengths sum to at least a constant times
+$(A^2/S)(S/A)^2=S$ at each scale. Inside each prime gap the
+sum of the squares of these lengths is at most the square of
+the length of the portion of the gap in the displayed interval.
+There are $\gg_\varepsilon\log S$ scales.
+\end{proof}
+
+\begin{corollary}\label{asym}
+Suppose that for some finite constant $C$,
+\begin{equation}\label{gap}
+ \sum_{r_{i+1}\le x}g_i^2=(C+o(1))x\log x .
+\end{equation}
+Then every sufficiently large almost-perfect $m$ gives
+$\gg_\varepsilon m^{1-\varepsilon}$ distinct primitive weird
+numbers $mpq$ for each fixed $\varepsilon>0$.
+\end{corollary}
+\begin{proof}
+By the prime number theorem the nearest primes outside the two
+ends of the interval in Theorem~\ref{local} are both
+$2S+o(S)$. Subtracting \eqref{gap} at those two primes gives
+$o(S\log S)$ for the sum of all the intervening squared gaps.
+Apply Theorem~\ref{local} and Lemma~\ref{cert}, reducing
+$\varepsilon$ if necessary.
+\end{proof}
+
+The usual prediction is $C=2$, as in the moment heuristic
+of Wolf \cite{wf}. The proof only uses the absence of a
+concentration of squared gaps near $2S$. It requires no
+individual upper bound of order $\sqrt{x}$ for the gaps.
+Hypothesis \eqref{gap} remains conjectural. If it holds and
+there are arbitrarily large odd almost-perfect numbers, then
+there are infinitely many primitive odd weird numbers.
+
+\section{An unconditional exceptional set on squares}
+
+If $m$ is odd and almost perfect then $\sigma(m)$ is odd, so $m$
+is a square by pairing complementary divisors. We count failures
+of the prime-pair test on the full set of squares. This distinction
+matters because even a very small exceptional set could contain
+all the odd almost-perfect numbers.
+
+\begin{theorem}\label{power}
+For every $\varepsilon>0$ there is a constant $c>0$ such that
+\[
+ \#\{t\in\mathbb N:X\le t^2<2X,\ W(t^2)<cX/\log X\}
+ \ll_\varepsilon X^{0.13+\varepsilon}.
+\]
+\end{theorem}
+
+\begin{proof}
+We use J\"arviniemi \cite[Theorem 3.2]{jr} with exponent $0.45$.
+For fixed $\nu>0$ and some $d>0$, any disjoint family of intervals
+$[n,n+n^{0.45}]$ with integers $n\in[Y,2Y]$ and
+\[
+ \pi(n+n^{0.45})-\pi(n)\le d\,n^{0.45}/\log Y
+\]
+has cardinality $O_\nu(Y^{0.18+\nu})$. All implied constants in the proof may depend on $\nu$.
+
+Use the scales $A$ that are powers of two in
+$[X^{0.51},X^{0.54}]$. For $S=2t^2-1$, Lemma~\ref{boxes}
+applies with $\lambda=1/200$ for large $X$. All constructed
+intervals lie in $[3X,9X]$. Their common length at this scale is
+$w\asymp X/A\gg X^{0.46}$. Fix $h=X^{0.45}$.
+Choose a maximal disjoint family of the above prime-poor intervals
+with $n\in[3X,9X]$, splitting the range into a bounded number of
+dyadic blocks and using the relevant block value $Y$ in the
+threshold. There are $O_\nu(X^{0.18+\nu})$ selected intervals.
+Enlarge each by $4h$ on both sides and let $U$ be their union.
+Since $n^{0.45}<4h$, maximality implies that every prime-poor
+interval under consideration lies in $U$, and
+\[
+ |U|\ll_\nu X^{0.63+\nu}.
+\]
+
+An interval of length $w$ in our construction contains
+$\gg w/h$ disjoint intervals $[n,n+n^{0.45}]$ with integer
+starts, for instance by using spacing $\lceil5h\rceil$.
+If it contains fewer than $c_1 w/\log X$ primes, then at least
+half these subintervals are prime-poor for $c_1>0$ small enough.
+Thus its intersection with $U$ has length $\gg w$.
+
+Call a scale bad for $t$ if at least half its pairs have a member
+with fewer than $c_1w/\log X$ primes. Such a scale forces
+\[
+ |U\cap [2S-2A,2S+2A]|\gg (A^2/S)w\gg A .
+\]
+For fixed $A$ the centers $4t^2-2$ are separated by
+$\gg\sqrt X$. Each point therefore lies in $O(A/\sqrt X)$ of
+the displayed intervals. Summing the last lower bound gives
+$O_\nu(X^{0.13+\nu})$ values of $t$ for which this scale is bad.
+
+At every good scale the number of distinct pairs counted by
+$W(t^2)$ is at least a constant times
+\[
+ (A^2/S)(w/\log X)^2\gg X/(\log X)^2.
+\]
+The scales have disjoint supports. Summing over the
+$\gg\log X$ scales, and discarding the $O_\nu(X^{0.13+\nu}\log X)$
+values for which at least one scale is bad, gives the result
+with $\nu=\varepsilon/2$.
+\end{proof}
+
+\section{A matching upper bound for the test}
+
+The order of magnitude in Theorem~\ref{power} is best possible
+for \eqref{test}. The argument counts close pairs of primes
+separately in the two coordinates, so it does not require a
+prime-pair asymptotic.
+
+\begin{lemma}\label{sieve}
+Let $L$ be large. In any interval of length $L$ the number of
+ordered pairs of primes at distance at most $D\ge 1$, including
+the diagonal, is
+\[
+ \ll \frac{L}{\log L}+\frac{LD}{(\log L)^2}.
+\]
+\end{lemma}
+\begin{proof}
+The diagonal follows by the upper-bound sieve for an interval.
+For completeness, fix a positive integer shift $h\le D$ and sieve
+the two forms $n,n+h$ at odd primes $\ell\le z=L^{1/100}$.
+The number of forbidden classes is $\rho(\ell)=2$ unless
+$\ell\mid h$, when it is $1$. Use Selberg's upper bound
+\cite[Theorem 30]{tao} with $R=L^{1/4}$. The remainder at a
+squarefree modulus $d$ is $O(2^{\omega(d)})$ by counting classes
+in the interval, where $\omega$ counts distinct prime factors.
+The error is $\ll\sum_{d\le R^2}\tau_3(d)2^{\omega(d)}
+\ll L^{1/2+o(1)}$, with $\tau_3$ the ordered ternary divisor
+function. Pairs containing primes at most $z$ cost $O(z)$ more.
+
+The main bound is $L$ divided by the sum, over $d\le R$ dividing
+the product of the sieving primes, of the weights
+\[
+ v(d)=\prod_{\ell\mid d}\frac{\rho(\ell)}{\ell-\rho(\ell)} .
+\]
+At least half the total weight lies below $R$. Indeed, without
+the cutoff, the weighted mean of $\log d$ equals
+$\sum_{2<\ell\le z}\rho(\ell)\log\ell/\ell\le 2\log z+O(1)$,
+by the prime Mertens estimate. This is less than
+$\tfrac12\log R$ for large $L$. The reciprocal of the total
+weight is
+\[
+ \prod_{2<\ell\le z}(1-\rho(\ell)/\ell)
+ \ll \frac{1}{(\log L)^2}
+ \prod_{\substack{\ell\mid h\\\ell>2}}
+ \left(1+\frac{1}{\ell-2}\right).
+\]
+The last product sums to $O(D)$ over $h\le D$. Expanding and
+counting multiples bounds the sum by
+$D\prod_{\ell>2}(1+1/(\ell(\ell-2)))$. This handles both orders
+of each distinct pair. The one-form argument for the diagonal
+is identical with $\rho(\ell)=1$ throughout.
+\end{proof}
+
+\begin{proposition}\label{sharp}
+Uniformly for $m\ge2$, $W(m)\ll m/\log m$.
+\end{proposition}
+\begin{proof}
+If $a\le\sqrt S$, positivity gives $0<b<f(a)\ll\sqrt S$.
+The one-form sieve in each coordinate gives $O(S/(\log S)^2)$
+pairs. For $a\ge S/2$ we have
+$E<Sp/(4a)\le 3S/4<S$, so $b> Sa/(S-a)$ by the formula for
+$E$. Hence
+\[
+ 0<f(a)-b=\frac{E}{S-a}
+ <\frac{Sp}{4b(S-a)}<\frac{p}{4a}\le\frac34.
+\]
+There is at most one $q$ per $p$, at a cost $O(S/\log S)$.
+
+Split the remaining range into blocks $A\le a<2A$ beginning
+at $A=\sqrt S$ and doubling, truncating at $S/2$. Set $H=S/A$.
+Here $0<f(a)-b< H$ by $4aE<Sp$, and $1<f'(a)\le5$.
+Partition the $a$-block into cells of length $H$ with a possible
+short final cell. For a cell $I$ all corresponding values of $b$
+lie in $J_I=[f(\inf I)-H,f(\sup I)]$, of length at most $6H$.
+These $J_I$ overlap with bounded multiplicity because their
+left endpoints are at least $H$ apart. All cells in each
+coordinate are contained in a single interval of length $O(A)$.
+
+Let $P_I$ and $Q_I$ count primes in $2S-I$ and $2S+J_I$.
+By Lemma~\ref{sieve} applied to the two enclosing intervals,
+\[
+ \sum_I P_I Q_I\le \tfrac12\sum_I(P_I^2+Q_I^2)
+ \ll \frac{A}{\log S}+\frac{AH}{(\log S)^2}.
+\]
+The $A$'s sum to $O(S)$, and $AH=S$ at every scale. This proves
+the proposition.
+\end{proof}
+
+\clearpage
+\section*{Example and scope}
+For $m=2^{36}$ and $A=2^{21}$, taking $j=25$ in
+\eqref{rect} gives, for example,
+\[
+ p=274875272449,\qquad q=274880541373,\qquad
+ E=15599044097156 .
+\]
+Here $a=2634493$ and $b=2634431$, both greater than $\sqrt m$.
+The accompanying program encloses the eleven roots at this
+scale between consecutive integers and takes smaller intervals
+that are guaranteed to lie in \eqref{rect}. It finds 70 pairs
+in eight of these rectangles. Trial division checks primality.
+For each pair the program also checks every $0\le i\le E/p$
+to verify $(E-ip)\bmod q>S$. The example uses an even base.
+
+Erd\H{o}s Problem 470(i) \cite{ep} remains open.
+The prime test is a sufficient condition after the separate
+identity $\sigma(m)=2m-1$ has been verified. A failure of the
+test does not exclude other constructions. Searches of GitHub,
+arXiv and public mathematical sites on 17 December 2026 did not
+locate these quantitative conclusions. No priority claim is made.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical derivations,
+programming, internal review and manuscript preparation.
+Run \texttt{sh verify.sh} with Python 3.10 or later for the
+example. The proofs do not depend on the numerical checks.
+Independent human review and formal verification remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 18:30:46 UTC (10:30:46 PST).\\
+Original manuscript completed 17 December 2026, 18:24:01 UTC (10:24:01 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/windows}{\texttt{problems/erdos470-i/windows}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{mf} G. Melfi,
+\href{https://doi.org/10.1016/j.jnt.2014.07.024}
+{On the conditional infiniteness of primitive weird numbers},
+J. Number Theory \textbf{147} (2015), 508--514.
+\bibitem{rg} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/constructive/gap217.md}
+{Odd almost-perfect numbers and two prime windows},
+research note in \emph{Erd\H{o}s Problem 470(i)}.
+\bibitem{wf} M. Wolf,
+\href{https://arxiv.org/abs/1705.10766}{On the moments of
+the gaps between consecutive primes}, arXiv:1705.10766.
+\bibitem{jr} O. J\"arviniemi,
+\href{https://arxiv.org/abs/2212.10965}{On large differences
+between consecutive primes}, arXiv:2212.10965.
+\bibitem{tao} T. Tao,
+\href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}
+{254A, Notes 4, Some sieve theory}, 21 January 2015, Theorem 30.
+\end{thebibliography}
+\end{document}
