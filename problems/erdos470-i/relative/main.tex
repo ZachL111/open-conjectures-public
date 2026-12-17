@@ -1,0 +1,802 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Primitive weird numbers are sparse among primitive abundant numbers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Primitive weird numbers are sparse}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Primitive weird numbers are sparse\\[3pt] among primitive abundant numbers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 21:51:08 UTC (13:51:08 PST)\par}
+\end{center}
+
+\begin{abstract}
+The proportion of primitive abundant numbers that are weird
+tends to zero. The same holds if we restrict to odd numbers, or
+to odd squarefree numbers. Put $Z=\sqrt{\log X\log\log X}$.
+We bound the count of all primitive weird numbers up to $X$ by
+$X\exp(-(\sqrt2+c)Z)$ for an absolute $c>0$. We also construct
+at least $X\exp(-(\sqrt2+o(1))Z)$ odd squarefree primitive
+abundant numbers, even with all prime factors above any prescribed
+$o(\sqrt Z)$ threshold. The upper bound uses a concentration
+condition forced by a missing sum of divisors. The lower bound
+builds many deficient initial products using primes in short
+intervals. The existence of an odd weird number remains open.
+\end{abstract}
+
+\section{The question and the counts}
+
+Benkoski and Erd\H{o}s \cite[p.~617]{be} asked a question now
+listed as Erd\H{o}s Problem 470(i) \cite{ep}.
+\begin{quote}
+Are there any odd weird numbers?
+\end{quote}
+Write $\sigma(n)=\sum_{a\mid n}a$, $I(n)=\sigma(n)/n$ and
+$E(n)=\sigma(n)-2n$. Call $n$ abundant, perfect or deficient
+according as $E(n)$ is positive, zero or negative. An abundant
+integer is weird if it is not a sum of distinct proper positive
+divisors. Equivalently, its excess $E(n)$ has no such representation,
+by taking complements. A primitive abundant number has all proper
+divisors deficient. A primitive weird number is weird and has
+no weird proper divisor. Since a representation of a divisor
+scales to a representation of the number, the primitive weird
+numbers are exactly the weird primitive abundant numbers.
+In particular any least odd weird number would be primitive.
+
+Use natural logarithms, and put
+\[
+ L=\log X,\qquad D=\log L,\qquad Z=\sqrt{LD},\qquad W=\sqrt{L/D}.
+\]
+Thus $Z=WD$ and $L=WZ$. Let $N(X)$ count primitive weird
+numbers up to $X$. Let $A(X,B)$ count odd squarefree primitive
+abundant numbers up to $X$ with every prime factor at least $B$.
+
+\begin{theorem}\label{main}
+For some absolute $c>0$ and all sufficiently large $X$,
+\[
+ N(X)\le X\exp(-(\sqrt2+c)Z).
+\]
+For any $B=B(X)\ge1$ with $B=o(\sqrt Z)$,
+\[
+ A(X,B)\ge X\exp(-(\sqrt2+o(1))Z).
+\]
+\end{theorem}
+
+In particular the proportion that is weird tends to zero in
+each family of primitive abundant numbers containing the family
+counted by $A(X,B)$. This includes all primitive abundant numbers,
+the odd ones, and the odd squarefree ones. The conclusion is
+unchanged on allowing perfect numbers in the denominator.
+
+Avidon \cite{av} bounded the number of primitive abundant numbers
+through $X$, including perfect numbers, between
+$X\exp(-(\sqrt2+o(1))Z)$ and $X\exp(-(1-o(1))Z)$. The construction
+there uses a power of two and separates the smallest,
+intermediate and largest appended primes \cite[(12)--(14)]{av}.
+The parameter $R$ and its update \eqref{step} appear in Amato,
+Hasler, Melfi and Parton \cite[Definition~2.6 and proof of
+Theorem~3.3]{ahmp}. The odd squarefree construction of
+trureturing \cite{tt} uses this update. He \cite[Sections~2--3]{he}
+uses a seed of consecutive primes and short intervals to increase
+that parameter from $R$ to a value comparable with $R^{5/4}$,
+obtaining at least $X\exp(-C Z)$ odd squarefree primitive abundant
+numbers for an unspecified $C$. Large steps in the index of a
+deficient product also appear in Regnier's construction of many
+primitive pseudoperfect numbers \cite[\texttt{manyprimitive.md}]{rg}.
+
+Our lower bound retains all prime choices in successive intervals
+and estimates the reciprocal sum of the resulting products. We
+then use disjoint ranges and choose a further prime to tune the
+excess. This recovers Avidon's coefficient with a growing lower
+bound on the prime factors.
+
+Regnier's notes \cite[\texttt{starfourier.md}]{rg} propose the
+coefficient $1.001$ for an upper bound on primitive odd weird
+numbers. We use the divisor sum estimates of \cite{rg} and the
+four groups of primes in \cite{ex} to show that, outside sparse
+exceptions, failure to represent the excess forces two simultaneous
+restrictions. Many small primes must occur in one short range,
+and almost all of the large primes must lie in a bounded number of
+intervals of logarithmic length $O(D)$. When $Q$ is the largest
+prime factor and $q=\log Q/Z$, the latter restriction saves a
+coefficient close to $1/q$. We adapt the index spacing argument
+of \cite{av} to save a further $q/2$ while preserving a positive
+additional saving from the small primes. The strict improvement
+over $q/2+1/q\ge\sqrt2$ is needed for the relative result.
+
+\section{Reductions by index spacing}
+
+For a primitive abundant $n\le X$ write
+\[
+ d=\omega(n),\qquad Q=\max_{p\mid n}p,\qquad
+ U=\prod_{p^a\parallel n,\ a\ge2}p^a.
+\]
+Here $p$ denotes a prime, and $\omega$ counts distinct primes.
+A prefix consists of the full powers in $n$ of an initial
+segment of its primes in increasing order, allowing $1$.
+For a prime $p\mid n$ let $v_p$ be the prefix just before $p$.
+Write $E=E(n)$. We use the elementary estimates
+\begin{equation}\label{bounds}
+ E<2n/Q,\qquad
+ \frac1{2v_p}\le1-\frac{I(v_p)}2
+       <\sum_{r\mid n,\ r\ge p}\frac1r,\qquad
+ p<2d v_p,
+\end{equation}
+where $r$ in such a sum is prime. Indeed if $Q^a\parallel n$,
+then $E=QE(n/Q)+\sigma(n/Q^a)<2n/Q^a$. The other estimates
+follow by integrality of the deficiency and by
+$I(n)\le I(v_p)\prod_{r\mid n,\ r\ge p}(1-1/r)^{-1}$.
+Uniformly for $p\gg d$ as $d\to\infty$,
+\begin{equation}\label{ratio}
+ J_p:=p/\sigma(v_p)\le(1+o(1))
+               \sum_{r\mid n,\ r\ge p}p/r.
+\end{equation}
+Indeed $\sum_{r\mid n,\ r\ge p}1/r=o(1)$ by splitting at
+$Cp$, using $\pi(Cp)=o(p)$ for each fixed $C$ and then
+letting $C$ increase. Hence $I(v_p)=2-o(1)$ in \eqref{bounds}.
+These estimates are also in \cite[Section~2]{ex}.
+
+We use the elementary reciprocal bounds
+\begin{equation}\label{recip}
+ \sum_{\substack{a\le X\\\omega(a)\ge k}}\frac1a
+ \le (1+L)\frac{(C D)^k}{k!},\qquad
+ \sum_{\substack{u\ge Y\\ u\ \mathrm{powerful}}}\frac1u
+ \ll Y^{-1/2}\quad(Y\ge1)
+\end{equation}
+for an absolute $C$, where powerful means every prime occurs
+to exponent at least two. For the first bound choose $k$ distinct
+prime divisors, use $\sum_{p\le X}1/p\ll D$ by Chebyshev's
+estimate and sum over the remaining factor. For the second,
+write $u=a^2 b^3$ with $b$ squarefree. There are $O(\sqrt T)$
+such integers up to $T$ by summing $\sqrt T/b^{3/2}$ over $b$,
+and dyadic summation suffices.
+
+\begin{lemma}\label{space}
+Suppose $2<I(n)\le2+2e^{-hZ}$ and $n=sf$ with $s$ a divisor
+of $n/U$. For fixed $f$ and $e^{\alpha Z}\le s<e^{\alpha Z+1}$
+there are $O(1+e^{(2\alpha-h)Z})$ possible $s$.
+If $M$ is the product of an initial segment of the primes
+in $n/U$, and $B'=n/(UM)$, then consecutive divisors of $B'$
+have ratio at most $2dUM$.
+\end{lemma}
+\begin{proof}
+The first assertion is Avidon's spacing principle. We have
+$I(s)=I(n)/I(f)$ by coprimality. The values of $I$ on squarefree
+integers are distinct. After cancelling common primes, a largest
+remaining prime $p>3$ divides the denominator of its own index
+product in lowest terms, since $p$ divides none of the other
+factors $r+1$. It cannot appear in the other denominator.
+The four indices for $1,2,3,6$ are distinct as well.
+The reduced denominators are at most $e^{\alpha Z+1}$, proving
+the assertion by rational spacing.
+
+For the ratio assertion, each successive prime $p$ of $B'$ is
+at most $2dUM$ times the product of the preceding primes of
+$B'$ by \eqref{bounds}. On adjoining $p$, the old divisor list
+and its multiple by $p$ retain the same ratio bound, and any
+gap separating their ranges satisfies that bound too. Induction
+proves the claim.
+\end{proof}
+
+It suffices in the upper bound to consider $n$ satisfying
+\begin{equation}\label{range}
+ Xe^{-3Z}<n\le X,\qquad d\le6W,\qquad U\le e^{6Z},
+ \qquad Q\le e^{12Z},\qquad E/n\ge e^{-12Z}.
+\end{equation}
+Indeed the first three exceptions cost at most
+$X\exp(-(3-o(1))Z)$ by \eqref{recip} and
+$\log W=(1/2+o(1))D$. Either remaining exception implies
+$2<I(n)\le2+2e^{-12Z}$ by \eqref{bounds}. Since $n/U>e^{6Z}$,
+choose a divisor $s$ of $n/U$ nearest to $e^{6Z}$ on the log
+scale. By Lemma~\ref{space} with $M=1$, we have
+$|\log s-6Z|\le 3Z+o(Z)$. Grouping $\log s$ in unit intervals,
+there are at most $Xe^{-\alpha Z}$ possible $f$ per interval.
+The first part of the lemma with $h=12$ now gives the same
+exceptional bound.
+
+In \eqref{range} every full prime power is at most $e^{12Z}$.
+Further,
+\begin{equation}\label{many}
+ 1/7\le q=\log Q/Z\le12,\qquad W/13\le d\le6W
+\end{equation}
+for large $X$, by $n\le UQ^d$. More generally for any prefix
+$m$ with $\log m=O(Z)$, the number of exponent-one primes
+outside $m$ is at least $(1-o(1))W/q$ by $n/(mU)\ge e^{L-O(Z)}$.
+
+\section{Two restrictions on the prime factors}
+
+Throughout this section $n$ is primitive weird and satisfies
+\eqref{range}. For $a\ge1$ let
+\[
+ F_a(x)=\sum_{b\mid a,\ b\le x} b .
+\]
+We use the prefix bound of Regnier \cite[\texttt{detstar.md}]{rg},
+also \cite[Lemma~3]{ex}. If $m$ is a prefix and $K\ge2$ is
+at least $J_p$ for all $p\mid m$, then
+\begin{equation}\label{prefix}
+     F_m(x)\ge x/K\qquad(1\le x\le2m).
+\end{equation}
+For $x\ge m$ this follows from $F_m(x)\ge m$. For $x\le m$,
+on appending $p^a$ to $v=v_p$, take the least $j\ge0$ for which
+$x/p^j\le v$, so $j\le a$. If $x/p^j\ge1$, use the induction
+hypothesis on divisors multiplied by $p^j$. Otherwise the preceding
+layer contributes $p^{j-1}\sigma(v)\ge p^j/K>x/K$. In particular
+one may take $K=2d$. Consecutive divisors of $m$ have ratio at
+most $2d$ by the same union argument as in Lemma~\ref{space},
+now with repeated prime factors.
+
+\begin{lemma}\label{failure}
+Set $Y=4e^{60Z}$ and $\delta=10^{-4}$. There exists a real $y$
+with
+\[
+             Y\le y\le E,\qquad F_n(y)<(1+\delta)y .
+\]
+\end{lemma}
+\begin{proof}
+We give the application of the interval argument of
+\cite[Lemma~5 and Proposition~6]{ex}. The hypothesis on the
+number of primes past the prefix reaching $Q$ there is not
+being assumed. Here the needed size condition is
+$\log Y=O(d\log d)$ by \eqref{many}.
+
+Take the shortest prefix $m$ reaching $Y$. It has
+$\log m=O(Z)$, so there are at least $W/13$ primes outside
+$m$. Choose four disjoint groups of $h=\lfloor d^{4/5}\rfloor$
+such primes each, leaving a further set of $\gg d$ unused primes
+all $\gg d$. For each of the $h^4$ products $v$ of one prime
+per group use weights $v b_i$, where $b_0=1$ and $b_{i+1}$
+is the least divisor of $m$ at least $2b_i$, stopping before
+$Y/v$ is exceeded. All weights are distinct. Consecutive $b_i$
+have ratio at most $4d$, and the last is at least $Y/(4dv)$.
+Their total weight $S$ satisfies
+\[
+        h^4 Y/(4d)\le S\le 2h^4Y .
+\]
+
+For clarity, write $H(\theta)=\sum_w\|w\theta\|^2$ over these
+weights, with $\|\cdot\|$ distance to the nearest integer.
+As in \cite{ex}, if $|\theta|\le1/2$ and $H(\theta)\le d^{11/10}$,
+then $|\theta|Y<1/3$. Indeed a product with
+$\tau=\|v\theta\|\ge v/(3Y)$ costs at least $1/(144d^2)$
+by taking the last $b_i$ with $b_i\tau\le1/2$. Hence all but
+$o(h^4)$ products have $\|v\theta\|<v/(3Y)$.
+On these good products the nearest integer to $v\theta$ divided
+by $v$ is unchanged by altering one coordinate while staying good.
+Cross multiplication after cancelling the three common primes
+gives an integer of absolute value below one since $Y\ge4Q^5$.
+Two uniform independent products are joined by switching the
+coordinates in order through good products with probability
+$1-o(1)$, since each intermediate product is uniform. Some connected
+component therefore has more than half the products. Their gcd
+is one, so the common quotient is an integer within $1/(3Y)$
+of $\theta$, proving the claim.
+
+For an integer $z$ with $|z-S/2|\le3Y/4$, the probability of
+sum $z$ for independent choices of the weights with probability
+$1/2$ is
+\[
+ \int_{-1/2}^{1/2}\cos(2\pi\theta(S/2-z))
+                  \prod_w\cos(\pi\theta w)\,d\theta.
+\]
+The integrand is nonnegative on $H\le d^{11/10}$ and exceeds
+$1/2$ on $|\theta|\le1/(100S)$ there, by
+$\cos t\ge1-t^2/2$ and $\sum w^2\le S^2$. Elsewhere its
+absolute value is at most $\exp(-2d^{11/10})=o(1/S)$ by
+$|\cos\pi t|\le\exp(-2\|t\|^2)$ and $\log S=O(d\log d)$.
+Hence the subset sums contain an integer interval of width
+at least $Y$ in $[0,S]$.
+
+Now $S<E<n$ by \eqref{range} and \eqref{bounds}. Suppose
+$F_n(y)\ge(1+\delta)y$ for all $Y\le y\le E$. Divisors
+outside the selected list up to $y$ then have sum at least $y$
+if $y\ge S/\delta$. For $Y\le y<S/\delta$ use all products $v$
+of four distinct primes from the further set. Here
+$1\le y/v\ll d^{16/5-4}Y\le m$. The disjoint lists $v b$
+with $b\mid m$ each contribute at least $y/(2d)$ by \eqref{prefix},
+and there are $\gg d^4$ such lists, disjoint also from the
+selected weights. Thus the same bound holds throughout.
+Adjoin the unused divisors up to $E$ in increasing order.
+Those at most $Y$ fit within the width, and before each later
+one the earlier additions total at least its size by a left
+limit. At each step the interval joins its translate and gains
+the added weight in width. Its final width is at least $E$,
+so it contains $E$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{cluster}
+There are a prime $p\mid n$, a number $P$ with
+$p\le P\le10^8p\le L^{2000}$, and at least $W/70$ prime
+divisors of $n$ in $[p,P]$. For $v=v_p$, let $T$ be the product
+of these primes, each taken once, and let $z=vT$. Then
+\begin{equation}\label{local}
+ F_z(x)\ge(1+\delta)x\quad(P^2\le x\le2z/P),\qquad
+           e^{Z/200}\le 2z/P^3<Q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $m_0$ be the shortest prefix reaching $Q$, so
+$\log m_0\le24Z$ and $n/m_0$ has $t\ge W/13$ distinct
+prime factors. At least one $J_p$ with $p\mid m_0$ is
+$\ge W/32$. Otherwise use $K=W/32$ in \eqref{prefix} and
+the cyclic products of \cite{rg,ex}. For the $y$ in
+Lemma~\ref{failure}, if $y<n/m_0$ start at each prime of
+$n/m_0$ in cyclic order, multiplying a prime at a time and
+using its full multiplicity before moving on, stopping just
+before the product would exceed $y$. The $t$ products $b$ are
+distinct, since the starting prime is the unique one used
+whose predecessor has not been exhausted. At least one copy
+is used and at least one is missing. Also $1\le y/b\le Q$.
+For $y\ge n/m_0$ use $b=(n/m_0)/r$ for each of its primes $r$,
+so $1\le y/b\le2m_0$ by \eqref{bounds}. In either case the
+disjoint lists $b a$, $a\mid m_0$, give $F_n(y)\ge ty/K$,
+contrary to Lemma~\ref{failure}.
+
+Set $\eta=10^{-3}$ and $A=10^8$. For each prime $p$ with
+$J_p\ge W/64$ let $P=\min(Ap,Q)$. Since $p\gg d$, (\ref{ratio})
+shows that $[p,P]$ contains at least $(1-\eta/4)J_p$ prime
+factors, using $d/A\le6W/A$ for the part beyond $P$.
+These intervals are disjoint for large $X$. Indeed for two
+such primes $p<r$ we have $r\ge(W/64)\sigma(v_r)\ge Wp/64$.
+Consequently the sum of the corresponding $J_p$ is at most
+$6W/(1-\eta/4)$.
+
+Consider the successive strict records of $J_p$ up to and
+including the first reaching $W/32$, taking the initial value
+as zero. Some record $J=J_p\ge W/64$ has previous record at
+most $(1-\eta)J$. Otherwise the sum of increments over records
+at least $W/64$ would be at most
+$6\eta W/(1-\eta/4)<W/64$, which is impossible.
+For this $p$ the number $k$ of primes in $T$ is at least
+$(1-\eta/4)J\ge W/70$, and all ratios before $p$ are at most
+$(1-\eta)J$.
+
+We apply the local argument of \cite[Proposition~4]{ex}.
+If $T/p\le x\le2vT/P$, take $b=T/r$ for each prime $r\mid T$.
+Then $1\le x/b\le2v$. The corresponding disjoint lists
+give at least $kx/((1-\eta)J)\ge(1+\delta)x$
+by \eqref{prefix}. If $T/p^2\le x\le T/p$, use
+$b=T/(r_1r_2)$ for all pairs instead. Here $1\le x/b\le A^2p$.
+For $1\le u\le A^2p$ one has
+$F_v(u)\ge u/(2A^2d)$ by \eqref{prefix} for $u\le v$ and by
+$v>p/(2d)$ otherwise. Since $\binom{k}{2}\gg d^2$,
+the pairs suffice.
+
+Finally for $P^2\le x\le T/p^2$, multiply the primes of $T$
+in a uniform random order and stop before exceeding $x$.
+The stopping product $b$ has between two and $k-2$ primes
+since $P<p^2$ for large $X$. A given product with $j$ primes
+has probability at most $1/\binom{k}{j}$, so there are at
+least $\binom{k}{2}$ possibilities. Each has $1\le x/b\le P$,
+and the same estimate proves the first assertion of \eqref{local}.
+
+If $2z/P^3\ge Q$, scale this local interval successively by
+a chain of divisors from $1$ to $n/z$, adjoining one prime at a
+time. The scaled intervals cover $[P^2,2n/P]$. Each scaling by
+$b\mid n/z$ uses distinct divisors $ba$ of $n$ for $a\mid z$,
+even when $b$ and $z$ share primes. This contradicts
+Lemma~\ref{failure}. Thus
+\[
+           2p^{k-3}/A^3\le 2z/P^3<Q\le e^{12Z}.
+\]
+As $p\ge W/64$ and $k\ge W/70$, this gives both the lower
+bound in \eqref{local} and $p\le L^{1000}$ for large $X$.
+\end{proof}
+
+\begin{lemma}\label{windows}
+Fix $0<\varepsilon<1/100$. There are $O(1)$ intervals of
+length $O(D)$ which together contain the logarithms of at least
+$(1-19\varepsilon)W/q$ distinct exponent-one prime factors
+of $n$ above $e^{\varepsilon Z}$.
+\end{lemma}
+\begin{proof}
+Take $m$ to be the shortest prefix reaching $Q$ and containing
+$z$ from Lemma~\ref{cluster}. Then $\log m=O(Z)$.
+Indeed the prefix reaching $Q$ has logarithm at most $24Z$,
+and any further primes needed are at most $L^{2000}$. The cost
+in their logarithms is at most $2000dD+\log U$.
+
+Consider $1\le x\le2m$ such that
+\begin{equation}\label{low}
+                F_m(x)<\frac{2x}{\varepsilon W}.
+\end{equation}
+For large $X$, its logarithm lies outside every interval
+\[
+ [\log(P^2 b),\log(2z b/P)]\qquad(b\mid m/z)
+\]
+by \eqref{local}. These intervals all have length at least
+$Z/200$. Consecutive divisors of $m/z$ have ratio at most
+$2dz$, since each successive prime factor, including repetitions,
+is at most $2dz$ times the product of the earlier ones by
+\eqref{bounds}. Thus any gap between the intervals has length
+at most $\log(dP^3)=O(D)$. The two outer uncovered portions
+have length at most $2\log P$. Finally $[0,\log(2m)]$ has length
+$O(Z)$, so there are only $O(1)$ connected components of the
+union and only $O(1)$ uncovered intervals. This proves the
+required restriction for \eqref{low}.
+
+Write $V=n/m$, $t=\omega(V)\ge W/13$, and use the $y$ in
+Lemma~\ref{failure}. For every exponent-one prime $r\mid V$
+with $V/r\le y$ put
+\[
+          b_r=V/r,\qquad x_r=y/b_r=yr/V.
+\]
+Then $1\le x_r\le2m$ by \eqref{bounds}. The lists $b_r a$ for
+$a\mid m$ are disjoint over $r$. Thus fewer than $\varepsilon W$
+of these $x_r$ can fail \eqref{low}, by Lemma~\ref{failure}.
+
+There are only $O(1)$ exponent-one primes $r\mid V$ with
+$V/r>y$. To see this, let their number be $l$, order the $t$
+distinct primes uniformly at random, and multiply one copy at
+a time, exhausting each prime before moving on. On the event
+that the final prime is one of the $l$, the stopping product
+$b$ just before exceeding $y$ uses $j$ complete prime powers
+with $2\le j\le t-2$. The lower bound uses $y\ge4e^{60Z}$ and
+the full power bound $e^{12Z}$, and the upper bound uses
+$V/r>y$. There may be an additional partial power. Any given
+stopping product identifies the $j$ complete powers and thus
+has probability at most $1/\binom{t}{j}$. There are at least
+$(l/t)\binom{t}{2}$ distinct possibilities on this event.
+For each, $1\le y/b\le Q\le m$, so its disjoint list contributes
+at least $y/(2d)$ by \eqref{prefix}. This gives $l=O(d/t)=O(1)$.
+
+The exponent-one prime factors outside $m$ above $e^{\varepsilon Z}$
+have logarithms summing to at least $L-O(Z)-6\varepsilon L$
+by \eqref{range}. Hence there are at least
+$(1-6\varepsilon-o(1))W/q$ of them. Since $q\le12$, the losses
+above leave at least $(1-19\varepsilon)W/q$. For them the
+logarithms $\log r=\log x_r+\log(V/y)$ belong to a common
+translate of the intervals already obtained.
+\end{proof}
+
+\section{Counting with both restrictions}
+
+We now count the integers in \eqref{range} subject to
+Lemmas~\ref{cluster} and \ref{windows}. We will group logarithms
+of integers of size $e^{O(Z)}$ into unit intervals. The cost of
+any bounded number of such choices is $e^{o(Z)}$. When using
+parameters such as $q=\log Q/Z$ in an exponential bound we
+may therefore replace them by the corresponding endpoints at
+a cost of $o(1)$ in the coefficient of $Z$.
+
+Fix $\varepsilon$ as in Lemma~\ref{windows}. Delete a divisor $s$
+of $n/U$ with $\log s=O(Z)$ and write
+\[
+ n=s U f,\qquad \alpha=\frac{\log s}{Z},\qquad
+ u=\frac{\log U}{Z}.
+\]
+The integer $f$ retains at least $(1-20\varepsilon)W/q$ primes
+as in Lemma~\ref{windows}. Indeed only $O_\varepsilon(1)$
+primes above $e^{\varepsilon Z}$ were removed by $s$, and none
+of the specified primes divides $U$. Intersect the windows with
+$[\varepsilon Z,12Z]$ and round their endpoints outwards to
+integers. This gives only $e^{o(Z)}$ possible collections.
+In each collection the sum of the reciprocals of eligible
+primes is $O_\varepsilon(D/Z)$ by splitting into intervals
+of ratio two and applying Chebyshev's estimate.
+Writing $j=\lfloor (1-20\varepsilon)W/q\rfloor$, the cost
+in a count by multiples of requiring these primes in $f$ is
+at most
+\begin{equation}\label{largecost}
+ \frac{(C_\varepsilon D/Z)^j}{j!}
+    \le \exp\left(-\left(\frac{1-20\varepsilon}{q}-o(1)\right)Z\right).
+\end{equation}
+This follows since $\log Z+\log W=D$ and $\log D=o(D)$.
+
+There are two optional further restrictions. If $f$ must
+retain at least $\beta W$ distinct primes at most $L^{2000}$
+for fixed $\beta>0$, these are disjoint from the large primes
+and yield a further factor $\exp(-(\beta/2-o(1))Z)$ by
+choosing them as in \eqref{recip}. Also, in a unit log interval
+the reciprocal sum over $U$ is $O(e^{-uZ/2})$ by \eqref{recip}.
+If $\omega(U)\ge W/140$ we can gain an additional
+$\exp(-(1/600-o(1))Z)$ in this sum. Indeed writing $U=a^2b^3$
+as before gives
+\[
+         1/U=U^{-1/2}/(a b^{3/2})
+\]
+and at least one of $a,b$ has $W/300$ distinct prime factors.
+Use \eqref{recip} on that factor and a harmonic sum on the other.
+
+For fixed $U$ the count of $f\le X e^{-\alpha Z}/U$ is at most
+this size bound times the factors from the required prime
+divisors above, by summing over multiples. For fixed $Uf$,
+Lemma~\ref{space} applies with $h=q$ by \eqref{bounds},
+at cost $O(1+e^{(2\alpha-q)Z})$ in counting $s$.
+Thus the count for any fixed log intervals and choices of
+restrictions is at most
+\begin{equation}\label{count}
+ X\exp\left(-\left(\frac{1-20\varepsilon}{q}
+    +\frac u2+ \min(\alpha,q-\alpha)+b-o(1)\right)Z\right),
+\end{equation}
+where $b=0$ without the optional restrictions, $b=\beta/2$
+when using the first and $b=1/600$ when using the second.
+
+\begin{lemma}\label{strict}
+There is an absolute $c_0>0$ such that each $n$ considered
+admits a choice with
+\[
+       \frac u2+\min(\alpha,q-\alpha)+b\ge q/2+c_0 .
+\]
+The choices have $\log s=O(Z)$ and use only a fixed finite
+set of options for $b$.
+\end{lemma}
+\begin{proof}
+If $\omega(U)\ge W/140$, take the divisor $s$ of $n/U$ nearest
+to $e^{qZ/2}$ on the log scale. Lemma~\ref{space} with $M=1$
+gives $|\alpha-q/2|\le u/2+o(1)$, so $b=1/600$ suffices.
+
+Otherwise at least $W/140$ prime factors in Lemma~\ref{cluster}
+occur to exponent one. Let $M$ be the product of all primes of
+$n/U$ up to $L^{2000}$, with $a=\log M/Z\le12000$. Let $s_-$
+and $s_+$ be consecutive divisors of $n/(UM)$ bracketing
+$e^{qZ/2}$, allowing equality. Such divisors exist because
+$\log(UM)=O(Z)$. Write $\alpha_\pm=\log s_\pm/Z$. Then
+\[
+         \alpha_+-\alpha_-\le a+u+o(1)
+\]
+by Lemma~\ref{space}. Put $\gamma=10^{-4}$.
+
+If $\alpha_-+a\ge q/2+\gamma$, multiply $s_-$ by primes
+of $M$ until first reaching $e^{qZ/2}$, using none if already
+there. This gives $\alpha=q/2+o(1)$ with at least
+$\gamma Z-o(Z)$ left in the log of the unused part of $M$.
+Each of its primes costs at most $2000D$, so we may take
+$\beta=\gamma/4000$.
+
+If $\alpha_-+a<q/2+\gamma$, compare two choices. Taking
+$s=s_- M$ with $b=0$ gives a contribution beyond
+$(1-20\varepsilon)/q$ in \eqref{count} of at least
+$u/2+\alpha_-+a-2\gamma$ before the $o(1)$ error.
+Taking $s=s_+$ instead retains all of $M$, giving
+$u/2+q-\alpha_++1/280$. Their sum is at least
+$q+1/280-2\gamma-o(1)$ by the gap bound. One choice therefore
+suffices. In all cases we may take $c_0=\gamma/16000$.
+\end{proof}
+
+Choose $\varepsilon$ sufficiently small that
+$20\varepsilon/q<c_0/4$ throughout \eqref{many}. By
+Lemma~\ref{strict} and $q/2+1/q\ge\sqrt2$, summing
+\eqref{count} over the log intervals, the windows and the
+finite choices of restrictions gives the upper bound in
+Theorem~\ref{main}, for instance with $c=c_0/2$. The earlier
+exceptional sets are absorbed in this bound.
+
+\section{Many odd squarefree primitive abundant numbers}
+
+Here $B=o(\sqrt Z)$, and we can increase $B$ to at least $D$.
+We use the prime number theorem in short intervals, for example
+Guth and Maynard \cite[Corollary~1.3]{gm} with parameter $1/20$.
+In particular for $x^{2/3}\le h\le x$ there are
+$\gg h/\log x$ primes in $(x,x+h)$. For $h>x^{0.99}$ one
+can subdivide into intervals of length comparable with $x^{3/4}$.
+We also use the usual prime number theorem with remainder in the
+forms
+\[
+     \sum_{p\le x}\log p\ll x,\qquad
+     \sum_{p\le x}\frac1p=\log\log x+C+o(1/\log x).
+\]
+For the second, the same short interval theorem on pieces of
+length comparable with $x^{3/4}$ in $[x,2x]$ gives the sum of
+$1/p$ on that interval equal to the integral of $1/(t\log t)$
+with error $O((\log x)^{-3})$. Indeed the error in the prime
+count on a piece of length $h$ is $O(h\exp(-c(\log x)^{1/4}))$,
+and freezing $1/t$ and $1/\log t$ there costs relative
+$O(x^{-1/4})$. Summing the dyadic tail gives the claimed remainder.
+
+For deficient $m$ put
+\[
+           R(m)=\frac{\sigma(m)}{2m-\sigma(m)},\qquad
+           \frac{I(m)}2=1-\frac1{R(m)+1}.
+\]
+For $p\nmid m$ prime, $mp$ is deficient exactly when $p>R(m)$,
+and then
+\begin{equation}\label{step}
+           R(mp)=R(m)\frac{p+1}{p-R(m)}.
+\end{equation}
+It is abundant for $p<R(m)$.
+
+\begin{lemma}\label{tree}
+For $P$ with $\log P\sim Z/\sqrt2$, there is a family
+$\mathcal M$ of odd squarefree deficient integers $m$, all
+their primes at least $B$, satisfying
+\[
+ \begin{gathered}
+   P\le R(m)\le2P,\qquad \max_{p\mid m}p<R(m),\qquad
+   \log m=4\log P+O(B^2+D),\\
+               \sum_{m\in\mathcal M}1/m\ge P^{-1}\exp(-o(Z)).
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+Multiply consecutive primes starting with the least one at
+least $B$, stopping immediately before the index would reach
+or exceed two. This happens by $2B^2$ since the index using
+the entire range is
+\[
+   \prod_{B\le p\le2B^2}(1+1/p)
+      =2+(\log2)/\log B+o(1/\log B)
+\]
+by the reciprocal prime estimate. The resulting $m_*$ has
+$\log m_*=O(B^2)$, and $R_*=R(m_*)$ is at least the next
+prime, so $R_*\to\infty$ and $\log R_*=O(B^2)=o(Z)$.
+
+Put $\lambda=5/4$. Choose $J$ so that
+\[
+ R_*^{21/20}\le P_0=P^{\lambda^{-J}}<R_*^{21\lambda/20},
+ \qquad P_i=P_0^{\lambda^i}\quad(0\le i\le J).
+\]
+Such $J=O(D)$ exists by the bounds above. Starting with
+$m_*$, at successive stages $i=0,\ldots,J$ adjoin a new prime
+to place $R$ in $[P_i,2P_i]$, allowing all choices. To see their
+number, write $r$ for the current $R$ and $V=P_i$. The open
+interval of primes
+\[
+     r+\frac{r(r+1)}{2V-r}<p<
+     r+\frac{r(r+1)}{V-r}
+\]
+does this by \eqref{step}. Its length is comparable with
+$r^2/V$, at least a constant times $r^{11/16}$ at the first
+step and a constant times $r^{3/4}$ later. Also $V/r\to\infty$
+uniformly, so $p\sim r$, $p>r$ and $p<V$. Thus all primes are
+adjoined in increasing order, and by the short interval estimate
+the reciprocal sum of the choices is $\gg r/(V\log r)$.
+There are no collisions between the resulting products.
+
+Multiplying these bounds gives
+\[
+   \sum_{m\in\mathcal M}1/m
+       \ge m_*^{-1}(R_*/P)\exp(-O(D^2))
+       \ge P^{-1}\exp(-o(Z)).
+\]
+Indeed the scale ratios telescope and there are $O(D)$ factors
+of order at worst a constant times $1/\log P$. Finally the log
+of the product is
+\[
+ \log m_*+\log R_*+\sum_{i=0}^{J-1}\log P_i+O(J+1)
+    =4\log P+O(B^2+D)
+\]
+by the geometric series, as required.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Put $k=\lfloor\sqrt2 W\rfloor$ and $l=k-2$. Define $P$ by
+\[
+ (k+4)\log P=L-\frac{l(l-1)}2-(l+1)\log(8k)-k
+                  -\sqrt{Z(B^2+k+D)} .
+\]
+Then $\log P\sim Z/\sqrt2$, since $k^2=o(L)$ and
+$B^2+k+D=o(Z)$. For each $m$ of Lemma~\ref{tree} choose
+one prime $q_j$ from each of the disjoint intervals
+\[
+          [8kP e^j,8kP e^{j+1})\qquad(0\le j<l).
+\]
+The integer $b=m\prod_j q_j$ is deficient with
+$P\le R(b)\le12P$. Indeed the index is multiplied by at most
+$\exp(1/(8P))\le1+1/(4P)$, and $1-I(m)/2\ge1/(3P)$.
+The index only increases, giving also the lower bound for $R(b)$.
+
+Now choose primes $p$ and $s$ in
+\[
+        R(b)<p<R(b)+\frac{P}{100 k e^k},\qquad
+        8kP e^k<s<16kP e^k .
+\]
+The first interval has length $P^{1-o(1)}$. The prime $p$
+exceeds every prime of $m$ and is smaller than every $q_j$.
+By \eqref{step} we have $R(bp)>100 kP e^k$. Thus
+$n=bps$ is abundant while $n/s$ is deficient. Since $n$
+is squarefree and $s$ is its largest prime, deleting any other
+prime reduces the index even more, proving primitivity.
+All choices are recovered uniquely from $n$ by the ordering
+of its $k$ largest primes.
+
+The log of $n$ is
+\[
+   (k+4)\log P+\frac{l(l-1)}2+(l+1)\log(8k)+k+O(B^2+k+D).
+\]
+The square root term subtracted in defining $P$ dominates the
+error and is $o(Z)$, so $Xe^{-o(Z)}\le n\le X$.
+The reciprocal sum for each $q_j$ and for $s$ is
+$\gg1/\log P$, and for $p$ it is $\gg 1/(k e^k\log P)$
+uniformly in all the preceding choices. Summing $1/n$ over
+the distinct products therefore gives at least
+\[
+ P^{-1}\exp(-o(Z))(\log P)^{-k}
+       =\exp(-(\sqrt2+o(1))Z).
+\]
+Here $k=o(Z)$ and $k\log\log P=(1/\sqrt2+o(1))Z$.
+Multiplying by the lower bound on $n$ completes the proof.
+\end{proof}
+
+\section{Scope and checks}
+
+The estimates are asymptotic. A single odd weird number would
+be consistent with both bounds. The proof supplies no finite
+search limit for such a number. The supplementary program
+\texttt{check.py} checks finite examples of the divisor choices,
+stopping products, index changes and the lower construction.
+Run \texttt{python3 -IB check.py} and compare the output with
+\texttt{check.txt}. No numerical computation is used in the proof.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+The supplementary computations test finite examples. Both asymptotic estimates and the relative frequency conclusion rely on the written proof.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 21:51:08 UTC (13:51:08 PST).\\
+Original manuscript completed 17 December 2026, 21:51:05 UTC (13:51:05 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/relative}{\texttt{problems/erdos470-i/relative}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{be} S. J. Benkoski and P. Erd\H{o}s,
+\href{https://old.renyi.hu/~p_erdos/1974-24.pdf}{On weird and pseudoperfect numbers},
+Math. Comp. \textbf{28} (1974), 617--623.
+\bibitem{ep} T. F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470}, part I.
+\bibitem{av} M. R. Avidon,
+\href{https://doi.org/10.4064/aa-77-2-195-205}{On the distribution of primitive abundant numbers},
+Acta Arith. \textbf{77} (1996), 195--205.
+\bibitem{ahmp} G. Amato, M. F. Hasler, G. Melfi and M. Parton,
+\href{https://doi.org/10.1016/j.jnt.2019.02.027}{Primitive abundant
+and weird numbers with many prime factors}, J. Number Theory
+\textbf{201} (2019), 436--459.
+\bibitem{tt} trureturing,
+\href{https://www.trureturing.org/research/zelinsky-2026-conjectures-11-13-15/}
+{The component condition has relative density one in primitive non-deficient families},
+research note, section \textquotedblleft Proposed approach\textquotedblright,
+accessed 17 December 2026.
+\bibitem{he} Z. He,
+\href{https://doi.org/10.5281/zenodo.24670117}{Simultaneous almost-everywhere
+bounds for odd primitive non-deficient integers}, preprint (2026).
+\bibitem{rg} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/tree/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot}
+{Research notes on Erd\H{o}s Problem 470(i)}, GitHub revision
+\texttt{7580fed}, especially \texttt{detstar.md}, \texttt{starfourier.md},
+\texttt{cyclicunit.md} and \texttt{manyprimitive.md}.
+\bibitem{ex} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/ee4f3d37b880da1bd22b2a74bcdd1f04d1797a7f/problems/erdos470-i/excess}
+{The excess of a primitive weird number and its distinct prime factors},
+preprint (2026), revision \texttt{ee4f3d3}.
+\bibitem{gm} L. Guth and J. Maynard,
+\href{https://arxiv.org/abs/2405.20552v2}{New large value estimates for Dirichlet polynomials},
+arXiv:2405.20552v2, Corollary 1.3.
+\end{thebibliography}
+\end{document}

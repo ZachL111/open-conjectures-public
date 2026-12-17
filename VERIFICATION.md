@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T21:16:15Z` (`2026-12-17T13:16:15-08:00`)
+Last updated: `2026-12-17T21:51:09Z` (`2026-12-17T13:51:09-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 180 PDFs from LaTeX source, re-verify all 60 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 182 PDFs from LaTeX source, re-verify all 60 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -668,6 +668,15 @@ Run `sh verify.sh` in each listed directory with Python 3.9 or newer. These fini
 | [179. Three primes at a divisor gap](problems/erdos470-i/ternary/) | Tests the divisor gap formula, the converse, 3,664 expansions and three synthetic positive controls. The actual products in these controls are deficient. |
 | [180. The excess of a primitive weird number](problems/erdos470-i/excess/) | Tests prefix ratios and sums, repeated primes, random stopping counts, phases and a small example of consecutive sums. |
 
+### Preprints 181–182
+
+Run `sh verify.sh` in each listed directory with Python 3.9 or newer. These finite checks are separate from the written proofs.
+
+| Paper | Checks |
+|---|---|
+| [181. Primitive weird numbers are sparse among primitive abundant numbers](problems/erdos470-i/relative/) | Tests index spacing, divisor layers, random stopping products and the odd squarefree construction. |
+| [182. Thin rectangles on modular hyperbolas and three arithmetic congruences](problems/erdos470-i/inversebox/) | Tests determinants, three arithmetic functions, polynomial substitutions and the probability weights used on residue classes. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -685,4 +694,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 180 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 182 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

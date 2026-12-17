@@ -1,0 +1,750 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Thin rectangles on modular hyperbolas and three arithmetic congruences},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Thin rectangles and congruences}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Thin rectangles on modular hyperbolas\\[3pt] and three arithmetic congruences\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 21:51:09 UTC (13:51:09 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $F$ be the divisor sum, Euler totient or Dedekind psi function.
+We count the integers $n\le X$ solving
+$bF(n)=an+c$ for small coefficients and nonzero $c$. After removing
+the regular families we obtain a bound of
+$\sqrt X\exp(-\delta(\log X\,(\log\log X)^2)^{1/3})$ for their number.
+Here $a,b$ are positive and we allow $a,b,|c|$ to range up to
+$\exp(\delta(\log X\,(\log\log X)^2)^{1/3})$ for
+a sufficiently small absolute $\delta>0$. Applications include
+composite integers with $\varphi(n)\mid n-1$ and weird numbers
+of small excess. The argument converts a prime factor near
+a square-root division into a point on a modular hyperbola in
+a thin rectangle. A determinant and a bound for integer values
+of rational functions give the saving. The latter bound uses
+a probability distribution on divisors obtained by tracking the
+content of a polynomial on residue classes.
+\end{abstract}
+
+\section{Results}
+
+Let $\sigma$ denote the sum of positive divisors, $\varphi$
+Euler's totient and $\psi(n)=n\prod_{p\mid n}(1+1/p)$ the Dedekind
+psi function, where $p$ ranges over primes. For $F$ one of these
+three functions put $\epsilon_\sigma=\epsilon_\psi=1$,
+$\epsilon_\varphi=-1$, so
+$F(p)=p+\epsilon_F$ at primes. In the equation
+\begin{equation}\label{equation}
+                         bF(n)=an+c
+\end{equation}
+we call a solution regular if $n=mp$ with $p$ prime, $p\nmid m$,
+and $bF(m)=am$. This entails $c=\epsilon_F am$. All other
+solutions are called sporadic. All logarithms are natural, and
+we put
+\[
+                   T(X)=(\log X\,(\log\log X)^2)^{1/3}
+\]
+for sufficiently large $X$.
+
+\begin{theorem}\label{main}
+There is an absolute $\delta>0$ with the following property
+for all sufficiently large $X$. The number of integers
+$n\le X$ which are sporadic solutions of \eqref{equation}
+for at least one choice of
+\[
+       F\in\{\sigma,\psi,\varphi\},\qquad
+       1\le a,b,|c|\le e^{\delta T(X)},\qquad a,b,c\in\mathbb Z
+\]
+is at most $\sqrt X\exp(-\delta T(X))$.
+\end{theorem}
+
+\begin{corollary}\label{apps}
+For some absolute $\delta>0$ and all sufficiently large $X$,
+each of the following sets has at most
+$\sqrt X\exp(-\delta T(X))$ members up to $X$.
+\begin{enumerate}
+\item Sporadic solutions of $\sigma(n)\equiv c\pmod n$,
+$\psi(n)\equiv c\pmod n$ or $n\equiv c\pmod{\varphi(n)}$
+for $1\le |c|\le e^{\delta T(X)}$.
+\item Composite integers satisfying any of
+$\varphi(n)\mid n-1$, $\varphi(n)\mid n+1$, or $n\mid\psi(n)-1$.
+\item Integers with $|\sigma(n)-2n|=2$, and weird integers
+with $\sigma(n)-2n\le e^{\delta T(X)}$.
+\end{enumerate}
+The regular solutions in part 1 are defined by using
+\eqref{equation} with the respective integral quotients.
+For each set the corresponding sum of
+$e^{\delta' T(n)}/\sqrt n$ converges for some $\delta'>0$,
+taking the error bound at $n$ and omitting bounded $n$.
+\end{corollary}
+\begin{proof}
+For $n>X^{1/3}$ the quotients $(\sigma(n)-c)/n$,
+$(\psi(n)-c)/n$ and $(n-c)/\varphi(n)$ are positive and
+$O(\log X)$. Indeed $n\le\psi(n)\le\sigma(n)\le n(1+\log n)$
+and $n/\varphi(n)\le\omega(n)+1$ by ordering the distinct
+prime factors, whose number is $\omega(n)$. Any regular
+solution in part 2 would have $am=|c|=1$, so would be prime.
+For $\sigma(n)=2n+c$, regularity
+requires $m$ perfect with $c=2m$, impossible when $|c|=2$.
+A weird number is abundant and cannot be expressed as a sum
+of distinct proper divisors. Every multiple of a perfect
+integer has such a representation by scaling. This excludes
+regularity for weird numbers. The claims follow on decreasing
+$\delta$ and summing the estimates over dyadic intervals.
+\end{proof}
+
+The odd case of $\sigma(n)-2n=2$ is part of the existence
+question for odd weird numbers in Erd\H{o}s Problem~470(i)
+\cite{ep}. Indeed the complement of a representation of $n$
+in its proper divisors would represent two in distinct odd
+divisors. The counting bound allows isolated examples.
+
+For the regular and sporadic distinction see Anavi, Pollack
+and Pomerance \cite{app}. Their Theorem~1 and Remark~1 give $X^{1/2+o(1)}$
+for the sporadic divisor-sum congruence uniformly for
+$|c|\le X^{1/4}$. See Kwan and Miller \cite{km} for congruences
+involving $b\sigma(n)$ and Alekseyev \cite{alek} for the
+computation of bounded solutions to \eqref{equation} for $\sigma$.
+Luca and Pomerance \cite{lp} give an upper bound
+$\sqrt X/(\log X)^{1/2+o(1)}$ for composite $n\le X$ with
+$\varphi(n)\mid n-1$. A preprint of Cornacchia \cite{corn}
+states bounds including $\sqrt X/(\log X)^{3/4-\varepsilon}$
+for both signs of the totient condition, for each fixed
+$\varepsilon>0$, and treats $n\mid\psi(n)-1$ as well.
+
+Regnier \cite{cross,parity} uses binary enumeration of factors,
+recovery from nearby ratios and powers of two in the odd
+excess-two problem. Using those ideas, \cite{balancing} obtains
+the saving
+$\exp(-c_0(\log\log X)^2/\log\log\log X)$ over $\sqrt X$
+for \eqref{equation} with $F=\sigma$ or $\varphi$ and
+coefficients bounded by a fixed power of $\log X$.
+
+We keep the preliminary reductions of \cite{balancing},
+including proofs below for the wider coefficient range.
+After separating integers with many primes by counting both
+sides of a division, we need only one more division. The
+main step is to use both $p$ and $p+\epsilon_F$ in
+\eqref{equation} to obtain a congruence in which $p$
+lies in a short interval and the other variable is small
+relative to the modulus. For background on point counts
+for modular hyperbolas see Cilleruelo and Garaev \cite{cg}
+and Shparlinski \cite{sh}. The local degree and multiplicity
+estimates in the polynomial argument follow the lifting analysis of Kopp,
+Randall, Rojas and Zhu \cite[Lemmas~2.2 and~3.6(3)]{krrz}.
+We keep simple roots as well as multiple roots and use the
+total over a level to weight divisors of polynomial values.
+We give the estimates with proofs.
+
+\section{A thin rectangle}
+
+In this section $L$ is a sufficiently large real number,
+$D=\log L$ and $T=(LD^2)^{1/3}$.
+
+\begin{proposition}\label{hyperbola}
+There is an absolute $M$ with the following property.
+Take integers $Q,r,c$ and a positive real $P$ with
+\[
+   e^{L/3}\le Q\le e^{2L},\qquad
+   ML D/T\le \log P\le L,\qquad 0<|c|\le e^{L/10}.
+\]
+The number of distinct integers $v$ in any interval of length
+$P$ for which some integer $y$ satisfies
+\begin{equation}\label{rect}
+                 (v+r)y\equiv c\pmod Q,\qquad
+                 |y|\le QP^{-1/2}
+\end{equation}
+is at most $P e^{-T}$.
+\end{proposition}
+
+Neither a prime modulus nor a coprimality assumption on
+$c$ is required. We first prove the estimate for polynomial
+values that will be used after the determinant step.
+
+\begin{lemma}\label{poly}
+Suppose $L^{1/4}\le\log H\le L$ and $G$ is a primitive integral
+polynomial of degree $m$ with $1\le m\le L$. Let $N$ be a nonzero
+integer with $\log |N|\le L^{10}$. For sufficiently large $L$,
+at most $H^{1-1/500}$ integers $h\in[1,H]$ have $G(h)\ne0$ and
+$G(h)\mid N$.
+\end{lemma}
+\begin{proof}
+Fix a prime $q$. For each residue $r$ modulo $q^j$ let $C_j(r)$
+be the minimum $q$-adic valuation of the coefficients of
+$G(r+q^j Z)$. This is independent of the representative by integral
+translation in $Z$, and $C_0=0$ by primitivity. Write
+\[
+   e_{q,j}(r)=C_j(r)-C_{j-1}(r)\qquad (j\ge1),
+\]
+reducing $r$ modulo the smaller power when necessary. These
+increments are nonnegative. We claim that along any fixed integer
+$h$ they are nonincreasing in $j$, and at each level
+\begin{equation}\label{content-level}
+               \sum_{r\bmod q^j}e_{q,j}(r)\le m.
+\end{equation}
+Indeed, given a residue $r$ modulo $q^j$ for $j\ge0$, consider
+\[
+       W(Z)=q^{-C_j(r)}G(r+q^j Z).
+\]
+Its reduction $\overline W$ modulo $q$ is nonzero. For $0\le b<q$,
+the increment at $r+bq^j$ is the minimum coefficient valuation of
+$W(b+qZ)$. It is at most the multiplicity $\ell$ of $b$ as a root
+of $\overline W$, taking $\ell=0$ for a nonroot. Indeed the
+coefficient of $Z^\ell$ in $W(b+Z)$ is a unit modulo $q$. Moreover,
+if the increment is $e$, then $q^{-e}W(b+qZ)$ has degree at most
+$e$ modulo $q$, since all higher coefficients vanish modulo $q$.
+Thus the increments above any residue sum to at most $m$ at the
+first level and to at most that residue's own increment thereafter.
+This proves both claims. Also, when $G(h)\ne0$,
+\[
+             \sum_{j\ge1} e_{q,j}(h)=\nu_q(G(h)),
+\]
+since with representative $h$, the nonconstant coefficients are
+divisible by $q^j$ and the constant term equals $G(h)$.
+
+Discard $O(m\sqrt H)$ integers within $\sqrt H$ of a complex root
+of $G$. Thus $|G(h)|\ge H^{m/2}$. If $q>H^{1/4}$ divides $G(h)$,
+then $q$ is among the $O(L^{10})$ primes dividing $N$. Each such
+prime gives at most $m$ root classes, hence these cases cost
+$O(m L^{10}H^{3/4})$ in total.
+
+For any remaining $h$ under consideration take independent uniform
+integers $a_q\in\{1,\ldots,m\}$ for the primes $q\mid N$. Put
+\[
+    J_q=\max\bigl(\{0\}\cup\{j\ge1:e_{q,j}(h)\ge a_q\}\bigr),
+    \qquad S=\prod_{q\mid N}q^{J_q}.
+\]
+Then $S\mid G(h)$ and $S\mid N$. Since the increments are
+nonincreasing, $\Pr(J_q\ge j)=e_{q,j}(h)/m$. Consequently
+\[
+ \mathbb E\log S=\frac{\log|G(h)|}{m}\ge\frac12\log H,\qquad
+ \Pr(S\ge H^{1/4})\ge\frac{\log H}{4 L^{10}},
+\]
+the latter by $\log S\le L^{10}$. In this event $S$ has a divisor
+$s$ in $[H^{1/4},H^{1/2}]$, by multiplying individual prime factors
+until first reaching $H^{1/4}$. A union bound gives
+\[
+ \frac{\log H}{4 L^{10}}\le
+ \sum_{\substack{s\mid N\\ H^{1/4}\le s\le H^{1/2}}}
+      \prod_{q^j\parallel s}\frac{e_{q,j}(h)}m .
+\]
+For each $s$ the product is periodic modulo $s$ and its sum over
+one period is at most one by \eqref{content-level} and the Chinese
+remainder theorem. Thus summing over $h$ costs at most $2H/s$ for
+that $s$. The remaining count is bounded by
+\[
+ \frac{8H L^{10}}{\log H}
+ \sum_{\substack{s\mid N\\s\ge H^{1/4}}}\frac1s
+ \le
+ \frac{8H^{1-1/400} L^{10}}{\log H}
+ \prod_{q\mid N}\left(1-q^{-99/100}\right)^{-1}.
+\]
+The product has logarithm $O(L^{12/100})$ by summing $O(q^{-99/100})$
+over the integers from two to $L^{12}$ and using
+$\omega(N)=O(L^{10})$ beyond this range. As $\log H\ge L^{1/4}$,
+this proves the bound, including the discarded cases.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{hyperbola}]
+Put
+\[
+     u=\log P,\qquad d=\lceil8 L/u\rceil,\qquad
+     H=\exp(L/(100d^2)).
+\]
+We may suppose $M\ge10$ and $L$ sufficiently large in
+terms of $M$, so $d\le9T/(M D)$ and $1< H\le P$.
+Work in a block $v=v_0+h$ for an integer $v_0$ with $1\le h\le H$, and
+write $x=v_0+r$. Choose one $y$ for each admissible $h$.
+
+Form the matrix whose row at such a point is
+\[
+      (1,h,\ldots,h^{d-1},\ y,hy,\ldots,h^d y).
+\]
+Every determinant on $2d+1$ rows is divisible by $Q^d$.
+Indeed for $j=d,d-1,\ldots,1$ replace the column
+$h^j y$ by
+$h^j y+x h^{j-1}y-c h^{j-1}$, whose entries are
+multiples of $Q$. The absolute value of the determinant
+before the operations is at most
+\[
+            (2d+1)!\,H^{d^2}(Q P^{-1/2})^{d+1}<Q^d.
+\]
+To see the strict inequality, divide by $Q^d$ and take
+logarithms. The upper bound is
+$o(L)+L/100+2L-(d+1)u/2<0$.
+All these determinants vanish. Therefore at every point
+\begin{equation}\label{relation}
+               B(h)+yG_0(h)=0
+\end{equation}
+for integral polynomials $B,G_0$, not both zero, of degrees
+at most $d-1,d$ respectively. Their coefficients can be
+taken to have absolute value at most $\exp(L^3)$. Indeed
+choose independent rows and use minors to give a nonzero
+null vector. The entries have absolute value at most
+$e^{3L}$ and there are at most $2d+1$ columns.
+
+If $G_0=0$ we have at most $d-1$ points. Otherwise
+discard at most $d$ roots of $G_0$. Suppose first that
+$-B/G_0$ is a polynomial over the rationals, including
+possibly the zero polynomial. If $d+1$ points remain, let
+$\Delta$ be the nonzero Vandermonde product of their
+$h$-coordinates. Then $\Delta y$ is given at the points
+by an integral polynomial $J$ of degree at most $d-1$,
+by interpolation. The polynomial
+\[
+                  (x+Z)J(Z)-c\Delta
+\]
+has degree at most $d$ and takes values divisible by $Q$
+at these $d+1$ arguments. Interpolate again at $Z=-x$,
+clearing the denominators by $\Delta$. This gives
+$Q\mid c\Delta^2$, impossible since
+\[
+         0<|c\Delta^2|\le \exp(L/10)H^{d(d+1)}<Q .
+\]
+
+In the remaining case write $-B/G_0=b_0 F_0/(a_0 G)$
+with $F_0,G$ relatively prime primitive integer polynomials,
+$\deg G\ge1$, and $a_0,b_0$ nonzero integers. For an
+integral value $y$, we have
+\[
+             G(h)\mid b_0 F_0(h),\qquad
+             G(h)\mid N=b_0\operatorname{Res}(F_0,G)\ne0 .
+\]
+The second fact follows from the integral polynomial identity
+expressing the resultant as a combination of $F_0$ and $G$
+by the adjugate of the Sylvester matrix. We can take
+$\log|N|\le L^{10}$. In fact $a_0,b_0$ can be taken from
+the contents of $G_0,B$ by Gauss's lemma. The factors
+$F_0,G$ have coefficients bounded by $\exp(L^6)$ since
+their leading coefficients are bounded by $\exp(L^3)$
+and their roots have absolute value at most $1+\exp(L^3)$
+by the elementary root bound for $B,G_0$. The resultant
+is a determinant of size at most $2d$.
+
+Fix $M=10000$. Since $d\le9T/(MD)$, we have
+\[
+       \log H\ge\frac{M^2 L D^2}{8100\,T^2}=\frac{M^2 T}{8100}.
+\]
+In particular $L^{1/4}\le\log H\le L$. Lemma~\ref{poly}
+gives at most $H e^{-3T}$ points in this case.
+Including the discarded roots and the polynomial case gives
+at most $H e^{-2T}$ points per block.
+There are $O(P/H)$ blocks. This proves the proposition.
+\end{proof}
+
+\section{Divisors and preliminary counts}\label{prelim}
+
+We now work on $X/2<n\le X$ with $L=\log X$, $D=\log L$
+and $T=T(X)=(LD^2)^{1/3}$. Fix $F,a,b,c$ with
+$1\le a,b,|c|\le e^{\rho T}$, where $\rho>0$ will be
+sufficiently small. The notation $U\preceq W$ means
+$U\le e^{O(\rho T+D)} W$, with an absolute implied
+constant. We apply this notation a bounded number of times.
+In particular, any fixed number of choices of dyadic
+intervals for positive integers at most $X$ costs
+$\preceq1$. All counts concern sporadic solutions of
+\eqref{equation} with these fixed data.
+
+Write
+\[
+                n=H p_1\cdots p_k,\qquad p_1<\cdots<p_k,
+\]
+where the $p_i$ are exactly the primes of exponent one,
+and $H$ is the product of all full powers of exponent
+at least two. A unitary divisor is a product of full
+prime powers, so it is coprime to its cofactor.
+For an integer $V$ let $H(V)$ be its product of full
+powers of exponent at least two.
+
+\subsection*{Completion and growth}
+
+If $V$ is a fixed unitary divisor, then the possible
+$n$ number
+\begin{equation}\label{complete}
+                      \preceq 1+X/V^2.
+\end{equation}
+Indeed, for $n=Vt$ we have $bF(V)\mid aVt+c$. The gcd
+of $aV$ and $bF(V)$ divides $c$, so $t$ lies in a
+single residue class modulo a number at least
+$bF(V)/|c|$. Use $t\le X/V$ and $V/F(V)\ll L$.
+Also $\gcd(V,F(V))\mid c$ for every unitary divisor $V$.
+
+If $V$ is a proper unitary divisor containing all full powers on bases
+below $P$, $2\le P\le X$, then
+\begin{equation}\label{growth}
+       \frac{1}{bV}\le\left|\frac{F(V)}V-\frac ab\right|
+                        \preceq 1/P,\qquad P\preceq V .
+\end{equation}
+In fact $bF(V)=aV$ would give $c=aV(F(t)-t)$ for
+$t=n/V$. A prime $t$ would make $n$ regular. A composite
+$t$ has a prime factor $q\le\sqrt t$, so
+$|F(t)-t|\ge t/q\ge\sqrt t$ for all three functions,
+contradicting $|c|<\sqrt n$. This gives the lower bound.
+For the upper bound, the difference between $F(n)/n$
+and $F(V)/V$ is at most the larger ratio times
+$\sum_{q\mid t}1/q$ over prime factors. This follows
+from the Euler factors for $\varphi$ and the reciprocals
+of those for $\sigma,\psi$. Use $F(n)/n\ll L$,
+$F(V)/V\ll L$, $\omega(t)\ll L$, and
+$|F(n)/n-a/b|=|c|/(bn)$.
+
+An integer all of whose prime exponents are at least
+two is powerful, allowing also one. There are $O(\sqrt W)$
+powerful integers up to $W$, by writing them as
+$r^2 s^3$ and summing over $s$. Consequently among
+$V\le Y$ there are $O(Y/\sqrt B)$ with $B\le H(V)<2B$,
+by choosing $H(V)$ first.
+
+\subsection*{Recovering a factor}
+
+We recall the two recovery estimates from \cite{balancing},
+with the dependence on the coefficients included.
+
+\begin{lemma}\label{recover}
+For fixed $P$, consider all distinct $V\le Y$ arising
+as in \eqref{growth}.
+\begin{enumerate}
+\item With $B\le H(V)<2B$ their number is
+$\preceq Y/(\sqrt B P^{1/10})$.
+\item With $H\le e^{\eta T}$ for a fixed $\eta>0$
+their number is $\preceq Y e^{\eta T}/\sqrt P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $A$ be a unitary factor of $V$ with $A\le\sqrt P$.
+Once $V/A$ is known, \eqref{growth} puts $F(A)/A$
+in an interval of length $\preceq1/P$, since
+$(V/A)/F(V/A)\ll L$. Different reduced fractions with
+denominator at most $\sqrt P$ differ by at least $1/P$.
+The reduced denominator determines at most $|c|$ values
+of $A$ because $\gcd(A,F(A))\mid c$. Thus recovery
+costs $\preceq1$.
+
+For part 1 take the product of the full powers on
+bases below $P$. This product is proper and by
+\eqref{growth} is $\succeq P$. If it is less than $P^{1/5}$,
+then $P\preceq1$ and the raw powerful-part count suffices.
+Otherwise take the shortest prefix of those powers in
+order of increasing base reaching $P^{1/5}$. For its
+last power $q^e$ we have $q\preceq P^{1/5}$ by
+\eqref{growth} on the preceding prefix. If $q^e<P^{1/5}$
+the whole prefix $A$ is below $P^{2/5}$ and we can
+recover it as above. If $q^e\ge P^{1/5}$ take $A=q^e$.
+Guess $e\ll L$. In the same interval for $F(A)/A$
+there are $\preceq1$ possible bases $q$. Indeed as
+functions of a real base $z>1$, the three functions
+$1-1/z$, $1+1/z$, $1+1/z+\cdots+1/z^e$ are monotone with derivative of
+absolute value at least $1/z^2$.
+
+In dyadic intervals with lower endpoints $U,J$ for
+$A,H(A)$, the possible remainders $V/A$ have powerful
+part in $[B/(2J),2B/J]$ and number
+\[
+          \ll\frac{Y}{U}\sqrt{\frac JB}
+               \ll\frac{Y}{\sqrt{UB}} .
+\]
+Since $U\ge P^{1/5}/2$ this proves part 1.
+
+For part 2, if the exponent-one primes below $P$ have
+product less than $\sqrt P$, then \eqref{growth} on the
+full product below $P$ gives $P\preceq e^{\eta T}\sqrt P$
+and the estimate is immediate. Otherwise list subproducts
+of these primes in binary order, with the smallest prime
+as the lowest bit. At the first crossing of $\sqrt P$ the
+successive values are $Ru$ and $Rq$, where $u$ contains
+all exponent-one primes below $q$ and $R$ uses larger
+primes. By \eqref{growth} we have $q\preceq Hu$.
+Hence $A=Ru$ satisfies
+$\sqrt P e^{-\eta T}\preceq A<\sqrt P$. Count
+$V/A\preceq Ye^{\eta T}/\sqrt P$ and recover $A$
+by spacing.
+\end{proof}
+
+\subsection*{A large powerful part}
+
+We show that solutions with $H>e^{\eta T}$ contribute
+\begin{equation}\label{large}
+                    \preceq\sqrt X e^{-\eta T/20}.
+\end{equation}
+First suppose $H\ge\sqrt X$. A powerful unitary divisor
+in $[\sqrt X,X^{0.85}]$ gives $\preceq X^{0.425}$
+solutions by counting the divisor and using
+\eqref{complete}. Failing this, $H>X^{0.85}$
+and some power $q^e$ in $H$ exceeds $X^{0.35}$,
+since otherwise multiplying powers until first reaching
+$\sqrt X$ would give such a divisor. Write $n=m q^e$.
+Here $m<X^{0.65}$ and the product of its exponent-one
+primes is at most $X^{0.15}$. Thus $m$ has
+\[
+              \ll\sum_{t\le X^{0.15}}\sqrt{X^{0.65}/t}
+                      \ll X^{0.40}
+\]
+possibilities. Given $m,e$, equation \eqref{equation}
+is a nonzero polynomial equation in $q$ of degree
+at most $e$. For $\sigma$ use the linear coefficient
+since $e\ge2$, and for $\varphi,\psi$ the constant term
+$-c$. Summing over $e\ll L$ suffices.
+
+For $e^{\eta T}<H<\sqrt X$, use binary order on
+subproducts of the exponent-one primes as before,
+multiplying each by $H$. The first crossing of
+$\sqrt X$ has consecutive values
+\[
+          V_-=HRu<\sqrt X\le HRp=V_+,
+\]
+where $u$ contains all exponent-one primes below $p$
+and $R$ uses larger primes. Use dyadic intervals with
+lower endpoints $B,Y,Z,P$ for $H,V_-,V_+,p$.
+Lemma~\ref{recover}(1) applies on the lower side.
+On the upper side count by the powerful part alone.
+Using \eqref{complete} on both sides bounds the number
+of solutions in these intervals by
+\[
+       \preceq
+       \min\left(\frac{X}{Y\sqrt B\,P^{1/10}},
+                          \frac Z{\sqrt B}\right)
+       \le\sqrt{\frac XB}\left(\frac ZY\right)^{1/2}P^{-1/20}.
+\]
+By \eqref{growth}, $Z/Y\preceq\min(P,B)$.
+The result is $\preceq\sqrt X B^{-1/20}$ both for
+$P\le B$ and for $P>B$. This proves \eqref{large}.
+
+\section{The division near the square root}
+
+Let $M$ be the constant in Proposition~\ref{hyperbola},
+increased if necessary to exceed ten. Take
+\[
+                   \kappa=1/(10M),\qquad \eta=\kappa/1000.
+\]
+By \eqref{large} we may assume $H\le e^{\eta T}$.
+
+\subsection*{Many primes}
+
+Suppose $k\ge\kappa T/D$. Use the same first binary
+crossing of $\sqrt X$ as in Section~\ref{prelim}.
+Since $V_+/V_-\preceq H$, both $V_-$ and $n/V_-$
+are between $\sqrt X e^{-\eta T}$ and $\sqrt X e^{\eta T}$
+up to the factors allowed by $\preceq$. One of them,
+say $V$, has at least $l=\lceil\kappa T/(2D)\rceil$
+distinct prime factors.
+
+For $W\le X$ the number of such $V\le W$ is at most
+\[
+ \frac{W}{l!}\left(\sum_{p\le X}\frac1p\right)^l
+     \le W(C D/l)^l
+     \le W\exp(-\kappa T/8)
+\]
+for large $X$. The first bound sums over squarefree
+divisors on $l$ primes. For the second use Mertens'
+estimate, and for the last use
+$\log(l/(C D))\ge D/4$ eventually.
+Each $V$ has $\preceq e^{2\eta T}$ completions by
+\eqref{complete}. Hence this case contributes
+$\preceq\sqrt X\exp((3\eta-\kappa/8)T)$.
+
+\subsection*{One prime and the two complementary factors}
+
+We are left with $k<\kappa T/D$. Put $m=\tfrac12\log n$
+and let $j$ be the first index with
+\[
+        V=H p_1\cdots p_{j-1}<\sqrt n\le Vp_j .
+\]
+Write $p=p_j$, $x=\log p$ and $d=m-\log V$, so $0<d\le x$.
+We have $k\ge1$, and
+\[
+      x\ge\frac{m-\log H}{k}
+       \ge \frac{L D}{3\kappa T}.
+\]
+We first dispose of
+\begin{equation}\label{side}
+                         |d-x/2|\ge4\eta T .
+\end{equation}
+If $d\le x/2-4\eta T$, take $U=V$. If
+$d\ge x/2+4\eta T$, take $U=Vp$.
+In the latter case $U$ is proper, since $U=n$ would
+give $d=(x-\log V)/2\le x/2$. Thus $U$ is proper
+in both cases, contains all powers on bases below $p$,
+and satisfies
+\[
+                 |\log U-m|\le x/2-4\eta T.
+\]
+In dyadic intervals with lower endpoints $Y,P$ for
+$U,p$ use Lemma~\ref{recover}(2) and \eqref{complete}.
+The count is
+\[
+       \preceq\frac{e^{\eta T}}{\sqrt P}(Y+X/Y)
+                   \ll \sqrt X e^{-3\eta T}.
+\]
+
+In the remaining case
+\begin{equation}\label{close}
+             \log V=(L-x)/2+O(T),\qquad
+             |\log V-m+x/2|<4\eta T.
+\end{equation}
+By \eqref{growth}, $p\preceq V$, hence $x\le L/3+O(T)$.
+Group $p$ in $[P,2P)$ for dyadic $P$.
+By Lemma~\ref{recover}(2) and \eqref{close}, the number
+of possible $V$ in this group is
+\begin{equation}\label{countV}
+                     \preceq e^{5\eta T}\sqrt X/P.
+\end{equation}
+
+Fix $V$ and write $n=Vpt$. Set
+\[
+  g=\gcd(bF(V),aV),\qquad A=bF(V)/g,\qquad C=aV/g,
+                     \qquad Q=AC.
+\]
+Since $g\mid c$, equation \eqref{equation} becomes
+\begin{equation}\label{split}
+         A(p+\epsilon_F)F(t)-Cpt=c/g.
+\end{equation}
+Take $r$ congruent to zero modulo $A$ and to $\epsilon_F$
+modulo $C$, possible since $A,C$ are coprime.
+For $y=A F(t)-C t$, equation \eqref{split} gives
+\[
+                 (p+r)y\equiv c/g\pmod Q .
+\]
+Indeed the equality holds modulo $A$ and modulo $C$
+separately. Furthermore
+\[
+   \log Q=2\log V+O(\rho T+D)=L-x+O(T),
+   \qquad
+   |y|\le\frac{|c/g|+A F(t)}p
+             \preceq\frac{X}{p^2}.
+\]
+Consequently $e^{L/3}\le Q\le e^{2L}$ and
+$|y|\le QP^{-1/2}$ for large $X$, since $x/T\to\infty$
+uniformly. Also $\log P\ge ML D/T$ and $0<|c/g|\le e^{L/10}$.
+Proposition~\ref{hyperbola} gives at most $P e^{-T}$
+possible $p$. Each $Vp\ge\sqrt n$ has $\preceq1$
+completions by \eqref{complete}. With \eqref{countV}
+the count here is $\preceq\sqrt X e^{(5\eta-1)T}$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Combining the cases gives
+$\preceq\sqrt X e^{-\eta T/20}$ on $X/2<n\le X$.
+There are $O(e^{3\rho T})$ choices of data.
+Choose $\rho>0$ small enough that this and the factors
+in $\preceq$ are absorbed, leaving a count at most
+$\sqrt X e^{-\eta T/40}$ for sufficiently large $X$.
+
+For the full range discard $n\le X^{1/3}$ and use
+dyadic intervals ending at $Z$ with $X^{1/3}<Z\le X$.
+Here $T(Z)\ge T(X)/2$ for large $X$.
+Taking $\delta<\min(\rho/2,\eta/100)$ in the theorem
+allows the data at each endpoint and absorbs the
+$O(\log X)$ intervals.
+\end{proof}
+
+\section*{Verification}
+
+The argument is asymptotic and supplies no effective search
+threshold. The accompanying \texttt{check.py} tests determinant
+divisibility, a prime power interpolation bound and the modular
+reduction in \eqref{split} for all three functions.
+The supplementary \texttt{content.py} checks the local degree
+argument in Lemma~\ref{poly} by exact polynomial substitutions
+and enumerates the independent random choices and their weights
+on finite examples. Run \texttt{sh verify.sh} to reproduce
+\texttt{check.txt}. No numerical test is used in the proofs.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+The finite checks illustrate the modular and polynomial arguments. All asymptotic estimates rely on the written proofs.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 17 December 2026, 21:51:09 UTC (13:51:09 PST).\\
+Original manuscript completed 17 December 2026, 21:51:05 UTC (13:51:05 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/inversebox}{\texttt{problems/erdos470-i/inversebox}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470},
+part I.
+\bibitem{app} A. Anavi, P. Pollack and C. Pomerance,
+\href{https://www.pollack-math.net/sigmacongruence.pdf}
+{On congruences of the form $\sigma(n)\equiv a\pmod n$},
+Int. J. Number Theory \textbf{9} (2013), 115--124.
+\bibitem{km} C.-H. Kwan and S.~J. Miller,
+\href{https://arxiv.org/abs/2406.06892}{On the within-perfect numbers},
+Q. J. Math. \textbf{75} (2024), 1415--1427.
+\bibitem{alek} M.~A. Alekseyev,
+\href{https://arxiv.org/abs/2601.17832}{Computing bounded solutions
+to linear Diophantine equations with the sum of divisors},
+arXiv:2601.17832.
+\bibitem{lp} F. Luca and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/Lehmer0.5.pdf}
+{On composite integers $n$ for which $\varphi(n)\mid n-1$},
+Bol. Soc. Mat. Mex. \textbf{17} (2011), 13--21.
+\bibitem{corn} D. Cornacchia,
+\href{https://doi.org/10.5281/zenodo.25201129}{New counting bounds for
+Lehmer's totient problem, Subbarao's conjecture, unitary analogues,
+and $k$-Lehmer numbers}, preprint (2026).
+\bibitem{cross} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/crossmesh.md}
+{Recovering a factor from a prefix close to perfectness},
+research note in Erd\H{o}s Problem 470(i).
+\bibitem{parity} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/paritycount.md}
+{A logarithmic saving for all odd numbers of excess two},
+research note in the same repository.
+\bibitem{balancing} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/037cbc98fd53bd1ee29adc3f510d4d0e71216e22/problems/erdos470-i/balancing}
+{Balancing divisors in two arithmetic congruences},
+preprint (2026).
+\bibitem{cg} J. Cilleruelo and M.~Z. Garaev,
+\href{https://arxiv.org/abs/1007.1526}
+{Concentration of points on two and three dimensional modular hyperbolas
+and applications}, Geom. Funct. Anal. \textbf{21} (2011), 892--904.
+\bibitem{sh} I.~E. Shparlinski,
+\href{https://arxiv.org/abs/1103.2879}{Modular hyperbolas},
+Jpn. J. Math. \textbf{7} (2012), 235--294.
+\bibitem{krrz} L. Kopp, N. Randall, J.~M. Rojas and Y. Zhu,
+\href{https://doi.org/10.1090/mcom/3431}{Randomized polynomial-time
+root counting in prime power rings}, Math. Comp. \textbf{89}
+(2020), 373--385, also
+\href{https://par.nsf.gov/servlets/purl/10142358}{author manuscript}.
+\end{thebibliography}
+\end{document}

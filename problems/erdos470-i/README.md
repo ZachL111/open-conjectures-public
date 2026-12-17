@@ -16,7 +16,8 @@ Write $\sigma(n)$ for the sum of all positive divisors and $E(n)=\sigma(n)-2n$. 
 | What if the number is squarefree? | At least eleven distinct primes, or at least seventeen if 3 is absent. | [Squarefree case](squarefree/) |
 | Can a new prime power keep changing weirdness? | For $c>0$ and prime $q\nmid c$, the answer for $cq^a$ is constant once $a\ge\lfloor(\sigma(c)-1)/(q-1)\rfloor$. | [Stabilization](carries/) · [Lean theorem](carries/lean/) |
 | What if the least prime $P$ grows? | $\log(n/E)\ge(2^{0.5606}-o(1))P^2$ as $P\to\infty$. The coefficient is about 1.47488. | [Asymptotic bound](pressure/) and [shifted-prime certificate](shift/) |
-| How frequent can small excess be? | For every fixed $K$, the sum of $1/\sqrt n$ over weird numbers with $E(n)\le (\log n)^K$ converges. | [Counting theorem](balancing/) |
+| How common is weirdness among primitive abundant numbers? | The proportion tends to zero. The result holds for both parities together, the odd numbers alone, and the odd squarefree numbers alone. | [Relative frequency](relative/) |
+| How frequent can small excess be? | For $T=(\log X (\log\log X)^2)^{1/3}$ and some $\delta>0$, at most $\sqrt{X}\exp(-\delta T)$ weird numbers through $X$ have excess at most $\exp(\delta T)$. | [Thin rectangles on modular hyperbolas](inversebox/), extending [the earlier counting theorem](balancing/) |
 
 ## When the least prime is large
 
