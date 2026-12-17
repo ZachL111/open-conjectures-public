@@ -1,6 +1,6 @@
 # Source and referee audit
 
-**Question.** Guo, Jouhet and Zeng, Acta Arith. 127 (2007), [arXiv:math/0511635](https://arxiv.org/pdf/math/0511635#page=13), Conjecture 5.4. The four arXiv versions and the journal text agree on the statement and on the digit rules.
+**Question.** Guo, Jouhet and Zeng, Acta Arith. 127 (2007), [arXiv:math/0511635](https://arxiv.org/pdf/math/0511635#page=13), Conjecture 5.4. The four arXiv versions agree on the statement and on the digit rules; in versions 1 and 2 the conjecture is numbered 4.2. The journal text was not opened.
 
 ## Priority
 

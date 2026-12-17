@@ -158,14 +158,15 @@ check(min(n for n in range(1, 2000) if alpha(n) == 4) == 1640, "first alpha = 4"
 check(min(n for n in range(1, 2000) if beta(n) == 4) == 400, "first beta = 4")
 print("  first n with alpha(n) = 4 is 1640, first n with beta(n) = 4 is 400: confirmed")
 # gamma equals the number of base-13 digits 1 with incoming carry 1; beta* <= beta
-for n in range(1, 200000):
+N1 = 200000
+for n in range(1, N1):
     if gamma(n) != delta(n, 13):
         check(False, "gamma = carry count at %d" % n)
         break
     if delta(n, 7) > beta(n):
         check(False, "beta* <= beta at %d" % n)
         break
-print("  gamma(n) = number of 13-ary ones with incoming carry 1, and beta*(n) <= beta(n), for n < 200000")
+print("  gamma(n) = number of 13-ary ones with incoming carry 1, and beta*(n) <= beta(n), for all %d values n < %d" % (N1 - 1, N1))
 print()
 
 # ---------------------------------------------------------------- [2]
@@ -210,6 +211,7 @@ for n in range(1, 400):
             fails.append(n)
             if j == 1:
                 check(g == 7 ** delta(n, 7) * 13 ** gamma(n), "corrected gcd at n = %d" % n)
+                print("  n = %d: gcd(H_4, ..., H_22) = %d" % (n, g))
         elif j == 1:
             R1 = max(R1, R)
         else:

@@ -64,7 +64,7 @@ Run in this directory with Python 3.9 or later. Each program finishes in under h
 ./verify.sh
 ~~~
 
-This runs `python3 -I verify.py`, compares its output with `expected.log`, and runs `python3 -I second.py`. For the Lean check see [lean/README.md](lean/README.md).
+This runs `python3 -I verify.py` and `python3 -I second.py` and compares their outputs with `expected.log` and `second.log`. For the Lean check see [lean/README.md](lean/README.md).
 
 Build the paper with
 

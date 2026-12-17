@@ -222,14 +222,15 @@ def search(L):
     return best
 
 
-found = None
+found, tried = None, []
 for L in range(1, 8):
+    tried.append(L)
     r = search(L)
     print("  smallest witness with %d digits: %s" % (L, r))
     if r is not None:
         found = r
         break
-need(found == n0, "minimal 73 witness")
+need(found == n0 and tried == list(range(1, 8)), "minimal 73 witness, lengths 1 to 7 searched")
 print()
 
 print("[D] ternary block weights from the multinomial form")
