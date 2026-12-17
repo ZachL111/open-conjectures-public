@@ -9,26 +9,28 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T17:29:56Z` (`17 December 2026, 17:29 UTC` / `09:29 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 129 public preprints (1020 pages total), 27 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T17:40:52Z` (`17 December 2026, 17:40 UTC` / `09:40 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 135 public preprints (1067 pages total), 31 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
 ## Topic Overview
 
-- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 16 papers
+[Research guide to Erdős 470(i)](problems/erdos470-i/)
+
+- **Odd Weird Numbers (Erdos 470(i)) and Divisor Bounds:** 20 papers
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 17 papers
+- **Extremal Graph Theory and Graph Complexity:** 18 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 9 papers
 - **Diophantine Equations:** 14 papers
-- **Extremal and Additive Number Theory:** 6 papers
+- **Extremal and Additive Number Theory:** 7 papers
 
 ## Lean 4.33.1 Formalizations
 
-Twenty-seven papers in this collection include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 31 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -59,8 +61,12 @@ Twenty-seven papers in this collection include kernel-checked Lean 4.33.1 formal
 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | [`problems/erdos-moser-reciprocals/lean`](problems/erdos-moser-reciprocals/lean/) | The full bound m ≥ p² + 2p + 4 directly from the equation for positive m and k, p an odd prime and p−1 dividing k. The additional residue conditions, shift bounds and analytic estimates remain on paper. |
 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | [`problems/hadwiger-signed/lean`](problems/hadwiger-signed/lean/) | Three counting implications for the deletion and upper-set tests. The geometric induction, order estimates and rational certificate are outside Lean. |
 | [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | [`problems/borsuk-eleven/lean`](problems/borsuk-eleven/lean/) | Lean checks the inner-product bounds for the three generator lists and the scalar implication in the spectrum lemma. The geometric argument and the cited lower bound are outside Lean. |
+| [The three largest prime factors of an odd weird number](problems/erdos470-i/largest/largest.pdf) | [`problems/erdos470-i/largest/lean`](problems/erdos470-i/largest/lean/) | The exact proper-divisor decomposition, transfer of central intervals and gap bounds, and the deficiency implication from the prime inequality. The search remains outside Lean. |
+| [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | [`problems/erdos470-i/squares/lean`](problems/erdos470-i/squares/lean/) | Sufficiency and primitivity of the four rows, the deficiency-one criterion and the implication from excess two. The converse uses the candidate reduction as an explicit hypothesis. |
+| [Prime pairs and the excess of an odd weird number](problems/erdos470-i/packing/packing.pdf) | [`problems/erdos470-i/packing/lean`](problems/erdos470-i/packing/lean/) | Interval extension using complementary sums on two disjoint scaled copies, including a pair near a double. The prime selection, computations and descent remain outside Lean. |
+| [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | [`problems/erdos470-i/carries/lean`](problems/erdos470-i/carries/lean/) | The stabilization theorem for every positive base and fresh prime, the four special tests and the example showing the cutoff can be attained. |
 
-## Published Papers (129 Preprints)
+## Published Papers (135 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -168,9 +174,9 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 100 | [Local descent for weighted centers of median graphs](problems/median-radius/median-radius.pdf) | An interval criterion and a formula for the worst distance to improvement. The sharp asymptotic uses an external preprint | [Code & checks](problems/median-radius/) | 6 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
 | 101 | [Arbitrarily many nonreal zeros in rank two](problems/rank-two-nonreal/rank-two-nonreal.pdf) | Unbounded numbers of nonreal conjugate pairs for independence and base polytopes. Earlier finite disproof credited to Agent 31 | [Code & checks](problems/rank-two-nonreal/) | 5 | `2026-12-17 15:56:12Z` | `2026-12-17 10:27:47Z` |
 | 102 | [A one percent bound for the excess of an odd weird number](problems/erdos470-i/abundancy/abundancy.pdf) | Proposed upper bound of 2.01 for the divisor sum divided by the number, with no restriction on prime factors or exponents | [Code & checks](problems/erdos470-i/abundancy/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:08:41Z` |
-| 103 | [The three largest prime factors of an odd weird number](problems/erdos470-i/largest/largest.pdf) | The three largest distinct primes are at least 89, 61 and 31, respectively. Exponents and the larger primes are unrestricted | [Code & checks](problems/erdos470-i/largest/) | 5 | `2026-12-17 16:13:10Z` | `2026-12-17 16:12:05Z` |
+| 103 | [The three largest prime factors of an odd weird number](problems/erdos470-i/largest/largest.pdf) | The three largest primes are at least 101, 67 and 31. Equality at 31 forces one of two prime lists and is impossible at excess two | [Code & checks](problems/erdos470-i/largest/) | 8 | `2026-12-17 17:40:52Z` | `2026-12-17 16:12:05Z` |
 | 104 | [Squarefree odd weird numbers need at least eleven prime factors](problems/erdos470-i/squarefree/squarefree.pdf) | At least eleven primes in the squarefree case and at least seventeen when 3 is absent | [Code & checks](problems/erdos470-i/squarefree/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:06:10Z` |
-| 105 | [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | Four possible excesses for a primitive odd weird square with eight distinct prime factors, with an exact criterion for each | [Code & checks](problems/erdos470-i/squares/) | 7 | `2026-12-17 16:13:10Z` | `2026-12-17 16:07:28Z` |
+| 105 | [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | Four candidate rows for primitive odd weird squares on eight primes, with sufficiency formalized. The excess-five follow-up excludes one row | [Code & checks](problems/erdos470-i/squares/) | 7 | `2026-12-17 17:40:52Z` | `2026-12-17 16:07:28Z` |
 | 106 | [Equal-weight divisor separation and LCM triangles](problems/erdos536/erdos536.pdf) | Erdős 536. An explicit secondary factor in a known lower bound and a construction on infinitely many scales | [Code & checks](problems/erdos536/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:06:46Z` |
 | 107 | [A quantitative sieve for squarefree returns](problems/erdos675/erdos675.pdf) | Erdős 675(iii) and 1102. An explicit upper constant for first returns and a count of shifts in short intervals | [Code & checks](problems/erdos675/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:08:00Z` |
 | 108 | [Six summands and generalized Sidon sets](problems/erdos866/erdos866.pdf) | Erdős 866. A bounded-error reduction for six integer summands and estimates when both even residue classes occur | [Code & checks](problems/erdos866/) | 6 | `2026-12-17 16:13:10Z` | `2026-12-17 16:10:49Z` |
@@ -195,6 +201,12 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 127 | [Sharp stability for dense union-closed families](problems/frankl-stability/frankl-stability.pdf) | Sharp order of the minimum frequency excess in terms of density and dimension from slightly below 17/48 upwards | [Code & checks](problems/frankl-stability/) | 10 | `2026-12-17 17:29:56Z` | `2026-12-17 17:18:56Z` |
 | 128 | [Many exponents with no small prime dividing their successor in an odd perfect number](problems/odd-perfect-exponents/odd-perfect-exponents.pdf) | Many exponents have successors avoiding small prime factors as the least prime divisor tends to infinity | [Code & checks](problems/odd-perfect-exponents/) | 5 | `2026-12-17 17:29:56Z` | `2026-12-17 17:08:03Z` |
 | 129 | [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | Sharp universal Borsuk number eleven for bounded orthogonally invariant families of fixed-trace real symmetric matrices of order four | [Code & checks](problems/borsuk-eleven/) | 4 | `2026-12-17 17:29:56Z` | `2026-12-17 17:19:14Z` |
+| 130 | [Prime pairs and the excess of an odd weird number](problems/erdos470-i/packing/packing.pdf) | The sum of the proper divisors of any odd weird number is less than 100.4% of the number, using paired rows and a reciprocal-sum bound | [Code & checks](problems/erdos470-i/packing/) | 8 | `2026-12-17 17:40:52Z` | `2026-12-17 17:07:29Z` |
+| 131 | [Prime multiplicities and short lists for the two-unit divisor equations](problems/erdos470-i/multiplicity/multiplicity.pdf) | An odd solution above 3 to either two-unit divisor equation has at least twelve prime factors counted with multiplicity. A separate bound counts solutions with large least prime | [Code & checks](problems/erdos470-i/multiplicity/) | 9 | `2026-12-17 17:40:52Z` | `2026-12-17 17:09:12Z` |
+| 132 | [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | For any positive integer c and new prime q, weirdness of c times q to the power a is constant from an explicit exponent onward | [Code & checks](problems/erdos470-i/carries/) | 4 | `2026-12-17 17:40:52Z` | `2026-12-17 17:09:22Z` |
+| 133 | [Excess five and the prime factors of odd weird squares](problems/erdos470-i/five/five.pdf) | Excess five requires at least nine distinct prime factors. With eight primes, excess fifteen requires a single initial pattern and a number above 10^120 | [Code & checks](problems/erdos470-i/five/) | 7 | `2026-12-17 17:40:52Z` | `2026-12-17 17:17:10Z` |
+| 134 | [Subgraphs of minimum degree two on 21, 27, 33 or 39 vertices](problems/erdos614/erdos614.pdf) | Erdős 614. Sharper bounds and stability for forbidden subgraphs of minimum degree two on 21, 27, 33 and 39 vertices | [Code & checks](problems/erdos614/) | 8 | `2026-12-17 17:40:52Z` | `2026-12-17 17:12:48Z` |
+| 135 | [Thin additive bases with two representation bounds](problems/erdos1192/erdos1192.pdf) | Erdős 1192. A joint upper bound on the second moment and the maximum number of representations by a thin basis | [Code & checks](problems/erdos1192/) | 8 | `2026-12-17 17:40:52Z` | `2026-12-17 17:15:24Z` |
 
 ## Supporting Shared Verification Directories
 

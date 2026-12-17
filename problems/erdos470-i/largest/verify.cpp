@@ -22,11 +22,13 @@ struct Cert { L B=0, G=0; V holes; };
 L ceiling, extra, mode;
 V primes;
 vector<Z> top, bot;
+// Extra checks at 31. 1 and 4 handle the initial split, 2 and 3 start at support A.
+int part=0;
 L nodes, seeds, direct, closed, ranges, dropped, maxB;
 Z maxq=0;
 
 V divisors(const List &a, int omit=-1) {
-    // Called only for products <= 10^14.
+    // Called only for products <= 10^18.
     V v{1};
     for(int i=0;i<(int)a.size();i++) if(i!=omit) {
         const auto &b=a[i];
@@ -72,12 +74,12 @@ L interval(const V &v,Z &bits) {
     return B;
 }
 Cert certificate(const List &a,const Z &m,const Z &s) {
-    if(a.size()<3 || 2*s<=3*m || m>100000000000000L) return {};
+    if(a.size()<3 || 2*s<=3*m || m>1000000000000000000L) return {};
     L n=m.get_si();
     auto v=divisors(a);
     Z bits;
     L B=interval(v,bits), G=gap(v), T=s.get_si()-n-2*B+1;
-    if(B<1 || B>5000 || 2*T<n || T<ceiling*G) return {};
+    if(B<1 || B>5000 || 2*T<n || G>T/ceiling) return {};
     for(int i=0;i<(int)a.size();i++) if(a[i].open) {
         L p=a[i].p, z=a[i].z.get_si(), A=n/z;
         Z f=(p*a[i].z-1)/(p-1), R=s/f-A;
@@ -98,6 +100,7 @@ void represent(const List &a,const Z &m,const Z &e) {
         vector<Z> v{1};
         for(const auto &b:a) {
             size_t k=v.size();
+            assert(k<=300000);
             for(Z u=b.p;u<=b.z;u*=b.p)
                 for(size_t j=0;j<k;j++) v.push_back(v[j]*u);
         }
@@ -168,6 +171,15 @@ bool candidate(L q) {
 void visit(List &a,int i,const Z &m,const Z &s,const Z &h,const Z &g,
            const Z &F,const Cert* inherited,int left) {
     ++nodes;
+    if((part==1 || part==4) && a.size()==1 && (a[0].p==3)!=(part==1)) return;
+    if(part==4 && left==2 && a.size()==8 && a[0].p==5 && a[1].p==7 && a[2].p==11 &&
+       a[3].p==13 && a[4].p==17 && a[5].p==19 && a[6].p==29 && a[7].p==31 &&
+       !a[0].open && a[0].z==5 && !a[2].open && a[2].z==14641 &&
+       !a[4].open && a[4].z==289 && !a[7].open && a[7].z==31 &&
+       s<2*m && s>=100000*(2*m-s)) return;
+    if(part==1 && left==2 && a.size()==6 && a[0].p==3 && a[1].p==11 &&
+       a[2].p==13 && a[3].p==23 && a[4].p==29 && a[5].p==31) return;
+    if(part==3 && gcd(m,F)>1) return;
     Z d=2*m-s;
     if(d<=0) {
         if(!left && d<0 && (!inherited || (-d<inherited->B &&
@@ -183,7 +195,20 @@ void visit(List &a,int i,const Z &m,const Z &s,const Z &h,const Z &g,
     const Cert *c=inherited;
     if(!c) {
         local=certificate(a,m,s);
-        if(local.B) c=&local;
+        // Compress a deficient product to a divisor with all exponents open.
+        if(!local.B && a.size()>=4 && m>100000000L && 2*s>3*m && a.back().open && a.back().z==a.back().p && a.back().p<=ceiling){
+           List comp;
+           Z u=1,v=1;
+           for(const auto &b:a) {
+               L p=b.p;
+               Z z=(p==3 && b.z>=9)?9:p;
+               u*=z;v*=(p*z-1)/(p-1);
+               if(u>1000000000000000000L)break;
+               comp.push_back({p,z,true});
+               if(2*v>3*u && comp.size()==a.size()){local=certificate(comp,u,v);}
+           }
+       }
+       if(local.B) c=&local;
     }
     if(c && !possible(*c,m,F,h,g,i<end,left)) { ++closed; return; }
 
@@ -208,6 +233,11 @@ void visit(List &a,int i,const Z &m,const Z &s,const Z &h,const Z &g,
             Z lo=(s-c->B)/d+1;
             if(lo>lower) lower=lo;
         }
+        if(part==2 && left==2 && upper>100000) upper=100000;
+        if(part==3 && left==2) {
+            if(upper>803536)upper=803536;
+            if(lower<=100000)lower=100001;
+        }
         if(lower>upper) return;
     }
     // Every split is disjoint and exhaustive.
@@ -215,10 +245,16 @@ void visit(List &a,int i,const Z &m,const Z &s,const Z &h,const Z &g,
         (left==1 ? (upper-lower>(mode?6:3) && key<32*upper*upper) : key<4*upper)
         : i==end || key<(mode?5:3)*primes[i]))) {
         auto b=a[sel]; L p=b.p;
+        // If the first increment already realizes the target via the interval,
+        // every further multiple is excluded as well.
+        bool canGrow = true;
+        if(c && left==0 && s*(p-1)>=(d*p+c->B)*(key-1)) canGrow=false;
         Z t=(p*b.z-1)/(p-1);
         a[sel].open=false;
         visit(a,i,m,s,(h/p)*t,(g/(p-1))*b.z,F*t,c,left);
-        a[sel].open=true; a[sel].z*=p;
+        a[sel].open=true;
+        if(!canGrow) return;
+        a[sel].z*=p;
         Z news=s+(s/t)*a[sel].z;
         visit(a,i,m*p,news,h,g,F,c,left);
         a[sel]=b;
@@ -248,7 +284,7 @@ void visit(List &a,int i,const Z &m,const Z &s,const Z &h,const Z &g,
     }
 }
 int main(int argc,char **argv) {
-    assert(argc==4);
+    assert(argc==4 || argc==5);
     ceiling=atol(argv[1]); extra=atol(argv[2]); mode=atol(argv[3]);
     assert(ceiling>=3 && ceiling<=100 && extra>=0 && extra<=2 && (mode==0||mode==1));
     for(L p=3;p<=ceiling;p+=2) {
@@ -262,7 +298,32 @@ int main(int argc,char **argv) {
         top[i]=top[i+1]*primes[i]; bot[i]=bot[i+1]*(primes[i]-1);
     }
     List a;
-    visit(a,0,1,1,1,1,1,nullptr,extra);
+    if(argc==5) {
+        part=atoi(argv[4]);
+        assert(1<=part && part<=4 && ceiling==31 && extra==2);
+    }
+    if(part<2 || part==4) {
+        visit(a,0,1,1,1,1,1,nullptr,extra);
+    } else if(part==2) {
+        Z m=1,s=1,h=1,g=1;
+        for(L p:{3,11,13,23,29,31}) {
+            a.push_back({p,p,true});m*=p;s*=p+1;h*=p;g*=p-1;
+        }
+        visit(a,primes.size(),m,s,h,g,1,nullptr,2);
+    } else {
+        Z m=1,s=1,h=1,g=1;
+        for(auto b:List{{3,531441,true},{11,14641,false},{13,28561,true},
+                        {23,279841,true},{29,707281,true},{31,887503681,true}}) {
+            a.push_back(b); L p=b.p;
+            m*=b.z;s*=(b.z*p-1)/(p-1);
+            if(b.open){h*=p;g*=p-1;}else{h*=16105;g*=14641;}
+        }
+        List seed;for(auto b:a)seed.push_back({b.p,b.p,true});
+        auto c=certificate(seed,Z(8870433),Z(15482880));
+        assert(c.B==23 && c.G==7);
+        visit(a,primes.size(),m,s,h,g,16105,&c,2);
+    }
+    if(part) cout<<"part "<<part<<" ";
     cout<<"ceiling "<<ceiling<<" extra "<<extra<<" mode "<<mode
         <<" nodes "<<nodes<<" seeds "<<seeds<<" maxB "<<maxB
         <<" mask_stops "<<closed<<" direct "<<direct<<" ranges "<<ranges

@@ -1,0 +1,276 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Stabilization of weirdness along prime powers},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Stabilization of weirdness}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Stabilization of weirdness\\[3pt]along prime powers\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:40:52 UTC (09:40:52 PST)\par}
+\end{center}
+
+\begin{abstract}
+Fix a positive integer $c$ and a prime $q$ not dividing $c$.
+We prove that the weirdness of $cq^a$ is constant from
+$a=\lfloor(\sigma(c)-1)/(q-1)\rfloor$ onward.
+A finite graph records carries in sums of divisors. Its number of
+vertices bounds the first exponent admitting a representation.
+An independent bound on the first nondeficient exponent uses the
+same cutoff. For four small-excess patterns from the study of
+odd weird squares, we give tests at large primes involving at
+most three target sums, independent of the number of prime factors.
+We verify the results in Lean. No odd weird number is exhibited.
+\end{abstract}
+
+\section{A bound on the exponent}
+
+Write $\sigma(n)$ for the sum of all positive divisors of $n$,
+$\mathcal P(n)$ for subset sums of distinct proper positive divisors
+and $\mathcal A(n)$ for subset sums allowing $n$ itself.
+Include the empty sum. Call $n$ \emph{weird} when
+$\sigma(n)>2n$ and $n\notin\mathcal P(n)$.
+Erd\H{o}s Problem~470(i) asks whether such an $n$ can be odd
+\cite{ep}. We study the effect of adjoining a power of one new
+prime, permitting any positive starting integer.
+
+\begin{theorem}\label{main}
+Let $c\ge1$, let $q$ be prime with $q\nmid c$, and set
+\[
+ S=\sigma(c),\qquad B=\left\lfloor\frac{S-1}{q-1}\right\rfloor,
+ \qquad N_a=cq^a\quad(a=0,1,\ldots).
+\]
+For every $a\ge B$, $N_a$ is weird if and only if $N_B$ is weird.
+In fact, a representation $N_a\in\mathcal P(N_a)$ at any exponent
+implies $N_B\in\mathcal P(N_B)$. Abundance at any exponent
+implies $\sigma(N_B)\ge2N_B$.
+\end{theorem}
+
+These two bounds permit the same finite stopping rule for both
+questions. A representation persists by scaling, and abundance
+persists because $\sigma(n)/n=\sum_{d\mid n}1/d$ increases
+on proper multiples. Thus the set of weird exponents is an interval,
+possibly empty or infinite. Even if the base is deficient, stopping
+at $B$ detects whether the interval has begun and whether it has ended.
+
+For context, Amato, Hasler, Melfi and Parton \cite{amato} consider
+extensions of deficient bases using distinct primes.
+Fang \cite{fang} develops a search near the boundary of abundance.
+Yu \cite{yu} tests prime-power blocks in an argument about odd weird
+multiples of $1155$. Our starting point is the use of divisor sums
+as digits in the deficiency-one case of \cite[Proposition~3]{squares},
+following the linear criterion of Regnier \cite{reg}. Here the
+digits may generate arbitrary carries.
+
+\section{The graph of carries}
+
+For integers $a,j\ge0$ let $R_a(j)$ mean that some
+$t\in\mathcal P(N_a)$ satisfies $t+j=N_a$. In particular,
+$R_0(j)$ holds exactly when $j\le c$ and $c-j\in\mathcal P(c)$.
+Call such a $j$ accepting. Draw an arrow $j\to k$ when
+\[
+                  y+j=qk\quad\text{for some }y\in\mathcal A(c).
+\]
+
+\begin{lemma}\label{rec}
+$R_{a+1}(j)$ holds if and only if some arrow $j\to k$
+satisfies $R_a(k)$. Every arrow from $[0,B]$ ends in $[0,B]$.
+\end{lemma}
+\begin{proof}
+The proper divisors of $N_{a+1}$ split into the divisors of $c$
+and $q$ times the proper divisors of $N_a$. The former are precisely
+the divisors not divisible by $q$, since $q$ is prime and $q\nmid c$.
+The two groups are disjoint. A representation with incoming
+carry $j$ therefore satisfies
+\[
+ y+qt+j=qN_a,\qquad y\in\mathcal A(c),\quad t\in\mathcal P(N_a).
+\]
+Putting $k=N_a-t$ proves the equivalence in both directions.
+For $0\le j\le B$, we have $y+j\le S+B$ and
+$S\le(B+1)(q-1)$. Thus $qk\le q(B+1)-1$, proving the bound.
+\end{proof}
+
+Suppose $N_a\in\mathcal P(N_a)$. This gives a walk of length $a$
+from $0$ to an accepting carry by Lemma~\ref{rec}. A shortest such
+walk visits each vertex at most once. Indeed, any repeated vertex
+would allow the intervening part to be deleted. A shortest walk
+therefore has length at most $B$. Scaling a representation at its
+terminal exponent by the remaining power of $q$ gives one at $B$.
+This also describes a finite test using only the divisor sums of
+$c$, without forming the divisors of $N_B$.
+
+\subsection*{Controlling the deficiency}
+
+Write $D_a=2N_a-\sigma(N_a)$ and $D=\max(0,D_0)$. Separating all
+divisors according to divisibility by $q$ gives
+\[
+       \sigma(N_{a+1})=S+q\sigma(N_a),\qquad D_{a+1}=qD_a-S .
+\]
+If $(q-1)D\ge S$, then $D=D_0>0$ and $D_a\ge D$ for all $a$
+by induction. Otherwise $D\le B$. In this case, whenever
+$D_a\le D$, we have $D_{a+1}-D_a\le(q-1)D-S\le-1$.
+Hence $D_B\le D-B\le0$.
+
+This proves the nondeficiency claim of Theorem~\ref{main}.
+If $a\ge B$ and $N_a$ is weird, $N_B$ cannot have a representation.
+It is nondeficient and cannot be perfect, as then all proper divisors
+together would give a representation. Hence it is weird.
+Conversely, if $N_B$ is weird, abundance persists and the graph
+argument rules out a representation at $a$.
+\hfill$\square$
+
+\paragraph{An example at the cutoff.}
+For $c=10$ and $q=7$ we have $S=18$ and $B=2$.
+The number $70$ is weird, since its excess is $4$ and the only
+divisors at most $4$ are $1$ and $2$. The walk $0\to1\to2$
+uses the digits $7=2+5$ and $13=1+2+10$. The final proper sum
+is $8=1+2+5$. This gives
+\[
+ 490=(2+5)+7(1+2+10)+7^2(1+2+5).
+\]
+Thus stabilization cannot in general start at $B-1$.
+
+\newpage
+\section{Small excess and a large new prime}
+
+Write $E=\sigma(c)-2c$. If $c$ is weird then $0$ is not accepting.
+For $0\le j\le c$, complementation among the proper divisors
+gives
+\[
+              R_0(j)\quad\Longleftrightarrow\quad
+              E+j\in\mathcal P(c).
+\]
+The following tests specialize the carry argument to the patterns
+of \cite{squares}. Their validity is independent of that paper's
+classification and finite searches.
+
+\begin{theorem}\label{short}
+Suppose $c$ is odd and weird, $q$ is prime, $q\nmid c$,
+$3q>\sigma(c)$ and $a\ge1$. Put $A=\mathcal A(c)$.
+\begin{enumerate}
+\item If $15\mid c$ and $E\in\{7,11\}$, or $21\mid c$ and $E=15$, then
+\[
+       N_a\text{ is weird}\quad\Longleftrightarrow\quad
+                q\notin A\ \text{ and }\ 2q\notin A .
+\]
+\item If $7\mid c$ and $E=5$, then
+\[
+\begin{aligned}
+       N_1\text{ is weird}
+       &\quad\Longleftrightarrow\quad 2q\notin A,\\
+       N_a\text{ is weird}\quad (a\ge2)
+       &\quad\Longleftrightarrow\quad 2q\notin A
+          \ \text{ and }\ (q\notin A\ \text{or}\ 2q-1\notin A).
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+All $N_a$ are abundant. The first nonzero carry out of $0$ is
+either $1$ or $2$, because every digit is at most $S<3q$.
+In the first case of the theorem both carries are accepting.
+Indeed $S$ is odd and every divisor of $c$ is odd, so pairing
+divisors forces $c$ to be a square. In particular $9\mid c$.
+In order of excesses $7,11,15$, a proper sum $E+1$ is given by
+\[
+                  3+5,\qquad 3+9,\qquad 7+9.
+\]
+Appending $1$ gives $E+2$. Thus any nonzero first step yields a
+representation already at exponent one. Such a step exists
+exactly when $q$ or $2q$ is in $A$.
+
+Now suppose $7\mid c$ and $E=5$. Necessarily $c>7$ and
+$5\nmid c$, since the divisor $5$ would represent the excess.
+The only divisors of $c$ at most six are drawn from $\{1,3\}$.
+Thus $6$ is missing whereas $7$ is present. Carry $1$ is not
+accepting and carry $2$ is accepting. Moreover $q>2$, and both
+$S$ and $3q$ are odd, giving $S+1<3q$. From carry $1$ the
+only possibilities are $1$ and $2$. A first arrival at $2$ can
+therefore be achieved either directly using $2q$, or through
+$0\to1\to2$ using $q$ and $2q-1$. Loops at $0$ and $1$ can
+only delay arrival. This proves both statements.
+\end{proof}
+
+\newpage
+\section*{Scope and prior work}
+Searching GitHub, arXiv and other public problem discussions on
+17 December 2026 located the related results cited here. We have
+not identified the same stabilization bound or the small-excess
+tests in those sources. Priority remains uncertain.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human
+author. OpenAI Codex assisted with derivations, the Lean formalization,
+literature searches, verification and preparation of this manuscript.
+The two theorems, the carry recurrence and the example have been
+checked in Lean 4.33.1 with Mathlib. The formal proof bounds a
+shortest walk by assigning distinct carries to its distinct remaining
+lengths. Axiom reports list only propositional extensionality,
+classical choice and quotient soundness. Source and reproduction
+instructions are included. Independent peer review remains outstanding.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:40:52 UTC (09:40:52 PST).\\
+Original manuscript completed 17 December 2026, 17:09:22 UTC (09:09:22 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/carries}{\texttt{problems/erdos470-i/carries}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T. F. Bloom,
+\href{https://www.erdosproblems.com/470}{Erd\H{o}s Problem 470}, part (i).
+
+\bibitem{amato} G. Amato, M. F. Hasler, G. Melfi and M. Parton,
+\href{https://arxiv.org/abs/1803.00324}{Primitive weird numbers having
+more than three distinct prime factors}, arXiv:1803.00324 (2018).
+
+\bibitem{fang} W. Fang, \href{https://arxiv.org/abs/2207.12906}
+{Searching on the boundary of abundance for odd weird numbers},
+arXiv:2207.12906 (2022).
+
+\bibitem{yu} Y. Yu,
+\href{https://doi.org/10.5281/zenodo.24701743}{Odd weird numbers
+(Erd\H{o}s Problem \#470): A prime-power block criterion and
+prescribed multiplicities}, preprint (2026).
+
+\bibitem{squares} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/squares}
+{Odd weird squares with eight distinct prime factors},
+preprint, December 2026.
+
+\bibitem{reg} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/run216.md}
+{Run 216, three residual cases for odd weird numbers},
+GitHub research note, Section 1, accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

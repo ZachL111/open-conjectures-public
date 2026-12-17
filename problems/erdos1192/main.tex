@@ -1,0 +1,589 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Thin additive bases with two representation bounds},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Thin additive bases}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Thin additive bases with\\[3pt]two representation bounds\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:40:52 UTC (09:40:52 PST)\par}
+\end{center}
+
+\begin{abstract}
+For every fixed order $r\ge3$ we construct a thin asymptotic basis
+whose ordered representation function has second moment
+$O_r(x\log\log x)$ through $x$ and maximum through $x$ at most
+$\exp(O_r(\log x/\log\log x))$. A second choice gives a
+polylogarithmic maximum and second moment $O_r(x\log x/\log\log x)$.
+The first second-moment estimate is known. We retain it while
+removing polynomial peaks in the number of representations.
+The proof uses random affine lines in a sequence of finite groups.
+A moment estimate for arbitrary test sets controls sums involving
+different integer scales. The linear moment bound in Erd\H{o}s
+Problem~1192 remains open here.
+\end{abstract}
+
+\section{Mean square and maximum}
+
+For $A$ a set of positive integers write
+\[
+ f(n)=\#\{(a_1,\ldots,a_r)\in A^r:a_1+\cdots+a_r=n\},\qquad
+ E(x)=\sum_{n\le x} f(n)^2,\qquad M(x)=\max_{n\le x} f(n).
+\]
+Tuples are ordered and may contain repetitions. A basis here
+represents all sufficiently large integers. It is thin if
+$|A\cap[1,x]|\ll x^{1/r}$. Constants below may depend on $r$.
+
+\begin{theorem}\label{main}
+For each integer $r\ge3$ there is a thin basis of order $r$
+satisfying both
+\[
+ E(x)\ll x\log\log x,\qquad
+ M(x)\le \exp\big(O(\log x/\log\log x)\big).
+\]
+The same basis satisfies, uniformly for $1\le q<2$,
+\[
+ \sum_{n\le x}f(n)^q\ll x\big(1+\log(1/(2-q))\big).
+\]
+There is also a thin basis of order $r$ satisfying both
+\[
+ E(x)\ll x\frac{\log x}{\log\log x},\qquad
+ M(x)\ll(\log x)^{4r}.
+\]
+In either case every sufficiently large integer has a
+representation by $r$ distinct elements.
+\end{theorem}
+
+Erd\H{o}s \cite{erdos,bloom} asks for $E(x)=O(x)$.
+Ruzsa \cite{ruzsa} achieved this at order two.
+For higher orders the logarithmic loss in \cite{mack,hen}
+was reduced to a double logarithm in \cite{cardi,weak}.
+This prior work also controls the tails of $f$ and its moments
+of order strictly less than two. We retain the stated
+subquadratic moment estimate for the first basis. We do not
+claim a uniform weak quadratic tail.
+
+The lines in \cite{weak} have distinct directions at every lift.
+An individual line in the last lift gives at least $p^{r-1}$
+representations at a group element, where $p$ is comparable to
+the square root of the final modulus per coordinate. These
+representations split among boundedly many integer totals in
+the digit encoding. Thus even the individual finite blocks of
+that construction can have polynomial peaks. We permit repeated
+directions, keep a separate set of directions for each color,
+and translate each line independently. This lets the last prime
+be much smaller without losing coverage or spending more than
+a constant in normalized energy per lift. To control peaks in
+a union of blocks we need information on test sets larger than
+a singleton.
+
+\section{A lift with affine lines}
+
+Write $G_n=(\mathbb Z/n\mathbb Z)^r$.
+We use lists of points, counting indices, so coincident points
+are allowed. At every stage $B$ has $n$ indices of each of $r$
+colors in $G_n$. Every group element is a sum using one index
+of each color. Start at $n=1$ with one zero of each color.
+
+Let $p>2r$ be prime with $p\le 8rn$. For the $rn$ indices $b$
+choose labels $a_b\in\mathbb F_p$ in disjoint sets for different
+colors. Partition the field into $r$ parts differing in size by
+at most one, and use each part as evenly as possible within its
+color. In particular each label occurs $O_r(n/p)$ times,
+using the upper bound on $p$. Put
+\[
+ w_b=(1,a_b,\ldots,a_b^{r-1}).
+\]
+Independently for each index draw $z_b$ uniformly from $\mathbb F_p^r$.
+Replace the index at $b$ by the $p$ indices of the same color at
+\begin{equation}\label{lift}
+ \widetilde b+n(z_b+v w_b)\quad\text{in }G_{np},\qquad
+ v\in\mathbb F_p ,
+\end{equation}
+where $\widetilde b$ uses the standard representatives in $[0,n)$.
+Labels may be fixed in advance on the tree of indices.
+
+The kernel of reduction to $G_n$ is identified with $\mathbb F_p^r$
+by multiplication by $n$, even when $p\mid n$.
+Each representation using every color lifts to exactly one
+such representation of each target above its sum.
+Indeed its $r$ columns form an invertible Vandermonde matrix.
+The new right-hand side incorporates the affine translations
+and any carries.
+
+For a list $B$ let $\mathcal E(B)$ count ordered pairs of
+$r$-tuples of indices with equal sum. In the following
+expectations we condition on the old list.
+
+\begin{lemma}\label{energy}
+For the new list $B'$,
+\[
+ \mathbb E\,\frac{\mathcal E(B')}{(np)^r}
+ \le \frac{\mathcal E(B)}{n^r}+O_r(1).
+\]
+\end{lemma}
+\begin{proof}
+Consider two old tuples of equal sum.
+If their multisets of indices differ, some $z_b$ has a nonzero
+coefficient of magnitude at most $r$. For each choice of
+the $2r$ scalar parameters, the lifted sums agree with probability
+$p^{-r}$. Thus these pairs give exactly $p^r$ lifts each in expectation.
+
+If the multisets agree, all translations cancel.
+Let $d$ count distinct labels among the $r$ positions.
+The matrix for equality has rank $d$, so the number of lifts
+is $p^{2r-d}$. There are at most
+$O_r(p^d(n/p)^r)$ such pairs. Choose the labels, assign them to
+the first tuple, choose indices for its positions, and permute
+them to get the second tuple. Multiplication and summation over
+$d$ give $O_r(n^rp^r)$, as required.
+\end{proof}
+
+\section{Choosing the primes}
+
+Let $T$ be large, and choose a cap $P$ with
+$\log T\le P\le T$. Starting at $n=1$, while $T/n>8r$
+choose a prime $p$ with
+\[
+ U/2<p\le U,\qquad U=\min(P,8rn,T/n),
+\]
+and replace $n$ by $np$. Bertrand's postulate gives this choice
+for real $U$ by applying it above $\lfloor U/2\rfloor$.
+Fix the choices independently of all random variables.
+The final modulus $N$ and the number $J$ of lifts satisfy
+\begin{equation}\label{schedule}
+ \frac{T}{8r}\le N\le T,\qquad
+ J\ll_r \log\log T+\frac{\log T}{\log P}.
+\end{equation}
+When $8rn$ controls the minimum, $n$ more than squares
+after the first step. Whenever $P$ controls it, $\log n$
+increases by at least $\log(P/2)$. A step controlled by $T/n$
+is the last one.
+
+\section{Control at every stage}
+
+Let $R$ be the count of $r$-term representations just before
+a lift, with $R'$ its successor. For this section norms and
+averages of counts are taken on the group with uniform measure.
+Regard $R$ also as a function on the new group by reduction.
+Put $\Delta=R'-R$. The average of $\Delta$ on each fiber is zero
+for every realization, since each parent tuple gives $p^r$
+children across the $p^r$ targets. Consequently
+\[
+ \|\Delta\|_2^2=\|R'\|_2^2-\|R\|_2^2 .
+\]
+The conditional expectation of this quantity is bounded
+by Lemma~\ref{energy}. Also $\|\Delta\|_1\ll 1/p$ deterministically.
+Indeed a tuple with distinct labels contributes one child at
+each target in the fiber. The number of other parent tuples is
+$O_r(n^r/p)$, and each contributes at most $2/n^r$ to this norm.
+
+For $1\le s<r$ write $e_s(B)$ for the number of equal-sum
+pairs of $s$-tuples divided by $n^s$. The calculation of
+Lemma~\ref{energy} now gives
+\[
+ \mathbb E\, e_s(B')\le p^{s-r}e_s(B)+O_r(1).
+\]
+Unequal multisets contribute $p^{2s-r}$ in expectation per
+old collision. For equal multisets and $d$ labels use
+$O_r(p^d(n/p)^s)$ pairs with $p^{2s-d}$ lifts each.
+
+Call a block good when every lift satisfies
+\begin{equation}\label{good}
+ \|\Delta\|_2^2\le C_r,\qquad e_s(B')\le C_r
+                 \quad(1\le s<r).
+\end{equation}
+This has probability at least $2^{-J}$ for sufficiently large
+fixed $C_r$. Indeed, conditional on earlier success, Markov's
+inequality and the union bound give failure probability at most
+$(r-1)/p+O_r(1/C_r)\le 1/2$, since $p>2r$. Enlarge $C_r$ to
+include the initial list. Thus on good blocks
+$\mathcal E(B_{\rm final})\ll_r N^r(1+J)$.
+
+We use the two choices
+\[
+ P=\exp(\log T/\log\log T)\qquad\text{or}\qquad P=\log T .
+\]
+For the first, put $\epsilon=2-q$ with $1\le q<2$.
+For $a,b\ge0$ the inequality
+$b^q-a^q-qa^{q-1}(b-a)\le 2|b-a|^q$ follows from
+the H\"older continuity of the derivative for $q>1$, with
+the linear case immediate. Apply this to $R,R'$ and average.
+The linear term cancels. By interpolation,
+\[
+ \|R'\|_q^q-\|R\|_q^q
+ \le 2\|\Delta\|_1^{2-q}\|\Delta\|_2^{2q-2}
+ \ll_r p^{-\epsilon}.
+\]
+The sum of $p^{-\epsilon}$ over the lifts is
+$O_r(1+\log(1/\epsilon))$. When $8rn$ controls the prime,
+its logarithm grows at least geometrically along these steps,
+so after $O_r(1+\log(1/\epsilon))$ terms the tail is bounded
+by a doubly exponential series. Steps controlled by the cap
+contribute $O_r((\log\log T)P^{-\epsilon})$, which is bounded
+if $\epsilon>(\log T)^{-1/2}$ and is
+$O_r(\log(1/\epsilon))$ otherwise. The last step costs at most one.
+Thus every good block at the first cap satisfies
+\begin{equation}\label{sub}
+ \|R_{\rm final}\|_q^q\ll_r 1+\log(1/(2-q)).
+\end{equation}
+
+\section{A bound for arbitrary nonnegative tests}
+
+At level $j$, $0\le j\le J$, let $n_j$ be the modulus,
+$B_j$ the list and $L_j=N/n_j$. Given $h:G_N\to[0,\infty)$ write
+\[
+ H_j(g)=\sum_{v\in G_N:\ v\bmod n_j=g} h(v).
+\]
+For $1\le t\le r$ set
+\[
+ Z_j=L_j^{t-r}
+ \sum_{(b_1,\ldots,b_t)\in B_j^t} H_j(b_1+\cdots+b_t).
+\]
+The norm $\|\cdot\|_k$ is over the random choices, and
+$\max H_j$ denotes a spatial maximum.
+
+\begin{lemma}\label{test}
+For a deterministic $h$ and an integer $k\ge1$,
+\[
+ \|Z_J\|_k
+ \le r^t N^{t-r}H_0(0)+
+ (kt)^t\sum_{j=1}^J p_j^t L_j^{t-r}\max H_j,
+\]
+where $p_j=n_j/n_{j-1}$.
+\end{lemma}
+\begin{proof}
+Fix the list at level $j-1$. Write $Z_j=\sum_\tau Y_\tau$
+by grouping the descendants of each ordered parent tuple $\tau$.
+Each contribution satisfies
+\[
+ 0\le Y_\tau\le p_j^t L_j^{t-r}\max H_j=:D_j.
+\]
+As long as at least one index in $\tau$ has an unexposed translation,
+its conditional mean, after exposing any other indices,
+is
+\[
+ L_j^{t-r}p_j^{t-r} H_{j-1}(\textstyle\sum\tau).
+\]
+Indeed the fresh translation enters with multiplicity between
+$1$ and $t<p_j$ and so makes each lifted sum uniform in the fiber.
+These parent means sum to $Z_{j-1}$.
+
+For a product of $a-1$ contributions, $1\le a\le k$, expose the
+translations of every index it uses. At most $(kt)^t$ parent
+tuples use only these indices. Bound their contributions by $D_j$
+and use the conditional mean for every other tuple.
+Multiplying by the exposed product, averaging, and summing
+over the first $a-1$ tuples gives
+\[
+ \mathbb E[Z_j^a\mid B_{j-1}]
+ \le (Z_{j-1}+(kt)^tD_j)
+       \mathbb E[Z_j^{a-1}\mid B_{j-1}].
+\]
+Iterate in $a$, take the $k$-th root after averaging in
+$B_{j-1}$, and apply the triangle inequality.
+Summing the resulting inequalities over $j$ proves the lemma.
+\end{proof}
+
+\section{Sums from independent integer blocks}
+
+Encode $g\in G_N$ by
+$\phi_N(g)=\sum_{i=0}^{r-1}g_i N^i$ with standard representatives.
+This bijects $G_N$ with $[0,N^r)\cap\mathbb Z$.
+A sum of $t\le r$ encoded entries has the form
+\[
+ \phi_N(\textstyle\sum b_i)+c,\quad
+ c\in\mathcal C_N=\left\{\sum_{i=0}^{r-1}u_iN^{i+1}:0\le u_i<r,\ u_i\in\mathbb Z\right\}.
+\]
+This follows by reducing each raw column total modulo $N$
+before passing to integer notation.
+
+\begin{proposition}\label{mix}
+Use independent encoded blocks with moduli $N_i\le X$, caps
+$P_i\le P_*$ and depths $J_i\le J_*$. For each block $i$
+prescribe $t_i\ge1$ positions, where $u=\sum_i t_i\le r$.
+For a finite set $D\subset\mathbb Z$ let $R(D)$ count tuples of
+the indicated indices whose integer sum lies in $D$.
+For an integer $k\ge\log(2X)$ and $X\ge2$,
+\[
+ \|R(D)\|_k\ll_r
+ \big(k P_*(1+J_*)\big)^u |D|^{u/r}.
+\]
+The same estimate holds when each block is conditioned on
+\eqref{good}.
+\end{proposition}
+\begin{proof}
+We may suppose $D$ nonempty. Induct on the number of blocks,
+starting with a single empty tuple before any blocks are used.
+Write $t$ for the number of positions from the last block,
+$s=u-t$, and $A=(kP_*(1+J_*))^s$.
+Use $N$ for the last modulus. Fix one possible carry $c$
+of that block. Conditional on the earlier blocks, take
+\[
+ h(v)=R_{\rm earlier}(D-c-\phi_N(v)).
+\]
+Summing the terminal tests of Lemma~\ref{test} over all
+$c\in\mathcal C_N$ gives an upper bound for $R(D)$.
+
+For each $g$ at level $j$, let $b=|D|$, $L=L_j$.
+Summing first over the $L^r$ lifts of $g$ and applying induction
+to each gives $\|H_j(g)\|_k\ll_r A L^r b^{s/r}$.
+Alternatively, for each $d\in D$ apply induction to the set
+of all $d-c-\phi_N(v)$ with $v$ a lift of $g$.
+It has size $L^r$ by injectivity. This gives
+$\|H_j(g)\|_k\ll_r A b L^s$. Together,
+\[
+ L^{t-r}\|H_j(g)\|_k\ll_r
+ A\min(L^t b^{s/r},bL^{s+t-r})
+ \le A b^{(s+t)/r}.
+\]
+Use the first term if $L^r\le b$ and the second otherwise.
+Taking the spatial maximum costs at most $(N^r)^{1/k}\le e^r$
+in this norm. Apply Lemma~\ref{test} conditionally, take
+the outer $k$-norm, and sum the bounded number of carries.
+The factor for this block is $O_r((kP_*)^t(1+J_*))$,
+which proves the induction.
+Conditioning on \eqref{good} in all the participating blocks
+costs at most $2^{rJ_*/k}$. Taking $J_*$ to be the largest
+actual depth, we have $J_*\le\log_2 X$, since the modulus at
+least doubles at each step. This proves the same bound after
+conditioning.
+\end{proof}
+
+\section{Integer coverage and mixed sums}
+
+Let $X$ run over sufficiently large powers of two. Set
+$B=2r(r+1)$ and $T=(X/B)^{1/r}$. For each $X$ independently
+draw a block with the specified cap, conditioned on \eqref{good}.
+To use the mixed-sum averaging argument of \cite[Part II]{weak},
+choose a prime $m$ between $N^r/4$ and $N^r/2$, so $m\asymp_r X$.
+Reduce the encoded lists modulo $m$, keeping colors.
+For the first color include all shifts $-c$ with
+$c\in\mathcal C_N$. Call the resulting list $S$.
+Every residue modulo $m$ is represented using one of each color.
+Indeed first represent its standard integer representative as
+a group target under the inverse encoding. Subtract the actual
+carry of the resulting tuple.
+
+For a nonzero $a\bmod m$, take the representatives in $[0,m)$
+of $aS$. Translate color $i$ by $4im$, $1\le i\le r$.
+In the last color also include all further translates by
+$j m$ for integers $0\le j\le\lceil2X/m\rceil$.
+Write $U_a$ for this integer block. The colors occupy disjoint
+intervals. For $n\in[X,2X)$ choose a representation of its residue
+using all colors. Before the final optional translate the sum
+lies in $[Bm,(B+r)m)$, with $(B+r)m\le X$ by the choice of $T$.
+The remaining nonnegative multiple of $m$ is available.
+Each block therefore covers its interval with distinct integers.
+It is supported in $[c_r X,C'_r X]$ for positive constants
+and has $O_r(X^{1/r})$ entries.
+
+For $s\le r$, let $R_{s,S}$ denote the $s$-tuple counts on
+$\mathbb Z/m\mathbb Z$. We have
+\begin{equation}\label{cyc}
+ \sum R_{s,S}^2\ll_r
+ \begin{cases}
+ X^{s/r} & s<r,\\
+ X(1+J) & s=r .
+ \end{cases}
+\end{equation}
+For the first cap, $\sum R_{r,S}^q\ll_r X(1+\log(1/(2-q)))$.
+Indeed, fix the shifts in the tuple and its carry.
+Then a target residue admits at most $1+N^r/m$ possible
+group sums under the encoding, and each group sum leads to
+one residue for these choices. The bounded number of choices
+and the power-mean inequality transfer the bounds of Section~4.
+A nonzero multiplier permutes the targets. Reducing integer sums
+of $U_a$ modulo $m$ only combines counts, and the extra
+translates have bounded multiplicity. Thus all these estimates
+hold also for the integer counts of $U_a$, uniformly in $a$.
+
+To bound the maximum, Proposition~\ref{mix} still holds up to a
+constant for sums of prescribed positions from a bounded number of
+such blocks with fixed multipliers. Here are the details of the
+change to its proof. For the $t$ positions in the last block,
+fix their shifts, their combined digit carry, and their integer
+translation multiples. Temporarily ignore the color restrictions,
+an upper bound. Before adding the integer translations, their
+sum has the form
+\[
+ [a(\phi_N(v)+b_0)]_m+j m,\qquad 0\le j<t ,
+\]
+where $[\,\cdot\,]_m$ denotes the standard residue, $v$ is the
+group sum, and $b_0$ incorporates the shifts and carry.
+Fix $j$ too. The resulting map of $v$ to the integer contribution
+has bounded multiplicity since $N^r/m\le4$. Thus the second
+estimate for $H_j(g)$ in Proposition~\ref{mix} costs only
+a bounded additional factor, by partitioning the lifts into at
+most five sets of injectivity. The first estimate is unchanged.
+Induction gives the assertion.
+
+For a large target $n$ only $O_r(\log n)$ blocks with $X\ll_r n$
+can contribute. Use $k=\lceil\log(C n)\rceil$ for a sufficiently
+large constant $C$, and take $D=\{n\}$. For each assignment
+of blocks to the $r$ positions and multipliers to the participating
+blocks, the norm bound is
+\[
+ O_r\big((\log n)^{2r}P_*^r\big)
+\]
+since $J_*\ll_r\log n$.
+There are $O_r((n\log n)^r)$ choices. By Markov's inequality,
+multiplying the norm bound by $e^{2r+4}$ makes the union of
+the exceptional probabilities summable in $n$.
+Hence almost surely all large $n$ satisfy all these bounds
+simultaneously. Fix such a sequence of blocks. Summing over the
+assignments of blocks to positions shows that \emph{any} subsequent
+selection of one multiplier per block gives
+\[
+ f(n)\ll_r (\log n)^{3r}P_*^r.
+\]
+Here $P_*\le\exp(O_r(\log n/\log\log n))$ for the first cap and
+$P_*\ll_r\log n$ for the second. This proves both asserted
+maximum bounds.
+
+\section{Selecting the multipliers}
+
+Construct the union in order of increasing scale.
+Let $W$ be the union of earlier integer blocks and write
+$R_{s,W}$ for its integer tuple counts.
+For $1\le s<r$ we have $\sum R_{s,W}^2\ll_r X^{s/r}$
+for any previous choices. Indeed the $2s$-th root of this
+energy is the $L^{2s}$ norm on the circle of the exponential sum
+with frequencies in $W$, by orthogonality. Disjointify the union,
+apply the triangle inequality and use \eqref{cyc} for each block.
+Removing points cannot increase energy, and the resulting series
+of $O_r(Y^{1/(2r)})$ over earlier scales $Y$ is geometric.
+Also $|W|\ll_r X^{1/r}$.
+
+For $1\le t<r$, set $s=r-t$ and average over $a\ne0\bmod m$.
+The sum of squared mixed counts satisfies
+\[
+ \mathbb E_a\sum_n
+  (R_{t,U_a}*R_{s,W})(n)^2
+ \ll_r \left(\sum R_{t,S}^2\right)\left(\sum R_{s,W}^2\right)
+       +\frac{|S|^{2t}|W|^{2s}}{m-1}\ll_r X.
+\]
+For two new tuples with unequal residue sums before multiplication,
+equality of the mixed totals determines at most one multiplier
+after the old tuples are specified. For equal residue sums
+the old totals differ by a multiple of $m$ of magnitude $O_r(X)$.
+There are boundedly many such differences, each costing at most
+$\sum R_{s,W}^2$ by Cauchy--Schwarz. The bounded number of
+integer translates only changes the constant.
+Choose one multiplier making the sum of these $r-1$ energies
+$O_r(X)$. This uses precisely the averaging principle in
+\cite[Part II]{weak}.
+
+The newly introduced representations are dominated by the pure
+block counts and the mixed counts with their binomial factors.
+The mixed counts are integers, so their $q$-th powers for
+$1\le q\le2$ are at most their squares.
+Apply the triangle inequality for the $\ell^q$ norms of these
+increments through all scales $X\ll_r x$. The sum of $X^{1/q}$
+is $O_r(x^{1/q})$ uniformly. For $q=2$ pull out the maximum
+of $(1+J)^{1/2}$ and use \eqref{schedule}.
+For $1\le q<2$ at the first cap apply \eqref{sub}.
+This proves all moment bounds. Thinness follows by summing
+the block sizes in the same way. This proves Theorem~\ref{main}.
+
+\section*{Scope and verification}
+
+The argument uses the Vandermonde covering idea, digit method
+and mixed-term averaging in \cite{cardi,weak}. Its additional ingredients
+are affine shifts, a cap on the lifting primes and a moment
+estimate for arbitrary finite test sets. It does not remove
+the double logarithm from the first bound.
+Searches of GitHub, arXiv, the Erd\H{o}s problem resources and
+public preprints on 17 December 2026 did not locate these
+simultaneous estimates. We used \cite{review} for context on
+the Henriksson preprint. Priority remains uncertain.
+
+\section*{AI assistance and publication record}
+
+This is an unrefereed preprint with no independent human review.
+Zachary J. Lewis is the sole human author. OpenAI Codex assisted
+with developing the proof, prior-work searches, finite checks
+and manuscript preparation. The accompanying program checks
+small examples of affine lifting, the energy formula and the
+integer transfer. The asymptotic proof is written mathematics
+and has not been formalized.
+
+\noindent Published 17 December 2026, 17:40:52 UTC (09:40:52 PST).\\
+Original manuscript completed 17 December 2026, 17:15:24 UTC (09:15:24 PST).\\
+Source and checks are in
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos1192}
+{the repository directory for Problem~1192}.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf#page=11}
+{A survey of problems in combinatorial number theory},
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115,
+p.~99, (10).
+
+\bibitem{bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/1192}{Erd\H{o}s Problem~1192}.
+
+\bibitem{ruzsa} I.~Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis},
+\emph{Monatsh. Math.} \textbf{109} (1990), 145--151.
+
+\bibitem{mack} A. MacKenzie,
+\href{https://github.com/xyzzyy/erdos-1192}{Additive bases
+of order $r$ whose representation function has second moment
+$O(x\log x)$}, preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.24896112}{10.5281/zenodo.24896112}.
+
+\bibitem{hen} Henriksson, preprint on digit constructions,
+8 December 2026, \href{https://doi.org/10.5281/zenodo.24988780}
+{10.5281/zenodo.24988780}, as recorded in \cite{review}.
+
+\bibitem{cardi} J.~Cardi,
+\href{https://github.com/devvv1337/mathematical-results/blob/main/erdos-1192/thin-bases/proof.pdf}
+{Thin additive bases and the distribution of representation counts},
+preprint, 12 December 2026.
+
+\bibitem{weak} Conjectures.io contributor,
+\href{https://github.com/conjectures-io/conjectures-contribution/blob/5776e5243a4805741ecf07cd24d1a9d158c3aa6d/contributions/erdos-1192/da0f753c24cd3050928a0f61f595be5afc0a841ddcdcc5b2c66a3f57c95da24e/sources.md}
+{Weak quadratic tails for thin additive bases of every order},
+contribution \texttt{da0f753c24cd}, 14 December 2026,
+Parts I--III and appendix.
+
+\bibitem{review} C. Davis and OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/review/}
+{Problem 1192, scope and author checks}, 11 December 2026.
+\end{thebibliography}
+\end{document}

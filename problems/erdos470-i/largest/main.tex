@@ -39,16 +39,18 @@
 {\small Independent researcher\quad
   \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
 \vspace{.35em}
-{\small Published 17 December 2026, 16:13:10 UTC (08:13:10 PST)\par}
+{\small Version 2 published 17 December 2026, 17:40:52 UTC (09:40:52 PST)\par}
 \end{center}
 
 \begin{abstract}
 We give a computer-assisted exclusion for odd weird numbers
 with all but zero, one or two prime divisors below a fixed threshold.
 If $P_1>P_2>P_3$ are the three largest distinct prime factors,
-the bounds are $P_1\ge 89$, $P_2\ge 61$ and $P_3\ge 31$.
-The latter two bounds allow arbitrarily large prime factors
-above the threshold. All three allow arbitrary prime exponents.
+the bounds are $P_1\ge 101$, $P_2\ge 67$ and $P_3\ge 31$.
+If $P_3=31$, there are just two possible lists of prime bases
+through $31$, and $10^5<P_2<5\cdot 10^8$. In particular
+$P_3\ge37$ for every odd solution of $\sigma(n)=2n+2$.
+There is no a priori bound on the primes or exponents.
 The key pruning test accounts for two possibilities. Either a small
 excess survives an interval of divisor sums, or an earlier prefix
 has small positive deficiency. One common divisor constrains
@@ -69,16 +71,22 @@ absent from $\mathcal P(n)$, by complementation.
 
 \begin{theorem}\label{main}
 If $n$ is an odd weird number, at least one of its prime divisors
-exceeds $83$, at least two distinct prime divisors exceed $59$
+exceeds $97$, at least two distinct prime divisors exceed $61$
 and at least three distinct prime divisors exceed $29$.
 \end{theorem}
 
 This concerns Erd\H{o}s Problem~470(i) \cite{bloom}. Nawaf
 \cite{nawaf} reports the exclusion of odd weird numbers with all
-prime factors at most $43$. Bounds on the number of distinct prime
+prime factors at most $43$. Regnier \cite{regnier} also records a
+$61$-smooth exclusion and shows how to leave two large primes free.
+Version 1 of this paper gave $89,61,31$ as the three lower bounds.
+Bounds on the number of distinct prime
 divisors, for example \cite{seven,regnier}, and bounds on the
 integer itself, for example \cite{fang,grp}, address different
-restrictions. We use no earlier numerical exclusions. We recall
+restrictions. Regnier also reported a seven-prime exclusion on
+\href{https://github.com/AndrewRegnier/erdos-470/commit/7580fedcdc31c770290b30ea3fc725aba17452ee}{15 December 2026},
+before our first public papers on the number of prime factors. We use no earlier
+numerical exclusions. We recall
 the interval transfer of \cite{six,seven} and give the search in full.
 
 If a divisor is the sum of some of its proper divisors, multiplication
@@ -90,15 +98,15 @@ It suffices to exclude minimal odd weird numbers in three runs.
 With $C$ the cutoff and $j$ the \emph{exact} number of distinct
 prime divisors above it, the pairs are
 \[
-                (C,j)=(83,0),\quad (59,1),\quad (29,2).
+                (C,j)=(97,0),\quad (61,1),\quad (29,2).
 \]
 Indeed, a minimal divisor can only lose primes, and successively
 smaller cutoffs allow the preceding runs to handle any such loss.
 
 \begin{corollary}
-If $n$ is minimal, odd and weird, then $I(n)<2(1+1/89)$.
+If $n$ is minimal, odd and weird, then $I(n)<2(1+1/101)$.
 If the largest prime divides $n$ at least twice, then
-$I(n)<2(1+1/(89\cdot 90))$.
+$I(n)<2(1+1/(101\cdot 102))$.
 \end{corollary}
 \begin{proof}
 For $p=P_1$ and $a=v_p(n)$,
@@ -241,6 +249,15 @@ would give a represented excess. If an actual trial prime fails
 the interval test at the minimum product we discard the certificate,
 retaining the branch and testing for a new certificate later.
 
+When the seed test fails, one may test it instead at a smaller
+divisor of $m$. We use this option when just adjoining a small prime.
+Replace the chosen product by its radical, retaining a second
+factor of $3$ if available. Test every exponent there as open.
+A certificate at this divisor transfers to $m$ by repeated
+applications of Lemma~\ref{prop}. The list may include extra
+values, which cannot rule out a genuine solution. This avoids
+enumerating all divisors at some very large minimum products.
+
 For a split, choose the open exponent minimizing $p^{a+1}$.
 At a deficient node $\Delta=0$ is impossible on a prime path.
 If all powers are fixed the upper ratio is the actual index.
@@ -254,6 +271,14 @@ For two remaining large primes split below four times the upper
 bound $Q$ on $q$. For one, split below $32Q^2$ if the upper and
 lower integer bounds differ by more than three (six in the replay).
 These thresholds affect only the order of a complete partition.
+Once no large bases remain to be chosen and a certificate applies,
+the range above the minimum can be omitted if
+\[
+   s(p-1)\ge(pd+B)(p^{a+1}-1).
+\]
+Indeed $\sigma(mp)=ps+s(p-1)/(p^{a+1}-1)$ gives $E(mp)\ge B$.
+The inherited interval then represents $E(mp)$ and excludes all
+multiples of $mp$.
 The finite traversals reported below completed without an exponent
 cap. In particular a range check or arithmetic assertion failure
 would abort the verification.
@@ -278,7 +303,7 @@ terminal checks with excess above $100000$ both use the first
 procedure, stopping as soon as the excess is covered. Both use GMP
 integers for powers, index bounds and masks. The small-divisor
 routine uses signed 64-bit integers only for seed products at
-most $10^{14}$ with $s<2m$. Large terminal sums use arbitrary
+most $10^{18}$ with $s<2m$. Large terminal sums use arbitrary
 precision. For primes above $C$, the first run discards only
 integers classified as composite by GMP, and the second uses
 Fermat's necessary condition to base two. Composite survivors
@@ -289,12 +314,12 @@ can add branches but cannot delete a prime path.
 \toprule
 $C$&$j$& Run & Nodes & Certificates & Direct tests & Largest $Q$ used\\
 \midrule
-83 & 0 & 0 & 116707464 & 2670 & 27 & -- \\
-83 & 0 & 1 & 116836155 & 3201 & 68 & -- \\
-59 & 1 & 0 & 117024841 & 631 & 10 & 4461226267485 \\
-59 & 1 & 1 & 113979059 & 757 & 71 & 4461226267485 \\
-29 & 2 & 0 & 178618288 & 174 & 1257 & 2596505851440 \\
-29 & 2 & 1 & 169207094 & 251 & 1315 & 2596505851440 \\
+97 & 0 & 0 & 759825803 & 4834 & 29 & -- \\
+97 & 0 & 1 & 760027036 & 5863 & 72 & -- \\
+61 & 1 & 0 & 241898494 & 864 & 9 & 4461226267485 \\
+61 & 1 & 1 & 228307697 & 1032 & 68 & 4461226267485 \\
+29 & 2 & 0 & 170408840 & 174 & 1257 & 2596505851440 \\
+29 & 2 & 1 & 158100402 & 251 & 1315 & 2596505851440 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -304,6 +329,198 @@ The last column records the largest upper bound at an actual loop
 over free primes. Neither run leaves an unresolved endpoint.
 This proves Theorem~\ref{main} subject to the finite calculations.
 Both runs use the same mathematical reduction and code base.
+
+\section{The boundary case of the third prime}
+
+\begin{theorem}\label{third}
+Suppose $n$ is odd and weird with $P_3=31$. Its prime divisors
+are $q=P_2$, $r=P_1$ and precisely one of the two lists below.
+A superscript $+$ means a lower bound on the exponent.
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+Case & Small prime powers of $n$ & Range of $q$\\
+\midrule
+A & $3^{9+},11^{4+},13^{4+},23^{3+},29^{3+},31^{3+}$ &
+ $100000<q<479748998$\\
+B & $5,7^{7+},11^4,13^{4+},17^2,19^{3+},29^{3+},31$ &
+ $100000<q<128398866$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In case B, $n$ is minimal and $E(n)=10$. In case A, if $n$ is
+minimal then $\gcd(n,\sigma(n))>1$ and at least one of
+\[
+ E(n)\in\{6,18\},\qquad
+ 1\le D(n/r^{v_r(n)})\le10
+\]
+holds. In particular every odd solution of $\sigma(n)=2n+2$ has
+$P_3\ge37$.
+\end{theorem}
+
+\begin{proof}
+Take a minimal weird divisor $w$ of $n$. Theorem~\ref{main}
+implies that $w$ still contains $31,q,r$. Write $w=bq^u r^v$
+where $b$ contains the complete powers in $w$ of primes up to $31$.
+
+Use the search with $(C,j)=(31,2)$ in four parts. Parts 1 and 4
+split the possibilities according as the first prime is three
+or greater than three. Each stops at two types of node with
+neither large base introduced.
+\begin{itemize}
+\item Set aside the exact list of bases A, with no exponent condition.
+\item Set aside the exact list B when the four powers without a
+plus sign in the table are fixed at the displayed values, $d>0$
+and $s\ge100000d$ in the notation of the search. This forces
+$q>100000$ since $mq$ must be deficient.
+\end{itemize}
+As the last prime is $31$, no further small prime can be chosen
+at such a node. All other branches are excluded.
+Part 2 starts on list A with all six exponents open from one.
+It imposes $q\le100000$ by truncating the trial upper bound
+while two bases remain. This too gives no example. Hence in
+either case $q>100000$.
+
+\subsection*{The range of the second prime}
+
+For $b$ use the upper index $H$ with all unfixed exponents
+open. In cases A and B respectively it is
+\[
+ H_A=\frac{268801}{134400},\qquad H_B=\frac{7083111061}{3541555413}.
+\]
+Since $2(1-1/100000)^2<I(b)<2$ and $I(b)\le H(1-p^{-a-1})$
+for each unfixed $p^a\Vert b$, substitution gives the minimum
+exponents in the table except that at $7$ in B we get only
+five for now. In either case $b>5\cdot10^{25}$.
+Also $q<4/(2-I(b))$ by the two-prime estimate of the search.
+To bound $I(b)$ away from two start with the indicated minimum
+powers and split at the least open $p^{a+1}$. Discard a node
+if the minimum has index at least two, and record its upper
+ratio if that ratio is below two. Otherwise split.
+In $97$ and $29$ nodes respectively the maximum recorded upper
+ratios are
+\[
+ \frac{12355940505144904441231163400}{6177970278327462898036492453},
+ \qquad
+ \frac{3135367048405326359520}{1567683530496858775429}.
+\]
+These give the stated upper bound for $q$ in A and a preliminary
+bound $q<498136262$ in B. The calculations
+are included in \texttt{ratio.py}.
+
+\subsection*{An extra test for coprimality}
+
+In B, $5\mid w$ and $5\mid\sigma(11^4)=16105$.
+In A suppose $w$ is coprime to its divisor sum. Each geometric
+sum for $b$ must be coprime to the product of the six small
+primes. Starting at the stated lower bounds, this raises
+the respective minima to $12,4,4,4,4,6$.
+Exponent five at $11$ fails the same test, and raising the
+exponent at $11$ to six gives index greater than two at the
+other minima. Thus $11^4\Vert b$, and
+\[
+ I(b)\le H_A(1-11^{-5})=\frac{865808021}{432905088},
+ \qquad q\le803536.
+\]
+Part 3 fixes $11^4$, opens the other five exponents at these
+new minima, and restricts $q$ to $[100001,803536]$.
+The product of the six distinct primes of A is $8870433$ with
+divisor sum $15482880$. It has a certificate with every exponent
+open, $B=23$ and $G=7$, checked at the start of part 3 and
+transferred to these larger powers. Reject a node with
+$\gcd(m,F)>1$ since this common divisor persists in
+$\gcd(w,\sigma(w))$. No branch survives. Thus in either case
+$\gcd(w,\sigma(w))>1$.
+
+\subsection*{Transfer and the final alternatives}
+
+Use two further certificates checked from the full subset-sum
+bitsets in \texttt{ratio.py}. In A start with three times the
+product of the six small primes. In B use the product of the
+first six small primes. Every exponent of each seed is open.
+\begin{center}
+\begin{tabular}{crrrl}
+\toprule
+Case & Seed & $B$ & $G$ & Missing positive sums below $B$\\
+\midrule
+A & 26611299 & 20 & 5 & $2,5,6,7,8,18,19$\\
+B & 1616615 & 16 & 4 & $2,3,4,9,10,15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each certificate reaches $b$. No new small prime $p$ can divide
+$n$, since the certificate would transfer to $bp$ and
+\[
+ E(bp)=\sigma(b)-pD(b)>(2-32\cdot4/100000)b>20.
+\]
+Also $E(bp)\le L(bp)-20$, making $bp$ representable. Hence the
+list of bases of $w$ holds for $n$ as well.
+
+Both certificates reach $M=bq^u$ since $5q<b/2$.
+If $Gr\le T(M)$ the certificate reaches $w$. Only $6$ and $18$
+on list A have a common factor with $w$. In B the excess is
+divisible by $5$ and is $2\bmod4$ since $4\mid\sigma(w)$.
+Hence the only option there is $10$.
+
+If instead $Gr>T(M)$, write $d=D(M)>0$.
+Lemma~\ref{alt} gives $rd<2M$ and $d<4G$.
+Since $Gr>M-d-2B+1$, we have
+$(d-2G)M<d(d+2B-1)$. Thus $d\le2G$ by the lower bound on $b$.
+In B this is impossible, since $D(M)$ is divisible by ten
+using $5\mid M$, $11^4\Vert M$ and $5\Vert M$.
+In A this gives $d\le10$.
+
+In B the certificate therefore reaches $w$, and the transfer
+conditions persist for every prime dividing $w$. A further
+copy of such a prime $p$ gives $E(wp)\ge pE(w)>16$. The interval
+at $wp$ would make it representable, so $n=w$. In A the lower
+bounds on the exponents persist in $n$, and the alternatives
+for a minimal $n$ follow by taking $w=n$.
+
+To finish B, every geometric sum must be coprime to
+$7\cdot11\cdot13\cdot17\cdot19\cdot29\cdot31$, since
+$E(n)=10$. At $7$ this excludes exponents $5,6,8,9$, and
+at $13,19,29$ it excludes exponent five. At $29$ it also excludes
+six. The powers at $7,13,19,29$ cannot simultaneously have
+exponents at least $10,6,6,7$, respectively, since with the
+four fixed powers this already gives an abundant $b$.
+Consequently one of
+\[
+ v_7(b)=7,\qquad v_{13}(b)=4,\qquad
+ v_{19}(b)\le4,\qquad v_{29}(b)\le4
+\]
+holds. Each forces $I(b)\le H_B(1-29^{-5})$, giving
+$q<128398866$.
+
+Finally an odd $n$ with excess two is weird, since two cannot
+be a sum of distinct odd positive integers. It is minimal.
+A nondeficient proper divisor would give a nondeficient $n/p$
+for some prime $p\mid n$. Equality of the index to two there
+would give a representation, and strict abundance would imply
+$E(n)=pE(n/p)+\sigma(n/p^{v_p(n)})>2$. Since
+$\gcd(n,2n+2)=1$, this proves the last claim.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Part & Run & Nodes & Certificates & Direct tests & Largest $Q$ used\\
+\midrule
+1 & 0 & 200451964 & 209 & 1257 & 198699585987707 \\
+1 & 1 & 186294257 & 288 & 1315 & 198699585987707 \\
+2 & 0 & 54981594 & 1 & 0 & 1496818016730 \\
+2 & 1 & 50416542 & 1 & 0 & 1496818016730 \\
+3 & 0 & 83345302 & 1 & 0 & 26815831383020 \\
+3 & 1 & 76779653 & 1 & 0 & 26815831383020 \\
+4 & 0 & 643257803 & 10 & 0 & 4640069325803081 \\
+4 & 1 & 601026939 & 13 & 0 & 4640069325803081 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column can include the trial bound for $r$. Parts 2
+and 3 do not truncate that prime.
 
 \section*{Scope and sources}
 
@@ -317,7 +534,7 @@ The small-deficiency alternative of Lemma~\ref{alt} replaces a
 table of exact deficiencies on every possible prefix.
 
 Searches of GitHub, arXiv and public problem discussions on
-17 December 2026 found \cite{nawaf} and other partial results.
+17 December 2026 found \cite{nawaf,regnier} and other partial results.
 We did not locate these three simultaneous bounds. Priority remains
 uncertain.
 
@@ -326,13 +543,16 @@ This is an unrefereed preprint. Zachary J. Lewis is the sole human
 author. OpenAI Codex assisted with the derivation, verification
 code, internal checks and preparation of the manuscript.
 Run \texttt{sh verify.sh} with a C++17 compiler, the GMP development
-libraries and a 64-bit \texttt{long}. The script runs both modes
+libraries and a 64-bit \texttt{long}. Python 3.10 or later is also needed. The script runs both modes
 and compares their output with \texttt{verify.txt}. The mathematical
-reduction is a written argument. Independent expert review and
-formal verification remain outstanding.
+reduction is a written argument. Lean checks the disjoint divisor decomposition, the interval
+step and gap estimates, and the final small-deficiency implication
+from the displayed prime inequality. The search and the complete
+theorem remain outside Lean. Independent review is outstanding.
 
 \noindent\textbf{Publication record.}
-Published 17 December 2026, 16:13:10 UTC (08:13:10 PST).\\
+Version 2 published 17 December 2026, 17:40:52 UTC (09:40:52 PST).\\
+First published 17 December 2026, 16:13:10 UTC.\\
 Original manuscript completed 17 December 2026, 16:12:05 UTC (08:12:05 PST).\\
 Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/largest}{\texttt{problems/erdos470-i/largest}}.
 
@@ -357,7 +577,9 @@ preprint, December 2026.
 
 \bibitem{regnier} A. Regnier,
 \href{https://github.com/AndrewRegnier/erdos-470}
-{Erd\H{o}s Problem 470(i)}, research notes and computation logs.
+{Erd\H{o}s Problem 470(i)}, research notes and computation logs. See the
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/pilot/densitygrid.md}{density calculation}
+and the \href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/third_largest23.md}{third-prime bound}.
 
 \bibitem{fang} W. Fang,
 \href{https://arxiv.org/abs/2207.12906}{Searching on the boundary

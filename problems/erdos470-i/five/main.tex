@@ -1,0 +1,463 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Excess five and the prime factors of odd weird squares},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Excess five and the prime factors\\[3pt]of odd weird squares\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:40:52 UTC (09:40:52 PST)\par}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof that an odd weird number of
+excess five needs at least nine distinct prime factors. This
+excludes one of the four rows of the eight-prime square
+reduction. At eight primes, excess fifteen requires one specified
+list of five initial primes and an integer exceeding $10^{120}$.
+For excesses seven and eleven the third prime is at most $29$.
+The proof uses exact exponent ranges and bounds both sides of a
+thin interval for the last prime. The search imposes no upper
+bound on the integer or on its exponents. The existence of an odd
+weird number remains open.
+\end{abstract}
+
+\section{Statement}
+
+Write $S(n)=\sigma(n)$ for the sum of all positive divisors and
+$E(n)=S(n)-2n$. An integer is weird if $E(n)>0$ and $n$ cannot
+be written as a sum of distinct proper positive divisors.
+Complementing the sum in the set of proper divisors shows that
+$E(n)$ must also have no such representation. Let
+$p_1<\cdots<p_k$ be the distinct prime factors of $n$ and write
+$a_i=v_{p_i}(n)$. We study Erd\H{o}s Problem~470(i) \cite{ep}.
+
+\begin{theorem}\label{main}
+Every odd weird number of excess five has at least nine distinct
+prime factors. Equivalently, if $n$ is odd, $5\nmid n$ and
+$\sigma(n)=2n+5$, then $k\ge9$.
+\end{theorem}
+
+Tu\v{s}ar \cite{tusar} reports $k\ge8$ and $n>10^{64}$ for this
+excess. We use the reduction in \cite{eight} instead. At an odd
+integer the divisor sum is odd exactly for squares, by the parity
+of the geometric sums. For an odd square of excess five, the
+prime five is either itself an available digit or the only digits
+through five are contained in $\{1,3\}$. This proves the equivalence.
+
+\begin{theorem}\label{other}
+Let $n$ be an odd weird number with $k=8$.
+If $E(n)=7$, then $p_1=3$, $p_2=5$ and
+$p_3\in\{11,17,19,23,29\}$. If $E(n)=11$, the same holds with
+$11$ deleted. If $E(n)=15$, then $n>10^{120}$ and the following
+row holds, where $p_1=3$, $p_2=7$. A superscript
+$+$ means an even exponent at least as large as indicated.
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\toprule
+$(p_3,p_4,p_5)$ & $(a_1,a_2,a_3,a_4,a_5)$ & Interval for $p_6$\\
+\midrule
+$(17,19,53)$ & $(10,10^+,2,10^+,6^+)$ & $[1777902,5338516]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The remaining equation in the case $p_2=7$ has only three
+unknown prime bases, with explicit limits on the first of
+them. No sufficiency claim is made for the row.
+
+\section{Reduction to four searches}
+
+Any odd weird number with excess $e\in\{5,7,11,15\}$ has at least
+three prime factors, since $3\cdot5/(2\cdot4)<2$ bounds the
+index $S(n)/n$ on two odd primes. All exponents are even.
+Every proper divisor must be deficient. Indeed, if a proper
+divisor were nondeficient, $n/p$ would be nondeficient for some
+prime $p$, by monotonicity of the index on multiples. For
+$n=p^a A$ with $p\nmid A$ this would give
+\[
+ E(n)=pE(n/p)+S(A)\ge S(A)\ge (3\cdot5)^2.
+\]
+Thus the primitive part of the eight-prime reduction
+\cite[Theorem~1 and Corollary~2]{eight} applies. In particular
+an example at excess five on at most eight bases must have
+exactly eight, starting with $3,7$. We must exclude that row.
+For the remaining three excesses the same source gives
+$3,7$ with $11$ absent for fifteen, and $3,5$ with $7$ absent
+for seven or eleven, also excluding $11$ itself for eleven.
+
+In the last two cases we can delete $13$ from the possible
+third primes. If $a_1=2$, then $S(9)=13$ divides $2n+e$,
+which is impossible for $13\mid n$. Otherwise $3^4 5^2 13^2$
+is already abundant. To prove the remaining restriction in
+Theorem~\ref{other} we therefore search only the third primes
+at least $31$ in these two cases.
+
+\section{Exponent ranges and local obstructions}
+
+We use exponent subdivisions as in \cite{eight,reg}. At each
+selected base the exponent is fixed, or ranges over all even
+values from its current minimum $a\ge2$ upwards. Let $m$ be
+the product of the minimum powers, $s=S(m)$, $d=2m-s$, and
+let $h/g$ be the product of $S(p^a)/p^a$ at fixed powers and
+$p/(p-1)$ at open ones. Store the product $f$ of the fixed
+geometric sums. If $d\le0$, the only possibility is $n=m$,
+so this requires a complete support and $d=-e$.
+
+Suppose $d>0$, write $\Delta=2g-h$, and let $j$ be the number
+of as yet unselected primes. For $j=0$ we need $\Delta<0$.
+Otherwise the least new prime $q$ obeys
+\begin{equation}\label{bounds}
+ q>s/d,\qquad q\Delta<2jg.
+\end{equation}
+Indeed $mq$ is a proper divisor since all exponents are even,
+and $2<(h/g)(1-1/q)^{-j}$ implies the second inequality by
+Bernoulli's inequality. When $j=1$ also require
+\begin{equation}\label{quad}
+ s+q(s-qd)\le e
+\end{equation}
+from $E(mq^2)$. The left side decreases on $q>s/d$, so this
+can be tested at the upper endpoint of a range.
+
+To fix a power $p^a$ test its sum $J=(p^{a+1}-1)/(p-1)$.
+In the prime-excess rows, $e\nmid n$, so $e\nmid S(n)$
+and $\gcd(S(n),n)=1$. For $e=15$, $5\nmid n$ and $9\mid n$,
+so $5\nmid S(n)$ and $v_3(S(n))=1$. Test these conditions on
+the fixed factors, removing one factor three from $J$ in the
+latter row when present. The remaining part must be coprime
+to $m$. A fresh prime cannot divide $f$. For any odd divisor
+$u$ of $J$ coprime to $e$ the congruence
+\[
+              (2\sqrt n)^2\equiv-2e\pmod u
+\]
+implies that the Jacobi symbol $(-2e/u)$ is one. The code
+checks this on the remaining part, on small prime factors
+using a product of forbidden primes, and where helpful on
+additional divisors in \texttt{roots.txt}. For each additional
+divisor the verifier checks divisibility and the negative
+Jacobi symbol. No factorization claim is required.
+
+A split fixes the minimum or raises it by two. We can omit
+a minimum that fails a local test without omitting any larger
+power. A threshold of $26$ on introduction or $42$ on a split
+may stop such skips. The subsequent exponent remains open.
+An open power minimizing $w=p^{a+1}$ is split if $\Delta\le0$.
+With $\Delta>0$ and $j>1$, split if $wd<20m$, or if $j=2$
+and $wd^3<2m^3$. With $j=1$ split when the bounds on the
+next prime differ by more than two. Otherwise enumerate the
+permitted new bases in increasing order. All these choices
+only specify a partition of the search.
+
+\section{The last two primes}
+
+Let $q<r$ be the remaining primes. With $\Delta>0$ set
+\[
+ \alpha=2m/d,\qquad \beta=2g/\Delta.
+\]
+Then $\alpha\le\beta$ and $\alpha-1<q<2\beta$. Write
+$S=s(q^2+q+1)$ and $D=2mq^2-S$. We need $D>0$.
+Using the minimum at $q$ and the saturation at both primes
+gives the following pair of bounds, adapting the outward
+comparison of \cite{reg}.
+
+\begin{lemma}\label{pair}
+If $q>\beta$, then
+\[
+ \frac{\alpha(q-1)}{q-\alpha+1/q}-\frac{16}q
+       \ \le\ r\ <\ \frac{\beta(q-1)}{q-\beta}.
+\]
+\end{lemma}
+\begin{proof}
+The upper inequality is $2<(h/g)q r/((q-1)(r-1))$.
+The lower follows from $S+r(S-rD)\le e$ and
+\[
+ \frac{\alpha(q-1)}{q-\alpha+(\alpha-1)/q^2}
+   =1+\frac SD
+   \le r+\frac{1+e/D}{r+1}.
+\]
+Use $\alpha-1<q$, $D\ge1$ and $e\le15$.
+\end{proof}
+
+For an integer test put $M=2^{41}$ and choose integers
+$A\le M\alpha$ and $B\ge M\beta$ by outward rounding.
+For $Mq>B$ set
+\[
+ R=\left\lfloor\frac{B(q-1)}{Mq-B}\right\rfloor,\qquad
+ H=Mq-A+\lfloor M/q\rfloor+1.
+\]
+We can reject when $R\le q$ or
+\[
+       RH+16(\lfloor H/q\rfloor+1)<A(q-1).
+\]
+Indeed $r\le R$ and the last left side is at least
+$(r+16/q)H$, which is at least the right side. For the
+multiplication by $R$ the code requires $R<2^{40}$. The
+enumeration guard $\lfloor(4g-1)/\Delta\rfloor<2^{40}$ gives
+$2\beta=4g/\Delta\le2^{40}$ by integrality. Hence $q<2^{40}$,
+and $A,B<2^{82}$ even allowing two units of upward rounding at
+scale $2^{41}$. The displayed products fit in unsigned 128-bit
+integers. All remaining power calculations use GMP. After
+this filter the verifier may tighten $R$ using the exact
+strict upper bound and test $S+R(S-RD)\le e$. A possible
+pair still needs the full exponent search.
+
+
+\section{The vector filter}
+
+The larger searches first test the real interval of Lemma~\ref{pair}
+in groups of eight. This is an additional rejection step, so
+its rounding direction matters. We give the error argument here.
+The program \texttt{five.cpp} uses IEEE binary64 arithmetic with
+rounding to nearest and no contraction or fast-math transformations.
+Take $A$ now to mean a floating lower enclosure of $\alpha$ and $B$
+a floating upper enclosure of $\beta$. The program computes the
+floor of $2^{48}\alpha$ and one plus the floor of $2^{48}\beta$
+as integers, converts each toward zero by GMP, divides exactly by
+$2^{48}$ and advances only the latter to the next larger double.
+
+Bypass this filter for the first values through $B+2$.
+For the remaining group let $x$ be its first trial integer,
+$u=x-B>0$ and
+\[
+ U(q)=B(q-1)/(q-B),\qquad T=U(x).
+\]
+For any actual pair in the group we have
+\begin{align*}
+ 0\le U(q)-r
+ &\le (q-1)\left(\frac B{q-B}-\frac A{q-A+1/q}\right)+16/q\\
+ &\le W=\frac{4B^2(B-A+1/x)}{u^2}+\frac{16}x .
+\end{align*}
+Indeed the numerator in the difference of fractions is
+$q(B-A)+B/q$, and $x\le q<2B$. Also $U(q)\le T$.
+
+Write $\epsilon=2^{-53}$ and let $\eta$ be the computed value of
+$2^{-48}(1+T)$. Every trial base $q$ converts exactly to binary64 since
+$q<2^{40}$. The larger scaled enclosure integers are converted
+with the outward procedure above. The positive intermediate quantities are in the normal
+range, since the gap to the pole is over one and the least positive
+input spacing in the enclosures is at least $2^{-48}$.
+For an exact zero difference $B-A$ use zero error.
+The formulas for $T$ and $U(q)$ use at most four rounded basic
+operations. Their relative errors are at most $6\epsilon$,
+by multiplication of the factors $1\pm\epsilon$ or their reciprocals.
+It follows that $\eta\ge 30\epsilon(1+T)$.
+Computing $U(q)$ and adding $2\eta$ therefore produces a value
+$V$ between $U(q)$ and $U(q)+4\eta$, including the addition error.
+
+The code evaluates $W$ with $4.01$ and $16.1$ in place of $4$
+and $16$ and then multiplies this result by $1.001$ and adds
+$8\eta$. The resulting margin is at least $W+4\eta$. For
+detail, the enlarged expression has only positive sums after
+the two initial subtractions. Counting the rounded constants,
+two uses of the rounded $u$, and the final multiply and add,
+each term is decreased by at most a factor $(1-\epsilon)^{30}$.
+This leaves more than the required margin. Thus
+$V-\lfloor V\rfloor$ is at most the margin, as $r$ is an integer
+no larger than $V$ and $V-r\le W+4\eta$. The subtraction from
+the floor is exact by Sterbenz's lemma. Consequently the vector
+comparison cannot delete a solution. The remaining candidates
+undergo the integer tests above.
+
+\section{Finite calculations}
+
+For $e=7,11,15$ the first program \texttt{reduce.cpp} searches
+the stated rows with $p_3\ge31,31,13$ respectively. When three
+primes remain and the upper endpoint for the sixth prime exceeds
+$50000$ at the point of enumeration, the program sets the box
+aside. The trace mode prints these boxes. Its recursion is
+identical down to the sixth-prime selection, after which it
+omits the last pair. All other cases are checked with integer
+arithmetic. The seven boxes set aside are as follows, using the
+same notation as Theorem~\ref{other}.
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+$e$ & $(p_3,p_4,p_5)$ & $(a_1,a_2,a_3,a_4,a_5)$ & $p_6$\\
+\midrule
+$7$ & $(31,37,233)$ & $(12^+,10^+,6^+,18^+,10^+)$ & $[20288,61676]$\\
+$11$ & $(31,37,233)$ & $(16^+,10^+,12^+,10^+,12^+)$ & $[20546,61676]$\\
+$15$ & $(13,19,283)$ & $(4,10^+,4,10^+,12^+)$ & $[124255,372790]$\\
+$15$ & $(13,19,283)$ & $(4,10^+,6^+,10^+,12^+)$ & $[186199,560313]$\\
+$15$ & $(17,19,53)$ & $(8,10^+,2,10^+,6^+)$ & $[21870,65613]$\\
+$15$ & $(17,19,53)$ & $(10,10^+,2,10^+,6^+)$ & $[1777902,5338516]$\\
+$15$ & $(19,23,29)$ & $(8,10^+,10^+,4^+,2)$ & $[76603,232587]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second program uses the vector filter. It covers the whole
+excess-five row. For $7,11$ it covers every exponent on the
+initial support $3,5,31,37,233$. For $15$ it first fixes
+$3^8$, using $S(3^8)=9841$, and includes both corresponding
+rows in the table. A separate pass for $15$
+fixes $3^4$, using $S(3^4)=121$, and the next four bases
+$7,13,19,283$. It includes both rows with third prime $13$.
+This leaves only the row with $3^{10}$ in the initial table.
+
+The integer program uses the sieve of Eratosthenes through
+$170000000$ for primes other than the last. The vector program
+uses it through $5000000$. For the longer penultimate ranges
+it groups the intervals and processes odd integers in segments of
+$30030$ odd entries, starting at odd numbers congruent to one
+modulo $60060$. A repeating mask deletes multiples of the odd
+primes through $13$. Each processed segment starts above $1000$,
+and additional primes through $251$ delete multiples from their
+squares onwards. The resulting list may include composites. The
+GMP probable-prime test is used only in the direction of rejecting
+composites, for the larger penultimate bases and for the last
+prime in either verifier. Additional composite paths do not
+remove prime paths.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Run & $e$ & Pair intervals & Trial $q$ values & Largest upper endpoint\\
+\midrule
+Integer & 7 & 394575 & 1106334997 & 102187007\\
+Integer & 11 & 671664 & 2393512501 & 163003372\\
+Integer & 15 & 566880 & 1980279716 & 58111658\\
+Vector & 7 & 67911 & 2888246086 & 956692518\\
+Vector & 11 & 46253 & 2704749390 & 956692518\\
+Vector & 15 & 202931 & 30353972781 & 19405982628\\
+Vector & 15 & 500502 & 117862138141 & 38329669650\\
+Vector & 5 & 1499668 & 229025321434 & 95538292475\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Counts include repetitions across boxes. No tested endpoint
+gives the target equation. This proves Theorem~\ref{main} and
+the asserted support restrictions in Theorem~\ref{other}, subject
+to the calculations. The controls exercise the actual filters
+on $6104$ exact synthetic identities. Choose odd integers $q,r$,
+put $J=(q^2+q+1)(r^2+r+1)$, and when possible solve
+$sJ\equiv e\bmod 2(qr)^2$ by inversion. Set
+$m=(sJ-e)/(2(qr)^2)$ with $s$ large enough for $m>0$.
+The filters retain $q$ with $h/g=s/m$. These checks need
+neither prime inputs nor $s=S(m)$ and do not replace the proof
+of the inequalities.
+
+\section{A height bound for excess fifteen}
+
+For the remaining box, let $m$ now contain the first five
+\emph{complete} powers, and write $n=mx^2$. Suppose
+$n\le 10^{120}$. Let $L$ and $U$ be the endpoints for $p_6$.
+We require
+\[
+ mL^6\le 10^{120},\qquad
+ 2mx^2\equiv-15\pmod{S(m)},\qquad
+ L^3\le x\le\left\lfloor\sqrt{10^{120}/m}\right\rfloor.
+\]
+The program \texttt{height.py} takes the surviving case and also
+provides a separate bounded check of both $13$-rows of the
+initial trace, combining those two by allowing $a_3\ge4$ and the full
+interval $[124255,560313]$. It enumerates all allowed exponent
+tuples satisfying the first inequality, using the same local
+tests with additional Jacobi witnesses $3083$ and $16497763013$.
+For the remaining tuples take a product $P$ of selected distinct
+primes dividing $S(m)$ and coprime to $30$. The verifier checks
+primality of each by trial division. At each prime, either a
+nonresidue excludes the box by Euler's criterion, or the program
+checks one square root by squaring, then takes both signs. The
+Chinese remainder theorem now supplies all possible $x\bmod P$.
+
+Enumerate the positive lifts through the displayed upper bound,
+rejecting factors at most $10000$ and testing the full congruence
+modulo $S(m)$. For each prime $q\in[L,U]$ dividing the surviving
+$x$, put $b=v_q(x)$. If $q=p_6$, we must have
+\[
+ x/q^b>q^2,\qquad
+             S(m)S(q^{2b})\mid 2mx^2+15.
+\]
+The first condition follows from the two remaining larger primes.
+The combined $13$-rows give eleven tuples reaching the congruence
+stage and seven lifts, all rejected before the prime interval.
+The $3^{10}$ row gives fourteen
+tuples and $15277$ lifts. Of these $1012$ reach the prime interval,
+producing $69$ pairs $(x,q)$ with $q\mid x$. None survives both
+final tests. This proves the size claim of Theorem~\ref{other}.
+
+\section*{Scope and prior work}
+
+Searches of GitHub, arXiv and public problem discussions on
+17 December 2026 found the earlier results of Tu\v{s}ar and
+Regnier. We did not locate the stated nine-prime bound at
+excess five. Priority remains uncertain. These results restrict
+a subset of odd weird squares. Other possible excesses at
+larger support sizes, and the nonsquare case, remain open.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human
+author. OpenAI Codex assisted in developing the calculations,
+checking the argument and preparing the manuscript. The programs
+share mathematical assumptions and parts of their implementation.
+The source reduction and the proof here have not undergone
+independent human review or full formal verification.
+Run \texttt{sh verify.sh} with the environment specified in
+the accompanying README. An assertion failure, resource limit
+or incomplete traversal gives no certificate.
+
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 17:40:52 UTC (09:40:52 PST).\\
+Original manuscript completed 17 December 2026, 17:17:10 UTC (09:17:10 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/five}{\texttt{problems/erdos470-i/five}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep}
+T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+
+\bibitem{eight}
+Z.~J. Lewis, \href{https://github.com/ZachL111/open-conjectures-public/blob/05b103e8e4f2bc41690afd281437579ac2c787bb/problems/erdos470-i/squares/squares.pdf}
+{Odd weird squares with eight distinct prime factors},
+preprint and verification programs, 17 December 2026.
+
+\bibitem{reg} AndrewRegnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/main/research/erdos470/constructive/squareclosure.md}
+{Seven-prime square exclusion and the support $3,7,11,29$},
+GitHub research note and programs, accessed 17 December 2026.
+
+\bibitem{tusar}
+A.~Tu\v{s}ar, \href{https://aixiv.online/abs/2612.03764}
+{Odd weird numbers of excess five must exceed $10^{64}$ and
+have at least eight distinct prime factors}, Zenodo preprint,
+10 December 2026, abstract indexed as aiXiv:2612.03764.
+\end{thebibliography}
+\end{document}

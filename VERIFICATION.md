@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T17:29:56Z` (`2026-12-17T09:29:56-08:00`)
+Last updated: `2026-12-17T17:40:52Z` (`2026-12-17T09:40:52-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 129 PDFs from LaTeX source, re-verify all 27 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 135 PDFs from LaTeX source, re-verify all 31 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (27 Papers)
+## 2. Lean 4.33.1 Formalizations (31 Papers)
 
-All 27 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 31 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -54,6 +54,24 @@ All 27 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | [problems/erdos-moser-reciprocals/lean](problems/erdos-moser-reciprocals/lean/) | Mathlib `0df444a360ea` | The full bound m ≥ p² + 2p + 4 directly from the equation for positive m and k, p an odd prime and p−1 dividing k. The additional residue conditions, shift bounds and analytic estimates remain on paper. |
 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | [problems/hadwiger-signed/lean](problems/hadwiger-signed/lean/) | Mathlib `0df444a360ea` | Three counting implications for the deletion and upper-set tests. The geometric induction, order estimates and rational certificate are outside Lean. |
 | [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | [problems/borsuk-eleven/lean](problems/borsuk-eleven/lean/) | Mathlib `0df444a360ea` | Lean checks the inner-product bounds for the three generator lists and the scalar implication in the spectrum lemma. The geometric argument and the cited lower bound are outside Lean. |
+| [The three largest prime factors of an odd weird number](problems/erdos470-i/largest/largest.pdf) | [problems/erdos470-i/largest/lean](problems/erdos470-i/largest/lean/) | Mathlib `0df444a360ea` | The exact proper-divisor decomposition, transfer of central intervals and gap bounds, and the deficiency implication from the prime inequality. The search remains outside Lean. |
+| [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | [problems/erdos470-i/squares/lean](problems/erdos470-i/squares/lean/) | Mathlib `0df444a360ea` | Sufficiency and primitivity of the four rows, the deficiency-one criterion and the implication from excess two. The converse uses the candidate reduction as an explicit hypothesis. |
+| [Prime pairs and the excess of an odd weird number](problems/erdos470-i/packing/packing.pdf) | [problems/erdos470-i/packing/lean](problems/erdos470-i/packing/lean/) | Mathlib `0df444a360ea` | Interval extension using complementary sums on two disjoint scaled copies, including a pair near a double. The prime selection, computations and descent remain outside Lean. |
+| [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | [problems/erdos470-i/carries/lean](problems/erdos470-i/carries/lean/) | Mathlib `0df444a360ea` | The stabilization theorem for every positive base and fresh prime, the four special tests and the example showing the cutoff can be attained. |
+
+### Checking the four odd weird number projects
+
+Keep the four sibling directories together. The prime-pair project imports the interval proof, and the stabilization project imports both modules from the square paper. Each project pins Mathlib at the same commit. The scripts treat warnings as errors and print axiom dependencies.
+
+~~~sh
+set -eu
+for project in largest squares packing carries
+do
+    (cd "problems/erdos470-i/$project/lean" && lake update && lake exe cache get && lake env sh verify.sh)
+done
+~~~
+
+The complete stabilization theorem is formalized. The other projects cover the particular statements in the table. Their search reductions or computations still require independent review.
 
 ### Checking paper 129 in Lean
 
@@ -394,6 +412,21 @@ sh problems/borsuk-eleven/verify.sh
 | [128. Many exponents with no small prime dividing their successor in an odd perfect number](problems/odd-perfect-exponents/) | Tests cyclotomic residue classes and the sieve denominator on small examples. No explicit asymptotic threshold is claimed. |
 | [129. Eleven sets for real projective three-space](problems/borsuk-eleven/) | Enumerates extreme rays and tests inner products using integers. The spectrum reduction is a written proof with partial Lean checks. |
 
+### Preprints 130–135 and revisions of 103 and 105
+
+The commands for 103 and 105 in the earlier section continue to apply. Version 2 of 103 changes the cutoffs and the interval certificate search. Its shell script also runs the four supplementary searches for the case of third prime 31 and a Python check on the ratios. Version 2 of 105 adds a Lean project and retains the computational files. The manifest preserves the hashes and publication times for both first versions.
+
+Each link below leads to the instructions and dependencies for that paper.
+
+| Paper | What the checks cover |
+|---|---|
+| [130. Prime pairs and the excess of an odd weird number](problems/erdos470-i/packing/) | Prime-pair tests, short divisor sums and two finite searches. Use the pinned external dependency and commands in the linked instructions. The unrestricted descent also uses written lemmas. |
+| [131. Prime multiplicities and short lists for the two-unit divisor equations](problems/erdos470-i/multiplicity/) | Two searches for the prime-count bounds and rational checks on the constants. The argument for large least primes is analytic. |
+| [132. Stabilization of weirdness along prime powers](problems/erdos470-i/carries/) | Lean checks stabilization, the special cases and the switch at exponent two. See the Lean section above. |
+| [133. Excess five and the prime factors of odd weird squares](problems/erdos470-i/five/) | The linked instructions specify the hardware, arithmetic filters, reductions and exact checks. The deductions from the earlier four-row reduction are on paper. |
+| [134. Subgraphs of minimum degree two on 21, 27, 33 or 39 vertices](problems/erdos614/) | Finite checks of cycle configurations and path lengths. The asymptotic bounds and stability argument are on paper. |
+| [135. Thin additive bases with two representation bounds](problems/erdos1192/) | Small-group checks of the lifting and counting identities. The asymptotic construction is on paper. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -411,4 +444,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 129 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 135 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

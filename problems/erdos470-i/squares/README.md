@@ -2,6 +2,8 @@
 
 [Paper](squares.pdf) · [LaTeX](main.tex) · [Verifier](verify.py) · [Transcript](verify.txt)
 
+**Version 2.** The [follow-up paper](../five/) rules out the excess-five row and restricts the other three. The four-row reduction below remains valid and is proved independently of the follow-up.
+
 **Computer-assisted candidate result for [Erdős 470(i)](https://www.erdosproblems.com/470).** The existence of an odd weird number remains open. The result allows arbitrarily large prime factors and exponents.
 
 For an odd integer with exactly eight distinct prime factors, the proposed characterization of a **primitive weird square** is the following list. A row requires all three entries. Excess means the sum of all positive divisors minus twice the integer.
@@ -21,7 +23,7 @@ For general odd weird squares on at most eight primes, Theorem 1 retains two pos
 
 Run `sh verify.sh` from this directory with Python 3.9 or later and assertions enabled. The shell wrapper repeats the searches and compares the full transcript. The verifier uses only the standard library. The two inventories contain 200 interval certificates. The 252 signed searches visit 71,183,337 nodes. Each search line gives the exact support size, signed excess, first prime, lower bounds on the second and third primes, and the node counts starting with zero primes left to choose.
 
-The code is a single implementation with integer arithmetic. The manuscript and computations have not undergone independent human review or formal verification.
+The code is a single implementation with integer arithmetic. The [Lean project](lean/) verifies the four-row sufficiency and Proposition 3. The forward classification assumes the reduction to candidate cases. The searches remain outside Lean. Independent review is outstanding.
 
 ## Sources and scope
 

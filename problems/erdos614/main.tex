@@ -1,0 +1,615 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Subgraphs of minimum degree two on 21, 27, 33 or 39 vertices},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Subgraphs of minimum degree two}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Subgraphs of minimum degree two\\[3pt]on 21, 27, 33 or 39 vertices\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:40:52 UTC (09:40:52 PST)\par}
+\end{center}
+
+\begin{abstract}
+We study graphs in which no set of exactly $3s$ vertices induces
+minimum degree at least two. For $s=7,9,11,13$ we obtain the upper
+bound $(n/2)^{1+1/s}+O(n)$ on the edge count and a stability
+estimate relative to that bound. It suffices to exclude the
+connected obstructions with at most $3s+1$ edges. A difficulty
+with the path method is that paths one or two steps shorter than the
+counting length can already have high multiplicity. We mark
+vertices relative to short paths and use two kinds of overlapping
+cycles to control the loss. These are upper bounds for cases of
+Erd\H{o}s Problem~614. Matching lower bounds are open.
+\end{abstract}
+
+\section{Introduction}
+
+For a simple graph, the degrees in this paper refer to the graph
+under consideration, including when it is an induced subgraph.
+Let $f(n,k)$ be the least size of a graph on $n$ vertices in
+which each $k+2$ vertices induce a graph of maximum degree at
+least $k$. In the complementary graph this is equivalent to
+having no $k+2$ vertices inducing minimum degree at least two.
+Thus, as in Ma and Tang \cite{mt},
+\[
+ M_m(n)=\binom n2-f(n,m-2)
+\]
+is the extremal number for the family of $m$-vertex graphs with
+minimum degree at least two. Subgraphs need not be induced,
+since further edges preserve minimum degree. Problem~614
+\cite{ep} asks to determine $f$.
+
+Let $\mathcal B_m$ consist of the \emph{connected} members of
+that family with at most $m+1$ edges. In particular it includes
+an $m$-cycle, two cycles connected by a path when their total
+order including the path is $m$, and the union of two cycles
+sharing exactly a path, including the case of a common vertex,
+when their union has order $m$.
+
+\begin{theorem}\label{main}
+Let $s\in\{7,9,11,13\}$, $A_s(n)=(n/2)^{1+1/s}$ and let $G_0$ be
+an $n$-vertex graph containing no member of $\mathcal B_{3s}$.
+Then
+\[
+ e(G_0)\le A_s(n)+O(n).
+\]
+One can make $G_0$ bipartite by deleting
+$O(n+\max\{A_s(n)-e(G_0),0\})$ edges.
+\end{theorem}
+
+In particular,
+\[
+ M_{21}(n)\le(n/2)^{8/7}+O(n),\qquad
+ M_{27}(n)\le(n/2)^{10/9}+O(n),
+\]
+\[
+ M_{33}(n)\le(n/2)^{12/11}+O(n),\qquad
+ M_{39}(n)\le(n/2)^{14/13}+O(n).
+\]
+Shmalo \cite{sh} relates the order for fixed parameters to
+the girth problem. The uniform estimate reported in the aiXiv summary of Koch \cite{ko} gives,
+at $m=3s$ here, an upper bound with main term
+$(n/2)(2n)^{1/s}$. The factor between this term and ours is
+$4^{1/s}$. The smaller constants would be attained asymptotically
+by bipartite graphs of girth at least $2s+2$ with the indicated
+edge counts. Indeed an odd cycle is impossible in such a graph,
+two disjoint cycles are too large, and a theta graph (three
+internally disjoint paths between two vertices) would have total
+path length at least $3s+3$ by adding its three cycle inequalities.
+More generally any connected graph of minimum degree at least
+two other than a single cycle contains two cycles meeting in
+at most one vertex or a theta graph. To see this, start with a
+cycle and follow an unused edge out of it, continuing without
+immediate reversal until a first repetition or return to the cycle.
+
+Stone \cite{nine,fifteen} studies $s=3,5$, and Koch \cite{ko}
+also treats $s=5$. We follow Stone's method of marking vertices,
+splitting degrees and counting paths by their endpoints, including
+the majority recoloring argument for stability. For $s=7,9,11,13$
+the cycles of length $2s-2$ are too long for the vertex marking
+argument alone. The new steps below mark short \emph{paths}
+and handle arcs of up to three different lengths on the same cycle.
+All arguments needed for Theorem~\ref{main} are given here.
+
+\section{Avoiding short cycles on paths}
+
+All constants can depend on $s$. Write $m=3s$ and $h=s-1$.
+We use $G_0$ for the given graph and $G$ for a graph obtained
+by deleting $O(n)$ edges. A path is simple unless called a walk.
+A label means a vertex of $G$.
+
+\begin{lemma}\label{marks}
+One may choose $G$ and sets $S_v$ of bounded size for its
+vertices, each excluding $v$, such that every cycle of length at
+most $(m+1)/2$ through $v$ meets $S_v$.
+\end{lemma}
+\begin{proof}
+For $3\le j\le(m+1)/2$, put $t=m+1-2j$. Call a vertex
+rich if it supports $2m$ cycles of length $j$ disjoint outside
+the vertex. For $t=0$ even two such cycles are forbidden.
+For $t>0$ there is no path of length $t$ between rich vertices.
+Choose one of the cycles at each end avoiding the rest of
+the path and the previously chosen cycle. Fewer than $2m$
+vertices must be avoided at each stage. The resulting connected
+graph has $t+1+2(j-1)=m$ vertices and $m+1$ edges.
+
+The number of edges incident to rich vertices is $O(n)$.
+Indeed make a bipartite graph of their adjacencies with a copy
+of all vertices. More than $2nt$ edges would leave a nonempty
+subgraph of minimum degree greater than $t$ by deleting vertices
+of degree at most $t$. Starting on the rich side we could extend
+a path for $t$ steps, each time avoiding all labels already used.
+Each label excludes at most one neighbor, and $t$ is even.
+This contradicts the path exclusion. Remove these edges for
+each $j$. At every remaining nonisolated vertex take the union,
+over $j$, of the other vertices of maximal families of $j$-cycles
+disjoint outside that vertex. This gives the claimed sets.
+\end{proof}
+
+Set $h=s-1$. In addition to vertex marks, for $a=1$ and,
+when $s\ge11$, also for $a=2$, let
+\[
+ \ell_a=s-a,\qquad b_a=s-4a-1.
+\]
+Here $b_a>0$. For each $b_a$-edge path $T$, two paths
+completing $T$ to cycles of length $2\ell_a$ cannot have disjoint
+interiors. Otherwise the union of these paths and $T$ would
+have $4\ell_a-b_a-1=3s$ vertices and $3s+1$ edges.
+Let $S_T$ be the interior of one such complement, or the empty
+set if none exists. Use the same choice for either orientation.
+Thus $S_T$ is disjoint from $T$ and meets every cycle of length
+$2\ell_a$ containing $T$ as an arc.
+
+A path is \emph{selected} if its vertices avoid $S_v$ for every
+$v$ on it and $S_T$ for each subpath $T$ with marks as above.
+A collision is a pair of distinct selected $s$-edge paths
+with the same ordered endpoints.
+
+\begin{lemma}\label{divide}
+The union in a collision consists of a cycle of length $2(s-a)$,
+split into selected halves, with common initial and terminal
+segments of combined length $a$. Here $a=0$ or one of the
+positive indices for which marks were defined.
+\end{lemma}
+\begin{proof}
+At the first divergence $v$, follow the second path until its
+first subsequent meeting with the first. Together with the
+corresponding segment of the first path this gives a cycle.
+Every vertex on it avoids $S_v$. Thus its length exceeds
+$(3s+1)/2$, leaving fewer than $s/2$ steps in total outside
+the two segments. The tails from the meeting point must agree.
+Otherwise at some divergence of the tails we could repeat the
+argument to obtain a cycle of length less than $s/2$ missing
+the marks at the divergence. So the two segments have equal
+length. The strict inequality $2(s-a)>(3s+1)/2$ gives the list.
+\end{proof}
+
+\section{Counting arcs}
+
+Let $\mathcal A_i$ consist of the distinct directed $i$-edge
+arcs on the cycles in Lemma~\ref{divide}, taken in both
+orientations. Fix a witnessing division of each cycle.
+Write $p=s-2$ for $s=7,9$ and $p=s-3$ for $s=11,13$.
+Thus $2p\le(3s+1)/2$.
+
+\begin{lemma}\label{short}
+For $1\le i\le p$ any ordered pair of endpoints supports
+$O(1)$ members of $\mathcal A_i$.
+\end{lemma}
+\begin{proof}
+This is immediate for one edge. Given a first arc $P$, there is
+a vertex $v$ on $P$ such that $P$ misses $S_v$. If the arc lies
+in one selected half take any of its vertices. If it crosses the
+division take the crossing vertex, which lies on both halves.
+Every other arc for these endpoints either meets the interior
+of $P$ internally or makes a cycle of length $2i$ with $P$ and
+therefore meets $S_v$. Specify the position and label of this
+internal intersection, in boundedly many ways. Cutting there
+gives two shorter arcs, completing the induction.
+\end{proof}
+
+Call all arcs up to length $p$ clean. At each successive length
+$i=p+1,\ldots,s$, consider only arcs whose proper subarcs are
+clean. Among these call an arc \emph{heavy} if more than $C_i$
+of them have the same ordered endpoints, and clean otherwise.
+Arcs with an unclean proper subarc are neither clean nor heavy.
+Use sufficiently large constants $C_i$ chosen in increasing
+order of length. Reversal preserves each status. Every unclean
+arc through length $s$ contains a heavy arc, possibly itself.
+
+For every heavy arc, we can choose another arc of the same
+length and endpoints avoiding any prescribed $10s$ vertices
+internally. Indeed, specifying an interior vertex and position
+leaves boundedly many arcs with all proper subarcs clean, by
+cutting there and applying the previous multiplicity bounds.
+Choose each $C_i$ larger than this union bound. In particular
+no selected path can contain a heavy arc of length $s-a$ with
+$a>0$. If $T$ is a $b_a$-edge subpath of the heavy arc, choose
+a fresh arc avoiding the given arc and $S_T$ internally. The
+resulting $2\ell_a$-cycle forces the given arc to meet $S_T$.
+
+We count in a graph $H$ obtained by splitting the vertices of
+$G$ into copies, with each original edge assigned to just one
+pair of copies. Write $N=|V(H)|$ and let $L\ge1$ bound its
+maximum degree. Each copy has at most one neighbor with a given
+original label. A path or cycle in $G$ has at most one lift to $H$.
+
+\begin{enumerate}
+\item A lifted $i$-arc with one end copy and opposite label
+fixed has $O(L^{\max(0,i-p)})$ choices. Expose initial steps until
+Lemma~\ref{short} applies. A clean arc has $O(1)$ choices.
+\item There are $O(NL^{h-1})$ lifted unclean $h$-arcs.
+Each contains a heavy arc of positive deficit $a$, meaning
+length $s-a$. The preceding fresh-arc argument forces a label in
+$S_T$ on the heavy arc but outside $T$. Specify all positions
+and orient the path so the label occurs after $T$. Once the
+initial copy is chosen, the marked step has $O(1)$ choices
+instead of $L$.
+\end{enumerate}
+
+\begin{lemma}\label{smaller}
+For $a>0$, the $2\ell_a$-cycles in Lemma~\ref{divide} have
+$O(NL^{s-a-1})$ lifts.
+\end{lemma}
+\begin{proof}
+Choose a $b_a$-edge subpath $T$ in one selected half, leaving
+$\lfloor(3a+1)/2\rfloor$ edges before and $\lceil(3a+1)/2\rceil$
+after. There are at most $NL^{b_a}$ choices for its lift.
+A label from $S_T$ must occur internally in the other half.
+Fix this label and position. Cutting there divides the complement
+into pieces of lengths $j,k$ with total $s+2a+1$ and minimum at
+least $1+\lfloor(3a+1)/2\rfloor$. Extend from the fixed end
+copies of $T$ using the first counting observation. The resulting
+power of $L$ is
+\[
+ b_a+\max(0,j-p)+\max(0,k-p)\ \le\ s-a-1 .
+\]
+Indeed at $a=1$ the total is $s+3$ and both parts are at least
+three, so the sum of the two maxima is at most three. At $a=2$
+the total is $s+5$ and both parts are at least four, so that
+sum is at most four.
+\end{proof}
+
+\section{Overlaps on the longest cycles}
+
+On a cycle of length $2s$ write the labels as $v_i$ with indices
+modulo $2s$ in forward order. Denote the $h$-arc starting at
+$v_i$ by $F_i$ and the $s$-arc by $I_i$. A position $i$ is
+\emph{bad} when $F_i$ is unclean. Call a pair of opposite
+vertices active if more than $C_s$ arcs with those ends have
+all proper subarcs clean. Let $J_i$ denote this condition for
+$v_i,v_{i+s}$, so $J_i=J_{i+s}$. If $J_i$ fails and both
+$F_i,F_{i+1}$ are clean, then $I_i$ is clean.
+
+Use $X_a(i)$ to denote a heavy arc of length $s-a$ starting at
+$v_i$ for $a=1,2$, with $X_2$ always absent for $s=7,9$.
+Write $X_0(i)$ for $J_i$. Every $X_a(i)$ allows a fresh path of
+the indicated length avoiding any prescribed $10s$ labels
+internally. Two such fresh paths can always be chosen avoiding
+the original cycle internally and also each other internally.
+
+\begin{lemma}\label{conf}
+Suppose $X_a(i)$ and $X_c(j)$ hold, where $0\le a,c\le2$.
+\begin{enumerate}
+\item One cannot have $j-i=a+2c+1$ modulo $2s$.
+\item Among the four endpoints of the two indicated arcs, no
+two can bound a forward gap of length $s-a-c-1$ with no other
+endpoint strictly inside.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first statement, complete the arcs to cycles by two
+fresh paths. The original arcs overlap in a path with
+$s-2a-2c$ vertices. This count is positive for the allowed
+choices of $s,a,c$. Their union after completion has
+$2(s-a)+2(s-c)-(s-2a-2c)=3s$ vertices and $3s+1$ edges.
+For the second statement keep the complementary path on the
+original cycle after removing the open gap and its edges.
+All four endpoints are on this path. Add the two fresh paths.
+The result is connected and has minimum degree at least two
+since both ends of the retained path receive a new incident
+edge. It has
+\[
+ 2s-(s-a-c-2)+(s-a-1)+(s-c-1)=3s
+\]
+vertices and one more edge. Both configurations are forbidden.
+\end{proof}
+
+\begin{lemma}\label{rotation}
+There exists $i$ with at least one of the following properties.
+\begin{enumerate}
+\item $i$ is bad and $i+s$ is good.
+\item $i$ is bad and $i+s-1,i+s+1$ are good.
+\item $i+s-1,i+s,i+s+1$ are good and both $J_{i+s-1},J_{i+s}$
+fail.
+\end{enumerate}
+Here good means not bad.
+\end{lemma}
+\begin{proof}
+If the first choice fails, badness is periodic modulo $s$.
+If the second fails too, no bad position is isolated. At least
+one good position exists since the selected halves have clean
+proper subarcs. If all positions are good then the conditions
+$J_i$ cannot hold at adjacent positions by Lemma~\ref{conf}(1).
+Their period $s$ is odd, so two consecutive conditions fail.
+
+Suppose then that both kinds of positions occur and that the
+third choice also fails. Work on the actual cycle of length $2s$,
+using periodicity only of badness and $J$. Every bad position
+is covered by a singleton $X_1(i)$ at $i$ or by a pair
+$X_2(i)$ covering $i-1,i$. This follows by taking a shortest
+unclean subarc of $F_i$. A singleton cannot overlap a pair
+because all proper subarcs of a heavy arc are clean.
+
+\subsection*{The lengths of the good runs}
+Reindex so that position zero ends a bad run, followed by $t$
+good positions. There is an $X_a(0)$ for some $a\in\{1,2\}$.
+The next bad run starts with $X_c(t+c)$ for some $c\in\{1,2\}$.
+We have $t\ge2$. Indeed for $t=1$ the forward gap from $c+1$
+to $s-a$ violates Lemma~\ref{conf}(2).
+
+Also $J_1$ fails, by the gap from $1$ to $s-a$ using $X_a(0)$
+and $X_0(1)$. By reflection $J_{t-1}$ fails. To check the indices,
+reversing the cyclic order sends an $h$-arc at $i$ to one at
+$1-i$ modulo $s$, and an opposite pair at $i$ to one at $-i$.
+The statuses $J_1,\ldots,J_{t-1}$ alternate, since successive
+true values violate Lemma~\ref{conf}(1) and successive false
+values give choice three. Hence $t$ is even.
+
+\subsection*{The ends of the bad runs}
+We show that $X_1(0)$ is impossible, as is having both $X_2(-1)$
+and $X_2(0)$. If $t\ge3$, in either case $J_2$ fails by
+Lemma~\ref{conf}(1), which with the failure of $J_1$ suffices.
+If $t=2$, the bad position $s+3$ follows a good position and
+hence gives $X_c(s+2+c)$ for some $c\in\{1,2\}$, independently
+of the covering at position three. If $X_1(0)$ holds, use the
+gap from $s+2+c$ to $2s$ in Lemma~\ref{conf}(2). If $X_2(-1)$
+holds, use the gap from $s+2+c$ to $2s-1$ instead. The other
+endpoints are outside the gap in each case.
+
+Consequently a bad run has to end with a pair and the preceding
+pair cannot overlap that final pair by one position. The same
+holds at the beginning by reflection.
+
+\subsection*{The lengths of the bad runs}
+Suppose a bad run starts with $X_2(i)$ covering $i-1,i$.
+In particular $X_2(i+1)$ is impossible. Whenever $X_2(j)$ has
+been reached in this way and $X_2(j+1)$ is absent, either the
+run ends there or position $j+1$ is covered by $X_1(j+1)$ or
+$X_2(j+2)$. In the singleton case the run must continue through
+$j+2$, since it cannot end with a singleton. Neither $X_1(j+2)$
+nor $X_2(j+3)$ is possible by Lemma~\ref{conf}(2), using
+$X_2(j)$ and the gap from the start of the later arc to
+$j+s-2$. Also $X_2(j+2)$ would overlap the singleton.
+This is impossible. Thus the next pair $X_2(j+2)$ must occur,
+and $X_2(j+3)$ is excluded by the same gap. Induction proves
+that every bad run has even length.
+
+All the runs in the period $s$ therefore have even length,
+contrary to oddness. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{larger}
+The $2s$-cycles in Lemma~\ref{divide} have $O(NL^{s-1})$ lifts.
+\end{lemma}
+\begin{proof}
+Charge a lift to its lifted $F_i$ from Lemma~\ref{rotation},
+recording the choice. For fixed $F_i$, all possible complementary
+$(s+1)$-paths in $G$ pairwise meet internally. Otherwise two of
+them with $F_i$ give $h+2(s+1)-1=3s$ vertices and $3s+1$ edges.
+Choose one complement. Every complement contains one of its
+internal labels $z$ internally, so we can specify the label and
+position in $O(1)$ ways.
+
+Cut there. The shorter piece has length at most $(s+1)/2\le p$.
+By Lemma~\ref{short} exposing it takes $O(1)$ choices from its
+fixed starting copy and fixes the copy of $z$. The longer
+piece is a prefix or suffix of the complementary path and has
+length at most $s$. In choice one the middle $h$-arc
+$F_{i+s}$ of the complement is clean. Hence, after removing
+its outermost edge, the longer piece lies in a clean arc.
+In choice two both the initial and final $h$-arcs of the
+complement are clean, giving the same conclusion upon removing
+an edge at the other end if needed. In both cases there are
+$O(L)$ choices, since both end copies are fixed. In choice three
+both the initial and final $s$-arcs are clean, giving $O(1)$.
+
+Finally the first two choices have $O(NL^{h-1})$ possible
+charged lifts by the second counting observation, and the third
+has at most $NL^h$. This proves the claim.
+\end{proof}
+
+\section{Degree splitting and endpoint counts}
+
+Return to the graph $G$ after the deletions in
+Lemma~\ref{marks}. Let $d=2e(G)/n$. When $d<1$ the conclusions
+are immediate. Otherwise partition the incident edges of each
+vertex into blocks of $L=\lceil4d\rceil$ and at most one
+nonempty smaller block. Use one copy per block in $H$, keeping
+one copy of each isolate. With $N=n+R$ we have $R\le nd/L\le n/4$
+and at least $R$ full blocks. For degrees $D_x$ in $H$, put
+\[
+ \phi(u)=u\log u-u+1,\qquad
+ Z=\sum_{x\in V(H)}\phi(D_x/d),
+\]
+with $0\log0=0$. Then $Z\ge 2R$, since $\phi$ is nonnegative
+and $\phi(4)>2$.
+
+The number $W$ of ordered $s$-edge walks in $H$ satisfies
+\begin{equation}\label{walk}
+ W\ge nd^s\exp((s-1)(Z-R)/n)
+ \ge nd^s\big((N/n)^2+Z/n\big).
+\end{equation}
+Indeed, start a simple random walk with probabilities $D_x/(nd)$.
+These probabilities are stationary. The reciprocal probability
+of a walk is $nd$ times the product of the internal degrees.
+Its expectation is $W$, so taking logarithms and using Jensen
+gives the first bound since
+$\sum D_x\log D_x=nd\log d+d(Z-R)$.
+For the second use $s-1\ge6$, $Z\ge2R$ and $R\le n/4$.
+
+Discard walks with repeated labels or unselected projections.
+This costs $O(NL^{s-1})$. For repeated labels and vertex marks,
+specify the two positions and traverse in the order in which the
+later label is prescribed up to boundedly many options. For
+path marks the forbidden label lies strictly outside the marked
+subpath, so the same reasoning works after reversing if necessary.
+
+Join two copies in a simple graph $B$ when there is a surviving
+walk between them. Keep just one per ordered pair, consistently
+under reversal. Lemmas~\ref{divide}, \ref{smaller} and \ref{larger}
+show that only $O(NL^{s-1})$ further walks are discarded. Indeed,
+distinct lifts with the same endpoints give distinct paths in
+$G$. The corresponding cycle lifts, since the paths agree on
+their end copies and any common segments have unique lifts.
+There are boundedly many ways to divide a lifted cycle of length
+$2(s-a)$ and $O(L^a)$ ways to add the common segments. Counting pairs
+of walks bounds the number discarded. Consequently
+\begin{equation}\label{b}
+ 2e(B)\ge W-O(NL^{s-1}).
+\end{equation}
+
+The number $T$ of triangles of $B$ satisfies
+\[
+ T=O(N^2L^{s-1}).
+\]
+Concatenate the three chosen paths. Without a further label
+coincidence they would project to a forbidden $3s$-cycle. Pick
+two paths meeting in an extra label. Choose the first by its two
+end copies, and take the second from their prescribed common end.
+A specified step must reach a specified label of the first path,
+leaving at most $L^{s-1}$ choices. The last edge of $B$ is fixed.
+
+With $E=e(B)$, summing the common-neighbor bound at each edge
+of $B$ gives
+\[
+ 3T\ge \sum_x d_B(x)^2-NE\ge 4E^2/N-NE .
+\]
+Hence $2E\le N^2/2+O(NL^{s-1})$ by considering $E\ge N^2/4$.
+Together with \eqref{walk} and \eqref{b} this proves
+\begin{equation}\label{ineq}
+ nd^s (N/n)^2 +d^s Z\le N^2/2+O(nd^{s-1}).
+\end{equation}
+Thus $d^s\le n/2+O(d^{s-1})$, giving
+$d\le(n/2)^{1/s}+O(1)$. Adding the deleted edges proves
+the size bound.
+
+\section{Stability}
+
+Put $D=(n/2)^{1/s}$, $\eta=D^{-1}+\max(0,1-d/D)$.
+We will delete $O(\eta nD)$ edges to achieve bipartiteness.
+We may assume $\eta$ is sufficiently small, as otherwise
+all edges can be removed. Now $d=(1+O(\eta))D$.
+Equation \eqref{ineq} gives $Z=O(\eta n)$. Equations
+\eqref{walk} and \eqref{b} imply $E=N^2/4+O(\eta n^2)$,
+and $T=O(\eta n^3)$.
+
+For an edge $xy$ of $B$ write $U_x,U_y$ for the neighborhoods,
+and $T_x,T_y$ for the numbers of triangles through its ends.
+On averaging over edges,
+\[
+ \mathbb E[\,N-d_B(x)-d_B(y)+2|U_x\cap U_y|
+              +(T_x+T_y)/N\,]=O(\eta n).
+\]
+Indeed, the mean degree sum is at least $4E/N$, the mean
+intersection is $3T/E$, and $\sum_x d_B(x)T_x\le3NT$.
+The first four terms up to and including the intersection count
+the vertices in neither neighborhood or in both.
+Choose an edge attaining at most this average. Color the two
+exclusive neighborhoods differently and the $O(\eta n)$
+remaining vertices arbitrarily. There are only $O(\eta n^2)$
+monochromatic edges, since edges inside the neighborhoods
+contribute at most $T_x+T_y$.
+
+Use this coloring of $V(H)$ for the endpoints of walks in $H$.
+Only $O(\eta n^2)$ ordered $s$-walks have ends of the same color,
+by the total discard bound. Recolor each vertex $v$ by the more
+frequent endpoint color of walks of length $a=(s-1)/2$ starting
+there, breaking ties arbitrarily. This recoloring is simultaneous.
+There are only $O(\eta n)$ vertices of degree less than $d/2$,
+by the bound on $Z$. At most $O(\eta n L^a)$ walks of length $a$
+visit such a vertex, by choosing the visit and extending in both
+directions. All but $O(\eta n)$ starting vertices therefore have
+at least $(d/2)^a/2$ walks of length $a$. Indeed, for a start
+of degree at least $d/2$ with fewer walks, extend partial walks
+until length $a$ or their first visit to a low-degree vertex.
+At a leaf of length $j$ assign weight $(d/2)^{a-j}$. The total
+weight is at least $(d/2)^a$, since every nonleaf branches at
+least $d/2$ ways. Summed over all starts, leaves first visiting
+low degree at step $j$ have weight $O(\eta n L^a)$, which
+proves the assertion.
+
+For any monochromatic edge after recoloring away from these
+exceptional starts, taking a majority walk from each end gives
+$\gg d^{s-1}$ original walks with monochromatic ends and this
+middle edge. Walks may repeat vertices. Thus only
+$O(\eta n^2/d^{s-1})=O(\eta nD)$ edges remain monochromatic
+there. Delete these edges, edges incident to exceptional starts
+and edges touching split vertices. There are at most $2R\le Z$
+copies of vertices actually split, so these costs are also
+$O(\eta nD)$. This cut descends to $G$. Including the initial
+deletions completes the proof of Theorem~\ref{main}.
+
+\section*{Scope and verification}
+No equality statement or matching construction is claimed.
+The vertex marks suffice for arcs of length up to $s-3$ only
+because $2s-6\le(3s+1)/2$. At $s=15$ another length would
+require attention.
+The accompanying program tests the cyclic choices, constructs
+the prohibited unions and checks the numerical path splits.
+These finite diagnostics do not certify the written proof.
+
+\section*{AI assistance and publication record}
+Zachary J. Lewis is the sole human author. OpenAI Codex assisted
+with mathematical exploration, writing, literature searches and
+finite checks. This is an unrefereed preprint. The result has
+not been formalized or independently reviewed. Priority is uncertain.
+
+\noindent Published 17 December 2026, 17:40:52 UTC (09:40:52 PST).\\
+Original manuscript completed 17 December 2026, 17:12:48 UTC (09:12:48 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos614}{\texttt{problems/erdos614}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ep} T.~F. Bloom,
+\href{https://www.erdosproblems.com/614}{Erd\H{o}s Problem 614},
+and \href{https://www.erdosproblems.com/forum/thread/614}{discussion}.
+
+\bibitem{mt} Q. Tang with Ma,
+\href{https://github.com/QuanyuTang/erdos-614-turan-reduction}
+{Erd\H{o}s Problem 614, a Tur\'an-type reformulation},
+research note and computations.
+
+\bibitem{sh} Y. Shmalo,
+\href{https://doi.org/10.5281/zenodo.25072443}
+{Erd\H{o}s Problem 614 for fixed $k$}, December 2026.
+\href{https://github.com/yspennstate/erdos614}{Source and checks}.
+
+\bibitem{ko} B.~L. Koch,
+\href{https://doi.org/10.5281/zenodo.25134963}
+{Subgraphs of minimum degree two and Erd\H{o}s problem 614},
+version 4, December 2026. For the numerical comparison see the
+\href{https://aixiv.online/problems/erdos-614}{aiXiv summary}.
+
+\bibitem{nine} B. Stone with OpenAI Codex,
+\href{https://github.com/blakestone-x/math/tree/3f0473f3c24c5e06d5d3b06a6f6fd30a0e87bea8/Erdos-614-nine-vertices}
+{The sharp leading constant for nine-vertex windows in
+Erd\H{o}s Problem 614}, 12 December 2026.
+
+\bibitem{fifteen} B. Stone with OpenAI Codex,
+\href{https://github.com/blakestone-x/math/tree/3f0473f3c24c5e06d5d3b06a6f6fd30a0e87bea8/Erdos-614-fifteen-vertices}
+{Fifteen-vertex windows in Erd\H{o}s Problem 614}, 12 December 2026.
+\end{thebibliography}
+\end{document}

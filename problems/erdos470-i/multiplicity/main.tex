@@ -1,0 +1,624 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Prime multiplicities and short lists for the two-unit divisor equations},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Odd weird numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Prime multiplicities and short lists\\[3pt]for the two-unit divisor equations\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 17:40:52 UTC (09:40:52 PST)\par}
+\end{center}
+
+\begin{abstract}
+For odd $n>3$ with $\sigma(n)=2n\pm 2$ we obtain the
+computer-assisted bound $\Omega(n)\ge12$, counting multiplicity.
+The lower bounds become $16,26,41,51$ when the least prime is at
+least $5,7,11,13$, respectively. We also bound the number of
+solutions at a given scale. For sufficiently large $B$, there
+are at most $31$ solutions with both signs combined with no prime
+below $B$ and $\log n\le 2B^2$. In the same range there are at
+most $31$ distinct abundancy indices among all weird numbers.
+We combine a shifted-prime estimate with a simultaneous cost
+inequality for a family of divisor-sum determinants. The
+existence of an odd weird number remains open.
+\end{abstract}
+
+\section{Results}
+
+Write $\sigma(n)$ for the sum of all positive divisors, $I(n)=\sigma(n)/n$
+for the abundancy index, and $E(n)=\sigma(n)-2n$ for the signed excess.
+Let $\Omega(n)$ and $\omega(n)$ count prime factors with and without
+multiplicity. An integer $n$ is weird if $E(n)>0$ and no subset of its
+distinct proper divisors sums to $n$. By taking complements, the latter
+condition says that no such subset sums to $E(n)$. Thus every odd
+$n$ with $E(n)=2$ would be weird and would answer Erd\H{o}s
+Problem~470(i) \cite{ep} affirmatively.
+
+\begin{theorem}\label{finite}
+Suppose $n>3$ is odd, $|E(n)|=2$, and every prime divisor of $n$
+is at least $P$. The following bounds hold.
+\[
+\begin{array}{c|rrrrr}
+ P &3&5&7&11&13\\ \hline
+ \Omega(n)\text{ at least}&12&16&26&41&51
+\end{array}
+\]
+\end{theorem}
+
+Li, Ma and Zhang \cite{lmz} obtained $\omega(n)\ge6$ for the
+positive sign. The computations in \cite{mez,old} treat both signs
+through six distinct primes. Regnier \cite{reg} reports a
+seven-prime exclusion for odd weird numbers, and treats restricted
+families at higher ranks. Theorem~\ref{finite} measures a different
+quantity. For instance an excess-two solution on eight distinct
+primes would need at least four additional prime copies. There is
+no size bound. The proof uses two finite enumerations.
+
+\begin{theorem}\label{list}
+Let $B$ be sufficiently large. Among integers $n>1$ with all
+prime divisors at least $B$ and $\log n\le C B^2$, the last row
+of the table bounds each of the following counts separately.
+\begin{enumerate}
+\item The number of solutions to $|E(n)|=2$, combining both signs.
+\item The number of distinct values of $I(n)$ on weird numbers.
+\end{enumerate}
+\[
+\begin{array}{c|rrrrrrr}
+ C&1.78&1.90&1.96&2&2.01&2.02&2.027\\ \hline
+ \text{upper bound}&2&7&15&31&63&127&255
+\end{array}
+\]
+\end{theorem}
+
+Regnier's notes \cite{det,shift,uniq} give a two-integer
+determinant, a shifted-prime bound, and uniqueness of the index
+up to coefficient $1.7$ in a related small-error problem.
+We use those ideas. Our main step is a simultaneous estimate
+for many integers, retaining the higher cost when two exponents
+agree above the minimum. We give the analytic details below.
+All logarithms are natural. No effective starting value of $B$
+is asserted.
+
+\section{Counting prime factors with multiplicity}
+
+Fix a sign $E=\pm2$. We have $\gcd(n,\sigma(n))=1$. Every proper
+divisor is deficient. Indeed $n$ cannot be a prime power in
+the positive case. For $p^a$ exactly dividing $n$, put $u=n/p^a$.
+Then $E(n/p)=(E-\sigma(u))/p<0$, and $I$ is increasing under
+divisibility. For each product $t$ of some of the full powers,
+$\gcd(t,\sigma(t))=1$ as well.
+
+The enumeration fixes full powers in increasing prime order.
+Put $s=\sigma(t)$, $d=2t-s>0$, and let $r$ be the remaining
+allowance in $\Omega$, starting at one below the proposed bound.
+For a single final prime $q$ of exponent $1\le a\le r$, test
+\[
+       (2t-dq)\sigma(q^{a-1})=d+E .
+\]
+This follows by multiplying the geometric sum. Necessarily
+$(s-2)/d\le q\le 2t/d+1$. The lower bound follows by comparison
+with $tq$ and $I(n)\le 2+2/(tq)$. For the upper bound, a negative
+right side requires $d=1$ and then $q=2t+1$. A zero left coefficient
+can give a solution only if $d=2$ and $q=t$, impossible for a
+fresh prime.
+
+When at least two bases remain, the next prime $p$ satisfies
+\begin{equation}\label{range}
+              s/d<p\le(2tr+2)/d .
+\end{equation}
+Indeed $tp$ is deficient. Saturating the remaining factors gives
+\[
+ \frac{s}{2t}\ge(1-1/(tp))(1-1/p)^r
+                \ge1-1/(tp)-r/p.
+\]
+For small $p$ we also use the product of $q/(q-1)$ over the $r$
+consecutive primes beginning with $p$ as an upper bound for the
+remaining index. If the product times $s/t$ is at most
+$2-2/(tp)$, we can stop by strict saturation and monotonicity.
+For $r>2$ try all exponents from $1$ through $r-1$, keeping only
+deficient and coprime continuations. The upper endpoint in
+\eqref{range} for these loops is checked against the prime table
+before any truncation could occur. In the single-prime test
+one may stop after $|(2t-dq)\sigma(q^{a-1})|\ge d+2$
+when the coefficient is nonzero, since the magnitude then
+increases. The other program instead stops once the trial
+excess exceeds two, by the prime-power recurrence.
+
+\subsection*{Two final primes}
+
+If $r=2$ and two bases remain they are linear, say $p<q$.
+The equations are
+\[
+ dpq=s(p+q+1)-E,\qquad (dp-s)(dq-s)=2st-dE=:H.
+\]
+Let $L$ be the lower endpoint for $p$ after ordering and
+\eqref{range}. Then $p\le(s+\sqrt H)/d$. For $p$ below a chosen
+split $U\ge L$ test $q=(s(p+1)-E)/(dp-s)$ by division.
+For $p\ge U$ the sum $V=p+q$ lies in
+\[
+ 2U+1\le V\le U+\frac{s(U+1)-E}{dU-s},\qquad
+ s(V+1)\equiv E\pmod d .
+\]
+Indeed the derivative of the sum as a function of $p$ is
+$1-H/(dp-s)^2\le0$ over the indicated domain. The congruence
+selects one class modulo $d/\gcd(s,d)$. For each such sum test
+the discriminant $V^2-4(s(V+1)-E)/d$. The choice of $U$ affects
+only speed.
+
+The second program shifts the variables. Use $h=6$ if $3\mid t$
+and $h=2$ otherwise. In the former case neither prime can be $2$
+modulo three, by coprimality. Round $L$ up to $1$ modulo $h$ and
+put $p=L+hx$, $q=L+hy$. Then
+\[
+ A(x+y)+Dxy=K,\quad A=h(dL-s),\quad D=dh^2,\quad
+ K=s(2L+1)-dL^2-E.
+\]
+For $0\le x<T$ test by division. Otherwise put $z=x+y$.
+Since $(x-T)(y-T)\ge0$,
+\[
+  2T+1\le z\le(K+DT^2)/(A+DT),\qquad Az\equiv K\pmod D .
+\]
+Again use the discriminant. This program also recomputes final
+power sums by recurrence and generates its prime table by trial
+division. The two implementations share the mathematical reduction.
+Both allow extra composite trials at the end and would abort on
+any unexpected integral candidate.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$P$ & First visits & Second visits & First sum tests & Second sum tests\\
+\midrule
+3 & 440332 & 440949 & 21612060 & 729111 \\
+5 & 53005 & 53160 & 2898 & 1003 \\
+7 & 130423 & 130452 & 0 & 0 \\
+11 & 1413511 & 1413511 & 0 & 0 \\
+13 & 82619 & 82619 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Visits count calls including the initial product. Each run
+returns just $n=3$, of deficiency two, when $P=3$, and nothing
+for the other cutoffs. This proves Theorem~\ref{finite} subject
+to the finite checks.
+
+\section{A simultaneous supply of even exponents}
+
+Put $\alpha=0.557$. We include a slightly weakened version of
+the shifted-prime argument of \cite{shift}. In particular we do
+not need its two-variable correction. We use the prime number
+theorem with the classical error term, Bombieri--Vinogradov,
+Brun--Titchmarsh and the Selberg upper bound \cite{ik}.
+
+\begin{lemma}\label{shiftlem}
+For fixed $0<A<D$ and fixed $K>0$, at least a proportion
+$\alpha-o(1)$ of the primes $p\in(AX,DX]$ have a prime divisor
+of $p+1$ exceeding $K\sqrt X$. For $0<\eta<1/4$ the proportion
+having a prime divisor of $p+1$ above $X^{1-\eta}$ is
+$O_{A,D}(\eta)+o(1)$.
+\end{lemma}
+\begin{proof}
+First take $K=1$. For a uniformly sampled prime in the interval,
+use the numbers $x=\log \ell/\log X$ for prime factors $\ell$
+of $p+1$, with repetitions. Write $Z$ for the sum over
+$x\le1/4$, and call $1/4<x\le1/2$ the middle range. Then
+\[
+ \mathbb E Z\longrightarrow1/4,\qquad
+ \mathbb E Z^2\longrightarrow3/32,\qquad
+ \mathbb E\sum_{\rm middle} f(x)\longrightarrow
+        \int_{1/4}^{1/2} f(x)\frac{dx}{x}
+\]
+for continuous $f$.
+
+Here are the averaging details. The expected log weight of extra
+copies divided by $\log X$ is $o(1)$. For $\ell^j\le\sqrt X$,
+$j\ge2$, Brun--Titchmarsh bounds it by a constant times
+$\sum_{\ell\ {\rm prime},\,j\ge2}(\log\ell)/(\ell^j\log X)=o(1)$,
+where $\ell$ is prime. Above $\sqrt X$, counting multiples gives
+$o(1)$ as well, since the number of prime powers of exponent at
+least two through $y$ is $O(\sqrt y\log y)$ and partial summation
+bounds their reciprocal tail. The total normalized weight is
+bounded, so extra copies also have negligible effect on the square.
+Use just distinct primes, with the two upper cutoffs initially
+reduced by a small fixed $\delta>0$. For a single factor and for
+an ordered pair of different small factors, the relevant moduli
+$\ell$ and $\ell_1\ell_2$ are at most $X^{1/2-\delta}$.
+Bombieri--Vinogradov at both interval endpoints replaces each
+divisibility indicator in the average by $1/\varphi$ of its
+modulus with total error $o(1)$, since the coefficients are
+bounded and each modulus occurs at most twice per sum. The removed
+strips cost $O(\delta)+o(1)$ by Brun--Titchmarsh for singles
+and boundedness of $Z$ for the square. Let $\delta$ decrease to
+zero. The prime reciprocal measure gives $dx/x$ on fixed
+subintervals of $(0,1]$, and Mertens' log-weighted formula also
+handles zero. For the second moment the diagonal contributes
+$\int_0^{1/4}x\,dx=1/32$ and the distinct terms contribute
+$(1/4)^2$.
+
+Set $a=0.11$, $c=2.1$, $w=0.65$, $b=2c(1-a-w)$,
+$u=(1-c(1-a-w)^2-bw)/2$ and
+\[
+ F(z)=c(z-a)^2,\qquad f(x)=\max\{1-F(1-x),u+bx\}.
+\]
+The indicator of no factor above $\sqrt X$ is at most
+$F(Z)+\sum_{\rm middle}f(x)+o(1)$. In fact on this event
+$Z+\sum_{\rm middle}x=1+O(1/\log X)$. With no middle terms
+use $F(1)>1$, with one use the first term of the maximum, and
+with two use the tangent to $1-F(1-y)$ at $y=w$ with $y$
+the sum of the two terms. Three or more suffice since
+$f(x)\ge f(1/4)>1/3$. On the complementary event all terms
+are nonnegative. The mean upper bound is strictly below $0.443$
+in the limit. Indeed \texttt{constants.py} verifies
+\[
+ c(3/32-a/2+a^2)+\sum_{i=5000}^{9999}
+               \frac{f((i+1)/20000)}{i}<0.443,
+\]
+using the increasing function $f$ to bound its integral.
+Changing the threshold by a fixed factor costs $o(1)$ by
+Brun--Titchmarsh and the prime reciprocal estimate.
+
+For the upper tail write $p=h\ell-1$ with $h\le(D+1)X^\eta$
+even. The Selberg sieve for the two linear forms $m,hm-1$
+gives, uniformly for $Y=(D X+1)/h$,
+\[
+ \#\{m\le Y:m,hm-1\text{ prime}\}\ll
+ \frac{Y}{\log^2 Y}\prod_{l\mid h,\ l>2\ {\rm prime}}\frac{l-1}{l-2}.
+\]
+To see uniformity, the local number $\rho(l)$ of forbidden
+residues is one if $l\mid h$ and two otherwise. At $z=Y^{1/5}$
+the Selberg denominator is
+$\sum_{d\le z}\mu^2(d)\prod_{l\mid d}\rho(l)/(l-\rho(l))$.
+It is at least half the unrestricted product over primes through
+$z^{1/10}$ for large $Y$. With those product weights the mean
+of $\log d$ is at most $2\sum_{l\le z^{1/10}}(\log l)/l
+\le(1/5+o(1))\log z$. Mertens now gives the displayed bound.
+The error from counting residue classes in the squared sieve
+weights is $O(z^2\log^5(2z))$, since the weights have absolute
+value at most one and the sum over least common multiples is
+bounded by the summatory sixfold divisor function. Primes below
+$z$ in either form add $O(z)$.
+The product over $l\mid h$ has bounded average, by expanding it
+and using convergence of $\prod_{l>2}(1+1/(l(l-2)))$. Summing
+over $h$ with weight $1/h$ proves the second assertion.
+\end{proof}
+
+From now on set $Y=B^2$. We first consider any fixed number $k$
+of integers $n_i$ with all prime factors at least $B$ and
+\begin{equation}\label{candidate}
+ \log n_i\le C Y,\quad I(n_i)=2+o(1/\log B),\quad
+             0<|E(n_i)|\le B^7.
+\end{equation}
+In any fixed interval $(AY,DY]$ a proportion at least
+$\alpha-o(1)$ of primes have even exponent in \emph{all}
+$n_i$, counting absence as zero. Indeed for each $n_i$ the sum
+of reciprocals of missing primes in $[B,Y]$ is $O(1/\log B)$.
+To see this, the reciprocal sum of primes in its support is
+at least $\log2-o(1/\log B)$ by saturation
+$I(n_i)\le\prod_{p\mid n_i}p/(p-1)$, the full interval contributes
+$\log2+o(1/\log B)$, and the primes above $Y$ in the support
+contribute $O(1/\log B)$ by the size bound. Also at most seven
+primes divide $\gcd(n_i,\sigma(n_i))$.
+
+By Lemma~\ref{shiftlem} we may take primes $p$ with a prime
+$l\mid p+1$ in $(B,Y^{1-\eta}]$, losing $O_{A,D}(\eta)+o(1)$
+in proportion. Discard those with such an $l$ missing from some
+support or common to some $n_i,\sigma(n_i)$. For fixed $\eta$
+the additional loss is $o(1)$ by Brun--Titchmarsh, which bounds
+the proportion for each $l$ by $O_{A,D,\eta}(1/l)$.
+At the primes retained an odd exponent would give
+$l\mid p+1\mid\sigma(n_i)$, impossible. Send $\eta$ to zero.
+This proves the assertion for the common set without any
+independence assumption.
+
+\section{Charging several determinants together}
+
+Suppose the $k$ indices in \eqref{candidate} are pairwise
+different. Write $e_i(p)=v_p(n_i)$. For a pair of exponents
+$i,j$ put
+\[
+ D(i,j)=\min(i,j)+\gcd(i+1,j+1)-1 .
+\]
+We use Regnier's determinant observation \cite{det}. For two
+different members $m,n$, the nonzero integer
+\[
+          E(m)n-E(n)m=\sigma(m)n-\sigma(n)m
+\]
+is divisible by $\gcd(m,n)$ times
+$\prod_p \frac{p^{\gcd(v_p(m)+1,v_p(n)+1)}-1}{p-1}$, where the
+product is of the geometric sums. Indeed each sum divides the
+corresponding local sum on either side. These factors can be
+removed from both divisor sums while the common factor of $m,n$
+can be removed from the other factors. This proves
+\begin{equation}\label{det}
+       \sum_p D(v_p(m),v_p(n))\log p\le(C+o(1))Y
+\end{equation}
+by the error bound in \eqref{candidate}.
+
+\begin{lemma}\label{charge}
+Fix $k\ge2$, $0<\lambda\le3$ and $t=\lambda/(k-1)$.
+For $0\le l\le k$ define
+\[
+ G_l=l+t l(l-1)+\min_{m=0,\ldots,l}
+                    \{m(1-t(l+1))+2tm^2\}.
+\]
+At a prime $p$ in $l$ supports, put $c_p=2$ if all the
+exponents there are even, and $c_p=1$ otherwise. Then
+\[
+         \sum_i e_i(p)+t\sum_{i<j}D(e_i(p),e_j(p))
+                      \ \ge\ c_p G_l .
+\]
+\end{lemma}
+\begin{proof}
+Write $c=c_p$. Each exponent is a multiple of $c$. Among the
+$l$ positive ones let $m$ be the number at least $2c$ and $v$
+the number exactly $2c$. Their total in units of $c$ is at least
+$l+2m-v$. Each pair of positive exponents contributes at least
+two units of $D$, except the $m(l-m)$ pairs with one exponent $c$
+and one larger, which contribute at least one. The
+$\binom v2$ pairs with both equal to $2c$ contribute four each.
+The correction to $l+t l(l-1)$ is therefore at least
+\[
+         2m+t(m^2-lm)-v+t(v^2-v), \qquad 0\le v\le m\le l.
+\]
+A minimum is attained at $m=v$. Indeed if $m>v$, lowering $m$
+does not increase the expression when $2+t(2m-1-l)\ge0$.
+Raising $v$ does not increase it when $2tv\le1$. If the latter
+fails, $2m-1\ge 2v+1>1/t+1$, so the former holds because
+$t(l-1)\le3$. Repeating gives equality of the two counts and
+the claimed minimum.
+\end{proof}
+
+For the values below write $J_l=G_l-G_{l-1}$, $1\le l\le k$.
+They are positive and nondecreasing, as checked by exact arithmetic.
+We include the single-number case with $\lambda=0$, $G_0=0$,
+$G_1=J_1=1$, where the charge bound is immediate. Put
+\[
+          Z=2^\alpha\left(\prod_{l=1}^k J_l\right)^{1/k},
+          \qquad X=ZY,\qquad \rho=\frac1{X\log X}.
+\]
+Summing $\log n_i$ and $t$ times \eqref{det} over pairs bounds
+the total charge, weighted by $\log p$, by
+$k(1+\lambda/2)(C+o(1))Y$. At a prime in $l$ supports use the
+first $l$ charges $c_p J_j$, and put $U(p)=\log(p/(p-1))$.
+Saturation gives
+\begin{align*}
+ k\log2 &\le \rho k(1+\lambda/2)(C+o(1))Y+o(1/\log B)\\
+ &\quad+\sum_{j=1}^k\sum_{p\ge B}
+          (U(p)-\rho c_p J_j\log p)_+ .
+\end{align*}
+Here $x_+=\max(x,0)$. For any fixed $J>0$ the prime number
+theorem and Mertens' estimate with the classical error give
+\begin{equation}\label{mass}
+ \sum_{p\ge B}(U(p)-\rho J\log p)_+
+ =\log2+\frac{\log(Z/J)-1+o(1)}{\log X}.
+\end{equation}
+In fact the cutoff is $(1+o(1))X/J$. Sum $U(p)$ up to it
+to get the difference of the log log terms, with error
+$o(1/\log X)$, and subtract $\rho J$ times the Chebyshev sum.
+
+Replacing $J$ by $2J$ only on the common even-exponent primes
+saves at least $(\alpha\log2-o(1))/\log X$. To see this, on
+compact positive intervals of $y=p/X$ the saving times $X$
+tends uniformly to $(1/y-J)_+-(1/y-2J)_+$. The function is
+nonnegative and has integral $\log2$ over $y>0$. Lower Riemann
+sums, the common proportion above and the prime number theorem
+give the claim by exhaustion. Thus the logarithmic terms in
+\eqref{mass} cancel by the definition of $Z$, leaving
+\begin{equation}\label{final}
+          C\ \ge\ K_k-o(1),\qquad K_k=\frac{Z}{1+\lambda/2}.
+\end{equation}
+
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$k$&1&3&8&16&32&64&128&256\\
+$\lambda$&0&1&2.3&3&3&3&3&3\\
+$K_k$ exceeds&1.4712&1.78&1.90&1.96&2&2.01&2.02&2.027\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The checks use $2^\alpha>1.4712$ by taking thousandth powers,
+then compare rational $k$th powers. For $|E(n)|=2$ and $n>1$
+the hypotheses \eqref{candidate} hold in the stated range.
+Distinct solutions have distinct indices because the two signs
+are on opposite sides of two and within a sign the excess is
+fixed. This proves the first part of Theorem~\ref{list}.
+
+\section{From weird numbers to small errors}
+
+We justify the second count in Theorem~\ref{list}. This step
+uses the dense interval and prime insertion methods
+of \cite{band,uniq}. We give the argument for the size range
+needed here.
+
+Let $N$ be weird with all prime factors at least $B$ and
+$\log N\le2.027B^2$. As in Section~3, abundance alone and the
+size bound imply that primes missing from the support in
+$[B,B^2]$ have reciprocal sum $O(1/\log B)$. Thus for a
+sufficiently large fixed $F$ there are $h\gg B/\log B$ prime
+divisors in $[B,FB]$, by the prime reciprocal estimate
+$(\log F+o(1))/\log B$ there. Let $m$ contain the full powers
+of those $h$ primes and no other factors. Write
+$L(m)=\sigma(m)-m$.
+
+\begin{lemma}\label{central}
+For sufficiently large $B$, subset sums of the proper divisors
+of $m$ contain the integer interval
+$[R,L(m)-R]$ with $R=\lceil B^3\rceil$.
+\end{lemma}
+\begin{proof}
+Reserve one of the primes, $b$. Among the remaining primes
+choose disjoint adjacent pairs in sorted order. A positive
+proportion have differences $O(\log B)$ by the total span.
+One difference $d=O(\log B)$ therefore occurs on
+$\gg B/\log^2 B$ disjoint pairs. Pick $\lceil B/\log^3 B\rceil$
+such pairs. Taking exactly one member from each supplies a
+progression of difference $d$ and span at least $B/\log^3 B$.
+
+Use additional disjoint pairs of difference divisible by $d$
+and between $\log^4 B$ and $B/\log^4 B$. They are available as
+long as at least $h/2$ primes remain. Indeed split $[B,FB]$
+into $O(\log^4 B)$ intervals of length at most $B/\log^4 B$
+and split each by residues modulo $d$. If no pair were available,
+each piece would have at most $1+\log^4 B$ members, too few.
+Choosing one member of each new pair extends the progression
+by its difference, since that difference is within the current
+span. Continue to span at least $(d+3)FB$, using only
+$O(B/\log^3 B)$ pairs in all.
+
+Subsets of $d-1$ further primes cover all residues modulo $d$.
+Each prime is a unit there, so adding it as an optional weight
+increases the number of attainable residues until all occur.
+These subset sums are in $[0,(d-1)FB]$. Translating the progression
+by them therefore gives an integer interval of length at least
+$3FB$. The total of the weights committed so far is
+$O(B^2/\log^3 B)$. Appending every remaining prime other than
+$b$ extends the interval by its value, as its value is smaller
+than the length. We obtain a central interval with both endpoint
+losses at most $O(B^2/\log^3 B)$ and length $\gg B^2/\log B$.
+
+Take also the $b$-multiples of this entire list of prime weights.
+They are distinct proper divisors, disjoint from the first list.
+The first interval bridges steps $b$, so together we have a
+central interval with losses $O(B^3/\log^3 B)$ and length
+$\gg B^3/\log B$. Append all other proper divisors in increasing
+order. Those with at most two prime factors counted with
+multiplicity fit immediately into the length.
+
+For a later divisor $z$ with $\Omega(z)\ge3$, if at least half
+the prime bases are absent from $z$, remove any three prime
+copies and insert any two distinct absent primes. Otherwise
+fix a prime whose exponent in $z$ is below its full value, remove
+two different present primes other than this prime and insert
+one copy of the fixed prime. In either case there are $\gg h^2$
+different smaller divisors of size $\gg z/B$ and all have already
+been included. Their sum exceeds $3z$ for large $B$. The losses
+are still $o(B^3)=o(z)$, so the available interval takes $z$
+as well. This proves the claim.
+\end{proof}
+
+The initial width in integers $T=L(m)-2R+1$ satisfies
+$T\gg m/\log B$, by summing the divisors $m/p$ for the $h$
+primes. Also $\log m\gg B$. Increase $m$ through the remaining
+full prime powers in order while the next prime $q$ satisfies
+$qR\le T$. Indeed the proper sums of $m$ have consecutive gaps
+at most $R$ by Lemma~\ref{central}, including at the ends.
+For the $j$th copy of $q$ append $q^j$ times the proper divisors
+of the original $m$ and then $m q^{j-1}$. The width at the
+start of this step is at least $q^{j-1}T$, so it bridges
+the scaled gaps. The second weight fits since
+$q L(m)\ge m$. The losses stay at most $R$ and the asserted
+width bound propagates since $(L(u)-2R+1)/u$ increases under
+multiplication. Repeat with the enlarged $m$.
+
+At a stop, including completion $m=N$, we cannot have $I(m)=2$
+or a representation of $m$ by its proper divisors, by scaling.
+If $m$ is abundant then $0<E(m)<R$ by complementation. If it
+is deficient, a next prime $q\gg m/(R\log B)$ is necessary.
+The remaining prime count is $O(B^2/\log B)$, so saturation and
+abundance imply
+\[
+       0<2m-\sigma(m)\le 2m\,\omega(N)/q\ll B^5 .
+\]
+Hence $m$ satisfies \eqref{candidate}, since $\log m\gg B$.
+By \eqref{final} at $k=1$, $\log m\ge(1.4712-o(1))B^2$.
+A next prime at a stop would give
+$\log N\ge 2\log m-O(\log B)>2.027B^2$. Thus $m=N$ and
+$E(N)<R$. Selecting one representative per index and applying
+\eqref{final} proves the second count.
+
+\section*{Scope and prior work}
+The finite exclusions concern multiplicity. The asymptotic
+bounds concern short lists and give no explicit least prime
+from which to apply the table. They permit isolated solutions.
+The two-integer estimate, shifted-prime approach and interval
+reduction have antecedents in Regnier's research notes
+\cite{det,shift,uniq,band}. The shifted-prime constant used
+here is weaker than the one there. The new estimate proposed
+here charges all pair determinants and the exponents of the
+whole family simultaneously. Searches on GitHub, arXiv and
+public problem discussions on 17 December 2026 did not locate
+these two tables. Priority remains uncertain.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with the mathematical
+derivations, programming, internal review and manuscript preparation.
+Run \texttt{sh verify.sh} with Python 3.10 or newer and assertions
+enabled. Two exact programs check Theorem~\ref{finite}. Rational
+checks verify the numerical inequalities used in the proof of
+Theorem~\ref{list}. The analytic arguments are written proofs.
+Neither independent human review nor formal verification has
+been completed.
+
+\noindent\textbf{Publication record.} Published 17 December 2026, 17:40:52 UTC (09:40:52 PST).\\
+Original manuscript completed 17 December 2026, 17:09:12 UTC (09:09:12 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/multiplicity}{\texttt{problems/erdos470-i/multiplicity}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{ep} T.~F. Bloom, \href{https://www.erdosproblems.com/470}
+{Erd\H{o}s Problem 470}, part I.
+\bibitem{lmz} Y. Li, L. Ma and J. Zhang,
+\href{https://doi.org/10.5486/PMD.2013.5125}
+{Odd solutions of $\sigma(n)-2n=2$ have at least six distinct
+prime factors}, Publ. Math. Debrecen \textbf{82} (2013).
+\bibitem{mez} Mezrait, \href{https://github.com/Mezrait/erdos470}
+{Odd solutions of $\sigma(m)=2m-2$ and $\sigma(m)=2m+2$ have
+at least seven distinct prime factors}, code and logs.
+\bibitem{old} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos470-i/bridges}
+{Odd integers with divisor sum two units from twice their value},
+preprint and computations (2026).
+\bibitem{reg} A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/tree/7580fedcdc31c770290b30ea3fc725aba17452ee}
+{Erd\H{o}s Problem 470(i)}, research repository. The next four
+references are notes at the same revision.
+\bibitem{det} A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/taildet.md}
+{Uniqueness with shared primes at unequal exponents}.
+\bibitem{shift} A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/shiftpair.md}
+{A two-factor inequality for large prime divisors of $s+1$},
+and \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/pairmajor.md}
+{Forced powers of three in the divisor sum of a rough weird integer}.
+\bibitem{uniq} A. Regnier, \href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/pilot/roughdensity.md}
+{A common divisor outside a small exceptional set}.
+\bibitem{band} A. Regnier,
+\href{https://github.com/AndrewRegnier/erdos-470/blob/7580fedcdc31c770290b30ea3fc725aba17452ee/research/erdos470/constructive/elementary228.md}
+{Starting a prime window by short differences}.
+\bibitem{ik} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, American Mathematical Society, 2004.
+\end{thebibliography}
+\end{document}
