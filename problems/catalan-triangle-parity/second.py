@@ -44,12 +44,12 @@ def all_ones(n):
 print("Second check, Guo-Zeng Section 7")
 
 # Quotient parities from valuations: Q = S / C(2n-1,n) is odd iff v2(S) = v2(C(2n-1,n)).
+PAIRS = [(0, 3), (0, 5), (0, 7), (2, 3), (2, 5), (4, 3), (6, 7), (1, 2), (3, 2), (1, 4), (5, 4), (1, 6)]
 for n in range(1, NMAX + 1):
     H = C(2 * n - 1, n)
     B = [C(2 * n - 1, n - k) - C(2 * n - 1, n - k - 1) for k in range(n + 1)]
     assert B[0] == 0 and all(b > 0 for b in B[1:])
-    for (m, p) in [(0, 3), (0, 5), (0, 7), (2, 3), (2, 5), (4, 3), (6, 7),
-                   (1, 2), (3, 2), (1, 4), (5, 4), (1, 6)]:
+    for (m, p) in PAIRS:
         S = sum(k ** m * B[k] ** p for k in range(1, n + 1))
         assert S % H == 0
         odd = val2(S) == val2(H)
@@ -59,11 +59,11 @@ for n in range(1, NMAX + 1):
             assert odd == all_ones(n), (m, p, n)
         else:
             assert odd == (n == 1), (m, p, n)
-print("n <= %d: quotient parity = rule (m = 0: odd part 2^c - 1; m even >= 2: n = 2^a - 1;"
-      " p even: n = 1)" % NMAX)
+print("n <= %d, %d pairs (m, p): quotient parity = rule (m = 0: odd part 2^c - 1; m even >= 2: n = 2^a - 1;"
+      " p even: n = 1)" % (NMAX, len(PAIRS)))
 
 # The 2-adic valuation of Q for the 7.3 sums, against the corrected statement.
-cases = {}  # (s, special?) -> number of sums tested
+cases, slack = {}, {}  # (s, special?) -> number of sums tested; s -> least v2(Q) - 2s off the special n
 for n in range(3, VMAX + 1):
     H = C(2 * n - 1, n)
     B = [C(2 * n - 1, n - k) - C(2 * n - 1, n - k - 1) for k in range(n + 1)]
@@ -80,10 +80,11 @@ for n in range(3, VMAX + 1):
                 assert vq == 2 * s - 1, (n, r, s, vq)
             else:
                 assert vq >= 2 * s, (n, r, s, vq)
+                slack[s] = min(slack.get(s, vq - 2 * s), vq - 2 * s)
 for s in (1, 2, 3, 4):
     assert cases[s, True] > 0 and cases[s, False] > 0
-    print("s = %d, %d <= n <= %d, r in {0, 1, 3}: v2(Q) = 2s - 1 in %d special cases, >= 2s in %d others"
-          % (s, 4 ** s - 1, VMAX, cases[s, True], cases[s, False]))
+    print("s = %d, %d <= n <= %d, r in {0, 1, 3}: v2(Q) = 2s - 1 in %d special cases, >= 2s in %d others (least excess %d)"
+          % (s, 4 ** s - 1, VMAX, cases[s, True], cases[s, False], slack[s]))
 
 # Chains, enumerated. For odd n and t >= 1 the number of chains n = z_0 >= z_1 >= ... >= z_t
 # with C(z_{i-1}, z_i) C(2n, n - z_i) odd for i = 1..t and z_t = 1 has the parity of G_t(n).

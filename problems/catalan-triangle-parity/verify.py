@@ -143,13 +143,15 @@ print("v2(Q) = a - 1 at n = 2^a - 1 (a = 2..8) and v2(Q) = 2s - 1 at n = 2^a + 1
       " for s = 1, 2, 3 and r = 0, 1, 2")
 
 # 4. Inner sums: v!^2 h_R(v+1) = (2v+1)! e_R(v+1), and u e_R(u) = u mod 2.
+cnt_inner = 0
 for R in range(7):
     e = ecoef(R, 26)
     for v in range(25):
         h = sum(k ** (2 * R + 1) * comb(2 * v + 2, v + 1 - k) for k in range(v + 2))
         assert factorial(v) ** 2 * h == factorial(2 * v + 1) * e[v + 1]
+        cnt_inner += 1
     assert all((u * e[u] - u) % 2 == 0 for u in range(27))
-print("Lemma (inner sums) checked for R <= 6, v <= 24")
+print("Lemma (inner sums) checked in %d cases (R <= 6, v <= 24)" % cnt_inner)
 
 # 5. Chain identity: 2 n^p sum_k k^m B^p = C(2n,n) G_{p-2}(n), m + p odd.
 cnt = 0
@@ -196,6 +198,7 @@ print("Even-n reduction checked in %d cases (n <= %d)" % (cnt, NMAX))
 
 # 8. The case p = 2: Q = sum_j C(N,j)^2 f_r(j+1), f_r(u) = 2u - 1 mod 4 for r >= 1,
 #    sum_j C(N,j)^2 (2j+1) = (N+1) C(2N,N), and Q = 2 [N a power of two] mod 4 for N >= 2.
+cnt_p2 = 0
 for r in range(6):
     f = [1] * 302
     for _ in range(r):
@@ -211,7 +214,8 @@ for r in range(6):
         if N >= 2:
             pw = N & (N - 1) == 0
             assert (Q - (2 if pw else 0)) % 4 == 0
-print("Case p = 2 checked for r <= 5, n <= 200")
+        cnt_p2 += 1
+print("Case p = 2 checked in %d cases (r <= 5, n <= 200)" % cnt_p2)
 
 # 9. The q-analogue used for even n (Guo and Wang, Theorem 1.3 with j = 0), n <= 12.
 

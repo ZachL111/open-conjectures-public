@@ -6,6 +6,8 @@
 
 Searches on 16 December 2026, before and after the proofs. Semantic Scholar lists 34 citing records and OpenCitations 17; OpenAlex refused requests that day. The fourteen citing papers on arXiv were read in full, the others as abstracts or open pages, and five journal papers as metadata only. None proves, refutes or corrects the three conjectures. Integrality of the quotients for all n is a theorem of Guo and Wang (2017) and is credited.
 
+A later search on 17 December through OpenAlex, which answered then, found 32 citing records and nothing on the three conjectures. It found two older sources for the integrality at m = 0, p = 3, which version 2 of the paper cites.
+
 ## Round one, 16 December 2026
 
 Two referees worked separately from frozen copies, read the conjectures from the rendered pages of the source and wrote their own programs before reading the proofs. One copy contained a deliberately false step, without either referee being told: the theorem for s = 1 was stated from n = 2 instead of n = 3, with the matching change in the proof. That referee found the statement and the first false sentence, and gave the values at n = 2.
