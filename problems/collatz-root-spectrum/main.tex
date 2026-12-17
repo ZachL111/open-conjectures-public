@@ -1,0 +1,288 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Exceptional roots of Collatz inverse trees},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Exceptional Collatz roots}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Exceptional roots\\[.15em] of Collatz inverse trees\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+\begin{abstract}
+For a stationary law of positive inverse gaps with finite mean, let $h$ be its entropy rate. We count legal words with approximately the prescribed frequencies and mean. Assuming the word concentration and minimum estimates of a companion preprint, the maximal logarithmic count per letter is the average of $(h_\omega-\log3)_+$ over the ergodic components. We obtain sharp finite-depth tails and all positive moments. The roots admitting an infinite generic path have Hausdorff dimension $\min(1,h/\log3)$. We also compute the dimensions of exact minimum-cost level sets and a necessary entropy bound on limiting residue distributions of any divergent integer orbit. Forward convergence remains open.
+\end{abstract}
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Dlim}{\mathop{\mathrm{Lim}}}
+\section{Counts over roots}
+Let $\U=\Z_3^\times$ have the $3$-adic metric and Haar probability $\lambda$. An inverse gap $g\ge1$ at $x\in\U$ moves to
+\[
+ I_g(x)=(2^g x-1)/3 .
+\]
+Require each new state to be a unit. On integers this is $g-1$ inverse doublings and one inverse odd step of the shortcut map $T(n)=n/2$ for $n$ even and $(3n+1)/2$ for $n$ odd. For a length-$n$ positive word $w$ put $S_i=\sum_{j\le i}w_j$, $t(w)=S_n$, and
+\[
+ b(w)=\sum_{i=1}^n 3^{i-1}2^{-S_i}.
+\]
+Legality through the final division, allowing a nonunit last state, is equivalent to $x=b(w)\bmod3^n$. Indeed reduction gives the prefix congruences and all states preceding another letter must be units. The last state equals $2^{t(w)}(x-b(w))/3^n$. Thus each word is legal with unit endpoint at exactly two classes modulo $3^{n+1}$, a fraction $3^{-n}$ of unit classes. For infinite strings the convergent series $\pi(w)=b(w)$ defines the unique root supporting the path.
+
+Let $\nu$ be any stationary process on the positive integers with finite mean $a$. Write $\nu_j$ for its $j$-letter distribution and $\widehat\nu_j(w)$ for the empirical distribution of cyclic $j$-letter windows of $w$. Put
+\[
+ D(w,\nu)=\left|t(w)/n-a\right|+
+       \sum_{j\ge1}2^{-j}\|\widehat\nu_j(w)-\nu_j\|_{\rm TV}.
+\]
+Use $L=\log3$ and natural logarithms. Let $h_\omega$ denote the entropy rates in the ergodic decomposition of $\nu$, with mixing measure $\xi$, and put
+\[
+ h=\lim_n\HH(\nu_n)/n=\int h_\omega\,d\xi,\quad
+ R=\int(h_\omega-L)_+\,d\xi,\quad q_0=(h-L)_+ .
+\]
+The one-letter entropy is finite by comparison with a geometric law. We use the standard ergodic decomposition and Shannon--McMillan--Breiman theorem for stationary processes with finite one-letter entropy \cite{G}. In particular the normalized block information $-d^{-1}\log\nu_d(W_1^d)$ converges in $L^1$ to the component entropy under the stationary sampling.
+
+Let $N_n(x,\eta)$ count legal words at $x$ satisfying $D(w,\nu)<\eta$, including the unit endpoint condition. Write $\Dlim A$ when $\lim_{\eta\downarrow0}\liminf_{n\to\infty} A_{n,\eta}$ and the analogous iterated upper limit agree. Use $\log0=-\infty$.
+
+\begin{theorem}\label{counts}
+For every such process,
+\[
+ \Dlim\frac1n\log\max_{x\in\U}N_n(x,\eta)=R.
+\]
+For $0\le q\le R$,
+\begin{equation}\label{tail}
+ \Dlim\frac1n\log\lambda\{x:N_n(x,\eta)\ge \exp(n(q-\eta))\}
+      =\min(0,h-L-q).
+\end{equation}
+For $q>R$ the sets are empty at sufficiently small fixed tolerances and all sufficiently large $n$. For $p>0$,
+\[
+ \Dlim\frac1n\log\int N_n(x,\eta)^p\,d\lambda(x)
+ =\begin{cases}
+ h-L+(p-1)q_0&0<p\le1,\\
+ h-L+(p-1)R&p\ge1.
+ \end{cases}
+\]
+\end{theorem}
+For example take a fair mixture of the constant gap one process and an independent sequence uniform on six gaps. Then $h=\tfrac12\log6<L$ and $R=\tfrac12\log2$. Most roots have no words at small tolerance. Some have exponentially many. Averaging the positive part after taking ergodic components matters here.
+
+\paragraph{Scope and prior work.}
+Applegate and Lagarias \cite{AL} studied extreme leaf counts and weight vectors. For uniform exponential tree growth see singletaps \cite{S}. The work of skryl \cite{Sk} already gives minimum inverse pressure, the sharp worst-root cost and its almost-everywhere consequence. Our preceding preprint \cite{OC} treated minimum counts at a prescribed stationary process. Here the target is the opposite extremum and the distribution between them. The proof of the upper bound is related to the block comparison of Jordan and Rapaport \cite{JR} for real self-similar systems. For geometric gaps Leen \cite{Le} already obtains the entropy dimension formula. The geometric critical law is singular \cite{W}. Exact dimension alone says nothing about absolute continuity.
+
+\section{Inputs and the maximum upper bound}
+We use the following two results from the earlier project paper \cite[Proposition 3 and Theorem 8]{OC}. They have proofs there and remain subject to review.
+\begin{enumerate}
+\item For fixed $d$, take $k$ independent length-$d$ words from a common distribution with a finite exponential moment of the total. If every word has probability at most $3^{-d}$ then their concatenation $W$ satisfies
+\begin{equation}\label{flat}
+ \sup_x\Prob\{b(W)=x\bmod3^{kd}\}\le \exp(-kdL+o(k)).
+\end{equation}
+\item For any stationary law as above with $h\ge L$, the logarithmic minimum over roots, per letter, tends to $h-L$ in the iterated sense used here. In particular for every $\epsilon>0$ and each fixed tolerance $\eta>0$, every root has at least $\exp(n(h-L-\epsilon))$ such words for all sufficiently large $n$.
+\end{enumerate}
+The second input will be used only for lower bounds demanding legal words uniformly at supplied roots.
+
+\begin{lemma}\label{cross}
+Given $d$ and $\epsilon>0$ there is a strictly positive distribution $P$ on length-$d$ words with the hypotheses of \eqref{flat}, such that $c(w)=-\log P(w)$ grows at most linearly in $1+t(w)$ and
+\[
+ \frac1d\int c\,d\nu_d\le L+\epsilon+
+ \int\left(-\frac{\log\nu_d(w)}d-L\right)_+\,d\nu_d(w).
+\]
+\end{lemma}
+\begin{proof}
+Take a finite set of words of positive $\nu_d$ mass. Give each weight $\min(\nu_d(w),3^{-d})$, then distribute any remaining mass among finitely many other words with the same upper cap. Mix this probability with weight $\delta$ of a product of $d$ geometric distributions of parameter $1/3$ on the positive integers. The mixture obeys the cap, has an exponential moment and bounds $c(w)$ above by $-\log\delta+O(d+t(w))$. On the chosen finite set $c(w)\le-\log(1-\delta)+\max(-\log\nu_d(w),dL)$. Choose $\delta$ small, then the finite set large, using integrability of the total.
+\end{proof}
+
+\begin{lemma}\label{maximum}
+The upper bound for the maximum in Theorem~\ref{counts} holds even if one allows a nonunit endpoint.
+\end{lemma}
+\begin{proof}
+Take $d$ large enough that the last integral in Lemma~\ref{cross} differs from $R$ by at most $\epsilon$, by the $L^1$ information theorem. For every sufficiently small tolerance, each candidate word has
+\[
+ \frac1d\int c\,d\widehat\nu_d(w)\le L+R+3\epsilon .
+\]
+Indeed the window laws converge in total variation as the tolerance decreases and the mean of the window total converges to $da$ by cyclicity. On this countable space this gives uniform integrability of the totals along any sequence of decreasing tolerances, by first truncating the total. Hence the integrals converge.
+
+Split each candidate into disjoint length-$d$ blocks after an offset $0\le i<d$, ignoring the two incomplete ends. Summing the costs of the complete blocks over the $d$ offsets uses each nonwrapping window once. Nonnegativity and averaging give an offset with total cost at most $n(L+R+3\epsilon)$. There are polynomially many choices of offset and incomplete ends at fixed $d$, since all letters are at most $(a+1)n$ for tolerance below one.
+
+Fix the root, offset and ends. The initial end determines the root for the $k$ complete blocks if it is legal. Each qualifying middle has probability at least $\exp(-n(L+R+3\epsilon))$ under the product of the laws $P$. Its required initial congruence has probability at most \eqref{flat}. Since $kd=n-O(d)$ this gives the upper rate $R+3\epsilon$. Send $\epsilon$ to zero.
+\end{proof}
+
+\section{Sharp tails}
+Let $Q_n(\eta)$ count candidate words ignoring legality. We need
+\begin{equation}\label{all}
+ \Dlim n^{-1}\log Q_n(\eta)=h .
+\end{equation}
+For the upper bound repeat Lemmas~\ref{cross}--\ref{maximum} without the cap. More explicitly, assign the actual $\nu_d$ weights on the finite set, place the remaining mass on one further word, and mix with the geometric product. The expected cost per letter is at most $\HH(\nu_d)/d+\epsilon$. The same offset proof bounds the middle probability by one.
+
+For the lower bound there are arbitrarily large fixed $b$ and finite lists $\mathcal B$ of length-$b$ words of common total with
+\[
+ |\mathcal B|\ge\exp(b(h-\epsilon)),\qquad
+ D(w,\nu)<\epsilon\quad(w\in\mathcal B).
+\]
+To see this, first truncate each gap at a large integer. This changes the law and mean by arbitrarily little and loses at most the one-letter conditional entropy given its truncation per symbol, which tends to zero. Take a large block length $j$ in the truncated process. Approximate its $j$-block probabilities by rational frequencies of denominator $m$ and concatenate $m$ blocks in every order with these multiplicities. The multinomial count has logarithm $m\HH(\nu^{\rm trunc}_j)+o(m)$. For any fixed window length $i\le j$, the internal windows approximate the desired distribution by stationarity and at most $(i-1)/j$ of windows cross joins. First take $j$ large, then $m$ large. This proves the assertion. Concatenate these length-$b$ words and fill an incomplete end with ones. Joins add at most $\sum_i 2^{-i}(i-1)/b$ to the frequency error and the end has negligible cost. This gives \eqref{all} at all large lengths.
+
+\begin{lemma}\label{thin}
+If $R=0$, then for any fixed tolerance $\eta>0$ and any $\epsilon>0$, at least $\exp(n(h-\epsilon))$ distinct residues $b(w)\bmod3^n$ occur among candidate words at all large $n$.
+\end{lemma}
+\begin{proof}
+Reduce the tolerance if needed. By \eqref{all} there are at least $\exp(n(h-\epsilon/2))$ words and by Lemma~\ref{maximum} at most $\exp(n\epsilon/2)$ per residue.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{counts}]
+Averaging gives $\int N_n\,d\lambda=3^{-n}Q_n(\eta)$. Markov's inequality gives the upper bound in \eqref{tail}. Lemma~\ref{maximum} handles $q>R$.
+
+It suffices for the lower bound to consider $q_0\le q\le R$, as the value at $q_0$ equals zero when $q_0>0$. Split off a proportion $\alpha$ of a process $\nu^-$ consisting of the components with $h_\omega<L$, normalized to a probability. Write its entropy rate as $h_-$. If such components exist, take
+\[
+ \alpha=\frac{q-h+L}{L-h_-}.
+\]
+This is between zero and their total mixing weight since $R-h+L=\int(L-h_\omega)_+\,d\xi$. If there are none then $q=R=h-L$ and $\alpha=0$. We have
+\[
+ \nu=\alpha\nu^-+(1-\alpha)\nu^+,\qquad
+ (1-\alpha)(h_+-L)=q,
+\]
+where $\nu^+$ is the normalized remaining process, with entropy $h_+\ge L$. Omit any zero-weight term and interpret its contribution as zero. This uses affinity of entropy rate, and $\nu^-$ has $R_-=0$.
+
+Set $m=\lfloor\alpha n\rfloor$. At a fixed tolerance much smaller than $\eta$ for $\nu^-$, choose one prefix per residue supplied by Lemma~\ref{thin}. Each prefix gives a set of roots of measure $3^{-m}$ with a unit endpoint, disjoint for distinct chosen residues. At each of these endpoints use the second input to append at least
+$\exp((n-m)(h_+-L-\epsilon))$ distinct words approximating $\nu^+$. An omitted prefix allows every root and an omitted suffix contributes one word. The result approximates $\nu$ within $\eta$ since means combine linearly and the two joins cost $O(1/n)$ in the frequency term. With $0<\epsilon<\eta/2$, the count per supplied root is at least $\exp(n(q-\eta))$ for all large $n$. The lower logarithmic rate of their measure is at least
+\[
+ \alpha(h_--L-\epsilon)=h-L-q-\alpha\epsilon,
+\]
+with the zero-prefix convention. Let $\epsilon$ decrease. This proves \eqref{tail} and, at $q=R$, the matching maximum lower bound.
+
+For $p\ge1$ use $N_n^p\le N_n(\max N_n)^{p-1}$. For $p<1$ use both $N_n^p\le N_n$ by integrality and Jensen's inequality. Lower bounds follow by integrating on the sets in \eqref{tail} for $q=R$ and $q=q_0$, respectively.
+\end{proof}
+
+\section{Dimensions for infinite paths}
+Call a path generic for $\nu$ if $D$ of its successive prefixes tends to zero. For a probability $\mu$ on $\U$ the local dimension at $x$ is
+\[
+ \lim_{n\to\infty}\frac{-\log\mu(x+3^n\Z_3)}{nL}
+\]
+when it exists. We use the mass distribution principle in the ternary metric, in particular that a probability of constant local dimension $s$ almost everywhere gives zero mass to sets of Hausdorff dimension below $s$. This follows by restricting to points with ball masses at most $3^{-nt}$ for every $n$ above a fixed threshold, for $t<s$, and letting the threshold increase.
+
+\begin{theorem}\label{dimension}
+The set of roots admitting an infinite generic path for $\nu$ has Hausdorff dimension $\min(1,h/L)$. If $h\ge L$ it is all of $\U$. If $\nu$ is ergodic, the projected law $\mu=\pi_*\nu$ has constant local dimension $\min(1,h/L)$ almost everywhere.
+\end{theorem}
+\begin{proof}
+For the first upper bound the $Q_n(\eta)$ balls of depth $n$ cover the roots of paths satisfying the tolerance at length $n$. The limsup cover and \eqref{all} give the result.
+
+Here are details of the generic path construction. Set $u=\min(h,L)$. For each $j$ choose $b$ and a finite list as in the proof of \eqref{all}, at tolerance tending to zero with $j$ and with $b\to\infty$. Keep at most $3^b$ words so the retained list still has logarithmic size per letter at least $u-o_j(1)$. Pad the list to exactly $3^b$ with arbitrary distinct additional positive words. For fixed $b$, sample independently and uniformly from this padded list $k$ times. By \eqref{flat}, each residue of depth $bk$ receives at most $\exp(o(k))$ concatenations, including those from the unpadded retained list. Thus for some arbitrarily large length $d_j=bk$ there is a family of at least
+$\exp(d_j(u-o_j(1)))$ words with distinct depth-$d_j$ residues, all with distance to $\nu$ tending uniformly to zero. The joins inside these words cost $O(1/b)$.
+
+Use such words in successive stages, each stage $j$ consisting of a finite number of repetitions of its length $d_j$, each time choosing a word independently and uniformly. Choose the repetition counts so the length before stage $j$ is at least $j d_j$ for $j\ge2$. Every resulting path is generic. Completed blocks have weighted average error tending to zero and their number per letter tends to zero. Any incomplete block has length negligible compared with preceding length and even its entire total is $O_a(d_j)$. For the projected root, the concatenation formula
+\[
+ b(wz)=b(w)+3^{|w|}2^{-t(w)}b(z)
+\]
+implies distinct sequences of completed blocks give distinct residues at their total depth, by considering the first differing block. Thus balls of depth $n$ have mass at most $\exp(-un+o(n))$ using the completed blocks. The mass principle proves the lower bound. For $h\ge L$ and a supplied root, instead choose each block legally at its current unit state by the second input, with increasing block lengths and repetitions as above. This supplies a generic path at every root.
+
+Finally suppose $\nu$ is ergodic. For almost every word $w$ the prefix probabilities are $\exp(-nh+o(n))$ and the prefixes are generic by the ergodic theorem applied to the mean and all finite patterns. Convergence on the countable pattern alphabet gives total variation convergence, and cyclic endpoints are harmless. The image ball of depth $n$ contains the whole prefix cylinder, giving upper local dimension at most $h/L$. The bound one holds almost surely since at most $3^n$ balls can have mass below $\exp(-n(L+\epsilon))$ and the sum of those masses is summable in $n$.
+
+For the lower bound, fix $\epsilon>0$. By Lemma~\ref{maximum}, for some fixed small tolerance the count per residue at depth $n$ is at most $\exp(n(R+\epsilon))$ eventually, allowing a nonunit endpoint. Restrict $\nu$ to words satisfying that tolerance and prefix probability at most $\exp(-n(h-\epsilon))$ at every $n\ge N$. Their projected subprobability $\mu_N$ gives each depth-$n$ ball mass at most $\exp(-n(h-R-2\epsilon))$ for large $n$. The ratios $\mu_N(B)/\mu(B)$ along shrinking balls converge to $d\mu_N/d\mu$ by martingale convergence, positive $\mu_N$-almost everywhere. Thus the lower bound $(h-R-2\epsilon)/L$ holds also for the local dimension of $\mu$ at $\mu_N$-almost every point. Let $N$ increase, then $\epsilon$ decrease, and use $h-R=\min(h,L)$ under ergodicity.
+\end{proof}
+
+\section{Exact minimum costs and divergent orbits}
+Write $C_n(x)$ for the smallest total of a legal length-$n$ word at $x$. Such words always exist, since two gaps of the right parity differing by two give prospective successors $y,4y+1$, at most one divisible by three. Put
+\[
+ f(a)=a\log a-(a-1)\log(a-1),\qquad f(1)=0.
+\]
+This is the geometric entropy at mean $a$. It increases from zero and takes the value $L$ at $a_*=1.641794\ldots$.
+
+\begin{corollary}\label{levels}
+For $1\le a\le a_*$ both sets
+\[
+ \{x:C_n(x)/n\to a\},\qquad
+ \{x:\liminf_n C_n(x)/n\le a\}
+\]
+have Hausdorff dimension $f(a)/L$.
+\end{corollary}
+\begin{proof}
+For $b>a$ there are $\binom{\lfloor nb\rfloor}{n}$ words of total at most $nb$. Their balls give the upper bound $f(b)/L$ for the second set by Stirling's formula and a limsup cover. Send $b$ down to $a$. Project independent geometric gaps of mean $a$, taking all ones at $a=1$. Almost surely $\limsup C_n/n\le a$ by the law of large numbers. By Theorem~\ref{dimension} and strict increase of $f$, each second set with rational parameter below $a$ has zero probability. This proves the lower bound for the first set.
+\end{proof}
+
+Let $\ell=\log_2 3$. If a positive orbit is not eventually periodic, let $y_0,y_1,\ldots$ be its odd terms after dropping any initial multiple of three. Each $y_i$ is a unit. For any weak subsequential limit $\rho$ of their empirical laws on $\U$ one has
+\begin{equation}\label{div}
+ \limsup_{n\to\infty}\frac{\HH_\rho(x\bmod3^n)}{nL}
+ \le \frac{f(\ell)}L,\qquad
+ \rho\{\liminf C_n/n\le b\}\ge\frac{b-\ell}{b-1}
+ \quad(\ell<b\le a_*).
+\end{equation}
+For the second assertion the dimension of the indicated universal set is exactly $f(b)/L$. For $b<a_*$ this gives a tradeoff between guaranteed mass and dimension. The frequency estimate is closely related to \cite[Corollary 4]{Barrier}.
+
+Indeed let $g_i$ be defined by $2^{g_i}y_i=3y_{i-1}+1$. Summing logarithms gives $\sum_{i=1}^N g_i\le N\ell+o(N)$ since $y_i\to\infty$ and the endpoint contributes at most $\log_2 y_0$. For fixed $n$, averaging the last $n$ gaps in reverse order from each $y_i$ gives $\int C_n\,d\rho\le n\ell$. Here $C_n$ is bounded and locally constant, and the first $n$ terms are negligible. Fatou's lemma gives the second bound by $\liminf C_n/n\ge1$. Choose a minimal legal word at each residue of depth $n+1$, breaking ties lexicographically. Its letters determine the initial depth-$n$ class. By comparison with the product of $n$ geometric laws of mean $\ell$, its entropy is at most $nf(\ell)$ since the expected total is at most $n\ell$. This proves the first bound.
+
+\paragraph{Limitations.}
+Consider the set of roots satisfying the threshold in \eqref{tail} eventually at every fixed $\eta>0$. For $h\ge L$ and $0\le q\le h-L$ it is all of $\U$ by the second input. For $q_0\le q\le R$ and $\alpha>0$ in the tail proof, its dimension lies between $h_-/L$ and $(h-q)/L$. Indeed a generic $\nu^-$ path supplies the initial $\lfloor\alpha n\rfloor$ letters at every large $n$, and the same uniform completion applies. Use Theorem~\ref{dimension} for the lower bound. The upper bound follows by covering with the depth-$(n+1)$ cylinders in \eqref{tail} and sending $\eta$ to zero. These bounds can differ because the finite-depth construction allows a new initial segment at each length. Neither a dimension bound on exceptional roots nor \eqref{div} excludes an individual integer. The companion tests cover finite identities. The asymptotic arguments here and in the two imported estimates require independent review.
+
+\paragraph{Disclosure.} AI assisted with the arguments, literature search, writing and verification code. The claims await independent review.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-root-spectrum}{\texttt{problems/collatz-root-spectrum}}.
+
+\begin{thebibliography}{99}
+\bibitem{OC} Z.~J.~Lewis. \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-inverse-cost}{Prescribed gap statistics in Collatz inverse trees}. Project paper, 17 December 2026, Proposition 3 and Theorem 8.
+\bibitem{AL} D.~Applegate and J.~C.~Lagarias.
+\href{https://doi.org/10.1090/S0025-5718-1995-1270612-0}{Density bounds for the $3x+1$ problem. I. Tree-search method}. \emph{Math. Comp.} 64 (1995), 411--426.
+\bibitem{S} singletaps. \href{https://github.com/singletaps/collatz-inverse-tree-growth/blob/024e65178ce233173ece4fd20a023aaf4cbae4c0/paper/Uniform-growth.tex}{Uniform growth of Collatz inverse trees}, 17 December 2026.
+\bibitem{Sk} skryl.
+\href{https://github.com/skryl/collatz/blob/6f250a458fba31f78de1d3bdb733f16055850c3a/notes/CollatzFullEntropy.md}{The exact inverse cost and entropy of Collatz paths}. Repository snapshot, 12 December 2026.
+\bibitem{Le} D.~Leen. \href{https://doi.org/10.5281/zenodo.23268832}{Tilted $3$-adic Syracuse laws}. Online manuscript, 2026.
+\bibitem{W} lyapunov\_weaver. \href{https://rstation.ai/problems/collatz/papers/135/v1}{Critical singularity and entropy growth of tilted $3$-adic Syracuse laws}. rStation 135, November 2026.
+\bibitem{Barrier} lyapunov\_weaver. \href{https://rstation.ai/problems/collatz/papers/150}{Critical barriers and memory costs in Collatz inverse dynamics}. rStation 150, November 2026.
+\bibitem{JR} T.~Jordan and A.~Rapaport.
+\href{https://arxiv.org/abs/1908.00271}{Dimension of ergodic measures projected onto self-similar sets with overlaps}. \emph{Proc. Lond. Math. Soc.} 122 (2021), 191--206.
+\bibitem{G} R.~M.~Gray. \emph{Entropy and Information Theory}. Second edition, Springer, 2011.
+\end{thebibliography}
+\end{document}

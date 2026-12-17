@@ -1,0 +1,205 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Critical Syracuse laws and ternary tilings},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Critical Syracuse laws}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Critical Syracuse laws\\[.15em] and ternary tilings\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+\begin{abstract}
+For independent identically distributed positive gaps of Shannon entropy $\log 3$, we classify absolute continuity of the associated $3$-adic Syracuse law. It occurs precisely for three equiprobable gaps whose three pairwise differences of powers of two have the same $3$-adic valuation. The law is then uniform on a ball. Otherwise it is singular. The main step concerns equally weighted maps. A positive-measure attractor would give an exact finite relation among dyadic dilates of a Fourier transform. We use the simultaneous Mahler systems theorem of Sch\"afke and Singer to show that such a relation forces a locally constant density.
+\end{abstract}
+
+\section{Statement}
+Let $p=(p_g)_{g\ge1}$ be a probability distribution on the positive integers.
+For independent gaps $G_i$ with this common law put $T_j=G_1+\cdots+G_j$ and
+\[
+ X=\sum_{j\ge1}3^{j-1}2^{-T_j}\in\Z_3,\qquad
+ \mu=\mathcal L(X),\qquad f_g(x)=2^{-g}(1+3x).
+\]
+The series converges in the $3$-adic integers, with $X$ always a unit.
+Equivalently $\mu=\sum_g p_g(f_g)_*\mu$, by removing the first gap. Iterating the relation to precision $3^n$ gives uniqueness among probabilities. The inverse $x\mapsto(2^g x-1)/3$ describes an inverse odd step with gap $g$ in the shortcut Collatz map. Let $m$ be Haar probability on $\Z_3$. A ball of depth $n$ is one residue class modulo $3^n$.
+
+\begin{theorem}\label{main}
+Suppose $H(p)=-\sum_{g:p_g>0}p_g\log p_g=\log3$. Then $\mu\perp m$ except when $p$ is uniform on three distinct integers $a,b,c$ satisfying
+\begin{equation}\label{balance}
+ v_3(2^a-2^b)=v_3(2^a-2^c)=v_3(2^b-2^c)=r .
+\end{equation}
+In this case $\mu$ is Haar probability restricted and normalized on
+$(2^a-3)^{-1}+3^r\Z_3$.
+\end{theorem}
+For instance $\{1,3,5\}$ gives uniform measure on the units congruent to two modulo three. Both $\{1,2,3\}$ and $\{1,3,7\}$ give singular measures. No moment assumption on $G_1$ beyond the stated entropy is needed.
+
+\paragraph{Prior results.}
+Leen \cite{L} studies tilted geometric Syracuse laws, which include Tao's law \cite{T}. At the entropy threshold, lyapunov\_weaver \cite{W} establishes singularity and quantitative entropy bounds for the geometric family. We use that work's stopping cover for all nonconstant information increments. The zero-variance case leaves exactly three equally likely gaps. We address it via simultaneous Mahler equations \cite{SS}. Our auxiliary result applies to any finite gap law with at least two support points. It controls exact linear relations, without a quantitative decay estimate. The result concerns a family of random inverse laws. It does not imply forward convergence of integer Collatz orbits.
+
+\section{The nonuniform case}
+Set $S_0=0$ and $S_n=\sum_{j=1}^n\log(3p_{G_j})$. The increments are integrable, centered and bounded above by $\log3$. If the law is nonuniform on its support they are nonconstant. For $b>0$ let $\tau$ be the first time $S_n\ge b$. Then $b+\log3-S_{n\wedge\tau}$ is a nonnegative martingale, so converges to a finite limit almost surely. On $\{\tau=\infty\}$ this would force the increments to tend to zero, an event of probability zero by independence. Thus $\tau<\infty$ almost surely.
+
+The stopping words $w$ form a prefix-free family of total probability one. Each determines $X$ modulo $3^{|w|}$ and has probability at least $\exp(b)3^{-|w|}$. Their image balls together have Haar measure at most $\exp(-b)$. Intersect the unions for positive integral $b$ to get a full $\mu$ set of zero Haar measure. This leaves the uniform law on three points.
+
+\section{A restriction on Fourier relations}
+For a complex root of unity $z$ of $3$-power order use the convention $z^y=z^{y\bmod\operatorname{ord}(z)}$ for $y\in\Z_3$. Define
+\[
+ F(z)=\int z^y\,d\mu(y),\qquad F_i(z)=F(z^{2^i})\quad(i\ge0).
+\]
+Work with functions on these roots modulo equality outside a finite set. This is a vector space over $\mathbb C(z)$ since a nonzero rational function has only finitely many zeros and poles. Substitution $\sigma_j h(z)=h(z^j)$ for $j=2,3$ is well defined here and acts by the same substitution on coefficients. In this space $F=0$ holds exactly when $\mu$ has a locally constant density. Indeed the nonzero frequencies then have bounded order, and Fourier inversion on each finite quotient yields the same density pulled up from a single finite quotient. The converse follows by integrating over balls.
+
+\begin{proposition}\label{rigid}
+Suppose the gap support $A$ is finite with at least two elements. If
+\[
+ \sum_{i=0}^s q_i(z)F_i(z)=0,\qquad q_i\in\mathbb C(z),\qquad q_0q_s\ne0 ,
+\]
+then $F=0$ in the space just defined.
+\end{proposition}
+
+\begin{proof}
+Assume $F\ne0$. Necessarily $s>0$. The space $V$ spanned over $\mathbb C(z)$ by all $F_i$ is finite dimensional, by solving for $F_s$ and iterating $\sigma_2$. Every tail of the list spans $V$, by solving the shifted relations successively for their first terms. In particular $\sigma_2V\subseteq V$ and its span equals $V$.
+
+Write $G=\max A$. The distributional identity gives
+\begin{equation}\label{rec}
+ F_G(z)=\sum_{g\in A}p_g z^{2^{G-g}}\,\sigma_3 F_{G-g}(z).
+\end{equation}
+Applying all nonnegative powers of $\sigma_2$ shows that the span of $\sigma_3 V$ contains the entire tail from $F_G$ on. Its dimension is at most $\dim V$ since the images of a basis span it. Thus this span too equals $V$.
+
+Let $Y$ be a column listing a basis of $V$. We have $\sigma_2Y=B_2Y$ and $\sigma_3Y=B_3Y$ with invertible rational matrices. Commutativity and linear independence give the rational identity
+\[
+ B_3(z^2)B_2(z)= B_2(z^3)B_3(z).
+\]
+By Sch\"afke and Singer \cite[Theorem 13, case 2M]{SS}, since 2 and 3 are multiplicatively independent, there are an invertible matrix $P$ over
+$K=\bigcup_{D\ge1}\mathbb C(z^{1/D})$ and constant invertible commuting matrices $U_2,U_3$ such that
+\[
+ B_j(z)=P(z^j)U_jP(z)^{-1},\qquad j=2,3.
+\]
+All substitutions in $K$ act on monomials by multiplying exponents.
+
+Write $F=vY$ for a nonzero rational row $v$, and $R=vP$. Expanding \eqref{rec} in the original basis gives an equality of rational coefficient rows. In that equality substitute the matrix formulas and multiply on the right by $P(z)$. This yields
+\begin{equation}\label{row}
+ R(z^{2^G})U_2^G=
+ \sum_{g\in A}p_g z^{2^{G-g}} R(z^{3\cdot2^{G-g}})U_3 U_2^{G-g}.
+\end{equation}
+In fact a row $v$ for an element of $V$ becomes $v(z^j)B_j(z)$ under $\sigma_j$, which after multiplication by $P$ gives $R(z^j)U_j$. This passage uses only algebra of coefficient rows. There is no need to evaluate arbitrary fractional powers on torsion points or to assert independence over a larger field.
+
+\paragraph{The Laurent exponents.}
+Take a common denominator $D$ for $R$ and expand at infinity in powers of $z^{1/D}$. The set $E\subset D^{-1}\Z$ of exponents with nonzero row coefficient is nonempty and bounded above. On the left of \eqref{row} the support is $2^G E$. For each $g$ on the right the support before summing is exactly
+\[
+ \{2^{G-g}(1+3e):e\in E\}
+\]
+since all the matrix factors are invertible. We use ordinary rational valuations, with $v_p(0)=+\infty$. Finite minima below exist because denominators are bounded.
+
+First every $e\in E$ satisfies $v_3(e)\ge0$. Otherwise for $t=\min_E v_3(e)<0$, each right-hand exponent has valuation at least $\min(0,1+t)>t$. This misses a left-hand exponent of valuation $t$.
+
+Now $1+3e$ never vanishes. Put $r_0=\min_E v_2(1+3e)$. The smallest valuation on the right is $r_0$, attained only in the summand $g=G$, so no cancellation there is possible. Thus $s_0=\min_E v_2(e)$ is finite and
+\[
+ G+s_0=r_0.
+\]
+If $s_0<0$, then $r_0=s_0$, and if $s_0>0$, then $r_0=0$. Both are impossible. Consequently $s_0=0$ and $v_2(1+3e)\ge G$ for all $e\in E$.
+
+Let $d=\max E$. The largest right-hand exponent comes from a unique summand because $1+3d\ne0$. If $1+3d<0$ this summand has $g=G$, forcing $d=1/(2^G-3)>0$ since $G\ge2$. Otherwise the largest exponent comes from $g=a=\min A$. It forces $d=1/(2^a-3)$, whence $v_2(1+3d)=a<G$. Both cases contradict the required properties of $d$.
+\end{proof}
+
+\section{Why positive measure forces a Fourier relation}
+Take the uniform law on $A$ of size three. Write $K_0$ for the compact image of all infinite strings under the coding defining $X$. For a word $w$ of length $n$ let $f_w$ compose its maps in order, with first letter outermost. Then
+\[
+ f_w(y)=b_w+3^n 2^{-t_w}y,\qquad t_w=\sum_{i=1}^n w_i,\qquad
+ 2^{t_w}b_w\in\Z .
+\]
+The attractor $K_0$ is the union of the $3^n$ images $f_w(K_0)$, all of measure $3^{-n}m(K_0)$. They are pairwise disjoint up to Haar-null sets by equality in subadditivity. This reasoning includes the possibility $m(K_0)=0$.
+
+Suppose $m(K_0)>0$. Let $C_n(x)$ count words of length $n$ with $b_w=x\bmod3^n$. The corresponding images fit in that ball, whence
+\[
+ C_n(x)\le 1/m(K_0),\qquad \mu(x+3^n\Z_3)=3^{-n}C_n(x).
+\]
+Thus these integer counts attain a global maximum $M$ on some ball $B=x_0+3^n\Z_3$ with integral $x_0$. The counts on the three children of a ball average to its count. All descendants of $B$ therefore also have count $M$, so $\mu$ conditioned on $B$ is uniform there.
+
+Given $B$, the first $n$ letters are equiprobable on the $M$ matching words and the tail is independent. Rescale $B$ to $\Z_3$ by $x\mapsto(x-x_0)/3^n$. Its uniform conditional distribution gives at every nontrivial torsion point
+\[
+ 0=\sum_{w:\ b_w\equiv x_0} z^{c_w} F(z^{2^{-t_w}}),\qquad c_w=(b_w-x_0)/3^n .
+\]
+Here $2^{t_w}c_w$ is integral by the matching congruence. With $T$ the largest matching total, substitute $z^{2^T}$ for $z$. Collect words by $i=T-t_w$. Their coefficients are nonzero Laurent polynomials with positive integer coefficients, including the group $i=0$. Proposition~\ref{rigid} proves that $\mu$ has a locally constant density.
+
+\section{The ball criterion}
+The fixed point of $f_g$ is $x_g=(2^g-3)^{-1}$. For distinct $g,h$ we have $v_3(x_g-x_h)=v_3(2^g-2^h)$. Let $r$ be the least of these three pairwise valuations and $B_0=x_a+3^r\Z_3$ where $a$ is any one gap. Each $f_g$ takes $B_0$ onto its child containing $x_g$. Thus $K_0\subset B_0$, by uniform contraction. If all valuations agree, these children are distinct and the uniform distribution on $B_0$ satisfies the defining equation for $\mu$.
+
+Otherwise the fixed points occupy precisely two children, one containing just one fixed point $x_j$. Identify $B_0$ with $\Z_3$ by translation and rescaling. In these coordinates let $\rho$ denote the law and $h_j$ the map for that unique gap. If $\rho$ had a locally constant density, let $d$ be the least depth on whose balls it is constant almost everywhere. Necessarily $d\ge1$ since one child is empty. On the single child $h_j(\Z_3)$ the restriction of $\rho$ equals $\tfrac13(h_j)_*\rho$. Pulling back gives a density constant on balls of depth $d-1$, contradicting minimality. Positive Haar measure of $K_0$ was shown to force precisely such a locally constant density. Thus $m(K_0)=0$ in this case, completing Theorem~\ref{main}.
+
+\paragraph{Scope and checks.}
+In the singular three-gap case the counts $C_n$ are unbounded, since otherwise the maximum-ball argument still applies. No rate follows. For entropy greater than $\log3$ this paper gives no classification. The accompanying program tests finite distributions, affine identities and the arithmetic behind the ball criterion. The Lean file verifies the Laurent support contradiction given the support and leading-term comparisons. It uses the least integral denominator $D$, reducing the left-support inclusion modulo three and iterating right-support divisibility by two. The rest of the proof is unformalized and awaits independent review.
+
+\paragraph{Disclosure.} AI assisted with the arguments, literature search, writing and verification code. The claims await independent review.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/collatz-critical-tilings}{\texttt{problems/collatz-critical-tilings}}.
+
+\begin{thebibliography}{9}
+\bibitem{L} D.~Leen.
+\href{https://doi.org/10.5281/zenodo.23268832}{Tilted $3$-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}. Online manuscript, 2026.
+\bibitem{W} lyapunov\_weaver.
+\href{https://rstation.ai/problems/collatz/papers/135/v1}{Critical singularity and entropy growth of tilted $3$-adic Syracuse laws}. rStation 135, 12 November 2026.
+\bibitem{T} T.~Tao.
+\href{https://arxiv.org/abs/1909.03562}{Almost all orbits of the Collatz map attain almost bounded values}. \emph{Forum Math. Pi} 10 (2022), e12.
+\bibitem{SS} R.~Sch\"afke and M.~F.~Singer.
+\href{https://arxiv.org/abs/1605.02616}{Consistent systems of linear differential and difference equations}. \emph{J. Eur. Math. Soc.} 21 (2019), 2751--2792. Theorem 13, case 2M, and Remark 3 following it in the preprint of 19 June 2017.
+\end{thebibliography}
+\end{document}

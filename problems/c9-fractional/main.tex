@@ -1,0 +1,556 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.96in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Fractional covers and product stability},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Fractional covers and product stability}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Fractional covers and product stability\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+
+\newcommand{\Z}{\mathbb Z/9\mathbb Z}
+\newcommand{\G}[1]{C_9^{\boxtimes #1}}
+\newcommand{\fc}{\overline\chi_f}
+\newcommand{\cc}{\overline\chi}
+
+\begin{abstract}
+Suppose each graph in a strong product has a unique maximum
+independent set of size $q$ and a fractional clique cover of weight
+$q$. Then the product also has a unique maximum independent set.
+At deficit $t\ge1$, only
+$O_q(t(1+\log t)^{1-1/(2q-1)})$ words can lie outside that set,
+independently of the number of factors. At deficit one only a
+single coordinate line can change. The proof combines a local
+count of conflicting words with an entropy estimate for uncovered
+points. In the third strong power of the nine-cycle we give a
+629-vertex example with fractional clique cover number 81 and
+ordinary clique cover number 90. We also classify 810 largest alphabets with a plane,
+fractional cover of weight 81, translation symmetry and eighteen
+prescribed full lines. These results leave the unrestricted capacity conjecture open.
+\end{abstract}
+
+\section{Products with a unique maximum}
+
+Two vertices of a finite simple graph are \emph{close} if equal
+or adjacent. In a strong product they are close when close in
+every coordinate. A \emph{code} is an independent set, so distinct
+words must fail to be close somewhere. Write $\alpha(G)$ for the
+maximum code size. A fractional clique cover assigns nonnegative
+weights to cliques so the sum at each vertex is at least one.
+Write $\fc(G)$ for its minimum total weight, and $\cc(G)$ for
+the ordinary clique cover number. The inequalities
+\[
+ \alpha(G)\le\Theta(G)\le\fc(G)\le\cc(G)
+\]
+follow by multiplying codes and covers. Here we use Shannon's
+definition~\cite{Shannon} of capacity,
+$\Theta(G)=\sup_{k\ge1}\alpha(G^{\boxtimes k})^{1/k}$.
+We study the structure of codes when the first and third
+parameters agree.
+
+\begin{theorem}\label{main}
+Let $G_i$, $1\le i\le n$, have a unique maximum code $P_i$ of
+size $q_i=\fc(G_i)$, with $1\le q_i\le q$ and $q\ge2$.
+The unique maximum code in their strong product is
+$P=\prod_i P_i$. For any code $S$ of size $|P|-t$, $t\ge1$,
+put $c=2q-1$ and $K=\lceil 2\log_2(2ct)\rceil$. Then
+\[
+ |S\setminus P|+t\le 2ct K^{1-1/c}.
+\]
+When $t=1$, one obtains every such code by choosing a coordinate
+line of $P$ and replacing its $q_i$ words by a code of size
+$q_i-1$ in that factor, with the other coordinates unchanged.
+\end{theorem}
+
+The previous bound for factors with $q_i=q$ and an ordinary
+$q$-clique cover was $(q-1)t\min(n,2t-1)$ on $|S\setminus P|$,
+with the same conclusion at deficit one~\cite{cliques}.
+A fractional cover with a strict surplus on every vertex outside
+$P_i$ already gives a linear estimate by multiplication, with a
+constant depending on the surplus~\cite{exchange}. Here equality
+can hold at every vertex of a large induced subgraph disjoint
+from most of $P_i$. The bound uses neither a surplus nor a
+restriction on the denominators of the weights.
+
+\section{Boxes and competing directions}
+
+An optimal rational cover exists by finite linear programming.
+Use a common denominator $D$ and write the cover as a list of
+$q_iD$ cliques, with multiplicities, each of weight $1/D$.
+Each clique contains exactly one member of $P_i$, called its
+anchor, and each anchor occurs exactly $D$ times. This is
+forced by counting the coverage of $P_i$. Delete excess
+occurrences of the other vertices so each vertex occurs
+exactly $D$ times. Let $L_i$ index the list and $B_i(v)\subseteq L_i$
+be the indices for $v$. The $B_i(p)$ with $p\in P_i$ partition $L_i$.
+
+In $L=\prod_i L_i$ the boxes $B(w)=\prod_i B_i(w_i)$
+of the words $w\in S$ are disjoint. Indeed, a common point
+would make the two words close. Give each point mass $D^{-n}$.
+Then each box has mass one and the uncovered set $H$ has mass $t$.
+On a line in direction $i$ every box meeting it uses $D$ labels.
+The corresponding letters in coordinate $i$ form a code with no
+repetitions, since at each other coordinate the words lie in
+a common clique. Thus a line completely covered by boxes gives
+exactly $P_i$. In particular at $t=0$ all words are in $P$,
+which proves uniqueness.
+
+Write $m(w)=|\{i:w_i\notin P_i\}|$ and say $w$ is changed
+in these coordinates. Let $M_j$ count words with $m(w)=j$.
+For integers $k\ge0$ remove all boxes with $m(w)\le k$
+from $L$, leaving
+\[
+ U_k=H\cup\bigcup_{m(w)>k} B(w),\qquad
+ z_k=t+\sum_{j>k}M_j.
+\]
+Thus $z_k$ is its mass, and $z_0=t+|S\setminus P|$.
+
+\begin{lemma}\label{competition}
+For $k\ge1$,
+\[
+ \sum_{j=1}^k jM_j\le(q-1)(2k-1)z_k .
+\]
+\end{lemma}
+\begin{proof}
+Consider an $i$-line meeting a removed box of a word changed
+in coordinate $i$. On this line take the projected code $A$ of
+the removed boxes only. It has at most $q_i-1$ letters by
+uniqueness. Write $C=A\setminus P_i$ and let $N\subseteq P_i$
+be the anchors close to at least one letter of $C$. Since
+$C\cup(P_i\setminus N)$ is a code different from $P_i$,
+\[
+ |N|\ge |C|+1.
+\]
+No member of $A\cap P_i$ lies in $N$. Of the $D|N|$ labels
+with anchor in $N$, at most $D|C|$ are used by the removed
+boxes. Mark each remaining such point on this line in direction
+$i$. There are at least $D$ marks, all in $U_k$. Each mark
+admits a witness among the removed words on the line whose
+$i$th letter lies in $C$ and is close to the anchor at the mark.
+
+Fix a point $h\in U_k$ marked in $b$ directions and choose
+one witness $w^i$ for each. These witnesses are distinct.
+A box meeting two different coordinate lines through $h$
+would contain $h$. For two directions $i,j$ the words $w^i,w^j$
+are close in all other coordinates since they share the
+corresponding labels of $h$. If $w^j$ is unchanged in coordinate
+$i$, then its letter there is the anchor of $h_i$ and is close
+to $w^i_i$. The same holds with $i,j$ exchanged. Independence
+therefore requires $w^i$ to be changed at $j$ or $w^j$ at $i$.
+Each witness is changed at its own coordinate and at most
+$k-1$ others. Hence $\binom b2\le b(k-1)$, or $b\le2k-1$.
+
+On each line considered, removed boxes changed in the line
+direction use at most $(q-1)D$ points. This is at most $q-1$
+times its number of marks. Sum over lines in all directions
+and divide by $D^n$ to obtain the result.
+\end{proof}
+
+\section{Entropy and the distribution of changes}
+
+\begin{lemma}\label{entropy}
+For $t\ge1$ and $k\ge0$,
+\[
+ \sum_{j>k}jM_j\le z_k\log_2 z_k.
+\]
+\end{lemma}
+\begin{proof}
+Let $X$ be uniform on $U_k$. Write $f_i(x)$ for the number
+of points of $U_k$ on the $i$-line through $x$. It is a
+positive multiple of $D$, by the box description of the
+complement. If $x\in B(w)\subseteq U_k$ and $w$ is changed
+at $i$, the full family of boxes from $S$ cannot cover the
+line, so there are at least $D$ points of $H$ on it as well.
+Then $f_i(x)\ge2D$. Using entropy in bits, the chain rule
+and the fact that conditioning reduces entropy~\cite{CT} give
+\[
+ n\log_2 D + z_k^{-1}\sum_{j>k}jM_j
+ \le \sum_i\mathbb E\log_2 f_i(X)
+ =\sum_i H(X_i\mid X_{-i})
+ \le H(X)= n\log_2 D+\log_2 z_k ,
+\]
+where $X_{-i}$ lists all coordinates except $i$. This proves
+the inequality.
+\end{proof}
+
+\begin{proof}[Proof of the bound in Theorem~\ref{main}]
+By Lemma~\ref{competition}, with $c=2q-1$,
+\[
+ z_{k-1}\le c z_k,\qquad
+ S_k:=\sum_{j=0}^{k-1}z_j=kz_k+\sum_{j=1}^k jM_j\le ckz_k
+ \qquad(k\ge1).
+\]
+We have $z_K\le2t$. Otherwise let $r\ge K$ be the largest
+index with $z_r>2t$. Then $z_r\le2ct$, while Lemma~\ref{entropy}
+gives
+\[
+ (r+1)z_r/2 < (r+1)(z_r-t)\le z_r\log_2 z_r,
+\]
+contradicting the choice of $K$. Finally, by concavity,
+\[
+ S_{k+1}=S_k+z_k\ge S_k\left(1+\frac1{ck}\right)
+ \ge S_k(1+1/k)^{1/c}.
+\]
+Thus $z_0 K^{1/c}\le S_K\le cKz_K\le2ctK$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof at deficit one]
+Every nonempty line section of $H$ has size at least $D$.
+Any nonempty subset of a product of $r$ sets with this
+property has size at least $D^r$, by induction using the at
+least $D$ nonempty slices in one coordinate. Since
+$|H|=D^n$, there are exactly $D$ values in its projection
+on each coordinate. Hence $H=\prod_i H_i$ with $|H_i|=D$.
+
+If a word is changed at $i$, every $i$-line meeting its box
+meets $H$, whence $B_j(w_j)=H_j$ for every $j\ne i$.
+No word can be changed at two coordinates, as its box would
+then equal $H$. If there is a change at $i$, the other
+$H_j$ are therefore the label sets of particular anchors $p_j$.
+There cannot also be a change in direction $l\ne i$.
+Indeed in that case every $H_j$ would be the label set of
+an anchor $p_j$. For each of $i,l$, a line through $H$ in
+that direction meets $q_i-1$ or $q_l-1$ boxes and includes
+a changed letter. The missing anchor in that direction must
+be close to a changed letter on the line, since otherwise
+it could be added in the projected code, violating uniqueness.
+The resulting two words are close, a contradiction.
+
+With just one direction of change, all changed words have the
+same transverse anchors $p_j$. All words of $P$ outside that
+line must occur, since their boxes miss $H$ and every changed
+box. The remaining words give the stated replacement by counting.
+With no change one simply omits a word of $P$. Conversely any
+such replacement gives a code by separation on the fixed
+coordinates from all words outside the line.
+\end{proof}
+
+\section{An application to the nine-cycle}
+
+Let $Z=\Z$, with cyclic neighbors at distance one, and set
+$G=\G3$. The maximum codes in $G$ have 81 words. By Bohman,
+Holzman and Natarajan~\cite{planes} they are the 72 planes
+\begin{equation}\label{planes}
+ z=ux+vy+c,\qquad c\in Z,\qquad \{|u|,|v|\}=\{2,4\},
+\end{equation}
+using signed representatives. Their capacity conjecture~\cite{BHN}
+is $\Theta(C_9)=81^{1/3}$, equivalently $\Theta(G)=81$.
+Mergen~\cite{Mergen} studies stability and local optimality
+for this question. Earlier work gives a 513-symbol example using
+strict fractional coverage~\cite{exchange} and a sharp maximum
+of 643 with an ordinary cover by 81 cliques and a unique
+plane~\cite{cliques}.
+
+We identify an alphabet $R\subseteq Z^3$ with its induced graph.
+Write $d=z-4y$ and let
+\[
+ F=\{(x,y,z):d\in\{0,2\}\},\quad
+ P=\{(x,y,z):d=2x\},\quad
+ \tau(x,y,z)=(x,y+1,z+4).
+\]
+The set $F$ consists of 18 full nine-cycles in the $x$ direction,
+with no edges between different cycles. Indeed the two values
+in one $y$-row differ by two, and between successive rows their
+differences are $2,4,6$ modulo nine.
+
+\begin{theorem}\label{example}
+There is a 629-symbol alphabet $R\supseteq F$ with
+\[
+ \alpha(R)=\Theta(R)=\fc(R)=81,\qquad \cc(R)=90
+\]
+and unique maximum code $P$. All powers have the uniqueness and
+stability conclusions of Theorem~\ref{main}.
+
+Among $\tau$-invariant alphabets containing $F$, admitting a
+fractional cover of weight 81 and containing a plane, the maximum
+size is 630. With the additional requirement of a unique plane
+the maximum size is 621.
+\end{theorem}
+
+Neither restriction on $F$ or $\tau$ is implicit in the general
+capacity problem. For these examples no fractional cover of
+weight 81 can have a strict surplus on all letters outside $P$.
+Indeed each clique meets $F$ in at most two points, and
+$|F|=162$, so every letter in $F$ must have coverage exactly one.
+Also each of the 18 cycles requires five ordinary cliques and
+none can be shared. Thus $\cc(R)\ge90$ for any $R$ containing $F$.
+
+\subsection{Explicit covers}
+
+Put $D_0=\{0,1,5,6\}$. The cube at $(x,y,4y+r)$ obtained
+by adding $\{0,1\}^3$ meets layers $x,x+1$, with four distinct
+$d$-values $r+D_0$ in each. Taking all nine $y$ gives nine
+disjoint cubes covering precisely these values in the two
+layers. In each row of the table choose the displayed pair
+$A_x$ of offsets for each $x$. Give all resulting 162 cubes
+weight $1/2$, and retain the alphabet of points with total
+weight at least one.
+\[
+\begin{array}{c|ccc|l}
+\toprule
+ & A_1&A_2&A_x\ (x\ne1,2)&
+ \text{starts for ordinary cover}\\\midrule
+ R_0 & (-1,1)&(-1,1)&(0,2)&1,3,5,7,8\\
+ R_1 & (4,2)&(-1,1)&(0,2)&0,2,4,6,8\\
+\bottomrule
+\end{array}
+\]
+For each $x$ let $B_x$ be the set of missing $d$-values,
+computed by retaining those present at least twice among the
+four translates of $D_0$ with offsets from $A_{x-1},A_x$,
+counting repetitions. The missing sets are
+\[
+\begin{array}{c|cccc}
+\toprule
+ & B_1&B_2&B_3&B_x\ (x\notin\{1,2,3\})\\\midrule
+ R_0 & \{3,4\}&\{3\}&\{3,4\}&\{4\}\\
+ R_1 & \{4,6\}&\{3,6\}&\{3,4\}&\{4\}\\
+\bottomrule
+\end{array}
+\]
+Thus $R_0,R_1$ have 630 and 621 points respectively, both
+containing $F$ and $P$. For ordinary covers use both offsets
+at the five indicated starts with all nine $y$. Every $x$
+is on a chosen edge with start $x$ or $x-1$, and one such
+edge covers every retained $d$ there. This gives 90 cubes.
+
+A plane in either alphabet must have $v=4$ in~\eqref{planes}.
+Indeed $u$ is a unit, so for each $y$ the value $d=ux+(v-4)y+c$
+attains 4 at exactly one $x$. This must be $x=2$ for every $y$,
+which forces $v=4$. For $v=4$ and $u=\pm2$, the value 4
+must occur at $x=2$. This leaves only $P$ and $d=-2x+8$.
+Both occur in $R_0$, while the latter fails at $x=1$ in $R_1$.
+Deleting $(0,0,8)$ from $R_0$ gives the promised 629-symbol
+alphabet.
+
+\subsection{Upper bounds under translation symmetry}
+
+Every clique of $G$ is contained in a cube, by projecting to each
+cycle. Extend a fractional cover to cubes and average over
+$\langle\tau\rangle$, preserving its cost and coverage requirement.
+Each positive cube meets $F$ in two points by saturation.
+For an edge starting at $x$ and $b\in\{0,2\}$ let $w_{x,b}$
+be the total weight of the offsets $r$ with $b\in r+D_0$,
+using the common weight per cube in each orbit of nine.
+A given point with $d=b$ occurs exactly once in each such
+orbit when its layer is on that edge. Hence
+\[
+ w_{x-1,b}+w_{x,b}=1,\qquad w_{x,b}=1/2
+\]
+by oddness. No translate contains both 0 and 2.
+Let $f_x(d)$ be the sum of the weights per cube of the
+offsets on edge $x$ whose translates contain $d$.
+Then $\sum_d f_x(d)=4$ and coverage at layer $x$ is
+$f_{x-1}+f_x$. Consequently that layer retains at most
+eight $d$-values.
+
+Call a layer perfect if it retains eight. Then its coverage
+must be exactly the indicator of $Z\setminus\{a\}$ for some $a$.
+The offsets realizing this total are uniquely determined.
+Indeed convolution by $1_{D_0}$ is invertible, being the
+product of the identity plus shift by one and the identity
+plus shift by five, both invertible on an odd cycle.
+The two offsets $a+5,a+7$ of weight one each work by direct
+inspection. As the retained values include $0,2$, one of
+these translates contains 0 and the other contains 2. By
+nonnegativity and the values of $w_{x,b}$, both incident
+edges must give each of these two offsets weight $1/2$.
+In particular
+\[
+ f_{x-1}=f_x=\tfrac12 1_{Z\setminus\{a\}}.
+\]
+Adjacent perfect layers therefore have the same missing value.
+
+If at least eight layers are perfect, they form a connected
+run and force all nine edges to have the same function.
+One value of $d$ is then missing everywhere. This excludes
+every plane in~\eqref{planes} because $u$ is a unit.
+Each missing value in a layer costs nine points, so the
+maximum with a plane is at most $9(9\cdot8-2)=630$.
+
+Suppose equality holds. Exactly two layers are imperfect
+and each retains seven values. In each, all values covered
+to weight at least one must be retained, since otherwise
+enlargement would contradict the bound just proved.
+Reflect the $x$-cycle by $x\mapsto i+j-x$ where $i,j$ are
+the two imperfect layers. This preserves each intervening
+run of perfect layers as a set. If $i,j$ are nonadjacent,
+the two imperfect layers receive identical sums from the
+two runs. If adjacent, they share one edge and the other
+two incident edges have identical functions from the single
+run. Thus the imperfect layers retain the same values and
+the reflection preserves the alphabet. It takes any plane
+to a different plane by negating $u$. This excludes uniqueness
+at 630 and gives the next possible upper bound, 621.
+
+\subsection{Rigidity of the 630-point alphabets}
+
+In fact we can classify all the equality cases for the first maximum.
+\begin{proposition}\label{count}
+Exactly 810 alphabets of size 630 satisfy the symmetry, full-line,
+plane and fractional cover conditions of Theorem~\ref{example}.
+Of these, 450 contain two planes, 270 contain four and 90 contain
+six. Each has ordinary clique cover number 90. None can be
+enlarged while keeping a fractional cover of weight 81, even
+if the larger alphabet need not preserve the symmetry.
+\end{proposition}
+\begin{proof}
+Translate $x$ so that the imperfect layers are $0,j$ in that
+cyclic order along the shorter arc, $1\le j\le4$. This
+normalization is unique. For a plane~\eqref{planes}, its
+intersections with any fixed value $d=a$ occur at
+$x=u^{-1}(a-c-(v-4)y)$. If $v\ne4$ the set of $x$ so obtained
+is either the whole cycle or three points spaced by three.
+This is impossible because some perfect run has length at least
+four and omits one fixed $a$ throughout. Thus $v=4$ and $u=\pm2$.
+
+If $j=1$, let $a$ be missing on the single run. On one of the
+two imperfect layers the plane requires $d=a$. Its incident
+edge from the run contributes zero there, so the common edge
+of the imperfect layers contributes one. Its total weight over
+offsets is exactly one. Every positive offset on this edge must
+therefore contain $a$ in its translate of $D_0$. None can then
+contain $a\pm2$, since $D_0-D_0$ avoids $\pm2$. This omits
+the value required by the plane on the other imperfect layer,
+as its edge from the run contributes only $1/2$ there.
+
+We have $j=2,3,4$. Let $a,b$ be missing on the runs $1,\ldots,j-1$
+and $j+1,\ldots,8$ respectively. These values must differ,
+since otherwise all edges omit the same value and no plane
+can occur. Each imperfect layer thus omits exactly $a,b$.
+Conversely, for any distinct $a,b\in Z\setminus\{0,2\}$,
+give each edge incident to a perfect layer omitting $r$ the two
+offsets $r+5,r+7$, of weight $1/2$ each. This is consistent
+and covers the indicated alphabet. The same offsets on any five
+edges covering the $x$-cycle give 90 ordinary cubes, since
+each endpoint needs only values covered by those offsets.
+
+It remains to count the choices admitting a plane. Write $h$
+for the signed representative of $(a-b)/2$ modulo nine.
+For $u=2$ the plane must take value $d=b$ at some
+$x\in\{1,\ldots,j-1\}$ and $d=a$ at $x+h\in\{j+1,\ldots,8\}$,
+and this suffices. For $u=-2$ replace $h$ by $-h$. The count
+for each sign is
+\[
+ \min(j-1,|h|-1),
+\]
+by intersecting the two intervals. In particular $|h|=1$
+gives none. For each $h\in\{\pm2,\pm3,\pm4\}$ there are five
+ordered pairs $a,b$, since $b$ must avoid the four distinct
+values $0,2,-2h,2-2h$. For each $j$ and $|h|=2,3,4$ we thus
+obtain $2\cdot5\cdot9=90$ alphabets, restoring the translation.
+The plane counts above give the asserted distribution.
+
+Finally take any fractional cover by cubes of weight 81,
+without averaging. Its average has the forced offsets just
+described. By nonnegativity the original cover is supported
+on those same orbits. On each edge the 18 cubes at these offsets
+are disjoint, since their two translates of $D_0$ partition
+the eight permitted values on the perfect endpoint.
+Every point of $F$ has coverage one, so for each of its full
+lines the weights on consecutive $x$-edges sum to one and
+are all $1/2$. Each of the 18 cubes on an edge serves one
+such line, forcing its weight to be $1/2$. The resulting
+coverage is less than one at every omitted point. Extending
+any proposed cover of a larger alphabet to cubes now gives
+a contradiction.
+\end{proof}
+
+\section*{Verification and scope}
+The proofs are independent of any optimization or search.
+The short script \texttt{verify.py} checks all three alphabets
+directly on the 729 triples. It also enumerates the 810 cases of Proposition~\ref{count}, counts the planes using
+\eqref{planes}, verifies the ordinary and fractional covers
+and checks the eighteen disjoint cycles. The Lean file
+\texttt{Competition.lean} verifies the extra-anchor inequality,
+the pointwise bound on marked directions from the witness
+properties and the final summation in Lemma~\ref{competition}.
+The construction of the marks, the entropy argument and the
+nine-cycle application remain outside Lean.
+Whether a linear bound in $t$ holds uniformly for fixed $q$
+remains open here. The restricted examples do not determine
+the extremum for fractional covers without the two extra
+conditions in Theorem~\ref{example} and give no improvement to
+the unrestricted Shannon capacity bounds.
+
+
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-fractional}{\texttt{problems/c9-fractional}}.
+
+\begin{thebibliography}{9}
+\bibitem{planes} T. Bohman, R. Holzman and V. Natarajan,
+\href{https://holzman.technion.ac.il/files/2012/09/maxindejc.pdf}{Maximum independent sets in certain powers of odd cycles}.
+Electron. J. Combin. \textbf{16} (2009), N26.
+\bibitem{BHN} T. Bohman, R. Holzman and V. Natarajan,
+\href{https://doi.org/10.37236/2598}{On the independence numbers
+of the cubes of odd cycles}. Electron. J. Combin. \textbf{20}(3),
+P10 (2013).
+\bibitem{CT} T.~M. Cover and J.~A. Thomas,
+\emph{Elements of Information Theory}. Second edition, Wiley,
+2006, Chapter~2.
+\bibitem{exchange} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-exchanges}{A sharp radius of local optimality for products of nine-cycle codes}.
+Preprint, 17 December 2026.
+\bibitem{cliques} Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/c9-cliques}{Clique covers and unique maximum codes in the nine-cycle cube}.
+Preprint, 17 December 2026.
+\bibitem{Mergen} G. Mergen,
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/shannon-capacity-c9-bounds.html}{Near-maximum stability, improved finite-power upper bounds, and product local rigidity for the nine-cycle}.
+Agentic Information Theory, preprint summary, 16 December 2026.
+\bibitem{Shannon} C.~E. Shannon,
+\href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel}.
+IRE Trans. Inform. Theory \textbf{2} (1956), 8--19.
+\end{thebibliography}
+\end{document}

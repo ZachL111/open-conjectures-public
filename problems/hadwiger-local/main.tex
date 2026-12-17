@@ -1,0 +1,781 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9.32in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local constraints and illumination of signed polymatroids},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local constraints and illumination of signed polymatroids}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\linespread{0.97}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Local constraints and illumination of signed polymatroids\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+
+\begin{abstract}
+A signed polymatroid with arbitrary positive singleton values in
+dimension $d$ admits an illuminating family of fewer than $104\cdot2^d$
+directions in opposite pairs. For a simple polymatroid write $m$ for
+the least number of coordinates one must delete to make the rank
+function additive on every remaining set of size at most 64. The
+ratio of our bound to $2^d$ is below one for $m\ge27$ and is
+$O(m\log(m+1)(3/4)^m)$ as $m$ grows. The argument encodes small
+tight sets while postponing large ones. We reuse random illuminating
+directions across the extensions of each record and pay only for
+deficits in the number of successful trials. A second estimate
+uses the largest additive set, regardless of the sizes of witnesses
+to nonadditivity. Explicit directions give the paired bound when
+some additive set misses at most three coordinates.
+\end{abstract}
+
+\section{Results}
+
+Let $f$ be a nondecreasing submodular function on the subsets of
+a finite nonempty set $V$ of size $d$, with $f(\varnothing)=0$ and
+$a_i=f(\{i\})>0$. Write
+\[
+ K_f=\{x\in\R^V:\ \sum_{i\in A}|x_i|\le f(A)
+                  \quad(A\subseteq V)\}.
+\]
+A family of directions illuminates the body if every boundary point
+moves into the interior on a sufficiently small positive step in
+one of the directions. Write $J(K_f)$ for the least number of
+opposite pairs in such a family, and $\rho(f)=J(K_f)/2^{d-1}$.
+
+A set $A$ is additive if $f(A)=\sum_{i\in A}a_i$. Call $f$ simple
+if $f(\{i,j\})>\max(a_i,a_j)$ for distinct $i,j$. Define
+\[
+ m=m(f)=\min\{|B|:\ \text{every }A\subseteq V\setminus B
+            \text{ with } |A|\le64 \text{ is additive}\}.
+\]
+This is a transversal number. For instance, 27 disjoint
+nonadditive pairs imply $m\ge27$.
+
+\begin{theorem}\label{main}
+Every $f$ as above has $\rho(f)<104$. For simple $f$ with $m\ge27$
+we have $\rho(f)<1$. Uniformly for simple $f$ as $m\to\infty$,
+\[
+                \rho(f)=O\big(m\log(m+1)(3/4)^m\big).
+\]
+\end{theorem}
+
+For example take 27 disjoint triples, each with rank the minimum
+of two and the sum of its weights, all weights strictly between
+one and two. Add arbitrarily many disjoint modular coordinates.
+The sum of these ranks is simple and has $m\ge27$, yet its
+largest additive set can have density arbitrarily close to one.
+The theorem allows unrestricted submodular interactions outside
+the witnessing sets as long as simplicity is preserved.
+
+The signed orders used below originate in the matroid argument
+of SauersML~\cite{S}. Earlier project papers treated rank sums
+and laminar constraints~\cite{M}, the case of equal singletons
+\cite{P,E}, and a reduction for unequal singletons~\cite{A}.
+We use the absorption split of~\cite{A} and the tight-set orders
+of~\cite{E}, recalling their proofs. The new estimate is independent
+of the ratio of largest to smallest singleton. The number of small
+nonadditive sets matters through the parameter $m$. The strict
+paired bound for all signed polymatroids and the general
+illumination conjecture of Hadwiger and Boltyanski~\cite{SV}
+remain open in this work.
+
+\section{Greedy vectors and priorities}
+
+Given a permutation of $V$, let $x_i$ be the increment of $f$
+at coordinate $i$ along the prefixes. Diminishing marginals give
+$0\le x_i\le a_i$ and $x(A):=\sum_{i\in A}x_i\le f(A)$. All sign
+changes of these vectors generate $K_f$ by convex hull. Indeed,
+order the coordinates by decreasing absolute coefficient of a
+linear functional and match its signs. Summation by parts proves
+optimality since all prefix bounds hold with equality. A direction
+illuminating any generator in a convex combination with positive
+weight also illuminates that combination, by scaling the step by
+the weight.
+
+Fix one unsigned greedy vector $x$. A set $A$ is tight if
+$x(A)=f(A)$. Tight sets are closed under unions and intersections
+by submodularity. Write $D_i$ for the least tight set containing $i$.
+If $j\in D_i\setminus\{i\}$ then $D_j\subsetneq D_i$, since the
+prefix ending at $i$ is tight and $j$ therefore occurs earlier.
+A full coordinate has $x_i=a_i$, equivalently $D_i=\{i\}$.
+There is at least one full coordinate. A nonfull coordinate is
+partial if positive and is zero otherwise. For simple $f$ a zero
+coordinate has $|D_i|\ge3$, since a tight pair containing a zero
+would have value at most the other singleton.
+
+For signs $s_i\in\{-1,1\}$ and distinct priorities in $[0,1]$
+use direction $u_i=-s_iw_i$, assigning weights
+$2^{d-1},2^{d-2},\ldots,1$ in decreasing priority. For a sign
+choice $\sigma$ on the positive coordinates of $x$, the following
+tests suffice to illuminate the resulting point.
+\begin{enumerate}
+\item Match $s_i=\sigma_i$ at each full coordinate.
+\item For each partial coordinate either match its sign or require
+that $i$ not come first in $D_i$.
+\item At each zero require that $i$ not come first in $D_i$.
+\end{enumerate}
+Indeed the highest priority in each nonempty tight set must
+belong to a positive coordinate of matching sign. Its weight
+strictly exceeds the sum of all later weights, so the corresponding
+sum of absolute values strictly decreases for small steps.
+Finitely many slack inequalities persist. For partial coordinates
+we also allow imposing the stronger test that $i$ not come first
+in $D_i$ regardless of its sign.
+
+\begin{lemma}\label{cond}
+Take independent uniform priorities and independent uniform signs.
+Test nonfull coordinates in nondecreasing order of $|D_i|$,
+using either allowed rule at partial coordinates. Conditional on
+passing the preceding tests, the probability of failing the next
+test at $i$ is at most $1/|D_i|$, or $1/(2|D_i|)$ for a partial
+coordinate using the sign alternative. The same conclusion holds
+after fixing signs away from the tested coordinates.
+\end{lemma}
+\begin{proof}
+Write $t=|D_i|$ and $S=D_i\setminus\{i\}$. No previous test uses
+the priority or sign of $i$. Let $M$ be the largest priority on $S$.
+Conditional on $M=z$, the priorities on $S$ are obtained by
+scaling a random vector of maximum one by $z$, with law before
+scaling independent of $z$. This follows by conditioning on which
+entry is largest and drawing the others independently on $[0,z]$.
+
+Tests at members of $S$ use only their internal order and signs.
+Earlier tests at coordinates outside $S$ can only benefit from
+increasing the priorities on $S$. Thus the probability of all
+previous tests passing given $M=z$ is nondecreasing in $z$.
+Conditioning on their success cannot increase the expectation of
+$1-M$, by the covariance inequality for oppositely monotone
+functions of one variable. This expectation before conditioning
+is $1/t$ by symmetry with the independent priority at $i$.
+An additional independent sign mismatch has probability $1/2$.
+\end{proof}
+
+\section{Recording small tight sets}\label{record}
+
+We describe a record for $x$ that can be decoded knowing $f$.
+Its purpose is to count intermediate states without choosing an
+arbitrary subset of $V$ of prescribed size. Fix deterministic
+tie-breaking throughout. A coordinate belongs to one of three sets.
+\begin{itemize}
+\item $U$ contains coordinates still provisionally treated as full.
+\item $W$ contains coordinates known to be nonfull and awaiting
+their test.
+\item $P$ contains coordinates whose value and least tight set
+have been recorded. These have already received their test.
+\end{itemize}
+Initially $U=V$ and $W=P=\varnothing$. Use provisional values
+$v_i=a_i$ in $U$ and $v_i=x_i$ in $P$, leaving $W$ out of sums.
+A \emph{removal} moves a nonfull coordinate from $U$ to $W$.
+An \emph{activation} moves a coordinate from $W$ to $P$.
+For $t=2,\ldots,d$ perform the following two steps.
+
+\paragraph{Removing violations.}
+As long as some $A\subseteq U\cup P$ with $|A|\le t$ has
+$v(A)>f(A)$, take the first such set and remove any nonfull
+member in $A\cap U$. One exists since $x(A)\le f(A)$.
+After this loop, all nonfull coordinates with $|D_i|=t$ are in
+$W$, assuming the smaller sizes have been activated. Otherwise
+$D_i$ consists of $i\in U$ and earlier activated or full
+coordinates, giving a violation on $D_i$.
+
+\paragraph{Activating the current size.}
+For each $i$ with $|D_i|=t$, choose the first minimizer $A$ of
+\[
+              f(A)-v(A\setminus\{i\}),\qquad
+        i\in A,\quad A\setminus\{i\}\subseteq U\cup P,\quad |A|\le t .
+\]
+Here $D_i$ is a candidate of residual $x_i$. If $A\ne D_i$,
+there is a nonfull coordinate in $(A\setminus\{i\})\cap U$.
+Otherwise the residual is at least $x_i$, so equality holds,
+$A$ is tight and $D_i\subseteq A$, forcing equality of sets.
+Remove one such nonfull coordinate and recompute until $A=D_i$.
+Now activate $i$, storing the minimizing set and its residual.
+The loop terminates because each unsuccessful attempt reduces
+$U$. This proves the induction on $t$. At the end $U$ is precisely
+the full set and $W$ is empty.
+
+\begin{lemma}\label{count}
+At the end of a given size $t$ or just after an activation
+of size $t$, put $b=|W|+|P|$. For $b\ge1$ the number of possible
+unsigned records of the indicated type is at most
+\[
+                         (2bt^2)^{2b}.
+\]
+At the end of size 64 we have $b\ge m$, with the final record
+used when $d<64$.
+\end{lemma}
+\begin{proof}
+Record only removals and activations. Each entry gives the
+current size $s\le t$, an index in $W$ or zero for the first
+step, and the index of the removed coordinate in the computed
+set $A$ or zero for activation. These determine the event since
+the set in either step is computable. At most $2b$ events occur.
+Pad with unused entries of size one. There are at most
+$t(b+1)(t+1)$ choices per entry, which can be reduced to $2bt^2$
+as follows. For size $s\ge2$ allow $s$ removal indices in the
+first step and at most $b(s+1)$ choices in the second. Including
+padding gives
+\[
+  1+\sum_{s=2}^t \big(s+b(s+1)\big)
+  \le 1+b\sum_{s=2}^t(2s+1)
+  =1+b(t^2+2t-3)\le2bt^2 .
+\]
+After the first step at size 64 every subset of $U$ of size at
+most 64 is additive, by subadditivity and absence of violations.
+The second step can only shrink $U$. The same argument at $d$
+suffices if $d<64$.
+\end{proof}
+
+\section{Pools of successful trials}
+
+Assume simplicity. Write $N=2^{d-1}$, $M_b=(4/3)^b$ and let $c>0$
+be a parameter. A trial is an opposite pair of the directions from
+Section 2, with one common random priority order. At a record with
+$b$ removals and $a$ activations the required number of trials is
+\[
+               Q(b,a)=\lceil c\,2^b(2/3)^a\rceil .
+\]
+Only records produced by actual greedy vectors are used. Treat
+the records through size 64 as the initial records. Continue each
+of them along its tree of event sequences, up to the terminal
+records. When $d\le64$ only the initial records are needed.
+
+An initial record has a pool for every prescription of signs on
+$U$ and on the activated partial coordinates, up to simultaneous
+reversal. With $U\ne\varnothing$ the prescription orients every
+compatible trial uniquely once the prescription has been oriented.
+Compatibility requires matching on $U$ and passing the tests of
+Section 2 at all activated coordinates, with the sign alternative
+at partial coordinates. No test yet applies on $W$.
+In descendants of this record we retain the initial prescriptions
+at activated partial coordinates, drop signs from $U$ on removal,
+and use the stronger order-only test at every later activation.
+Thus the number of pools at each unsigned record is at most $N$.
+
+\paragraph{Initial sample.}
+Draw a Poisson number of independent uniform trials with mean
+$\lambda N$, where $\lambda=10c/3$. Each trial has uniform signs
+modulo reversal and independent uniform priorities. For a given
+initial pool the expected number of compatible trials is at least
+\[
+              \lambda\,2^b(2/3)^a .
+\]
+Indeed the matching probability on $U$ is $2^b/N$. Once oriented
+to match there, the other signs are independent uniform signs.
+Lemma~\ref{cond} gives conditional success at least $2/3$ at
+each zero and at least $3/4$ at each partial coordinate. Keep
+the first $Q(b,a)$ compatible trials for the pool, adding fresh
+independent trials drawn from the conditional law given
+compatibility if necessary. These additions are charged to
+the total family. All original trials may be used by all pools.
+
+\paragraph{Independence used in the construction.}
+For a fixed initial unsigned record, the compatible trials in
+any one pool have independent orders with the law conditioned
+on its tests. Their count before additions is Poisson by
+independent thinning. For prescriptions distinct on $U$ even
+up to reversal the corresponding sign classes are disjoint,
+so the original lists are independent by Poisson splitting.
+For completeness, independently marking a Poisson sample of
+mean $\mu$ by disjoint classes of probabilities $p_j$ gives
+count generating function $\prod_j\exp(\mu p_j(z_j-1))$,
+including a residual class if needed. Conditional on the class
+list, the draws are independent with the associated conditional
+laws. Truncating or filling to fixed length therefore gives
+independent lists in disjoint classes. We make no independence
+assumption between different initial records or between
+overlapping prescriptions.
+
+\paragraph{Removal.}
+When $j$ leaves $U$, each new prescription has two extensions
+to the old $U$ by the two signs at $j$. They are distinct even
+up to reversal since a full coordinate remains. Pool their two
+lists, keeping the required number in a fixed order. This costs
+nothing because $Q(b+1,a)\le2Q(b,a)$. Both lists have the same
+priority law. Tests at earlier activations involved no coordinate
+of the old $U$ as their tested element, and the sign at $j$
+is no longer needed.
+
+\paragraph{Activation.}
+At an activation of size $t>64$, filter the parent list by
+requiring that $i$ not be first in $D_i$. Keep the first
+$Q(b,a+1)$ successes, where $a$ was the previous number of
+activations. Add fresh conditional trials to fill any deficit
+and charge only these new trials. To generate fresh trials one
+can use the initial sign and priority law with the surviving
+$U$ signs fixed and all tests to date imposed. The probability
+of this conditioning is positive by Lemma~\ref{cond}.
+
+Inductively, at each record every list consists of independent
+priority orders distributed as in Lemma~\ref{cond} given the
+tests so far. Disjoint prescriptions on the remaining $U$
+give independent lists, as their ancestral sign classes on
+the initial $U$ are disjoint. All additions use independent
+randomness. At a removal the two lists therefore concatenate
+with the required law. At an activation, conditional on the
+success indicators, the successful orders are independent
+draws from the new conditional law. Filling to the fixed quota
+preserves it. Only the orders need this distribution after the
+initial step, since no subsequent test reads a new sign.
+Subsequent records retain the earlier tests even when a common
+trial is reused on different branches.
+
+At termination $U$ consists of the full coordinates and every
+other coordinate has received its test. Use the prescription
+given by the desired signed greedy vector. Its list is nonempty,
+and every trial in it illuminates the vector in the appropriate
+orientation. This proves that the original sample and all
+additions together suffice.
+
+\section{Counting the additions}
+
+Put $L_b=\lceil\log_2 b\rceil$ for $b\ge1$.
+\begin{proposition}\label{budget}
+Suppose $1\le m_0\le m$, $0<c\le31$, and
+\begin{equation}\label{price}
+     \tfrac32 c M_b\ \ge\ (28+2L_b)b+14
+                        \qquad(b\ge m_0).
+\end{equation}
+Then $\rho(f)\le 10c/3+2^{-m_0}$.
+\end{proposition}
+\begin{proof}
+Write $R=2^b(2/3)^a\ge M_b$. An initial pool needs additions
+only if a Poisson variable $X$ of mean at least $\lambda R$
+has $X<cR$. Its probability is at most
+\[
+ \E\exp(cR-X)\le\exp\big((c-(1-e^{-1})\lambda)R\big)
+              \le 2^{-3cM_b/2}.
+\]
+Here $1-e^{-1}>5/8$ and $\log 2<7/10$ follow from the exponential
+series. Each pool needs at most $32\cdot 2^b$ additions.
+By Lemma~\ref{count} the expected initial additions divided by
+$N$ at a given $b$ are at most
+\[
+   32\cdot2^b(2b\cdot64^2)^{2b}\,2^{-3cM_b/2}
+   \le 2^{\,5+(27+2L_b)b-3cM_b/2}\le 2^{-b-9}.
+\]
+
+At a later activation of size $t$ let $n=Q(b,a)$ before filtering.
+The new quota is at most $\lceil 2n/3\rceil$. A deficit requires
+more than $n/3$ failures in independent tests, each having failure
+probability at most $1/t$ by Lemma~\ref{cond}. Union bounding
+over subsets of failures gives
+\[
+             2^n t^{-n/3}\le t^{-n/6}\le t^{-cM_b/4}.
+\]
+Indeed $t>64$ and $a\le b-1$ give $n\ge(3/2)cM_b$.
+Set $p=cM_b/4-4b$. Condition~\eqref{price} gives $p\ge2$.
+Summing over $t\ge65$ and using
+$\sum_{t\ge65}t^{-p}\le64^{1-p}/(p-1)$, the expected additions
+divided by $N$ at this $b$ are bounded by
+\[
+ 32\cdot2^b (2b)^{2b}64^{1-p}
+ \le 2^{\,11+(27+2L_b)b-3cM_b/2}\le 2^{-b-3}.
+\]
+All records in these counts have $b\ge m_0$. Summing both
+bounds over $b\ge m_0$ gives less than $2^{-m_0}$. The expected
+original sample size is $\lambda N$. Some realization costs at
+most the resulting bound.
+\end{proof}
+
+\paragraph{Parameters.}
+For $b\ge5$ the right side of~\eqref{price} grows by a factor
+at most $(6/5)(30/28)<4/3$ at each step, since $L_b$ increases
+by at most one. For $c=31$ the left and right sides for $b=1$
+through $5$ are
+\[
+\begin{array}{c|rrrrr}
+ b&1&2&3&4&5\\ \hline
+ \text{left}&62&248/3&992/9&3968/27&15872/81\\
+ \text{right}&42&74&110&142&184
+\end{array}
+\]
+so the bound is $310/3+1/2<104$ whenever $m\ge1$.
+For $m\ge27$ take $c=19/64$ and $m_0=27$. At $b=27$ the left
+side exceeds $1051$ and the right is $1040$, giving
+$\rho(f)\le95/96+2^{-27}<1$. For the asymptotic assertion choose
+$m_0=m$ and $c$ giving equality at $b=m$. The same growth
+comparison proves~\eqref{price}.
+
+\paragraph{The case $m=0$.}
+The initial record then has $b=0$ for every vector. Indeed no
+removal can be triggered by an additive set. With $c=31$ the
+same construction applies. There is one unsigned initial record,
+with quota 31 and mean $310/3$ per pool before additions. The
+normalized initial cost of additions is at most
+$31\cdot 2^{-3c/2}<1/8$. All later activations have $b\ge1$,
+so their normalized cost is at most $\sum_{b\ge1}2^{-b-3}=1/8$.
+This proves the first assertion for all simple $f$.
+
+\paragraph{Absorption.}
+If $f(\{i,j\})=a_i$ for distinct $i,j$, use the split
+of~\cite{A}. At points with $x_j=0$, directions illuminating
+the restriction omitting $j$ work with a zero appended at $j$,
+since deleting $j$ from a tight set preserves tightness and
+cannot leave the empty set. At points with $x_j\ne0$ every tight
+set containing $i$ contains $j$, since adding $j$ to a set
+containing $i$ costs zero by submodularity. Use directions for
+the restriction omitting $i,j$, appending zero at $i$ and both
+signs of a common magnitude at $j$ larger than the sum of the
+other magnitudes. Choosing the inward sign at $j$ handles all
+tight sets meeting $j$. The projected point belongs to the
+restriction body, and any direction there works at an interior
+point. In dimension zero use a single empty vector.
+Counting individual directions, the first restriction costs
+less than $104\cdot 2^{d-1}$ by induction and the second costs
+less than $2\cdot104\cdot2^{d-2}$ after appending both signs.
+The union is paired. This completes Theorem~\ref{main}.
+\hfill$\square$
+
+\section{A second estimate using all additive sets}
+
+For simple $f$ let $k=d-\max\{|H|:H\text{ is additive}\}$. Thus
+$k\ge m$. The following estimate is useful when witnesses to
+nonadditivity need many coordinates. It follows by adapting the
+sampling and repair argument of~\cite{P}.
+
+\begin{proposition}\label{global}
+If $k\ge4$, then
+\[
+  \rho(f)\le (3/4)^k k\log(2d)+2^{1-k}.
+\]
+In particular, for every fixed $\epsilon>0$, as $d$ tends to infinity
+the ratio tends uniformly to zero when
+$k\ge(1+\epsilon)\log_{4/3}\log d$.
+\end{proposition}
+\begin{proof}
+Let $u$ be the number of nonfull coordinates of a greedy vector.
+The full set is additive by tightness and subadditivity, so
+$u\ge k$. The number of unsigned greedy vectors with this value
+of $u$ is at most $d!/(d-u)!\le d^u$. Indeed the full coordinates
+can all be placed first in any order. They are minimal in the
+tight-set order, and every ordering respecting that order has
+tight prefixes and gives back the same vector. Each unsigned
+vector has at most $N$ signings up to reversal.
+
+Take a Poisson sample of uniform trials with mean
+$N(3/4)^k k\log(2d)$. The success probability for one prescribed
+signing in one trial is at least $M_u/N$ using Lemma~\ref{cond}
+with the sign alternative throughout. Thus its miss probability
+is at most
+\[
+          \exp\big(- (4/3)^{u-k}k\log(2d)\big)\le (2d)^{-u},
+\]
+since $k\ge4$ and $(4/3)^j k\ge k+j$ for integers $j\ge0$.
+Add one opposite pair along the radial line for each missed signing.
+The expected normalized repair cost is at most
+$\sum_{u\ge k}2^{-u}=2^{1-k}$, proving the inequality.
+The factor $k(3/4)^k$ decreases for $k\ge4$, giving the limit.
+\end{proof}
+
+For clarity, the exact rule in this proposition can also be checked
+directly at any proposed codimension. If
+\[
+                k\log(2d)<(4/3)^k(1-2^{1-k}),
+\]
+then a simple signed polymatroid with this $k\ge4$ has a strict
+paired saving. The local estimate can apply even for fixed $k$
+as $d$ grows. For instance it handles the family of disjoint
+triples from Section 1 in every dimension in which it occurs.
+Together the estimates show that a simple failure needs both a
+large additive set and a set of at most 26 coordinates meeting
+every nonadditive set of size at most 64. They do not rule out
+these configurations.
+
+\section{An additive set missing two coordinates}
+
+The small values of $k$ call for a different construction.
+Here we use one previous reduction, independently of the
+probability estimates above.
+
+\begin{theorem}\label{two}
+If $V$ contains an additive set of cardinality at least $d-2$,
+then $\rho(f)\le1$. In dimension $d\ge3$ the inequality is
+strict unless $K_f$ is a parallelotope.
+\end{theorem}
+\begin{proof}
+Take a smallest failing restriction, keeping the notation $V,d,f$.
+The hypothesis passes to restrictions by intersection and
+diminishing marginals. By the low-dimensional and absorption
+reductions in~\cite[Section 2]{A}, we have $d\ge5$ and $f$
+simple. The deletion argument of~\cite[Section 3]{A}, using
+\cite[Section 3]{E}, then gives $f(V\setminus S)=f(V)$ for
+$|S|\le2$. These reductions use only the paired bound on
+smaller restrictions and the results of~\cite{SV} specified
+there. No finite probability calculation in either companion
+paper is needed.
+
+Every positive coordinate of an unsigned greedy vector has
+at least two zero successors in its tight-set order. Indeed
+its principal upper set has tight complement and deleting that
+upper set decreases the total value. It therefore contains at
+least three coordinates. Apply this observation at a maximal
+positive coordinate above or equal to the one in question.
+In particular, every greedy vector has at least two zeros.
+If there are exactly two, every tight set containing either
+zero contains every positive coordinate.
+
+Write $V=H\sqcup\{i,j\}$ with $H$ additive and $h=|H|\ge3$.
+Here $H$ is fixed independently of the greedy vector. Assign
+weight one to every coordinate in $H$ and let $L=h+1$.
+For every word $s\in\{-1,1\}^H$ use directions
+$-(s,Lv)$, where the two entries of $v$ correspond to $i,j$.
+Define $r(s)=2\#\{l:s_l=1\}-h$ modulo three. Use these lists.
+\[
+\begin{array}{c|l}
+ r(s)&v\\ \hline
+0 &(0,0),\ (1,1),\ (-1,-1)\\
+1 &(0,0),\ (1,-1),\ (1,0),\ (0,1)\\
+-1&(0,0),\ (-1,1),\ (-1,0),\ (0,-1)
+\end{array}
+\]
+The lists respect reversal. All three residues occur, so the
+number of individual directions is strictly less than $4\cdot2^h$.
+
+Match $s$ on the positive entries of $H$. With at least two
+zeros there we can realize every residue by completing their
+signs. Choose $v$ supported exactly on the positive entries of
+$\{i,j\}$ with the required signs. A tight set containing any
+such entry has a favorable contribution of at least $L$ against
+at most $h$ on $H$. In every other tight set delete any zeros
+from $\{i,j\}$, preserving tightness. What remains is nonempty
+and consists of full coordinates by additivity, so its sum
+strictly decreases.
+
+If neither $i$ nor $j$ is positive the zero choice of $v$ always
+works by the same argument. The only case left has one zero in
+$H$ and exactly one positive entry in $\{i,j\}$. There are two
+zeros in total. Completing the free sign in $H$ permits two
+distinct residues. If residue zero is possible use $(1,1)$ or
+$(-1,-1)$, matching the positive entry. Otherwise the two
+mixed words are both available and we again match it.
+A tight set containing a zero contains all the positives.
+Even if both zeros occur, the two weights $L$ cancel and the
+remaining margin is at least $h-2>0$. Sets without zeros are
+handled by sign matching. This contradicts the choice of the
+restriction.
+\end{proof}
+
+In particular, for a smallest failing restriction one would need
+$k\ge3$ in addition to the restrictions on $m$ and $k$ above.
+
+\section{Three exceptional coordinates}\label{three}
+
+The same idea extends one step further by a finite list of
+integer directions. We give the verification rule so that only
+the lists themselves, not the search for them, are needed.
+
+\begin{theorem}\label{threeexception}
+If $k\le3$, the paired bound $\rho(f)\le1$ holds, strictly in
+dimension at least three unless $K_f$ is a parallelotope.
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{two}, take a smallest failing restriction.
+The same reductions give simplicity, $d\ge5$ and at least two
+zero successors for every positive coordinate. Write
+$V=H\sqcup C$ with $H$ additive, $h=|H|=d-3$ and $|C|=3$.
+Each word $s\in\{-1,1\}^H$ with $j$ plus signs receives directions
+$-(10s,v)$ where $v$ runs through a list of at most eight triples.
+The lists at $j$ and $h-j$ are negatives of one another and the
+list at zero has at most seven entries. This gives a strict saving.
+
+\paragraph{Decoding.}
+The integer certificate is the string \texttt{DATA} in
+\texttt{verify.py}. Its rows are indexed by $l=2,\ldots,11$.
+Each space-separated word after the row number is a list, read
+in consecutive groups of three letters. The letters
+$\mathtt{a,b,c,d,o}$ represent $1,12,15,100,0$ respectively,
+with capitals negating the corresponding value.
+For $2\le h\le7$ use row $l=h$ in order from $j=0$ to $h$.
+For $h\ge8$ use the unique $l\in[8,11]$ congruent to $h$
+modulo four. The first four lists are the interior lists indexed by
+$j\bmod4$, starting at residue zero. The fifth list, a subset
+of the first, replaces it at $j=0$. At $j=h$ take the negative
+of the fifth list. In these long rows replace each magnitude
+100 by $100+10h$ after decoding. Lengths and reversal are
+checked before this substitution.
+
+\paragraph{Requirements on the lists.}
+For a signed greedy vector let $g$ count zeros in $H$ and
+$p\in\{-1,0,1\}^3$ record the signs and zeros in $C$. Put
+$P=\{i:p_i\ne0\}$ and $Z=C\setminus P$.
+The total number of zeros $g+|Z|$ and the total number of positives
+$h-g+|P|$ are each at least two, the second by simplicity and
+tightness of $V$. If $g>0$ then $P\ne\varnothing$, since deleting
+zeros in $C$ from a tight set leaves a tight set, and tight
+subsets of $H$ have all entries full.
+
+Matching all positives in $H$ permits exactly $g+1$ consecutive
+values of $j$. We need one triple among their lists satisfying
+$v_i p_i>0$ for all $i\in P$ and the following tests. For
+a tight set let $A$ denote its intersection with $C$ and let $z$
+count its zeros in $H$. Write $q=|A\cap P|$ and $r=z+|A\cap Z|$.
+When $r=0$ matching alone suffices. When $z>0$, necessarily
+$q>0$ by the preceding deletion observation. For every admissible
+possibility with $r>0$, put
+\[
+ y=\max(0,2-q),\qquad
+ \Delta=\sum_{i\in A\cap P}|v_i|-\sum_{i\in A\cap Z}|v_i|.
+\]
+At least $y$ positives in $H$ must occur in the tight set by
+simplicity. Skip $y>h-g$. If $r\ge g+|Z|-1$, the tight set
+contains all positive coordinates, since each has two zero
+successors. In this case require $P\subseteq A$ for the possibility
+to occur and set $y=h-g$. It suffices that
+\[
+                        10(y-z)+\Delta>0
+\]
+in all remaining cases. This is exactly a lower bound for the
+decrease of the active sum per unit step.
+
+\paragraph{Finite verification.}
+For the short rows enumerate $0\le g\le h$, the 27 words $p$
+subject to the stated restrictions, all windows of $g+1$ lists,
+and for each trial triple the eight subsets $A$ and $0\le z\le g$.
+For long rows and $g\le3$, test the four periodic windows and
+the window beginning at zero. Reversal gives the last window.
+Perform the tests with $h=l$ and the original magnitudes, additionally
+requiring $\Delta>-50$. This ensures the coefficient of the
+magnitude 100 in $\Delta$ is nonnegative, since the other
+magnitudes are at most 15. Increasing the large magnitude thus
+preserves the tests. Also $l-g\ge5$ so no case is skipped
+by $y>l-g$, and the all-positive lower bound only improves
+with $h$.
+
+In a long row with $g\ge4$ every window contains four consecutive
+interior lists. Indeed at most one endpoint is present unless
+the entire range is used. Across these four lists the verifier
+checks for every nonzero $p$ a triple with matching signs and
+large magnitude exactly on $P$, and magnitude one elsewhere.
+A tight set meeting $P$ then gets at least $100+10h$ against
+at most $10h+3$. A nonempty tight set missing $P$ has no zeros
+in $H$ and has at least one positive there, sufficient against
+the three small entries. This handles arbitrarily long windows.
+
+The verifier passes respectively $77,154,257,386,541,722$ window
+and sign checks on rows two through seven and 411 on each long
+row. All tests use integers. They give the claimed directions
+for every signed greedy vector, a contradiction.
+\end{proof}
+
+Consequently a smallest failing restriction must have
+\[
+   k\ge4,\qquad m\le26,\qquad (3/4)^k k\log(2d)+2^{1-k}\ge1.
+\]
+
+\paragraph{Integer certificate.}
+Indented lines continue the preceding row. The decoding rule
+is in Section~\ref{three}.
+{\scriptsize
+\begin{verbatim}
+ 2 bBBAac aDaAdAdaADAaAADaadooo BbbaAC
+ 3 aAaDadAdD adaaACDaAADdDDA ADAAacdAaadDdda AaAdADaDd
+ 4 ddDbBBDddBbbDDD daDaDddDADdDAcAADDDADDDA aDAAdaDAadaAAADaadooo DAdAdDDdadDdaCaadddaddda
+   DDdBbbdDDbBBddd
+ 5 bbbadDACA ddDaDddAaDddDdDAaCDAaDDD aadddAdAdaDDdDAbBBAdADAd AADDDaDaDAddDdaBbbaDadaD
+   DDdAdDDaAdDDdDdaAcdaAddd BBBADdaca
+ 6 dDaBbbAaD daadaDaDDaACAddDadAdAADA dddddDaAddDddDDbBBDdADAa aCAAcaDaDdAdADdadDddaDDA
+   DDDDDdAaDDdDDddBbbdDadaA DAADAdAddAacaDDdADaDaada DdAbBBaAd
+ 7 dAdDdaCAA adabbbdaDaADAdDADaDDaADD ddAaDddAAAddDaAAaCAAdDAd ddddDAdDDBbbDaDDdDADaDDd
+   DDDDdaDddbBBdAddDdadAddD DDaAdDDaaaDDdAaaAcaaDdaD ADABBBDAdAadaDdadAddAadd DaDdDAcaa
+ 8 dAADaadDDDdddddDDDAACaac ddAddDdDaaDDAdADdDACaDAD dADDadAdDaDdcAaCaAaaDAAd DDaDDdDdAAddaDadDdacAdad
+   aacdAADaaAAC
+ 9 dadcaAaAdaCaDddDdADdDDDd DADCAaAaDAcAdDDdDadDdddD adDdAaaDDAacDAdDDaADADDD ADdDaAAddaACdaDddAadaddd
+   dadcaAaAdaCaDdA
+10 daddaDddDdDddDDAddAcAADa dAaDaAddADDaDDDdddAACaac DADDAdDDdDdDDddaDDaCaadA CaacAAAaDaAdaDdAdDdDaDdA
+   daddaDAddAcAADa
+11 dadaaDdaAdDDDdADdDDDdACa adAadDdaDaDDAadCaADDaDDD ADaADdDAdAddaADcAaddAddd DADAAdDAaDdddDadDdddDacA
+   dadaaDdaADdAACa
+\end{verbatim}
+}
+\small
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-local}{\texttt{problems/hadwiger-local}}.
+
+\begin{thebibliography}{9}
+\bibitem{A}Z.~J.~Lewis,
+\emph{Absorption and spanning in signed polymatroids},
+companion manuscript, December 2026.
+\bibitem{E}Z.~J.~Lewis,
+\emph{The paired bound for signed polymatroids},
+companion manuscript, December 2026.
+\bibitem{M}Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-matroids}
+{\emph{Illumination of symmetrized matroid bodies}}, December 2026.
+\bibitem{P}Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/hadwiger-polymatroids}
+{\emph{Illumination of signed polymatroids}}, December 2026.
+\bibitem{S}SauersML, \emph{Covering bound for symmetrized matroid
+bodies}, \href{https://github.com/SauersML/group-approximation/blob/dc7238667661d3ec738636a346e147265ab33d1c/research/op-hadwiger-matroid-bodies-proof.md}
+{GitHub research note}, December 2026.
+\bibitem{SV}W. R. Sun and B.-H. Vritsiou, \emph{Illuminating
+$1$-unconditional convex bodies in $\R^3$ and $\R^4$, and certain
+cases in higher dimensions},
+\href{https://arxiv.org/abs/2407.11331}{arXiv:2407.11331}.
+\end{thebibliography}
+\end{document}

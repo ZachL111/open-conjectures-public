@@ -1,0 +1,286 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Shared divisors in the Erdős–Moser equation},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Shared divisors}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\lp}{\operatorname{lpf}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Shared divisors in the Erd\H{o}s--Moser equation\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+\begin{abstract}
+Suppose exactly nine primes of $(m^2-1)(4m^2-1)$ are absent from the exponent in a nontrivial Erd\H{o}s--Moser solution. The product of the four common divisors of the exponent with the classical shifts must then be $\gg m^{107/110}$, improving $m^{28/29}$. The proof lifts a congruence modulo the common divisor of one shift and $q-1$, where $q$ is the largest missing prime in that shift. Independently, a shift with just one missing prime forces at least twelve altogether. The nine-prime case remains open.
+\end{abstract}
+
+\section{The restrictions}
+Let $1^k+\cdots+(m-1)^k=m^k$, with $m,k$ positive integers and $k\ge2$. Use the following normalizations, with $2m=s_i+\ell_i n_i$.
+\[
+\begin{array}{c|rrrr}
+i&1&2&3&4\\\hline
+n_i&m-1&(m+1)/2&2m-1&2m+1\\
+s_i&2&-2&1&-1\\
+\ell_i&2&4&1&1\\
+c_i&1&1&2&4
+\end{array}
+\]
+Write
+\[
+ X_i=\gcd(n_i,k),\quad t_i=\omega(n_i/X_i),\quad
+ U=\prod_i X_i,\qquad W=6k/U,
+\]
+where $\omega$ counts distinct prime factors. A missing prime divides one of the four shifts but does not divide $k$.
+\begin{theorem}\label{main}
+If some $t_i=1$, at least twelve distinct primes are missing.
+If exactly nine primes are missing, the counts are $2,2,2,3$ in some order and
+\[
+ W\ll m^{3/110},\qquad U\gg m^{107/110}.
+\]
+
+\end{theorem}
+An earlier argument \cite{Nine} gave eleven when some $t_i=1$, nine in general and $W\ll m^{1/29}$ in the nine-prime case. The new estimates use the individual shifts as follows. All implied constants are absolute.
+\begin{theorem}\label{local}
+Suppose $W\le m^{4/115}$. Then
+\[
+ t_i=2\ \Longrightarrow\ X_i\gg\min\{m^{5/18}, (m/W)^{2/7}\} .
+\]
+When $t_i=3$ we have
+\[
+ X_i^{57}\gg m^8/W^2.
+\]
+\end{theorem}
+
+\section{Inputs and the count}
+Moser's congruences \cite{Moree} give squarefree $n_i$, $m>10^{10^6}$ and, at every odd prime $q\mid n_i$,
+\begin{equation}\label{base}
+ q-1\mid k,\qquad n_i/q\equiv-c_i\pmod q.
+\end{equation}
+Also $6\mid k$ \cite{MTU}. Only $2,3$ can occur in two shifts, each at most twice. Thus $W$ is an integer and the missing count is $\sum_i t_i$. We have $k\asymp m$ by \cite{GMZ}, and $k<m$ by integral comparison. The elementary results of \cite{Rec,Nine} give
+\begin{equation}\label{old}
+ t_i\ge1,\quad
+ t_i=1\ \Longrightarrow\ X_i\ge (m/2)^{2/3}/10,\quad
+ q^9 U\le10^9m^5\quad(q\mid n_i,\ q\text{ prime}).
+\end{equation}
+
+Fix a shift and omit its index. Write $X=X_i$, $n=n_i$, $c=c_i$ and $p_1<\cdots<p_t=q$ for the missing primes. For $0\le j<t$ put $A_j=Xp_1\cdots p_j$. By \eqref{base},
+\begin{equation}\label{int}
+ A_j\sum_{b>j}1/p_b+c A_j/n
+\end{equation}
+is a positive integer. Indeed after multiplication by $n/A_j$ the numerator vanishes modulo each prime in this squarefree product. Consequently $p_{j+1}\le(t+4)A_j$. Iteration gives $n\le q((t+4)X)^{2^{t-1}}$. For $t\le11$ we get
+\begin{equation}\label{general}
+ X\ge\frac1{15}\bigl(m^4 U/10^{12}\bigr)^{1/(9\cdot2^{t-1})}.
+\end{equation}
+This follows by inserting the last inequality of \eqref{old} and using $n\ge m/2$.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{local}]
+If one count is one and the total is at most eleven, the remaining counts sum to at most ten. The sum of $2^{1-t}$ over them is at least $5/8$, by balancing them to $3,3,4$. Since $U\le6m$, multiplying \eqref{general} and \eqref{old} gives
+\[
+ 10^6 U\ge m^{2/3}(m^4 U/10^{12})^{5/72},
+ \qquad 10^8 m^{67/72}\ge m^{68/72}.
+\]
+This contradicts the known lower bound for $m$.
+
+If exactly nine are missing we thus have three pairs and a triple. Multiplying \eqref{general} gives $U\gg(m^4U)^{7/36}$, so $W\ll m^{1/29}$. Since $1/29<4/115$, Theorem~\ref{local} applies for sufficiently large $m$. Using $UW\asymp m$ we obtain
+\[
+ m/W\gg \min\{m^{5/6},(m/W)^{6/7}\}
+       (m^8/W^2)^{1/57}.
+\]
+Collecting powers gives $W^{110}\ll m^3$ when the first entry is smaller, and $W^{43}\ll m$ otherwise. Since $1/43<3/110$, the claimed bounds follow, with bounded $m$ absorbed into the constants.
+\end{proof}
+
+\section{The common divisor}
+Assume $W\le m^{4/115}$ and $t=2$ or $3$. Write $p=p_1$, and denote \eqref{int} at $j=0$ by $D$. We have $D\ll X/p$. For $t=3$, $p_2\le 7Xp$. Hence
+\begin{align}
+ t=2:&\quad m\ll X^2 q,\qquad D\ll X^2q/m,\label{two}\\
+ t=3:&\quad m\ll X^4 q,\qquad D\ll X^2(q/m)^{1/2}.\label{three}
+\end{align}
+Put $a=(n+cq)/q^2$, a positive integer by \eqref{base}. Then $a\asymp m/q^2$ and $a\gg (m/W^2)^{1/9}$ by \eqref{old}. We may take $m$ sufficiently large that $a>2c$. Define
+\[
+ g=\gcd(X,q-1),\quad y=X/g,\quad T=(q-1)/g,\quad L=(a-c)/g .
+\]
+Since $n=aq^2-cq$ and $g\mid n$, $L$ is a positive integer. Set
+\[
+ F(z)=\prod_{j\ne i}(s_i-s_j+\ell_i(z-c)),\qquad
+ f(z)=z F(z).
+\]
+In particular $F(a)>0$ for large $m$. The integer $T$ divides $W\prod_{j\ne i} X_j$ by cancellation in $q-1\mid WU$. Modulo $T$, each $\ell_j n_j$ reduces to the corresponding factor of $F(a)$ since $q\equiv1$. Thus the quantities
+\begin{equation}\label{R}
+ R=W F(a)/T,\qquad B=RL+W f(c)
+\end{equation}
+are integers with $R>0$. With $Z=Wm^3/q^7$, we have
+\begin{equation}\label{sizes}
+ 1\le R\ll Zg,\quad RL\ll Za,\quad |B|\ll Za+W.
+\end{equation}
+
+In both cases $D n\equiv cX\bmod X^2$ by \eqref{int}. Since
+$n=qg(L+aT)$ and $R(L+aT)=RL+W f(a)$, we obtain
+\begin{equation}\label{first}
+ cR y\equiv D B\pmod g.
+\end{equation}
+
+\section{Two missing primes}
+We use two more powers of $g$. Here $Dpq=X(p+q)+c$ gives $a=Dp-X$ and $a q=Xp+c$. Eliminating $p$ yields
+\[
+ X(X+a)=D(aq-c),\qquad R y(gy+a)=D(RL+W f(a)).
+\]
+Write
+\[
+ Y=cRy,\quad J=DB,\quad K=DWL f'(c),\quad M=DWL^2 f''(c)/2,\qquad
+ H=c^2 R K-J^2-c R L J .
+\]
+All are integers, since $f$ has integer coefficients. Taylor expansion at $a=c+gL$ and multiplication by $c^2 R$ give
+\begin{equation}\label{expand}
+ c^2 R(Y-J)\equiv g(c^2 R K-Y^2-c R L Y)+g^2 c^2 R M\pmod{g^3}.
+\end{equation}
+By \eqref{first} write $Y=J+gV$ with $V$ integral. Substituting and dividing by $g$ yields
+\[
+ c^2 R V\equiv H+g(c^2 R M-(2J+cRL)V)\pmod{g^2}.
+\]
+Consequently
+\begin{equation}\label{third}
+ T_1=\frac{c^2 R V-H}{g}\in\mathbb Z,\qquad
+ c^2 R T_1\equiv c^4R^2M-(2J+cRL)H\pmod g .
+\end{equation}
+No inversion modulo $g$ is involved.
+
+\begin{proof}[Proof of Theorem~\ref{local} for $t=2$]
+If the asserted estimate fails, take a sequence of solutions with
+\[
+ X=o(m^{5/18}),\qquad X=o((m/W)^{2/7}).
+\]
+Here $m\to\infty$, and we can fix the index $i$ throughout. By \eqref{two} we have $q/m^{4/9}\to\infty$, so
+\[
+ RL/W\ll a^4/q\ll m^4/q^9=o(1).
+\]
+It follows that $J=(f(c)+o(1))DW$ with $f(c)\ne0$. Hence $H=(-1+o(1))J^2$ and $R^2 M=o(|J|^3)$. The right side of the congruence in \eqref{third} is therefore $(2+o(1))J^3$.
+
+On the other hand $R/g\ll Z\ll W m^{-1/9}=o(1)$ by \eqref{sizes}. Using $V=(Y-J)/g$ gives
+\[
+ R|T_1|\ll Z^3 X+Z^2 DW+Z D^2 W^2=o((DW)^3).
+\]
+Indeed $Z^3 X/W^3=m^9 X/q^{21}\ll X^{43}/m^{12}=o(1)$. Thus the difference in \eqref{third} is nonzero and has magnitude $\asymp (DW)^3$. But \eqref{two} and \eqref{sizes} give
+\[
+ (DW)^3/g\ll Z D^3 W^3\ll W^4 X^6/q^4
+ \ll W^4 X^{14}/m^4=o(1).
+\]
+This is impossible for a nonzero multiple of $g$.
+\end{proof}
+
+\section{Three missing primes}
+For $t=3$, suppose \eqref{first} holds as an equality. We exploit the second missing prime $p_2$. Write
+\[
+ A=Dp-X,\qquad J=X^4 q/m .
+\]
+From $D=X(1/p+1/p_2+1/q)+c/(p p_2q)$ and $n=Xp p_2 q$,
+\[
+ 1\le A\ll Xp/p_2\ll X^2 p^2 q/m,\qquad D^2 A\ll J .
+\]
+Also $a=A p_2-Xp$ and $a q= Xp p_2+c$. Substituting $p=(X+A)/D$ and $p_2=(a+Xp)/A$ yields
+\[
+ R y (X+A)(Da+X(X+A))= A D^2 (RL+W f(a)).
+\]
+Reduce modulo $g^2$. The terms $c R y A D$ and $A D^2 B$ cancel exactly by assumption. Dividing by $g$ gives
+\begin{equation}\label{triple}
+ g\mid R y\bigl(A D L+(Dc+A^2)y\bigr)-A D^2 W f'(c)L.
+\end{equation}
+
+If $W\le C RL$ for a sufficiently large absolute constant $C$, the equality $c R y=D B$ gives $X\ll DgL\ll Da$. Thus \eqref{three} implies
+\[
+ X\ll X^2 m^{1/2}/q^{3/2}\ll X^8/m,
+\]
+which is stronger than required. Otherwise $y\asymp DW/R$ since $f(c)\ne0$ and $B>0$. The first term in \eqref{triple} is then positive and $\gg D^2 W^2(D+A^2)/R$. The subtracted term has magnitude $O(A D^2 W L)$, less than half the first by our choice of $C$. Since $L<W/R$ and $D^2(D+A^2)\ll J^2$, we get
+\[
+ g\ll D^2(D+A^2) W^2/R\ll J^2 W^2.
+\]
+Hence by \eqref{sizes} and \eqref{three},
+\[
+ 1\ll Z J^2 W^2=W^3 m X^8/q^5\ll W^3 X^{28}/m^4.
+\]
+The resulting $X\gg (m^4/W^3)^{1/28}$ implies $X\gg(m^8/W^2)^{1/57}$ since $W^{115}\le m^4$.
+
+\paragraph{A nonzero difference.} For $t=3$, a nonzero difference in \eqref{first} gives $g\ll R X/g+D(Za+W)$. Inserting \eqref{three} now yields
+\[
+ 1\ll Z^2 X+Z^2 D a+ZDW
+ \ll \frac{W^2 X^{57}}{m^8}+
+     \frac{W^2 X^{64}}{m^9}+
+     \frac{W^2 X^{28}}{m^4}.
+\]
+Each alternative gives $X\gg(m^8/W^2)^{1/57}$ under our assumption on $W$. This completes the proof of Theorem~\ref{local}.\qed
+
+\paragraph{Scope and verification.}
+These arguments constrain the case of nine missing primes and leave its existence undecided. They require no irrationality estimate. The accompanying script checks finite identities and exponent comparisons. The Lean file verifies the integer lifts in \eqref{third} and \eqref{triple} under explicit algebraic hypotheses. It does not cover the size estimates or the original equation. 
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-overlap}{\texttt{problems/erdos-moser-overlap}}.
+
+\begin{thebibliography}{9}
+\bibitem{GMZ} Y. Gallot, P. Moree and W. Zudilin.
+\href{https://arxiv.org/abs/0907.1356}{The Erdős--Moser equation revisited using continued fractions}.
+\emph{Math. Comp.} 80 (2011), 1221--1237.
+\bibitem{Nine} Z.~J. Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-nine}{Nine missing primes in the Erd\H{o}s--Moser equation}.
+Preprint, 17 December 2026.
+\bibitem{Rec} Z.~J. Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-moser-reciprocals}{Reciprocal squares and primes missing from the Erd\H{o}s--Moser exponent}.
+Preprint, 17 December 2026.
+\bibitem{Moree} P. Moree.
+\href{https://arxiv.org/abs/1011.2940}{Moser's mathemagical work on the equation $1^k+2^k+\cdots+(m-1)^k=m^k$}. arXiv:1011.2940.
+\bibitem{MTU} P. Moree, H. J. J. te Riele and J. Urbanowicz.
+\href{https://ir.cwi.nl/pub/1498/1498D.pdf}{Divisibility properties of integers $x,k$ satisfying $1^k+\cdots+(x-1)^k=x^k$}.
+\emph{Math. Comp.} 63 (1994), 799--815.
+\end{thebibliography}
+\end{document}

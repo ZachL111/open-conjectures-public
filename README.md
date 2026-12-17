@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T17:49:25Z` (`17 December 2026, 17:49 UTC` / `09:49 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 147 public preprints (1148 pages total), 39 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-17T18:27:12Z` (`17 December 2026, 18:27 UTC` / `10:27 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 157 public preprints (1217 pages total), 47 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -24,15 +24,15 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 19 papers
+- **Extremal Graph Theory and Graph Complexity:** 21 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
-- **Convex Geometry:** 11 papers
-- **Diophantine Equations:** 17 papers
-- **Extremal and Additive Number Theory:** 13 papers
+- **Convex Geometry:** 12 papers
+- **Diophantine Equations:** 20 papers
+- **Extremal and Additive Number Theory:** 17 papers
 
 ## Lean 4.33.1 Formalizations
 
-All 39 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 47 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -75,8 +75,16 @@ All 39 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/erdos-moser-nine.pdf) | [`problems/erdos-moser-nine/lean`](problems/erdos-moser-nine/lean/) | Lean checks the polynomial reduction under stated hypotheses. The shift and counting arguments remain on paper. |
 | [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | [`problems/ternary-prime-values/lean`](problems/ternary-prime-values/lean/) | Lean checks the two polynomial transformations, inverse map identities, translations and modular identities. No analytic or density assertion is formalized. |
 | [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | [`problems/hadwiger-absorption/lean`](problems/hadwiger-absorption/lean/) | Lean checks four finite implications of the spanning and counting hypotheses. It does not verify illumination of the geometric bodies. |
+| [Collisions of generalized arithmetic derivatives](problems/derivative-collisions/derivative-collisions.pdf) | [`problems/derivative-collisions/lean`](problems/derivative-collisions/lean/) | The complete noninjectivity theorem for integer-valued functions satisfying the product rule on positive integers. This rules out a bijection. The stronger theorem prescribing a common divisor is a written proof. |
+| [An exceptional set for a ternary quadratic form over primes](problems/ternary-exceptional-set/ternary-exceptional-set.pdf) | [`problems/ternary-exceptional-set/lean`](problems/ternary-exceptional-set/lean/) | The algebraic changes of variables, collision and local identities, and the two choices in Corollary 2. The prime estimates and exceptional set theorem are written proofs. |
+| [Infinite chains for the arithmetic derivative](problems/derivative-tree/derivative-tree.pdf) | [`problems/derivative-tree/lean`](problems/derivative-tree/lean/) | Pruning with pairwise disjoint sets of children, the common-stage argument and construction of a strictly increasing infinite inverse chain under explicit weight and seed hypotheses. Prime estimates and the arithmetic application are on paper. |
+| [Shared divisors in the Erdős–Moser equation](problems/erdos-moser-overlap/erdos-moser-overlap.pdf) | [`problems/erdos-moser-overlap/lean`](problems/erdos-moser-overlap/lean/) | The pair and triple congruence lifts with their stated algebraic inputs. The size estimates and number-theoretic consequences remain on paper. |
+| [Pairs and graph reconstruction](problems/deck-pairs/deck-pairs.pdf) | [`problems/deck-pairs/lean`](problems/deck-pairs/lean/) | Local assignments from constant extension counts, including simultaneous consistency on small sets. The group and graph reductions are outside the formalization. |
+| [Fractional covers and product stability](problems/c9-fractional/c9-fractional.pdf) | [`problems/c9-fractional/lean`](problems/c9-fractional/lean/) | Counting and competition lemmas for witnesses and the resulting summation. The product theorem and classification are not fully formalized. |
+| [Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/collatz-critical-tilings.pdf) | [`problems/collatz-critical-tilings/lean`](problems/collatz-critical-tilings/lean/) | The Laurent-support contradiction under the stated support and leading-term assumptions. The Mahler reduction and measure arguments are on paper. |
+| [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | [`problems/hadwiger-local/lean`](problems/hadwiger-local/lean/) | A growth inequality, an exponent implication, the threshold calculation at 27, an integer count and a covariance sign. Geometry, sampling and the table reduction remain outside Lean. |
 
-## Published Papers (147 Preprints)
+## Published Papers (157 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -229,6 +237,16 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 145 | [Prescribed gap statistics in Collatz inverse trees](problems/collatz-inverse-cost/collatz-inverse-cost.pdf) | Prescribed stationary gap statistics for inverse paths and a lower count of slow terminating orbits in ternary residue classes | [Code & checks](problems/collatz-inverse-cost/) | 14 | `2026-12-17 17:47:59Z` | `2026-12-17 17:43:54Z` |
 | 146 | [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | Almost every admissible N is pq + pr + qr for three distinct comparable primes. A positive proportion of outputs have largest prime factor above Xᶿ for each θ < 2 | [Code & checks](problems/ternary-prime-values/) | 10 | `2026-12-17 17:47:59Z` | `2026-12-17 17:46:33Z` |
 | 147 | [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | Any counterexample in this class must have a simple restriction with cheap repairs for every deletion and a large additive subset | [Code & checks](problems/hadwiger-absorption/) | 4 | `2026-12-17 17:47:59Z` | `2026-12-17 17:46:16Z` |
+| 148 | [Collisions of generalized arithmetic derivatives](problems/derivative-collisions/derivative-collisions.pdf) | Every integer-valued arithmetic derivative obeying the Leibniz rule fails to be injective on positive inputs. The full noninjectivity theorem is checked in Lean. | [Code & checks](problems/derivative-collisions/) | 3 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 149 | [An exceptional set for a ternary quadratic form over primes](problems/ternary-exceptional-set/ternary-exceptional-set.pdf) | Many prime triples with prescribed classes modulo 24 for almost all compatible targets, with exponentially small exceptional proportion on the square root logarithm scale. | [Code & checks](problems/ternary-exceptional-set/) | 11 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 150 | [Infinite chains for the arithmetic derivative](problems/derivative-tree/derivative-tree.pdf) | Continuum many strictly increasing inverse chains from one, using the exceptional set estimate of preprint 149. Lower density at least one quarter for starting integers. | [Code & checks](problems/derivative-tree/) | 4 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 151 | [Shared divisors in the Erdős–Moser equation](problems/erdos-moser-overlap/erdos-moser-overlap.pdf) | If one shift has a single missing prime, at least twelve are missing in total. With nine missing, the product of the shared divisors is at least a constant times m to the power 107/110. | [Code & checks](problems/erdos-moser-overlap/) | 5 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 152 | [Pairs and graph reconstruction](problems/deck-pairs/deck-pairs.pdf) | Vertex reconstruction for bipartite graphs with part sizes a ≥ 2 and b > 48a^(4/3), and component criteria for both graph decks. | [Code & checks](problems/deck-pairs/) | 13 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 153 | [Fractional covers and product stability](problems/c9-fractional/c9-fractional.pdf) | A dimension-independent stability estimate for unique maximum codes certified by fractional covers, with an application to restricted nine-cycle alphabets. | [Code & checks](problems/c9-fractional/) | 7 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 154 | [Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/collatz-critical-tilings.pdf) | At entropy log 3 the independent-gap Syracuse law is singular except for explicit uniform three-gap laws giving Haar measure on a ball. | [Code & checks](problems/collatz-critical-tilings/) | 5 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 155 | [Exceptional roots of Collatz inverse trees](problems/collatz-root-spectrum/collatz-root-spectrum.pdf) | Stationary inverse-gap laws determine maximal counts, finite tail rates and dimensions of sets of ternary roots, using preprint 145. | [Code & checks](problems/collatz-root-spectrum/) | 7 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 156 | [Three unit fractions across all numerators](problems/erdos-straus-all-numerators/erdos-straus-all-numerators.pdf) | An upper bound of order X (log X)³ log log X for the total number of triples over all numerators and prime denominators up to X, with a quasi-linear listing algorithm. | [Code & checks](problems/erdos-straus-all-numerators/) | 5 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
+| 157 | [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | The paired illumination bound holds with an additive set missing at most three coordinates. A separate estimate gives fewer than 104 times 2^d directions throughout the class. | [Code & checks](problems/hadwiger-local/) | 9 | `2026-12-17 18:27:12Z` | `2026-12-17 18:27:09Z` |
 
 ## Supporting Shared Verification Directories
 

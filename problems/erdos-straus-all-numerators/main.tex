@@ -1,0 +1,246 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.12in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Three unit fractions across all numerators},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\linespread{0.975}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Three unit fractions}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ph}{\Phi}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Three unit fractions\\[.15em] across all numerators\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+\begin{abstract}
+We count representations of $m/p$ as a sum of three positive unit fractions, allowing repeated terms. Summing over all positive numerators and all primes $p\le X$, we obtain an upper bound $O(X\log^3 X\log\log X)$ even with representation multiplicities. In particular this saves one factor of $\log\log X$ over the upper bound of Mond and Portier for counting numerators. The key estimate averages a weighted quadratic divisor sum over both free coefficients. We also give a deterministic algorithm listing the entire collection in $X(\log X)^{O(1)}$ bit operations. These average bounds do not prove the Erd\H os--Straus conjecture.
+\end{abstract}
+
+\newcommand{\soft}{\widetilde O}
+\newcommand{\half}{\tfrac12}
+\section{Counting all solutions}
+Write $R(m,p)$ for the number of positive integer triples $x\le y\le z$ with
+\begin{equation}\label{egy}
+ \frac mp=\frac1x+\frac1y+\frac1z.
+\end{equation}
+Set $A_3(p)=\#\{m\ge1:R(m,p)>0\}$. Necessarily $m\le3p$.
+\begin{theorem}\label{main}
+For $X\ge 10$,
+\[
+ X\log^3 X\ll\sum_{p\le X} A_3(p)
+ \le\sum_{p\le X}\sum_{m\ge1}R(m,p)
+ \ll X\log^3 X\log\log X ,
+\]
+where $p$ runs over primes. All tuples $(m,p,x,y,z)$ in the sum can be listed deterministically, without repetition, in $X(\log X)^{O(1)}$ bit time and space.
+\end{theorem}
+Luca and Pappalardi \cite{LP} prove the first inequality and an upper bound $O(X\log^5X)$ for the numerator count. Mond and Portier \cite{MP} improve that upper bound to $O(X\log^3 X(\log\log X)^2)$. We count triples directly, using the two parameterizations from \cite{ET,PW}. Compared with the fixed-numerator divisor estimate of Elsholtz and Tao \cite{ET}, the additional coefficient supplied by $m$ can be averaged inside a character sum. Retaining the full factor $q/\varphi(q)$ in that average avoids a worst-case loss.
+
+For the algorithm we use batched small prime extraction, as in Nano-AI's interval method for numerator four \cite{N}. The earlier project paper \cite{O} concerned a restricted model for decision at a fixed numerator, following Dahan \cite{D}. We allow factoring in the algorithm here. The key difference is the single time bound for all numerator values together, including the small numerators.
+
+\section{Two progressions and their ranges}\label{param}
+If $p\mid m$, the ratio is one of $1,2,3$. Each has only constantly many triples, by successively bounding the least denominator by the number of remaining terms divided by their required sum. Likewise triples with all denominators divisible by $p$ reduce to this constant search after dividing the denominators by $p$, since $m\le3$ in that case. These cases contribute $O(X)$.
+
+Otherwise at least one denominator is divisible by $p$ by clearing fractions. Reorder to put it first in Type I (exactly one), or to put the unique nonmultiple first in Type II (exactly two). Remove one factor $p$ from every multiple and let $d$ be the gcd of the three resulting numbers. After division by $d$ write them as $uv,uc,vc$, with $u\le v$, exchanging the last two terms as needed. To justify this, call the reduced numbers $r,s,t$. They satisfy either
+\[
+ md\,rst=st+p r(s+t)\qquad\text{or}\qquad
+ md\,rst=p st+r(s+t).
+\]
+In both cases the coefficients of the three pair products are units at any prime dividing just the opposite variable and neither other variable, except possibly at $p$. At $p$ the coefficient of a product missing a divisible variable is also a unit, since in Type I only $r$ can be divisible, and in Type II only $s,t$ can be divisible. Hence no prime divides exactly one variable. If a prime divides exactly two, the two exponents must agree, since otherwise the pair product of least valuation has unit coefficient and is unique at that valuation. At $p$ this last case can occur only with $s,t$ divisible. The common gcd is one, proving the parameterization by pairwise gcds.
+
+\paragraph{Type I.}
+The triple is $(puvd,ucd,vcd)$ and
+\[
+ mu v c d=p(u+v)+c,\qquad q=mud\le 2p+1 .
+\]
+Indeed divide by $vc$ for the bound. Also $c\mid u+v$ since $p\nmid c$. Hence
+\[
+ f=qc-p>0,\qquad vf=pu+c,\qquad
+ f\frac{u+v}{c}=qu+1,\qquad p\equiv-f\pmod q.
+\]
+Here $q$ is coprime to $p$. For a fixed row $(m,u,d)$ and divisor $f\mid qu+1$, every prime on this progression gives at most one triple by recovering $c=(p+f)/q$ and $v=(pu+c)/f$.
+
+\paragraph{Type II.}
+The triple is $(uvd,pucd,pvcd)$ and
+\[
+ muvcd=u+v+pc,\qquad q=muv,\quad e=(u+v)/c,\quad
+ qd=p+e,\qquad p\equiv-e\pmod q .
+\]
+Again $p\nmid q$. The integer $e$ divides $u+v$ and each choice allows at most one $c,d$. We have $q\le 4p+4$. If $mu\ge2$ then $q\ge2v$, and $e\le u+v$. For $u\ge2$ use $q\ge uv$ to get $(u-1)(v-1)\le p+1$, hence $u+v\le2p+4$. For $u=1$ we get $v\le p+1$. These prove the bound for $mu\ge2$. For $m=u=1$ the case $d\ge2$ again gives $v\le p+1$. If $d=1$, $e=v-p$ is a proper divisor of $v+1$, so $v\le2p+1$.
+
+In either case count only progressions coprime to $q$, as required by $p\nmid q$. Extra solutions of the progression conditions can safely be counted for upper bounds.
+
+\section{A weighted divisor estimate}
+Write $W(t)=t/\varphi(t)$ and let $\tau$ count positive divisors. We use
+\[
+ W(t)=\sum_{k\mid t}\frac{\mu_{\rm M}(k)^2}{\varphi(k)},\qquad
+ W(rs)\le W(r)W(s),\qquad
+ \sum_{t\le V}W(t)\ll V ,
+\]
+where $\mu_{\rm M}$ denotes the M\"obius function. The sum follows by interchanging divisors since $\sum_k1/(k\varphi(k))<\infty$, for example by $\varphi(k)\gg\sqrt k$. Thus $\sum_{k\le V}1/\varphi(k)\ll\log(2V)$ by partial summation.
+
+\begin{lemma}\label{chi}
+For $M,D\ge1$ and $T\ge1$, put $\chi_{md}(r)=\big(\frac{-md}{r}\big)$ for odd $r$ and zero for even $r$. Then
+\[
+ \left|\sum_{m\le M,\ d\le D}W(m)W(d)
+           \sum_{r\le T}\frac{\chi_{md}(r)}r\right|\ll MD .
+\]
+\end{lemma}
+\begin{proof}
+Take $M\ge D$ by symmetry and $Y=(MD)^{2/3}$. As a function of $r$, the character is the nonprincipal Kronecker character with discriminant $-4md$ (possibly imprimitive). By P\'olya--Vinogradov and partial summation, the part above $Y$ for each pair is $O(\sqrt{MD}\log(2MD)/Y)=O(1)$, uniformly in $T$. We use the standard character-sum bound for nonprincipal characters, including imprimitive ones \cite{IK}.
+
+For $r\le Y$ the squares contribute $O(MD)$ by absolute values. For odd nonsquare $r$ the character $(\frac{\cdot}{r})$ is nonprincipal. Expand $W(m)$ and use P\'olya--Vinogradov in the variable $m/k$:
+\[
+ \left|\sum_{m\le M}W(m)\left(\frac{m}{r}\right)\right|
+ \ll\sqrt r\log(2r)\sum_{k\le M}\frac1{\varphi(k)}
+ \ll\sqrt r\log(2r)\log(2M).
+\]
+Sum trivially over $d$. The resulting bound is $O(D\sqrt Y\log^2(2M))=O(MD)$ since $\sqrt Y\le M^{2/3}$. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{box}
+Put $H=\max(M,D,U)$ for positive integers $M,D,U$. Then
+\begin{align}
+ \sum_{m\le M,d\le D,u\le U}W(mdu)\tau(mdu^2+1)
+   &\ll MDU\log(2H),\label{quad}\\
+ \sum_{m\le M,d\le D,u\le U}W(mdu)\tau(d+u)
+   &\ll MDU\log(2H).\label{lin}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{quad} assume $H\ge4$. Fix the two shorter variables and call the longest $z$. Write the polynomial as $P(z)=Az^j+1$, where $j=1$ or $2$, $1\le A\le H^3$. Let $\rho_A(s)$ count roots modulo $s$. At each prime power the number is at most four, by the unit condition and the root count for a square of a unit. Expand the weight $W(z)$. For $k\le\sqrt H$, use the uniform polynomial divisor estimate of Elsholtz and Tao \cite[Theorem 7.1]{ET}:
+\[
+ \sum_{t\le H/k}\tau(P(kt))
+ \ll\frac Hk\sum_{s\le H}\frac{\rho_A(s)}s .
+\]
+Indeed the coefficients of $P(kt)$ have size at most a fixed power of $\lfloor H/k\rfloor$, and replacing the argument by $kt$ can only remove roots at primes dividing $k$ and leaves their number unchanged at all other prime powers. The bound is uniform in $A,k$. Multiply by $\mu_{\rm M}(k)^2/\varphi(k)$ and sum. For $k>\sqrt H$ the contribution is
+\[
+ \ll H^{1+1/8}\sum_{k>\sqrt H}\frac1{k\varphi(k)}\ll H
+\]
+by the elementary subpower divisor bound on $P(z)\le H^4+1$.
+
+For $j=1$ the root count is at most one, which suffices. For $j=2$ we have $A=md$, $H=U$. At odd prime powers the count is zero for primes dividing $A$ and otherwise is $1+\chi_A(p)$ by lifting. By multiplicativity,
+\[
+ \rho_A(s)\le4\sum_{r\mid s}\chi_A(r).
+\]
+Indeed for a value $-1$ at a prime the divisor sum at a prime power is zero or one, for a value $1$ it is at least two, and at two the factor four suffices. Hence
+\[
+ \sum_{m\le M,d\le D}W(m)W(d)
+      \sum_{s\le H}\frac{\rho_{md}(s)}s
+ \ll\sum_{l\le H}\frac1l
+ \left|\sum_{m\le M,d\le D}W(m)W(d)
+        \sum_{r\le H/l}\frac{\chi_{md}(r)}r\right|
+ \ll MD\log(2H)
+\]
+by Lemma~\ref{chi}, proving \eqref{quad}.
+
+For \eqref{lin} take $U\ge D$. Fix $d$ and sum the small divisors $s\le\sqrt{2U}$ of $d+u$, with a factor two. After expanding $W(u)$, the simultaneous requirements $k\mid u$, $u\equiv-d\bmod s$ have at most $U\gcd(k,s)/(ks)+1$ solutions. The ones cost $O(\sqrt U\log(2U))$. For the other term use
+\[
+ \sum_{s\le\sqrt{2U}}\frac{\gcd(k,s)}s\ll\tau(k)\log(2U),
+ \qquad \sum_{k\ge1}\frac{\tau(k)}{k\varphi(k)}<\infty.
+\]
+The first estimate follows by summing common divisors, the second by $\varphi(k)\gg\sqrt k$. Sum the remaining weights to finish.
+\end{proof}
+
+\section{Summation over primes}
+For either row in Section~\ref{param}, $q$ is the product of its three indexing variables, with $q\le8X$. Each admissible progression contains at most
+\[
+ \ll \frac{X W(q)}{q(1+\max(0,\log(X/q)))}
+\]
+primes up to $X$. For $q\le X/2$ this follows from Brun--Titchmarsh \cite{IK}, using the elementary prime bound for $q=1$. For larger $q$ use $1+X/q$.
+
+Split each of the three variables into dyadic intervals $[2^i,2^{i+1})$, $i\ge0$, and let $s$ be the sum of the three indices. For a fixed box Lemma~\ref{box} gives a total of at most
+\[
+ \ll \frac{X(s+1)}{1+\max(0,\log_2 X-s)}
+\]
+after summing the progression bounds, since the product of the upper endpoints is $2^{s+3}$. There are $O((s+1)^2)$ boxes at index $s$, and $s\le\log_2 X+3$. Summing gives the claimed upper bound, with the factor $\log\log X$ from the harmonic sum over the remaining distance to the last index.
+
+\section{A simultaneous listing algorithm}
+Write $\soft(X)=X(\log(2X))^{O(1)}$. Generate the rows by nested loops with product at most $8X$, for $\soft(X)$ rows including all $m$. In Type II store divisor lists through $16X$ by a multiples sieve. For Type I the values $B=qu+1$ are at most $64X^2+1$. Compute their prime factors up through $9X$ by a product tree as in \cite{B,N}. For completeness, sieve primes to $9X$ and use a balanced binary tree with one row value at each leaf. At each node test the incoming primes on the node product simultaneously by a remainder tree. Initially all primes are incoming. Send every prime dividing the product to both children. Hence at the leaves precisely the needed small prime divisors survive after testing.
+
+The bit lengths of all node products on a level sum to $\soft(X)$, and the sum of lengths of distinct surviving primes at a node is bounded by a constant times its product length. Thus all incoming lists on each level have total length $\soft(X)$. Quasi-linear multiplication and division give $\soft(X)$ cost overall, since each simultaneous reduction uses balanced products of the incoming moduli and top-down remainders, with logarithmically many levels. At a leaf repeated exact divisions recover multiplicities. Any residual factor is prime, since two factors above $9X$ would have product exceeding the original size. Hence all divisors can be generated with polylogarithmic work per divisor.
+
+Remove noncoprime progressions and scan the remaining classes up to $X$ using a prime table. The cost per divisor is bounded by $O(1+X/q)$ times a polylogarithmic factor. Summing by Lemma~\ref{box} as before, even without the prime saving, costs $\soft(X)$. Recover the parameters by the equations in Section~\ref{param}, testing integrality, positivity, the divisibility type and \eqref{egy} directly. Sort each triple, add the constant-search cases, then sort and deduplicate the records. All record sizes are $O(\log X)$ bits since the displayed formulas use a bounded number of operations on polynomially bounded numbers. This proves the algorithmic assertion.
+
+\paragraph{Scope.}
+The interval algorithm uses prime factors. The output is a sparse list, with no entry needed for a missing numerator. Neither the count nor the algorithm yields positivity at any prescribed numerator for every large prime. The remaining factor $\log\log X$ in the mean bound is unresolved here. The finite checks accompanying this preprint do not verify the analytic estimates.
+
+\paragraph{Disclosure.} AI assisted with the arguments, literature search, writing and verification code. The claims await independent review.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-all-numerators}{\texttt{problems/erdos-straus-all-numerators}}.
+
+\begin{thebibliography}{99}
+\bibitem{LP} F.~Luca and F.~Pappalardi.
+\href{https://arxiv.org/abs/1905.06151}{On ternary Egyptian fractions with prime denominator}. 2019.
+\bibitem{MP} A.~Mond and J.~Portier.
+\href{https://doi.org/10.1007/s40993-022-00339-4}{Ternary Egyptian fractions with prime denominator}. \emph{Res. Number Theory} 8 (2022), 41.
+\bibitem{ET} C.~Elsholtz and T.~Tao.
+\href{https://terrytao.wordpress.com/wp-content/uploads/2011/07/egyptian-count13.pdf}{Counting the number of solutions to the Erd\H os--Straus equation on unit fractions}. \emph{J. Aust. Math. Soc.} 94 (2013), 50--105. Theorem 7.1 in the linked text.
+\bibitem{PW} C.~Pomerance and A.~Weingartner.
+\href{https://math.dartmouth.edu/~carlp/ESS-ExceptionsV8.pdf}{Exceptions to the Erd\H os--Straus--Schinzel conjecture}. Section 2.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski. \emph{Analytic Number Theory}. AMS, 2004.
+\bibitem{B} D.~J.~Bernstein.
+\href{https://swc-math.github.io/aws/2006/06BernsteinNotes.pdf}{Integer factorization}. Arizona Winter School notes, 2006.
+\bibitem{N} Nano-AI. \href{https://github.com/Nano-AI/erdos-straus/blob/52d6a9f45ddc15d69f196591eac1a9c38b583b56/article/interval-sieve.tex}{A quasi-linear interval sieve for the Erd\H os--Straus equation}. Draft, 14 December 2026.
+\bibitem{D} B.~Dahan.
+\href{https://arxiv.org/abs/2608.24035v2}{Sieve dimension and search depth for the Erd\H os--Straus conjecture}. 2026.
+\bibitem{O} Z.~J.~Lewis. \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/erdos-straus-packets}{An interval test for unit fractions without gcds}. Project paper, 17 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,363 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.38in,textheight=9.12in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Infinite chains for the arithmetic derivative},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\linespread{0.975}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Infinite chains for the arithmetic derivative}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\B}{\mathcal B}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Infinite chains for the\\[.15em] arithmetic derivative\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 17 December 2026, 18:27 UTC (10:27 PST)\par}
+\end{center}
+
+\begin{abstract}
+We propose a proof of Conjecture 8 of Ufnarovski and \AA hlander.
+The ordinary arithmetic derivative admits a strictly increasing
+inverse chain from one. There are continuum many such chains even
+if, after the first prime, every term must be a product of three
+distinct primes. The main input is the exceptional set estimate in
+a companion preprint. We show how a weight on the inverse tree
+controls the effect of failures at all future generations
+simultaneously. This also gives a lower density of at least one
+quarter for integers admitting infinitely many successive
+integrations and a lower bound for the number reaching one at a
+prescribed time.
+\end{abstract}
+
+\section{The inverse problem}
+
+Write $D$ for the arithmetic derivative on nonnegative integers,
+with $D(0)=D(1)=0$, $D(p)=1$ at primes and
+$D(ab)=aD(b)+bD(a)$. Let $D^j$ denote iteration.
+Ufnarovski and \AA hlander~\cite[Conjecture 8, p.~8]{UA} ask for
+an infinite sequence of distinct natural numbers starting at one
+in which differentiation moves one step back. They single out
+this question and Conjecture 9 in their discussion of logical
+dependencies~\cite[\S13]{UA}. Having infinitely many solutions
+of $D^2(n)=1$ would alone allow a tree of bounded height, because
+one already has infinitely many immediate preimages.
+
+\begin{theorem}\label{chain}
+There are $2^{\aleph_0}$ strictly increasing sequences
+\[
+ 1=a_0<a_1<a_2<\cdots,\qquad D(a_{i+1})=a_i\quad(i\ge0)
+\]
+with $a_1$ prime and every $a_i$ for $i\ge2$ a product of three
+distinct primes. For each such step the factors may be required
+to lie between $\sqrt{a_{i-1}}/3$ and $\sqrt{a_{i-1}}$ and
+$a_i\equiv11\bmod12$. Almost every prime in the class
+$11\bmod12$ works as $a_1$, each with continuum many continuations.
+\end{theorem}
+
+We give the quantitative form first. The new ingredient in the
+deduction is that the sets of immediate preimages of different
+integers are disjoint. This offsets the growth in scale of an
+inverse step. We use an estimate proved in a companion preprint
+\cite{T} and specify it in full below. The proposed resolution
+depends on that analytic argument.
+
+Put $\mathcal A=\{n\ge1:n\equiv3,11\bmod12\}$. For
+$n\in\mathcal A$, let $K(n)$ consist of all products $m=pqr$
+of distinct primes as in Theorem~\ref{chain} with
+\[
+ \sqrt n/3<p,q,r<\sqrt n,\qquad m\equiv11\bmod12,\qquad
+ pq+pr+qr=n .
+\]
+In particular
+\begin{equation}\label{growth}
+ D(m)=n,\qquad n^{3/2}/27<m<n^{3/2}.
+\end{equation}
+
+\begin{theorem}\label{core}
+There are constants $c,b>0$ and a set $S\subseteq\mathcal A$
+such that for all sufficiently large $Y$,
+\[
+ \#((\mathcal A\setminus S)\cap(Y,2Y])\ll Y e^{-c\sqrt{\log Y}}.
+\]
+For each $n\in S$ and $m\in K(n)$ we have $m>n$, and
+\[
+ |K(n)|\ge b\frac{\sqrt n}{(\log n)^8},\qquad
+ |K(n)\setminus S|\le e^{-c\sqrt{\log n}}|K(n)|.
+\]
+We can take $S$ so that $|K(n)\cap S|\ge2$ throughout.
+\end{theorem}
+
+\section{Arithmetic input}
+
+We use Theorem 1 of~\cite{T}. For fixed units $u,v,w$ modulo 24
+and $F(x,y,z)=xy+xz+yz$, all but
+$O(Y\exp(-c_0\sqrt{\log Y}))$ targets in
+\[
+ Y<n\le2Y,\qquad n\equiv F(u,v,w)\pmod {48}
+\]
+have $\gg\sqrt Y/(\log Y)^8$ ordered representations by distinct
+primes in the stated size interval in the respective classes
+$u,v,w$ modulo 24. Here $c_0>0$. The congruence is well defined
+because changing a representative by 24 changes $F$ by a multiple
+of 48.
+
+The following table gives choices with $uvw\equiv11\bmod12$
+for every target in $\mathcal A$.
+\[
+\begin{array}{c|rrrrrrrr}
+ n\bmod48&3&11&15&23&27&35&39&47\\ \hline
+ u&11&11&5&11&11&11&11&1\\
+ v&11&7&5&1&11&7&5&1\\
+ w&-1&7&-1&1&11&-5&-7&-1
+\end{array}
+\]
+Each product accounts for at most six ordered triples.
+Consequently for some $b>0$ and sufficiently large $n_0$ the set
+\[
+ E=\{n\in\mathcal A:n\ge n_0,\ |K(n)|<b\sqrt n/(\log n)^8\}
+\]
+has at most $O(Y\exp(-c_0\sqrt{\log Y}))$ members in $(Y,2Y]$.
+A qualitative exceptional set of size $o(Y)$ could contain all
+prime seeds or all the products occurring at a later stage.
+
+\section{Pruning simultaneously at every height}
+
+Consider any countable set of vertices $V$, a finite set of
+children $K(n)\subset V$ for each $n$, and pairwise disjoint
+child sets. Let $w(n)$ be nonnegative and $E\subseteq V$ satisfy
+$\sum_{n\in E}w(n)\le B<\infty$. Starting with $B_0=E$, define
+\[
+ B_{j+1}=E\cup\left\{n\in V:
+     \sum_{m\in K(n)\cap B_j}w(m)\ge2w(n)\right\},\qquad
+ B_\infty=\bigcup_{j\ge0}B_j .
+\]
+
+\begin{lemma}\label{cut}
+The weight of $B_\infty$ is at most $2B$. Each $n$ outside
+$B_\infty$ loses child weight strictly less than $2w(n)$ on
+discarding $B_\infty$.
+\end{lemma}
+\begin{proof}
+The sets are increasing by induction. By disjointness,
+\[
+ \sum_{n\in B_{j+1}} w(n)
+ \le B+\frac12\sum_{n\in B_{j+1}\setminus E}
+              \sum_{m\in K(n)\cap B_j}w(m)
+ \le B+\frac12\sum_{m\in B_j}w(m).
+\]
+Induction bounds every stage by $2B$. Pass to the increasing
+union. Since $K(n)$ is finite, all discarded children of $n$
+have been discarded by one common finite stage, so reaching
+the threshold would remove $n$ at the next stage.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{core}]
+Take $V=\mathcal A\cap[n_0,\infty)$. By~\eqref{growth} the
+children lie in $V$ and are larger for $n_0$ sufficiently large.
+Their parent is recovered by $D$. Use the weight
+\[
+ w(n)=\frac{\exp(\delta\sqrt{\log n})}{n},\qquad
+ 0<\delta<c_0 .
+\]
+It gives $E$ finite weight, since the dyadic interval starting
+at $2^j$ contributes $O(\exp(-c_1\sqrt j))$ for some $c_1>0$.
+Set $S=V\setminus B_\infty$. The bound for the complement follows
+immediately from Lemma~\ref{cut} and
+$w(n)\ge e^{\delta\sqrt{\log Y}}/(2Y)$ on $(Y,2Y]$.
+
+For large $n$ every child has weight at least
+$n^{-3/2}\exp(\delta\sqrt{(7/5)\log n})$ by~\eqref{growth}.
+For $n\in S$, dividing the bound $2w(n)$ on discarded weight by
+this minimum and by the lower bound for $|K(n)|$ gives
+\[
+ \frac{|K(n)\setminus S|}{|K(n)|}
+ \le \frac2b(\log n)^8
+      \exp\bigl(-\delta(\sqrt{7/5}-1)\sqrt{\log n}\bigr).
+\]
+Decrease $c$ and take $n_0$ large at the outset. The right side
+tends to zero while the lower bound for $|K(n)|$ tends to infinity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chain}]
+The prime number theorem in progressions gives
+$\sim Y/(4\log Y)$ primes in $(Y,2Y]$ congruent to $11\bmod12$.
+Theorem~\ref{core} misses a vanishing proportion. From any such
+prime in $S$, retain the two smallest children in $S$ at each
+vertex. Every infinite binary word selects a path and different
+words give different sequences. Prepend one. The reverse cardinal
+bound follows because these are sequences of integers.
+\end{proof}
+
+\begin{corollary}
+For every fixed $h\ge2$, there are infinitely many strings of $h$
+consecutive primes in intervals of bounded length depending only
+on $h$, each prime admitting the continuations of Theorem~\ref{chain}.
+\end{corollary}
+\begin{proof}
+Use Maynard~\cite[Theorem 3.4]{M} with $h$ desired primes,
+$\epsilon=1/10$ and interval $[X,2X]$. Let $k$ be the resulting
+tuple size. Put $P=12\prod_{\ell\le k,\ \ell\ {\rm prime}}\ell$,
+$H=(k-1)P$. Select offsets $iP$ for $0\le i<k$. For every other
+integer $j\in[0,H]$ take a different prime $\ell_j>H+12$.
+Choose $b$ by the Chinese remainder theorem with
+$b\equiv11\bmod12$ and $b\equiv-j\bmod\ell_j$ for all these
+$j$, using a positive representative modulo $Q=12\prod_j\ell_j$.
+
+The forms $Qt+b+iP$ are admissible. At primes dividing $Q$
+none vanishes, at the other primes up to $k$ they have one
+common forbidden residue, and at larger primes at most $k$ residues
+are forbidden. The coefficients are fixed. Thus $\gg_h X/(\log X)^k$
+values of $t$ give at least $h$ primes. For large $X$ every
+unselected offset gives a composite. By Theorem~\ref{core}, for
+each form at most $O_h(X e^{-c'\sqrt{\log X}})$ values of $t$
+give a prime outside $S$. Discarding these leaves the desired
+strings. This argument prescribes no exact gap.
+\end{proof}
+
+\section{More starting points and prescribed heights}
+
+\begin{corollary}
+The set of positive integers admitting continuum many strictly
+increasing infinite inverse chains has lower natural density at
+least $1/4$.
+\end{corollary}
+\begin{proof}
+The set $S$ has density $1/6$. We add almost all multiples of
+12 using one binary step. The classical almost-all Goldbach
+asymptotic of Chudakov, van der Corput and Estermann
+(see~\cite[Ch.~19]{IK}) gives $\gg Y/(\log Y)^2$ representations
+$n=p+q$ by distinct primes $p,q>3$ for all but $o(Y)$ even
+$n\in(Y,2Y]$. Indeed the singular series is bounded below on
+even integers, each pair in the logarithmically weighted sum
+costs $O((\log Y)^2)$, and proper prime powers, equal primes and
+the primes two and three contribute $O(\sqrt Y(\log Y)^3)$.
+
+When $12\mid n$, we have $pq\equiv-p^2\equiv11\bmod12$,
+$D(pq)=n$ and $n<pq\le Y^2$. By Theorem~\ref{core} there
+are $O(Y^2 e^{-c'\sqrt{\log Y}})$ products in this range
+outside $S$, summing over dyadic intervals above $Y$.
+Each product determines the unordered pair and hence the target.
+Thus only $o(Y)$ further targets can lose all their pairs, and
+the remaining multiples of 12 start chains through $S$. Dyadic
+summation gives the stated density since the classes are disjoint.
+\end{proof}
+
+For $Z$ large and integer $j\ge0$, let $H_j(Z)$ count $m\le Z$
+such that $D^{j+1}(m)=1$, no earlier iterate equals one, and
+$m$ admits continuum many strictly increasing inverse chains.
+In particular each such $m$ first reaches zero after $j+2$
+differentiations.
+
+\begin{corollary}
+Put $\alpha=3/2$. Uniformly for $j\ge0$ with
+$T=Z^{\alpha^{-j}}$ sufficiently large,
+\[
+ H_j(Z)\ge Z\exp\bigl(-O(\alpha^j+(j+1)\log\log Z)\bigr).
+\]
+Thus $H_j(Z)=Z^{1-o(1)}$ whenever $\alpha^j=o(\log Z)$.
+\end{corollary}
+\begin{proof}
+There are $\gg T/\log T$ primes in $S\cap(T/2,T]$.
+Take all paths of length $j$ from them in $S$, using $K$.
+Distinct paths have distinct endpoints since $D$ determines
+the path backwards. By~\eqref{growth}, at step $i$ the vertex
+$n_i$ satisfies
+\[
+ \alpha^i(\log T-\log 2-2\log27)\le\log n_i\le\alpha^i\log T .
+\]
+Thus all endpoints are at most $Z$ and have the stated first
+hitting time. Each step has at least a constant times
+$\sqrt{n_i}/(\log Z)^8$ choices. On taking logarithms of the
+product bound, the coefficient of $\log T$ is
+$1+\tfrac12\sum_{0\le i<j}\alpha^i=\alpha^j$ and the other
+terms cost $O(\alpha^j+(j+1)\log\log Z)$. This proves the claim.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The estimate in~\cite{T} and the classical prime distribution
+results are mathematical inputs. The Lean file proves the finite
+weight bounds, passage to a common stage and existence of an infinite
+strictly increasing chain from a seed set meeting the weight
+condition. To apply the formal statement, give vertices outside
+$V$ weight zero and put them in the initial exceptional set with
+no children. The primes of $V$ in $(Y,2Y]$ have total weight
+$\gg e^{\delta\sqrt{\log Y}}/\log Y$, exceeding twice the fixed
+budget for large $Y$. The analytic estimates, density and
+multiplicity statements are outside the formalization.
+The finite checks test the residue table, the derivative identities
+and the deletion rule. They give no explicit prime guaranteed
+to start an infinite chain. In particular this leaves the separate
+question for the fixed starting point seven
+(\href{https://oeis.org/A327977}{OEIS A327977}) open.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human author.
+OpenAI Codex and parallel research agents developed the arguments, wrote
+the verification code, reviewed the proofs internally and prepared the
+manuscript. External review and definitive priority checks remain open.
+
+\medskip
+\noindent\textbf{Publication record.}
+Published 17 December 2026, 18:27 UTC (10:27 PST).
+Original manuscript completed 17 December 2026, 18:27 UTC (10:27 PST).
+Version 1.\par
+\noindent Repository~\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/derivative-tree}{\texttt{problems/derivative-tree}}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory}, Amer. Math. Soc. Colloquium
+Publications \textbf{53}, 2004.
+\bibitem{M}
+J.~Maynard,
+\href{https://arxiv.org/abs/1405.2593}{Dense clusters of primes in subsets},
+arXiv:1405.2593, Theorem 3.4.
+\bibitem{T}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/ternary-exceptional-set}{An exceptional set for a ternary quadratic form over primes},
+companion preprint (2026), Theorem 1.
+\bibitem{UA}
+V.~Ufnarovski and B.~\AA hlander,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf}{How to differentiate a number},
+J. Integer Seq. \textbf{6} (2003), Article 03.3.4.
+\end{thebibliography}
+\end{document}

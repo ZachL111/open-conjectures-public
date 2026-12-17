@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T17:49:25Z` (`2026-12-17T09:49:25-08:00`)
+Last updated: `2026-12-17T18:27:12Z` (`2026-12-17T10:27:12-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 147 PDFs from LaTeX source, re-verify all 39 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 157 PDFs from LaTeX source, re-verify all 47 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (39 Papers)
+## 2. Lean 4.33.1 Formalizations (47 Papers)
 
-All 39 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 47 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -66,6 +66,29 @@ All 39 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/erdos-moser-nine.pdf) | [problems/erdos-moser-nine/lean](problems/erdos-moser-nine/lean/) | Mathlib `0df444a360ea` | Lean checks the polynomial reduction under stated hypotheses. The shift and counting arguments remain on paper. |
 | [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | [problems/ternary-prime-values/lean](problems/ternary-prime-values/lean/) | Mathlib `0df444a360ea` | Lean checks the two polynomial transformations, inverse map identities, translations and modular identities. No analytic or density assertion is formalized. |
 | [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | [problems/hadwiger-absorption/lean](problems/hadwiger-absorption/lean/) | Mathlib `0df444a360ea` | Lean checks four finite implications of the spanning and counting hypotheses. It does not verify illumination of the geometric bodies. |
+| [Collisions of generalized arithmetic derivatives](problems/derivative-collisions/derivative-collisions.pdf) | [problems/derivative-collisions/lean](problems/derivative-collisions/lean/) | Mathlib `0df444a360ea` | The complete noninjectivity theorem for integer-valued functions satisfying the product rule on positive integers. This rules out a bijection. The stronger theorem prescribing a common divisor is a written proof. |
+| [An exceptional set for a ternary quadratic form over primes](problems/ternary-exceptional-set/ternary-exceptional-set.pdf) | [problems/ternary-exceptional-set/lean](problems/ternary-exceptional-set/lean/) | Mathlib `0df444a360ea` | The algebraic changes of variables, collision and local identities, and the two choices in Corollary 2. The prime estimates and exceptional set theorem are written proofs. |
+| [Infinite chains for the arithmetic derivative](problems/derivative-tree/derivative-tree.pdf) | [problems/derivative-tree/lean](problems/derivative-tree/lean/) | Mathlib `0df444a360ea` | Pruning with pairwise disjoint sets of children, the common-stage argument and construction of a strictly increasing infinite inverse chain under explicit weight and seed hypotheses. Prime estimates and the arithmetic application are on paper. |
+| [Shared divisors in the Erdős–Moser equation](problems/erdos-moser-overlap/erdos-moser-overlap.pdf) | [problems/erdos-moser-overlap/lean](problems/erdos-moser-overlap/lean/) | Mathlib `0df444a360ea` | The pair and triple congruence lifts with their stated algebraic inputs. The size estimates and number-theoretic consequences remain on paper. |
+| [Pairs and graph reconstruction](problems/deck-pairs/deck-pairs.pdf) | [problems/deck-pairs/lean](problems/deck-pairs/lean/) | Mathlib `0df444a360ea` | Local assignments from constant extension counts, including simultaneous consistency on small sets. The group and graph reductions are outside the formalization. |
+| [Fractional covers and product stability](problems/c9-fractional/c9-fractional.pdf) | [problems/c9-fractional/lean](problems/c9-fractional/lean/) | Mathlib `0df444a360ea` | Counting and competition lemmas for witnesses and the resulting summation. The product theorem and classification are not fully formalized. |
+| [Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/collatz-critical-tilings.pdf) | [problems/collatz-critical-tilings/lean](problems/collatz-critical-tilings/lean/) | Mathlib `0df444a360ea` | The Laurent-support contradiction under the stated support and leading-term assumptions. The Mahler reduction and measure arguments are on paper. |
+| [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | [problems/hadwiger-local/lean](problems/hadwiger-local/lean/) | Mathlib `0df444a360ea` | A growth inequality, an exponent implication, the threshold calculation at 27, an integer count and a covariance sign. Geometry, sampling and the table reduction remain outside Lean. |
+
+### Checking papers 148, 149, 150, 151, 152, 153, 154, 157 in Lean
+
+Each project pins Mathlib. The scripts elevate warnings to errors and print the axiom dependencies. Compare their output with the corresponding checked.txt.
+
+~~~sh
+(cd problems/derivative-collisions/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/ternary-exceptional-set/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/derivative-tree/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/erdos-moser-overlap/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/deck-pairs/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/c9-fractional/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/collatz-critical-tilings/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+(cd problems/hadwiger-local/lean && lake exe cache get && lake env sh verify.sh > actual.txt && diff -u checked.txt actual.txt)
+~~~
 
 ### Checking papers 141, 142, 143, 144, 146, 147 in Lean
 
@@ -501,6 +524,36 @@ sh problems/hadwiger-absorption/verify.sh
 | [146. Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/) | Tests finite model identities, local factors and small representations. The limiting argument remains on paper. |
 | [147. Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/) | Checks 428 residual orders with exact arithmetic using the method of paper 121. The reduction depends on that paper. |
 
+### Preprints 148–157
+
+Run from the repository root with Python 3.11 or later and assertions enabled.
+
+~~~sh
+sh problems/derivative-collisions/verify.sh
+sh problems/ternary-exceptional-set/verify.sh
+sh problems/derivative-tree/verify.sh
+sh problems/erdos-moser-overlap/verify.sh
+sh problems/deck-pairs/verify.sh
+sh problems/c9-fractional/verify.sh
+sh problems/collatz-critical-tilings/verify.sh
+sh problems/collatz-root-spectrum/verify.sh
+sh problems/erdos-straus-all-numerators/verify.sh
+sh problems/hadwiger-local/verify.sh
+~~~
+
+| Preprint | Scope of the computational checks |
+|---|---|
+| [148. Collisions of generalized arithmetic derivatives](problems/derivative-collisions/) | Tests signed prime assignments, descent construction, adjacent collisions and divisibility of input pairs. |
+| [149. An exceptional set for a ternary quadratic form over primes](problems/ternary-exceptional-set/) | Tests the weights, congruence densities, character signs and exact-order grouping. No analytic estimate is verified by finite tests. |
+| [150. Infinite chains for the arithmetic derivative](problems/derivative-tree/) | Checks the eight residue classes, 11,322 ternary and 1,222 binary edges and every initial deletion set on a 15-vertex tree. |
+| [151. Shared divisors in the Erdős–Moser equation](problems/erdos-moser-overlap/) | Tests the local integer identities and checks the exponent comparisons exactly. |
+| [152. Pairs and graph reconstruction](problems/deck-pairs/) | Tests the finite combinatorial reductions and estimates. The permutation group and graph arguments are written proofs. |
+| [153. Fractional covers and product stability](problems/c9-fractional/) | Checks explicit alphabets and the count of 810 from the classification. The general completeness proof is on paper. |
+| [154. Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/) | Checks exact distributions, finite affine identities, and the three-gap criterion. This does not test forward convergence. |
+| [155. Exceptional roots of Collatz inverse trees](problems/collatz-root-spectrum/) | Checks inverse words, concatenations, costs, window averaging and finite mixture identities. The asymptotic statements use preprint 145. |
+| [156. Three unit fractions across all numerators](problems/erdos-straus-all-numerators/) | Compares the divisor rows with a direct search through denominator 101. The estimates for prime sums and bit complexity are proved on paper. |
+| [157. Local constraints and illumination of signed polymatroids](problems/hadwiger-local/) | Checks the finite direction tables for three exceptional coordinates and selected inequalities, with finite tests of conditional sampling. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -518,4 +571,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 147 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 157 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
