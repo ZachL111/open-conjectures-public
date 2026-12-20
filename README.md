@@ -291,6 +291,199 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 185 | [Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/localrank.pdf) | For abundant integers, the rank of the valuations of local divisor sums modulo any fixed prime grows faster than the logarithm of the least prime factor. The proof counts geometric sums of unrestricted length above a fixed minimum. | [Code & checks](problems/erdos470-i/localrank/) | 11 | `2026-12-17 23:18:25Z` | `2026-12-17 23:18:21Z` |
 | 186 | [Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/powerful.pdf) | When the divisor sum has at most two distinct odd prime factors, an odd powerful integer is nondeficient precisely when both 3 and 7 have exponent three and 25 divides it. None is weird. | [Code & checks](problems/erdos470-i/powerful/) | 11 | `2026-12-17 23:18:26Z` | `2026-12-17 23:18:21Z` |
 
+## Lean Proof Status
+
+One line per paper, generated on 20 December 2026 from the [status table](https://github.com/ZachL111/lean-proofs/blob/3ca5866d22426c969046dabbd81bb665df4c8abd/STATUS.md) of the separate Lean development at commit `3ca5866`. A statement counts as proved in full when a Lean 4 theorem states it as the paper does, the proof depends on no axioms beyond Lean's standard three, and the Lean statement was compared with the paper by a reviewer that did not write the proof. The reviewers were AI models; independent human review remains open. Counts include lemmas. A line says nothing about statements it does not count as proved, and this table is separate from the per-paper Lean projects listed above.
+
+| # | Paper | Lean proof status | Lean module |
+|---:|---|---|---|
+| 1 | [Erdős 470(i) : Seven-prime excesses](problems/erdos470-i/arithmetic/seven/seven.pdf) | Not yet verified |  |
+| 2 | [Erdős 470(i) : Excess at a divisor cutoff](problems/erdos470-i/columns/columns.pdf) | Not yet verified |  |
+| 3 | [Erdős 470(i) : Divisor chains](problems/erdos470-i/structure/gcd/gcd.pdf) | Not yet verified |  |
+| 4 | [Erdős 470(i) : Three new primes](problems/erdos470-i/structure/three/three.pdf) | Not yet verified |  |
+| 5 | [Erdős 470(i) : Four prime offsets](problems/erdos470-i/structure/cluster/cluster.pdf) | Not yet verified |  |
+| 6 | [Erdős 470(i) : Ten distinct primes](problems/erdos470-i/structure/nine/nine.pdf) | Not yet verified |  |
+| 7 | [Erdős 470(i) : Twenty-nine primes](problems/erdos470-i/odd-thirteen/odd-thirteen.pdf) | Not yet verified |  |
+| 8 | [Erdős 470(i) : Three initial divisors](problems/erdos470-i/structure/structure.pdf) | 2 of 3 statements proved in full | [`LeanProofs/OCP/Erdos470IStructure`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/Erdos470IStructure) |
+| 9 | [Erdős 470(i) : Seven distinct primes](problems/erdos470-i/arithmetic/arithmetic.pdf) | 2 of 4 statements proved in full | [`LeanProofs/OCP/Erdos470IArithmetic`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/Erdos470IArithmetic) |
+| 10 | [Erdős 470(i) : Excess and deficiency two](problems/erdos470-i/bridges/bridges.pdf) | Not yet verified |  |
+| 11 | [Erdős 470(i) : Least prime and excess](problems/erdos470-i/rough/rough.pdf) | Not yet verified |  |
+| 12 | [One more state than letters](problems/graph-hunt-2/one-spare/one-spare.pdf) | Not yet verified |  |
+| 13 | [Unifilar word probabilities](problems/graph-hunt-2/unifilar-words/unifilar-words.pdf) | Not yet verified |  |
+| 14 | [Finite-alphabet word bounds](problems/graph-hunt-2/multiletter-words/multiletter-words.pdf) | Not yet verified |  |
+| 15 | [Binary words with three and four states](problems/graph-hunt-2/small-state-words/small-state-words.pdf) | Not yet verified |  |
+| 16 | [Alternating q-Narayana sums](problems/guo-jiang/guo-jiang.pdf) | Not yet verified |  |
+| 17 | [Four conjectures of Guo and Wang](problems/guo-wang/guo-wang.pdf) | Not yet verified |  |
+| 18 | [Boolean and regular set families](problems/chen-wang-boolean/chen-wang-boolean.pdf) | 2 of 4 statements proved in full | [`LeanProofs/OCP/ChenWangBoolean`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/ChenWangBoolean) |
+| 19 | [Chen-Wang positivity conjectures](problems/chen-wang/chen-wang.pdf) | Not yet verified |  |
+| 20 | [Word probabilities with two classical states](problems/graph-hunt-2/two-state-words/two-state-words.pdf) | Not yet verified |  |
+| 21 | [The F₄ factorial ratio](problems/wz-f4/wz-f4.pdf) | Not yet verified |  |
+| 22 | [Two partition families](problems/wz-partitions/wz-partitions.pdf) | Not yet verified |  |
+| 23 | [Local energy statistics in spin glasses](problems/local-rem/local-rem.pdf) | Not yet verified |  |
+| 24 | [The G₂ constant term polynomial](problems/wz-g2/wz-g2.pdf) | Not yet verified |  |
+| 25 | [The q-Dixon quotient](problems/wz-dixon/wz-dixon.pdf) | Not yet verified |  |
+| 26 | [Reversible transition sums](problems/graph-hunt-2/maximal-reversible/maximal-reversible.pdf) | Not yet verified |  |
+| 27 | [Maximal transition probabilities](problems/graph-hunt-2/maximal/maximal.pdf) | 1 of 4 statements proved in full | [`LeanProofs/OCP/GraphHunt2Maximal`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2Maximal) |
+| 28 | [The 52 sporadic q-factorial ratios](problems/wz-sporadic/wz-sporadic.pdf) | Not yet verified |  |
+| 29 | [Optimal classical clocks](problems/graph-hunt-2/one-tick-range/one-tick-range.pdf) | Not yet verified |  |
+| 30 | [A two-parameter q-factorial ratio](problems/wz-b/wz-b.pdf) | Not yet verified |  |
+| 31 | [Log-concavity of super q-Narayana numbers](problems/super-narayana/unimodality/c2/log-concavity.pdf) | Not yet verified |  |
+| 32 | [First tick of a classical clock](problems/graph-hunt-2/one-tick/one-tick.pdf) | 1 of 2 statements proved in full | [`LeanProofs/OCP/GraphHunt2OneTick`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2OneTick) |
+| 33 | [Hitting windows on arbitrary chains](problems/graph-hunt-2/surprise-interval/surprise-interval.pdf) | Not yet verified |  |
+| 34 | [Sharp hitting windows](problems/graph-hunt-2/holroyd/holroyd.pdf) | Not yet verified |  |
+| 35 | [Leading constants for first visits](problems/graph-hunt-2/surprise-constants/surprise-constants.pdf) | Not yet verified |  |
+| 36 | [Target degree and first visits](problems/graph-hunt-2/surprise-target/surprise-target.pdf) | Not yet verified |  |
+| 37 | [Hitting-time probabilities](problems/graph-hunt-2/surprise/surprise.pdf) | Not yet verified |  |
+| 38 | [Minimum consensus under a degree cap](problems/graph-hunt-2/capped-consensus/capped-consensus.pdf) | Not yet verified |  |
+| 39 | [Consensus times](problems/graph-hunt-2/consensus/consensus.pdf) | Not yet verified |  |
+| 40 | [Strict-Prime-MPF](problems/strict-prime-mpf/strict-prime-mpf.pdf) | Not yet verified |  |
+| 41 | [Binary rectangles](problems/arithmetic-search/binary-rectangles.pdf) | Not yet verified |  |
+| 42 | [Mostar index](problems/graph-hunt-2/mostar/mostar.pdf) | 2 of 7 statements proved in full | [`LeanProofs/OCP/GraphHunt2Mostar`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2Mostar) |
+| 43 | [Degree-ratio Sombor index](problems/graph-hunt-2/degree-ratio/degree-ratio.pdf) | Not yet verified |  |
+| 44 | [Euler-Sombor diameter](problems/graph-hunt-2/euler-diameter/euler-diameter.pdf) | 1 of 5 statements proved in full | [`LeanProofs/OCP/GraphHunt2EulerDiameter`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2EulerDiameter) |
+| 45 | [Euler-Sombor minima](problems/graph-hunt-2/euler-minimum/euler-minimum.pdf) | Not yet verified |  |
+| 46 | [Euler-Sombor ranks](problems/graph-hunt-2/euler-ranks/euler-ranks.pdf) | Not yet verified |  |
+| 47 | [Euler-Sombor leaves](problems/graph-hunt-2/euler-leaves/euler-leaves.pdf) | 1 of 7 statements proved in full | [`LeanProofs/OCP/GraphHunt2EulerLeaves`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2EulerLeaves) |
+| 48 | [Elliptic Sombor trees](problems/graph-hunt-2/elliptic-trees/elliptic-trees.pdf) | Not yet verified |  |
+| 49 | [Independent domination](problems/graph-search/independent-domination.pdf) | 2 of 3 statements proved in full | [`LeanProofs/OCP/GraphSearch`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphSearch) |
+| 50 | [Threshold distances](problems/graph-hunt-2/threshold-distance/threshold-distance.pdf) | 1 of 5 statements proved in full | [`LeanProofs/OCP/GraphHunt2ThresholdDistance`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2ThresholdDistance) |
+| 51 | [Threshold spectra and transmissions](problems/graph-hunt-2/threshold-spectrum/threshold-spectrum.pdf) | Not yet verified |  |
+| 52 | [Triplet Sombor index](problems/graph-hunt-2/triplet-sombor/triplet-sombor.pdf) | 1 of 4 statements proved in full | [`LeanProofs/OCP/GraphHunt2TripletSombor`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2TripletSombor) |
+| 53 | [Super q-Narayana numbers](problems/super-narayana/unimodality/unimodality.pdf) | Not yet verified |  |
+| 54 | [Global and complete forcing](problems/forcing-parameters/forcing-parameters.pdf) | Not yet verified |  |
+| 55 | [Garsia-Remmel rook polynomials](problems/rook-peaks/rook-peaks.pdf) | Not yet verified |  |
+| 56 | [Maximum linear arrangements](problems/tree-arrangements/tree-arrangements.pdf) | Not yet verified |  |
+| 57 | [Agreement thresholds for random spanning trees](problems/gibbs-trees/gibbs-trees.pdf) | Not yet verified |  |
+| 58 | [Wallisch's equality question](problems/wallisch/wallisch.pdf) | Not yet verified |  |
+| 59 | [Parity conjecture of Guo and Zeng](problems/guo-zeng-parity/guo-zeng-parity.pdf) | 5 of 8 statements proved in full | [`LeanProofs/OCP/GuoZengParity`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GuoZengParity) |
+| 60 | [Weighted voter model with several options](problems/graph-hunt-2/weighted-voter/weighted-voter.pdf) | 1 of 3 statements proved in full | [`LeanProofs/OCP/GraphHunt2WeightedVoter`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GraphHunt2WeightedVoter) |
+| 61 | [Three conjectures of Guo and Wang on q-ballot numbers](problems/guo-wang-ballot/guo-wang-ballot.pdf) | Not yet verified |  |
+| 62 | [Chung's gcd conjecture for binomial coefficients](problems/chung-gcd-band/chung-gcd-band.pdf) | 3 of 6 statements proved in full; 1 more proved from published theorems stated as hypotheses | [`LeanProofs/OCP/ChungGcdBand`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/ChungGcdBand) |
+| 63 | [The gcd conjecture of Guo, Jouhet and Zeng](problems/gjz-gcd-equalities/gjz-gcd-equalities.pdf) | 5 of 15 statements proved in full | [`LeanProofs/OCP/GjzGcdEqualities`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/GjzGcdEqualities) |
+| 64 | [Parity conjectures of Guo and Zeng on the Catalan triangle](problems/catalan-triangle-parity/catalan-triangle-parity.pdf) | 2 of 11 statements proved in full; 5 more proved from published theorems stated as hypotheses | [`LeanProofs/OCP/CatalanTriangleParity`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/CatalanTriangleParity) |
+| 65 | [Unambiguous nondeterministic excursions](problems/nondeterministic-excursions/nondeterministic-excursions.pdf) | Not yet verified |  |
+| 66 | [Strict Condorcet winners and the number of candidates](problems/buckley-westen/buckley-westen.pdf) | Not yet verified |  |
+| 67 | [Gaussian intersections for two-by-two tables](problems/hypergeometric-intersection/hypergeometric-intersection.pdf) | Not yet verified |  |
+| 68 | [Sharp central sections in John's position](problems/john-sections/john-sections.pdf) | Not yet verified |  |
+| 69 | [Local majority winners on Boolean cubes](problems/hypercube-winners/hypercube-winners.pdf) | Not yet verified |  |
+| 70 | [The sharp inverse-root correction in Tusnády’s binomial coupling](problems/tusnady/tusnady.pdf) | Not yet verified |  |
+| 71 | [When do Gaussian increments order binomial and Poisson probabilities?](problems/gaussian-increments/gaussian-increments.pdf) | Not yet verified |  |
+| 72 | [Condorcet winners and their narrowest victories](problems/condorcet-margins/condorcet-margins.pdf) | Not yet verified |  |
+| 73 | [Negative dependence in random forests with vertex weights](problems/vertex-forests/vertex-forests.pdf) | Not yet verified |  |
+| 74 | [Sharp counts for comparing beta and gamma probabilities](problems/beta-gamma-counts/beta-gamma-counts.pdf) | Not yet verified |  |
+| 75 | [Sharp quadratic coefficients for the hypergeometric quantile coupling](problems/hypergeometric-coupling/hypergeometric-coupling.pdf) | 2 of 3 statements proved in full; 1 more proved with hypotheses whose existence is an open problem | [`LeanProofs/OCP/HypergeometricCoupling`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/HypergeometricCoupling) |
+| 76 | [Superpolynomial gaps between solutions in the Erdős–Moser equation](problems/erdos-moser-gaps/erdos-moser-gaps.pdf) | Not yet verified |  |
+| 77 | [Pairs of large prime divisors in the Erdős–Moser equation](problems/erdos-moser-shifts/erdos-moser-shifts.pdf) | Not yet verified |  |
+| 78 | [Minimum degrees and the edge deck](problems/edge-core/edge-core.pdf) | Not yet verified |  |
+| 79 | [Stationary bias beyond the mixing scale](problems/markov-robustness/markov-robustness.pdf) | Not yet verified |  |
+| 80 | [Robust hitting and cover times on four graph families](problems/walk-robustness/walk-robustness.pdf) | Not yet verified |  |
+| 81 | [A bounded-degree separation of walk thresholds](problems/bounded-separation/bounded-separation.pdf) | Not yet verified |  |
+| 82 | [Robust hitting and fragile covering](problems/reverse-robustness/reverse-robustness.pdf) | Not yet verified |  |
+| 83 | [Survival bounds for generalized Poisson branching processes](problems/galton-comparison/galton-comparison.pdf) | Not yet verified |  |
+| 84 | [Universal laws for independent sets in subcubic trees](problems/tree-deficits/tree-deficits.pdf) | Not yet verified |  |
+| 85 | [Multiple illumination of Schejter's body](problems/schejter/schejter.pdf) | Not yet verified |  |
+| 86 | [Balanced splits of odd polygons with large total chord length](problems/balanced-splits/balanced-splits.pdf) | Not yet verified |  |
+| 87 | [Counterexamples to Kellner’s gcd conjecture for consecutive power sums](problems/kellner-gcd/kellner-gcd.pdf) | 1 of 5 statements proved in full | [`LeanProofs/OCP/KellnerGcd`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/KellnerGcd) |
+| 88 | [Forbidden ratios of consecutive power sums and prime-power coefficients](problems/forbidden-ratios/forbidden-ratios.pdf) | Not yet verified |  |
+| 89 | [Lifting the Erdős–Moser congruences through every prime up to 5000](problems/erdos-moser-lifts/erdos-moser-lifts.pdf) | Not yet verified |  |
+| 90 | [Uniform bounds for integer ratios of consecutive power sums](problems/kellner-ratios/kellner-ratios.pdf) | Not yet verified |  |
+| 91 | [Illumination of symmetrized matroid bodies](problems/hadwiger-matroids/hadwiger-matroids.pdf) | Not yet verified |  |
+| 92 | [Three consecutive degrees in edge reconstruction](problems/edge-degrees/edge-degrees.pdf) | Not yet verified |  |
+| 93 | [Cover time on dense weighted expanders](problems/clique-cover/clique-cover.pdf) | Not yet verified |  |
+| 94 | [Signed votes and finite powers of the nine-cycle](problems/c9-votes/c9-votes.pdf) | Not yet verified |  |
+| 95 | [Divisibility and denominator digits in the Erdős–Moser equation](problems/erdos-moser/erdos-moser.pdf) | Not yet verified |  |
+| 96 | [Edge reconstruction at average degree fifty-eight](problems/edge-reconstruction/edge-reconstruction.pdf) | Not yet verified |  |
+| 97 | [Illuminating convex bodies with graph constraints](problems/hadwiger-graph/hadwiger-graph.pdf) | Not yet verified |  |
+| 98 | [The fourth and fifth strong powers of the nine-cycle](problems/shannon-nine/shannon-nine.pdf) | Not yet verified |  |
+| 99 | [Minimum Wiener entropy in trees and graphs](problems/minimum-wiener-entropy/minimum-wiener-entropy.pdf) | Not yet verified |  |
+| 100 | [Local descent for weighted centers of median graphs](problems/median-radius/median-radius.pdf) | Not yet verified |  |
+| 101 | [Arbitrarily many nonreal zeros in rank two](problems/rank-two-nonreal/rank-two-nonreal.pdf) | Not yet verified |  |
+| 102 | [A one percent bound for the excess of an odd weird number](problems/erdos470-i/abundancy/abundancy.pdf) | Not yet verified |  |
+| 103 | [The three largest prime factors of an odd weird number](problems/erdos470-i/largest/largest.pdf) | Not yet verified |  |
+| 104 | [Squarefree odd weird numbers need at least eleven prime factors](problems/erdos470-i/squarefree/squarefree.pdf) | Not yet verified |  |
+| 105 | [Odd weird squares with eight distinct prime factors](problems/erdos470-i/squares/squares.pdf) | 0 of 3 statements proved in full; 1 more proved with hypotheses whose existence is an open problem | [`LeanProofs/OCP/Erdos470ISquares`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/Erdos470ISquares) |
+| 106 | [Equal-weight divisor separation and LCM triangles](problems/erdos536/erdos536.pdf) | Not yet verified |  |
+| 107 | [A quantitative sieve for squarefree returns](problems/erdos675/erdos675.pdf) | Not yet verified |  |
+| 108 | [Six summands and generalized Sidon sets](problems/erdos866/erdos866.pdf) | Not yet verified |  |
+| 109 | [Primes in the Bernoulli denominator for the Erdős–Moser equation](problems/erdos-moser-denominator/erdos-moser-denominator.pdf) | 2 of 5 statements verified, not yet published |  |
+| 110 | [A sharp radius of local optimality for products of nine-cycle codes](problems/c9-exchanges/c9-exchanges.pdf) | Not yet verified |  |
+| 111 | [Multisets and components in graph reconstruction](problems/deck-components/deck-components.pdf) | Not yet verified |  |
+| 112 | [Illumination of signed polymatroids](problems/hadwiger-polymatroids/hadwiger-polymatroids.pdf) | Not yet verified |  |
+| 113 | [Counting signed Giuga numbers by complementary divisors](problems/giuga-count/giuga-count.pdf) | Not yet verified |  |
+| 114 | [A density gap for union-closed families](problems/frankl-density/frankl-density.pdf) | Not yet verified |  |
+| 115 | [Borsuk partitions of Hermitian matrices](problems/borsuk-projectors/borsuk-projectors.pdf) | Not yet verified |  |
+| 116 | [High even exponents in odd perfect numbers coprime to fifteen](problems/odd-perfect-groups/odd-perfect-groups.pdf) | 2 of 3 statements proved in full | [`LeanProofs/OCP/OddPerfectGroups`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/OddPerfectGroups) |
+| 117 | [A factorization-free batch test for the Erdős–Straus equation](problems/erdos-straus-forms/erdos-straus-forms.pdf) | 1 of 5 statements proved in full | [`LeanProofs/OCP/ErdosStrausForms`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/ErdosStrausForms) |
+| 118 | [Extremal union-closed families need not be compact](problems/renaud-compact/renaud-compact.pdf) | 1 of 4 statements proved in full | [`LeanProofs/OCP/RenaudCompact`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/RenaudCompact) |
+| 119 | [Prime gaps in complementary divisors of signed Giuga numbers](problems/giuga-scales/giuga-scales.pdf) | Not yet verified |  |
+| 120 | [Reciprocal squares and primes missing from the Erdős–Moser exponent](problems/erdos-moser-reciprocals/erdos-moser-reciprocals.pdf) | 0 of 3 statements proved in full; 1 more proved with hypotheses whose existence is an open problem | [`LeanProofs/OCP/ErdosMoserReciprocals`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/ErdosMoserReciprocals) |
+| 121 | [The paired bound for signed polymatroids](problems/hadwiger-signed/hadwiger-signed.pdf) | Not yet verified |  |
+| 122 | [The odd-step spectrum of Collatz inverse trees](problems/collatz-tree-growth/collatz-tree-growth.pdf) | Not yet verified |  |
+| 123 | [Goldbach and twin-prime alternatives at a fixed distribution level](problems/goldbach-twin-level/goldbach-twin-level.pdf) | Not yet verified |  |
+| 124 | [Alternating groups and graph reconstruction](problems/deck-symmetry/deck-symmetry.pdf) | Not yet verified |  |
+| 125 | [Clique covers and unique maximum codes in the nine-cycle cube](problems/c9-cliques/c9-cliques.pdf) | Not yet verified |  |
+| 126 | [Quasi-linear interval tests for unit fractions](problems/erdos-straus-profile/erdos-straus-profile.pdf) | 1 of 4 statements proved in full | [`LeanProofs/OCP/ErdosStrausProfile`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/ErdosStrausProfile) |
+| 127 | [Sharp stability for dense union-closed families](problems/frankl-stability/frankl-stability.pdf) | Not yet verified |  |
+| 128 | [Many exponents with no small prime dividing their successor in an odd perfect number](problems/odd-perfect-exponents/odd-perfect-exponents.pdf) | Not yet verified |  |
+| 129 | [Eleven sets for real projective three-space](problems/borsuk-eleven/borsuk-eleven.pdf) | Not yet verified |  |
+| 130 | [Prime pairs and the excess of an odd weird number](problems/erdos470-i/packing/packing.pdf) | Not yet verified |  |
+| 131 | [Prime multiplicities and short lists for the two-unit divisor equations](problems/erdos470-i/multiplicity/multiplicity.pdf) | Not yet verified |  |
+| 132 | [Stabilization of weirdness along prime powers](problems/erdos470-i/carries/carries.pdf) | 1 of 3 statements proved in full; 1 more proved with hypotheses whose existence is an open problem | [`LeanProofs/OCP/Erdos470ICarries`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/Erdos470ICarries) |
+| 133 | [Excess five and the prime factors of odd weird squares](problems/erdos470-i/five/five.pdf) | Not yet verified |  |
+| 134 | [Subgraphs of minimum degree two on 21, 27, 33 or 39 vertices](problems/erdos614/erdos614.pdf) | Not yet verified |  |
+| 135 | [Thin additive bases with two representation bounds](problems/erdos1192/erdos1192.pdf) | Not yet verified |  |
+| 136 | [Prime triples and the arithmetic derivative](problems/prime-triples/prime-triples.pdf) | Not yet verified |  |
+| 137 | [Parity tests and dissociated columns](problems/davenport-codes/davenport-codes.pdf) | 4 of 5 statements proved in full | [`LeanProofs/OCP/DavenportCodes`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/DavenportCodes) |
+| 138 | [A converse for Pomerance’s counting conjecture](problems/carmichael-converse/carmichael-converse.pdf) | Not yet verified |  |
+| 139 | [Counting counterexamples to the Giuga primality test](problems/giuga-rankin/giuga-rankin.pdf) | Not yet verified |  |
+| 140 | [An interval test for unit fractions without gcds](problems/erdos-straus-packets/erdos-straus-packets.pdf) | 1 of 4 statements proved in full | [`LeanProofs/OCP/ErdosStrausPackets`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/ErdosStrausPackets) |
+| 141 | [Small prime factors of cyclotomic values at primes in an arbitrary set](problems/cyclotomic-prime-factors/cyclotomic-prime-factors.pdf) | Not yet verified |  |
+| 142 | [Extending witnesses in union-closed families](problems/frankl-extension/frankl-extension.pdf) | 1 of 7 statements proved in full; 1 more proved with hypotheses whose existence is an open problem | [`LeanProofs/OCP/FranklExtension`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/FranklExtension) |
+| 143 | [Borsuk partitions with two side strips](problems/borsuk-strips/borsuk-strips.pdf) | Not yet verified |  |
+| 144 | [Nine missing primes in the Erdős–Moser equation](problems/erdos-moser-nine/erdos-moser-nine.pdf) | Not yet verified |  |
+| 145 | [Prescribed gap statistics in Collatz inverse trees](problems/collatz-inverse-cost/collatz-inverse-cost.pdf) | Not yet verified |  |
+| 146 | [Almost all values of a ternary quadratic form over primes](problems/ternary-prime-values/ternary-prime-values.pdf) | Not yet verified |  |
+| 147 | [Absorption and spanning in signed polymatroids](problems/hadwiger-absorption/hadwiger-absorption.pdf) | Not yet verified |  |
+| 148 | [Collisions of generalized arithmetic derivatives](problems/derivative-collisions/derivative-collisions.pdf) | Every statement of the paper is proved in full (4 of 4) | [`LeanProofs/OCP/DerivativeCollisions`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/DerivativeCollisions) |
+| 149 | [An exceptional set for a ternary quadratic form over primes](problems/ternary-exceptional-set/ternary-exceptional-set.pdf) | Not yet verified |  |
+| 150 | [Infinite chains for the arithmetic derivative](problems/derivative-tree/derivative-tree.pdf) | 1 of 6 statements proved in full | [`LeanProofs/OCP/DerivativeTree`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/OCP/DerivativeTree) |
+| 151 | [Shared divisors in the Erdős–Moser equation](problems/erdos-moser-overlap/erdos-moser-overlap.pdf) | Not yet verified |  |
+| 152 | [Pairs and graph reconstruction](problems/deck-pairs/deck-pairs.pdf) | Not yet verified |  |
+| 153 | [Fractional covers and product stability](problems/c9-fractional/c9-fractional.pdf) | Not yet verified |  |
+| 154 | [Critical Syracuse laws and ternary tilings](problems/collatz-critical-tilings/collatz-critical-tilings.pdf) | Not yet verified |  |
+| 155 | [Exceptional roots of Collatz inverse trees](problems/collatz-root-spectrum/collatz-root-spectrum.pdf) | Not yet verified |  |
+| 156 | [Three unit fractions across all numerators](problems/erdos-straus-all-numerators/erdos-straus-all-numerators.pdf) | Not yet verified |  |
+| 157 | [Local constraints and illumination of signed polymatroids](problems/hadwiger-local/hadwiger-local.pdf) | Not yet verified |  |
+| 158 | [Excess fifteen and the prime factors of odd weird numbers](problems/erdos470-i/fifteen/fifteen.pdf) | Not yet verified |  |
+| 159 | [A mixed moment for the prime factors of shifted primes](problems/erdos470-i/shift/shift.pdf) | Not yet verified |  |
+| 160 | [Shifted primes and the excess of a weird number](problems/erdos470-i/pressure/pressure.pdf) | Not yet verified |  |
+| 161 | [Balancing divisors in two arithmetic congruences](problems/erdos470-i/balancing/balancing.pdf) | Not yet verified |  |
+| 162 | [Prime pairs for almost-perfect bases](problems/erdos470-i/windows/windows.pdf) | Not yet verified |  |
+| 163 | [Weak quadratic tails and peak sizes for thin additive bases](problems/erdos1192-tail/erdos1192-tail.pdf) | Not yet verified |  |
+| 164 | [Height bounds for odd weird squares of excess seven or eleven](problems/erdos470-i/height/height.pdf) | Not yet verified |  |
+| 165 | [Short lists of divisors for rough weird numbers](problems/erdos470-i/cover/cover.pdf) | Not yet verified |  |
+| 166 | [A common divisor of divisor sums and a uniqueness theorem](problems/erdos470-i/shared/shared.pdf) | Not yet verified |  |
+| 167 | [Odd exponents and large prime supports](problems/erdos470-i/oddpowers/oddpowers.pdf) | Not yet verified |  |
+| 168 | [Three prime factors above 31 in an odd weird number](problems/erdos470-i/boundary/boundary.pdf) | Not yet verified |  |
+| 169 | [The third prime of an odd weird square on at most eight bases](problems/erdos470-i/third/third.pdf) | Not yet verified |  |
+| 170 | [A size bound for odd weird squares on eight primes](problems/erdos470-i/ninety/ninety.pdf) | Not yet verified |  |
+| 171 | [Squarefree values of the arithmetic derivative](problems/derivative-squarefree/derivative-squarefree.pdf) | Not yet verified |  |
+| 172 | [Sharp prime means for ternary Egyptian fractions](problems/erdos-straus-sharp-means/erdos-straus-sharp-means.pdf) | Not yet verified |  |
+| 173 | [A sharp threshold for graph expansion under relative fractional packing](problems/relative-packing/relative-packing.pdf) | Not yet verified |  |
+| 174 | [Mixed products of the nine-cycle with complements of cycles](problems/c9-mixed/c9-mixed.pdf) | Not yet verified |  |
+| 175 | [Directional intersections for the nine-cycle](problems/c9-directional/c9-directional.pdf) | Not yet verified |  |
+| 176 | [Alternating sections and reconstruction](problems/deck-lifting/deck-lifting.pdf) | Not yet verified |  |
+| 177 | [Three prime pairs in the Erdős–Moser equation](problems/erdos-moser-three-pairs/erdos-moser-three-pairs.pdf) | Not yet verified |  |
+| 178 | [Illumination and the largest additive set](problems/hadwiger-stability/hadwiger-stability.pdf) | Not yet verified |  |
+| 179 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | Not yet verified |  |
+| 180 | [The excess of a primitive weird number](problems/erdos470-i/excess/excess.pdf) | Not yet verified |  |
+| 181 | [Primitive weird numbers are sparse among primitive abundant numbers](problems/erdos470-i/relative/relative.pdf) | Not yet verified |  |
+| 182 | [Thin rectangles on modular hyperbolas and three arithmetic congruences](problems/erdos470-i/inversebox/inversebox.pdf) | Not yet verified |  |
+| 183 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | Not yet verified |  |
+| 184 | [Descent for primitive weird numbers of large excess](problems/erdos470-i/descent/descent.pdf) | Not yet verified |  |
+| 185 | [Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/localrank.pdf) | Not yet verified |  |
+| 186 | [Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/powerful.pdf) | Not yet verified |  |
+
 ## Supporting Shared Verification Directories
 
 - [problems/contour-audit/](problems/contour-audit/) : Independent Bernstein-polynomial and local-integral verification for the 8 q-series contour papers (`wz-b`, `wz-dixon`, `wz-f4`, `wz-g2`, `wz-partitions`, `wz-sporadic`, `super-narayana/unimodality`, and `super-narayana/unimodality/c2`).
