@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-29T23:23:55Z` (`29 December 2026, 23:23 UTC` / `15:23 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 192 public preprints (1509 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-29T23:25:04Z` (`29 December 2026, 23:25:04 UTC` / `15:25:04 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 194 public preprints (1535 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -30,6 +30,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
 - **Automorphic Forms and L-functions:** 6 papers
+- **Elliptic Curves and Frobenius Traces:** 2 papers
 
 ## Lean 4.33.1 Formalizations
 
@@ -99,7 +100,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (192 Preprints)
+## Published Papers (194 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -297,6 +298,8 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 190 | [Simultaneous trace zero for elliptic curves and modular forms](problems/joint-trace-zero/joint-trace-zero.pdf) | Exact common-determinant character norm and limits of nonnegative majorants. The prime estimates assume Artin holomorphy and GRH. | [Code & checks](problems/joint-trace-zero/) | 9 | `2026-12-29 23:22:26Z` | `2026-12-29 23:12:01Z` |
 | 191 | [Local agreement of sums of Hecke characters](problems/borel-agreement/borel-agreement.pdf) | Two distinct triples agree locally at density 7/9, contradicting the 3/4 cutoff in Rajan’s Conjecture 3. The paper classifies extremal triples and proposes the sharp cutoff in every rank. | [Code & checks](problems/borel-agreement/) | 7 | `2026-12-29 23:23:55Z` | `2026-12-29 23:10:49Z` |
 | 192 | [Local factors and refined strong multiplicity one](problems/local-factors/local-factors.pdf) | For the largest prime q dividing n, the polynomial discrepancy bound (q−1)/(qn²) for compact irreducible pairs is attained exactly in degrees with at most one odd prime divisor. General automorphic applications use explicit hypotheses. | [Code & checks](problems/local-factors/) | 12 | `2026-12-29 23:23:55Z` | `2026-12-29 23:10:44Z` |
+| 193 | [The Lang–Trotter average for products of two elliptic curves](problems/lang-trotter-average/lang-trotter-average.pdf) | Proposed proofs of the mean, normal order and average of the individual constants for a prescribed sum of two traces in growing families. Includes the local density at zero. | [Code & checks](problems/lang-trotter-average/) | 13 | `2026-12-29 23:25:04Z` | `2026-12-29 23:15:17Z` |
+| 194 | [Small sums of two Frobenius traces](problems/lang-trotter-fixed-pair/lang-trotter-fixed-pair.pdf) | A conditional estimate for a growing trace window and two unconditional examples limiting what separate moment bounds can prove. The fixed-pair conjecture remains open. | [Code & checks](problems/lang-trotter-fixed-pair/) | 13 | `2026-12-29 23:25:04Z` | `2026-12-29 23:15:01Z` |
 
 ## Lean Proof Status
 
@@ -496,6 +499,8 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 190 | [Simultaneous trace zero for elliptic curves and modular forms](problems/joint-trace-zero/joint-trace-zero.pdf) | Not yet verified |  |
 | 191 | [Local agreement of sums of Hecke characters](problems/borel-agreement/borel-agreement.pdf) | Not yet verified |  |
 | 192 | [Local factors and refined strong multiplicity one](problems/local-factors/local-factors.pdf) | Not yet verified |  |
+| 193 | [The Lang–Trotter average for products of two elliptic curves](problems/lang-trotter-average/lang-trotter-average.pdf) | Not yet verified |  |
+| 194 | [Small sums of two Frobenius traces](problems/lang-trotter-fixed-pair/lang-trotter-fixed-pair.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

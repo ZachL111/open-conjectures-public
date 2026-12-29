@@ -1,0 +1,735 @@
+% Compile with Tectonic or pdfLaTeX. Keep the companion TeX file in this directory.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The Lang-Trotter average for products of two elliptic curves},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The Lang--Trotter average for products}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\allowdisplaybreaks[2]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The Lang--Trotter average for products\\[3pt] of two elliptic curves\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:25:04 UTC (15:25:04 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+Fix an integer $T$. We give a proposed proof of the mean and normal
+order predicted by Chen, Jones and Serban for primes at which the
+traces of two elliptic curves sum to $T$. For two independent short
+Weierstrass equations in $[-A,A]\times[-B,B]$ the mean has the
+predicted leading term if $\min(A,B)\ge x^{1/4+\eps}$ and
+$AB\ge x^{1+\eps}$. We obtain concentration if these exponents
+are replaced by $1/2+\eps$ and $2+\eps$. We prove separately
+that the individual constants converge in every fixed positive
+integer moment to the universal constant as $A,B\to\infty$,
+uniformly in the trace. We also compute the local
+density at zero for any open joint image and show that one modulus
+detects all missing residue classes. We use the Euler product theorem
+of David, Koukoulopoulos and Smith and a fourth moment over changes
+of variables. The problem for a fixed pair remains open.
+\end{abstract}
+
+\section{Two different averages}
+Write $E(a,b)$ for $y^2=x^3+ax+b$ and put
+$a_p(E)=p+1-\#E(\F_p)$ at primes of good reduction. Our count is
+\[
+ N_T(x)=\#\{5\le p\le x:p\text{ good for both curves},\
+                        a_p(E_1)+a_p(E_2)=T\}.
+\]
+Here and below $p$ in a prime count is prime. The two curves are
+ordered. Each equation is drawn independently and uniformly from the
+integer box $|a|\le A,\ |b|\le B$, with $4a^3+27b^2\ne0$.
+Models have their ordinary multiplicities.
+
+For a commutative ring $R$ put
+\[
+ G(R)=\{(U,V)\in\GL_2(R)^2:\det U=\det V\},\qquad
+ S(U,V)=\tr U+\tr V .
+\]
+Write $G(q)=G(\Z/q\Z)$, and for an open subgroup $H$ of
+$G(\widehat\Z)$ write $H(q)$ for its image. Set
+\[
+ F_{H,q}(T)=q\,\frac{\#\{h\in H(q):S(h)\equiv T\bmod q\}}{|H(q)|},
+ \qquad F_H(T)=\lim_{q}F_{H,q}(T),
+\]
+with the limit ordered by divisibility. Subscript $G$ denotes
+the full group. Use the semicircle density
+$\rho(u)=\sqrt{(4-u^2)_+}/(2\pi)$ and let $g=\rho*\rho$. Thus
+\begin{equation}\label{const}
+  g(0)=\frac{8}{3\pi^2},\qquad C_T=2g(0)F_G(T),\qquad
+  J_T(x)=\int_2^x g(T/\sqrt u)\frac{\dd u}{\sqrt u\log u}.
+\end{equation}
+
+For a fixed pair of geometrically nonisogenous non-CM elliptic curves
+over $\Q$, let $H$ be the simultaneous image on all torsion points.
+It is open in $G(\widehat\Z)$ by the open image theorem for products
+as used in \cite[eq.~(1.5)]{cjs}. The product version of the
+Lang--Trotter conjecture \cite[Conj.~1.0.5]{cjs} predicts, for
+$T\ne0$ and $F_H(T)>0$,
+\begin{equation}\label{fixed}
+ N_T(x)\sim 2g(0) F_H(T)\frac{\sqrt x}{\log x}.
+\end{equation}
+The authors discuss zero in Remark~(iv) after Theorem~1.0.6
+of the journal version \cite{cjs}. At the end of their Section~2.4
+(pp.~401--402) they ask for
+the mean and the normal order as the equations vary. There the
+constant involves the full group.
+
+\begin{theorem}\label{main}
+Fix $\eps>0$. Suppose $\min(A,B)\ge x^{1/4+\eps}$ and
+$AB\ge x^{1+\eps}$. For every $D>0$, uniformly in $T\in\Z$,
+\begin{equation}\label{mean}
+ \E N_T(x)=F_G(T)J_T(x)+O_{\eps,D}\big(\sqrt x/(\log x)^D\big).
+\end{equation}
+In particular $\E N_T(x)\sim C_T\sqrt x/\log x$ for each fixed
+integer $T$, including zero. If $\min(A,B)\ge x^{1/2+\eps}$
+and $AB\ge x^{2+\eps}$, then for each fixed $T$ and $\eta>0$,
+\begin{equation}\label{normal}
+ \Prob\left(\left|\frac{N_T(x)}{C_T\sqrt x/\log x}-1\right|>\eta\right)
+ \longrightarrow 0.
+\end{equation}
+\end{theorem}
+
+The proof first averages the local trace probabilities with a common
+determinant. We then replace uniform equations over the residue
+fields by equations in the box. A bound on the sum of squared errors
+suffices since a prescribed sum pairs each trace with just one other
+trace. Applying the same argument at two primes gives \eqref{normal}.
+
+Akbary and Parks \cite[Thm.~1.13]{ap} prescribe the two traces
+separately. In our sum the number of possible first traces grows
+with the prime. The predicted average of the \emph{individual
+constants} $2g(0)F_H(T)$ in \cite[Section 2.4]{cjs} is a further
+question. Theorem~\ref{indiv} in Section~\ref{sec:const} treats
+it directly by a sieve on the two longer sides of the boxes,
+without interchanging the limits in \eqref{mean}.
+
+\section{The arithmetic density}
+Choose $M$ such that $H$ is the full inverse image of $H(M)$.
+Take $M=1$ for the full group and put $F_{H,1}=1$.
+
+\begin{theorem}\label{arith}
+The limit defining $F_H$ exists uniformly in $T$. Its support is
+exactly the inverse image of $S(H(M^2))$ modulo $M^2$, and
+$F_H(T)\asymp_H 1$ on its support. For every interval $I$ of
+consecutive integers, every $q\ge1$ and every $r\in\Z$,
+\begin{equation}\label{ap}
+ \sum_{\substack{T\in I\\T\equiv r\bmod q}}F_H(T)
+   =\frac{|I|}{q}\,F_{H,q}(r)+O_H(1).
+\end{equation}
+For the joint image of the two curves in \eqref{fixed}, $F_H(0)>0$.
+\end{theorem}
+
+For products of elliptic curves \cite[Section~2.3, p.~397]{cjs}
+discusses positivity using the enlarged level and also states a
+conductor criterion. Our $M^2$ criterion works for arbitrary open
+subgroups and includes zero. For trace averages on one curve see
+\cite[Prop.~1]{bj}. We give explicit factors to account for
+dependence between exceptional primes.
+
+\subsection{One prescribed residue}
+Fix a prime $\ell$ and $e\ge1$. Condition Haar measure on
+$G(\Z_\ell)$ on $(U,V)\equiv(U_0,V_0)\pmod{\ell^e}$.
+Choose lifts in $G(\Z_\ell)$ for the subscripted pair and put
+$C=-U^{-1}V$, $C_0=-U_0^{-1}V_0$. Then $U,C$ are independent,
+uniform on the indicated classes in $\GL_2,\SL_2$ respectively.
+This follows at every finite level by the bijection
+$(U,C)\mapsto(U,-UC)$. Let $j$ be the largest $i\le e$ such that
+$U_0$ is scalar and $C_0=I_2$ modulo $\ell^i$. The condition at
+$i=0$ is empty.
+
+\begin{lemma}\label{coset}
+Relative to probability Haar measure on $\Z_\ell$, the conditional
+density of $S$ at $T$ is
+\begin{equation}\label{formula}
+ D_{\ell,e}(T;U_0,V_0)=
+ \begin{cases}
+ \ell^{e+j}\ind_{T\equiv S(U_0,V_0)\bmod\ell^{e+j}},&j<e,\\[2pt]
+ (1-\ell^{-3})\ell^{2e}\displaystyle\sum_{h\ge0}
+       \ell^{-2h}\ind_{\ell^{2e+h}\mid T},&j=e .
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $S=\tr(U(I_2-C))$, its residue modulo $\ell^{e+j}$ is
+constant. Indeed write $U=U_0+\ell^e X$ and
+$C=C_0(I_2+\ell^e Y)$. The determinant identity gives
+$\tr Y=-\ell^e\det Y$. Both $\tr(X(I_2-C_0))$ and
+$\tr(U_0 C_0Y)$ vanish modulo $\ell^j$, and $2e\ge e+j$.
+
+Suppose first $j<e$. If some entry of $I_2-C_0$ has valuation $j$,
+varying $X$ with $C$ fixed fills the entire indicated residue
+uniformly. Otherwise $U C$ is scalar modulo $\ell^j$ and nonscalar
+modulo $\ell^{j+1}$. There is a fixed square-zero matrix $L$ among
+\[
+ E_{12},\quad E_{21},\quad
+ \begin{pmatrix}1&1\\-1&-1\end{pmatrix}
+\]
+such that $\tr(UCL)$ has valuation $j$. The three tests read the
+off-diagonal entries and, after those, the difference of diagonal
+entries. Right multiplication of $C$ by $I_2+\ell^e zL$ preserves
+the conditional law. With $z$ uniform on $\Z_\ell$ it changes $S$
+by $-\ell^ez\tr(UCL)$, proving the first line.
+
+If $j=e$, take $U=uI_2+\ell^e X$ and condition on the minimum
+entry valuation $k=e+h$ of $C-I_2$. Its probability is
+$(1-\ell^{-3})\ell^{-3h}$ since each successive kernel in $\SL_2$
+has size $\ell^3$ by the traceless matrix condition. The single
+point $C=I_2$ has measure zero. Write $C=I_2+\ell^kY$.
+Then $\tr Y=-\ell^k\det Y$ and
+\[
+ S=u\ell^{2k}\det Y-\ell^{e+k}\tr(XY).
+\]
+One entry of $Y$ is a unit. Thus the law is uniform on
+$\ell^{e+k}\Z_\ell$. Summing over $h$ proves \eqref{formula},
+also for $\ell=2$.
+\end{proof}
+
+\subsection{Full factors and entanglement}
+Put
+\[
+ b_\ell=\frac{\ell^2-\ell-1}{(\ell-1)(\ell^2-1)^2},\qquad
+ c_\ell=\frac{1}{\ell^2(\ell^2-1)^2},\qquad
+ K_\ell(T)=(1-\ell^{-3})\ell^2
+               \sum_{h\ge0}\ell^{-2h}\ind_{\ell^{2+h}\mid T}.
+\]
+The full local factor is
+\begin{equation}\label{full}
+ D_\ell(T)=1-b_\ell+\ell(b_\ell-c_\ell)\ind_{\ell\mid T}
+                       +c_\ell K_\ell(T).
+\end{equation}
+In particular, all its coefficients are nonnegative and
+$D_\ell(T)=1+O(\ell^{-2})$ uniformly.
+
+To verify this, let $U,C$ be independent uniform matrices in
+$\GL_2(\F_\ell),\SL_2(\F_\ell)$. For a nontrivial additive
+character $\psi$, the average in $U$ of $\psi(\tr(U(I_2-C)))$ depends
+only on the rank of $I_2-C$. The three averages in ranks $0,1,2$ are
+\[
+ 1,\quad -\frac1{\ell^2-1},\quad
+ \frac1{(\ell-1)(\ell^2-1)}.
+\]
+Indeed reduce the matrix of the pairing to diagonal rank form by
+left and right multiplication. In rank one sum over a nonzero first
+column. In rank two sum the character of the second diagonal entry
+over second columns off the first column's line. This sum is zero
+unless the first column lies on the first coordinate axis, when it
+is $-\ell$. The sum of the character of the first entry over that
+axis with zero removed is $-1$.
+
+Ranks zero and one have probabilities $1/[\ell(\ell^2-1)]$ and
+$1/\ell$. For the latter, the nonzero nilpotent endomorphisms with
+square zero have image equal to kernel, giving
+$(\ell+1)(\ell-1)$ choices. Thus the character average is $b_\ell$.
+Finite Fourier inversion gives $1-b_\ell+\ell b_\ell\ind_{\ell\mid T}$
+at level one. A proportion $c_\ell$ of all pairs have $U$ scalar
+and $C=I_2$ there. Lemma~\ref{coset} replaces their contribution
+$c_\ell\ell\ind_{\ell\mid T}$ by $c_\ell K_\ell(T)$.
+
+For $T\ne0$ the full density stabilizes at level
+$v_\ell(T)+1$ since multiplication of both matrices by the same
+unit acts transitively on residues of any specified valuation below
+the level. In particular \eqref{full} agrees with the finite-count
+definition of the universal factors in \cite{cjs}. At zero use
+$K_\ell(0)=(1-\ell^{-3})\ell^2/(1-\ell^{-2})$.
+
+\begin{proof}[Proof of Theorem~\ref{arith}]
+Condition first on $h\in H(M)$, with local components $h_\ell$.
+The higher lifts are independent. The answer is
+\begin{equation}\label{ent}
+ F_H(T)=\frac{1}{|H(M)|}\sum_{h\in H(M)}
+       \prod_{\ell^e\parallel M}D_{\ell,e}(T;h_\ell)
+       \prod_{\ell\nmid M}D_\ell(T).
+\end{equation}
+In detail, the right side extends to a continuous function on
+$\widehat\Z$ by uniform convergence. Each local factor is a
+probability density. Integrating over $T\equiv r\bmod q$ by
+independence gives $F_{H,q}(r)/q$ for every $q$. Uniform continuity
+on the compact group now gives the asserted uniform limit by taking
+averages on shrinking residue classes.
+
+For exceptional primes \eqref{formula} has support detectable modulo
+$\ell^{2e}$, with a positive lower bound there. The other factors
+are at least $1-b_\ell$, whose product is positive. This proves the
+support and bounds by the same finite-level integration. Complex
+conjugation on each curve has eigenvalues $1,-1$ on its rational
+Tate module. Its simultaneous image therefore supplies a point
+with $S=0$.
+
+For $T\ne0$, within a fixed class at $\ell^e\parallel M$ one may
+multiply both matrices by the same element of $1+\ell^e\Z_\ell$.
+This preserves the class and acts transitively on
+$T+\ell^{e+v_\ell(T)}\Z_\ell$. The density is therefore constant
+on that ball. Together with stabilization at full primes this
+identifies \eqref{ent} with the group-count definition in
+\cite[Conj.~1.0.5 and Prop.~2.2.1]{cjs} when $M$ is the conductor.
+
+Finally expand \eqref{ent} as a positive sum of residue indicators.
+In the infinite product first remove the constant
+$\prod_{\ell\nmid M}(1-b_\ell)>0$, then expand the remaining
+factors with constant term one. The sum of all coefficients is
+finite, since the total coefficient at each full prime before
+division is $D_\ell(0)=1+O(\ell^{-2})$ and there are only finitely
+many exceptional primes. Each product of indicators intersects
+$r\bmod q$ in one residue class or the empty set. Its count in $I$
+differs from its Haar measure times $|I|$ by at most one. Summing
+gives \eqref{ap}.
+\end{proof}
+
+\section{A sum of two vertical traces}
+Let $P_p(t)$ denote the trace probability for a uniform nonsingular
+short equation over $\F_p$. The $p(p-1)$ nonsingular equations
+are partitioned into classes of size $(p-1)/|\operatorname{Aut}_{\F_p}E|$
+by scaling. Thus the induced probability of each class is exactly
+$1/(p|\operatorname{Aut}_{\F_p} E|)$, the measure of \cite{dks}. For $p\ge5$ put
+$B_p(T)=\sum_t P_p(t)P_p(T-t)$. We need the following application
+of the averaging theorem of David, Koukoulopoulos and Smith (DKS).
+We give the parameters since one of the variables is itself a prime
+and the two discriminants agree when $T=0$.
+
+\begin{proposition}\label{vertical}
+Uniformly in the integer $T$, for every $D>0$,
+\[
+ \sum_{5\le p\le x} B_p(T)
+    = F_G(T)J_T(x)+O_D\big(\sqrt x/(\log x)^D\big).
+\]
+\end{proposition}
+\begin{proof}
+Work on $X<p\le 2X$ with $X$ large. We may take
+$|T|\le4\sqrt{2X}$ since otherwise both contributions vanish.
+For $v=p$ and $u$ a trace, write $f_\ell(u,v)$ for the local
+factor of \cite[Thm.~1.1]{dks}. Gekeler's formula there reads
+\[
+ P_p(u)=p^{-1/2}\rho(u/\sqrt p)\prod_\ell f_\ell(u,p).
+\]
+For $\ell\nmid v$ the level $a$ version $f_{\ell,a}(u,v)$ equals
+$\ell^a$ times the trace probability at $u\bmod\ell^a$ among
+matrices of determinant $v\bmod\ell^a$. Its limit is $f_\ell$.
+By \cite[Thm.~3.2]{dks}, the factors at finite level and in the
+limit are $1+O(1/\ell)$, and the finite one is exact if
+$\ell^a\nmid u^2-4v$. For $\ell=p$ the matrix count permits a
+nonunit determinant and the same $1+O(1/p)$ bound holds.
+Dropping both $p$ factors therefore costs $O(1/p)$ in $B_p$
+by positivity and $B_p\le1$.
+
+Apply \cite[Thm.~4.2]{dks}, in the numbering of its arXiv version,
+with $d=k=2$, $\eta=1$, $\eps_{\rm DKS}=1/8$, size parameter
+$5X$, and
+\[
+ \mathcal A=\{(p,t):X<p\le2X,\ |t|,|T-t|<2\sqrt p\},\qquad
+ w_{p,t}=\frac{\rho(t/\sqrt p)\rho((T-t)/\sqrt p)}{p}.
+\]
+Use admissible classes $(\Z/q\Z)^\times\times\Z/q\Z$ and
+$1+\delta_\ell=f_\ell(t,p)f_\ell(T-t,p)$ for $\ell\ne p$,
+with $\delta_p=0$. Here are the local checks of the theorem.
+\begin{itemize}
+\item The number of admissible classes at $\ell$ is $\ell^2-\ell$.
+The vanishing and size conditions (1) and (2) follow from the
+definition and the preceding bounds.
+\item Put $d_1=t^2-4p$, $d_2=(T-t)^2-4p$, $D_i=p^2d_i$,
+$F=d_1d_2$, $L=2$, and $\lambda_1=\lambda_2=1$.
+Away from $2D_1D_2$ the first order term of $\delta_\ell$ is
+$\big((\frac{D_1}{\ell})+(\frac{D_2}{\ell})\big)/\ell$
+with error $O(\ell^{-2})$ by \cite[Thm.~3.2]{dks}. The $D_i$
+are negative discriminants on the summation set. Each polynomial
+is primitive and is a square times a factor linear in the prime
+variable, hence neither sign is a square polynomial. The heights
+are polynomially bounded in $X$, and $F$ is monic in $t$ of degree
+four and never zero on $\mathcal A$. These are (3$'$) and (5$'$).
+They require no independence of the two polynomials.
+\item For (4$'$) take the product of finite factors minus one,
+extended by zero for nonunit determinant. It is periodic, agrees
+with $\delta_\ell$ when $\ell^a\nmid F$ on admissible classes and
+is $O(1/\ell)$. Its average plus one over those classes is
+\[
+ \frac1{\varphi(\ell^a)\ell^a}\sum_{v\ {\rm unit}}\sum_{u\bmod\ell^a}
+    f_{\ell,a}(u,v) f_{\ell,a}(T-u,v)=F_{G,\ell^a}(T).
+\]
+Indeed the two matrices are independent given the determinant.
+The limit is $D_\ell(T)\gg1$ by \eqref{full}.
+\end{itemize}
+
+We record the global error terms explicitly. Take
+$Q=\exp((\log\log(5X))^2)$, $W_f=\sqrt X/\log X$, and
+$W=\sum_{\mathcal A} w_{p,t}$. Since $Q<X<p$ for large $X$, every
+point is admissible at every prime $\ell\le Q$. For $q\le Q$ and a fixed
+$b\bmod q$, bounded variation gives
+\begin{equation}\label{bv}
+ \sum_{t\equiv b\bmod q} w_{p,t}
+   =\frac{g(T/\sqrt p)}{q\sqrt p}+O(1/X),
+\end{equation}
+extending the weights by zero. The variation in $t$ is $O(1/X)$
+since the two rescaled semicircles are bounded with bounded
+variation. The Brun--Titchmarsh inequality now gives (4.6) of
+\cite{dks}, namely $O(W_f/(q\varphi(q)))$ per admissible class.
+
+Write $R(q)$ for the maximum of
+$|\pi(u;q,a)-\pi(u)/\varphi(q)|$ over reduced $a$ and
+$X\le u\le2X$. Since $\rho$ has bounded variation and is bounded,
+translation in $L^1$ shows that $g$ is Lipschitz. Thus
+$g(T/\sqrt u)/\sqrt u$ has supremum and variation $O(X^{-1/2})$
+on the interval. Partial summation in \eqref{bv}, including the
+case $q=1$ for $W$, bounds the maximum error from
+$W/(q\varphi(q))$ by
+\[
+ E(\mathcal A;q)\ll 1+\frac{R(q)}{q\sqrt X}.
+\]
+Consequently for every $K>0$ the Bombieri--Vinogradov theorem gives
+\[
+ E=\sum_{q\le Q}q E(\mathcal A;q)
+ \ll Q^2+X^{-1/2}\sum_{q\le Q}R(q)
+ \ll_K\sqrt X/(\log X)^K.
+\]
+The version with $\pi(u)$ follows from the usual one with
+$\operatorname{li}(u)$ by the prime number theorem with logarithmic
+savings and $\sum_{q\le Q}1/\varphi(q)\ll\log(2Q)$.
+
+For the square-class term of DKS, fix $i$ and a negative squarefree
+integer $n$. If $D_i$ has square class $n$, then
+$d_i=ns^2$ for an integer $1\le s\ll\sqrt X$. There are
+$O(\sqrt X)$ choices for $t$, and $i,t,s,n$ determine $p$.
+Thus the maximum weight in any square class is $O(1)$.
+This also handles arbitrary rational square multiples by passing
+to the squarefree representative.
+
+With $\deg F=4$, the error inside the product in
+\cite[Thm.~4.2]{dks} is bounded by a constant times
+\[
+ \frac{W_f}{(\log X)^K}+X^{1/8}
+      +(\log\log X)^{O(1)}W_f^{4/5}E^{1/5}.
+\]
+Taking $K$ sufficiently large in terms of $D$ makes this
+$O_D(\sqrt X/(\log X)^D)$. The product is $F_G(T)$ and is uniformly
+bounded. Taking $q=1$ in \eqref{bv} and using partial summation
+with the prime number theorem replaces $W$ by
+$J_T(2X)-J_T(X)$ with the same accuracy. Dyadic summation proves
+the proposition. One may discard $p\le x^{1/4}$ trivially.
+\end{proof}
+
+\section{Passing to boxes at one or two primes}
+Write $\|v\|_2^2=\sum_t|v_t|^2$ for a vector of masses. In this
+section we initially include the integer points on the singular
+locus in the sampling box, assigning them no good primes.
+Let $m$ be a prime or the product of two distinct primes, all at
+least five. For each $p\mid m$ record the trace when the equation
+modulo $p$ is nonsingular. For a single equation let $\beta_m$
+be the vector of probabilities of the trace tuples $\mathbf t$
+with \emph{both coefficients units} modulo $m$ and nonsingular
+reduction at every $p\mid m$. Missing mass is discarded.
+Put $P_m(\mathbf t)=\prod_{p\mid m}P_p(t_p)$.
+
+\begin{lemma}\label{projection}
+Suppose that, for some fixed $\alpha>0$,
+\[
+ \min(A,B)\ge m^{1/4+\alpha},\quad AB\ge m^{1+\alpha},
+ \quad \min_{p\mid m}p\ge m^{1/3}.
+\]
+For some $\gamma=\gamma(\alpha)>0$,
+\begin{equation}\label{projected}
+ \|\beta_m-P_m\|_2\ll_\alpha m^{-1/4-\gamma},\qquad
+ \|P_m\|_2\ll m^{-1/4+o(1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Deuring's formula \cite[eq.~(1.5)]{dks} gives
+$\max_t P_p(t)\ll p^{-1/2+o(1)}$. Indeed the class number of a
+negative discriminant $d$ is $O(\sqrt{|d|}\log(2|d|))$ by the
+class number formula and the elementary character sum bound
+$L(1,\chi_d)\ll\log(2|d|)$. There are at most $p^{o(1)}$
+square divisors to consider. This gives the second bound, since
+$P_m$ has total mass one.
+
+Let $R=(\Z/m\Z)^\times$. Condition the box coefficients on lying
+in $R^2$, then average over
+\[
+ (a,b)\longmapsto (u^4a,u^6b),\qquad u\in R.
+\]
+This preserves every nonsingularity test and trace. Denote the
+resulting density relative to uniform probability on $R^2$ by $f$.
+Let $A_\chi$ denote the mean of $\chi(a)$ on the unit integers in
+$[-A,A]$ and define $B_\psi$ similarly. Orthogonality gives
+\begin{equation}\label{parseval}
+ \delta^2:=\E_{R^2}|f-1|^2
+ =\sum_{\substack{\chi^4\psi^6=1\\(\chi,\psi)\ne(1,1)}}
+                 |A_\chi|^2 |B_\psi|^2 .
+\end{equation}
+This is the change of variables used for small boxes in
+\cite{bs}. Here we retain the squared norm through the projection
+onto trace tuples.
+
+The denominators of the means are $\gg A$ and $\gg B$ by elementary
+counting. Cochrane and Shi \cite[Thm.~1]{cs} give
+\[
+ \sum_{\chi\ne1}|A_\chi|^4\ll m^{1+o(1)}A^{-2},
+ \qquad
+ \sum_{\psi\ne1}|B_\psi|^4\ll m^{1+o(1)}B^{-2}.
+\]
+For a fixed $\chi$ there are at most $6^2$ choices of $\psi$ in
+\eqref{parseval}, and at most $4^2$ in the reverse direction,
+since $R$ is a product of at most two cyclic groups. Cauchy's
+inequality bounds the part with both characters nonprincipal by
+$m^{1+o(1)}/(AB)$.
+
+For the bounded number of other terms use Burgess's bound for
+cube-free conductors \cite{bu}. A nonprincipal character modulo
+$m$ is induced from a primitive one of conductor $d>1$ dividing
+$m$. Inclusion-exclusion at the primes of $m/d$ reduces its sum
+to at most four primitive sums on intervals of length $O(A)$.
+For $r\ge2$ and $\xi>0$ this gives
+\[
+ |A_\chi|\ll_{r,\xi} A^{-1/r}m^{(r+1)/(4r^2)+\xi}.
+\]
+Taking $r>1/(4\alpha)$ and then $\xi$ small gives a power saving.
+The same holds for $B_\psi$, hence $\delta\ll m^{-\gamma_0}$
+for some $\gamma_0>0$.
+
+Let $Q_{\mathbf t}$ be the uniform probability on $R^2$ of the
+cell of nonsingular equations with trace tuple $\mathbf t$.
+Then $\max Q_{\mathbf t}\ll m^{-1/2+o(1)}$ by the same bound for
+$P_m$ and the bounded cost of conditioning on units. If
+$\beta'_m$ is the projected mass of $f$, summing Cauchy's inequality
+over disjoint cells gives
+\[
+ \sum_{\mathbf t}|\beta'_m(\mathbf t)-Q_{\mathbf t}|^2
+ \le \big(\max_{\mathbf t} Q_{\mathbf t}\big)\delta^2.
+\]
+Passing from unrestricted uniform residues to units or to
+nonsingular models costs $O(\sum_{p\mid m}1/p)$ in total variation,
+by the Chinese remainder theorem. The box loses
+$O(\sum_{p\mid m}1/p+1/A+1/B)$ in conditioning on units. Both
+errors are $O(m^{-1/4-\gamma})$ for a sufficiently small positive
+$\gamma$, even in the sum of absolute values. This proves
+\eqref{projected}.
+\end{proof}
+
+\begin{corollary}\label{two}
+Let $I_p$ indicate that both equations have unit coefficients and
+nonsingular reductions modulo $p$ and that their traces sum to $T$.
+Under the conditions of Lemma~\ref{projection}, uniformly in $T$,
+\[
+ \E\prod_{p\mid m}I_p=\prod_{p\mid m}B_p(T)+O_\alpha(m^{-1/2-\gamma'})
+\]
+for some $\gamma'>0$.
+\end{corollary}
+\begin{proof}
+The left hand side is the inner product of $\beta_m(\mathbf t)$
+with $\beta_m(\mathbf T-\mathbf t)$, where $\mathbf T$ is the
+constant tuple. Reflection and translation preserve the norm on
+all integer tuples with zero extension. Replace both vectors using
+\eqref{projected} and Cauchy's inequality. The resulting inner
+product factors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $m=p$ the box hypotheses of the mean suffice with $\alpha=\eps$.
+Even if a model is nonminimal, good reduction can differ from a
+nonsingular reduction test at $p\ge5$ only when a coefficient is
+a nonunit. Indeed a short integral model with both coefficients
+units is minimal by its invariants $c_4=-48a,\ c_6=-864b$.
+
+The mass vector of actual good traces for one curve therefore
+differs from $\beta_p$ in $\ell^1$ norm by
+$O(1/p+1/A+1/B)\ll p^{-1/4-\min(\eps,1/2)}$. The same bound
+holds in $\ell^2$. Applying the proof of Corollary~\ref{two}
+again, the mean error at $p$ is $O_\eps(p^{-1/2-\gamma''})$ for
+some $\gamma''>0$. Summation and Proposition~\ref{vertical} give
+\eqref{mean}. The probability of a globally singular model is
+$O(1/B)$ by fixing $a$. Conditioning on two nonsingular models
+divides the mean by $1+O(1/B)$ since the count was zero otherwise.
+The resulting change is absorbed into \eqref{mean}. For fixed $T$,
+$J_T(x)\sim2g(0)\sqrt x/\log x$ by continuity at zero.
+
+For concentration set $L=C_T\sqrt x/\log x$ and
+$Z=\sum_{x^{3/4}<p\le x}I_p$ in the original unconditioned box.
+The preceding first moment calculation gives $\E Z\sim L$ and
+$\E(N_T-Z)=o(L)$, since the omitted prime range contributes
+$O(x^{3/8})$ by the same estimates. For distinct $p,p'$ in the
+retained range, $m=pp'\le x^2$ satisfies all the hypotheses of
+Lemma~\ref{projection} with $\alpha=\eps/2$. Thus
+\[
+ \E Z^2\le \E Z+\left(\sum_{x^{3/4}<p\le x}B_p(T)\right)^2
+       +O_\eps\left(\left(\sum_{p\le x}p^{-1/2-\gamma'}\right)^2\right)
+     \le (1+o(1))L^2 .
+\]
+Hence $\Var Z=o(L^2)$. Chebyshev's inequality for $Z$ and Markov's
+inequality for $N_T-Z\ge0$ prove \eqref{normal}. Conditioning on
+global nonsingularity preserves convergence in probability.
+\end{proof}
+
+\begin{corollary}\label{simul}
+Under the box hypotheses of \eqref{normal} there is a $c=c(\eps)>0$
+such that
+\[
+ \max_{|T|\le x^c}
+ \left|\frac{N_T(x)}{C_T\sqrt x/\log x}-1\right|
+ \ \longrightarrow\ 0\quad\text{in probability}.
+\]
+\end{corollary}
+\begin{proof}
+Write $Z_T$ for the truncated count in the preceding proof.
+Retain the exact deterministic center
+$L_T'=\sum_{x^{3/4}<p\le x} B_p(T)$ until after the variance
+calculation. From \eqref{projected}, Corollary~\ref{two} and the
+one-prime comparison there exists $\kappa>0$ depending only on
+$\eps$, small enough that uniformly in $T$,
+\[
+ |\E Z_T-L_T'|+\E(N_T-Z_T)\ll x^{1/2-\kappa},
+ \qquad
+ \E Z_T^2\le (L_T')^2+O(x^{1-\kappa}).
+\]
+Indeed the omitted primes give $O(x^{3/8})$ by
+Proposition~\ref{vertical} and the power savings after summation in the one-prime estimate. Since $L_T'\ll\sqrt x$,
+we have $\E(Z_T-L_T')^2\ll x^{1-\kappa}$. Apply Markov's
+inequality to the discarded count and to the square, with
+thresholds $x^{1/2-\kappa/4}$ and $x^{1-\kappa/2}$ respectively.
+A union bound permits $0<c<\min(\kappa/2,1/4)$.
+
+Finally $g$ is Lipschitz, so replacing $g(T/\sqrt u)$ by $g(0)$
+in $J_T(x)$ costs $O(|T|\log\log x)$ for large $x$. By
+Proposition~\ref{vertical} and the uniform positive lower bound on
+$F_G$, $L_T'\sim C_T\sqrt x/\log x$ throughout this range.
+Condition as before. The logarithmic error in the analytic mean
+has entered only this last deterministic comparison.
+\end{proof}
+
+\input{constants.tex}
+
+\section{Finite checks and scope}
+For example, take $\ell=3$. At levels $9$ and $27$ the counts
+are as follows. The last column is $q$ times the ratio of the two
+preceding counts, with the trace count in the numerator.
+\[
+\begin{array}{rrrrr}
+\toprule
+q&T& |G(q)| & \#\{h:S(h)\equiv T\bmod q\} & F_{G,q}(T)\\
+\midrule
+9&3&2\,519\,424&300\,348&103/96\\
+27&3&5\,509\,980\,288&218\,953\,692&103/96\\
+27&9&5\,509\,980\,288&222\,024\,240&235/216\\
+\bottomrule
+\end{array}
+\]
+These agree with the examples on p.~411 of \cite{cjs}.
+To clarify a discrepancy in the printed formulas, at $\ell=T=3$
+one has $e_\ell(T)=0$, $E(\ell,T)=216$ and $\delta_2(v_\ell(T))=0$.
+The second branch of Theorem~1.0.6(1) on p.~383 as printed gives
+$624/576+432/5184=7/6$. Using the count in Theorem~3.2.5(1)
+on p.~410 instead gives $103/96$. In passing from that count to
+the normalized expression, the term $-3\ell^2$ inside the
+parentheses $\ell^5-\ell^3-3\ell^2+1$ acquires a factor $\ell$.
+Our proof uses the defining counts and derives \eqref{full}
+independently of these closed forms.
+
+The script \texttt{check\_local.py} counts matrix entries by trace
+and determinant, and checks \eqref{formula} on finite lifts at
+$2$ and $3$. The script \texttt{check\_family.py} checks convolution,
+singular exclusions and \eqref{parseval} on small boxes.
+The script \texttt{check\_constants.py} verifies the three character
+corrections by direct counts at levels $6,18$ and $30$. Run
+\texttt{sh verify.sh} to reproduce the finite checks. The proofs
+do not depend on these computations.
+
+The estimates above allow a different exceptional set of equations
+for each $x$. Even concentration in every one of the stated boxes
+would allow a particular pair to belong to that exceptional set
+for every $x$. This is the quantifier left open in \eqref{fixed}.
+
+\clearpage
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex developed the proposed arguments,
+wrote the verification scripts and prepared the manuscript with
+internal adversarial review.
+The accompanying scripts test finite matrix counts, congruence
+lifts, character corrections and averaging identities. The
+asymptotic estimates and the image arguments are written proofs.
+The fixed-pair conjecture remains open in this work.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:25:04 UTC (15:25:04 PST).\\
+Original manuscript completed 29 December 2026, 23:15:17 UTC (15:15:17 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/lang-trotter-average}{\texttt{problems/lang-trotter-average}}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2.5pt}
+\bibitem{ap} A. Akbary and J. Parks,
+\href{https://arxiv.org/abs/1711.00176}{On the Lang--Trotter conjecture for two elliptic curves}.
+\bibitem{bj} S. Baier and N. Jones,
+\href{https://arxiv.org/abs/0801.3946}{A refined version of the Lang--Trotter conjecture}.
+\bibitem{bs} W. D. Banks and I. E. Shparlinski,
+\href{https://arxiv.org/abs/math/0609144}{Sato--Tate, cyclicity, and divisibility statistics on average for elliptic curves of small height}.
+\bibitem{cjs} H. Chen, N. Jones and V. Serban,
+\href{https://doi.org/10.1007/s11139-021-00543-3}{The Lang--Trotter conjecture for products of non-CM elliptic curves}, Ramanujan J. \textbf{59} (2022), 379--436. Page numbers and formulas refer to the journal version, which differs from \href{https://arxiv.org/abs/2006.11269v1}{arXiv:2006.11269v1}.
+\bibitem{cs} T. Cochrane and S. Shi,
+\href{https://www.math.ksu.edu/~cochrane/research/xyequvmodm.pdf}{The congruence $x_1x_2\equiv x_3x_4\pmod m$ and mean values of character sums}, Theorem~1.
+\bibitem{dks} C. David, D. Koukoulopoulos and E. Smith,
+\href{https://arxiv.org/pdf/1510.05935}{Sums of Euler products and statistics of elliptic curves}, Theorems~1.1, 3.2 and 4.2, Sections~4--5.
+\bibitem{hlmw} A. S. Hamakiotes, S. M. Lee, J. Mayle and T. Wang,
+\href{https://arxiv.org/pdf/2603.24915}{On the density of coprime reductions of elliptic curves}, Theorem~4 and Section~6.
+\bibitem{bu} E. Hasanalizade, H. Lin, G. Martin, A. Luna Mart\'inez and E. Trevi\~no,
+\href{https://arxiv.org/abs/2511.17778}{Explicit Burgess inequalities for cubefree moduli}, introduction for the classical Burgess estimate.
+\bibitem{howe} E. W. Howe,
+\href{https://arxiv.org/pdf/math/0110262}{On the group orders of elliptic curves over finite fields}, Proposition~3.1 and its proof, citing Katz--Mazur, \emph{Arithmetic moduli of elliptic curves}, Corollary~12.7.2.
+\bibitem{avg} N. Jones,
+\href{https://homepages.math.uic.edu/~ncjones/avgconstants.pdf}{Averages of elliptic curve constants}, Math. Ann. \textbf{345} (2009), 685--710.
+\bibitem{pairs} N. Jones,
+\href{https://homepages.math.uic.edu/~ncjones/serreproducts.pdf}{Pairs of elliptic curves with maximal Galois representations}, J. Number Theory \textbf{133} (2013), 3381--3393, Lemmas~2.2 and~3.1.
+\bibitem{lom} D. Lombardo,
+\href{https://arxiv.org/pdf/1501.04600}{An explicit open image theorem for products of elliptic curves}, Theorem~1.1.
+\bibitem{paz} F. Pazuki,
+\href{https://arxiv.org/pdf/1611.01094}{Modular invariants and isogenies}, eq.~(50).
+\bibitem{stacks} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0244}{Descending affine morphisms}, Lemma~35.37.1.
+\end{thebibliography}
+\end{document}

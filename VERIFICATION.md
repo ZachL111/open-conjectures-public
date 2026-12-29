@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:23:55Z` (`2026-12-29T15:23:55-08:00`)
+Last updated: `2026-12-29T23:25:04Z` (`2026-12-29T15:25:04-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 192 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 194 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -736,6 +736,15 @@ Run `sh verify.sh` in each directory with Python 3.9 or newer. The scripts use t
 | [191. Local agreement of sums of Hecke characters](problems/borel-agreement/) | Counts all units modulo 91, compares 1,423,276 pairs of character lists, verifies 19 signed constructions and tests the support estimates. The all-rank induction is a written argument. |
 | [192. Local factors and refined strong multiplicity one](problems/local-factors/) | Tests spectra in 72 Heisenberg cases and ten mixed degrees, all 168 elements in the primitive example and five diagonal grids. The general bounds and their arithmetic transfer require mathematical review. |
 
+### Preprints 193–194
+
+Run `sh verify.sh` from each paper directory with Python 3.10 or later. Both scripts use the standard library and compare the output with the supplied transcript. Keep the accompanying TeX file beside `main.tex` when rebuilding.
+
+| Paper | Checks |
+|---|---|
+| [193. The Lang–Trotter average for products of two elliptic curves](problems/lang-trotter-average/) | Checks local matrix counts, trace distributions at one and two primes, the scaling identity and index-four character corrections. The asymptotics and the Galois image estimates require the written proofs. |
+| [194. Small sums of two Frobenius traces](problems/lang-trotter-fixed-pair/) | Checks trigonometric identities, frequency exclusions and trace collisions in finite fields. The estimates for actual curves assume Hypothesis R. The model constructions are written arguments. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -753,4 +762,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 192 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 194 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

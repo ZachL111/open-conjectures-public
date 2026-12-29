@@ -1,0 +1,609 @@
+% Compile with Tectonic or pdfLaTeX. Keep the companion TeX file in this directory.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Small sums of two Frobenius traces},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Small sums of two Frobenius traces}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\allowdisplaybreaks[2]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Small sums of two Frobenius traces\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:25:04 UTC (15:25:04 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+Let $E_1,E_2$ be geometrically nonisogenous non-CM elliptic curves
+over $\Q$. Assume the Riemann hypothesis for the mixed symmetric
+power Rankin--Selberg functions. We obtain an upper bound
+$O(x^{5/6}/(\log x)^{2/3})$ for each fixed sum of the two Frobenius
+traces. We give an asymptotic in a window of radius $H$ about zero
+when $(x\log x)^{1/3}=o(H)$ and $H=o(\sqrt x)$. An extremal
+construction shows why separate bounds for mixed characters stop at
+the exponent $5/6$. We treat integer traces indexed by primes and,
+in a separate model, simultaneous congruences at every odd squarefree
+level $q$ with a factor $(q/\varphi(q))^4$ in the moment bound.
+The fixed-trace asymptotic remains open.
+\end{abstract}
+
+\section{The fixed pair}
+For primes of good reduction for both curves put
+\[
+ a_i(p)=p+1-\#E_i(\F_p),\qquad
+ a_i(p)=2\sqrt p\cos\theta_{i,p},\qquad 0\le\theta_{i,p}\le\pi .
+\]
+All prime counts below omit the other primes. Write
+$S_p=a_1(p)+a_2(p)$ and $N_T(x)=\#\{p\le x:S_p=T\}$.
+The original Lang--Trotter conjecture prescribes one trace.
+For a product, Chen, Jones and Serban \cite[Conj.~1.0.5]{cjs}
+predict for fixed nonzero $T$ with a positive constant that
+\begin{equation}\label{goal}
+ N_T(x)\sim C(E_1,E_2,T)\sqrt x/\log x .
+\end{equation}
+They give the analogous expectation at zero in Remark~(iv) after
+Theorem~1.0.6 of the journal version. For nonzero $T$, Amri
+\cite[Thm.~4.1]{amri} deduces the asymptotic under a separate
+Chebotarev--Sato--Tate error conjecture.
+The constant contains finite congruence densities as well as a real
+density. Our companion note \cite{family} treats these factors and
+the different problem of averaging over the equations.
+
+Let $\pi_i$ be the unitary cuspidal representation of $E_i$. Write
+\[
+ L_{m,n}(s)=L(s,\Sym^m\pi_1\times\Sym^n\pi_2),\qquad
+ d_{m,n}=(m+1)(n+1).
+\]
+Power zero denotes the trivial representation. We use one hypothesis.
+
+\medskip\noindent
+\textbf{Hypothesis R.} For every $m,n\ge0$ with $m+n>0$, the
+zeros of the completed $L_{m,n}$ lie on $\Re s=1/2$.
+
+\begin{theorem}\label{main}
+Under Hypothesis R, for all $x\ge3$ and $H\ge0$,
+\begin{equation}\label{bound}
+ \#\{p\le x:|S_p|\le H\}
+ \ll_{E_1,E_2}\frac{H\sqrt x}{\log x}
+                +\frac{x^{5/6}}{(\log x)^{2/3}}.
+\end{equation}
+If $(x\log x)^{1/3}=o(H)$ and $H=o(\sqrt x)$, then
+\begin{equation}\label{window}
+ \#\{p\le x:|S_p|\le H\}
+ \sim \frac{32}{3\pi^2}\frac{H\sqrt x}{\log x}.
+\end{equation}
+Both conclusions hold also for $a_1(p)-a_2(p)$.
+\end{theorem}
+
+Taking $H=|T|$ gives the stated fixed-trace bound. For the union
+of the two zero relations $a_1(p)=\pm a_2(p)$, Wong
+\cite[Thm.~1.11]{wong} already obtained the exponent $5/6$ under
+GRH for a smaller collection of mixed powers. For fixed forms his
+bound is $O(x^{5/6}/(\log x)^{1/3})$. The extra factor
+$(\log x)^{-1/3}$ here comes from smoothing in the prime variable.
+The strip estimate below also treats a growing range of traces.
+
+In
+\cite[Thm.~1]{cw} the corresponding exponents for a product of
+two curves are $6/7$ at zero and $7/8$ away from zero under GRH
+for Dedekind zeta functions. Cojocaru, Hinz and Wang
+\cite[Thm.~3]{chw} also obtain an exponent $2/3$ for the
+homogeneous relation under hypotheses including pair correlation.
+These estimates use different inputs. For effective joint
+Sato--Tate estimates see \cite{thorner,chen,kkm}. The thin region
+in \eqref{bound} is particularly simple in angular coordinates.
+We exploit its two crossing lines on the torus.
+
+\subsection{Which Langlands assertion enters}
+The relevant declaration in \cite{gln} is
+\texttt{riemann\_hypothesis\_standard\_and\_pairs}. In the stated
+\texttt{GrandRiemannPairs} assertion, take the ground field $\Q$
+and the two singleton unitary inputs $\Sym^m\pi_1$ and
+$\Sym^n\pi_2$. The asserted output has tensor local parameters and
+a Riemann statement after removal of the specified poles. Under
+the usual interpretation this gives R. The prime sum for a
+\emph{fixed} representation in that project would by itself leave
+the degree dependence undetermined.
+
+There are separate claims covering these functions in
+\cite{oai} and \cite[Thm.~1.3]{chen}. We do not
+certify these claims here. The independent verification report
+\cite{mit} distinguishes checking formal proofs from identifying
+their definitions with the intended objects. The argument below
+uses R explicitly. Theorems~\ref{obstacle} and~\ref{thm:sf-extremal} are independent of it.
+
+\section{The prime estimate}
+Let $U_m$ be the Chebyshev polynomial of the second kind, with
+$U_m(\cos s)=\sin((m+1)s)/\sin s$ by continuous extension. Put
+$d\mu(s)=(2/\pi)\sin^2s\dd s$ on $[0,\pi]$. The $U_m(\cos s)$
+are orthonormal for $\mu$.
+
+\begin{lemma}\label{prime}
+Assume R. For $W\in C_c^\infty(0,\infty)$ and $m+n>0$,
+\[
+ \left|\sum_p W(p/X)\log p\,
+    U_m(\cos\theta_{1,p})U_n(\cos\theta_{2,p})\right|
+ \ll_W d_{m,n}\sqrt X\log(2+m+n)
+\]
+for $X\ge2$, with the pair of curves fixed.
+\end{lemma}
+\begin{proof}
+We give the dependence on both degrees. Compare
+\cite[Lemma 13.2]{chen}. By symmetric power functoriality of
+Newton and Thorne as in \cite[Thm.~3.4]{thorner}, positive powers
+are cuspidal. The two forms cannot be character twists since the
+central characters force a quadratic or trivial twist and this would
+give a geometric isogeny by the isogeny theorem. Thus the completed
+convolution is entire of order one. For equal degrees at least two
+use \cite[Lemma 4.2]{thorner}, for degree one the usual pole
+criterion, and for unequal degrees the ranks differ. The case of
+one zero power is the standard cuspidal function.
+
+Write $d=d_{m,n}$. Its analytic conductor $\mathcal C$ and the
+coefficients of $-L'_{m,n}/L_{m,n}$ at $p^a$ satisfy
+\[
+ \log\mathcal C\ll d\log(2+m+n),\qquad |b(p^a)|\le d\log p
+\]
+by \cite[eqs.~(1.3), (3.8) and Lemmas 3.6--3.7]{thorner}.
+Here the conductor parameter $y_\pi$ in that reference is zero
+for elliptic curves over $\Q$. The archimedean factors are
+$\Gamma_{\R}(s+\kappa)$ with nonnegative real shifts, by the
+unitary archimedean parameters of the two holomorphic forms.
+At a good prime $b(p)$ is the displayed product times $\log p$.
+
+For clarity, write $\Lambda$ for the completion. Self-duality and
+the functional equation pair the zeros about $1/2$. The order-one
+Hadamard product centered there gives
+\[
+ \sum_\rho \frac{1}{1+|\Im\rho|^2}
+ \ll \Re\frac{\Lambda'}{\Lambda}(2)
+ \ll \log\mathcal C+d.
+\]
+Indeed the logarithmic derivative is odd about the center, so
+the constant term after pairing vanishes, with any central zero
+counted separately. Under R the real summands at $2$ are
+$(3/2)/((3/2)^2+|\Im\rho|^2)$. The last inequality follows from
+absolute convergence and Stirling's formula.
+
+Integrate $-\Lambda'/\Lambda$ against $X^s\widehat W(s)$ on the
+line $2$, with $\widehat W(s)=\int W(u)u^{s-1}\dd u$ and the usual
+factor $1/(2\pi i)$. Moving to $-1$ costs
+$O_W(\sqrt X(\log\mathcal C+d))$ in zero residues by the last
+display. The new integral is $O_W(X^{-1}(\log\mathcal C+d))$
+by reflection to $2$. To justify the horizontal limits one can
+choose heights in $[j,j+1]$ at distance $\gg_{m,n}(1+j)^{-3}$
+from all ordinates, using the weighted zero bound. The paired
+series then has polynomial growth on those segments by separating
+$|\Im\rho|\le2j+4$ from the remaining tail. The Mellin transform
+decays faster than every power. The conductor and gamma terms on
+the initial line may separately be moved to $1/4$, crossing no
+poles, and contribute $O_W(X^{1/4}(\log\mathcal C+d))$.
+This leaves the desired smoothed logarithmic derivative sum by
+Mellin inversion. Higher powers cost $O_W(d\sqrt X)$ by the
+Chebyshev bound and the fixed bad primes cost $O_W(d\log(2X))$.
+\end{proof}
+
+\section{A strip in the two angles}
+For a smooth function $f$ of compact support on $\R$ let
+$F_h(s,t)=f((\cos s-\cos t)/h)$ on the $2\pi$-torus. Use
+normalized Fourier coefficients in what follows.
+
+\begin{lemma}\label{strip}
+For $0<h\le1$,
+\[
+ \sum_{j,k\in\Z}|\widehat F_h(j,k)|(1+|j|)(1+|k|)
+                 \log(2+|j|+|k|)
+ \ll_f h^{-2}\log(2/h).
+\]
+\end{lemma}
+\begin{proof}
+Pull back by $s=a+b$, $t=a-b$. The frequencies become
+$(j+k,j-k)$ without collisions, and the argument becomes
+$-2\sin a\sin b/h$. It suffices to use the larger weight
+$(1+|u|+|v|)^2\log(2+|u|+|v|)$ in the new frequencies.
+
+A smooth piece supported on a rectangle of side lengths $r,w\le1$
+up to fixed factors, with derivatives of orders $i,j$ bounded by
+$O_{i,j}(r^{-i}w^{-j})$, has Fourier coefficients
+\[
+ \ll_N rw(1+r|u|)^{-N}(1+w|v|)^{-N}
+\]
+by integration by parts. Its weighted sum is therefore
+$O(\min(r,w)^{-2}\log(2/\min(r,w)))$ by summation with $N=6$.
+
+Partition the $a$ circle smoothly according to distance from
+$\pi\Z$, into a central part of size $O(\sqrt h)$ and annuli of
+dyadic size $r$ from $\sqrt h$ to a constant. This is obtained by
+successive differences of one fixed cutoff equal to one near zero,
+with a final cutoff away from the zeros. Each annulus forces
+$|\sin b|\ll_f h/r$. It consists on the support of a bounded number
+of rectangles of sides $r,h/r$ up to fixed factors. In these scaled
+coordinates all derivatives are bounded. Indeed the two sine
+factors and their scaled derivatives are respectively $O(r)$ and
+$O_f(h/r)$. For the central part in $a$, repeat the partition in
+$b$. On its annuli interchange the two roles, since the retained
+cutoff of width $\sqrt h$ in $a$ is harmless on scale $h/r$.
+The last rectangles have both sides $O(\sqrt h)$. Thus the total is
+\[
+ \ll_f \left(h^{-1}+\sum_r (r/h)^2\right)\log(2/h)
+ \ll_f h^{-2}\log(2/h).
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Reflecting the second angle changes $U_n$ by $(-1)^n$ and preserves
+$\mu$, so it suffices to work with the difference. Write
+$\theta=\theta_{1,p}$, $\phi=\theta_{2,p}$. Evenness in each
+variable and $2\cos(js)=U_j(\cos s)-U_{j-2}(\cos s)$ for $j\ge1$
+with $U_{-1}=0$ give, by the two lemmas,
+\begin{align}
+ &\sum_p W(p/X)\log p\,F_h(\theta,\phi) \notag\\
+ &\quad=\mu^{\otimes2}(F_h)\sum_p W(p/X)\log p
+    +O_{W,f}\big(\sqrt X h^{-2}\log(2/h)\big). \label{test}
+\end{align}
+Here $\mu^{\otimes2}(F_h)$ denotes the integral. The law of $\cos s$
+has density $v(u)=2\sqrt{(1-u^2)_+}/\pi$. Its difference density
+is continuous, bounded and has value $\int v^2=16/(3\pi^2)$ at zero.
+Consequently
+\[
+ \mu^{\otimes2}(F_h)=h\left(\frac{16}{3\pi^2}\int_\R f(y)\dd y+o_f(1)\right)
+ \quad (h\longrightarrow0).
+\]
+
+On $X<p\le2X$ choose
+$h=\max(H/(2\sqrt X),(\log X/\sqrt X)^{1/3})$.
+If $h>1$ the trivial bound suffices. Otherwise majorize with
+nonnegative fixed smooth $W,f$ at least one on $[1,2]$ and $[-1,1]$
+respectively. The right side of \eqref{test} is $O(hX)$.
+Dividing by $\log X$ and summing dyadically proves \eqref{bound}.
+For example, below $\sqrt x$ the trivial bound suffices and above
+it the logarithms are comparable.
+
+For the asymptotic take $h=H/(2\sqrt X)$ and first assume the
+two size conditions at $X$. The error in \eqref{test} is $o(Xh)$.
+By the prime number theorem the measures on $(0,\infty)\times\R$
+putting mass $\log p/(Xh)$ at
+\[
+ (p/X,(\cos\theta-\cos\phi)/h)
+\]
+converge against smooth product tests to $16/(3\pi^2)$ times
+Lebesgue measure. This extends to bounded sets with compact
+closure and boundary of area zero by inner and outer approximation
+by finite unions of rectangles and then smooth product bounds.
+Apply it to $1<u\le2,\ |y|\le u^{-1/2}$. Removing $\log p$ gives
+\[
+ \#\{X<p\le2X:|a_1(p)-a_2(p)|\le H\}
+ \sim \frac{16H\sqrt X}{3\pi^2\log X}\int_1^2\frac{\dd u}{\sqrt u}.
+\]
+Sum a fixed number $J$ of dyadic intervals ending at $x$.
+The remaining count up to $2^{-J}x$, divided by $H\sqrt x/\log x$,
+has limsup $O(2^{-J/2})$ by \eqref{bound}. Sending $J$ to infinity
+gives \eqref{window}.
+\end{proof}
+
+\subsection{Primes with the same Frobenius field}
+For comparison with \cite[Thm.~1 and Remark~2]{chw}, denote by
+$K_{i,p}$ the field generated over $\Q$ by a root of
+$X^2-a_i(p)X+p$. Here a single angular congruence suffices.
+
+\begin{corollary}
+Under R,
+\[
+ \#\{p\le x:K_{1,p}=K_{2,p}\}\ll_{E_1,E_2}
+         x^{5/6}/(\log x)^{2/3}.
+\]
+\end{corollary}
+
+\begin{proof}
+The fields are imaginary quadratic since $4p$ is not a square.
+If they agree, both roots $\alpha_i=\sqrt p\exp(i\theta_{i,p})$
+have norm $p$ in the same ring of integers. Their principal ideals
+agree after possibly conjugating the second root, since the primes
+above $p$ form one Galois orbit. The quotient is a unit and has order
+dividing $12$. Thus $12(\theta_{1,p}\pm\theta_{2,p})$ belongs to
+$2\pi\Z$ for at least one sign.
+
+Use $P_M(v)=M^{-2}|\sum_{a=0}^{M-1}\exp(iav)|^2$. The sum of
+$P_M$ at the two arguments majorizes the indicator and equals
+\[
+ \frac2M+\frac4M\sum_{j=1}^{M-1}(1-j/M)
+         \cos(12j\theta_{1,p})\cos(12j\theta_{2,p}).
+\]
+All products in the sum have zero product Sato--Tate mean.
+On $X<p\le2X$ use a smooth positive majorant in $p/X$ as before.
+Lemma~\ref{prime} gives an upper bound for the count of
+\[
+ \ll \frac{X}{M\log X}+
+ \frac{\sqrt X M^2\log(2M)}{\log X}.
+\]
+Take $M\asymp(\sqrt X/\log X)^{1/3}$ and sum dyadically.
+\end{proof}
+
+\section{A limitation with one integer pair per prime}
+Could one recover \eqref{goal} from Lemma~\ref{prime} by a more
+careful choice of test function? We give a negative answer if the
+only further data used are integrality and the Hasse bounds.
+Grenfell \cite{gren} considers box discrepancy under normalized
+moment bounds. Our tests concern an individual trace and an oblique
+line, with one integer pair for each of a sequence of different primes.
+
+\begin{theorem}\label{obstacle}
+Given any two fixed integers $a,T$, there are integers $b_1(p),b_2(p)$
+at every prime, $|b_i(p)|\le 2\sqrt p$, such that, writing
+$z_i(p)=b_i(p)/(2\sqrt p)$, for all $x\ge3$ and $m+n>0$,
+\begin{equation}\label{allmom}
+ \left|\sum_{p\le x}(\log p) U_m(z_1(p))U_n(z_2(p))\right|
+       \ll_{a,T} d_{m,n}\sqrt x\log(2+m+n).
+\end{equation}
+Nevertheless, for all sufficiently large $x$,
+\[
+ \#\{p\le x:b_1(p)=a\}\gg\frac{x^{3/4}}{\sqrt{\log x}},\qquad
+ \#\{p\le x:b_1(p)+b_2(p)=T\}
+          \gg\frac{x^{5/6}}{(\log x)^{2/3}}.
+\]
+\end{theorem}
+
+Partial summation in \eqref{allmom} gives the smooth estimates
+used above. These arrays have no asserted Galois representation,
+Euler product or realization by a fixed curve.
+
+\begin{proof}
+We work on each sufficiently large dyadic interval $X<p\le2X$.
+Use probability Haar measure $\lambda$ on the circle and put
+\[
+ w(s)=2\sin^2s,\qquad D_j(s)=\sum_{|r|\le j}\exp(irs),\qquad
+ c_j=(2j+1)^{-1}.
+\]
+Write $M=\lfloor(\sqrt X/\log X)^{1/3}\rfloor$,
+$J=\lfloor(\sqrt X/\log X)^{1/2}\rfloor$. Both can be taken
+larger than four. We first specify a probability law for a pair
+$(s,t)$ at each prime. Use an equal mixture of two laws.
+
+\smallskip\noindent
+\emph{The line.} The first law is
+\[
+ w(s)w(t)\left[(1-c_M D_M(s-t))\dd\lambda(s)\dd\lambda(t)
+            +c_M\dd\lambda(s)\dd\delta_s(t)\right].
+\]
+It is positive since $D_M\le 2M+1$. Its marginals are $w\dd\lambda$
+since $D_M$ reproduces $w$. Its diagonal mass is $3c_M/2$.
+The identity
+\[
+ w(s)U_m(\cos s)=\cos(ms)-\cos((m+2)s)
+\]
+shows that the perturbation of a product moment from its independent
+value uses only common frequencies of $\{m,m+2\}$ and $\{n,n+2\}$
+larger than $M$. It is $O(c_M)$ and vanishes unless
+$\min(m,n)\ge M-1$.
+
+\smallskip\noindent
+\emph{One trace.} Put $s_p=\arccos(a/(2\sqrt p))$. For the second
+law take $t$ independent with measure $w\dd\lambda$, and take
+$s$ with measure
+\[
+ w(s)\big[(1-c_J D_J(s-s_p))\dd\lambda(s)+c_J\dd\delta_{s_p}(s)\big].
+\]
+This has mass one by the same reproduction property. Its atom is
+$\gg c_J$. A nonconstant product moment can be nonzero only for
+$n=0$, $m\ge J-1$, and is then $O(c_J)$.
+
+\smallskip\noindent
+\emph{Rounding.} Put $d=d_{m,n}$ and $Y=U_m U_n/d$ evaluated
+at the two cosine coordinates, so $|Y|\le1$. Before rounding,
+both laws satisfy
+\[
+ |\E Y|\ll \frac{\log(2+m+n)}{\sqrt X}\quad(m+n>0),
+ \qquad \E Y^2\ll d^{-2}.
+\]
+For the first bound the two nonzero cases cost $O(M^{-3})$ and
+$O(J^{-2})$ respectively, and there $\log(2+m+n)\gg\log X$.
+For the second, the continuous parts have density at most twice
+the product measure and $w(s)U_m(\cos s)^2\le2$, including on
+either singular part.
+
+Round each of $2\sqrt p\cos s$ and $2\sqrt p\cos t$ to the nearest
+integer in $[-L,L]$, $L=\lfloor2\sqrt p\rfloor$, using the same
+tie rule. Call the results $b_1$ and $b'$. Set
+$b_2=\max(-L,\min(L,T-b'))$. Thus the second coordinate is reflected
+and both normalized coordinates move by $O_T(p^{-1/2})$ after
+accounting for that reflection. The target $a$ survives exactly.
+On the diagonal of the first law the sum is $T$ except possibly
+within $O_T(p^{-1/2})$ of a cosine endpoint. The conditional diagonal
+law has density proportional to $w^2$, so that lost proportion
+tends to zero.
+
+Write $Y_{p,m,n}$ for the normalized test after rounding. Uniformly
+in the indices we have
+\begin{equation}\label{rounded}
+ |\E Y_{p,m,n}|\ll_{a,T}\frac{\log(2+m+n)}{\sqrt X},\qquad
+ \E |Y_{p,m,n}|^2\ll_{a,T} d^{-2}+X^{-1/2}\quad(m+n>0).
+\end{equation}
+In fact the reflection introduces only $(-1)^n$ before the small
+moves. Differentiating the sine formula gives
+$|(U_j(u)/(j+1))'|\le2/(1-u^2)$. Away from strips of width
+$C_T/\sqrt p$ at the endpoints the denominator along the move
+is comparable to its starting value. The function $(1-u^2)^{-1}$
+is integrable against the semicircle density and bounded at the
+interior atom, while the strips have mass $O_T(p^{-3/4})$ under
+the continuous marginals. The expected absolute change is therefore
+$O_{a,T}(p^{-1/2})$. Since the tests have modulus at most one, this
+also controls the second moment.
+
+\smallskip\noindent
+\emph{Choosing one pair per prime.} We include details to avoid
+a loss of a power of $\log X$ at low degrees. Use consecutive blocks
+of at most $B=\lceil(\log X)^{12}\rceil$ primes, all but possibly
+the last of size $B$. Put $K=(\log X)^8$. In each block consider
+the polytope of probability vectors on the finite rounded supports,
+one vector per prime, preserving the original expected block sums
+of $(\log p)Y_{p,m,n}$ for $1<d\le K$. There are
+$R_0\le K(1+\log K)$ such constraints in addition to the individual
+normalizations. At a vertex at most $R_0$ primes have more than one
+positive coordinate. Otherwise a perturbation on two positive
+coordinates per such prime, of zero sum there, would have a
+nonzero solution preserving all constraints in both directions.
+
+Independently in each block choose a vertex with barycenter the
+original tuple, using a convex decomposition. Given the vertices,
+sample independently at the primes from the selected laws. Individual
+marginals are unchanged and distinct blocks are independent.
+For a prefix ending at a block boundary the low-degree conditional
+mean is exact. There are
+$O(R_0 X/(B\log X))$ possibly random terms by the prime number
+theorem. Hoeffding's inequality gives failure probability at most
+\[
+ 2\exp\{-cB/(R_0\log X)\}
+\]
+for a deviation exceeding $\sqrt X$ at any one such prefix and
+one low mode.
+
+For $d>K$ use the independent centered block sums instead. Their
+absolute values are at most $2B\log(2X)$. By Cauchy's inequality
+within each block and \eqref{rounded}, the sum of their variances is
+$\ll B X\log X/K^2$. Bernstein's inequality at $\sqrt X$ gives
+failure probability at most
+\[
+ 2\exp\{-c'\min(K^2/(B\log X),\sqrt X/(B\log X))\}.
+\]
+Both failures are $o(X^{-6})$. A union bound covers all boundary
+prefixes and $m,n\le X^2$, with $O(X^5)$ choices. A partial block
+costs $O(B\log X)=o(\sqrt X)$. For larger indices the integer
+constraint $4p-b_i^2\ge1$ implies $|U_j(z_i)|\le2\sqrt p$.
+Using this for the larger index and the degree bound for the other
+makes the normalized sum $O(X^{3/2}/X^2)$. Adding the expectations
+in \eqref{rounded} proves the required prefix bounds with probability
+tending to one.
+
+The expected counts of the two target events are respectively
+$\gg X/(J\log X)$ and $\gg X/(M\log X)$. For each count its
+variance is at most $B$ times its mean by independence of blocks.
+With probability tending to one both counts exceed half their
+respective means. Choose one successful outcome on each sufficiently
+large dyadic interval and assign the finitely many earlier primes
+arbitrarily within the Hasse bounds. The prefix estimates sum
+geometrically. For each lower bound use the last complete dyadic
+interval below $x$.
+\end{proof}
+
+\input{squarefree.tex}
+
+\section{What remains}
+The two examples impose different constraints. The first keeps
+the prime labels and the integer lattice. The second couples infinitely
+many finite tests to the angles. It applies to trace sum zero as
+well by replacing $(\phi,B)$ by $(\pi-\phi,-B)$ in each local
+factor. Indeed multiplication by the central element $(I_2,-I_2)$
+acts by a scalar of modulus one on each irreducible representation.
+
+A proof of \eqref{goal} still needs information at the scale of a
+single integer, for the actual curves. In \eqref{test}, taking
+$h$ of order $X^{-1/2}$ gives an admissible error of order
+$X^{3/2}\log X$ in a sum whose expected size for a fixed allowed
+trace is of order $\sqrt X$. The gap concerns cancellation across
+many degrees and the dependence between real and finite data.
+Neither of the constructed measures is a counterexample to
+Lang--Trotter.
+
+\medskip\noindent
+\textbf{Finite checks.} The companion script \texttt{check\_moments.py}
+checks the Fourier identities at 3,600 degree pairs, the triangle
+integrals at 980 triples and the trace probabilities for five finite
+fields. These are checks on identities, separate from the prime
+estimate and the probabilistic existence proof.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole
+human author. OpenAI Codex developed the proposed arguments,
+wrote the verification scripts and prepared the manuscript with
+internal adversarial review.
+The computations check finite angular and character identities.
+The prime estimates assume Hypothesis R. The two extremal examples
+are statements about models. No claim is made that they arise from
+elliptic curves or that the fixed-trace conjecture follows.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:25:04 UTC (15:25:04 PST).\\
+Original manuscript completed 29 December 2026, 23:15:01 UTC (15:15:01 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/lang-trotter-fixed-pair}{\texttt{problems/lang-trotter-fixed-pair}}.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{amri} M. A. Amri,
+\href{https://arxiv.org/abs/2211.10523}{On the Lang--Trotter conjecture for a class of non-generic abelian surfaces}, Conjecture~3.2 and Theorem~4.1.
+\bibitem{cjs} H. Chen, N. Jones and V. Serban,
+\href{https://doi.org/10.1007/s11139-021-00543-3}{The Lang--Trotter conjecture for products of non-CM elliptic curves}, Ramanujan J. \textbf{59} (2022), 379--436, Conjecture~1.0.5.
+\bibitem{chen} W. Chen,
+\href{https://hexagonmath.org/pdf/2612.04694v2}{Joint Frobenius distributions for elliptic curves over $\Q$ and the strong Tate conjecture}, preprint, December 2026.
+\bibitem{chw} A. C. Cojocaru, A. Hinz and T. Wang,
+\href{https://doi.org/10.1112/blms.13091}{Quantitative upper bounds related to an isogeny criterion for elliptic curves}, Theorem~3.
+\bibitem{cw} A. C. Cojocaru and T. Wang,
+\href{https://arxiv.org/abs/2205.15192}{Bounds for the distribution of the Frobenius traces associated to products of non-CM elliptic curves}, Theorem~1.
+\bibitem{gln} constantterm,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean\#L132-L138}{Langlands reciprocity and related results, Results/Main.lean} and
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean\#L22055-L22073}{the pair statement in Challenge.lean}, revision \texttt{2e2c0bfdd88e}.
+\bibitem{gren} M. Grenfell,
+\href{https://github.com/macklpgr/joint-sato-tate-moments/blob/0c9f02d3ee25a696b20492c2a95856c944b10a71/paper/main.tex}{Sharp box discrepancy from joint Sato--Tate moments}, GitHub manuscript, 29 December 2026.
+\bibitem{kkm} A. Kumar, M. Kumari and P. K. Mishra,
+\href{https://arxiv.org/abs/2604.17532}{Effective joint Sato--Tate distribution and sign change of symmetric power coefficients}, especially Remark~1.5.
+\bibitem{oai} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex\#L6902-L6912}{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}, 25 December 2026, theorem on polarized cuspidal representations.
+\bibitem{family} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/lang-trotter-average}{The Lang--Trotter average for products of two elliptic curves}, companion preprint, 29 December 2026.
+\bibitem{mit} A. V. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs of Langlands reciprocity for $\GL_n$ and related results}, 29 December 2026.
+\bibitem{thorner} J. Thorner,
+\href{https://arxiv.org/pdf/2404.06482}{Exceptional zeros of Rankin--Selberg $L$-functions and joint Sato--Tate distributions}, arXiv:2404.06482v2.
+\bibitem{wong} P.-J. Wong,
+\href{https://www-math.nsysu.edu.tw/~pjwong/stuff/RefinementsSMO.pdf}{Refinements of strong multiplicity one for $\GL(2)$}, Math. Res. Lett. \textbf{29} (2022), 559--598, Theorem~1.11.
+\end{thebibliography}
+\end{document}
