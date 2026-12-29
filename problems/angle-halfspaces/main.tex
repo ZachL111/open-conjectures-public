@@ -1,0 +1,659 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Half-space discrepancy for joint Sato-Tate moments},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Joint Sato--Tate moments}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\e}{\varepsilon}
+\newcommand{\mb}{\mathbf m}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ST}{\mu}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Half-space discrepancy for joint\\[3pt] Sato--Tate moments\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:54:10 UTC (15:54:10 PST)\par}
+\end{center}
+
+\begin{abstract}
+Suppose every nonconstant product of normalized $\mathrm{SU}(2)$
+characters has mean at most $\delta$ in absolute value. We determine,
+up to constants depending only on the dimension, the largest possible
+error for a half-space in angle coordinates. For a fixed normal with
+$r$ nonzero entries it has order $\delta^{1/(r+1)}$ with constants
+depending on the normal. A single equation
+gives the transition when some entries tend to zero. For a fixed normal
+of full support, the lower bound persists with all proper marginals
+equal to their reference laws. We give the sharp transition under an additional bound on box discrepancy. We also construct one sequence of integer traces in the
+Hasse intervals attaining the corresponding error at every large prime
+cutoff under degree-dependent moment bounds.  The Akiyama--Tanigawa conjecture
+for elliptic curves remains open here.
+\end{abstract}
+
+\section{Statement}
+
+Write $Q=[0,\pi]^k$, $d\mu=(2/\pi)\sin^2\theta\dd\theta$ and
+$P=\mu^{\otimes k}$. For $m\ge1$ put
+\[
+ u_m(\theta)=\frac{\sin(m\theta)}{m\sin\theta},\qquad
+ U_{\mb}(\theta)=\prod_{i=1}^k u_{m_i}(\theta_i).
+\]
+Use continuous values at the endpoints. Thus $u_1=1$ and $|u_m|\le1$.
+For a probability $\nu$ on $Q$ define
+\[
+ M(\nu)=\sup_{\mb\ne\mathbf1}|\nu(U_{\mb})|,\qquad
+ S_b(\theta)=\sum_{i=1}^k b_i(\theta_i-\pi/2),\qquad
+ \D_b(\nu)=\sup_{c\in\R}|(\nu-P)\{S_b<c\}|.
+\]
+All multi-indices have positive integer entries. Normalize $\|b\|_\infty=1$.
+
+\begin{theorem}\label{main}
+For $0<\delta<1$ let $h>0$ be the unique solution of
+\begin{equation}\label{balance}
+ h=\delta\prod_{i=1}^k(1+|b_i|/h).
+\end{equation}
+Uniformly in $b$, for $\delta$ sufficiently small in terms of $k$,
+\[
+ \sup_{M(\nu)\le\delta}\D_b(\nu)\asymp_k h .
+\]
+The lower estimate holds already at $c=0$ for smooth densities between
+$1/2$ and $3/2$ relative to $P$. Whenever $\min_i|b_i|\ge h$, every
+proper marginal can simultaneously be the corresponding marginal of $P$.
+\end{theorem}
+
+\noindent
+Existence and uniqueness follow by monotonicity. Also
+$h\ll_k\delta^{1/(k+1)}$ for small $\delta$. For $b=(1,t)$,
+$0\le t\le1$, equation~\eqref{balance} gives
+$h\asymp\max(\sqrt\delta,(t\delta)^{1/3})$. In particular, comparing
+two angles costs a different power from testing either one alone.
+
+\section{An upper bound on a line}
+
+For continuous $f$ on $[0,\pi]$ put
+\[
+ \|f\|_* = \sum_{m\ge1}m\left|\int f(\theta)m u_m(\theta)\dd\mu(\theta)\right|.
+\]
+The functions $m u_m$ form an orthonormal basis by the Fourier sine
+expansion. Finite norm gives absolute uniform convergence in the
+$u_m$ basis, since $|u_m|\le1$ and $\mu$ has full support. Consequently
+\begin{equation}\label{prod}
+ |(\nu-P)(\textstyle\prod_i f_i(\theta_i))|
+ \le M(\nu)\prod_i\|f_i\|_*.
+\end{equation}
+
+\begin{lemma}\label{wave}
+For every real $t$, $\|e^{it\theta}\|_*\ll 1+|t|$.
+\end{lemma}
+\begin{proof}
+Put $\Psi(s)=\int_0^\pi e^{is\theta}\sin\theta\dd\theta
+=(1+e^{i\pi s})/(1-s^2)$, with removable values understood.
+The coefficient against $m u_m$ equals
+$(\Psi(t+m)-\Psi(t-m))/(\pi i)$. For $m\le 2(1+|t|)$ sum using
+$|\Psi(s)|\ll(1+|s|)^{-2}$. For larger $m$ the numerators coincide.
+Subtracting the fractions gives $O(|t|m^{-3})$, which is summable
+even after multiplication by $m$.
+\end{proof}
+
+\begin{proof}[Proof of the upper estimate in Theorem~\ref{main}]
+By~\eqref{prod} and Lemma~\ref{wave},
+\[
+ |(\nu-P)(e^{itS_b})|\ll_k\delta\prod_i(1+|b_i t|).
+\]
+Take $0<w<1$. For $|c|\le k\pi$ convolve the indicators of
+$[-2k\pi,c\pm w]$ with a smooth probability kernel supported on
+$[-w,w]$, obtained by dilation from one fixed kernel.
+On the range of $S_b$ these bound $\ind_{s<c}$ above and below.
+The cost in $P$-mass is $O(w)$, by conditioning on all but a
+coordinate with $|b_i|=1$. Each Fourier transform is
+$O_A((1+|t|)^{-1}(1+w|t|)^{-A})$ with a constant depending also on $k$.
+Fourier inversion now gives
+\begin{equation}\label{upper}
+ \D_b(\nu)\ll_k w+\delta\prod_i(1+|b_i|/w).
+\end{equation}
+Indeed, on $1\le |t|\le1/w$ the factor with $|b_i|=1$ cancels the
+denominator, and above $1/w$ take $A=k+2$. Thresholds outside the
+stated range give zero error. Take $w=h$.
+\end{proof}
+
+\section{A perturbation with vanishing projections}
+
+\begin{proof}[Proof of the lower estimate in Theorem~\ref{main}]
+By permuting and reflecting coordinates assume $b_1=1$ and $b_i\ge0$.
+Set $z_i=\theta_i-\pi/2$, $z'=(z_2,\ldots,z_k)$,
+$A=\{i:b_i\ge h\}$ and $r=|A|$. Take a nonnegative smooth function
+$\psi(z')$ of integral one supported in $|z_i|<1/(8k)$, with
+$\psi=1$ in dimension zero. Choose $\phi\in C_c^\infty(-1,1)$
+with $\phi^{(r-1)}(0)=1$ and $\int\phi=0$. One may multiply
+$s^{r-1}/(r-1)!$ by a cutoff equal to one near zero and correct
+the integral by a bump away from zero. Define
+\begin{equation}\label{density}
+ g(\theta)=\frac{h^r}{\prod_{i\in A}b_i}
+ \left(\prod_{i\in A}\partial_{z_i}\right)
+ \left[\phi(S_b/h)\psi(z')\right].
+\end{equation}
+For small $h$, the support lies in $|z_i|<1/2$ for all $i$.
+Each scaled derivative $(h/b_i)\partial_{z_i}$ costs $O_k(1)$
+by the product rule. Thus $\|g\|_\infty\ll_k1$.
+Integrating out any active variable kills $g$, so
+$d\nu=dP+a g\dd\theta$ has the required mass and density bounds
+for a fixed sufficiently small $a>0$ depending only on $k$.
+Here $d\theta$ denotes Lebesgue measure on $Q$.
+
+Integration by parts moves one derivative onto each active factor.
+On the support $|u_m'|\ll1$ uniformly in $m$, by direct differentiation.
+The support has volume $O_k(h)$, whence
+\[
+ |(\nu-P)(U_{\mb})|\ll_k a\frac{h^{r+1}}{\prod_{i\in A}b_i}
+ \ll_k a\delta .
+\]
+The last step follows from~\eqref{balance} by separating the active
+and inactive indices. Decrease $a$ if needed.
+
+Integrate first in $z_1$ over $S_b<0$. This removes $\partial_{z_1}$
+and evaluates the other derivatives on $S_b=0$. In the product rule,
+each term containing a derivative of $\psi$ integrates to zero over
+$z'$, since its remaining factor is constant on the plane. Hence
+\[
+ \int_{S_b<0}g\dd\theta =
+ \frac{h^r}{\prod_{i\in A}b_i}
+ \prod_{i\in A\setminus\{1\}}\frac{b_i}{h}
+ \ \phi^{(r-1)}(0)\int\psi(z')\dd z'=h .
+\]
+This proves the claim even when $b$ varies with $\delta$.
+\end{proof}
+
+\begin{remark}\label{gain}
+Write $M=\max_i m_i$. The same construction satisfies
+\[
+ |(\nu-P)(U_{\mb})|\ll_k \delta\min(1,hM).
+\]
+After integration by parts, subtract the value of $u_{m_1}'$ at the
+point $S_b=0$ with $z'$ fixed. Its contribution vanishes by
+$\int\phi=0$. On the patch $u_m''=O(m)$, giving the extra factor.
+\end{remark}
+
+\section{Two simultaneous bounds}
+
+Write $D_{\rm box}(\nu)=\sup_B |(\nu-P)(B)|$, over products of
+intervals with arbitrary endpoint conventions. Take $|b_1|=1$
+by relabeling. In addition to~\eqref{balance} define $v$ by
+\[
+ v=\eta\prod_{i=2}^k(1+|b_i|/v),\qquad 0<\eta<1 .
+\]
+\begin{theorem}\label{joint}
+Uniformly in $b$, for $\delta,\eta$ sufficiently small in terms of $k$,
+\[
+ \sup_{M(\nu)\le\delta,\ D_{\rm box}(\nu)\le\eta}\D_b(\nu)
+ \asymp_k\min(h,v).
+\]
+For a fixed normal with $r$ nonzero entries this is comparable to
+$\min(\delta^{1/(r+1)},\eta^{1/r})$, with constants allowed to depend on $b$.
+\end{theorem}
+\begin{proof}
+For $i\ge2$, partition $[0,\pi]$ into
+$1+\lfloor\pi |b_i|/v\rfloor$ equal intervals. Over each resulting
+base box, the threshold in $\theta_1$ varies by at most $(k-1)v$.
+Bracket the event there by two boxes, clipping the vertical intervals
+to $[0,\pi]$. The total $P$-mass between the brackets is $O_k(v)$
+by bounded density. Summing the individual errors gives at most
+$O_k(\eta\prod_{i\ge2}(1+|b_i|/v))=O_k(v)$, the second upper bound.
+
+For the reverse inequality repeat~\eqref{density} at scale
+$w=\min(h,v)$, with active set $A=\{i:|b_i|\ge w\}$. Reflecting
+coordinates as before makes all $b_i$ nonnegative. The moment
+error is bounded by a constant depending only on $k$ times
+$a w/\prod_i(1+b_i/w)\le a\delta$.
+Across a box the integral of the mixed derivative in~\eqref{density}
+is a signed sum of at most $2^{|A|}$ boundary evaluations integrated
+in the remaining variables. Hence
+\[
+ D_{\rm box}(\nu)\ll_k
+ a\frac{w^{|A|}}{\prod_{i\in A}b_i}
+ \ll_k a\frac{w}{\prod_{i\ge2}(1+b_i/w)}
+ \le a\eta .
+\]
+Both scale functions used here increase with $w$. Choose $a$ small
+enough and use the central excess $aw$.
+\end{proof}
+
+\section{The input at the primes}
+
+Let $E_1,\ldots,E_k$ be fixed pairwise geometrically nonisogenous
+non-CM elliptic curves over $\mathbb Q$. At a common good prime $p$ put
+$2\sqrt p\cos\theta_{i,p}=p+1-\#E_i(\mathbb F_p)$.
+Write $N(x)$ for the common good prime count. To isolate the analytic
+input, use the estimate below for $\mb\ne\mathbf1$.
+\begin{equation}\label{analytic}
+ \left|\sum_p W(p)U_{\mb}(\theta_p)\right|
+ \ll_E \frac{\sqrt X}{\log X}\log(2MX/D),\qquad M=\max_i m_i.
+\end{equation}
+Here $X\ge4$, $\sqrt X\le D\le X$, and $W$ is smooth on $\R$,
+supported on a union of at most two intervals of length $O(D)$ in
+$[X/2,3X]$, with $\|W^{(j)}\|_\infty\ll_j D^{-j}$ for $0\le j\le2$.
+The implied constant may depend on these fixed bounds.
+
+This is the smooth prime estimate used in a mixed symmetric-power
+GRH argument. The product of the degrees has already been divided
+out. Compare Chen~\cite[\S13, Lemma 13.2]{chen} for one or two
+non-CM factors. In higher dimension the required input concerns
+\emph{all} tensors $\bigotimes_i\operatorname{Sym}^{m_i-1} E_i$.
+We assume~\eqref{analytic} directly. The proposed Langlands
+formalization~\cite{gln} motivates this question. No assertion here
+depends on identifying its declarations with an analytic theorem.
+
+\begin{proposition}[Sufficient analytic hypotheses]\label{bridge}
+Let $d=\prod_i m_i$. Suppose each indicated nonconstant tensor in
+unitary normalization has an Euler product of degree $d$ with local
+parameters of modulus at most one, matching the indicated Frobenius
+classes at common good primes. Suppose its completion
+\[
+ q^{s/2}\prod_{j=1}^d\Gamma_{\mathbb R}(s+\alpha_j)L(s)
+\]
+is entire of order at most one, satisfies the standard functional
+equation about $1/2$ with its conjugate, and has all zeros on that
+line. Assume $\log q\ll_E d$ and $0\le\alpha_j\ll_E M$ are real.
+Then~\eqref{analytic} holds.
+\end{proposition}
+\begin{proof}
+Here $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$.
+We detail the degree dependence, following the explicit formula
+approach in~\cite[\S13]{chen}.
+The real part of the completed logarithmic derivative at $2+it$
+is a sum over ordinates $\gamma$ of
+$(3/2)/((3/2)^2+(t-\gamma)^2)$ by Hadamard factorization.
+The real linear term vanishes by the functional equation when
+factoring at the center. Stirling's formula and absolute convergence
+bound the number with $|t-\gamma|\le1$ by
+$O_E(d\log(2M(2+|t|)))$. This also bounds $|L'/L(1/4+it)|$.
+Indeed subtract the completed logarithmic derivative at $2+it$,
+sum the resulting inverse square tails by unit intervals and use
+the distance $1/4$ from the zero line.
+
+Take $V(u)=W(u)/\log u$ on the support, extended by zero elsewhere.
+For $1/4\le\sigma\le2$ the Mellin transform satisfies
+\[
+ |\widehat V(\sigma+it)|\ll
+ \frac{X^\sigma}{\log X}\frac D X(1+|t|D/X)^{-2}
+\]
+by two integrations by parts in $\log u$. Move the inversion contour
+for $-(L'/L)(s)\widehat V(s)$ from $2$ to $1/4$.
+Heights avoiding the ordinates by a constant times the reciprocal
+of the unit count bound make the horizontal integrals tend to zero,
+by the same subtraction argument. There are no gamma poles in the
+strip. Both the sum of absolute zero residues and the new integral
+are $O_E(d\sqrt X\log(2MX/D)/\log X)$ by summing the transform
+bound in unit intervals. Terms with prime-power exponent at least
+two cost $O(d\sqrt X/\log X)$ using the ordinary prime counting
+bound for squares and $O(X^{1/3}\log X)$ integers for higher powers.
+The finitely many excluded primes cost $O_E(d)$ at exponent one.
+The good prime coefficient after division by $d$ is precisely
+$U_{\mb}$, proving the proposition.
+\end{proof}
+
+\begin{corollary}\label{primes}
+Assume~\eqref{analytic}. For fixed $b$ with $r$ nonzero entries,
+uniformly in $c$,
+\[
+ \left|\#\{p\le x:S_b(\theta_p)<c\}
+       -N(x)P\{S_b<c\}\right|
+ \ll_{E,b}\frac{x}{\log x}
+            \left(\frac{\log x}{\sqrt x}\right)^{1/(r+1)} .
+\]
+Only common good primes are counted. In particular, for two curves
+the count with $a_{1,p}>a_{2,p}$ equals
+$N(x)/2+O_E(x^{5/6}(\log x)^{-2/3})$, where $a_{i,p}$ denotes the
+trace of Frobenius.
+\end{corollary}
+
+\begin{proof}
+Discard zero coordinates. The proof of Lemma~\ref{wave} also gives
+\[
+ \sum_{m\ge1}m\log(2m)
+ \left|\int e^{it\theta}m u_m(\theta)\dd\mu\right|
+ \ll (1+|t|)\log(2+|t|).
+\]
+Indeed the tail costs $O(|t|\sum_{m>2(1+|t|)}m^{-2}\log(2m))$.
+Use~\eqref{analytic} in the Fourier argument for~\eqref{upper},
+summing the logarithm over the factors. For $0\le W\le1$ the
+weighted half-space error, centered at $(\sum_p W(p))P\{S_b<c\}$,
+is at most a constant times
+\begin{equation}\label{radial}
+ \frac{D w}{\log X}
+ +\frac{\sqrt X}{\log X}w^{-r}\log(2X/(Dw)),\qquad 0<w<1 .
+\end{equation}
+For the first term we used the Brun--Titchmarsh inequality on the
+support. For the second, the Fourier integral up to $1/w$ costs
+$O_b(w^{-r}\log(2X/(Dw)))$, and the tail obeys the same bound
+by rapid decay.
+
+Take a nondecreasing smooth $q$ equal to zero on $(-\infty,0]$
+and one on $[1,\infty)$. For $D=X2^{-j}$ set
+$V_D(t)=q((t-X)/D)q((2X-t)/D)$. Telescope $V_X$ and the nonnegative
+differences $V_D-V_{2D}$ down to the last dyadic $D\ge\sqrt X$.
+Each satisfies the stated support and derivative bounds. The omitted
+endpoint strips contain $O(\sqrt X)$ integers. For $D>\sqrt X\log X$
+use $w=(\sqrt X\log X/D)^{1/(r+1)}$ in~\eqref{radial}.
+The resulting terms grow geometrically with $D$, so the largest
+scale dominates. The total on the smaller scales is $O(\sqrt X)$
+by Brun--Titchmarsh and geometric summation. Summing over dyadic
+prime ranges proves the result. The comparison uses
+$b=(1,-1)$ and symmetry of $P$.
+\end{proof}
+
+\section{One sequence for all cutoffs}
+
+The next theorem tests the strength of the analytic estimate itself.
+We use the same Hasse grid at each prime as for elliptic curves.
+There is no global compatibility condition between primes.
+
+\begin{theorem}\label{emp}
+Fix $k\ge2$ and $b$ with all entries nonzero.
+For every prime $p$ one can choose $k$ integers $0<|a_{i,p}|<2\sqrt p$
+such that $\theta_{i,p}=\arccos(a_{i,p}/(2\sqrt p))$ satisfy,
+simultaneously for $x\ge 3$ and every $\mb\ne\mathbf1$,
+\begin{equation}\label{prefix}
+ \left|\sum_{p\le x} U_{\mb}(\theta_p)\right|
+ \ll_{k,b} \frac{\sqrt x}{\log x}\log(2M).
+\end{equation}
+At every sufficiently large real $x$ we have
+\begin{equation}\label{bias}
+ \#\{p\le x:S_b(\theta_p)<0\}-\tfrac12\pi(x)
+ \asymp_{k,b} \frac{x}{\log x}
+       \left(\frac{\log x}{\sqrt x}\right)^{1/(k+1)} .
+\end{equation}
+On every proper coordinate projection, the error over arbitrary
+boxes against the product law is $O_{k,b}(\sqrt N(\log(2N))^k)$
+in counts, with $N=\pi(x)$. Over all boxes in the full cube the
+largest error in counts is comparable to
+$N(\log x/\sqrt x)^{k/(k+1)}$.
+\end{theorem}
+
+\noindent
+By partial summation,~\eqref{prefix} implies~\eqref{analytic} since
+$W$ has bounded total variation. Thus the power and logarithm of
+Corollary~\ref{primes} for a fixed full-support normal are sharp
+under that input alone.
+
+\begin{proof}
+Work in epochs $2^j\le n<2^{j+1}$, where $p_n$ is the $n$th prime.
+We may begin at any sufficiently large $j$. Write $T=2^j$,
+$\delta_j=\sqrt{j/T}$ and take the lower law $\nu_j$ of
+Theorem~\ref{main} at this tolerance. All indices are active and
+$h_j\asymp_b\delta_j^{1/(k+1)}$. The signed bias is $a h_j$.
+By Remark~\ref{gain},
+\begin{equation}\label{small}
+ |\nu_j(U_{\mb})|\ll_{k,b}
+ \sqrt{j/T}\min(1,h_j M)\ll_{k,b}\frac{\log(2M)}{\sqrt{Tj}}
+ \qquad(\mb\ne\mathbf1).
+\end{equation}
+For the second inequality split at $M=h_j^{-1/2}$.
+
+\paragraph{A stratified choice.}
+Use coordinates $y_i=\cos\theta_i$, and write $\rho_i=1-y_i^2$.
+The marginal reference density is $(2/\pi)\sqrt{1-y_i^2}$.
+Let $v(y)$ consist of the countable vector $(U_{\mb})_{\mb}$,
+the indicator of $S_b<0$, and the indicator of
+$|S_b|\le C_k T^{-1/4}$. We specify $C_k$ below. Append the indicators
+of all dyadic rectangles in every projection of $[-1,1]^k$, including the full cube,
+at coordinate levels $0,\ldots,j$, multiplied by $j^{-(k+1)/2}$.
+Use half-open dyadic cells with the final endpoint included.
+The squared norm of these appended entries is $O_k(1/j)$,
+since at each vector of levels only one cell per projection occurs.
+
+Put $B=\lceil j^3\rceil$, $L=B^k$. Partition the cube into $L$
+rectangles of equal $\nu_j$-mass, splitting successively into $B$
+conditional quantiles in each coordinate. The density relative to the
+product law is between $1/2$ and $3/2$. Each conditional interval
+therefore has reference mass at most $3/B$. A length $d$ interval has
+reference mass $\gg d^{3/2}$, so all side lengths are $O_k(j^{-2})$.
+
+Take one independent point in each cell with its conditional law.
+For their sum of feature vectors we claim
+\begin{equation}\label{variance}
+ \E\left\|\sum_{s=1}^L(v(y_s)-\nu_j(v))\right\|_2^2\ll_k L/j .
+\end{equation}
+The total mean is zero and variances add. To bound each cell variance
+compare with the vector at its midpoint $z$. Write
+$f_m(t)=u_m(\arccos t)$. Since
+\[
+ f_m'(t)=\frac{t f_m(t)-\cos(m\arccos t)}{1-t^2},
+\]
+and $1-t^2\ge\rho_i/2$ between $y_i$ and $z_i$ by concavity,
+\[
+ |f_m(y_i)-f_m(z_i)|\ll\min(d/\rho_i,1/(m\sqrt{\rho_i})),
+\]
+where $d$ is the maximum side length. Summing squares and splitting
+at $m=\sqrt{\rho_i}/d$ gives
+$O(\min(\rho_i^{-1},d\rho_i^{-3/2}))=O(\sqrt d\,\rho_i^{-5/4})$.
+The individual vectors have squared norms $O(\rho_i^{-1})$.
+Telescoping their tensor product bounds the squared difference by
+$O_k(\sqrt d\prod_i\rho_i^{-5/4})$, integrable with mean $O_k(1/j)$.
+For each slab boundary a crossing requires $S_b$ to lie within
+$O_k(\sqrt d)$ of its threshold, by the $1/2$-H\"older bound for
+$\arccos$. This costs $O_k(1/j)$ in probability. The appended
+entries already have this squared norm bound. Averaging the cell
+estimates proves~\eqref{variance}.
+
+\paragraph{From blocks to prefixes.}
+Within the epoch form blocks of $L$ successive indices. Let $R$ be
+the accumulated centered vector at a block boundary, starting at
+zero. For each full block choose points with
+\[
+ \left\|R+\sum_s(v(y_s)-\nu_j(v))\right\|_2^2
+ +\frac1j\sum_{s,i}(1-y_{s,i}^2)^{-1}
+ \le \|R\|_2^2+C'_k L/j .
+\]
+Such a choice exists by taking expectations using~\eqref{variance}
+and integrability of $(1-y_i^2)^{-1}$. Update $R$ by the displayed
+increment. Telescoping gives $\|R\|_2\ll_k\sqrt{T/j}$ at every block
+boundary and total reciprocal weight $O_k(T)$ over full blocks.
+Order the points in each block arbitrarily and fill the last partial
+block with interior points. In an unfinished block every individual unscaled
+test costs at most $2L$ in centered counts, negligible compared with
+$\sqrt{T/j}$.
+
+For any projected box, including a full-dimensional one, sandwich it between grid boxes at
+level $j$. The mass difference is $O_k(2^{-j})$ by bounded marginal
+density. Each grid box is a disjoint union of $O_k(j^k)$ dyadic
+rectangles by decomposing each interval into maximal dyadic cells.
+At block boundaries Cauchy--Schwarz on the appended coordinates
+bounds its error by
+$O_k(j^{k/2}j^{(k+1)/2}\sqrt{T/j})=O_k(j^k\sqrt T)$.
+This holds for every prefix after adding the partial block.
+
+\paragraph{Rounding.}
+At $p=p_n$ let $s=(2\sqrt p)^{-1}$ and replace each $y_i$ by
+$\operatorname{sgn}(y_i)s\max(1,\lfloor|y_i|/s\rfloor)$,
+taking sign $+1$ at zero. The change is at most $s\ll(Tj)^{-1/2}$
+by the prime number theorem. The grid is strictly inside the Hasse
+interval since $2\sqrt p$ is irrational. Along the segment of motion
+$1-t^2\ge(1-s^2)\rho_i$. The derivative bound and total reciprocal
+weight thus give $O_k(\sqrt{T/j})$ total movement in each product
+moment over full blocks. The last partial block again costs $O(L)$.
+
+The change in $S_b$ is at most $C_k T^{-1/4}$ for a fixed $C_k$.
+The slab indicator in $v$ bounds all resulting changes in the central
+count by $O_k(T^{3/4}+\sqrt{T/j})=o(T h_j)$, using $k\ge2$.
+All boxes are handled by enlarging and shrinking each interval
+in $y$ by $O((Tj)^{-1/2})$ before applying the preceding grid bound.
+
+For an epoch prefix of length $l$, the central excess is therefore
+$a l h_j+o(T h_j)$ uniformly. Summing epochs, the last completed
+epoch gives a positive term comparable to $T h_j$, and all the errors
+sum to $o(T h_j)$ by geometric growth. Likewise~\eqref{small} and
+the selection estimates give total moment error
+$O_{k,b}(\sqrt{T/j}\log(2M))$. Since $x\asymp Tj$ in the current
+epoch, these are~\eqref{bias} and~\eqref{prefix}. The proper box
+bounds sum geometrically as well since the proper projected laws
+are exact. For full boxes the extra bias in an epoch is
+$O_{k,b}(T h_j^k)$ by the boundary evaluation in
+Theorem~\ref{joint}. This dominates the selection error for large $j$.
+Summation gives the upper bound. The bracketing argument there gives
+$\D_b\ll_k D_{\rm box}^{1/k}$, so~\eqref{bias} gives the reverse bound.
+\end{proof}
+
+\section{A finite field application}
+
+There is an unconditional setting where the full moment estimate
+is available. Let $p$ be an odd prime and $s_1,\ldots,s_k$ distinct
+elements of $\mathbb F_p$. For $u\ne0$ define $\alpha(u)\in[0,\pi]$ by
+\[
+ 2\sqrt p\cos\alpha(u)=
+ -\sum_{z\in\mathbb F_p^\times}
+ \exp(2\pi i(z+u/z)/p).
+\]
+Let $\nu_p$ be the law of $(\alpha(t+s_1),\ldots,\alpha(t+s_k))$
+for uniform $t\in\mathbb F_p\setminus\{-s_1,\ldots,-s_k\}$.
+
+\begin{corollary}
+For $p>2k$ and fixed $b$ with $r$ nonzero coordinates we have
+$\D_b(\nu_p)\ll_{k,b} p^{-1/(2(r+1))}$, uniformly in the shifts.
+For two distinct shifts the first sum on the right, including its
+minus sign, exceeds the second at $(p-2)/2+O(p^{5/6})$ parameters.
+\end{corollary}
+\begin{proof}
+We recall the moment input from Fu, Lau, Li and Xi
+\cite[Proposition 2.1 and proof of Theorem 1.5]{fu}.
+Each shifted rank-two Kloosterman sheaf has geometric group
+$\mathrm{SL}_2$, with a nontrivial unipotent block at $-s_i$.
+The other factors are unramified there. Thus the joint group contains
+a unipotent element supported in the $i$th factor alone. Its conjugates
+generate a Zariski dense subgroup of that factor, since the projection
+is surjective and the element is noncentral. Doing this for every
+$i$ gives the full product.
+
+The tensor of the symmetric powers of degrees $m_i-1$, normalized
+to weight zero, has rank $d=\prod_i m_i$ and no geometric invariants
+or coinvariants for $\mb\ne\mathbf1$. It is tame at the finite
+punctures, with breaks at infinity at most $1/2$, because all
+higher ramification groups above that break act trivially on every
+factor. Proposition 2.1 of~\cite{fu} bounds the complete trace sum
+by $O_k(d\sqrt p)$. Dividing by $d(p-k)$ gives $M(\nu_p)\ll_k p^{-1/2}$.
+Apply Theorem~\ref{main}. For the last assertion take $b=(1,-1)$.
+\end{proof}
+
+\section{Scope and related work}
+
+Akiyama and Tanigawa~\cite{at} predict discrepancy
+$O_{E,\e}(x^{-1/2+\e})$ for one fixed non-CM elliptic curve, with
+the count divided by the number of good primes. Theorem~\ref{emp}
+places the obstruction in a joint statistic even when every proper
+projection obeys a square-root estimate up to logarithms. In
+particular each individual sequence obeys the predicted power.
+A sequence constructed prime by prime supplies no counterexample
+for elliptic curves.
+
+For uniform measure on the cube the classical comparison of
+isotropic and box discrepancies already gives the power $1/k$
+in the box-only upper bound, as recalled by Wei\ss~\cite{weiss}.
+Theorem~\ref{joint} keeps the individual normal coordinates and
+matches both upper estimates with a single perturbation.
+
+Chen~\cite[\S13]{chen} treats angle rectangles by successive differences.
+Grenfell~\cite[Theorem 1]{grenfell} obtains the sharp box order
+$\sqrt\delta(\log(1/\delta))^{k-1}$ for fixed $k$ in the moment
+class used here. That result includes sign boxes and examples with
+exact proper marginals. See also~\cite[\S7]{grenfell} for shifted sums. A comparison such as $\theta_1<\theta_2$
+cuts across these boxes. Its Fourier integral uses a single frequency
+shared between the coordinates. The lower construction differentiates
+a function supported along the cutting plane.
+
+Miller~\cite[\S5.3]{miller} gives Hasse-bounded examples with control
+of odd symmetric powers. Theorem D of~\cite{omori} realizes sharp
+one-dimensional errors for integer traces with stronger simultaneous
+window estimates. Our construction concerns mixed moments and proper
+projections. We claim no corresponding square sum over families of
+windows. The analytic question left open is whether actual Frobenius
+angles give extra cancellation among the frequencies on the line
+$t\mapsto tb$.
+
+\section*{AI assistance and verification}
+Run \texttt{sh verify.sh} in the source directory for finite checks
+of the Fourier coefficients, both scale equations and a mixed derivative
+example in two dimensions. They do not verify the asymptotic arguments.
+OpenAI Codex and parallel research agents developed and checked the
+arguments, software and exposition. The proofs have not undergone
+independent human review or formal verification. Priority remains
+subject to further checks.
+
+\smallskip
+\noindent Original manuscript completed 29 December 2026, 23:28:14 UTC.
+Public version dated 29 December 2026, 23:54:10 UTC (15:54:10 PST).
+\par\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/angle-halfspaces}{\texttt{ZachL111/open-conjectures-public/problems/angle-halfspaces}}
+
+\begin{thebibliography}{9}\small
+\bibitem{weiss} C. Wei\ss,
+\href{https://doi.org/10.1007/s00605-022-01742-w}{Some connections
+between discrepancy, finite gap properties, and pair correlations},
+Monatsh. Math. \textbf{199} (2022), 909--927.
+\bibitem{at} S. Akiyama and Y. Tanigawa,
+\href{https://doi.org/10.1090/S0025-5718-99-01051-0}{Calculation of values of
+$L$-functions associated to elliptic curves}, Math. Comp.
+\textbf{68} (1999), 1201--1231.
+\bibitem{chen} W. Chen,
+\href{https://hexagonmath.org/2612.04694v2}{Joint Frobenius distributions
+for elliptic curves over $\mathbb Q$ and the strong Tate conjecture},
+Hexagon preprint 2612.04694v2 (2026).
+\bibitem{grenfell} M. Grenfell,
+\href{https://github.com/macklpgr/joint-sato-tate-moments}{Sharp box
+discrepancy from joint Sato--Tate moments}, GitHub preprint,
+29 December 2026.
+\bibitem{miller} D. Miller,
+\href{https://ecommons.cornell.edu/entities/publication/0dbe751e-6d49-4641-9fa9-08168dfe992e}{Counterexamples related to the Sato--Tate conjecture},
+Ph.D. dissertation, Cornell University (2017).
+\bibitem{omori} OpenAI, Gemini and omoriray,
+\href{https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein}{Maximal
+Sato--Tate discrepancy in large boxes and sharp powers for angular
+Wasserstein distances}, GitHub preprint, v3.1.0, 23 December 2026.
+\bibitem{fu} L. Fu, Y.-K. Lau, W.-C. W. Li and P. Xi,
+\href{https://arxiv.org/pdf/2406.10106}{Equidistribution of Kloosterman
+sums over function fields}, Int. Math. Res. Not. (2025), rnaf229.
+Numbering follows arXiv:2406.10106.
+\bibitem{gln} Anonymous,
+\href{https://github.com/constantterm/gln/blob/main/Challenge.lean}
+{\texttt{constantterm/gln}, \texttt{Challenge.lean}}, proposed
+formalization, accessed 29 December 2026.
+\end{thebibliography}
+\end{document}

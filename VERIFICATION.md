@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:52:36Z` (`2026-12-29T15:52:36-08:00`)
+Last updated: `2026-12-29T23:54:10Z` (`2026-12-29T15:54:10-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 200 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 202 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -786,6 +786,15 @@ Run `sh verify.sh` in the paper directory with Python 3.10 or later. The program
 |---|---|
 | [200. Affine pair correlation and strongly distinct zeros of L-functions](problems/affine-zeros/) | Checks 36 Fourier moment identities, 300 affine iterations and 38,406 tests with repeated or shared targets. |
 
+### Preprints 201–202
+
+Run `sh verify.sh` in each paper directory using Python 3.10 or later. Paper 201 uses the standard library. Paper 202 also uses NumPy and SciPy. The finite checks do not certify the analytic estimates or the infinite constructions.
+
+| Paper | Checks |
+|---|---|
+| [201. Recovering elliptic L-functions from short prime products](problems/prime-windows/) | Tests 42 prime cutoffs, local inversion, fitted variances, kernel frequencies, moving cutoffs and thresholding in finite noisy spectra. |
+| [202. Half-space discrepancy for joint Sato–Tate moments](problems/angle-halfspaces/) | Checks 840 Fourier coefficients, 54 scale and normal combinations, four central excesses and 120 integration-by-parts comparisons. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -803,4 +812,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 200 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 202 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

@@ -1,0 +1,1027 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Recovering elliptic L-functions from short prime products},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Elliptic $L$-functions from short prime products}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,d}
+
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\av}{\mathcal M}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem*{conjecture}{Conjecture A}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Recovering elliptic $L$-functions\\[3pt] from short prime products\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:54:10 UTC (15:54:10 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+For each $n$ choose any $x$ between $n^A$ and $(n+1)^A$.
+Take the product of $\#E(\mathbb F_p)/p$ over good primes between
+$x$ and $x\exp(x^{-\alpha})$. For $0<\alpha<\min(1/2,1/(2A))$,
+the logarithms multiplied by $x^\alpha\log x$ determine the entire
+sequence of local factors even with errors of bounded logarithmic
+mean square in the scaled observations. The proof recovers successive
+strips of zeros and removes the effect of persistent error frequencies
+by a threshold in Landau's formula. It allows signed combinations
+and requires no hypothesis on the zeros. We also compute the growth
+rate and critical-line variance after refitting the original Birch
+and Swinnerton-Dyer product. Its pointwise asymptotic remains open here.
+\end{abstract}
+
+\section{The product and two tests}
+For an elliptic curve $E/\Q$ of conductor $N_E$ put
+\[
+ P_E(x)=\prod_{\substack{p\le x\\p\nmid N_E}}
+ \frac{\#E(\mathbb F_p)}p,\qquad f_E(t)=\log P_E(\e^t).
+\]
+We use natural logarithms and the normalization with center $1$.
+The original question of Birch and Swinnerton-Dyer \cite{bsd} is as follows.
+
+\begin{conjecture}
+For some $C_E>0$, as $x$ tends to infinity through all real values,
+\[
+ P_E(x)\sim C_E(\log x)^{\operatorname{rank}E(\Q)}.
+\]
+\end{conjecture}
+
+Even knowing the order and leading coefficient at the center leaves
+a question about the cutoff at $p=x$. Goldfeld \cite{gold} proved
+necessity of the Riemann hypothesis for $L(E,s)$ and of the rank equality.
+Under the former hypothesis Sheth \cite{sheth} obtains the asymptotic with
+analytic rank outside a set of finite logarithmic measure. Such a set
+can contain every $n^{100}$ and a neighborhood of each of them.
+
+Fix finitely many curves $E_i/\Q$ and real coefficients $c_i$. Use
+$f=\sum_i c_i f_{E_i}$ and define
+\[
+ \Lambda_i(s)=\left(\frac{\sqrt{N_i}}{2\pi}\right)^s\Gamma(s)L(E_i,s),
+ \qquad m(z)=\sum_i c_i\ord_{s=1+z}\Lambda_i(s).
+\]
+Let $r=m(0)$ and put
+\[
+ \beta=\sup\big(\{0\}\cup\{\Rea z:m(z)\ne0\}\big),\qquad
+ \mathcal V=\sum_{\gamma\ne0}\frac{|m(i\gamma)|^2}{\gamma^2}.
+\]
+Sums over $\gamma$ use distinct real ordinates of noncentral line
+zeros. Multiplicities are combined \emph{before} squaring. Modularity
+and the functional equation give $0\le\beta\le1/2$ and symmetry under
+$z\mapsto-z$. Thus $\beta=0$ permits common off-line zeros whose
+signed multiplicities cancel.
+
+For $A>0$ and $n\ge2$ put $t_n=A\log n$, $w_n=t_{n+1}-t_n$.
+Choose \emph{any} $s_n\in[t_n,t_{n+1}]$. Write
+\[
+ \av_T(g)=\sum_{2\le n,\ t_{n+1}\le T} w_n g(s_n),\qquad
+ D(T)=\min_{a,b\in\R}\av_T\big(t^2|f(t)-a\log t-b|^2\big).
+\]
+Here $t$ denotes the argument of a function inside $\av_T$.
+
+\begin{theorem}[Refitting at every length]\label{main}
+For every such sample,
+\begin{align}
+ \lim_{T\to\infty}\frac{\log(1+D(T))}{2T}&=\beta. \label{growth}\\
+ \text{If }\beta=0,\qquad \lim_{T\to\infty}\frac{D(T)}T&=\mathcal V. \label{variance}
+\end{align}
+In the second case the minimizing coefficients tend to $r$ and $C$,
+where
+\[
+ C=\sum_i c_i\left\{\tfrac12\log 2+\gamma_{\rm Eu}r_i
+   -\log |L_i^*|-\sum_{p\mid N_i}\log(1-a_i(p)/p)\right\}.
+\]
+Here $r_i=\ord_{s=1}L(E_i,s)$, $L_i^*=\lim_{z\to0}z^{-r_i}L(E_i,1+z)$
+and $a_i(p)$ at a bad prime is $1,-1,0$ in the split multiplicative,
+nonsplit multiplicative and additive cases, respectively.
+\end{theorem}
+
+For one curve with coefficient one, boundedness of $D(T)/T$ for all
+large $T$ is equivalent to its Riemann hypothesis. Under that
+hypothesis $\sum_n w_n|f(s_n)-r\log s_n-C|^2<\infty$. Thus the
+exceptional samples at any fixed positive log-error tolerance have
+finite harmonic sum. One may choose a near-worst sample in every cell.
+
+\begin{theorem}[One fixed ratio of cutoffs]\label{band}
+Fix $h>0$ and set $J_h(t)=t(f(t+h)-f(t))$. If $\beta=0$, then
+for every real $d$,
+\begin{equation}\label{window}
+ \lim_{T\to\infty}\frac{\av_T(|J_h-d|^2)}T
+  =(rh-d)^2+\sum_{\gamma\ne0}
+     |m(i\gamma)|^2\,\frac{|\e^{ih\gamma}-1|^2}{\gamma^2}.
+\end{equation}
+If $\beta>0$, the limit in \eqref{growth} with
+$\av_T(|J_h-d|^2)$ in place of $D(T)$ is $\beta$. In particular,
+\[
+ E_1\sim_{\Q} E_2\quad\Longleftrightarrow\quad
+ \frac1T\av_T\left(\left|t\log
+ \frac{P_{E_1}(2\e^t)P_{E_2}(\e^t)}
+      {P_{E_1}(\e^t)P_{E_2}(2\e^t)}\right|^2\right)\longrightarrow0 ,
+\]
+where $\sim_{\Q}$ denotes isogeny over $\Q$.
+For pairwise nonisogenous curves and $\beta=0$ both sums over
+ordinates in \eqref{variance} and \eqref{window} are strictly positive
+for every nonzero coefficient vector.
+\end{theorem}
+
+For instance the test may use only products on $(n^{100},2n^{100}]$.
+This is an asymptotic criterion with no finite stopping rule.
+Theorem~\ref{short} below replaces the fixed ratio by a ratio tending
+to one. For example one may take $A=2$ and $\alpha=1/5$.
+The observed interval then has length asymptotic to $x^{4/5}$.
+
+\paragraph{Relation to earlier work.}
+Conrad \cite{conrad} explains the prime-square factor. Kaczorowski
+and Ramar\'e \cite{kr} study local mean-square almost periodicity.
+The preprint \cite{twin} gives the continuous sine expansion, simultaneous
+crossings and trace recovery at selected bands. The geometric progression
+result in \cite[\S3]{ecpoints} uses related local estimates under
+elliptic RH and excludes a set of bases of Hausdorff dimension zero.
+See also \cite[\S5]{torsor} for forward differences and local
+mean squares. The companion preprint \cite{samplingpaper} varies a
+vertical parameter for its zero criterion and studies geometric
+samples for almost every base. Here the vertical parameter is fixed
+at the center and every positive power $A$ is allowed. Caceres \cite{cac}
+studies continuous mean squares and growth for a Dirichlet character.
+We need a bound for sampling at arbitrary points in every cell, even
+when surviving zeros are off the line. In multiplicity one results
+such as \cite{farmer} the input concerns local coefficients. Here
+we recover those coefficients from one fixed dilation, including when
+some zero frequencies are invisible under that dilation.
+
+\paragraph{Langlands input.}
+The relevant assertions in \cite{gln} concern passage to automorphic
+representations and the location of zeros of standard and pair
+$L$-functions. In this degree modularity \cite{bcdt} already supplies
+the transfer. Rankin--Selberg theory controls prime squares.
+Theorems~\ref{main} and \ref{band} require no new proof of a
+Riemann hypothesis. Recent manuscripts \cite{rh,strong} would select
+the critical-line case for individual curves and identify their
+arithmetic leading terms. We keep these inputs separate from the
+sampling arguments and do not certify those manuscripts.
+
+\section{Two cutoffs and an integrated formula}
+
+Normalize the logarithmic derivative by
+\[
+ F(z)=-\sum_i c_i\frac{L'}L(E_i,1+z)
+      =\sum_{n\ge2} b(n)n^{-z}\qquad(\Rea z>1/2).
+\]
+At $p^j$ the coefficient for one curve is
+$(\alpha_p^j+\alpha_p'{}^j)(\log p)/p^j$, where the good roots
+have sum $a(p)=p+1-\#E(\mathbb F_p)$ and product $p$, and at a bad
+prime we use $(a(p),0)$. Thus $|b(n)|\ll n^{-1/2}\log n$.
+Put
+\[
+ B(t)=\sum_{\log n\le t}b(n),\quad
+ S(t)=\sum_{\log n\le t}\frac{b(n)}{\log n},\quad
+ V(t)=\int_0^t B(u)\dd u .
+\]
+Each sum includes its right endpoint. Constants may depend on the
+fixed family, coefficients, $A$ and $h$.
+
+\begin{lemma}[Two cutoffs]\label{tail}
+For every $M>0$,
+\[
+ f(t)=-S(t)+C_0+O_M(t^{-M}),\qquad
+ C_0=\sum_i c_i\left\{\tfrac12\log2-\sum_{p\mid N_i}
+                   \log(1-a_i(p)/p)\right\}.
+\]
+\end{lemma}
+\begin{proof}
+First take all primes and the logarithm of the direct local $L$-product.
+The terms beyond the prime-power cutoff with $j\ge3$ cost
+$O(\e^{-t/6})$ by splitting at $p=\e^{t/3}$ and summing geometric
+tails below the split. The remaining correction for one curve is
+\[
+ \frac12\sum_{\e^{t/2}<p\le\e^t}\frac{a(p)^2/p-2}{p}
+   =-\tfrac12\log 2+O_M(t^{-M}).
+\]
+Indeed the fixed Rankin--Selberg prime number theorem
+\cite[Theorem 2.5]{kt} for the unitary newform and its dual gives
+$\sum_{p\le y,\,p\nmid N_E}(a(p)^2/p)\log p
+=y+O_E(y\e^{-c\sqrt{\log y}})$ for some $c>0$.
+Higher powers cost $O_E(\sqrt y\log^2 y)$ there and a fixed exceptional
+real zero is absorbed. Apply the ordinary prime number theorem and
+partial summation as in \cite[\S2]{twin}. Inverting and omitting bad
+factors gives the displayed signs.
+\end{proof}
+
+Write $H_j$ for the $j$th derivative at zero of the analytic germ
+$\sum_i c_i\log(L(E_i,1+z)/z^{r_i})$ for $j\ge1$. These derivatives
+are independent of the logarithm branches.
+\begin{lemma}[An integrated explicit formula]\label{integrated}
+For $t\ge1$,
+\[
+ V(t)=-rt^2/2-H_1t-H_2
+       -\sum_{z\ne0}\frac{m(z)\e^{zt}}{z^2}
+       +O(\e^{-t}).
+\]
+The sum extends over distinct noncentral shifted zeros of the
+completed functions and converges absolutely at each fixed $t$.
+\end{lemma}
+\begin{proof}
+Invert $F(z)\e^{zt}/z^2$ on $\Rea z=1$ by the inverse Laplace
+formula for $(t-\log n)_+$. Move to $\Rea z=-5/4$.
+The functional equation and Stirling's formula give
+$F(-5/4+iv)\ll\log(2+|v|)$. The trivial zeros at $-1$ contribute
+a constant times $\e^{-t}$, leaving a vertical integral $O(\e^{-5t/4})$.
+The other residues give the stated terms.
+
+The zero count in each unit interval of ordinates at height
+$u$ is $O(\log(2+|u|))$, with multiplicity. This follows by taking
+the real part of the Hadamard logarithmic derivative of
+$\Lambda_i(1+z)$ at $1+iu$. Each zero contributes a positive Poisson
+kernel bounded below near $u$, since $|\Rea z_{\rm zero}|\le1/2$.
+Subtracting this logarithmic derivative at the same height from
+its value in the contour strip bounds the contribution of zeros more
+than one unit away by $O(\log(2+|u|))$, by the inverse square tail.
+Choose heights in successive unit intervals at distance
+$\gg1/\log(2+|u|)$ from every ordinate of the finite list. The
+horizontal integrals tend to zero by the resulting $O(\log^2(2+|u|))$
+bound. The same count gives absolute convergence.
+\end{proof}
+
+\section{The cost of choosing one point per cell}
+Write $\operatorname{osc}_I g=\sup_{v,w\in I}|g(v)-g(w)|$ and
+$\|g\|_{2,I}^2=\int_I|g|^2$. For $Y\ge2$ consider disjoint-interior
+intervals $I$ in $[Y,Y+2]$ of lengths at most $0<\delta\le1$.
+
+\begin{lemma}[Sampling]\label{sampling}
+Uniformly in the intervals,
+\begin{align}
+ \sup_{[Y,Y+2]}|B|&\ll (1+Y)^2\e^{\beta Y},\label{sup}\\
+ \left(\sum_I |I|(\operatorname{osc}_I B)^2\right)^{1/2}
+ &\ll (1+Y)^2\big(\e^{\beta Y}\sqrt\delta+\e^{-Y/2}\big).
+ \label{osc}
+\end{align}
+The left side of \eqref{osc} with $B$ replaced by $Yf$ satisfies
+the same bound plus $O_M(Y^{-M})$ for every $M>0$.
+\end{lemma}
+\begin{proof}
+Fix $\eta=\e^{-2Y}$. The forward difference
+$(V(v+\eta)-V(v))/\eta$ differs from $B(v)$ by $O(Y\e^{-Y/2})$
+throughout this interval. The range $(\e^v,\e^{v+\eta}]$ contains
+only $O(1)$ integers, also when $\e^v$ itself is an integer. In
+Lemma~\ref{integrated} the trivial residue differentiates harmlessly
+and the vertical integral costs $O((1+Y)^2\e^{-5Y/4})$ after
+division by $\eta$. Indeed on that line
+$|(\e^{z\eta}-1)/\eta|\ll\min(|z|,\eta^{-1})$. Integrate
+$\log(2+|z|)\min(|z|,\eta^{-1})/|z|^2$ on the two sides of
+$|z|=\eta^{-1}$.
+
+Group the remaining nonzero terms by $M\le|\Ima z|<2M$,
+$M=1,2,4,\ldots$, treating the finitely many lower frequencies
+separately. In the block $G_M$ of the difference quotient the
+coefficient of $\e^{zv}$ is
+$-m(z)(\e^{z\eta}-1)/(\eta z^2)$. Set $q_M=\min(1,1/(M\eta))$.
+The sum of absolute coefficients in each unit frequency interval
+is $O(q_M\log(2M)/M)$. Thus the absolute sum over the block is
+$O(q_M\log(2M))$, proving \eqref{sup} after summation. Also
+\[
+ \|G_M\|_{2,[Y,Y+2]}+M^{-1}\|G_M'\|_{2,[Y,Y+2]}
+ \ll \e^{\beta Y}q_M\log(2M)M^{-1/2}.
+\]
+Indeed insert a smooth nonnegative majorant of $1_{[0,2]}(v-Y)$
+and expand the square. Two integrations by parts bound the integral
+for a pair $z,w$ by $O(\e^{2\beta Y}(1+|\Ima(z-w)|)^{-2})$.
+Sum by unit intervals using the summable kernel. Differentiation
+costs $O(M)$ per coefficient.
+
+For any smooth $G$ the sum of weighted squared oscillations is at most
+$\delta^2\|G'\|_2^2$ by Cauchy--Schwarz. It is also at most
+$4\|G\|_2^2+8\delta\|G\|_2\|G'\|_2$, by integrating the derivative
+of $|G|^2$ from a point of at most average square on each interval.
+Use the first bound when $M\delta\le1$, the second otherwise. Each
+block costs at most $O(\e^{\beta Y}q_M\log(2M)\sqrt\delta)$ in the
+square root norm. The triangle inequality and
+$\sum_M q_M\log(2M)\ll (1+Y)^2$ prove \eqref{osc}. The polynomial
+and the omitted finite frequencies satisfy the same estimate directly.
+For $a\le v$ in a cell,
+\[
+ S(v)-S(a)=\frac{B(v)-B(a)}v+
+      \int_a^v\frac{B(u)-B(a)}{u^2}\dd u .
+\]
+Now apply Lemma~\ref{tail}.
+\end{proof}
+
+For a function $g$ write $g^\flat$ for the function on each half-open
+cell with constant value $g(s_n)$. In the unit slab at $Y$ the cells
+have length $O_A(\e^{-Y/A})$. One may group them by the integer part
+of their left endpoints. The same bound holds for translated cells.
+By the lemma, for $g=tf(t)$ and $g=J_h(t)$,
+\begin{equation}\label{local}
+ \|g^\flat-g\|_{2,[Y,Y+1]}
+ \ll (1+Y)^4\e^{(\beta-1/(2A))Y}+O_M(Y^{-M}).
+\end{equation}
+Here variation of the prefactor $t$ costs the cell length times
+a bound on $f$, supplied by \eqref{sup} and partial summation.
+The same conclusion holds after subtracting fixed multiples of
+$t,t\log t$ or $1$. In particular the squared interpolation error
+is integrable on the half-line when $\beta=0$.
+
+\section{A zero off the line gives an exact growth rate}
+
+Finite translations also occur in the spectral isolation arguments
+of \cite{akbari} for zeta observables. Here repeated averaging
+controls the tail of an absolutely convergent integrated formula.
+
+\begin{lemma}\label{growthlemma}
+If $\beta>0$, then
+$\lim_{T\to\infty}T^{-1}\log(1+\sup_{0\le v\le T}|V(v)|)=\beta$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{integrated} gives the upper bound. Fix a surviving
+$z_0=b+i\lambda$, $b>0$, and $0<\epsilon<1/4$.
+Let $M=\lfloor\epsilon T\rfloor$ and $v=(1-2\epsilon)T$.
+Apply $M$ times the operator
+\[
+ K g(v)=\int_0^1 \e^{-i\lambda u}g(v+u)\dd u.
+\]
+On the target exponential its multiplier is $(\e^b-1)/b>1$.
+For $|\Ima z-\lambda|>H$ the multiplier is at most $3/H$
+in absolute value. Choose fixed $H>3$ so large that
+$\beta+\epsilon\log(3/H)<0$.
+
+Before applying $K^M$, kill the polynomial and the other finitely
+many frequencies with $|\Ima z-\lambda|\le H$ by
+\[
+ (\tau_\ell-1)^3
+ \prod_{\substack{z\ne0,z_0,\ m(z)\ne0\\|\Ima z-\lambda|\le H}}
+                      (\tau_\ell-\e^{\ell z}),\qquad
+ \tau_\ell g(v)=g(v+\ell).
+\]
+Choose $\ell>0$ outside the discrete coincidences with $z_0$.
+This fixed operator has bounded norm and fixed forward reach. All
+evaluations are in $[0,T]$ for large $T$. The high tail is
+$O(\e^{\beta T}(3/H)^M)$ by absolute summability of $|m(z)/z^2|$.
+The decaying remainder stays negligible. The target alone has
+modulus $\gg \e^{b(1-2\epsilon)T}$ and $K$ has norm at most one.
+Let $b$ approach $\beta$ and then $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of the growth assertions for $\beta>0$]
+The identity
+\[
+ V(v)=\int_0^v(2u-v)S(u)\dd u
+\]
+follows by testing each atom of $S$. By Lemmas~\ref{tail} and
+\ref{growthlemma}, the $L^2$ norm of $f$ on $[t_2,T]$ has exponential
+rate $\beta$, since polynomial factors and bounded initial pieces
+do not affect that rate. The upper bound follows from \eqref{sup}.
+Multiplication by $t$ preserves the rate. So does taking $J_h-d$.
+Indeed on consecutive length-$h$ intervals telescope $f(t+h)-f(t)$
+from the first interval. The triangle inequality bounds $\|f\|_2$
+by a polynomial in $T$ times $1+\|J_h-d\|_2$ on the same range,
+with the first interval absorbed in the constant.
+
+Truncating at the last complete cell changes $T$ by $o(1)$.
+The interpolation norm in \eqref{local} has upper rate at most
+$\max(0,\beta-1/(2A))<\beta$, so both sampled norms have rate
+$\beta$. Finally two fixed distinct sample points bound
+$|a|+|b|\ll 1+\sqrt{D(T)}$ for any minimizer, by their two individual
+weighted errors. Hence $\av_T(t^2|f|^2)^{1/2}$ is at most a polynomial
+in $T$ times $1+\sqrt{D(T)}$. The zero fit gives the other direction.
+\end{proof}
+
+\section{The critical line and the fitted coefficients}
+
+Suppose $\beta=0$. In this section write
+\[
+ U(t)=\sum_{\gamma\ne0}\frac{m(i\gamma)}{i\gamma}\e^{i\gamma t},
+ \quad Y(t)=\sum_{\gamma\ne0}\frac{m(i\gamma)}{\gamma^2}\e^{i\gamma t},
+ \quad W(t)=B(t)+rt+H_1.
+\]
+The second series is absolutely convergent. The first converges in
+$L^2$ uniformly on unit intervals by the block estimate in
+Lemma~\ref{sampling} with $q_M=1$. Its tail above $M$ has local
+norm $O(\log(2M)/\sqrt M)$ and $Y'=-U$ distributionally.
+In particular $U$ has a bounded primitive.
+
+We have both
+\begin{align}
+ \int_0^t W(v)\dd v&=-H_2+Y(t)+O(\e^{-t}),\label{primitive}\\
+ \|W+U\|_{2,[j,j+1]}&\ll \e^{-j}\qquad(j\ge2).\label{vertical}
+\end{align}
+The first follows from Lemma~\ref{integrated}. For the second,
+differentiate its exact contour identity in distributions. The
+vertical remainder has derivative $\e^{-5t/4}$ times the inverse
+Fourier transform of $F(-5/4+iu)/(-5/4+iu)$, which belongs to
+$L^2(\R)$ by Stirling and Plancherel. The trivial residue contributes
+$O(\e^{-t})$. This argument makes no pointwise claim at a jump.
+
+By partial summation, for a constant $K$ and all $t\ge1$,
+\begin{equation}\label{point}
+ S(t)=-r\log t+K+\frac{W(t)}t-\int_t^\infty \frac{W(u)}{u^2}\dd u .
+\end{equation}
+Indeed $S=B(t)/t+\int_0^t B(u)u^{-2}\dd u$. Substitute above $1$
+and use \eqref{primitive}, which also bounds the final integral by
+$O(t^{-2})$.
+
+For real $\sigma>1/2$, $\sigma\int_0^\infty S(t)\e^{-\sigma t}\dd t$
+equals $\sum_i c_i\log L(E_i,1+\sigma)$. This continues down the
+positive real axis as the sum of logarithms of absolute values
+with removable combined singularities. Differentiate to see this
+using cancellation of residues there and the polynomial bound on $S$.
+Across a common zero the combined logarithm of absolute values has
+the same finite limit from either side.
+Using \eqref{vertical} in \eqref{point}, the Abel mean of $W(t)/t$
+over $t\ge1$ tends to zero by Cauchy--Schwarz on unit intervals.
+The mean of $-\log t$ is $\log\sigma+\gamma_{\rm Eu}$.
+Thus $K=\sum_i c_i\log|L_i^*|-r\gamma_{\rm Eu}$.
+
+Set $Z(t)=t(f(t)-r\log t-C)$, where $C=C_0-K$. The preceding
+identities and Lemma~\ref{tail} give
+\begin{equation}\label{error}
+ Z(t)=-W(t)+O(1/t),\qquad
+ \|Z-U\|_{2,[j,j+1]}\ll 1/j .
+\end{equation}
+Only the first estimate is pointwise. By \eqref{local},
+$Z^\flat-U$ is square integrable on $[t_2,\infty)$.
+Also $J_h^\flat-(rh+U(t+h)-U(t))$ is square integrable there, by
+expanding $t\log(1+h/t)$ and using the uniform local bound on $U$.
+
+\begin{proof}[Proof of the critical-line limits]
+Finite exponential sums have limiting mean square equal to the sum
+of squared absolute coefficients. The uniform local tail bound
+permits passage to $U$ by the triangle inequality in normalized
+$L^2$. The square integrable errors have vanishing normalized norm.
+This proves \eqref{window} and \eqref{variance} for the fixed fit
+$r,C$. It also gives the claimed finite weighted sum by summing
+$O(j^{-2})$ over slabs, since $Z^\flat$ has bounded local norm.
+
+To allow refitting use the sampled functions
+$g_1(t)=t/T$ and $g_2(t)=(t/T)\log(t/T)$. Their Gram matrix divided
+by $T$ tends to the positive definite Gram matrix of $u,u\log u$ on
+$[0,1]$, by Riemann summation. Their inner products with $Z^\flat$
+are $O(1)$. In fact each sampled function has bounded variation
+uniformly in $T$, so its integral against $U$ is bounded. By
+\eqref{local} and \eqref{error}, $Z^\flat-U$ has local norm
+$O(1/j)$ on slab $j$. Multiplying by
+$O((j/T)(1+|\log(j/T)|))$ and summing costs $O(1)$, with the
+bounded initial range handled separately. The squared norm of the
+orthogonal projection is therefore $O(1/T)$. Its coefficients are
+$O(T^{-1})$ in this basis, giving
+$a-r=O(T^{-2})$ and $b-C=O(T^{-2}\log T)$ after rescaling.
+This proves both limits and convergence of the fit.
+\end{proof}
+
+\begin{corollary}
+For a single curve of coefficient one,
+$\liminf D(T)/T\ge H_2+\pi^2/6$, with equality precisely when
+elliptic RH holds and all noncentral zeros of the completion are simple.
+\end{corollary}
+\begin{proof}
+Off the line \eqref{growth} gives divergence. On the line,
+differentiate the logarithm of the Hadamard product for
+$\Lambda(1+z)/z^r$ twice at zero. The result is
+$H_2+\pi^2/6=\sum_{\gamma\ne0}m(i\gamma)/\gamma^2$.
+Compare $m^2$ with $m$ in \eqref{variance}.
+\end{proof}
+
+\section{Recovering coefficients with one dilation}
+
+Take $\beta=0$ and put
+\[
+ A_h(\lambda)=\lim_{T\to\infty}
+       \frac{\av_T(J_h(t)\e^{-i\lambda t})}T\qquad(\lambda\ne0).
+\]
+Replacing the phase by its cell value costs $o(1)$ in this mean
+because the mesh decays exponentially and the sampled local norms
+are bounded. The same approximation as above gives
+\[
+ A_h(\lambda)=\frac{m(i\lambda)}{i\lambda}(\e^{ih\lambda}-1).
+\]
+Division by the last factor fails at ordinates in $(2\pi/h)\Z$.
+Extend $b(y)$ by zero away from integral prime powers.
+
+We use a difference of two Landau explicit formulas.
+\begin{proposition}\label{inversion}
+For every real $y>1$,
+\[
+ b(y)-b(\e^h y)=
+   \lim_{R\to\infty}\frac{\pi}{R}
+   \sum_{0<|\gamma|\le R} i\gamma A_h(\gamma)y^{i\gamma}.
+\]
+Consequently the band observations determine every $b(y)$.
+\end{proposition}
+\begin{proof}
+Integrate $F(z)y^z(1-\e^{hz})$ upwards on $\Rea z=\sigma$,
+$1/2<\sigma<1$, from height $-R$ to $R$, and divide by $2Ri$.
+Absolute Dirichlet convergence gives the left side in the limit.
+Move to $-\sigma$ at the heights used in Lemma~\ref{integrated}.
+The horizontal sides cost $O_{y,h}(\log^2 R/R)$.
+By the functional equation the reflected logarithmic derivative
+is a sum of $-F(\sigma-iv)$, constants and logarithmic derivatives
+of gamma functions at $1\pm(\sigma-iv)$, with fixed coefficients.
+Each Dirichlet term has nonzero frequency $\log(ny)$ or
+$\log(ny)+h$. The gamma terms are $O(\log(2+|v|))$ with derivatives
+$O((1+|v|)^{-1})$, so their averages with the two nonconstant phases
+also vanish by integration by parts.
+
+The pole at zero is killed. The remaining residues are
+$m(i\gamma)(\e^{ih\gamma}-1)y^{i\gamma}$, giving the formula.
+Adjacent good heights suffice for the full limit by the unit zero
+count and the bound $|i\gamma A_h(\gamma)|\le2|m(i\gamma)|$.
+Iteration recovers $b(y)$ because $b(\e^{jh}y)\to0$.
+\end{proof}
+
+In particular $h=\log2$ and an odd prime $y=p$ give $b(2p)=0$.
+If the spectral sum in \eqref{window} vanishes, all $b(p)$
+vanish. Thus $\sum_i c_i a_i(p)=0$ at every common good prime.
+For pairwise nonisogenous curves the corresponding $\ell$-adic
+representations are absolutely irreducible and pairwise distinct
+by the isogeny theorem and semisimplicity \cite{falt}. Indeed
+$\operatorname{End}_{\Q}(E_i)=\Z$ even in the CM case.
+The nullspace of the rational trace rows has a rational basis since
+a finite subset spans all the rows. A rational relation would hold
+on the whole Galois group by Chebotarev density, contradicting
+independence of distinct irreducible characters in characteristic zero.
+Hence all $c_i=0$. Vanishing of $\mathcal V$ implies the same conclusion.
+Isogenous curves have equal local factors and conductors.
+This completes Theorem~\ref{band}.
+
+\section{Short windows and recovery of the zeros}
+
+Here the available data are only differences. Put
+\[
+ 0<\alpha<\min\{1/2,1/(2A)\},\qquad h(t)=\e^{-\alpha t},\qquad
+ J[g](t)=\frac{t}{h(t)}\{g(t+h(t))-g(t)\}.
+\]
+Each product uses primes in $(x,x\exp(x^{-\alpha})]$, an
+interval of length asymptotic to $x^{1-\alpha}$.
+
+\begin{theorem}\label{short}
+Suppose the observations are $J[f](s_n)+e_n$ with
+$\sum_{t_{n+1}\le T}w_n|e_n|^2=O(T)$. The observations and their
+locations determine every $b(y)$ and every nonzero signed
+multiplicity $m(z)$, without a hypothesis on the zeros. Recovery
+uses the infinite sequence and analytic continuation. We give
+no finite-data stability bound. For the exact samples, unless the coefficients
+sum to zero within each rational isogeny class, for every fixed real
+$d$ we have
+\begin{equation}\label{diverge}
+ \lim_{T\to\infty}\frac1T\av_T(|J[f]-d|^2)=+\infty .
+\end{equation}
+For two curves with coefficients $1,-1$, the statistic at $d=0$
+is therefore identically zero or tends to infinity.
+\end{theorem}
+
+The division by $h(t)$ compensates for the small difference of
+phases at each fixed ordinate. The proof must do this before passing
+to a limit in the zero series. Compare the preservation of Mellin
+poles by sparse quadrature in \cite{holtz,park} and the fourth-power test in \cite[Theorem 12.3]{liu}. We will recover a
+strip of zeros at a time, subtract their contributions at the
+actual sample points, and repeat. The last step allows errors of
+bounded mean square even when they have persistent frequencies.
+
+\subsection{Subtracting a known part of the spectrum}
+
+Suppose all terms with $\Rea z>b$ have already been recovered,
+$0\le b\le1/2$. Start with $b=1/2$ and the empty sum. For $v\ge2$
+define
+\begin{align*}
+ V_>(v)&=-\sum_{\Rea z>b}m(z)\e^{zv}/z^2,
+ &\eta(v)&=\e^{-2\lfloor v\rfloor},\\
+ B_>(v)&=\frac{V_>(v+\eta(v))-V_>(v)}{\eta(v)},
+ &f_>(v)&=-\frac{B_>(v)}v-\int_2^v\frac{B_>(u)}{u^2}\dd u .
+\end{align*}
+These definitions use absolutely convergent series. The forward
+difference specifies values even at the chosen sample points.
+Write $B_*=B-B_>$, $g=f-f_>$, $V_*=V-V_>$. Subtracting
+$J[f_>](s_n)$ from the observations gives the samples of $J[g]$
+with the same errors. Discard any initial cells below $2$.
+
+\begin{lemma}\label{residual}
+For integral $Y\ge 2$ and a fixed constant $C_1$ sufficiently large,
+\begin{align}
+ \sup_{[Y,Y+1]}(|B_*|+|g|)&\ll (1+Y)^{C_1}\e^{bY},\label{resup}\\
+ \|B_*-V_*'\|_{2,[Y,Y+1]}&\ll (1+Y)^2\e^{-Y/2},\label{resder}\\
+ \|J[g]^\flat-J[g]\|_{2,[Y,Y+1]}&\ll (1+Y)^{C_1}
+ \left(\e^{(b+\alpha-1/(2A))Y}+\e^{(\alpha-1/2)Y}\right).
+ \label{resinterp}
+\end{align}
+Here the flat extension uses the exact values of $J[g]$, and
+\eqref{resinterp} is for sufficiently large $Y$.
+\end{lemma}
+
+\begin{proof}
+On $[Y,Y+1)$ apply the forward difference from Lemma~\ref{sampling}
+to $V_*$ with step $\e^{-2Y}$. It approximates $B_*$ within
+$O(Y\e^{-Y/2})$. The zero blocks that remain have real part at most
+$b$. Thus \eqref{sup} and \eqref{osc} hold for $B_*$ with $b$ in
+place of $\beta$. If an interval touches an integer where the
+step changes, charge its whole oscillation to the supremum bound.
+There are boundedly many such intervals and their lengths are
+at most $\delta$. Partial summation gives \eqref{resup} since
+\begin{equation}\label{resparts}
+ g(v)=-B_*(v)/v-\int_2^v B_*(u)u^{-2}\dd u + C_2+(f+S)(v)
+\end{equation}
+for a constant $C_2$.
+
+For \eqref{resder} compare $B_>$ with $V_>'$ in local $L^2$.
+On the dyadic block of size $M$ the derivative series has norm
+$\ll \e^{Y/2}\log(2M)/\sqrt M$ by the proof of
+Lemma~\ref{sampling}. The difference from its forward average
+satisfies the same bound multiplied by $O(\min(1,M\e^{-2Y}))$,
+using the next derivative for the low blocks. Summing on both
+sides of $M=\e^{2Y}$ gives $O((1+Y)\e^{-Y/2})$. The finitely many
+low terms satisfy the same bound. Now $V'=B$ almost everywhere.
+
+We need a local estimate for the correction in \eqref{resparts}.
+For $I\subset[Y,Y+2]$ of length at most $\delta$,
+\[
+ \operatorname{osc}_I(f+S)\ll (1+Y)(\delta+\e^{-Y/2}).
+\]
+Indeed at $\log p$ the first powers cancel for large $Y$, leaving
+a geometric tail $O(1/p)$ per prime. At $j\log p$ for $j\ge2$
+there are $O(1+\delta\e^{Y/j}/j)$ possible integers $p$, with
+individual weights $O(\e^{-Y/2}/j)$. Sum over $j\ll1+Y$.
+Enlarging the constant covers bounded $Y$.
+
+Use this estimate and the oscillation bound for $B_*$ in
+\eqref{resparts}, first on the cells and then on their images under
+$t\mapsto t+h(t)$. The map is increasing with derivative between
+$1/2$ and $1$, so lengths are comparable and interiors remain
+disjoint. Grouping over boundedly many adjacent slabs, we obtain
+a weighted oscillation norm for each of the two values of $g$
+bounded by a polynomial in $Y$ times
+$\e^{bY}\sqrt\delta+\e^{-Y/2}$. Here $\delta\ll_A\e^{-Y/A}$.
+The prefactor $t/h(t)$ and its derivative are $O((1+Y)\e^{\alpha Y})$.
+Using \eqref{resup} for the change in this prefactor gives
+\eqref{resinterp}.
+\end{proof}
+
+\subsection{A kernel with no missing frequencies}
+
+Use the compactly supported function and its transform
+\[
+ k(u)=\e^u(1-|u|)_+,\qquad
+ L_k(z)=\int k(u)\e^{zu}\dd u
+   =\left(\frac{2\sinh((1+z)/2)}{1+z}\right)^2 .
+\]
+For $|\Rea z|\le1/2$ this transform never vanishes and is
+$O((1+|\Ima z|)^{-2})$. Denote the residual observed step function
+by $D_b=J[g]^\flat+E$, where $E$ takes the value $e_n$ on cell $n$.
+Set $\mathcal K D(T)=\int k(t-T)D(t)\dd t$ for large $T$. Choose
+\[
+ 0<\epsilon<\min\{\alpha,1/(2A)-\alpha,1/2-\alpha\}.
+\]
+We claim that the exact residual satisfies
+\begin{equation}\label{strip}
+ \mathcal K(J[g]^\flat)(T)=\sum_{\Rea z\le b}m(z)L_k(z)\e^{zT}
+       +O(\e^{(b-\epsilon)T})+o(1),
+\end{equation}
+including the central term. First \eqref{resinterp} permits
+substitution of $J[g]$ at the stated cost.
+
+To check the variable shift set $G(t)=t k(t-T)$ and write
+$v+h(v)=t$. After changing variables, the multiplier of $g(t)$
+in the integral is
+\[
+ \frac{G(v)}{h(v)(1-\alpha h(v))}-\frac{G(t)}{h(t)} .
+\]
+It equals $-G'(t)$ up to $O(T\e^{-\alpha T})$ away from
+$O(\e^{-\alpha T})$ neighborhoods of $T-1,T,T+1$.
+Indeed $1/h(t)=\exp(\alpha h(v))/h(v)$, so the two terms
+of order $\alpha G$ cancel in Taylor's formula. In the omitted
+neighborhoods the Lipschitz bound gives $O(T)$ for both the
+multiplier and $G'$. The support lies in $[T-2,T+2]$.
+By \eqref{resup} the integrated error is $O(\e^{(b-\epsilon)T})$.
+
+In $-\int gG'$ insert \eqref{resparts}. Lemma~\ref{tail} makes
+the correction constant up to an error smaller than any inverse
+power of $T$. Integration by parts cancels the terms with $k/t$,
+leaving $\int B_*(t) k'(t-T)\dd t+o(1)$. By \eqref{resder}
+this equals
+\[
+ -\int V_*(t)\dd k'(t-T)+o(1).
+\]
+The measure includes the jumps of $k'$. Now use
+Lemma~\ref{integrated} and integrate every exponential twice by
+parts. The original series converges uniformly on this compact
+interval and $k'$ has finite variation. The quadratic term gives
+$rL_k(0)$ and the linear and constant terms give zero.
+This proves \eqref{strip}.
+
+\subsection{Iteration and errors in the observations}
+
+For fixed large $T_0$ the Laplace integral of $\mathcal K D_b(T)$ over
+$[T_0,\infty)$, initially defined for $\Rea s>b$, has a meromorphic
+continuation to $\Rea s>\max(0,b-\epsilon)$. Indeed the series in
+\eqref{strip} gives
+\[
+ \sum_{\Rea z\le b}m(z)L_k(z)\frac{\e^{(z-s)T_0}}{s-z}.
+\]
+This converges normally off its poles by the unit zero count.
+The remainder has a holomorphic transform in the asserted region.
+So does $\mathcal K E$, since $\int_{T_0}^R|E|^2\ll R$ by extending
+to the next complete cell, and hence $\mathcal K E(R)=O(\sqrt R)$.
+Thus the poles and residues give precisely the missing terms
+in this strip, since $L_k(z)\ne0$. Replace $b$ by
+$\max(0,b-\epsilon)$ and recompute the subtracted observations.
+This is a finite number of steps, possibly recovering infinitely
+many poles at each step. Reflection supplies all negative real parts.
+
+At $b=0$ the negative real parts in \eqref{strip} contribute
+$o(1)$ by dominated convergence. The remaining series converges
+absolutely and uniformly. Hence for any real $\lambda$,
+\[
+ \lim_{R\to\infty}\frac1R\int_{T_0}^R
+ \mathcal K(J[g]^\flat)(t)\e^{-i\lambda t}\dd t
+   =m(i\lambda)L_k(i\lambda).
+\]
+For the observed data put
+\[
+ a_R(\lambda)=\frac{1}{R L_k(i\lambda)}
+    \int_{T_0}^R \mathcal K D_0(t)\e^{-i\lambda t}\dd t.
+\]
+By interchanging the integral for the error term, we have
+\[
+ a_R(\lambda)=m(i\lambda)+
+ \frac1R\int_{T_0}^R E(t)\e^{-i\lambda t}\dd t+o_\lambda(1).
+\]
+Only two bounded endpoint strips are changed in this interchange,
+at cost $O_\lambda(R^{-1/2})$ by Cauchy--Schwarz.
+
+The endpoint error vanishes for each fixed frequency before any
+limit over sets of frequencies is taken. This order matters since
+$|L_k(i\lambda)|$ tends to zero.
+
+Take a simultaneous cluster value $a(\lambda)$ of these observations
+as $R\to\infty$, using the product of the closed bounded coordinate
+disks and the finite intersection property for the closures of tails.
+A convergent subsequence in all coordinates is unnecessary.
+Then $a(\lambda)=m(i\lambda)+q(\lambda)$ with
+$\sum_{\lambda\in\R}|q(\lambda)|^2<\infty$. Indeed for any finite set
+of distinct frequencies the Gram matrix in normalized measure tends
+to the identity. Bessel's inequality bounds the sum of the squared
+error coefficients on this set by the same upper mean square of $E$.
+Taking the supremum over finite sets proves the claim.
+
+For $y>1$ recover
+\begin{equation}\label{noisy}
+ b(y)=-\lim_{R\to\infty}\frac{\pi}{R}\left(
+ \sum_{\substack{|\Ima z|\le R\\\Rea z\ne0}}m(z)y^z+
+ \sum_{\substack{|\lambda|\le R\\|a(\lambda)|>R^{-1/2}}}
+                a(\lambda)y^{i\lambda}\right).
+\end{equation}
+With the true line coefficients and no threshold this is exactly
+the contour argument of Proposition~\ref{inversion} with multiplier
+$1$ in place of $1-\e^{hz}$. Every pole of $F$ inside this contour has residue $-m(z)$,
+including the center when present. The unit count and $|y^z|\le\sqrt y$
+again allow all heights. For the replacement, there are $O(R\log(2R))$
+true line ordinates and at most $O(R)$ extra retained frequencies
+by square summability. On their union the total absolute error from
+$q$ is $O(\sqrt{R\log(2R)})$. Discarded values of $a$ on the true
+ordinates cost at most $O(\sqrt R\log(2R))$. Both are $o(R)$, so
+every cluster choice gives the same answer. The recovered Dirichlet
+series determines $F$ by continuation and hence all its residues
+in the critical strip. For a single curve with coefficient one put
+$u_p=pb(p)/\log p$ and $v_p=p^2 b(p^2)/\log p$.
+The local denominator in $X=p^{-s}$ is then
+$1-u_pX+(u_p^2-v_p)X^2/2$, also at bad primes.
+
+\subsection{Divergence for every large length}
+
+If $\beta>0$, use \eqref{strip} at $b=\beta$ with no subtraction or
+errors. The supremum of $|\mathcal K(J[f]^\flat)|$ on $[T_0,R-1]$
+has exponential rate $\beta$. To see the lower bound, repeat
+Lemma~\ref{growthlemma} with a target of real part $b_0$ tending to
+$\beta$. The coefficients $m(z)L_k(z)$ are absolutely summable
+and the target coefficient is nonzero. The remainder after the
+bounded translations and averages is
+$O(1+\e^{(\beta-\epsilon)R})$. Choose the averaging proportion
+$\xi>0$ so small that $b_0(1-2\xi)>\max(0,\beta-\epsilon)$, then
+let $b_0$ tend to $\beta$ and $\xi$ to zero. By Cauchy--Schwarz this
+supremum is at most $\|k\|_2\|J[f]^\flat\|_{2,[T_0-1,R]}$.
+Taking $R$ at the last complete endpoint proves \eqref{diverge},
+since the constant $d$ costs only $O_d(\sqrt R)$ in norm.
+
+When $\beta=0$, suppose instead the means in \eqref{diverge} stay
+bounded along some sequence of lengths. Take $R$ at the corresponding
+last complete endpoints. The step function $J[f]^\flat$ then has
+squared norm $O(R)$ up to $R$. Use the exact Fourier limit above
+ending at $R-1$ and the same endpoint argument, now for
+$J[f]^\flat$ itself. The normalized Fourier coefficients of
+$J[f]^\flat$ tend along this sequence to $m(i\lambda)$. Bessel's
+inequality gives $\sum_\gamma|m(i\gamma)|^2<\infty$.
+In the exact contour formula for $b(y)$ the sum before division by
+$R$ is then $O(\sqrt{R\log(2R)})$ by Cauchy--Schwarz. All $b(y)$
+vanish. Character independence as above forces cancellation within
+each isogeny class. This completes Theorem~\ref{short}.
+\hfill$\square$
+
+\section{A nearby product at every cutoff}
+
+For one curve include the bad factors and use
+\[
+ L_t(z)=\prod_{p\le\e^t}L_p(E,1+z/t),\quad a=\log 2,\quad
+ Q(t)=\frac{L_t(a)^2}{L_t(0)},\qquad \Phi(u)=2\e^{-au}-1.
+\]
+Here $L_p$ is the reciprocal local polynomial, so $L_t(0)$ is the
+inverse point-count product with bad factors added. Define
+$J(u)=(\Phi(u)-1)/u$ by continuity at zero. Put
+\[
+ K_Q=\log |L_E^*|-r\gamma_{\rm Eu}
+          -r\int_0^1J(u)\dd u-\frac12\int_1^2\Phi(u)\frac{\dd u}u.
+\]
+
+\begin{theorem}\label{shift}
+Assume all zeros of $\Lambda(E,s)$ have real part $1$. For every
+large real $t$, including logarithms of primes,
+\[
+ \log Q(t)=-r\log t+K_Q+\frac{2aH_1}t
+       +\frac{a^2 H_2+aY(t)}{t^2}+O_E(t^{-3}).
+\]
+In particular the limit superior of
+$t^2(\log Q(t)+r\log t-K_Q-2aH_1/t)-a^2H_2$
+is $a\sum_{\gamma\ne0}m(i\gamma)/\gamma^2$.
+\end{theorem}
+\begin{proof}
+The real leading value $L_E^*$ is positive by continuation from
+the right. In the prime-power cutoff use the weight
+$\Phi(\log n/t)$ on $b(n)/\log n$. The resulting sum is
+\[
+ S(t)-\frac{B(t)}t-\frac1{t^2}\int_0^t B(v)J'(v/t)\dd v ,
+\]
+by $J(1)=-1$. Passing to the prime cutoff adds
+$-\frac12\int_1^2\Phi(u)\dd u/u+O_E(t^{-3})$
+by the proof of Lemma~\ref{tail}, with weight $\Phi(2\log p/t)$
+in partial summation. Higher powers still have bounded weight.
+
+Insert \eqref{point} and $B=-rt-H_1+W$. The endpoint $W(t)/t$
+cancels exactly. The deterministic additions to $-r\log t+K$ before
+the prime correction are $-r\int_0^1J(u)\dd u-H_1J(0)/t$.
+The two remaining terms are
+\[
+ -\int_t^\infty W(v)\frac{\dd v}{v^2}
+ -\frac1{t^2}\int_0^t W(v)J'(v/t)\dd v .
+\]
+Integrate both by parts using \eqref{primitive}.
+The first term equals $Y(t)/t^2+O(t^{-3})$.
+The second equals
+$(H_2J'(0)-Y(t)J'(1))/t^2+O(t^{-3})$.
+Indeed $Y$ has a bounded primitive by absolute summation with
+one further inverse ordinate. The decaying remainder in
+\eqref{primitive} is integrable, including its bounded extension
+down to zero. Finally $J(0)=-2a$, $J'(0)=a^2$ and $J'(1)=1-a$.
+For the limit superior use positivity of the coefficients and
+simultaneous recurrence of finitely many phases to one by Dirichlet
+approximation, then absolute convergence of the tail.
+\end{proof}
+
+\paragraph{The remaining pointwise step.}
+For a single curve under its Riemann hypothesis, \eqref{error} gives
+the exact missing estimate for the analytic-rank prediction,
+\[
+ B(t)+rt=o(t)\qquad(t\to\infty\text{ through all real values}).
+\]
+Our estimates give bounded mean square on each unit interval and
+a pointwise $O_E(t^2)$ bound. The sampling estimate still allows a
+large error concentrated in a very small part of a cell. The factor
+$\Phi(1)=0$ removes precisely the endpoint in Theorem~\ref{shift}.
+The original weight is one there. Neither the fitted variance nor
+the nearby product proves Conjecture A.
+
+\section*{Finite checks}
+The accompanying program constructs local factors by point counting,
+checks the two cutoff identities and the endpoint cancellation,
+tests the fitted variance on a finite model with a frequency hidden
+by doubling, and checks the short-window kernel and threshold rule
+on synthetic data. Run \texttt{sh verify.sh} in the
+source directory. These checks do not establish any limiting estimate.
+
+\section*{AI assistance and verification}
+OpenAI
+Codex and parallel research agents developed and checked the
+arguments, software and exposition. The proofs have not undergone
+independent human review or formal verification. Priority remains
+subject to further checks.
+
+\smallskip
+\noindent Original manuscript completed 29 December 2026, 23:28:14 UTC.
+Public version dated 29 December 2026, 23:54:10 UTC (15:54:10 PST).
+\par\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/prime-windows}{\texttt{ZachL111/open-conjectures-public/problems/prime-windows}}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{bsd} B. J. Birch and H. P. F. Swinnerton-Dyer,
+Notes on elliptic curves. II, J. Reine Angew. Math. \textbf{218}
+(1965), 79--108.
+\bibitem{gold} D. Goldfeld, Sur les produits partiels eul\'eriens
+attach\'es aux courbes elliptiques, C. R. Acad. Sci. Paris S\'er. I
+Math. \textbf{294} (1982), 471--474.
+\bibitem{sheth} A. Sheth,
+\href{https://arxiv.org/abs/2312.05236}{Euler product asymptotics for
+$L$-functions of elliptic curves}, Int. Math. Res. Not. (2025), rnaf214.
+\bibitem{conrad} K. Conrad,
+\href{https://kconrad.math.uconn.edu/articles/eulerprod.pdf}{Partial Euler
+products on the critical line}, Canad. J. Math. \textbf{57} (2005), 267--297.
+\bibitem{kr} J. Kaczorowski and O. Ramar\'e, Almost periodicity of
+some error terms in prime number theory, Acta Arith. \textbf{106}
+(2003), 277--297.
+\bibitem{twin} twinheterodox,
+\href{https://hexagonmath.org/2612.04721v1}{Simultaneous crossings
+of elliptic curve prime products}, Hexagon preprint 2612.04721v1 (2026).
+\bibitem{ecpoints} \texttt{KyleJKistner/ecpoints},
+\href{https://github.com/KyleJKistner/ecpoints/blob/f25430b7217795d4ab9957aba62367c6c3343fd1/papers/twists/product.tex}
+{The sharp Euler product on geometric progressions}, in
+\emph{Three questions after rank BSD}, working draft, 19 December 2026.
+\bibitem{torsor} \texttt{1337isnot1337/bsd-further},
+\href{https://github.com/1337isnot1337/bsd-further/blob/320679dba9852a7791e9bf854816601d271c49a7/strong-bsd/notes/torsor-duality.md}
+{What a count of Weil--Ch\^atelet classes measures}, working note,
+\S5, revision \texttt{320679dba985}.
+\bibitem{samplingpaper} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/a4351257abe5ecdef1408ca75ab2a52337a94e5a/problems/bsd-sampling}
+{Sparse Euler products and the original Birch and Swinnerton-Dyer
+conjecture}, Open Conjectures, preprint 195 (2026).
+\bibitem{akbari} A. Akbari Esfahani,
+\href{https://github.com/aakbarie/SPTB-RiemannHypothesis/blob/00e3b7aba661a5adcddcc4219e66f662409c1540/paper_spectral/Paper-III-v6.tex}
+{Spectral rigidity from finite samples}, Paper III, v6, GitHub
+preprint (2026), especially sections B and 5.
+\bibitem{holtz} O. Holtz,
+\href{https://arxiv.org/abs/2612.03144v1}{The Riemann Hypothesis for
+humans}, arXiv:2612.03144v1 (2026), \S2.
+\bibitem{park} J. Park,
+\href{https://arxiv.org/abs/2612.25953v1}{Farey discrepancy, Gaussian
+smoothing, and sparse sampling of the zeta-zero boundary},
+arXiv:2612.25953v1 (2026), \S4.
+\bibitem{liu} B. Liu,
+\href{https://hexagonmath.org/pdf/2612.02665v1}{Two alternative proofs
+of Artin holomorphy and applications}, Hexagon preprint 2612.02665v1 (2026).
+\bibitem{cac} P. Caceres,
+\href{https://hexagonmath.org/2611.00351v1}{Cross-energy of Dirichlet
+partial sums, Part 38. The energy of the Chebyshev race},
+Hexagon preprint 2611.00351v1 (2026).
+\bibitem{farmer} D. W. Farmer, A. Pitale, N. C. Ryan and R. Schmidt,
+\href{https://arxiv.org/abs/1305.3972}{Multiplicity one for $L$-functions
+and applications}, arXiv:1305.3972v2.
+\bibitem{bcdt} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+On the modularity of elliptic curves over $\Q$. Wild 3-adic exercises,
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+\bibitem{kt} I. Kaneko and J. Thorner,
+\href{https://arxiv.org/abs/2203.09515}{Highly uniform prime number
+theorems}, Ann. Inst. Fourier \textbf{75} (2025), 1901--1923.
+\bibitem{falt} G. Faltings, Endlichkeitss\"atze f\"ur abelsche
+Variet\"aten \"uber Zahlk\"orpern, Invent. Math. \textbf{73} (1983),
+349--366. Erratum, \textbf{75} (1984), 381.
+\bibitem{gln} Anonymous,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean}
+{\texttt{constantterm/gln}}, revision \texttt{2e2c0bfdd88e}, lines
+23636--23638, 24284--24301 and 37634--37667 of \texttt{Challenge.lean}.
+See the \href{https://math.mit.edu/~drew/gln/}{verification report}
+of A. V. Sutherland, consulted 29 December 2026.
+\bibitem{rh} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}
+{The Riemann hypothesis for elliptic curves over $\Q$ and their
+symmetric powers}, preprint, 19 December 2026.
+\bibitem{strong} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026}
+{The strong Birch and Swinnerton-Dyer conjecture for elliptic curves
+over $\Q$}, preprint, 25 December 2026.
+\end{thebibliography}
+\end{document}
