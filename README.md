@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-29T23:50:22Z` (`29 December 2026, 23:50 UTC` / `15:50 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 199 public preprints (1609 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-29T23:52:36Z` (`29 December 2026, 23:52 UTC` / `15:52 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 200 public preprints (1620 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -29,7 +29,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
-- **Automorphic Forms and L-functions:** 11 papers
+- **Automorphic Forms and L-functions:** 12 papers
 - **Elliptic Curves and Frobenius Traces:** 2 papers
 
 ## Lean 4.33.1 Formalizations
@@ -100,7 +100,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (199 Preprints)
+## Published Papers (200 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -305,6 +305,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 197 | [The Weyl–Schanuel law and Sato–Tate for the universal family of cusp forms](problems/weyl-schanuel/weyl-schanuel.pdf) | Proposed unrestricted counting law over number fields and universal-family Sato–Tate. Includes prime-power conductors, growing primes and a Gaussian trace limit. | [Code & checks](problems/weyl-schanuel/) | 14 | `2026-12-29 23:47:39Z` | `2026-12-29 23:32:55Z` |
 | 198 | [The rank of the twists in a weak converse theorem](problems/converse-twists/converse-twists.pdf) | Conditional lower bounds on testing ranks. For degree 13 and rank-two twists the construction needs a zero-free region for Rankin–Selberg pairs. | [Code & checks](problems/converse-twists/) | 9 | `2026-12-29 23:47:39Z` | `2026-12-29 23:34:14Z` |
 | 199 | [Quantum unique ergodicity on moving horocycles](problems/horocycle-que/horocycle-que.pdf) | Proposed uniform horocycle estimates for a density-one family of Maass forms and a transition in height moments through order 13. The full-sequence results assume specified zero-free regions. | [Code & checks](problems/horocycle-que/) | 18 | `2026-12-29 23:50:22Z` | `2026-12-29 23:40:56Z` |
+| 200 | [Affine pair correlation and strongly distinct zeros of L-functions](problems/affine-zeros/affine-zeros.pdf) | Under RH for both functions, a positive proportion of distinct automorphic zero ordinates stay at least c/log T from every zero ordinate of a Dirichlet L-function in a different twist class. Moving comparisons use an additional twist hypothesis. | [Code & checks](problems/affine-zeros/) | 11 | `2026-12-29 23:52:36Z` | `2026-12-29 23:50:59Z` |
 
 ## Lean Proof Status
 
@@ -511,6 +512,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 197 | [The Weyl–Schanuel law and Sato–Tate for the universal family of cusp forms](problems/weyl-schanuel/weyl-schanuel.pdf) | Not yet verified |  |
 | 198 | [The rank of the twists in a weak converse theorem](problems/converse-twists/converse-twists.pdf) | Not yet verified |  |
 | 199 | [Quantum unique ergodicity on moving horocycles](problems/horocycle-que/horocycle-que.pdf) | Not yet verified |  |
+| 200 | [Affine pair correlation and strongly distinct zeros of L-functions](problems/affine-zeros/affine-zeros.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

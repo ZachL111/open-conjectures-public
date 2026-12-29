@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:50:22Z` (`2026-12-29T15:50:22-08:00`)
+Last updated: `2026-12-29T23:52:36Z` (`2026-12-29T15:52:36-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 199 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 200 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -778,6 +778,14 @@ Run `sh verify.sh` in the paper directory with Python 3, SymPy 1.14.0 and mpmath
 |---|---|
 | [199. Quantum unique ergodicity on moving horocycles](problems/horocycle-que/) | Checks 366 interval counts, Hecke expansions through power 13, 110 moment exponents, angular integrals and Airy profiles. The asymptotic estimates require the written arguments. |
 
+### Preprint 200
+
+Run `sh verify.sh` in the paper directory with Python 3.10 or later. The program checks finite examples and needs only the standard library. The general arguments remain unrefereed.
+
+| Paper | Checks |
+|---|---|
+| [200. Affine pair correlation and strongly distinct zeros of L-functions](problems/affine-zeros/) | Checks 36 Fourier moment identities, 300 affine iterations and 38,406 tests with repeated or shared targets. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -795,4 +803,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 199 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 200 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

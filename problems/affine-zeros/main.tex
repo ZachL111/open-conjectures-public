@@ -1,0 +1,819 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Affine pair correlation and strongly distinct zeros of L-functions},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Strongly distinct zeros}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PG}{\mathrm{PGL}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\art}{\textup{(A)}}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Affine pair correlation and strongly\\[3pt] distinct zeros of $L$-functions\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:52:36 UTC (15:52:36 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\av}{\mathop{\mathrm{Av}}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\begin{abstract}
+A zero of order two at a simple zero of another function contributes
+to a multiplicity difference, but the two locations coincide.
+We give a conditional positive-proportion result for genuinely
+different locations. Let $A$ be a fixed cuspidal automorphic
+$L$-function over $\Q$ and $B$ a primitive Dirichlet $L$-function
+in a different twist class. Assuming RH for both functions, and
+using the prime coefficient estimates specified below, every high
+window of length $H\ge T^{1-\eta}$, $H\le T$, contains
+$\gg H\log T$ distinct ordinates of $A$ at distance $\gg1/\log T$
+from every ordinate of $B$, for some $\eta>0$.
+
+We also prove a restricted Fourier support formula for pair
+correlation under moving affine changes of height. For zeta it
+gives a quantitative obstruction to translating or rescaling a
+zero list onto itself. The proof of separation uses a signed test
+of the source zeros to rule out equality in a nonnegative mixed
+pair bound.
+\end{abstract}
+
+\section{Results}
+
+Write $A=L(s,\pi)$ for a fixed unitary cuspidal representation of
+$\GL_d(\mathbb A_\Q)$ and $B=L(s,\chi)$ for a primitive Dirichlet
+character, allowing $B=\zeta$. Use unitary normalization with center
+$1/2$. Denote by $\Gamma_A,\Gamma_B$ the multisets of imaginary parts
+of nontrivial zeros. A sum counts multiplicity unless otherwise
+stated. A count of locations counts an ordinate once. We assume RH
+for $A,B$ and use the coefficient inputs in Section~\ref{sec:input}.
+We take either $A=B$ or $\pi$ inequivalent to all imaginary norm
+twists of $\chi$. The latter condition is automatic when $d\ge2$.
+
+\begin{theorem}[Separation of locations]\label{th:sep}
+Suppose $A,B$ are in different twist classes. There exist
+$c,\eta>0$ such that for all sufficiently large $T$ and
+$T^{1-\eta}\le H\le T$,
+\[
+ \#\left\{\gamma\in\Gamma_A\cap[T,T+H]\ \text{distinct}:
+    \inf_{\gamma'\in\Gamma_B}|\gamma'-\gamma|>
+      \frac{c}{\log T}\right\}\ \ge cH\log T .
+\]
+\end{theorem}
+
+For example, let $\Delta$ be Ramanujan's weight twelve cusp form.
+Take $A=L(s,\operatorname{Sym}^k\Delta)$ in unitary normalization
+for any fixed $k\ge1$, and $B=\zeta$. Newton and Thorne \cite{NT}
+give cuspidality, and Deligne's bound gives the tempered finite
+parameters in this example. Thus the only RH assumptions in this
+application are those on the symmetric power and on zeta. The
+constant can depend on $k$. No simple-zero assumption is made.
+Banks \cite{Banks} already treats this example unconditionally
+for nonvanishing in short intervals.
+
+Here is a version allowing the comparison window to move. Write
+\[
+ L=\log T,\quad r=L/(2\pi),\quad
+ F(t)=V+a(t-Y),\quad
+ D=r\bigl(|V-Y|+H|a-1|\bigr).
+\]
+We allow $Y,V\asymp T$ with fixed positive comparison constants.
+In the moving results we additionally assume RH for
+$L(s,\pi\otimes\bar\chi)$, with the primitive local factors.
+For $A=B$ this additional function is $\zeta$.
+
+\begin{theorem}[Moving comparisons]\label{th:affine}
+Fix $0<a_0<1$. If $A=B$, fix $\kappa>0$ and require
+$D\ge\kappa$. For different twist classes no separation of the maps
+is required. There are $c,\eta>0$ such that for all sufficiently large $T$, whenever
+$T^{1-\eta}\le H\le T$ and $a_0\le a\le1+\eta$, at least $cH\log T$
+distinct $\gamma\in\Gamma_A\cap[Y,Y+H]$ satisfy
+\[
+                    \dist(F(\gamma),\Gamma_B)>c/\log T .
+\]
+The constants may depend on the fixed functions and the indicated
+fixed parameters, but are uniform in the maps, heights and lengths.
+\end{theorem}
+
+In particular, assuming RH for $\zeta$, for every $\kappa>0$ the
+conclusion applies to \emph{every} translation $t\mapsto t+\tau$
+with $2\pi\kappa/\log T\le|\tau|\le T/2$ and $Y=T$.
+Several starting zeros are allowed to seek the very same target.
+The proof does not rely on a one-to-one matching convention.
+For a fixed nonzero shift, Banks \cite{Shift} proves existence of
+an avoiding zero under RH. Ebadi \cite{Ebadi} treats simultaneous
+avoidance for two fixed shifts. Our assertion concerns one map
+at a time, with uniformity as its parameters vary.
+
+\subsection{The pair statistic}
+Write $\widehat f(u)=\int f(x)e^{-2\pi iux}\dd x$. For
+$W\in C_c^\infty((0,1))$ and a real even Schwartz function $f$,
+define
+\[
+ P_{A,B}(f;F)=\frac{1}{rH}\sum_{\gamma\in\Gamma_A}
+ W\left(\frac{\gamma-Y}{H}\right)
+ \sum_{\gamma'\in\Gamma_B} f\bigl(r(\gamma'-F(\gamma))\bigr).
+\]
+The diagonal is included. Write $w_0=\int W$ and
+$K_f(v)=\int |u|\widehat f(u)e^{2\pi iuv}\dd u$.
+
+\begin{theorem}[Affine pair correlation]\label{th:pair}
+Fix $0<\theta\le1$, $T^\theta\le H\le T$ and
+$a_0\le a\le 3/2$. Suppose $\supp\widehat f\subset[-\sigma,\sigma]$
+and, with a fixed positive margin,
+\begin{equation}\label{eq:support}
+                 \sigma\max\{a,(1+a)/2\}<\theta .
+\end{equation}
+Under the moving hypotheses,
+\begin{align}
+ P_{A,B}(f;F)
+ &=d w_0\widehat f(0) \notag\\
+ &\quad+\mathbf1_{A=B}\int W(x)
+ K_f\bigl(r(V-Y+(a-1)Hx)\bigr)\dd x+o(1).
+ \label{eq:pair}
+\end{align}
+The error is uniform over the stated parameters for $f,W$ fixed.
+When $Y=V$ no twist RH is needed. Also, for the identity map and
+the same source on both sides, in any degree,
+\begin{equation}\label{eq:self}
+ P_{A,A}(f;\mathrm{id})=
+ w_0\left(d^2\widehat f(0)+K_f(0)\right)+o(1)
+ \qquad(\sigma<\theta)
+\end{equation}
+under the source hypotheses alone.
+\end{theorem}
+
+The transition term in \eqref{eq:pair} tends to zero if $D\to\infty$.
+Indeed the two coefficients of its affine argument either give a
+uniformly diverging argument or a slope growing without bound along
+subsequences. In the latter case the set where the argument stays
+in a fixed bounded interval has vanishing length. Use decay of
+$K_f$ and the subsequence criterion. At $a=1$, $V=Y$, $A=B=\zeta$
+one recovers the restricted test form of Montgomery's formula.
+For $a=1/2$, $H=T$ one may take $\sigma<4/3$. This larger range is
+for the dilated comparison only. The method gives no extension of
+the identity-map support beyond one.
+
+\subsection{Relation to the conjectures}
+Montgomery \cite{Mont} introduced pair correlation for the zeta zeros.
+Rudnick and Sarnak \cite{RS} studied restricted correlations for
+automorphic functions. Chan \cite{Chan} and Rodgers \cite{Rodgers}
+treat shifts and differences, and Ye \cite{Ye} studies mixed
+correlations and arithmetic information at common scale. The
+variable slope in \eqref{eq:pair} requires controlling unequal
+integers with $\log m$ close to $a\log n$, uniformly even when
+$a$ tends to one.
+
+Perelli \cite[p.~107, Problem 7.2]{Perelli} distinguishes zeros at
+different points from the multiplicity discrepancies studied by
+Bombieri and Perelli \cite{BP}. Conrey, Ghosh and Gonek obtained a
+conditional positive proportion for two Dirichlet functions, as
+reviewed in \cite{Perelli}. Banks and Loftus \cite{BL} study unshared
+Dirichlet zeros. Banks \cite{Banks} gives an unconditional lower
+bound of order $HT^{-1/2}$, counted with multiplicity, for
+nonvanishing of a linear combination of Dirichlet functions at
+automorphic zeros in his range of short windows. Our result treats
+one comparison function, adds hypotheses, and obtains positive
+proportion in distinct locations with a spacing bound.
+
+Perelli's Conjecture 7.2 asks for an exceptional count $o(T\log T)$
+in the full Selberg class. The manuscript \cite{P22} reports a
+counterexample there using a constructed primitive factor.
+We work throughout with cuspidal automorphic functions and specific
+prime coefficient estimates. Even in this setting our conclusion
+falls short of density one. It is directional when $d>1$ and does
+not treat an arbitrary pair of higher degrees.
+
+The distinction between a standard $L$-function and a pair
+$L$-function is relevant here. The Langlands project \cite{GLN}
+motivated the question. We use the classical analytic hypotheses
+as stated above, without inferring them from the formal project.
+
+\section{Analytic inputs and local bounds}\label{sec:input}
+
+For $C=A$ or $B$, let $d_C$ be its degree and put
+\[
+ -\frac{C'}{C}(s)=\sum_{n\ge2}\frac{\Lambda_C(n)}{n^s},
+ \qquad \Lambda_C(p^k)=b_C(p^k)\log p .
+\]
+In particular $b_B(p^k)=\chi(p)^k$. We specify the inputs in order
+to separate the use of GRH from the arithmetic estimates. For
+$C,D$ among the two functions we use
+\begin{align}
+ \sum_p\sum_{k\ge2}\frac{|\Lambda_C(p^k)|^2}{p^k}&<\infty ,
+ \label{eq:H}\\
+ \sum_{p\le X}\frac{\overline{b_C(p)}b_D(p)}p
+ &=\mathbf1_{C=D}\log\log X+c_{C,D}+o(1).
+ \label{eq:ortho}
+\end{align}
+These follow from the estimates of Jiang
+\cite[Theorems 1.2, 1.3 and 8.6]{Jiang}, applied with a contragredient
+in \eqref{eq:ortho}. In \eqref{eq:H} the stronger power estimate
+at an exponent below one absorbs the logarithms, since the
+unramified Rankin--Selberg coefficient in the negative logarithmic
+derivative at $p^k$, divided by $\log p$, is $|b_C(p^k)|^2$.
+We use also the standard bound
+$|b_C(p^k)|\ll_C p^{k(1/2-\xi_C)}$ for some $\xi_C>0$
+\cite[\S2]{Jiang}, which handles the finitely many ramified primes.
+For tempered finite parameters \eqref{eq:H} is immediate and
+\eqref{eq:ortho} follows also by the fixed Rankin--Selberg prime
+number theorem \cite{KT}.
+
+Partial summation gives
+\begin{equation}\label{eq:L2}
+ \sum_{n\le X}\frac{|\Lambda_C(n)|^2}{n}
+       =\tfrac12(\log X)^2+o((\log X)^2).
+\end{equation}
+Indeed the constant term of \eqref{eq:ortho} cancels under partial
+summation and the $o(1)$ term costs $o((\log X)^2)$.
+The same computation for mixed coefficients has main term zero when
+the functions are distinct, with higher powers bounded by Cauchy.
+Thus for any fixed $M>0$, on $[0,M]$,
+\begin{equation}\label{eq:weak}
+ \frac1{L^2}\sum_{2\le n\le T^M}
+ \frac{\overline{\Lambda_C(n)}\Lambda_D(n)}n\,
+ \delta_{\log n/L}\ \longrightarrow\
+ \mathbf1_{C=D}\,u\dd u
+\end{equation}
+weakly. The total variations are bounded and their limsup on
+$[0,\epsilon]$ is $O(\epsilon^2)$.
+
+\subsection{The explicit formula}
+For real even Schwartz $h$ with smooth compactly supported Fourier
+transform write $Z_C(h;t)=\sum_{\gamma\in\Gamma_C} h(r(\gamma-t))$.
+Uniformly for $t\asymp T$,
+\begin{align}
+ Z_C(h;t)&=d_C\widehat h(0)-D_C(h;t)-\overline{D_C(h;t)}
+                  +O_{C,h}(L^{-1}),\label{eq:EF}\\
+ D_C(h;t)&=\frac1L\sum_{n\ge2}\frac{\Lambda_C(n)}{\sqrt n}
+             \widehat h(\log n/L)n^{-it}.\notag
+\end{align}
+This is the explicit formula in the normalization of
+\cite{RS,IK}. The factor $1/(2\pi r)$ is $1/L$. Stirling's
+formula on translating the gamma integral gives the displayed
+constant since $\log t=L+O(1)$. The parts outside $|v-t|\le t/2$
+are negligible by Schwartz decay against logarithmic growth.
+For a pole with ordinate $t_0$ (possibly a fixed imaginary
+translation of the zeta pole), evaluations at $r(t_0-t\pm i/2)$
+are negligible by
+repeated Fourier integration by parts, since the exponential growth
+from the fixed bandwidth is at most a fixed power of $T$.
+The same estimates are uniform for a bounded family of test
+functions with common Fourier support and bounded smooth seminorms.
+
+The unit-interval zero count is $O_C(\log(2+|t|))$ by the usual
+zero-counting formula. Also, if $t$ ranges over an interval of length
+$\asymp H$ at height $\asymp T$, $T^\theta\le H\le T$, then
+\begin{equation}\label{eq:L1}
+  H^{-1}\int \sum_{\gamma\in\Gamma_C}|h(r(\gamma-t))|\dd t\ll 1 .
+\end{equation}
+Indeed each nearby zero contributes $O(1/r)$ and the distant
+unit intervals are summable. Thus the sum $D_C+\overline{D_C}$
+in \eqref{eq:EF} is bounded in normalized $L^1$, even for tests of
+bandwidth larger than $\theta$.
+
+\begin{lemma}[Local multiplicities]\label{le:local}
+Fix $\theta>0$ and $H\ge T^\theta$ with $H\le T$. Partition any
+interval of length $O(H)$ at heights comparable with $T$ into
+cells of length $1/r$, allowing shorter end cells. If $N_j$ is
+the number of ordinates of $C$ in cell $j$, then
+\[
+                      \sum_j N_j^4\ll_{\theta,C} Hr .
+\]
+The same bound holds with any fixed positive multiple of $1/r$
+as mesh.
+\end{lemma}
+\begin{proof}
+Take $h$ nonnegative, at least one on $[-1,1]$, even and Schwartz,
+with $\supp\widehat h\subset(-\theta/4,\theta/4)$. The square of
+a suitably dilated bandlimited bump suffices. Write $D_C=\sum u_n n^{-it}$
+as in \eqref{eq:EF}. Then $\sum |u_n|^2\ll1$ by \eqref{eq:L2}
+and the Dirichlet convolution satisfies
+$\sum_m |(u*u)_m|^2\ll1$. For two different prime bases there
+are at most two ordered factorizations with prime power factors.
+For one prime $p$ the convolution in its exponent has squared
+$\ell^2$ norm at most
+$(\sum_{k\ge1}|u_{p^k}|)^2\sum_{k\ge1}|u_{p^k}|^2$.
+The first factor is uniformly bounded by the local parameter bound.
+Summing proves the assertion.
+
+The square polynomial has length at most $T^{\theta/2}$.
+Its normalized mean square on an interval of length $H$ is
+$O(1)$, by expanding and bounding the off-diagonal terms with
+$|\log(m/n)|^{-1}\ll T^{\theta/2}/|m-n|$ and the harmonic sum.
+Thus $Z_C(h;t)$ has bounded normalized fourth moment by
+\eqref{eq:EF}. On a full cell it dominates $N_j$ everywhere.
+Enlarge end cells and the integration interval if necessary.
+A bounded subdivision or grouping handles other fixed meshes.
+\end{proof}
+
+\section{The unequal frequencies}
+
+The following estimate is the step where a varying slope matters.
+If $a$ is very close to one, treating all near-integer values of
+$n^a$ as errors would also discard the required diagonal.
+
+\begin{lemma}\label{le:count}
+Fix $0<a_0<1$ and $\epsilon>0$. Uniformly for $a_0\le a\le3/2$
+and $N\ge2$, there are $O(N^{1-\lambda})$ integers $N\le n<2N$
+for which some integer $m\ne n$ satisfies
+\[
+                         |n^a-m|\le N^{-\epsilon}.
+\]
+Here $\lambda>0$ depends only on $a_0,\epsilon$.
+\end{lemma}
+\begin{proof}
+Write $\rho=|a-1|$. If $\rho\le N^{-1/2}$ and $\rho>0$, the
+function $g(x)=x^a-x$ is monotone on $[N,2N]$ for large $N$ and
+$|g'(x)|\asymp \rho\log N=:D_0$. Also $|g(x)|\ll ND_0$.
+Unless $ND_0\gg1$ no nonzero integer can be approached. Otherwise
+there are $O(ND_0)$ candidate nonzero integers, each contributing
+$O(1+N^{-\epsilon}/D_0)$ arguments. This suffices, and $\rho=0$
+is immediate.
+
+If $\rho>N^{-1/2}$, put $\lambda_0=\rho N^{a-2}$. For every positive
+integer $h$, the second derivative estimate for $hx^a$ gives
+\[
+ \frac1N\left|\sum_{N\le n<2N}e^{2\pi i h n^a}\right|
+ \ll (h\lambda_0)^{1/2}+N^{-1}(h\lambda_0)^{-1/2}.
+\]
+Here $\lambda_0\ll N^{-1/2}$ and
+$N^2\lambda_0\gg N^{\min(a_0,1/4)}$. For the latter bound, split at
+$\rho=1/4$ and use $a\ge3/4$ in the closer range.
+The Erd\H{o}s--Tur\'an discrepancy inequality with
+$h\le\lfloor N^{1/8}\rfloor$ bounds the desired proportion by
+\[
+ O\left(N^{-\epsilon}+N^{-1/8}
+       +N^{1/16}\lambda_0^{1/2}+(N^2\lambda_0)^{-1/2}\right).
+\]
+Both classical estimates may be found in \cite{GK,KN}.
+\end{proof}
+
+\begin{lemma}\label{le:off}
+Under the support and slope conditions of Theorem~\ref{th:pair},
+for sufficiently small fixed $\kappa_0>0$,
+\begin{equation}\label{eq:off}
+ \frac1{L^2}
+ \sum_{\substack{2\le n\le T^\sigma,\ m\ge2,\ m\ne n\\
+              |\log m-a\log n|\le T^{-\theta+\kappa_0}}}
+ \frac{|\Lambda_A(m)\Lambda_B(n)|}{\sqrt{mn}}=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $U=T^{\theta-\kappa_0}$. In a dyadic box $n\asymp N$ we have
+$m\asymp M=N^a$. By the fixed margin, choose $\kappa_0$ and then
+$\epsilon_0>0$ so that $M$ and $\sqrt{MN}$ are at most
+$U T^{-\epsilon_0}$ up to constants. When $a\le1-\rho_0$ for a
+fixed small $\rho_0>0$, each $m$ allows $O(1+N/U)$ choices of $n$.
+Since $|\Lambda_B(n)|\le\log n$ and
+$\sum_{m\asymp M}|\Lambda_A(m)|/\sqrt m\ll\sqrt M\log(2M)$
+by \eqref{eq:L2}, the box costs before division by $L^2$ at most
+\[
+ O\left(\log^2(2N)
+   \left(\sqrt{M/N}+\sqrt{MN}/U\right)\right).
+\]
+The first term is summable over dyadic $N$ and the second has a
+fixed power saving. This is where the wider support for $a<1$
+enters.
+
+If $a>1-\rho_0$, choosing $\rho_0$ sufficiently small in terms of
+the margin ensures $N\ll UT^{-\epsilon_0/2}$ as well. The near
+pairs form a partial matching of integers, since for each $n$ the
+interval of possible $m$ has length $O(M/U)=o(1)$ and conversely
+the length is $O(N/U)=o(1)$. Moreover $|n^a-m|\ll M/U$ is at most
+$N^{-\epsilon}$ for a sufficiently small fixed $\epsilon>0$ and
+large $T$. Lemma~\ref{le:count} implies that on the matched
+off-diagonal entries
+\[
+ \sum_n\frac{|\Lambda_B(n)|^2}{n}
+   \ll\sum_{N\ {\rm dyadic}}\log^2(2N)N^{-\lambda}\ll1 .
+\]
+Apply Cauchy to the whole matching and use \eqref{eq:L2} for $A$.
+This gives $O(L)$ before normalization.
+\end{proof}
+
+\section{The affine correlation formula}
+
+\begin{lemma}\label{le:twist}
+Let $\Phi$ vary in a bounded smooth family supported in a fixed
+compact subinterval of $(0,\infty)$. Uniformly for $|\tau|\ll T$,
+under the moving hypotheses,
+\begin{align*}
+ \frac1{L^2}\sum_{n\ge2}
+ \frac{\overline{\Lambda_A(n)}\Lambda_B(n)}{n}
+   n^{i\tau}\Phi(\log n/L)
+ =\mathbf1_{A=B}\int_0^\infty u\Phi(u)e^{i\tau Lu}\dd u+o(1).
+\end{align*}
+For $\tau=0$ the same conclusion uses only \eqref{eq:weak}.
+\end{lemma}
+\begin{proof}
+Put $C=L(s,\widetilde\pi\otimes\chi)$. At good primes the
+coefficient on the left is $\Lambda_C(p)\log p$ before weighting.
+Replacing the numerator by $\Lambda_C(n)\log n$ costs $o(1)$.
+Indeed \eqref{eq:H} and Cauchy bound the original higher-power sum
+absolutely before normalization, with weight $1/n$. In the
+replacement, $|b_C(p^k)|=|b_A(p^k)|$ at good primes and the
+second Cauchy factor is bounded by
+$(\sum_{p,k\ge2} k^2\log^2 p/p^k)^{1/2}$. Finite bad primes are
+harmless by the parameter bound.
+
+Put $w(x)=L^{-2}(\log x)\Phi(\log x/L)x^{-1}$, with Mellin
+transform $\widetilde w(s)=\int_0^\infty w(x)x^s\dd x/x$.
+Mellin inversion gives the integral on $\Re s=2$ of
+$-(C'/C)(s-i\tau)\widetilde w(s)$ with measure $\dd s/(2\pi i)$.
+Shift to $\Re s=3/4$. RH for the twist, equivalent to that
+for its dual, leaves just the possible pole at $1+i\tau$ in the
+logarithmic derivative, with residue $+1$ for $-C'/C$ when $A=B$.
+The standard local partial fraction estimate \cite[Ch.~5]{IK}
+bounds the logarithmic derivative on the new line by
+$O_C(\log(2+|\Im s-\tau|))$. If the support starts at $u_0>0$,
+substitution gives
+\[
+ \widetilde w(s)=\int u\Phi(u)e^{(s-1)Lu}\dd u,\qquad
+ |\widetilde w(3/4+it)|\ll T^{-u_0/4}(1+|t|)^{-2}
+\]
+by integration by parts, so the shifted integral is $o(1)$.
+The residue gives the claimed integral. For zero shift, weak
+convergence is uniform on the indicated compact family by uniform
+approximation and bounded total variation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+Choose a real even Schwartz function $g$ with $\widehat g=1$
+on $[-a\sigma,a\sigma]$ and with smooth Fourier support in
+$[-a\sigma-\epsilon,a\sigma+\epsilon]$ for a small fixed $\epsilon$.
+The choices can be made with uniformly bounded seminorms by smoothing
+a slightly wider interval. The statistic differs by $o(1)$ from
+\begin{equation}\label{eq:prod}
+ \frac1H\int W\left(\frac{t-Y}{H}\right)
+        Z_A(g;t)Z_B(f;F(t))\dd t .
+\end{equation}
+Indeed replace $W((t-Y)/H)$ in each source term by
+$W((\gamma-Y)/H)$. The convolution after $u=r(\gamma-t)$ is
+$\int g(u)f(z+au)\dd u=f(z)$ with $z=r(\gamma'-F(\gamma))$.
+For the replacement error on the union of the two supports in $W$,
+use $\|W'\|_\infty|t-\gamma|/H$. On a fixed $H$-neighborhood of
+the integration interval, summing $|t-\gamma|\,|g(r(\gamma-t))|$
+costs $O(L/r)$ and $Z_B$ with absolute values costs $O(L)$ by
+the unit count. The normalized error is $O(L^2/(rH))$.
+Farther out only $\gamma$ inside the original window contributes
+and Schwartz decay dominates the logarithmic zero counts.
+
+Insert \eqref{eq:EF}. Its errors are negligible by \eqref{eq:L1}
+and the positive lower bound on $a$. A single polynomial or a pair
+with like signs has a frequency bounded away from zero. The rapid
+decay of $\widehat W$ therefore makes its mean negligible, since
+all coefficient masses grow at most polynomially in $T$. For
+$\overline{D_A}D_B$ the remaining expression is
+\begin{align*}
+ \frac1{L^2}\sum_{m,n\ge2}
+ &\frac{\overline{\Lambda_A(m)}\Lambda_B(n)}{\sqrt{mn}}\,
+ e^{i(Y\log m-V\log n)}
+ \widehat g(\log m/L)\widehat f(\log n/L)\\
+ &\hspace{13mm}\cdot
+ \widehat W\left(\frac{H(a\log n-\log m)}{2\pi}\right).
+\end{align*}
+We may restrict to the near pairs of \eqref{eq:off}, now including
+$m=n$, by rapid decay at $T^{\kappa_0}$. The unequal terms are
+$o(1)$ by Lemma~\ref{le:off}. In the self comparison
+\eqref{eq:self} they are absent for large $T$, since $m,n\ll
+T^{\sigma+\epsilon}$ and $\sigma+\epsilon<\theta-\kappa_0$.
+
+For $m=n$ set $\tau=Y-V$. The multiplier at $u=\log n/L$ is
+\[
+ \widehat g(u)\widehat f(u)\widehat W(rH(a-1)u).
+\]
+We have restored the negligible far part. Away from $u=0$ this
+is a bounded smooth family, even if $rH|a-1|$ grows, by Schwartz
+decay. Cut off $[0,\epsilon']$ at a cost $O((\epsilon')^2)+o(1)$
+using \eqref{eq:weak}, then use Lemma~\ref{le:twist} and let
+$\epsilon'$ decrease to zero. In the self comparison use
+\eqref{eq:weak} directly. One may delete $\widehat g(u)$ in the
+resulting integral. If $rH|a-1|$ tends to infinity,
+the integral tends to zero, while if it stays bounded, $a\to1$
+and $\widehat g$ tends uniformly to one on the support of
+$\widehat f$. These cases suffice by passage to subsequences.
+
+Adding the conjugate term supplies the negative half of the
+frequency integral. Taking $W$ real first, Fourier inversion and
+evenness give \eqref{eq:pair}, including its sign in the affine
+argument. The constant terms in \eqref{eq:prod} contribute
+$d w_0\widehat f(0)$, or $d^2w_0\widehat f(0)$ for
+\eqref{eq:self}. Complex $W$ follows by linearity.
+\end{proof}
+
+\section{Why almost complete coverage is impossible}
+
+We now exploit the value of the statistic at the edge of the
+available support. Fix a nonnegative $W$ of integral one supported
+inside $(0,1)$. Let $R=rH$, and in scaled coordinates write
+\[
+ x_i=r(\gamma_i-Y),\qquad z_j=r(\gamma'_j-V),\qquad
+ W_i=W(x_i/R).
+\]
+Unless specified, the index $i$ ranges over $0\le x_i\le R$,
+with repetitions. By zero counting,
+$R^{-1}\sum_i W_i=d+o(1)$ and there are $O(R)$ source indices.
+For a rapidly decreasing nonnegative function $h$ put
+$Q_h(x)=\sum_{k:\,0\le x_k\le R}h(x-x_k)$.
+Lemma~\ref{le:local} implies
+\begin{equation}\label{eq:UI}
+ \frac1R\sum_i Q_h(x_i)^2\ll_h1 .
+\end{equation}
+In fact for the unit cell counts $N_l$ in scaled units, the sum
+before division is bounded by a constant times
+$\sum_l N_l(\sum_j (1+|l-j|)^{-2}N_j)^2$.
+H\"older and the $\ell^1$ convolution inequality bound this by
+$O(\sum_l N_l^3)=O(R)$. The constants can be fixed for all
+$H\ge T^{1/2}$.
+
+\subsection{A signed statistic}
+Take an even real Schwartz function $h_0$ with $h_0(0)=1$,
+$\supp\widehat h_0\subset(-1/8,1/8)$, and set
+\[
+ g(x)=x^2 h_0(x)^2,\qquad
+ S(x)=\frac{\sin\pi x}{\pi x},\quad S(0)=1,\qquad
+ G(x)=S(x)g(x).
+\]
+Here $g$ is nonnegative and vanishes at the origin.
+As $\widehat S=\mathbf1_{[-1/2,1/2]}$ up to endpoints, $\widehat G$
+is smooth, supported in $[-3/4,3/4]$, and
+$\widehat G(0)=g(0)=0$. On $|v|\le1/4$ we have
+$\int_{-1/2}^{1/2}|u+v|\dd u=1/4+v^2$. Consequently
+\begin{equation}\label{eq:witness}
+ K_G(0)=\int(1/4+v^2)\widehat g(v)\dd v
+ =-\frac{g''(0)}{4\pi^2}=-\frac1{2\pi^2}.
+\end{equation}
+In particular, on any sequence with $\log H/\log T\to1$,
+\begin{equation}\label{eq:negative}
+ \frac1R\sum_{i,k} W_i S(x_i-x_k)g(x_i-x_k)
+                  \longrightarrow -\frac1{2\pi^2}
+\end{equation}
+by \eqref{eq:self}. The second index may be restricted to the source
+window since the support of $W$ stays a fixed fraction of $R$ from
+its ends and $G$ is Schwartz. The diagonal contributes zero.
+
+\begin{lemma}[Coverage obstruction]\label{le:cover}
+Suppose $T\to\infty$, $H\le T$, $\log H/\log T\to1$,
+$a\to a_*\in(0,1]$ and the moving hypotheses hold. When $Y=V$
+the twist hypothesis may be omitted. If $A=B$ suppose additionally
+that $D\to\infty$. It is impossible that for some $\epsilon_T\to0$
+all but $o(R)$ source indices have
+$\dist(a x_i,\{z_j\})\le\epsilon_T$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Call the indices within this distance assigned
+and choose one such $z_{j(i)}$ for each. Write $I_i=1$ on assigned
+indices and $0$ elsewhere.
+
+For any real even Schwartz function $s$ with $s(0)=1$ and smooth
+Fourier support in $(-b/2,b/2)$, let $K=s^2$.
+If $b\max(a_*,(1+a_*)/2)<1$, we may choose $\theta<1$ in
+Theorem~\ref{th:pair} sufficiently near one, and then
+\begin{equation}\label{eq:ksum}
+ \frac1R\sum_i W_i\sum_j K(a x_i-z_j)
+              \longrightarrow d\int K .
+\end{equation}
+Indeed the transition term vanishes under the assumptions of the
+lemma. Each assigned index gives at least $1-o(1)$ to its inner
+sum. Hence $\int K\ge1$ for every such test. If $a_*<1$ choose
+$b>1$ allowed by the inequality. Smooth nonnegative even Fourier
+cutoffs approximating $b^{-1}\mathbf1_{[-b/2,b/2]}$ in $L^1$ and
+$L^2$, normalized to integral one, give $\int K$ arbitrarily
+close to $1/b$ by Plancherel. This is a contradiction.
+
+It remains to treat $a_*=1$. Now take $s=s_l$ with
+$\widehat s_l$ smooth, nonnegative, even, of integral one, supported
+strictly inside $(-1/2,1/2)$ and tending to
+$\mathbf1_{[-1/2,1/2]}$ in $L^1$ and $L^2$. Write
+$\delta_l=\|s_l-S\|_\infty\to0$. Each fixed $l$ admits a $b_l<1$ for \eqref{eq:ksum}
+by strict compact support. We have
+$\|s_l'\|_\infty\le\pi$ and $\int s_l^2\to1$.
+For fixed $l$ remove just the chosen target term at each assigned
+source, setting
+\[
+ E_i=\sum_j s_l(a x_i-z_j)^2-
+ \begin{cases}
+ s_l(a x_i-z_{j(i)})^2,& I_i=1,\\
+ 0,& I_i=0 .
+ \end{cases}
+\]
+Thus $E_i\ge0$ and by \eqref{eq:ksum},
+\begin{equation}\label{eq:excess}
+ \lim_{T\to\infty}\frac1R\sum_i W_i E_i
+                  =d\left(\int s_l^2-1\right).
+\end{equation}
+
+Bound the absolute value of the sum in \eqref{eq:negative} in
+three parts. If $k$ is unassigned, reversing summation bounds the
+contribution by $\|W\|_\infty R^{-1}\sum_{k:I_k=0}Q_g(x_k)=o(1)$
+by \eqref{eq:UI}. If both indices use the same chosen target index,
+$|x_i-x_k|\le2\epsilon_T/a$, so that $g(x_i-x_k)=O(\epsilon_T^2)$.
+The number of pairs this close is $O(R)$ by
+Lemma~\ref{le:local} and Cauchy on neighboring cells. This part
+also tends to zero, regardless of how many sources use one target.
+
+In the remaining pairs the term at $j(k)$ is included in $E_i$.
+For $v=x_i-x_k$ it follows that
+\[
+ |S(v)|\le\delta_l+\pi|1-a|\,|v|+\pi\epsilon_T+\sqrt{E_i}.
+\]
+Multiply by $g(v)$, sum, and use \eqref{eq:UI} with $g$ and
+$|v|g(v)$. Weighted Cauchy and \eqref{eq:excess} bound the limsup
+of the normalized absolute sum by
+\[
+ O_{A,W,g}\left(\delta_l+
+                  \sqrt{d\left(\int s_l^2-1\right)}\right).
+\]
+The implied constant is independent of $l$. Letting $l$ tend to
+infinity contradicts \eqref{eq:negative}.
+\end{proof}
+
+\section{From coverage to distinct locations}
+
+\begin{proof}[Proof of Theorems~\ref{th:sep} and \ref{th:affine}]
+If a conclusion fails, take $c=\eta=1/j$ and successive violating
+examples with $T=T_j\to\infty$. In Theorem~\ref{th:sep} use
+$Y=V=T$, $a=1$. In both cases pass to a subsequence with
+$a\to a_*\in[a_0,1]$ and $\log H/\log T\to1$.
+There are $o(R)$ distinct exceptional locations at distance
+greater than $\epsilon_T=1/(2\pi j)$ in scaled units. There are
+also $o(R)$ corresponding indices with multiplicities, since at
+most $o(R)$ cells contain these locations and the sum of squared
+cell counts is $O(R)$. Lemma~\ref{le:cover} settles the case of
+different functions and the case $A=B$ with $D\to\infty$ after
+subsequence extraction.
+
+It remains to rule out $A=B$ with $\kappa\le D\le C$.
+Merge the two coordinate systems, writing the map on the scaled
+source axis as
+\[
+                   U(x)=a x+b,\qquad b=r(V-Y).
+\]
+Thus $|b|+R|a-1|\le C$, with the same sum at least $\kappa$.
+All but $o(R)$ indices of the source in $[0,R]$ have a successor
+in the full source list within $\epsilon_T$ of $U(x_i)$.
+
+For each fixed positive integer $m$, all but $o(R)$ indices have
+an $m$-step successor within $O_m(\epsilon_T)$ of $U^m(x_i)$.
+To see this, discard the points in scaled strips of fixed width
+$m(C+2)$ along the two ends, which cost $o(R)$ by the cell bound.
+Any chain starting at a remaining point stays inside the window
+for $m$ steps as long as successors exist. Propagating the errors
+costs at most $\epsilon_T(1+a+\cdots+a^{m-1})$. A chain first
+blocked at step $k<m$ has $U^k(x_i)$ within $O_m(\epsilon_T)$ of
+one of the $o(R)$ bad locations. Since $a^k\to1$, their inverse
+images with those neighborhoods meet $o(R)$ unit cells. These
+contain $o(R)$ indices. Summing over $k$ proves the claim.
+
+Select a diagonal subsequence with $m\to\infty$ so slowly that
+the exceptional fraction and the propagated error tend to zero,
+$m/R\to0$, and $a^m\to1$. Now $U^m(x)=a^m x+b_m$ with
+$b_m=b(1+\cdots+a^{m-1})$. For this comparison the displacement is
+\[
+ |b_m|+R|a^m-1|=(1+\cdots+a^{m-1})D\to\infty .
+\]
+The new target center $Y+b_m/r$ remains comparable with $T$ since
+$|b_m|=O(m)=o(R)$. Lemma~\ref{le:cover} applies to this iterated
+map and gives the last contradiction.
+\end{proof}
+
+The proof gives existence of positive constants. It neither assigns
+an explicit numerical proportion nor asserts that most zeros are
+separated. At the identity map with the same function the separation
+statement would be false, as would uniformity down to displacements
+$o(1/\log T)$ for translations.
+
+\section*{AI assistance and verification}
+OpenAI Codex assisted with the derivations, searches of the literature
+and repositories, proof review, verification code and manuscript.
+The results are conditional and await independent review. No Lean
+verification is claimed.
+
+The accompanying \texttt{checks.py} tests the moment calculation in
+\eqref{eq:witness} in exact rational arithmetic on 36 compact
+polynomial Fourier bumps. For a normalized even bump $B_0$ it uses
+$4\pi^2\widehat g=-B_0''*B_0$. The finite examples have only finite
+smoothness and test this calculation independently of the limiting
+argument. The program also checks 300 affine iteration identities
+exactly and tests the coverage inequalities numerically on generated
+lists with repeated entries and multiple assignments to one target.
+These checks do not certify the asymptotic estimates.
+
+\smallskip
+\noindent Original manuscript completed 29 December 2026, 23:50:59 UTC.
+Public version dated 29 December 2026, 23:52:36 UTC (15:52:36 PST).
+\par\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/affine-zeros}{\texttt{ZachL111/open-conjectures-public/problems/affine-zeros}}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Shift} W. D. Banks,
+\emph{Shifting the ordinates of zeros of the Riemann zeta function},
+\href{https://arxiv.org/abs/2405.11084}{arXiv:2405.11084}.
+\bibitem{Banks} W. D. Banks,
+\emph{Linear independence of Dirichlet $L$-functions at the zeros of an
+automorphic $L$-function on $\mathrm{GL}(n)$},
+\href{https://arxiv.org/abs/2612.25738}{arXiv:2612.25738}.
+\bibitem{BL} W. Banks and K. Loftus,
+\emph{Unshared zeros of Dirichlet $L$-functions},
+\href{https://arxiv.org/abs/2607.22930}{arXiv:2607.22930}.
+\bibitem{BP} E. Bombieri and A. Perelli, \emph{Distinct zeros of
+$L$-functions}, Acta Arith. \textbf{83} (1998), 271--281.
+\bibitem{Chan} T. H. Chan,
+\emph{Pair correlation of the zeros of the Riemann zeta function in
+longer ranges}, \href{https://arxiv.org/abs/math/0305340}{arXiv:math/0305340}.
+\bibitem{Ebadi} A. Ebadi,
+\emph{On the zeros of the Riemann zeta function with two ordinate shifts},
+\href{https://arxiv.org/abs/2601.15610}{arXiv:2601.15610}.
+\bibitem{GLN} \texttt{constantterm}, \emph{gln},
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean}{\texttt{Challenge.lean}, revision \texttt{2e2c0bfdd88e}},
+standard and pairwise RH statements.
+\bibitem{GK} S. W. Graham and G. Kolesnik,
+\emph{Van der Corput's Method of Exponential Sums},
+Cambridge University Press, 1991.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications \textbf{53}, 2004.
+\bibitem{Jiang} Y. Jiang, \emph{On Hypothesis H of Rudnick and Sarnak},
+\href{https://arxiv.org/abs/2507.20653v2}{arXiv:2507.20653v2}.
+\bibitem{KT} I. Kaneko and J. Thorner, \emph{Highly uniform prime
+number theorems}, Ann. Inst. Fourier \textbf{75} (2025), 1901--1923.
+\bibitem{KN} L. Kuipers and H. Niederreiter, \emph{Uniform Distribution
+of Sequences}, Wiley, 1974.
+\bibitem{Mont} H. L. Montgomery, \emph{The pair correlation of zeros of
+the zeta function}, Proc. Sympos. Pure Math. \textbf{24} (1973), 181--193.
+\bibitem{NT} J. Newton and J. A. Thorne, \emph{Symmetric power
+functoriality for holomorphic modular forms},
+\href{https://arxiv.org/abs/1912.11261}{arXiv:1912.11261}.
+\bibitem{Perelli} A. Perelli,
+\href{https://www.rivmat.unipr.it/fulltext/2004-3s/pdf/04.pdf}{\emph{A survey of the Selberg class of $L$-functions, part II}},
+Riv. Mat. Univ. Parma (7) \textbf{3*} (2004), 83--118.
+\bibitem{Rodgers} B. Rodgers,
+\emph{Macroscopic pair correlation of the Riemann zeroes for smooth
+test functions}, \href{https://arxiv.org/abs/1203.3275}{arXiv:1203.3275}.
+\bibitem{RS} Z. Rudnick and P. Sarnak, \emph{Zeros of principal
+$L$-functions and random matrix theory}, Duke Math. J.
+\textbf{81} (1996), 269--322.
+\bibitem{Ye} Y. Ye, \emph{Probing automorphic induction through zero
+correlations and secondary arithmetic terms},
+\href{https://arxiv.org/abs/2611.02058}{arXiv:2611.02058}.
+\bibitem{P22} \texttt{yifen9/math},
+\href{https://github.com/yifen9/math/blob/96147700ab4528aaca1ee9737a04e8fbc37712dfe9cf9927681adfbc02886ed9/papers/P0022/sections/intro.tex}{\emph{A primitive function in the Selberg class with multiple zeros at
+a positive upper proportion of the simple zeros of the Riemann zeta
+function}}, paper P0022, revision \texttt{96147700ab45}.
+\end{thebibliography}
+\end{document}
