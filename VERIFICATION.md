@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:22:26Z` (`2026-12-29T15:22:26-08:00`)
+Last updated: `2026-12-29T23:23:55Z` (`2026-12-29T15:23:55-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 190 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 192 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -727,6 +727,15 @@ Run `sh verify.sh` in each directory with Python 3.10 or later. Each program che
 | [189. Sharp trace densities for regular algebraic cusp forms](problems/regular-trace-densities/) | Tests the small-union lemma and the two-step stabilizer argument, including examples with distinct conjugate stabilizers. |
 | [190. Simultaneous trace zero for elliptic curves and modular forms](problems/joint-trace-zero/) | Reconstructs central convolution on projective groups at five primes and checks 30 joint norm and density formulas. |
 
+### Preprints 191–192
+
+Run `sh verify.sh` in each directory with Python 3.9 or newer. The scripts use the standard library and compare the output with the recorded transcripts.
+
+| Paper | Checks |
+|---|---|
+| [191. Local agreement of sums of Hecke characters](problems/borel-agreement/) | Counts all units modulo 91, compares 1,423,276 pairs of character lists, verifies 19 signed constructions and tests the support estimates. The all-rank induction is a written argument. |
+| [192. Local factors and refined strong multiplicity one](problems/local-factors/) | Tests spectra in 72 Heisenberg cases and ten mixed degrees, all 168 elements in the primitive example and five diagonal grids. The general bounds and their arithmetic transfer require mathematical review. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -744,4 +753,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 190 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 192 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

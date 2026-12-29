@@ -1,0 +1,551 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local agreement of sums of Hecke characters},pdfauthor={Zachary J. Lewis (prepared with OpenAI Codex)}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local agreement of Hecke characters}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Dens}{D}
+\newcommand{\GL}{\mathrm{GL}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Local agreement of sums\\[3pt] of Hecke characters\par}
+\vspace{.85em}
+{\large Prepared for Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Preprint release 29 December 2026, 23:23 UTC (15:23 PST)\quad Unrefereed\par}
+\end{center}
+
+\begin{abstract}
+Two distinct triples of Hecke characters may have the same local
+multiset on a set of primes of density $7/9$. This disproves
+Conjecture~3 of C.~S.~Rajan, which gives the proposed cutoff $3/4$
+in rank three. We classify the triples attaining $7/9$ and determine
+the sharp cutoff in every rank. The minimum disagreement at rank
+$n$ is the least among $1/(2m)$ at powers of two $m\le n$ and
+$2/(3m)$ at $m=2^a3^j\le n$ with $j\ge1$. The argument reduces to
+an uncertainty estimate for signed sums on finite abelian groups.
+All extremal densities are attained over $\mathbb Q$.
+\end{abstract}
+
+\section{A counterexample in rank three}
+
+For two multisets $A,B$ of $n$ idèle class quasi-characters over
+a number field $F$, let $D(A,B)$ be the natural density of the finite
+places $v$ at which their local multisets differ. Omit the finitely
+many ramified places and order the rest by norm. At an unramified
+place a character is determined by its value on a uniformizer.
+Equivalently, we compare the polynomials
+\[
+ P_{A,v}(T)=\prod_{\chi\in A}(1-\chi_v(\varpi_v)T),
+ \qquad P_{B,v}(T)=\prod_{\chi\in B}(1-\chi_v(\varpi_v)T).
+\]
+By the unramified classification this is the local component
+question for the Borel data in \cite[pp.~694--695]{rajan}.
+Reading the square brackets in Rajan's Conjecture 3 on p.~698 as
+the integer part, his proposed bound for distinct lists is
+\[
+                  D(A,B)\ge 2^{-\lfloor\log_2(2n)\rfloor}.
+\]
+
+Take a primitive cube root $\omega$. Let $\alpha$ be the Dirichlet
+character modulo $7$ taking $3$ to $\omega$ and $\beta$ the character
+modulo $13$ taking $2$ to $\omega$. The indicated residues are
+generators. Compare
+\[
+    A=\{1,\alpha,\alpha^2\},\qquad
+    B=\{\beta,\beta\alpha,\beta\alpha^2\}.
+\]
+These disjoint lists of unitary characters define the isobaric
+sums $1\boxplus\alpha\boxplus\alpha^2$ and its twist by $\beta$.
+Both are irreducible automorphic representations in Rajan's
+$\mathcal A_B$ by \cite[Theorem~1.2.10]{ram} and \cite[pp.~694--695]{rajan}.
+At a prime $q\nmid91$ with $\alpha(q)\ne1$,
+each polynomial is $1-T^3$. At the other unramified primes the polynomials
+are $(1-T)^3$ and $(1-\beta(q)T)^3$. Thus disagreement is exactly
+\[
+              \alpha(q)=1,\qquad \beta(q)\ne1.
+\]
+The two values are independent and uniform on the cube roots by
+the Chinese remainder theorem and the prime number theorem in
+arithmetic progressions. The discrepancy is $2/9$ and the agreement
+is $7/9>3/4$. In particular the example uses the full local factors.
+It concerns sums of characters, outside the cuspidal hypothesis of
+Ramakrishnan's conjecture.
+
+\section{The replacement bound}
+
+For $n\ge1$ define
+\begin{equation}\label{eq:formula}
+ b(n)=\min\left(
+ \left\{\frac{1}{2^{a+1}}:2^a\le n\right\}
+ \ \cup\
+ \left\{\frac{2}{3\cdot 2^a3^j}:2^a3^j\le n,\ j\ge1\right\}
+ \right),
+\end{equation}
+where $a,j$ are nonnegative integers. This function is nonincreasing.
+
+\begin{theorem}\label{thm:borel}
+The density $D(A,B)$ exists for all such lists. If $A\ne B$, then
+$D(A,B)\ge b(n)$. Equality is attained in every rank by Dirichlet
+characters over $\mathbb Q$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Rank & Minimum disagreement & Greatest agreement\\
+\midrule
+$1$ & $1/2$ & $1/2$\\
+$2$ & $1/4$ & $3/4$\\
+$3$ & $2/9$ & $7/9$\\
+$4$--$5$ & $1/8$ & $7/8$\\
+$6$--$7$ & $1/9$ & $8/9$\\
+$8$--$11$ & $1/16$ & $15/16$\\
+$12$--$15$ & $1/18$ & $17/18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rank-nine construction takes $U$ of order nine and an independent
+cubic character. The ambient group has order $27$ and the discrepancy
+is $2/27$. Keeping the rank-eight
+example and adjoining a common character improves this to $1/16$.
+
+\subsection{Reduction to finite characters}
+
+Cancel all common terms. In the union of the remaining lists put two
+characters in the same class if their quotient has finite order.
+Outside a set of upper natural density zero there is no local equality
+between different classes, by Rajan's Theorem~1 \cite{rajan} applied
+to each of the finitely many pairs. If the class sizes on the two
+sides do not agree then $D(A,B)=1$. Otherwise divide each class on
+both sides by a fixed member. We now have pairs of finite-order lists.
+All of them factor by class field theory through one finite abelian
+Galois group $G$. Simultaneous local equality is a condition on a
+single element of $G$, so Chebotarev gives existence of the density.
+
+For a nonempty class write $X=\widehat G$ additively and take
+$f:X\to\mathbb Z$ to be the multiplicities on the first side minus
+those on the second. It has sum zero and mass
+$m=\sum_x |f(x)|/2\le n$. For $y\in\widehat X$ put
+\[
+ \widehat f(y)=\sum_{x\in X} f(x)y(x),\qquad
+ \Dens(f)=\frac{\#\{y\in\widehat X:
+              \widehat f(y^l)\ne0\text{ for some }l\ge1\}}{|X|}.
+\]
+By Newton's identities $1\le l\le m$ suffices. The discrepancy of
+this class is exactly $\Dens(f)$, under the identification
+$G=\widehat X$. The discrepancy of the lists is at least that of
+any class. Proposition~\ref{prop:borel-all} below therefore proves
+Theorem~\ref{thm:borel}, including attainment.
+
+\subsection{All extremal triples}
+
+\begin{proposition}\label{prop:triple}
+If $n=3$ and $A\ne B$ then $D(A,B)\ge2/9$. Equality holds precisely
+when, after a common twist, the lists are
+$\{1,\alpha,\alpha^2\}$ and $\beta\{1,\alpha,\alpha^2\}$ for
+independent characters $\alpha,\beta$ of order three.
+\end{proposition}
+
+\begin{proof}
+Unequal class sizes give discrepancy one, so suppose the sizes match.
+In any remaining class Parseval gives
+$\mathbb E|\widehat f|^2=\sum |f|^2\ge 2m$, while
+$|\widehat f|\le2m$. Thus a class of mass at most two gives
+discrepancy at least $1/4$. We may suppose a single class has mass
+three. If the two products of its characters differ, their quotient
+has kernel of index at least two. Hence suppose the products agree.
+
+At each element of $G$ rotate the two triples by a common scalar of
+modulus one so that both products become one. As in \cite[Lemma~6]{comp}, the sum of such a
+triple lies in the triangle with vertices $3,3\omega,3\omega^2$.
+Indeed, for angles $a,b,-a-b$ the real part is
+\[
+ 2\cos((a+b)/2)\cos((a-b)/2)+2\cos^2((a+b)/2)-1
+ \ \ge\ -3/2,
+\]
+and the same inequality holds after rotation by either cube root
+$\omega^{\pm1}$. The diameter is $3\sqrt3$, so Parseval gives
+discrepancy at least $6/27=2/9$.
+
+At equality each of the six characters occurs once. At every
+disagreement both sums are at vertices of the triangle, so both
+triples are constant there. Let $K\le G$ be the common kernel of
+all ratios within either triple. On $K$ the ratio of the two common
+values is a nontrivial character of order three by the product
+condition. The disagreement proportion is therefore
+$2/(3[G:K])$, giving $[G:K]=3$. Each triple is a full coset of the
+order-three character group of $G/K$. The ratio $\beta$ of the two
+coset representatives satisfies $\beta^3=1$ by equality of products.
+It lies outside that character group, proving independence. The
+converse is the count in Section~1.
+\end{proof}
+
+\section{The sharp bound for sums of characters}\label{sec:borelfourier}
+
+Throughout this section $X$ is a finite abelian group. We use additive
+notation in $X$ and multiplicative notation in $\widehat X$. Put
+\[
+ s(u)=|\supp u|,\qquad
+ e_X(u)=\frac{|\supp\widehat u|}{|X|}.
+\]
+The distinction between $e_X(f)$ and $\Dens(f)$ matters.
+For $X=\mathbb Z/6\mathbb Z$ take $f(x)=(-1)^x$. Its mass is three and
+$e_X(f)=1/6< b(3)$, yet $\Dens(f)=1/2$. Indeed the only Fourier
+frequency is the sign character, a power of each character of even
+order. Thus a bound on Fourier support alone cannot yield the result.
+Projection of
+$f$ to a direct factor by summing over the other factor can decrease
+the number of terms. When the orders of the factors are coprime, every
+discrepancy of the projection gives a discrepancy of the original
+pair, by raising a character to a power which kills the second factor
+and acts identically on the first.
+
+\subsection{Two support estimates}
+
+For $p\in\{2,3,5\}$ and $R=p^j\le k<pR$ put
+\[
+ h_p(k)=\frac{p+1-\lfloor k/R\rfloor}{pR}.
+\]
+This is a nonincreasing function of the positive integer $k$.
+Our first lemma uses the subgroup slicing of Meshulam
+\cite{meshulam} and the prime uncertainty inequality \cite{tao}.
+This estimate also follows from the divisor-chain treatment in
+\cite{cslib}. We include
+the short argument for the three primes needed here. The second
+lemma concerns the shape of the support when both sizes are small.
+For earlier work on equality in uncertainty inequalities for products
+of two prime cyclic groups and for cyclic groups of prime square
+order, see \cite{bg}.
+
+\begin{lemma}\label{lem:borel-support}
+If $X$ is a finite abelian $p$-group and $u:X\to\mathbb C$ is
+nonzero, then $e_X(u)\ge h_p(s(u))$.
+\end{lemma}
+
+\begin{proof}
+For the cyclic group of order $p$, a function with $t$ nonzero terms
+has at least $p+1-t$ nonzero Fourier coefficients. For $t=2$ the two
+terms cancel at most once. This, Fourier inversion and the one-term
+case give the assertion for $p\le5$.
+
+Slice $u$ along a subgroup $H$ of index $p$. If $t$ slices are
+nonzero, take one of smallest support. Each frequency of this slice
+in $\widehat H$ extends to at least $p+1-t$ frequencies of $u$.
+Indeed, after choosing one extension, the $p$ values are the cyclic
+Fourier transform of the slice transforms multiplied by phases.
+Iteration gives a lower bound $\prod_i\big((p+1-t_i)/p\big)$
+with $\prod_i t_i\le s(u)$.
+For $2\le a,b<p$ replace two entries by $ab$ if $ab\le p$,
+and by $p,\lfloor ab/p\rfloor$ otherwise. Neither product increases.
+In the first case this follows from $(a-1)(b-1)\ge0$. In the second
+the unordered pairs to check are $(2,2)$ for $p=3$ and
+$(2,3),(2,4),(3,3),(3,4),(4,4)$ for $p=5$.
+At most one entry strictly between $1$ and $p$ remains. The resulting
+bound is $h_p$ of the resulting product of entries, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:borel-rigid}
+Let $p=3$ or $5$, let $X$ be a finite abelian $p$-group and let
+$C$ be a power of $p$. If $u:X\to\mathbb C$ is nonzero and
+\[
+ s(u)<\frac{4C}{3},\qquad e_X(u)<\frac{2}{C},
+\]
+then $u$ is a nonzero scalar times a character on a coset of a
+subgroup of order $C$, and vanishes elsewhere.
+\end{lemma}
+
+\begin{proof}
+Induct on $|X|$. The assertion for $C=1$ is immediate, and
+$C>|X|$ is impossible since then $C\ge p|X|$. Slice along a subgroup
+$H$ of index $p$, and write $t$ for the number of occupied cosets.
+If $t=1$, translate and apply induction on $H$. For $1<t<p$ the
+smallest slice has support $<4C/(3t)$. The preceding lemma and the
+extension count give the following lower bounds.
+\[
+\begin{array}{c|cccc}
+(p,t)&(3,2)&(5,2)&(5,3)&(5,4)\\ \hline
+ C e_X(u)&2&12/5&12/5&2
+\end{array}
+\]
+Thus $t=p$. Put $L=C/p$ and $d=|H|/L$. Each slice has support at
+least $L$, since otherwise it has at least $2d$ Fourier coefficients,
+each with at least one extension. The smallest slice has support
+$<4L/3$ and fewer than $2d$ Fourier coefficients. By induction it is
+a character times a constant on a coset of some $K\le H$ of order
+$L$. Modulating $u$ by a character of $X$, we may take this slice
+constant on its support. Its Fourier support is $D=K^\perp$ in
+$\widehat H$, of size $d$.
+
+Over $D$ at least $d$ extensions occur. Outside $D$ any occupied
+frequency has at least two extensions, since one slice transform
+vanishes. Each slice $v$ consequently has fewer than $d/2$ Fourier
+coefficients outside $D$. We show that $v$ is constant on every
+$K$-coset. Suppose there are $b\ge1$ cosets on which it is
+nonconstant. As the other $p-1$ slices each have at least $L$ terms,
+\[
+ s(v)<(1+p/3)L.
+\]
+Take a nonconstant restriction of smallest support $k$ among those
+$b$ cosets. Then $k<(1+p/3)L/b$. Let $q$ count its nonzero Fourier
+coefficients at nontrivial characters of $K$. We have
+$q\ge\max(1,Lh_p(k)-1)$. Each of these frequencies contributes
+at least $d h_p(b)$ extensions, by applying Lemma~\ref{lem:borel-support}
+on $H/K$ to the corresponding slice transforms. Only the $b$
+nonconstant cosets can contribute there.
+
+For completeness, the following bounds give $q h_p(b)\ge1/2$.
+Let $R$ be the largest power of $p$ at most $b$.
+Since $b<(1+p/3)L<pL$, we have $R\le L$. Thus $L/R$ is a
+power of $p$, and substitution of the bound for $k$ in $h_p$
+gives the entries below.
+\[
+\begin{array}{c|c|c|c}
+ p&b/R&\text{lower bound for }q&\text{lower bound for } h_p(b)\\ \hline
+ 3 &[1,2)&\max(1,R-1)&1/R\\
+ 3 &[2,3)&2R-1&2/(3R)\\ \hline
+ 5 &[1,4/3)&\max(1,4R/5-1)&1/R\\
+ 5 &[4/3,8/3)&\max(1,R-1)&4/(5R)\\
+ 5 &[8/3,5)&2R-1&2/(5R)
+\end{array}
+\]
+The last row at $R=1$ uses $h_5(3)=3/5$ if $b=3$ and
+$k<2L/3$, hence $q\ge2$, if $b=4$.
+These estimates contradict the bound outside $D$.
+
+It follows that $u$ descends to $X/K$. There the support has size
+$<4p/3$ and the Fourier proportion is $<2/p$. In the $p$ cosets of
+$H/K$ there is one term each, with at most one extra term when $p=5$.
+Write $J=H/K$. Translate so that cosets $0,\ldots,p-2$ are
+singletons, with points $x_0=0,x_1,\ldots,x_{p-2}$ indexed by their
+residues in $X/H$. For $p=3$ all three cosets are singletons.
+
+The mean number of occupied extensions of $y\in\widehat J$ is $<2$,
+and each has at least one. At a frequency with exactly one occupied extension,
+cyclic Fourier inversion shows that all singleton coefficients have
+the same absolute value. Exactly two extensions are therefore
+impossible at any frequency. Indeed, for $AB\ne0$ the quantity
+$|A+Bz|$ takes any fixed value at at most two points of the unit
+circle, whereas there are at least three singleton cosets. Thus
+more than half of $\widehat J$ has just one occupied extension.
+
+At each such $y$, denote that extension by $\eta$. If $a_i$ denotes
+the coefficient at a singleton $x_i$, Fourier inversion on the
+quotient gives $a_i\eta(x_i)=a_0$ for each singleton, using the
+transform with positive character. In particular
+$y(px_1)$ and $y(x_i-i x_1)$ are constant on more than half of
+$\widehat J$. Both arguments must vanish, as a nonzero element of
+$J$ has order at least $p$. Hence $x_1$ has order $p$, all
+singletons lie on its cyclic subgroup, and their coefficients are
+$a_0(a_1/a_0)^i$, with $(a_1/a_0)^p=1$. For $p=5$, subtract the
+predicted term at $4x_1$ from the last slice. Its transform vanishes
+at all the indicated $y$, and its support has size at most three.
+If nonzero it would have Fourier proportion at least $3/5$ by
+Lemma~\ref{lem:borel-support}. This proves the assertion on the
+quotient. Pulling back and undoing the modulation and translation
+finishes the proof.
+\end{proof}
+
+\subsection{The odd part}
+
+\begin{lemma}\label{lem:borel-odd}
+Let $X$ have odd order. For every nonzero integer-valued $f$ on $X$
+of sum zero and mass $m$ one has $\Dens(f)\ge b(m)$.
+\end{lemma}
+
+\begin{proof}
+First take $X=P\times Q$ with $(|P|,|Q|)=1$. Suppose
+the projection to $P$ vanishes and every prime dividing $|Q|$ is
+at least $r$. Pair the positive and negative terms over each point
+of $P$, counting multiplicity. For fixed $(y,z)\in\widehat P\times
+\widehat Q$ average $|\widehat f(y,z^a)|^2$ over units $a$ modulo
+the exponent of $Q$. The contribution of each paired difference
+to the mean square before summation is at most $2r/(r-1)$.
+Indeed, the average of a root of order $d>1$ under unit powers is
+$\mu(d)/\varphi(d)\ge-1/(r-1)$, and a ratio of order one contributes
+zero to the squared difference. Cauchy's inequality bounds the
+mean square of the sum by $2rm^2/(r-1)$. The set of nonzero
+transforms is invariant under these powers by cyclotomic Galois
+conjugation, using the Chinese remainder theorem to fix $y$.
+As $\sum_x |f(x)|^2\ge2m$, Parseval gives
+\begin{equation}\label{eq:borel-unit}
+ e_X(f)\ge\frac{r-1}{rm}.
+\end{equation}
+
+Let $P$ now be the Sylow $3$-subgroup. If the projection to $P$ is
+nonzero, denote its mass by $w\le m$ and take $C=3^j\le w<3C$.
+For $w<2C$ the projection has support $<4C$. Apply
+Lemma~\ref{lem:borel-rigid} with parameter $3C$. A real character
+on an odd order group is trivial, so a real coset-character cannot
+have sum zero. The discrepancy is thus at least $2/(3C)$.
+For $2C\le w<3C$ the support is $<6C$ and
+Lemma~\ref{lem:borel-support} gives at least $1/(3C)$. These bounds
+are at least $b(w)$, including $C=1$ by the dyadic terms in the
+definition of $b$.
+
+If the projection vanishes, \eqref{eq:borel-unit} with $r=5$
+gives $4/(5m)$. This is at least $b(m)$ except possibly at $m=15$.
+Indeed, for $A$ the largest power of two at most $m$, use rank
+$A$ up to $8A/5$, rank $3A/2$ up to $9A/5$ when $A\ge2$,
+and rank $27A/16$ thereafter when $A\ge16$. For $A=1,2,4,8$
+the only uncovered integer is $15$.
+
+Suppose $m=15$. If projection to the product of the Sylow $3$- and
+$5$-subgroups is zero, \eqref{eq:borel-unit} gives $6/105>1/18$.
+Otherwise project to that product. A smaller mass is already
+covered, so assume the mass remains $15$ and write $X=P\times Q$
+with $Q$ a $5$-group. If the projection to $Q$ is nonzero, its
+support is at most $30<4\cdot25/3$, so
+Lemma~\ref{lem:borel-rigid} gives at least $2/25>1/18$.
+Thus both projections vanish.
+
+Let $B$ be the number of nonzero $Q$-slices indexed by $P$. Each
+has sum zero, so $2\le B\le15$. The least mass is at most
+$\lfloor15/B\rfloor$. By \eqref{eq:borel-unit} on this slice and
+Lemma~\ref{lem:borel-support} on $P$,
+\[
+ e_X(f)\ge h_3(B)\frac{4}{5\lfloor15/B\rfloor}.
+\]
+For $B=2$, $B=3$, $4\le B\le7$, $B=8$ and $9\le B\le15$ the respective bounds are
+$8/105,4/75,4/45,8/45,4/45$. Only $B=3$ gives less than $1/18$.
+In that case, at every frequency of $Q$ where the chosen slice
+transform is nonzero, the vector of slice transforms on $P$ has
+at most three terms and sum zero. Its entries lie in a cyclotomic
+field of $5$-power order, which contains no primitive cube root of
+unity. Lemma~\ref{lem:borel-rigid} with $C=3$ therefore improves
+the factor $h_3(3)$ to $2/3$. This proves the required bound
+$b(15)=1/18$.
+\end{proof}
+
+\subsection{All ranks and equality examples}
+
+\begin{proposition}\label{prop:borel-all}
+For every $n\ge1$ the minimum of $\Dens(f)$ over finite abelian $X$
+and nonzero integer-valued $f$ of sum zero and mass at most $n$
+is $b(n)$.
+\end{proposition}
+
+\begin{proof}
+Write $X=T\times O$ with $T$ the Sylow $2$-subgroup and $O$ of odd
+order. If projection to $T$ is nonzero, the bound follows from
+$h_2(2n)$ and Lemma~\ref{lem:borel-support}. Otherwise every
+$O$-slice has sum zero. Of the $B$ nonzero slices choose one of
+smallest mass $m$, so $Bm\le n$. On a proportion at least $b(m)$
+of $y\in\widehat O$ some power $y^l$ gives a nonzero transform of
+this slice. We may take $l$ odd since $y$ has odd order. For each
+such $y$, the vector of slice transforms at $y^l$ has support at
+most $B$ on $T$. As $x\mapsto x^l$ permutes $\widehat T$, at least
+$h_2(B)$ of all $x$ give $\widehat f(x^l,y^l)\ne0$. With $A$ the
+largest power of two at most $B$, we obtain
+\[
+ \Dens(f)\ge b(m)/A\ge b(Am)\ge b(n).
+\]
+The middle inequality follows by multiplying a candidate rank
+for $b(m)$ by $A$.
+
+For attainment use multiplicative notation in the integral group
+ring. For rank $2^a$ take
+$\prod_{i=1}^{a+1}(1-\gamma_i)$ with independent quadratic
+characters $\gamma_i$. Discrepancy occurs exactly when each
+$\gamma_i$ evaluates to $-1$. For rank $2^a3^j$, $j\ge1$, let
+$U$ be elementary abelian of order $3^j$, take an independent
+cubic character $\beta$, and use independent quadratic characters
+as before. The signed sum is
+\[
+ \left(\sum_{\alpha\in U}\alpha\right)(1-\beta)
+ \prod_{i=1}^{a}(1-\gamma_i).
+\]
+Discrepancy occurs precisely when the evaluation is trivial on $U$,
+nontrivial on $\beta$, and $-1$ on every $\gamma_i$. Indeed, a
+power trivial on a nontrivially evaluated $U$ must be divisible by
+three and kills $\beta$ as well. The proportion is
+$2/(3\cdot 2^a3^j)$. Independent characters of these orders can
+be taken over $\mathbb Q$ at distinct prime moduli by Dirichlet's
+theorem and the Chinese remainder theorem. Common terms on both
+sides raise the rank to $n$ without changing the discrepancy.
+\end{proof}
+
+\section*{AI assistance and verification}
+
+OpenAI Codex
+developed the arguments, prepared the manuscript and ran the
+accompanying checks. The script \texttt{verify.py} counts reduced
+residue classes modulo $91$, checks small character groups directly
+by evaluation multisets, and checks the numerical inequalities in
+the proof using rational arithmetic. These are finite tests. The
+induction and the reduction to Hecke characters are mathematical
+arguments. Neither the statement nor its proof requires the proposed
+Langlands results. Independent review and priority checks remain
+outstanding.
+
+\smallskip
+{\footnotesize\noindent
+Release \texttt{2026-12-29T23:23:55Z} (\texttt{2026-12-29T15:23:55-08:00}).\par
+\noindent Original draft \texttt{2026-12-29T23:10:49Z} (\texttt{2026-12-29T15:10:49-08:00}).\par
+\noindent \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/borel-agreement}{\texttt{problems/borel-agreement}} in Open Conjectures. No Lean formalization is claimed.\par}
+\begin{thebibliography}{9}
+\bibitem{rajan}
+C.~S. Rajan,
+\href{https://repository.ias.ac.in/95366/1/Refinement.pdf}
+{Refinement of strong multiplicity one for automorphic representations
+of $\GL(n)$}, Proc. Amer. Math. Soc. \textbf{128} (2000), 691--700.
+See Theorems 1 and 5 and Conjecture 3.
+\bibitem{ram}
+D. Ramakrishnan, \href{https://www.its.caltech.edu/~dinakar/papers/drama-kor2.pdf}
+{Irreducibility and cuspidality}, Theorem 1.2.10.
+\bibitem{bg}
+A. Bonami and S. Ghobber, \href{https://arxiv.org/abs/1003.5060}
+{Equality cases for the uncertainty principle in finite Abelian groups}.
+\bibitem{meshulam}
+R. Meshulam, \href{https://arxiv.org/abs/math/0312407}
+{An uncertainty inequality for finite abelian groups}, Proposition 1.3.
+\bibitem{tao}
+T. Tao, \href{https://arxiv.org/abs/math/0308286}
+{An uncertainty principle for cyclic groups of prime order},
+Math. Res. Lett. \textbf{12} (2005), 121--127.
+\bibitem{cslib}
+Cslib Frontier, \href{https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/LinearAlgebra/Matrix/ChebotarevDFT/MeshulamUncertainty.html}
+{Meshulam's finite-abelian-group Fourier uncertainty theorem},
+documentation for \texttt{MeshulamUncertainty} and \texttt{MeshulamBound},
+accessed 29 December 2026.
+\bibitem{comp}
+Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/88d9065668dbbc39a2e2016760dd8523b744d197/problems/sharp-densities-gl3}
+{Sharp densities in strong multiplicity one for $\mathrm{GL}(3)$},
+Open Conjectures, unrefereed preprint (2026).
+\end{thebibliography}
+\end{document}

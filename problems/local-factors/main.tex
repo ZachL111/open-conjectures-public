@@ -1,0 +1,962 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.90in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Local factors and refined strong multiplicity one},pdfauthor={Zachary J. Lewis (prepared with OpenAI Codex)}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local factors and strong multiplicity one}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{H^\circ}
+\newcommand{\mt}{\delta_{\rm tr}}
+\newcommand{\ml}{\delta_{\rm loc}}
+\newcommand{\repo}[2]{\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Local factors and refined\\[3pt] strong multiplicity one\par}
+\vspace{.85em}
+{\large Prepared for Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Preprint release 29 December 2026, 23:23 UTC (15:23 PST)\quad Unrefereed\par}
+\end{center}
+
+\begin{abstract}
+Let $q$ be the largest prime divisor of $n>1$. Two inequivalent
+irreducible unitary representations of degree $n$ of a compact group
+have different characteristic polynomials on a set of Haar measure at
+least $(q-1)/(qn^2)$. Equality is possible exactly when $n$ has at
+most one odd prime divisor. With two distinct odd prime divisors
+the lower bound improves to $q/((q+1)n^2)$. In prime degree $p$ with at least one infinite
+projective image the sharp bound is $(p-1)/p^2$.
+We give applications to Frobenius polynomials and, under explicit
+Langlands parameter hypotheses, to Ramakrishnan's refinement of strong
+multiplicity one. We compare with the degree-three case of the
+companion preprint.
+\end{abstract}
+
+\section{The two agreement problems}
+
+Write $A_v(\pi)$ for the unramified Satake multiset of a unitary
+cuspidal representation of $\GL_n$ over a number field. Consider
+two tests at a finite place $v$,
+\[
+  \sum_{\alpha\in A_v(\pi)}\alpha
+  =\sum_{\beta\in A_v(\pi')}\beta,\qquad
+  \prod_{\alpha\in A_v(\pi)}(1-\alpha T)
+  =\prod_{\beta\in A_v(\pi')}(1-\beta T).
+\]
+The second equality determines the unramified local representation.
+The first retains one coefficient. Ramakrishnan's conjecture \cite{ram} in the
+form recorded by Rajan \cite[Conjecture 1]{rajan} says that disagreement
+of the local representations on a set of Dirichlet density less than
+$1/(2n^2)$ forces global equivalence. Rajan corrected the hypothesis of
+\cite[Theorem~6]{rajan} in \cite[p.~3]{correction}. The classical
+implication uses full Ramanujan to control prime powers. The
+first-trace bound also suffices if supplemented by Hypothesis H,
+proved in the recent preprint \cite[Theorem~1.2]{jiang}. For the trace question
+the constant $1/(2n^2)$ is attained in every rank by Serre's finite
+group construction \cite[Theorem 1.2]{mw}.
+
+The distinction appears already in rank three. A quadratic twist can
+give trace disagreement $1/18$ while changing the determinant at half
+the places. For local factors we obtain $2/27$, attained by a cubic
+twist. The sharpness discussion before Corollary~1.6 of \cite{mw}
+must be read with this distinction in mind. Our proof combines a count
+of translates with the fact that spectral agreement persists under powers.
+
+\begin{theorem}\label{thm:main}
+Let $\rho,\sigma$ be inequivalent continuous irreducible unitary
+representations of a compact group $H$, both of degree $n>1$. For
+Haar probability $\mu$ put
+\[
+ \mt=\mu\{g:\tr\rho(g)\ne\tr\sigma(g)\},\qquad
+ \ml=\mu\{g:\det(1-T\rho(g))\ne\det(1-T\sigma(g))\}.
+\]
+Let $p$ and $q$ be the smallest and largest primes dividing $n$.
+Then
+\[
+ \ml\ \ge\ \frac{q-1}{qn^2}.
+\]
+This lower bound is attained for some pair of degree $n$ if and
+only if $n$ has at most one odd prime divisor. Every pair that does not attain the first bound satisfies
+\[
+ \ml\ \ge\ \frac{q}{(q+1)n^2}.
+\]
+If $\det\rho=\det\sigma$, either $\mt=(p-1)/(pn^2)$ or
+$\mt\ge p/((p+1)n^2)$. The first possibility occurs for every $n>1$.
+\end{theorem}
+
+No conjectural input is needed for this theorem or for the
+$\ell$-adic application in Section~\ref{sec:arithmetic}. The
+automorphic application uses the joint distribution stated there.
+Separate equidistribution of the two lists would leave their
+correlation undetermined.
+
+\section{Few translates and small index}
+
+Replace $H$ by its joint image in $U(n)^2$. This preserves all the
+measures under consideration. Put
+\[
+ f=\tr\rho-\tr\sigma,\quad S=\{g:f(g)\ne0\},\quad
+ Z=\{g:\rho(g)=\sigma(g)=zI\text{ for some }z\in U(1)\}.
+\]
+The set $S$ is a union of cosets of the closed normal subgroup $Z$.
+Write $d=2n^2$ and $x=d\mu(S)$. Orthogonality gives
+\begin{equation}\label{eq:orth}
+ \int_H |f|^2\,d\mu=2,\qquad x\ge1.
+\end{equation}
+The inequality uses $|f|\le 2n$.
+
+\begin{lemma}\label{lem:private}
+We have $d\mu(Z)\ge 2-x$. In particular, when $x<2$ the quotient
+$H/Z$ is finite and $|S/Z|\le x/(2-x)$.
+\end{lemma}
+
+\begin{proof}
+Use the basis count in the proof of Theorem C of
+Goldstein, Guralnick and Isaacs \cite{ggi}. We keep track of
+proportional evaluations, which need not represent a single point.
+The span $V$ of the left translates of $f$ is the direct sum of
+the two spaces of matrix coefficients. Indeed the matrices
+$(\rho(g)^{-1},\sigma(g)^{-1})$ span $M_n(\C)\oplus M_n(\C)$
+by Schur orthogonality. Pairing with $(\rho(h),-\sigma(h))$ by
+the trace gives the assertion and $\dim V=d$.
+
+Take a basis of $d$ translates. Their nonzero sets cover $H$, and
+the number of sets containing a point has integral $x$. Hence the
+points belonging to exactly one set have measure at least $2-x$.
+For each basis member the evaluations at points belonging only to
+its set are proportional on $V$. If evaluation at $h$ is $z$ times
+evaluation at $k$, the matrix coefficients give
+$\rho(h)=z\rho(k)$ and $\sigma(h)=z\sigma(k)$. Thus all these
+points lie in one coset of $Z$. Summing over the basis proves the
+claim. A subgroup of positive Haar measure has finite index.
+\end{proof}
+
+\begin{lemma}\label{lem:restriction}
+Let $N$ be closed normal of finite index $q$ in a compact group $H$.
+An irreducible unitary representation of degree $n$ with $(q,n)=1$
+remains irreducible on $N$.
+\end{lemma}
+
+\begin{proof}
+The $N$-isotypic summands form a single orbit. Their number divides
+both $q$ and $n$, so the restriction is $\tau\otimes I_m$ with
+$\tau$ irreducible. For each $g\in H$, choose a unitary intertwiner
+on the space of $\tau$ implementing conjugation by $g$. Schur's
+lemma then gives a tensor factor on the multiplicity space, well
+defined up to scalar. These factors give an irreducible projective
+representation of $H/N$, since a proper invariant subspace would
+give one for $H$.
+
+To see the required divisibility directly, take normalized lifts
+$B_u$ on the multiplicity space and write
+$B_uB_v=\alpha(u,v)B_{uv}$. Put $b(u)=\prod_{w\in H/N}\alpha(u,w)$.
+Multiplication of the cocycle identity over $w$ gives
+$\alpha(u,v)^q=b(u)b(v)/b(uv)$. Rescaling by $b(u)^{-1/q}$, with
+the lift of the identity unchanged, gives a multiplier in the
+$q$-th roots of unity. The resulting central extension has order
+$q^2$ and an irreducible representation of degree $m$. Hence
+$m\mid q^2$ by the finite group degree theorem. As $m\mid n$,
+we get $m=1$.
+\end{proof}
+
+\section{Spectra and the extreme prime divisors}\label{sec:least}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, trace alternative]
+Suppose the
+determinants agree and
+\begin{equation}\label{eq:small}
+                     x<\frac{2p}{p+1}.
+\end{equation}
+By Lemma~\ref{lem:private}, $s=|S/Z|<p$. Let $N$ be the kernel of
+conjugation on $S/Z$. Its index divides $s!$ and is coprime to $n$.
+Both restrictions to $N$ are irreducible by
+Lemma~\ref{lem:restriction}.
+
+Since $x<2$, equation~\eqref{eq:orth} gives
+$\int |f|^2>n^2\mu(S)$. Choose $g\in S$ with $|f(g)|>n$.
+Both traces at $g$ are nonzero. For $h\in N$ we have $hgh^{-1}=zg$
+with $z\in Z$. Taking a nonzero trace shows that the common scalar
+of $z$ is one. Both matrices at $g$ therefore commute with their
+respective actions of $N$. By Schur's lemma they are scalar.
+
+The quotient of the scalars has some order $r>1$ dividing $n$, by
+the determinant condition. This is exactly the order of $gZ$.
+All $r-1$ nonidentity powers of $gZ$ lie in $S/Z$. It follows that
+\[
+             p\le r\le s+1\le p.
+\]
+In particular $J=\langle Z,g\rangle=Z\sqcup S$ is the subgroup
+where both matrices are scalar, and $J/Z$ has order $p$. The trace
+difference is zero outside $J$. On $J$ its squared absolute value
+has average $2n^2$, by summing $n^2|1-\zeta_p^j|^2$ over $j$
+and dividing by $p$. Consequently
+\begin{equation}\label{eq:J}
+ [H:J]=n^2,\qquad \mu(Z)=\frac1{pn^2},\qquad
+ \mt=\frac{p-1}{pn^2}.
+\end{equation}
+This proves the trace alternative.
+\end{proof}
+
+\begin{remark}
+In the small case \eqref{eq:small}, local equality outside $J$ is
+equivalent to $u^{\operatorname{ord}(uJ)}\in Z$ for every $u\notin J$.
+Necessity follows by taking powers of the common spectrum.
+Conversely the traces of every power agree, either outside $J$
+or in $Z$. Newton's identities recover the characteristic polynomial.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, polynomial bounds]
+Suppose
+\[
+              \ml<\frac{q}{(q+1)n^2}.
+\]
+Then $x<2$ and Lemma~\ref{lem:private} gives a finite group
+$G=H/Z$ of order $M$ with
+\[
+                 \frac1M\ge\frac1{n^2}-\mt
+                          \ge\frac1{n^2}-\ml .
+\]
+Every prime divisor of $n$ divides $M$. Indeed $\rho$ induces
+an irreducible projective representation of $G$ of degree $n$, so
+$n\mid M^2$ by the cocycle argument of Lemma~\ref{lem:restriction}.
+
+Let $L\subset G$ consist of those cosets whose two polynomials
+differ. This is well-defined since a common scalar preserves equality.
+It is nonempty by character orthogonality, invariant under conjugation,
+and
+\[
+ |L|=M\ml\le \frac{n^2\ml}{1-n^2\ml}<q.
+\]
+If $u^j\in L$ then $u\in L$, since equality of spectra implies equality
+of the spectra of powers. This also shows that along the generators
+of any one cyclic subgroup membership in $L$ is constant.
+
+Every $g\in L$ has order divisible by $q$. Otherwise, for every
+conjugate $a$ of $g$ and every $y$ in a chosen Sylow $q$-subgroup of
+$C_G(a)$, the product $ay$ belongs to $L$. Indeed $a$ is a power of
+$ay$ by coprimality. These products are distinct since $a$ and $y$
+are their unique commuting $q'$- and $q$-parts. Their number is
+\[
+        [G:C_G(g)]\,|C_G(g)|_q \ \ge\ |G|_q\ \ge\ q,
+\]
+where the subscript denotes the $q$-part. This contradicts $|L|<q$.
+
+Fix $g\in L$ and put $d_0=\operatorname{ord}(g)$. The generators of
+$A=\langle g\rangle$ belong to $L$, giving
+$q-1\le\varphi(d_0)\le |L|\le q-1$. Hence $L$ consists of exactly
+these generators and $A$ is normal. The bound on $|L|$ above now
+gives $\ml\ge(q-1)/(qn^2)$ and
+\[
+                   (q-1)n^2<M\le qn^2 .
+\]
+The totient formula gives $d_0=2$ if $q=2$ and $d_0=q$ or $2q$ otherwise.
+
+Let $K$ be the inverse image of $A$ in $H$. It is abelian since $Z$
+is central and $K/Z$ is cyclic. The restrictions to $K$ have disjoint
+character sets. Indeed each is a single orbit with constant
+multiplicity, so an intersection would make the equal-dimensional
+restrictions equivalent, contradicting $g\in L$.
+Since $f$ vanishes outside $K$, with probability measure on $K$ we
+have
+\[
+ 2[H:K]=\int_K |f|^2
+     =\int_K |\tr\rho|^2+\int_K|\tr\sigma|^2.
+\]
+Each summand is at most $[H:K]$ by its integral on $H$, so both
+attain it. If $t_\rho,t_\sigma$ count distinct constituents, then
+$n^2/t_\rho=n^2/t_\sigma=M/d_0$. Writing $t=t_\rho=t_\sigma$ we obtain
+\[
+       \frac{n^2}{t}=\frac{M}{d_0},\qquad
+       \frac{d_0}{q}\le t<\frac{d_0}{q-1}.
+\]
+Thus $t=1$ for $d_0=q$ and $t=2$ for $d_0=2q$. In either case
+$M=qn^2$, giving equality in the first bound.
+
+If an odd prime $r\ne q$ divides $n$, take an element $y$ of order
+$r$ in $G$. It acts trivially on the two sets of at most two
+constituents, since the action factors through $G$.
+A lift of $y$ preserves each weight space, so commutes with $K$
+in both representations. The joint image is faithful. Thus $y$
+centralizes $g$ and $gy\in L$, since $g$ is a power of $gy$.
+But $gy\notin A$. This contradiction proves the asserted improvement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, examples]
+Write $R=\Z/n\Z$, $e_n(t)=\exp(2\pi i t/n)$. On functions on $R$
+take the finite Heisenberg representation
+\[
+        (U(a,b,c)F)(t)=e_n(c+bt)F(t+a),\qquad a,b,c\in R.
+\]
+The group law adds the three coordinates and adds $ab'$ to the
+last one in the product of $(a,b,c)$ with $(a',b',c')$.
+The modulations separate the coordinate lines and the translations
+permute them transitively, so $U$ is irreducible. Its trace vanishes
+unless $a=b=0$, when it equals $n e_n(c)$.
+
+Adjoin an independent cyclic factor of order $p$ with faithful
+character $\omega$. Compare $U$ and $U\otimes\omega$. Their
+determinants agree and their trace discrepancy is $(p-1)/(pn^2)$.
+If $n=p^k$ and $(a,b)\ne(0,0)$, every positive power with nonzero
+trace has exponent divisible by $p$, since it kills $(a,b)$.
+The two traces then agree on every power. This proves local
+sharpness in prime power degree.
+
+Now let $n=2^a q^b$, where $a,b\ge1$ and $q$ is odd. Set
+$B=C_2\times C_2\times C_q$ with coordinate characters
+$\epsilon_1,\epsilon_2,\chi$, each faithful on its own factor.
+An involution swaps the first two factors and inverts the third.
+On $B\rtimes C_2$ take the two inductions of
+$\epsilon_1\chi$ and $\epsilon_1\chi^{-1}$ from $B$. The two orbits
+are disjoint of size two, so both inductions are irreducible and
+inequivalent. On $B$ the eigenvalue lists are
+\[
+  (\epsilon_1\chi,\epsilon_2\chi^{-1}),\qquad
+  (\epsilon_1\chi^{-1},\epsilon_2\chi).
+\]
+Their trace difference is
+$(\epsilon_1-\epsilon_2)(\chi-\chi^{-1})$. Thus the spectra differ
+exactly where $\epsilon_1\ne\epsilon_2$ and $\chi\ne1$. Off $B$ the
+traces are zero and each square belongs to $B$ with trivial third
+coordinate, giving identical spectra there. The discrepancy is
+$(q-1)/(4q)$. A power can have differing traces only when its
+exponent is odd and prime to $q$.
+
+Take the external tensor product on both sides with the same two
+Heisenberg representations of degrees $u=2^{a-1}$ and $w=q^b$ on
+independent factors, using the trivial group for $u=1$. If either
+Heisenberg matrix is nonscalar, nonzero trace of its power requires
+an exponent divisible by its underlying prime. All power traces of
+the tensor products then agree. If both are scalar, the original
+test is preserved. The resulting two irreducibles therefore have
+polynomial discrepancy
+\[
+                   \frac{q-1}{4q}\frac1{u^2w^2}
+                   =\frac{q-1}{qn^2}.
+\]
+
+\end{proof}
+
+Using an independent quadratic twist instead gives trace discrepancy
+$1/(2n^2)$ in every degree. In odd degree this twist changes the
+determinant wherever it is nontrivial. This is the reason that
+sharpness in the trace problem does not transfer to local factors.
+
+
+\section{Prime densities}\label{sec:arithmetic}
+
+On a compact Lie group, equality of the two traces and equality of
+the two characteristic polynomials are closed conditions. On any
+connected component, either the relevant equations hold identically
+or the common zero set has measure zero. Indeed the matrix
+coefficients are real analytic and one can take the sum of the squared
+absolute values of the differences. The zero set theorem for real
+analytic functions \cite{mityagin} applies in local charts. Each
+equality set therefore has boundary of Haar measure zero. Its measure
+is the fraction of components on which equality is an identity.
+Consequently equidistribution for continuous class functions suffices
+to compute these densities, by averaging continuous approximations
+over conjugation.
+
+\begin{corollary}\label{cor:adic}
+Let $\rho,\sigma$ be inequivalent absolutely irreducible continuous
+$\ell$-adic representations of the absolute Galois group of a number
+field, defined over a finite extension of $\Q_\ell$, unramified outside
+finitely many places and of common degree $n>1$. Interpret inequivalence
+over an algebraic closure. The natural densities of trace and
+characteristic polynomial disagreement at Frobenius elements exist
+and satisfy Theorem~\ref{thm:main}, including the determinant
+qualification. The first local bound is attained in every degree having at most
+one odd prime divisor as the field and representations vary.
+\end{corollary}
+
+\begin{proof}
+Take the joint Zariski closure $G$. The faithful direct sum is
+semisimple, so $G$ is reductive. Indeed the connected unipotent
+radical has nonzero fixed space in each irreducible summand and
+normality makes that space invariant. The two tests are algebraic
+and invariant under conjugation. Rajan's algebraic Chebotarev
+theorem \cite[Theorem 3]{adic} counts the geometric components
+where each test holds identically.
+
+Transport the algebraic group and the two representations to $\C$
+by a field embedding of the algebraic closure of the coefficient
+field. A maximal compact subgroup meets every component, has the
+same component group, and is Zariski dense on each component, by
+the compact real form theorem \cite{bergeron}. Equivalence and
+irreducibility are preserved by this density. Make the restricted
+representations unitary by averaging. The component count just
+obtained is exactly the Haar measure computed above. This proves the
+bounds. For sharpness, realize the finite examples of
+Section~\ref{sec:least} as Galois groups over number fields, then
+use finite Chebotarev. Any finite group embeds in some symmetric
+group $S_m$. Take an $S_m$-extension of $\Q$ and pass to the fixed
+field of the subgroup. The matrices in the examples are defined over
+cyclotomic fields and so admit $\ell$-adic realizations.
+\end{proof}
+
+All the examples attaining the first bound also exist automorphically.
+Indeed $U$ is induced from the character $e_n(c)$ of the subgroup
+$a=0$, as one sees from its coordinate lines. For the mixed examples
+take the product of the line stabilizers, including $B$ in the
+degree-two factor. The stabilizer is normal with abelian quotient.
+The whole group is solvable, and
+the stabilizer is subnormal by a chain with cyclic prime quotients.
+Arthur and Clozel \cite[Chapter III, Proposition 7.2]{ac} thus give
+cuspidal realizations with the required local polynomials. In
+particular the mixed example does not require nilpotence. This proves attainment with no conjectural input.
+The universal automorphic bounds below require a separate argument.
+
+\subsection{The automorphic input}
+
+For a unitary cuspidal representation $\pi$, normalize by the unique
+unitary power of the adelic norm of the determinant which makes the
+central character trivial on the positive real scalar direction at
+infinity. Write $\pi=\pi^0|\det|^{it}$. We use the following two
+hypotheses, keeping the second separate.
+
+\medskip\noindent
+\textbf{Hypothesis A.}
+For a pair of distinct normalized cuspidal representations over $F$
+there is a compact joint image $H\subset U(n)^2$ with inequivalent
+irreducible coordinate representations. There are classes $g_v$ in
+$H$ at almost all finite places giving both normalized Satake multisets
+simultaneously. For every continuous class function $u$,
+\[
+  \lim_{X\to\infty}
+  \frac{\sum_{Nv\le X}u(g_v)}{\#\{v:Nv\le X\}}=\int_H u\,d\mu .
+\]
+Here and below finitely many places may be omitted. When referring to a
+single projective image we mean the projection to $PU(n)$ in this
+parameter description.
+
+\medskip\noindent
+\textbf{Hypothesis B.}
+In degree three, a coordinate representation which permutes a direct
+sum of three lines corresponds to automorphic induction of a Hecke
+character from a cubic field over $F$. All cubic extensions are
+included, also those which are not Galois.
+
+\medskip
+For clarity, the usual parameter interpretation of B requires the
+following compatibilities. The group mapping densely to $H$ has its
+finite quotients from the absolute Galois group. Preimages of open
+subgroups of index three correspond to the parameter groups over the
+respective cubic fields. One-dimensional parameters there give Hecke
+characters, and induction preserves unramified local polynomials.
+Indeed irreducibility makes the action on the lines transitive. The
+stabilizer of one line has index three and acts on it by a character.
+Inducing that character recovers the original representation on the
+three lines. The compatibilities and strong multiplicity one give B.
+
+The proposed source is the anonymous \texttt{constantterm/gln}
+library \cite{gln}. For A one can inspect the
+\repo{Challenge.lean\#L33171-L33175}{parameter and uniqueness clauses},
+the \repo{Challenge.lean\#L33190-L33198}{distribution clause} and
+the \repo{Challenge.lean\#L33234-L33240}{joint Satake clauses} of
+\texttt{SectionsAndComplements.Close.Gb}. Its
+\repo{Challenge.lean\#L33271-L33272}{Sato--Tate statement}
+packages these with normalization. The natural mean is defined
+\repo{Challenge.lean\#L19936-L19939}{over primes ordered by norm}.
+The relevant targets in
+\repo{Results/Main.lean\#L139-L185}{\texttt{Results/Main.lean}}
+include the statements on induction, the parameter correspondence
+and joint Sato--Tate. For B, compare the
+\repo{Challenge.lean\#L25526-L25533}{component field} and
+\repo{Challenge.lean\#L23641-L23643}{transfer} clauses.
+These pointers identify the statements to audit. In particular
+existence of a transfer alone does not verify its compatibility
+with the line stabilizer argument.
+
+\begin{corollary}\label{cor:automorphic}
+Under A, for two distinct unitary cuspidal representations of
+$\GL_n$ over a number field, $n>1$, the natural density of local
+disagreement satisfies the lower bounds in Theorem~\ref{thm:main}.
+In particular Ramakrishnan's conjecture follows. When the central
+characters are equal the trace alternative also holds.
+\end{corollary}
+
+\begin{proof}
+When the norm parameters coincide remove the common twist. This
+preserves both tests and A gives the two Haar measures above.
+If the central characters agree, the normalized determinants agree
+at the primes and hence everywhere by equidistribution.
+If the norm parameters differ, the central character quotient
+is nontrivial on the positive real scalar direction and thus has
+infinite order. By Rajan \cite[Theorem 1]{rajan}, agreement of these
+characters has upper natural density zero. This gives local
+disagreement of density one. Natural density implies the same
+ordinary Dirichlet density by partial summation. Rank one follows
+from the character case of the same theorem and finite Chebotarev.
+\end{proof}
+
+\section{Restrictions to the identity component}
+
+Suppose $H$ is a compact Lie group and write $\Gamma=H/\HH$.
+We call the image of $\rho$ projectively infinite if its image in
+$PU(n)$ is infinite. This is equivalent to $\HH$ acting
+nonscalarly, since $\Gamma$ is finite and $\HH$ is connected.
+
+\begin{proposition}\label{prop:clifford}
+In Theorem~\ref{thm:main} suppose at least one image is
+projectively infinite. Then $\mt\ge p/(2n^2)$. If the restrictions
+to $\HH$ have disjoint irreducible constituents, then
+$\mt\ge p/n^2$. If one restriction is irreducible, either the traces
+agree on a null set or the two representations differ by a nontrivial
+character of $\Gamma$. In the latter case $\mt\ge1/2$.
+\end{proposition}
+
+\begin{proof}
+Write $\rho|_{\HH}$ as a single orbit of $k$ inequivalent irreducibles
+of common degree $a$, each with multiplicity $m$, so $n=kam$.
+On the component $s\HH$, the trace of $\rho(sh)$ receives contributions
+only from isotypic summands fixed by $s$. On each fixed summand
+$\rho(s)$ has the form $A\otimes B$, with $A$ a unitary intertwiner
+and $B\in U(m)$, by Schur's lemma. Its contribution is
+$\tr(A\tau(h))\tr B$, where $\tau$ is the corresponding constituent.
+Orthogonality gives
+$\int_{\HH}|\tr(A\tau(h))|^2\,dh=\tr(AA^*)/a=1$,
+and the contributions of different constituents are orthogonal.
+Thus
+\[
+          \int_{\HH}|\tr\rho(sh)|^2\,dh
+          \le km^2=\frac{n^2}{ka^2}.
+\]
+For infinite projective image, $ka>1$ divides $n$, hence $ka^2\ge p$.
+
+The two constituent orbits are disjoint or equal. In the disjoint
+case the traces are orthogonal on each component. Wherever the
+infinite side has positive component mean square the difference
+is nonzero almost everywhere on that component. Its trace has
+global mean square one, giving the second assertion. In the common
+case both sides have the same $k,a,m$. The mean square of their
+difference on each component is at most $4n^2/p$, so global mean
+square two gives the first assertion by the analytic zero set
+criterion.
+
+If one restriction is irreducible its trace has mean square one on
+every component. Thus positive measure agreement forces the same
+restriction on the other side. After identification, Schur's lemma
+makes the quotient of the two actions scalar, defining a character
+trivial on $\HH$. On components where that character differs from
+one the traces differ almost everywhere. Its kernel has index at
+least two.
+\end{proof}
+
+\section{Local agreement in prime rank}\label{sec:prime-rank}
+
+In odd prime rank the determinant separates the extremal problems for
+traces and for local factors. The improvement below comes from counting
+fixed lines on which two operators act by different scalars.
+
+\begin{theorem}\label{thm:prime-local}
+Let \(p\) be prime. Let \(\rho,\sigma\) be inequivalent irreducible
+unitary representations of dimension \(p\) of a compact Lie group \(H\).
+Suppose at least one has infinite projective image. With Haar probability
+measure, the proportion on which the characteristic polynomials differ
+is at least
+\[
+                         \frac{p-1}{p^2}.
+\]
+\par\penalty10000
+Equality holds precisely under the following conditions.\nopagebreak[4]
+\begin{enumerate}
+\item The restrictions to \(H^\circ\) have the same \(p\) distinct
+one-dimensional constituents. The permutation action on these
+constituents has cyclic image of order \(p\).
+\item We have \(\sigma\simeq\rho\otimes\lambda\) for a character
+\(\lambda\) of order \(p\) nontrivial on the kernel of this action.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Different determinants give disagreement on a set of measure at least
+\(1/2\), by taking the quotient of the two determinant characters.
+Assume the determinants agree. Disjoint orbits of constituents on
+\(H^\circ\) give trace disagreement of measure at least \(1/p\) by the
+preceding bound. An irreducible restriction gives at least \(1/2\).
+A scalar restriction on both sides would give finite projective images.
+Since the rank is prime, only a common orbit of \(p\) distinct characters
+remains.
+
+Index the weight lines by a set \(\Omega\) of size \(p\), using the same
+index for the same character on the two sides. Write
+\(\Gamma=H/H^\circ\), let \(P\) be its transitive permutation image,
+and put \(B=\ker(\Gamma\to P)\). For \(i\in\Omega\) let \(\Gamma_i\) be
+its stabilizer. On the inverse image of \(\Gamma_i\) take the ratio of
+the two line characters, in the order \(\sigma/\rho\). This gives a
+character \(z_i\) of \(\Gamma_i\), since the ratio is trivial on
+\(H^\circ\). If \(z_i=1\), induction of the common line character from
+its stabilizer gives both representations. Indeed the translates of
+the line form their direct sum decompositions. Thus all \(z_i\) are
+nontrivial, and conjugacy gives them a common order \(d\).
+
+For uniform \(g\in\Gamma\), let \(X\) count the fixed points of \(g\)
+and put
+\[
+ Y=\#\{i\in\Omega: gi=i,\ z_i(g)\ne1\},
+ \qquad q=1-1/d.
+\]
+If \(Y>0\), the two traces on this component differ almost everywhere.
+In fact, for a lift \(s\) of \(g\), the trace difference at \(sh\),
+\(h\in H^\circ\), is a linear combination of the distinct weight
+characters of \(h\). Only fixed lines contribute, and at least one
+coefficient is nonzero. The assertion follows from character
+orthogonality and the analytic zero set criterion.
+
+Suppose first that \(P\) is not regular. Let \(r\) count the orbits on
+\(\Omega^2\). We have
+\[
+              \mathbb E Y=q,\qquad
+              \mathbb E Y^2\le q\,\mathbb E X^2=qr.
+\]
+For the first equality sum the probabilities \(q/p\) over the lines.
+For the inequality condition on each ordered pair \(i,j\) being fixed.
+The image of \(z_i\) on \(\Gamma_i\cap\Gamma_j\) has order at most
+\(d\), so the conditional probability that both lines contribute is
+at most \(q\). The last equality is the orbit counting formula.
+
+Equality of point stabilizers is an invariant equivalence relation on a
+transitive set of prime cardinality. Its classes have equal size. If
+all stabilizers were equal, they would be trivial in the faithful action
+of \(P\), contrary to the assumption. Hence each stabilizer fixes only
+its own point, since two stabilizers of the same order cannot be properly
+nested. Counting its orbits gives \(r\le 1+(p-1)/2\). Cauchy--Schwarz
+now gives the strict bound
+\[
+ \mathbb P(Y>0)\ \ge\ \frac{q}{r}\ \ge\
+ \frac{1}{p+1}\ >\ \frac{p-1}{p^2}.
+\]
+
+Suppose next that \(P\) is regular. Then \(P\) is cyclic of order \(p\)
+and every \(\Gamma_i=B\). Let \(M\) be the image of
+\(b\mapsto (z_i(b))_{i\in\Omega}\) on \(B\). This nontrivial group is
+stable under cyclic shift, and each tuple has product one by equality
+of determinants. A nonconstant tuple has an orbit of size \(p\)
+disjoint from the identity. A nonidentity constant tuple has order
+\(p\). Thus
+\[
+ |M|\ge p,\qquad
+ \mathbb P(Y>0)=\frac1p\left(1-\frac1{|M|}\right)
+                  \ge\frac{p-1}{p^2}.
+\]
+
+At equality \(M\) consists of constant tuples. Their common coordinate
+is a conjugation invariant character \(z\) of \(B\) of order \(p\).
+Let \(s\in\Gamma\) lift a generator of \(P\). A monomial matrix on a
+single \(p\)-cycle has determinant \((-1)^{p-1}\) times the scalar by
+which its \(p\)-th power acts. Applying this to a lift of \(s\) to \(H\)
+gives \(z(s^p)=1\). Thus \(\lambda(bs^j)=z(b)\) defines a character
+of \(\Gamma\). Inflate it to \(H\) and induce from a line stabilizer
+to obtain \(\sigma\simeq\rho\otimes\lambda\).
+
+Conversely, under the two stated conditions, each element acting by a
+nonidentity permutation acts by a single \(p\)-cycle. Its characteristic
+polynomial has the form \(T^p-c\) and is unchanged by the twist.
+On the permutation kernel the twist changes the trace almost everywhere
+on precisely the components where \(\lambda\ne1\). This gives equality.
+\end{proof}
+
+\begin{corollary}\label{cor:prime-local}
+Under Hypothesis A,
+two distinct unitary cuspidal representations of \(\mathrm{GL}_p\)
+over a number field, at least one with infinite projective parameter
+image, have local agreement of natural density at most
+\(1-(p-1)/p^2\). This bound is attained for every prime \(p\).
+\end{corollary}
+
+\begin{proof}
+For the upper bound use the density reduction and
+Theorem~\ref{thm:prime-local}. Different norm twists give density zero
+for local agreement. We construct the examples directly by cyclic
+automorphic induction.
+
+Take \(F=\mathbb Q(i)\) and two distinct real cyclic fields \(K_0,L_0\)
+of degree \(p\) over \(\mathbb Q\), obtained from cyclotomic fields of
+distinct prime conductors congruent to \(1\bmod 2p\). Their compositum
+is totally real of degree \(p^2\), so \(K=FK_0\) and \(L=FL_0\) are
+independent cyclic extensions of \(F\). Write a bar for complex
+conjugation on the CM field \(K\). Fix an embedding
+\(\tau:K\to\mathbb C\) and let \(m\) be the number of roots of unity
+in \(K\). On principal fractional ideals put
+\[
+                \theta((a))=\tau(a/\bar a)^m .
+\]
+For a unit \(u\), the algebraic unit \(u/\bar u\) has absolute value
+one at every embedding, hence is a root of unity by Kronecker's theorem.
+The prescription is therefore well defined. Extend it to all fractional
+ideals with values in the unit circle, by divisibility of the circle
+group. Together with the inverse archimedean factor this gives a unitary
+Hecke character, trivial on positive real scalars. Its \(p\) conjugates
+over \(F\) have distinct archimedean characters, supported at distinct
+complex places.
+
+Let \(\psi\) be an order \(p\) character of \(F\) cutting out \(L\).
+By cyclic automorphic induction \cite[Chapter~III, \S6, Theorem~6.2]{ac},
+\(\pi=\operatorname{AI}_{K/F}\theta\) is cuspidal. Compare \(\pi\)
+and \(\pi\otimes\psi\), omitting the finitely many exceptional places.
+At an inert place the inducing matrix is a single \(p\)-cycle with
+scalar entries on its support, so its spectrum is unchanged by the
+twist. At a split place \(v\) the eigenvalues are the \(p\) values
+\(\theta(w)\) for \(w\mid v\).
+
+If \(v\) has degree one over \(\mathbb Q\) and does not lie above a
+ramified rational prime, no two of these values have root-of-unity
+ratio. Indeed, if \(w^h=(a)\), \((w')^h=(b)\) for a common class
+number exponent \(h\), such a ratio would make
+\(a\bar b/(\bar a b)\) a root of unity. Taking ideals gives
+\(w\bar w'=\bar w w'\), which forces \(w=w'\) since \(v\ne\bar v\).
+This also proves infinitude of the projective image, since an element
+of finite projective order has only roots of unity as eigenvalue
+ratios. The primes of \(F\) of higher degree have density zero.
+
+Consequently disagreement occurs, up to density zero, precisely at
+places split in \(K\) with \(\psi(v)\ne1\). Chebotarev for \(KL/F\)
+gives density \((p-1)/p^2\), and in particular the two global
+representations are distinct.
+\end{proof}
+
+\section{Comparison in degree three}
+
+The companion preprint \cite[Theorem~1]{comp} gives a separate
+proposed analytic proof in degree three using a weak adjoint lift.
+Its Theorem~8 treats the $5/7$ prediction of Martin and Walji
+\cite[after Corollary~1.6]{mw} under a parameter assumption.
+For comparison we record the conclusion here without a priority
+claim. Walji \cite[\S1]{walji} also discusses the trace version.
+
+\begin{theorem}[{\cite[Lemma~9 and Theorem~8]{comp}}]\label{thm:primitive}
+Two inequivalent primitive irreducible representations of dimension
+three of a compact Lie group have trace disagreement of Haar measure
+at least $2/7$. Here primitive means that no direct sum decomposition
+into three lines is permuted by the group. Under A and B, agreement
+of local factors on a set of density greater than $5/7$ forces
+equivalence for cuspidal pairs on $\GL_3$ not induced from characters.
+\end{theorem}
+
+For the compact assertion one applies
+\cite[Theorem~1.3]{mw} after removing the scalar connected part
+in the projectively finite case, as in \cite[Lemma~9]{comp}.
+With infinite projective image, primitivity forces an irreducible
+restriction to $\HH$ and Proposition~\ref{prop:clifford} gives $1/2$.
+For the automorphic assertion apply B after normalization, noting
+that a twist of an induced representation remains induced. Hypothesis A
+then transfers the bound as in Corollary~\ref{cor:automorphic}.
+
+The constant is sharp on the compact and Galois sides. For the two
+degree-three irreducibles of $\mathrm{PSL}_2(\mathbb F_7)$ the two
+classes of order seven account for $48$ of $168$ elements. Their
+traces differ exactly there \cite{mw}. The determinants are trivial
+by simplicity. In $SU(3)$ the trace determines the characteristic
+polynomial since the second elementary symmetric function is the
+conjugate trace. Neither representation admits a permuted decomposition
+into three lines, since a nontrivial permutation action would embed
+the simple group of order $168$ in $S_3$. The fixed field construction
+of Corollary~\ref{cor:adic} applies.
+
+The compact conclusions in Theorems~\ref{thm:prime-local}
+and~\ref{thm:primitive} also apply to the $\ell$-adic pairs of
+Corollary~\ref{cor:adic} with the corresponding hypotheses. Indeed,
+projective finiteness and preservation of a specified finite system
+of lines pass to the Zariski closure. They can thus be checked on its
+Zariski dense maximal compact subgroup, working over the algebraic
+closure for the existence of the lines.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Degree three pair & Least discrepancy & Greatest agreement\\
+\midrule
+Traces, unrestricted & $1/18$ & $17/18$\\
+Local factors, unrestricted & $2/27$ & $25/27$\\
+Local factors, one infinite projective image & $2/9$ & $7/9$\\
+Local factors, both primitive & $2/7$ & $5/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These optima are for compact groups. The automorphic upper bounds on
+agreement use the indicated parameter hypotheses.
+
+\section{A connected component test}\label{sec:components}
+
+Rajan's Conjecture 2(a) \cite[p.~697]{rajan} predicts density zero
+for trace agreement if the identity components of the parameter
+images are not conjugate. There is a complication already for two
+dihedral forms. On an entire component both traces can vanish.
+We give the example explicitly to distinguish this question from the
+irreducible restriction criterion of Proposition~\ref{prop:clifford}.
+
+\begin{proposition}\label{prop:dihedral}
+Two unitary dihedral cuspidal representations of $\GL_2$ over $\Q$,
+one with finite and one with positive-dimensional parameter image in
+the usual induced Weil description, can have local agreement of
+density $1/2$.
+\end{proposition}
+
+\begin{proof}
+Take $K=\Q(i)$ and a primitive cubic character $\xi$ of
+$\mathbb F_{13}^{\times}$. Fix a prime $\mathfrak q$ of $K$ above
+$13$. For ideals prime to $13$ define
+\[
+ \eta((a))=\xi\big((a/\bar a)\bmod\mathfrak q\big),\qquad
+ \theta((a))=(a/\bar a)^2 .
+\]
+The field has class number one. Multiplying $a$ by a Gaussian unit
+changes $a/\bar a$ by a sign, killed by both prescriptions. The
+first character factors through a ray class group. It has order
+three by the Chinese remainder theorem at $\mathfrak q,\bar{\mathfrak q}$.
+The second extends to a unitary Hecke character with the inverse
+infinity factor, as in Corollary~\ref{cor:prime-local}. Conjugation
+inverts each character and fixes neither. Cyclic induction gives
+two cuspidal representations, tempered by their unitary character
+parameters. The first induced Weil image is finite. The second has
+a circle in its identity component from its archimedean character.
+
+At every unramified inert rational prime $q$, both characters have
+value one on the ideal $(q)$. The local polynomials of the inductions
+are therefore both $1-T^2$. At a split prime $(q)=(a)(\bar a)$,
+the eigenvalues for $\eta$ are roots of unity. Neither eigenvalue
+for $\theta$ is a root of unity, since that would give equality of
+positive powers of the two distinct prime ideals. Moreover their
+sum cannot equal the first trace, as both determinants at split
+primes are one and trace determines the polynomial there.
+Thus both agreement sets have density $1/2$.
+\end{proof}
+
+This contradicts the zero-density prediction in the induced
+parameter interpretation. It makes no assertion about a pair with
+a nondihedral first member. In the setting of A the same distinction
+of compact image dimensions follows directly. The first coordinate
+has bounded exponent on the equidistributed classes, hence everywhere,
+so its compact Lie image is finite. The second has an eigenvalue of
+infinite order. These are classical dihedral constructions and we
+make no priority claim for the example.
+
+\section*{AI assistance and verification}
+OpenAI Codex
+developed the arguments, wrote the manuscript and ran the finite
+checks. The accompanying \texttt{verify.py} compares exact spectra
+and power traces for Heisenberg groups, tests mixed degrees, checks the two degree-three
+characters in the group of order $168$, and tests finite models of
+the prime rank construction. It does not prove the general statements.
+
+The library in \cite{gln} has not been rebuilt here. In the independent
+verification report \cite{audit} consulted on 29 December, five checks
+had passed, one was running and two gave no verdict. Checking a formal
+statement and identifying its classical content are separate tasks.
+The paper treats A and B as hypotheses. Independent review of the
+proofs, the interpretation of the formal results and priority remains
+outstanding. The exact minimum for degrees with at least two distinct odd
+prime factors is left open here.
+
+\smallskip
+{\footnotesize\noindent
+Release \texttt{2026-12-29T23:23:55Z} (\texttt{2026-12-29T15:23:55-08:00}).\par
+\noindent Original draft \texttt{2026-12-29T23:10:44Z} (\texttt{2026-12-29T15:10:44-08:00}).\par
+\noindent \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/local-factors}{\texttt{problems/local-factors}} in Open Conjectures. No Lean formalization is claimed.\par}
+\small\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\bibitem{ac}
+J. Arthur and L. Clozel,
+\href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}
+{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula},
+Annals of Mathematics Studies 120 (1989), Chapter III, \S\S6--7.
+\bibitem{bergeron}
+M. Bergeron, \href{https://www.math.ubc.ca/~reichst/CompactRealForm.pdf}
+{Complex reductive algebraic groups}, notes.
+\bibitem{ggi}
+D. Goldstein, R. M. Guralnick and I. M. Isaacs,
+\href{https://arxiv.org/abs/math/0310169}
+{Inequalities for finite group permutation modules}, proof of Theorem C.
+See also B. Chen, Y. Fan and G. Luo,
+\href{https://arxiv.org/abs/2211.11204}
+{Sharp uncertainty principle for transitive $G$-sets over arbitrary fields
+and finite groups}.
+\bibitem{mw}
+K. Martin and N. Walji,
+\href{https://arxiv.org/abs/1607.07586}
+{Distinguishing finite group characters and refined local-global phenomena},
+Acta Arith. \textbf{179} (2017), 277--300.
+\bibitem{mityagin}
+B. Mityagin, \href{https://arxiv.org/abs/1512.07276}
+{The zero set of a real analytic function}.
+\bibitem{adic}
+C. S. Rajan, On strong multiplicity one for $\ell$-adic representations,
+Int. Math. Res. Not. (1998), no. 3, 161--172. See also V. M. Patankar
+and C. S. Rajan,
+\href{https://vijaympatankar.weebly.com/uploads/6/7/7/1/6771298/jrms-loc-pot-gal-reps-vijay-rajan-final.pdf}
+{Locally potentially equivalent Galois representations},
+J. Ramanujan Math. Soc. \textbf{27} (2012), 77--90, Theorem 2.2.
+\bibitem{rajan}
+C. S. Rajan,
+\href{https://repository.ias.ac.in/95366/1/Refinement.pdf}
+{Refinement of strong multiplicity one for automorphic representations
+of $\GL(n)$}, Proc. Amer. Math. Soc. \textbf{128} (2000), 691--700.
+\bibitem{correction}
+C. S. Rajan, \href{https://arxiv.org/abs/math/0210235}
+{On strong multiplicity one for automorphic representations},
+p.~3 after Corollary~1.
+\bibitem{jiang}
+Y. Jiang, \href{https://arxiv.org/abs/2507.20653v2}
+{On Hypothesis H of Rudnick and Sarnak}, preprint (2026), Theorems 1.2 and 1.3.
+\bibitem{ram}
+D. Ramakrishnan, Pure motives and automorphic forms, in
+\emph{Motives}, Proc. Sympos. Pure Math. \textbf{55}, part 2 (1994),
+411--446, p.~442.
+\bibitem{walji}
+N. Walji, \href{https://arxiv.org/abs/1812.11232}
+{A conjectural refinement of strong multiplicity one for $\GL(n)$},
+preprint, version 3 (2020).
+\bibitem{gln}
+Anonymous, \href{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+{Langlands reciprocity and related statements for $\GL_n$},
+Lean library, revision \texttt{2e2c0bfdd88e} (2026).
+\bibitem{audit}
+A. V. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs
+of Langlands reciprocity for $\GL_n$ and related results},
+report dated 29 December 2026, 15:31 UTC.
+\bibitem{comp}
+Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/88d9065668dbbc39a2e2016760dd8523b744d197/problems/sharp-densities-gl3}
+{Sharp densities in strong multiplicity one for $\mathrm{GL}(3)$},
+Open Conjectures, unrefereed preprint (2026).
+\end{thebibliography}
+\end{document}
