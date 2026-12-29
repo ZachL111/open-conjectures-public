@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-29T23:20:40Z` (`29 December 2026, 23:20 UTC` / `15:20 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 187 public preprints (1460 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-29T23:21:55Z` (`29 December 2026, 23:21:55 UTC` / `15:21:55 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 188 public preprints (1474 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -29,7 +29,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
-- **Automorphic Forms and L-functions:** 1 paper
+- **Automorphic Forms and L-functions:** 2 papers
 
 ## Lean 4.33.1 Formalizations
 
@@ -99,7 +99,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (187 Preprints)
+## Published Papers (188 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -292,6 +292,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 185 | [Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/localrank.pdf) | For abundant integers, the rank of the valuations of local divisor sums modulo any fixed prime grows faster than the logarithm of the least prime factor. The proof counts geometric sums of unrestricted length above a fixed minimum. | [Code & checks](problems/erdos470-i/localrank/) | 11 | `2026-12-17 23:18:25Z` | `2026-12-17 23:18:21Z` |
 | 186 | [Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/powerful.pdf) | When the divisor sum has at most two distinct odd prime factors, an odd powerful integer is nondeficient precisely when both 3 and 7 have exponent three and 25 divides it. None is weird. | [Code & checks](problems/erdos470-i/powerful/) | 11 | `2026-12-17 23:18:26Z` | `2026-12-17 23:18:21Z` |
 | 187 | [Sharp densities in strong multiplicity one for GL(3)](problems/sharp-densities-gl3/sharp-densities-gl3.pdf) | For inequivalent unitary cuspidal GL(3) pairs over a number field, the proposed sharp lower natural densities of disagreement are 1/18 for Hecke traces and 2/27 for Euler factors. Both equality cases are characterized. | [Code & checks](problems/sharp-densities-gl3/) | 12 | `2026-12-29 23:20:40Z` | `2026-12-29 23:06:07Z` |
+| 188 | [Prime degrees in refined strong multiplicity one](problems/prime-disagreement/prime-disagreement.pdf) | Sharp primitive trace and characteristic polynomial minima in almost all prime degrees, with all values below one half. The upper limit for traces is (1−1/e)/2. The cusp form application is conditional. | [Code & checks](problems/prime-disagreement/) | 14 | `2026-12-29 23:21:55Z` | `2026-12-29 23:11:53Z` |
 
 ## Lean Proof Status
 
@@ -486,6 +487,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 185 | [Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/localrank.pdf) | Not yet verified |  |
 | 186 | [Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/powerful.pdf) | Not yet verified |  |
 | 187 | [Sharp densities in strong multiplicity one for GL(3)](problems/sharp-densities-gl3/sharp-densities-gl3.pdf) | Not yet verified |  |
+| 188 | [Prime degrees in refined strong multiplicity one](problems/prime-disagreement/prime-disagreement.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

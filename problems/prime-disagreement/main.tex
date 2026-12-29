@@ -1,0 +1,1122 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Prime degrees in refined strong multiplicity one},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}}{}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Refined strong multiplicity one}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\dd}{d^{\natural}}
+\newcommand{\dis}{\delta_{\rm tr}}
+\newcommand{\pol}{\delta_{\rm pol}}
+\newcommand{\nt}{d^{\rm nt}}
+\newcommand{\pold}{d^{\rm pol}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\nn}{\mathrm N}
+\newcommand{\Ind}{\operatorname{Ind}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Prime degrees in refined\\[.15em] strong multiplicity one\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:21:55 UTC (15:21:55 PST)\par}
+\end{center}
+
+\begin{abstract}
+Let $\dd_n$ be the infimum of the fraction of elements on which two
+inequivalent primitive complex characters of degree $n$ differ, with
+the finite group allowed to vary. Martin and Walji suggested that
+$\dd_n$ might tend to zero. We obtain
+\[
+ \liminf_{n\to\infty}\dd_n=0,\qquad
+ \limsup_{n\to\infty}\dd_n=\frac{1-e^{-1}}2 .
+\]
+The upper limit is approached on a set of relative density one among
+the primes. Outside $O(\sqrt X\log X)$ prime degrees $p\le X$ we
+compute $\dd_p$, its analogue for pairs unrelated by a twist, and
+all trace and characteristic polynomial disagreement fractions below
+$1/2$. In this range the full polynomial list below $1/2$ is empty
+unless $q=2p-1$ or $2p+1$ is prime. In that case the list consists
+of $2/q$ and $(p^2-1)/(2p^2)$. These results give unconditional bounds
+for Galois representations. The application to Ramakrishnan's
+conjecture for cuspidal representations uses explicitly stated
+global parameter and distribution hypotheses.
+\end{abstract}
+
+\section{Statement}
+How many unramified places can two distinct cuspidal representations
+have in common? For $\GL_n$ over a number field, Ramakrishnan's refinement \cite{ram}
+of strong multiplicity one predicts disagreement on a set of lower
+Dirichlet density at least $1/(2n^2)$. We use the stronger trace
+formulation in \cite{walji}. The implication from the Ramanujan
+conjecture is known. Our question is how the sharp constant changes
+when induction from a proper extension is excluded.
+
+For a finite group $G$ use uniform probability. For two inequivalent
+irreducible complex representations $V,W$ of degree $n$ write
+\begin{align*}
+ \dis(V,W)&=\Pr\{\chi_V(g)\ne\chi_W(g)\},\\
+ \pol(V,W)&=\Pr\{\det(1-TV(g))\ne\det(1-TW(g))\}.
+\end{align*}
+A representation is primitive if there is no decomposition of its
+space into two or more nonzero summands permuted by $G$. In the
+irreducible case such a decomposition is equivalent to induction from
+the stabilizer of a block. A twist means a tensor product with a
+one-dimensional character.
+
+Write $\dd_n$ for the infimum of $\dis$ over primitive pairs, in
+the notation of Martin and Walji \cite{mw}. Use $\pold_n$ for the
+corresponding infimum of $\pol$ and $\nt_n$ for that of $\dis$ after
+also excluding pairs related by a twist. Let $D_j$ be the number of
+derangements of $j$ letters, with $D_0=1$.
+
+\begin{definition}\label{excl}
+Exclude the primes $p\le 23$ and primes in any of the following lists.
+The signs are independent. In the last list only integer values count.
+\[
+  p=2^a\pm1\quad(a\ge1),\qquad
+  2p\pm1=u^a\quad(a\ge2),\qquad
+  p=\frac{u^a\pm1}{u\pm1}\quad(a\ge3),\qquad u\ge2 .
+\]
+Here $u,a$ are integers. Denote the resulting excluded set by $\ex$.
+For $p\notin\ex$ put $Q(p)=\{2p-1,2p+1\}\cap\{\text{primes}\}$.
+For $p>3$ exactly one candidate is divisible by three.
+\end{definition}
+
+For $p\notin\ex$ set
+\begin{equation}\label{numbers}
+ a_p=\frac12\left(1-\frac{D_p+p-1}{p!}\right),\quad
+ s_p=\left(\frac{2}{p(p^2-1)}\right)^2+\frac4{p^2}
+      +\left(\frac{p-3}{2(p-1)}\right)^2
+      +\left(\frac{p-1}{2(p+1)}\right)^2 .
+\end{equation}
+
+\begin{theorem}\label{sharp}
+For every prime $p\notin\ex$ the three infima are attained and are
+given by
+\[
+\begin{array}{lccc}
+\toprule
+ &\dd_p&\pold_p&\nt_p\\
+\midrule
+ Q(p)=\varnothing & a_p & 1/2 & 3/4-s_p/2\\[2pt]
+ Q(p)=\{q\} & 2/q & 2/q & 2/q\\
+\bottomrule
+\end{array}
+\]
+In the first row, equality for full polynomials holds exactly for
+quadratic twists. In that row $\dis=a_p$ requires a quadratic twist and
+projective image $\Alt_{p+1}$ in its deleted permutation representation.
+Conversely every such pair gives equality in that column.
+\end{theorem}
+
+\begin{corollary}\label{limits}
+There are $O(\sqrt X\log X)$ excluded primes up to $X$. On a set
+of relative density one among prime degrees,
+\[
+   \dd_p\longrightarrow (1-e^{-1})/2,\qquad
+   \pold_p=1/2,\qquad \nt_p\longrightarrow 1/2 .
+\]
+Over all positive integer degrees,
+\[
+ \limsup \dd_n=(1-e^{-1})/2,\quad \limsup\pold_n=1/2,\quad
+ \liminf\dd_n=\liminf\pold_n=0 .
+\]
+In fact $\dd_n$ tends to zero in natural density among the integers.
+\end{corollary}
+
+For instance $p=29$ gives $2/59$ in all three columns. At $p=47$
+the three numbers are approximately $0.31606$, $0.5$ and
+$0.51993$, respectively. Thus requiring equality of the full
+Euler polynomial can change the threshold even in the same degree.
+Theorem~\ref{low} determines the full lists below $1/2$. For example,
+in degree $29$ the only polynomial disagreements in this interval
+are $2/59$ and $420/841$.
+
+\paragraph{Prior work.}
+Martin and Walji \cite[Theorems 1.3--1.4]{mw} computed the primitive
+constants through degree three and compared characters inside
+$\SL_2(q)$ and $\PSL_2(q)$. Their Corollary 1.5 gives the upper
+bound $2/q$ used here. The discussion immediately following it suggests
+decay as the degree grows. The obstruction to decay will come from
+degrees in which both neighboring candidates for $q$ are composite.
+Their scalar averaging in \S3 is also relevant below. Their
+Corollary 3.6 requires a hypothesis on minimal lifts which fails
+for the centerless simple lifts here. We compare the two projective
+kernels directly in Sections~\ref{heis} and~\ref{compare}.
+
+Mattioni \cite{mat} treats the lower part of the degree-two automorphic
+spectrum. Grenfell \cite[\S\S2--4, 7--9]{gren} treats the fixed-degree
+primitive spectrum, the reduction to finite minima, divisibility,
+and a conditional degree-three application. His Theorem C assumes an infinite
+projective image. Here we need lower bounds uniform over \emph{all}
+finite groups and pairs, including in the second row.
+
+
+\section{The possible projective images}\label{class}
+
+Throughout the finite argument $p$ is a prime outside $\ex$.
+For a primitive irreducible $V$ of degree $p$ put
+\[
+ K_V=\{g\in G: V(g)\text{ is scalar}\},\qquad P_V=G/K_V .
+\]
+The socle of a finite group is the subgroup generated by its minimal
+nontrivial normal subgroups. We need the following consequence of
+the classification of primitive groups of prime degree.
+
+\begin{lemma}\label{list}
+Write $P=P_V$. One of the following holds.
+\begin{enumerate}
+\item[\rm (A)] $P=\Alt_{p+1}$ or $\Sym_{p+1}$, acting on $p+1$ letters.
+\item[\rm (B)] $P=\PSL_2(p)$ or $\PGL_2(p)$, acting on $\mathbf P^1(\F_p)$.
+\item[\rm (C)] $P$ has elementary abelian socle $U$ of order $p^2$.
+The quotient $L=P/U$ acts faithfully and irreducibly on $U$ through
+$\SL_2(p)$.
+\item[\rm (D)] $Q(p)=\{q\}$ and $P=\PSL_2(q)$. There are two degree
+$p$ models, interchanged by the diagonal outer automorphism.
+\end{enumerate}
+In (A) and (B), $V$ is the permutation representation minus the
+constant line, pulled back and twisted by a character of $G$. In (D)
+it is a character twist of one of the two models pulled back from $P$.
+\end{lemma}
+
+\begin{proof}
+Take the full inverse image of $P$ in $\SL_p(\C)$. This finite
+central cover is primitive, since scalars do not change a block
+system. Dixon and Zalesskii \cite[Lemma 1.1]{dz} give (C) or a
+nonabelian simple socle $S$ with $S\le P\le\Aut(S)$.
+In the latter case the inverse image of $S$ acts irreducibly by
+Clifford theory. Indeed, a normal subgroup acts isotypically by
+primitivity, and in prime degree the alternative to irreducibility is
+scalar action.
+
+For clarity, the numerical sieve uses the necessary conditions in
+\cite[Lemmas 1.3, 3.2 and Theorem 1.2]{dz} together with the correction
+\cite[Theorem 1]{dzc}. The alternating possibility is $\Alt_{p+1}$.
+For $\PSL_2(r)$ the possibilities are $p=r$, $2p=r\pm1$ for odd $r$,
+or $p=r\pm1$ for even $r$. The last gives $p=2^a\pm1$, and the
+middle case requires $r$ prime here. Higher symplectic possibilities
+give $2p=r^j\pm1$ with $j\ge2$. Higher linear and unitary cases give
+$(r^j-1)/(r-1)$ or $(r^j+1)/(r+1)$ with $j\ge3$. The omitted
+imprimitive socles in the original classification give the linear
+quotient, with $r$ even if $j=2$. All sporadic and remaining exceptional
+degrees are at most $23$. This proves the list of socles.
+
+For the three almost simple possibilities the full automorphism
+groups are $\Sym_{p+1}$ and $\PGL_2(r)$ for $r=p$ or $q$, respectively
+\cite{wilson,white}. In each, the $p$-part of the order of $P$ is
+exactly $p$. We record a short lifting argument. Let $\widetilde P$
+be the determinant-one cover above. The inverse image $B$ of a Sylow
+$p$-subgroup has order $p^2$ and is abelian. Extend the tautological
+character of the scalar subgroup $\mu_p$ to a character $\lambda$ of
+$B$. The determinant of $\Ind_B^{\widetilde P}\lambda$ restricts to
+$z\mapsto z^{[\widetilde P:B]}$ on $\mu_p$. Raising it to an inverse
+of this exponent modulo $p$ gives a character by which we can divide
+the defining representation. It then descends to $P$. Two linear
+lifts on $G$ of the same projective representation differ by a
+character, since the pointwise scalar ratios are multiplicative.
+
+On $\Alt_{p+1}$ the resulting degree $p$ representation restricts
+reducibly to $\Alt_p$ by \cite[Lemma 3.2]{dz}. Every nontrivial
+irreducible of $\Alt_p$ has dimension at least $p-1$, as recalled
+in its proof. There is a fixed vector. Frobenius reciprocity embeds
+the representation into the permutation module, and double
+transitivity identifies it with the deleted module. On $\PSL_2(p)$
+the unique degree $p$ character is the Steinberg character
+\cite[\S6.1]{mw}. Double transitivity again identifies the model.
+These two models extend to the indicated full automorphism groups.
+Any other extension differs by a character by Schur's lemma.
+
+Finally the two degree $(q+\epsilon)/2$ characters of $\PSL_2(q)$,
+where $\epsilon=(-1)^{(q-1)/2}$, are interchanged by the diagonal
+automorphism \cite[\S1]{white}. Here $(q+\epsilon)/2=p$. Neither
+extends to $\PGL_2(q)$, since restriction of an extension would be
+invariant. This proves (D).
+\end{proof}
+
+\section{The three character distributions}\label{laws}
+
+The following estimates keep track of the two cosets in an almost
+simple group. For a probability mass function $\nu$ write
+$C(\nu)=\sum_z\nu(z)^2$. This is the probability of equality in two
+independent samples.
+
+\begin{lemma}\label{atoms}
+In (A) and (B) use the untwisted model and sample uniformly on a
+coset of the simple socle. Write $+$ for the socle and $-$ for the
+other coset, if present.
+\begin{enumerate}
+\item[\rm (A)] The masses at zero are
+$q_\pm=(D_p\pm(p-1))/p!$. Every atom has mass less than $0.39$.
+\item[\rm (B)] On the socle the masses at $p,0,1,-1$ are respectively
+\[
+ \frac{2}{p(p^2-1)},\quad\frac2p,\quad
+ \frac{p-3}{2(p-1)},\quad\frac{p-1}{2(p+1)}.
+\]
+On the other coset the masses at $1,-1$ are each $1/2$.
+In particular $0.43<s_p<1/2$.
+\item[\rm (D)] On the simple group the mass at zero lies in
+$(0.45,0.5)$. The two models differ exactly on the nonidentity
+unipotents, a fraction $2/q$. Their characteristic polynomials
+also agree everywhere else.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In (A) the trace is the number $J$ of fixed letters minus one.
+The signed sum of the derangements on $j$ letters is
+$(-1)^{j-1}(j-1)$ for $j\ge1$, by taking the determinant of the
+matrix with diagonal zero and all other entries one.
+Thus for $i=0,1,2$, with $j=p+1-i$,
+\[
+ \Pr_\pm(J=i)=
+ \frac{D_j\pm(-1)^{j-1}(j-1)}{i!\,j!}.
+\]
+Use $D_j/j!=\sum_{k=0}^j(-1)^k/k!$ and $j\ge28$. In particular
+$0.36<q_-<q_+<0.38$. For $i\ge3$ the total mass is at most $1/6$,
+by the third factorial moment, equal to one on either coset by
+three-transitivity.
+
+In (B) the same fixed-point description holds on $p+1$ points.
+Only the identity can fix more than two. The elements with exactly
+one fixed point are the nonidentity unipotents, all in the socle.
+There are $(p+1)(p-1)$, from the translation subgroup at each point.
+On either coset $\E J=\E J(J-1)=1$ by double transitivity. This gives
+the claimed masses. Each socle mass is strictly below $1/2$, and
+the two masses at $\pm1$ give
+\[
+ s_p\ \ge\ \frac12\left(1-\frac2p-\frac{2}{p(p^2-1)}\right)^2>0.43
+ \qquad(p\ge29).
+\]
+
+In (D) the rows $X^\pm,W^\pm$ of the $\SL_2(q)$ table in
+\cite[\S6.1]{mw} give the two alternatives. The pair of odd degree
+descends to $\PSL_2(q)$, since the determinant is trivial by
+perfection and $-I$ acts by a scalar. For $p=(q-1)/2$ the zero
+set consists of the regular split classes, of mass
+$(q-3)/(2(q-1))$. For $p=(q+1)/2$ it consists of the regular
+nonsplit classes, of mass $(q-1)/(2(q+1))$. These counts follow
+by pairing each torus parameter other than $\pm1$ with its inverse
+before passage to the quotient. On nonidentity unipotents the
+values are distinct. At every remaining element the traces agree
+on all powers, since powers of a semisimple element are semisimple.
+Newton's identities give equality of the polynomials.
+\end{proof}
+
+
+\section{The elementary abelian socle}\label{heis}
+
+\begin{lemma}\label{extras}
+Suppose $V$ has type (C). Its trace is nonzero on more than
+two thirds of $G$. Every inequivalent twist differs in trace on
+more than one third. If $W$ is primitive of degree $p$ and is
+unrelated to $V$ by twisting, then
+\[
+                 \dis(V,W)>\frac23(1-1/p).
+\]
+\end{lemma}
+\begin{proof}
+Write $K=K_V$ and let $M$ be the preimage of $U$ in $G$.
+Commutators of lifts of $u,v\in U$ act by scalars defining an
+alternating bicharacter on $U$. It is nontrivial. Otherwise the
+commuting matrices from $M$ have simultaneous eigenspaces permuted
+by $G$, contrary to primitivity or to $M\ne K$. The pairing is
+nondegenerate since $U$ has dimension two over $\F_p$. Conjugating
+a lift of $0\ne u$ by a suitable other lift gives a nontrivial
+scalar multiple of the same matrix. Its trace is therefore zero.
+In particular
+\[
+ \langle\chi_V|_M,\chi_V|_M\rangle_M=p^2/[M:K]=1.
+\]
+With an invariant Hermitian form, the $p^2$ matrices obtained by
+choosing one lift per $u$ are mutually orthogonal for the
+Hilbert--Schmidt product. They give a basis of $\End(V)$.
+
+Conjugation permutes these basis lines according to the element
+$l\in L$ below $g$. If $l$ fixes no nonzero vector, only the identity
+line contributes to the trace on $\End(V)$, so $|\chi_V(g)|^2=1$.
+If $p\nmid |L|$, every $l\ne1$ has this property. Indeed a matrix
+of determinant one with eigenvalue one is unipotent. Irreducibility
+gives $|L|\ge3$, and $K$ itself contributes a further positive mass.
+If $p\mid |L|$, Cauchy's theorem gives a nontrivial unipotent.
+Its powers give the full root subgroup at its fixed line because
+$p$ is prime. Irreducibility gives a conjugate with another fixed
+line. In coordinates on these lines the two elementary subgroups
+generate $\SL_2(p)$. Only $p^2$ of its $p(p^2-1)$ elements have
+eigenvalue one, counting the identity. This proves the support bound.
+
+For a character $\eta$ nontrivial on $K$, at most half
+of any $K$-coset can satisfy $\eta=1$. If $\eta$ is trivial on $K$
+it descends to $P$. The subgroup $[P,U]$ equals $U$ by irreducibility,
+so $\eta$ descends further to $L$. In the case $p\mid |L|$ this is
+impossible by perfection. Otherwise every coset with $\eta\ne1$ has
+nonzero trace, giving disagreement at least $1/2$.
+
+Now set $N=K_W$ and $T=K\cap N$. Let $\alpha$ be the ratio of the
+scalar characters of $V,W$ on $T$, in that order. If its order
+$k$ is prime to $p$, choose $b$ with $pb\equiv1\bmod k$. The
+character $(\det V/\det W)^b$ extends $\alpha$. Twist $W$ by this
+character to arrange equality of the scalar actions on $T$. This
+change is used only to test twist equivalence.
+
+We claim $N\subseteq K$. Otherwise the image of $N$ in $P$ contains
+$U$, the unique minimal normal subgroup. Choose two elements of $N$
+mapping to a basis of $U$. Their commutator belongs to $T$ and acts
+nontrivially on $V$ and trivially on $W$, a contradiction. If $W$
+has almost simple projective image, that image now surjects onto
+$P$. This is impossible since every proper quotient has order at
+most two and the socles differ. If $W$ has type (C), symmetry gives
+$N=K$, and the common quotient determines $U$ and $M$ intrinsically.
+On $M$ the two restrictions have the same character, zero off $K$,
+and are irreducible. After identifying them, Schur's lemma applied
+to conjugation on $M$ shows that the original pair are twists.
+
+Consequently for a pair unrelated by a twist $p\mid k$.
+On every $T$-coset where $\chi_V$ is nonzero at most $1/k$ of the
+points can have equal traces. The support bound finishes the proof.
+\end{proof}
+
+\newpage
+\section{Comparison of the two images}\label{compare}
+
+\begin{lemma}\label{joint}
+Suppose neither representation has type (C).
+If $K_V\ne K_W$, the two simple socles occur independently and
+uniformly on each coset of $[G,G]$, translated by the images of
+a representative. Both twisting characters are constant there.
+If $K_V=K_W$, the models in (A) and (B) can only give twists. In
+(D) the two models on the common quotient may also be different.
+\end{lemma}
+
+\begin{proof}
+Write $P_i$ for the two images and $S_i$ for their socles. Each
+$P_i$ has derived group $S_i$ and every nontrivial normal subgroup
+contains $S_i$. In the joint image in $P_1\times P_2$, the elements
+with second coordinate one project to a normal subgroup of $P_1$,
+and likewise in the opposite direction. The quotients by these
+normal subgroups are isomorphic by pairing the coordinates. If just
+one normal subgroup were nontrivial, the other full image would
+have order at most two. If both are trivial the kernels coincide.
+In the remaining case the joint image contains $S_1\times S_2$,
+which is perfect, so the image of $[G,G]$ equals this product.
+This proves the independence assertion.
+
+For equal kernels identify the common quotient. Its socle determines
+the type, since the listed simple groups have different orders in
+our range. In (A) and (B) the restriction of the model to this socle
+is unique up to equivalence by Lemma~\ref{list} and its proof.
+Two extensions of it differ by a character. In (D) there are just
+the two possibilities already listed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+First assume $Q(p)=\varnothing$. For pairs unrelated by a twist
+and of types (A) or (B), condition on a coset of $[G,G]$. By
+Lemma~\ref{joint}, the probability of equality is the inner product
+of two probability vectors on $\C$, after rotating the values by
+constant phases. This is at most the average of their two squared
+norms. By Lemma~\ref{atoms} the contribution of each (A) vector
+is at most $0.39$. A (B) vector contributes $s_p$ on the socle
+and $1/2$ on the other coset, which occurs at most half the time.
+The resulting bound is
+\begin{equation}\label{collide}
+       \Pr(\chi_V=\chi_W)\le \tfrac12(s_p+1/2).
+\end{equation}
+Type (C) gives a strictly smaller probability by Lemma~\ref{extras},
+since $p\ge29$ and $s_p>0.43$.
+
+To attain \eqref{collide}, let $B=\PGL_2(p)$, $B_0=\PSL_2(p)$ and
+take the two Steinberg projections of
+\[
+        \{(x,y)\in B\times B:xB_0=yB_0\}.
+\]
+The deleted model of $B$ is projectively faithful, because only the identity can have trace of absolute value $p$. Both projections are surjective and the projective kernels
+are different, ruling out twists. On the two cosets the conditional
+distributions are identical and the samples independent. Primitivity
+follows since $B_0$ has no subgroup of index $p$ for $p>11$
+\cite[proof of Theorem 1.2]{dz}, and it acts irreducibly. A block
+system in prime degree would consist of $p$ lines.
+
+It remains to treat twists $W=V\otimes\eta$ with $\eta\ne1$.
+For (A) and (B) the character $\eta$ is constant on each coset
+of $[G,G]$. The fraction of points with nonzero trace there is
+at least $1-q_+$, with equality only on the alternating socle
+in (A). At least half the cosets have $\eta\ne1$, giving
+$\dis\ge a_p$. Type (C) gives strictly more than $1/3>a_p$.
+Equality forces $\eta$ quadratic. An image $\Sym_{p+1}$ is impossible
+at equality, since the odd coset in $G$ generates $G$, so some
+odd element has $\eta\ne1$. Conversely when the projective image is
+$\Alt_{p+1}$ a quadratic character is independent of this perfect
+quotient and gives equality. Such a pair exists on
+$\Alt_{p+1}\times C_2$, by the deleted permutation model with and
+without the external sign. Its primitivity also follows from
+simplicity and $|\Alt_{p+1}|>p!$.
+
+For full polynomials the nontwist bound is strictly greater than
+$1/2$. Write $k$ for the order of $\eta$. If $p\mid k$, trace
+disagreement alone is at least $1-q_+-1/p>1/2$, using the support
+bound also for (C). Otherwise the ratio of determinants has order
+$k$, giving polynomial disagreement at least $1-1/k$. Exactly
+$1/2$ occurs for a quadratic twist, since on its kernel the
+matrices are conjugate and off the kernel the determinants differ.
+
+Now suppose $Q(p)=\{q\}$. Pairs without (D) satisfy the preceding
+lower bounds. Type (C) paired with (D) is covered by
+Lemma~\ref{extras} in the nontwist case, and a twist cannot change
+the projective image. For different kernels involving (D) among
+the almost simple images, condition as in Lemma~\ref{joint}.
+The (D) distribution has no atom larger than $0.55$, by the mass
+at zero. Thus disagreement is at least $0.45>2/q$.
+
+For the same kernel and type (D), identify both models on
+$\PSL_2(q)$. A nontrivial ratio of twisting characters is independent
+of the common quotient by perfection. Where the first trace is
+nonzero, agreement then has conditional probability at most $1/2$.
+This gives disagreement at least $1/4>2/q$. With trivial ratio
+the two models must be distinct. Lemma~\ref{atoms} gives exactly
+$2/q$ for both tests. The two models are primitive
+\cite[Theorem 1.4]{mw} and cannot be twists since the group is
+perfect. They attain all three minima.
+\end{proof}
+
+
+\section{All disagreement fractions below one half}\label{spectrum}
+
+A spectrum here is the set of values attained as the group and
+the primitive pair vary. In each list retain only values strictly
+between zero and $1/2$.
+
+\begin{theorem}\label{low}
+Let $p\notin\ex$ be prime. The spectrum for full polynomials
+below $1/2$ is empty if $Q(p)$ is empty. If $Q(p)=\{q\}$, it is
+exactly
+\[
+               \left\{\frac2q,\ \frac{p^2-1}{2p^2}\right\}.
+\]
+The trace spectrum below $1/2$ consists of the following lists,
+with $k$ integral.
+
+\smallskip
+\noindent{\rm (A), (B).} Take $(z_+,z_-)=(q_+,q_-)$ in (A) and
+$(2/p,0)$ in (B), using Lemma~\ref{atoms}. For $k=2,3,4$ take
+\[
+  1-z-\frac{1-w}{k},\qquad
+ (z,w)=(z_+,z_+),\ (\bar z,\bar z),\ \text{or }(\bar z,z_+),
+ \qquad \bar z=(z_++z_-)/2 .
+\]
+The last choice requires even $k$.
+
+\smallskip
+\noindent{\rm (C).} Run over the subgroups $L\le\SL_2(p)$
+acting irreducibly on $\F_p^2$. For $k=2,3$ take
+\[
+ (1-1/k)(1-z_L),\qquad
+ z_L=\frac{1-p^{-2}+\mathbf1_{L=\SL_2(p)}(p^2-1)(1-1/p)}{|L|}.
+\]
+
+\noindent{\rm (D).} Only when $Q(p)=\{q\}$, put $m=(p+1)/(2p)$
+and take
+\[
+       m(1-1/k)\quad(2\le k\le p),\qquad
+       m(1-1/k)+\frac{2}{qk}\quad(1\le k<p+1-4p/q).
+\]
+For pairs unrelated by a twist only the second family in {\rm (D)}
+occurs, with an empty list when $Q(p)=\varnothing$. For $Q(p)=\{q\}$, the second smallest
+trace disagreements with and without allowing twists are $m/2$
+and $m/2+1/q$, respectively. Any pair with trace disagreement
+below $m/2$ comes from the two different models of $\PSL_2(q)$
+on a single quotient, up to a common character twist.
+\end{theorem}
+
+\begin{proof}
+First refine (D). In either case of Lemma~\ref{atoms} the support
+has mass $m$. The regular semisimple nonzero values have absolute
+value one. The unipotent values, in either order, are
+\[
+    \frac{1\pm\sqrt q}{2}\quad(q\equiv1\bmod4),\qquad
+    \frac{-1\pm\sqrt{-q}}{2}\quad(q\equiv3\bmod4)
+\]
+by \cite[\S6.1]{mw}. Their absolute values are strictly between
+$1$ and $p$. Their ratio is never a root of unity. In the real
+case their magnitudes differ. In the imaginary case the only roots
+of unity in $\Q(\sqrt{-q})$ are $\pm1$, since $q>3$ is prime,
+and the two values are neither equal nor opposite.
+Since $m-2/q<1/2$, every atom has mass below $1/2$.
+Lemma~\ref{joint} therefore rules out different kernels involving
+(D) among the almost simple images. The proof of Theorem~\ref{sharp}
+rules out all other nontwist pairs except the two models of
+(D) on one quotient with possibly different twisting characters.
+
+On this quotient the ratio character, of order $k$, is independent
+of the models. For identical models this gives $m(1-1/k)$.
+For different models the unipotents always disagree, adding
+$2/(qk)$. Solving for disagreement below $1/2$ gives exactly
+the displayed ranges. These laws are realized using an independent
+cyclic factor of order $k$. Different models cannot become twists
+on pullback, by restriction to the commutator group.
+The first family increases from $m/2$, the second from $2/q$
+to $m/2+1/q$ at $k=2$. The other types have trace disagreement
+at least $a_p>0.31>m/2$ by the proof of Theorem~\ref{sharp}.
+
+For polynomials only (D) remains. For $k=1$ we have the two
+different models and disagreement $2/q$. If $k>1$ and $p\nmid k$,
+the determinant ratio has order $k$, since both models have
+trivial determinant. This gives disagreement at least $1/2$.
+For $p\mid k$ and $k\ge2p$ even $m(1-1/k)>1/2$.
+At $k=p$ the second trace formula exceeds $1/2$, since
+$2/(qp)>1/(2p^2)$. For identical models the first formula is
+$(p^2-1)/(2p^2)$. Every zero-trace element belongs to a torus of
+order $p$ in $\PSL_2(q)$. In fact the split torus for $q=2p+1$
+has order $(q-1)/2$ and the nonsplit torus for $q=2p-1$ has
+order $(q+1)/2$ after quotienting by the center. All nonidentity
+elements in the relevant torus have trace zero. Its representation
+is therefore regular. Multiplication by a $p$th root of unity
+preserves the eigenvalue multiset at every generator. Thus polynomial
+disagreement equals trace disagreement in this last case.
+
+For the remaining traces write $W=V\otimes\eta$, with $\eta$ of
+order $k>1$. In (A) and (B) let $z$ be the zero mass, $w$ the zero
+mass conditional on $\ker\eta$. The fraction of nonzero traces
+outside this kernel is $1-z-(1-w)/k$. The kernel maps onto the
+socle or the full image, since it contains the derived group.
+If the full image has two cosets and the kernel maps only onto the
+socle, then the quotient of order two factors through $\eta$,
+requiring even $k$. These are exactly the three listed cases.
+Since $w\ge z$ and $z<0.37$ by the alternating series estimate
+and Lemma~\ref{atoms}, $k\ge5$ gives disagreement above $1/2$.
+The first two laws use an independent cyclic factor on the socle
+or full group. For the third take the subgroup of the full group
+times $C_k$ where the images in $C_2$ agree. Both projections
+are onto, and the model is primitive already on the socle.
+
+In (C), use the basis of $\End(V)$ in Lemma~\ref{extras}. For
+$l\in L$ the lines fixed by conjugation are indexed by
+$R=\ker(l-1)$ on $U$. The scalars of conjugation on those lines
+form a character of $R$, since multiplication of the basis
+matrices follows addition up to scalars. Varying the lift of $l$
+by $U$ runs uniformly over all characters of $R$, by the
+nondegenerate commutator pairing. Their sum over $R$ is
+$|\chi_V|^2$, so the conditional support has mass $1/|R|$.
+Only the identity and nonidentity unipotents contribute zeros.
+This gives $z_L$ by the count in Lemma~\ref{extras}.
+
+Put $r=|\eta(K_V)|$. For $r=1$ the twist argument in
+Lemma~\ref{extras} gives disagreement at least $1/2$. For $r>1$
+the character modulo $\eta(K_V)$ factors through $L$, since it
+kills $[P,U]=U$. For $L=\SL_2(p)$ it is trivial by perfection.
+Otherwise every zero lies over the identity of $L$. Thus each
+zero-trace $K_V$-coset meets $\ker\eta$ in a fraction $1/r$.
+The agreement mass is exactly $1/k+(1-1/r)z_L$. If $k\ge2r$
+this is at most $1/3+1/(6r)<1/2$. Thus $k=r$, giving independence
+and the stated law. The support exceeds $2/3$, so $k\le3$.
+
+Finally every $L$ in the list occurs. On $U=\F_p^2$ fix the
+standard alternating form $\omega$ and give $U\times\F_p$ the
+product
+\[
+   (u,a)(v,b)=(u+v,a+b+\omega(u,v)/2).
+\]
+Induce a nontrivial central character, extended over the preimage
+of a line, from that preimage. The character of the induced module
+is $p$ times the central character on the center and zero elsewhere.
+Indeed the preimage is normal and conjugation averages the central
+phases to zero off the center. Its norm is one, so the module is
+irreducible. Every $l\in L$ acts on this group fixing the center
+and preserves that character. Intertwiners are unique up to scalar,
+so give a projective action of $L$. Together with the projective
+image of $U$ this gives $U\rtimes L$ faithfully, as the action
+of $L$ on $U$ is faithful. Take the inverse image in $\SL_p(\C)$.
+A block system would consist of $p$ lines. Irreducibility of the
+central extension forces $U$ to act transitively on them. The kernel on
+these lines would be an $L$-invariant subgroup of $U$ of order
+$p$, a contradiction. An independent cyclic twist now gives every
+listed value of (C).
+\end{proof}
+
+\section{Growth with the degree}
+
+\begin{proof}[Proof of Corollary~\ref{limits}]
+The first two exceptional lists contribute $O(\log X)$ and
+$O(\sqrt X\log X)$ candidates, respectively. For the last list
+$(u^a-1)/(u+1)\ge u^{a-1}/2$ when $u\ge2$, $a\ge3$.
+Thus there are $O(\log X)$ exponents and $O(\sqrt X)$ bases per
+exponent.
+
+Fix either sign and a finite set $\mathcal L$ of odd primes. Except
+for finitely many $p$, simultaneous primality of $p,2p\pm1$
+excludes one reduced residue class modulo each $l\in\mathcal L$.
+By the Chinese remainder theorem and the prime number theorem in
+fixed progressions, the upper relative density is at most
+\[
+            \prod_{l\in\mathcal L}\left(1-\frac1{l-1}\right).
+\]
+Letting $\mathcal L$ increase gives zero. Now apply Theorem~\ref{sharp}
+and use $D_p/p!\to e^{-1}$ and $s_p\to1/2$.
+
+For every $n\ge4$ take the deleted permutation module of $\Sym_{n+1}$
+and its independent quadratic twist. Primitivity follows by restricting
+to $\Alt_{n+1}$, which acts irreducibly and cannot act nontrivially on
+at most $n$ blocks. Since exactly one fixed point has probability
+$D_n/n!$, this gives
+\[
+   \dd_n\le \tfrac12(1-D_n/n!),\qquad \pold_n\le1/2.
+\]
+The prime subsequence supplies both reverse upper-limit inequalities.
+For the lower limits take primes $q\equiv3\bmod4$ tending to infinity
+and $n=(q-1)/2$. The primitive pair in \cite[Theorem 1.4]{mw}
+has polynomial disagreement $2/q$, by the same power argument
+as in Lemma~\ref{atoms}. This step requires no assertion about
+primality of $n$.
+
+We give the quantitative tensor estimate behind the density assertion.
+We use the argument for strict divisibility in \cite[\S2]{gren}.
+Let $Y$ be the deleted module of $\Sym_{d+1}$ for $d\ge4$.
+Its nonzero trace set generates the group, since it contains the
+transpositions. If $V$ is primitive irreducible on $A$, then
+$V\boxtimes Y$ is primitive on $A\times B$, $B=\Sym_{d+1}$.
+Indeed an inducing subgroup projecting into a proper $P<A$ would,
+by induction in stages, give induction from $P\times B$ of an
+irreducible of the form $V'\boxtimes Y$. This would induce $V$ from
+$P$. The other projection is similar. With both projections onto,
+the subgroup $\{b:(1,b)\text{ belongs to the inducing subgroup}\}$
+is normal in $B$. The induced trace at $(1,b)$ vanishes outside
+this subgroup. Generation forces it to equal $B$, ruling out a
+proper inducing subgroup.
+
+For $n\ge4$ form a product of deleted modules, using one factor
+for each distinct prime divisor at least five. Absorb any leftover
+integer factor into the first degree, so the degrees multiply to $n$.
+If there is no such divisor, use just degree $n$. Compare with an
+independent quadratic twist. Each factor has support fraction at
+most $2/3$ since $D_d/d!\ge1/3$ for $d\ge4$. Consequently
+\[
+ \dd_n\le \tfrac12(2/3)^{\#\{l\ge5:l\mid n,\ l\ {\rm prime}\}} .
+\]
+For any fixed finite set of primes $l\ge5$, retaining only those
+primes bounds the upper Ces\`aro mean by
+$\tfrac12\prod_l(1-1/(3l))$ by periodicity. This tends to zero as
+the set increases. Nonnegativity proves the assertion.
+\end{proof}
+
+\section{Compact groups and Galois representations}\label{compact}
+
+We give the prime-degree reduction to specify how much of the
+fixed-degree theory is needed. For traces compare
+\cite[\S\S3--4, 7]{gren}. On a compact group all representations
+are continuous and probabilities refer to Haar probability measure.
+
+\begin{proposition}\label{compactprop}
+The three bounds in Theorem~\ref{sharp} hold for primitive pairs
+on compact groups. Their minima over all such groups are unchanged,
+as are the spectra and the characterization below $m/2$ in
+Theorem~\ref{low}.
+\end{proposition}
+
+\begin{proof}
+Pass to the joint image $J\le U(p)^2$, a compact Lie group, and
+write $H=J^\circ$. Primitivity and equivalence are unchanged.
+A projective conjugacy on $J$ gives a continuous twisting character
+by taking the scalar ratio, so an originally unrelated pair remains
+unrelated. On each connected component, equality of traces or of
+characteristic polynomials holds identically or on a Haar null set,
+by the zero-set theorem for nonzero real analytic functions applied
+to the sum of squares of the coefficient differences \cite{mit}.
+
+The restriction to $H$ is isotypic in each factor, since the isotypic
+summands are permuted by $J$. Suppose first that one restriction is
+irreducible. On $xH$ its trace is the nonzero matrix coefficient sum
+$h\mapsto\tr(V(x)V(h))$, of squared norm one by Schur orthogonality.
+If the restrictions have no common constituent, their trace functions
+on this coset are orthogonal and cannot agree identically. If they
+have a common constituent, they are equivalent on $H$ by dimension.
+Schur's lemma gives a twist through $J/H$, with disagreement
+$1-1/k\ge1/2$ for a character of order $k>1$. In the nontwist
+case disagreement is one.
+
+In the remaining case $H$ acts by scalars in both factors and is
+a central torus, possibly trivial. There is a finite subgroup
+$\Gamma$ meeting each component. To see this, take representatives
+$x_a$ of $A=J/H$, let $m=|A|$ and put
+\[
+ c(a,b)=x_ax_bx_{ab}^{-1},\quad b_a=\prod_{t\in A}c(a,t).
+\]
+Multiplication of the cocycle identity over $t$ gives
+$c(a,b)^m=b_ab_b/b_{ab}$. Divide $x_a$ by an $m$th root of $b_a$
+in $H$. The new representatives close under products modulo the
+finite subgroup $H[m]$, giving $\Gamma$. If the scalar actions differ
+on $H$, adjoin a torsion point separating them, possible by density
+of torsion in a torus.
+
+Since $J=H\Gamma$, restriction preserves irreducibility and
+primitivity. Inequivalence is preserved either by the adjoined
+element or by the common scalar action. If the restrictions were
+twists, their projective conjugacy would extend to $J$. Each
+component contains the same number of points of $\Gamma$. A
+component of identical agreement contributes no disagreements on
+$\Gamma$, and every other component contributes full measure in
+$J$. Thus each disagreement fraction on $J$ is at least the
+corresponding fraction on $\Gamma$. Apply the finite theorem.
+Finite groups give the reverse inequalities for the infima.
+
+For the lists below $1/2$ the irreducible restriction case has
+already been excluded. If the two scalar actions on $H$ differ,
+the trace functions cannot agree identically on any component
+where the first is nonzero. The support on $\Gamma$ has mass
+greater than $1/2$ in every type, by Lemmas~\ref{atoms} and
+\ref{extras}. Hence the two scalar actions coincide. Multiplying
+both matrices by the same scalar preserves either equality test,
+so the fractions on $J$ and $\Gamma$ coincide exactly. In the
+smallest case of (D) the common quotient map $\pi$ and twisting
+character $\lambda$ on $\Gamma$ extend by
+$\pi(h\gamma)=\pi(\gamma)$ and
+$\lambda(h\gamma)=\lambda_H(h)\lambda(\gamma)$, where
+$\lambda_H$ is the common scalar action. These agree on the
+overlap since $H\cap\Gamma$ is projectively trivial and the
+models on the simple quotient are projectively faithful.
+Continuity follows on each component. This proves the claims.
+\end{proof}
+
+
+\begin{corollary}\label{gal}
+Let $F$ be a number field. For two inequivalent continuous, absolutely
+irreducible, primitive $\ell$-adic representations of $G_F$ of degree
+$p\notin\ex$, defined over a finite extension of $\Q_\ell$ and
+unramified outside finitely many places, the natural densities of
+Frobenius trace and polynomial disagreement exist and satisfy the
+table of Theorem~\ref{sharp}. Use the third column if the pair are
+unrelated by a continuous character twist. All representation
+conditions are over an algebraic closure. The constants are sharp
+as $F$ varies, already on finite images. The same applies to the
+spectra and characterization in Theorem~\ref{low}.
+\end{corollary}
+\begin{proof}
+Take the joint Zariski closure $J$ over $\overline{\Q}_\ell$.
+Algebraic Chebotarev \cite{rajan,rajantensor} gives the disagreement
+density as the fraction of components on which agreement is not an
+identity. Both equality conditions are closed, conjugation-invariant
+polynomial conditions. All components meet the image by Zariski
+density. The two coordinate representations remain irreducible,
+inequivalent and primitive, since any violating structure for $J$
+restricts to the original image. A projective conjugacy on $J$ would
+also give a continuous scalar character on the Galois image.
+
+Here is a direct version of the preceding reduction for this
+component count. The connected component $H$ is reductive since
+the unipotent radical fixes a nonzero vector in each factor, hence
+by normality fixes both spaces and is trivial. If one restriction
+to $H$ is irreducible, the trace comparison on $xH$ works by linear
+independence of matrix coefficients of distinct irreducible modules.
+Indeed the span of the image of $H$ on a sum of pairwise inequivalent
+irreducibles is the direct sum of the matrix algebras, by semisimplicity
+of the image algebra on that faithful semisimple module. A nonzero
+matrix therefore gives a nonzero trace functional on its own summand.
+If both restrictions are scalar, the same cocycle construction works
+over the algebraic closure. Torsion is Zariski dense in a torus,
+as is seen by applying the one-variable polynomial root bound in
+successive coordinates. In particular the component argument for
+Theorem~\ref{low} applies verbatim, with regular scalar ratios on
+each component, continuous on restriction to the Galois image.
+Finite-group characters in characteristic
+zero give the same equality tests over $\C$ by embedding their
+cyclotomic field. This proves the lower bounds.
+
+Any finite group embeds in some symmetric group. Take a symmetric
+Galois extension of $\Q$ of that degree and pass to the fixed field of
+the subgroup. For example symmetric extensions follow by prescribing
+squarefree factorizations modulo three distinct primes with cycle
+types $(m),(m-1,1),(2,1^{m-2})$, increasing $m$ if necessary.
+These give a transitive, doubly transitive group containing a
+transposition, hence $\Sym_m$. Ordinary Chebotarev realizes the
+uniform fractions. The finite models are definable over a finite
+extension of $\Q_\ell$. A twist between pullbacks would be trivial
+on the common kernel of the quotient map and so descend. This proves
+sharpness.
+\end{proof}
+
+\paragraph{Pairs with known Galois representations.}
+There is a direct application before introducing any global
+correspondence hypothesis. Suppose a pair of cuspidal representations
+admits Galois representations satisfying Corollary~\ref{gal},
+and that outside finitely many places their Satake eigenvalues are
+the Frobenius eigenvalues under a fixed field embedding, multiplied
+by the same nonzero normalizing scalar at each place. Then both
+disagreement densities are the natural densities in
+Corollary~\ref{gal}. In particular if $Q(p)=\varnothing$, the full
+local factors agree at most half the time. Indeed equality of each
+coefficient of degree $i$ is unchanged by the common scalar to
+power $i$. This statement uses primitivity and inequivalence on
+the Galois side.
+
+\section{A conditional refinement for cusp forms}\label{aut}
+
+Write $A_v(\pi)$ for the unitary-normalized Satake class at an
+unramified finite place, and put
+\[
+ a_v(\pi)=\tr A_v(\pi),\qquad P_v(\pi,T)=\det(1-TA_v(\pi)).
+\]
+We discard the finitely many ramified places. The following
+hypotheses give a classical formulation of the input used from
+the proposed global correspondence \cite{gln}. The implications below
+are conditional on these mathematical statements.
+
+\begin{description}
+\item[(P)] For each number field $F$ there is a topological group
+$\mathcal L_F$ with a continuous surjection to $G_F$. The groups for
+finite extensions are the corresponding inverse images. Irreducible
+continuous unitary representations of dimension $n$ correspond
+bijectively to unitary cuspidal representations of $\GL_n(\mathbb A_F)$.
+Character twists correspond to unitary Hecke twists. Induction from
+the inverse image of $G_E$ corresponds in both directions to
+automorphic induction when the result is irreducible or cuspidal,
+respectively. The component group of the closure of each single
+parameter image factors continuously through $G_F$.
+\item[(D)] For a pair of parameters, let $J$ be the compact closure
+of their joint image. There are common classes $g_v$ in $J$ mapping
+to both Satake classes at almost all places, with
+\begin{equation}\label{equid}
+ \lim_{X\to\infty}\frac1{\log X}
+  \sum_{\nn v\le X}\frac{\log \nn v}{\nn v}\, f(g_v)
+      =\int_J f\,d\mu
+\end{equation}
+for every continuous class function $f$, where $\mu$ is Haar probability.
+\end{description}
+
+Here automorphic induction refers to induction of the local parameters
+at every place. In particular the exclusion in prime degree refers
+to induction of characters from \emph{any} degree $p$ extension.
+
+\begin{theorem}[Conditional]\label{automorphic}
+Assume {\rm(P)} and {\rm(D)}. For distinct unitary cuspidal
+representations of $\GL_n(\mathbb A_F)$ the Dirichlet densities of
+trace and Euler polynomial disagreement exist. Each is at least
+$1/(2n^2)$. For prime $n=p\notin\ex$ and neither representation
+induced from a character, Theorem~\ref{sharp} gives the three sharp
+lower bounds as $F$ varies, with Hecke twists in the third test.
+Theorem~\ref{low} gives the spectra below $1/2$, with its
+characterization interpreted on the parameters up to a common
+Hecke twist. In particular if $Q(p)=\varnothing$, agreement of full Euler
+polynomials on a set of upper Dirichlet density greater than $1/2$
+forces isomorphism for this primitive class.
+\end{theorem}
+
+\begin{proof}
+The coordinate representations of $J$ are inequivalent irreducibles
+by density. A permuted block system for a single image gives an
+action on blocks through its component group. By (P) a block
+stabilizer pulls back to the group for a finite extension, and the
+representation is induced from its action on the block. Conversely
+an induced parameter has the usual coset blocks, preserved as a
+system by closure. In degree $p$ each such block is a line.
+Projective conjugacy on the joint group would give a unitary
+character twist on $\mathcal L_F$.
+
+By the component argument in Proposition~\ref{compactprop}, the
+boundaries of the two agreement sets have measure zero. Thus
+\eqref{equid} holds also for each disagreement indicator, by weak
+convergence on the compact space of conjugacy classes. More
+explicitly, one can approximate from above and below by continuous
+functions and average the approximants over conjugation. If the
+Haar measure of a disagreement set is $\delta$, partial summation
+first gives
+\[
+ \sum_{\substack{\nn v\le X\\v\ {\rm disagrees}}}
+ \frac{1}{\nn v}=\delta\log\log X+o(\log\log X).
+\]
+Indeed, integrate the weighted sum against
+$dt/(t\log^2 t)$ and include the bounded endpoint term.
+Putting $u=\log X$ and integrating once more against
+$t e^{-tu}\,du$ gives
+$\sum_{v\ {\rm disagrees}}(\nn v)^{-1-t}
+=\delta\log(1/t)+o(\log(1/t))$ as $t\downarrow0$.
+For the main term substitute $y=tu$ and use integrability of
+$e^{-y}|\log y|$. For the error split at fixed large $u$.
+This proves the Dirichlet density assertion without assuming
+natural equidistribution for imaginary norm twists.
+
+For every $n$, character orthogonality gives
+\[
+ 2=\int_J|\chi_V-\chi_W|^2\,d\mu\le4n^2\dis(V,W).
+\]
+Polynomial disagreement contains trace disagreement. This is the
+usual second-moment argument for Ramakrishnan's bound. Apply
+Proposition~\ref{compactprop} to the primitive pairs. To attain the
+constants use the finite Galois quotients in Corollary~\ref{gal},
+pulled back along $\mathcal L_F\to G_F$. The bijection and induction
+in (P) give the required primitive cusp forms. Equation~\eqref{equid}
+on the finite joint group gives the asserted densities. In the
+characterization of the smallest value in (D), the finite quotient
+is the projective image of either parameter. It factors through
+the single-image component group and hence through $G_F$ by (P).
+\end{proof}
+
+\paragraph{Location of the inputs.}
+For reproducibility we use the revision of \cite{gln} indexed by
+Sutherland \cite{suth}. All line numbers refer to its
+\texttt{Challenge.lean}. The comparison is a reading of the
+statements. A complete verification of their mathematical
+interpretation is a separate problem.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.31\linewidth}p{.65\linewidth}@{}}
+\toprule
+Input & Declarations and lines\\
+\midrule
+Group and field restriction & \raggedright
+\texttt{Datum}, 9804--9811, existence at 9894,
+\texttt{Emb} at 9974, \texttt{Grp} at 22988.\tabularnewline[4pt]
+Parameters and operations & \raggedright
+\texttt{IsInduction}, 22927--22930.
+\texttt{Rep}, \texttt{mat}, \texttt{Bijection},
+\texttt{Extensions} and \texttt{Characters}, 23055--23113.
+\texttt{OverField} and \texttt{GlobalCorrespondence},
+23120--23133, then 23218 and 37650.\tabularnewline[4pt]
+Joint classes and weights & \raggedright
+\texttt{HasLogarithmicMean}, 25347--25348.
+Closure, \texttt{Distribution.logarithmic} and
+\texttt{Chebotarev}, 25404--25425.
+\texttt{Sums.satake} and \texttt{Sums.joint}, 25450--25455.\tabularnewline[4pt]
+Components and main clause & \raggedright
+\texttt{IsComponents}, 25502, \texttt{IsField},
+25526--25531, \texttt{Name.OverField}, 25541--25544.
+The joint theorem is at 37664--37670.\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the notation \texttt{mat} assigns zero outside the
+subgroup, which supplies the zero blocks in the induction formula.
+The projection in \texttt{IsField} has kernel the identity component
+and agrees with restriction of the Galois map. Only the logarithmic
+clause of \texttt{Distribution} is used. None of the finite or
+Galois bounds depends on these declarations.
+
+
+\section*{Finite checks}
+The program \texttt{check.py} counts fixed letters by parity for five
+through nine letters. It enumerates projective matrices for
+$p=29,37,47,59,71$ and counts their fixed points on the projective
+line. In degree $47$ the example attaining \eqref{collide} gives
+trace disagreement $1399834463/2692364544$. Separately, a count of determinant-one
+matrices tests the split, nonsplit and repeated-root counts for
+$q=29,47,59,73$. For $q=59,73$ we check the projective orders
+on the zero-trace tori and the second polynomial disagreement.
+A count of affine maps for $p=5,7,11$ separately checks the formula
+for $z_L$ when $L=\SL_2(p)$, by testing whether the translation
+belongs to the image of $1-l$.
+Of the $9592$ prime degrees through $10^5$,
+Definition~\ref{excl} excludes $165$, leaving $7135$ in the first
+row and $2292$ in the second. These computations check the displayed
+examples and distributions. The classification and all lower bounds
+are written arguments.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. OpenAI Codex developed the
+mathematical arguments, wrote the checks, performed internal
+reviews and prepared the manuscript at Zachary J. Lewis's request. The paper has no
+Lean formalization. The identifier of the challenge file was checked
+against the independent export record. We have not verified the
+full repository or the equivalence of its definitions to the
+classical hypotheses in Section~\ref{aut}. Independent human review
+and a full priority determination remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:21:55 UTC (15:21:55 PST).\\
+Original manuscript completed 29 December 2026, 23:11:53 UTC (15:11:53 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/prime-disagreement}{\texttt{problems/prime-disagreement}}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{dz} J.~D. Dixon and A.~E. Zalesskii,
+\href{https://doi.org/10.1112/S0024610798005778}{Finite primitive linear groups of prime degree},
+J. London Math. Soc. (2) \textbf{57} (1998), 126--134.
+\bibitem{dzc} J.~D. Dixon and A.~E. Zalesskii,
+\href{https://doi.org/10.1112/jlms/jdm103}{Correction to the preceding paper},
+J. London Math. Soc. (2) \textbf{77} (2008), 808--812.
+\href{https://people.math.carleton.ca/~jdixon/Correction-PrimitGrp.pdf}{Author's copy}.
+\bibitem{gren} M. Grenfell,
+\href{https://github.com/macklpgr/trace-disagreement/blob/14d201acd7fbc92cc14dc6fd3478d580d8237ed8/paper/main.tex}{Trace disagreement in fixed degree},
+GitHub preprint, 29 December 2026, revision \texttt{14d201a}.
+\bibitem{mw} K. Martin and N. Walji,
+\href{https://doi.org/10.4064/aa170120-1-5}{Distinguishing finite group characters and refined local-global phenomena},
+Acta Arith. \textbf{179} (2017), 277--300.
+\href{https://arxiv.org/abs/1607.07586}{arXiv:1607.07586}.
+\bibitem{mat} C. Mattioni,
+\href{https://hexagonmath.org/2612.10013v1}{The trace disagreement spectrum below one quarter on $\GL_2$},
+Hexagon preprint 2612.10013v1, 28 December 2026.
+\bibitem{mit} B. Mityagin,
+\href{https://arxiv.org/abs/1512.07276}{The zero set of a real analytic function},
+arXiv:1512.07276.
+\bibitem{rajan} C.~S. Rajan,
+\href{https://repository.ias.ac.in/38317/1/2-PUB.pdf}{On strong multiplicity one for $\ell$-adic representations},
+Int. Math. Res. Not. (1998), no.~3, 161--172.
+\bibitem{rajantensor} C.~S. Rajan,
+\href{https://arxiv.org/abs/math/0410387}{Recovering modular forms and representations from tensor and symmetric powers},
+\S4, especially (4.3).
+\bibitem{ram} D. Ramakrishnan, Pure motives and automorphic forms,
+in \emph{Motives}, Proc. Sympos. Pure Math. \textbf{55}, Amer. Math. Soc.,
+1994, 411--446.
+\bibitem{walji} N. Walji,
+\href{https://arxiv.org/abs/1812.11232}{A conjectural refinement of strong multiplicity one for $\GL(n)$},
+arXiv:1812.11232, \S1.
+\bibitem{white} D.~L. White,
+\href{https://www.math.kent.edu/~white/papers/autpsl2.pdf}{Character degrees of extensions of $\PSL_2(q)$},
+\S\S1--4.
+\bibitem{wilson} R.~A. Wilson, \emph{The finite simple groups},
+Graduate Texts in Mathematics \textbf{251}, Springer, 2009, Chapter 2.
+\bibitem{gln} Anonymous,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}{\texttt{constantterm/gln}, \texttt{Challenge.lean}},
+revision \texttt{2e2c0bfdd88e}, accessed 29 December 2026.
+\bibitem{suth} A.~V. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs of Langlands reciprocity for $\GL_n$ and related results},
+MIT, report consulted 29 December 2026.
+\end{thebibliography}
+\end{document}
