@@ -1,0 +1,734 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Simultaneous trace zero for elliptic curves and modular forms},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Simultaneous trace zero}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PG}{\mathrm{PGL}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\art}{\textup{(A)}}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Simultaneous trace zero for elliptic curves\\[3pt] and modular forms\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:22:26 UTC (15:22:26 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+
+\begin{abstract}
+For $r\ge2$ pairwise geometrically nonisogenous non-CM elliptic
+curves over $\Q$, a common determinant forces the projective
+involutions at each odd auxiliary prime to be either all split or
+all nonsplit. We evaluate the joint Littlewood norm exactly.
+Assuming Artin holomorphy and GRH for the indicated extensions,
+the number of primes up to $x$ at which all $r$ traces vanish
+is at most $x^{3/4}\exp(-(c_r+o(1))\log x/\log\log x)$,
+where $c_r=(r-1)\log 2/(8r)$. The same estimate holds for certain
+newforms with coefficient field of degree $r$. For rational
+coefficients, including Ramanujan's $\Delta$, the corresponding
+bound is $O(x^{3/4}/\sqrt{\log x\log\log x})$. We optimize the
+squarefree modulus and bound the possible gain from replacing the
+indicator by nonnegative tests. The Lang--Trotter asymptotics
+and Lehmer's conjecture remain open in this argument.
+\end{abstract}
+
+\section{Results}
+
+For a good prime $p$ of an elliptic curve $E/\Q$ put
+$a_p(E)=p+1-\#E(\F_p)$. Write $Z_{\mathcal E}(x)$ for the number of
+primes $p\le x$ of good reduction for all members of a list
+$\mathcal E=(E_1,\ldots,E_r)$ at which all $r$ traces vanish.
+For $p>3$ this is simultaneous supersingular reduction. For a
+normalized newform $f$ of level $N$, put
+$Z_f(x)=\#\{p\le x:p\nmid N,\ a_p(f)=0\}$.
+
+\begin{conjecture}[Lang--Trotter, trace zero]
+For a fixed non-CM elliptic curve over $\Q$ one has
+$Z_E(x)\sim C_{E,0}\sqrt{x}/\log x$, with the Lang--Trotter
+constant. For two non-CM elliptic curves over $\Q$ that are
+nonisogenous over $\overline{\Q}$ the predicted scale for simultaneous
+vanishing is $\log\log x$ \cite{LT,AP,DP}.
+\end{conjecture}
+
+\begin{conjecture}[Lehmer {\cite{Leh}}]
+In $\Delta(z)=q\prod_{j\ge1}(1-q^j)^{24}=\sum_{n\ge1}\tau(n)q^n$,
+where $q=e^{2\pi iz}$, one has $\tau(n)\ne0$ for every $n\ge1$.
+\end{conjecture}
+
+\noindent\textbf{Analytic hypothesis \art.}
+For the finite Galois extensions of $\Q$ cut out by the simultaneous
+projective residual representations used below, assume the Artin
+$L$-function of each nontrivial irreducible character is entire and
+all nontrivial zeros lie on $\Re s=1/2$. Include RH for $\zeta(s)$.
+One can equivalently take Artin holomorphy and GRH for the Dedekind
+zeta functions of these extensions, by Artin factorization. All
+estimates are for fixed curves or fixed forms.
+
+\begin{theorem}\label{thm:main}
+Assume \art. For a non-CM elliptic curve $E/\Q$ and a normalized
+non-CM newform $f$ of even weight at least two, trivial nebentypus
+and rational Fourier coefficients, we have
+\begin{equation}\label{eq:one}
+ Z_E(x)+Z_f(x)\ll_{E,f}\frac{x^{3/4}}{\sqrt{\log x\log\log x}} .
+\end{equation}
+In particular this bounds $\#\{p\le x:\tau(p)=0\}$. If $r\ge2$ and
+the $E_i/\Q$ are non-CM and pairwise nonisogenous over
+$\overline{\Q}$, then
+\begin{equation}\label{eq:many}
+ Z_{\mathcal E}(x)\le x^{3/4}
+ \exp\left(-\left(\frac{(r-1)\log 2}{8r}+o(1)\right)
+                  \frac{\log x}{\log\log x}\right).
+\end{equation}
+The bound \eqref{eq:many} also holds for $Z_f$ if $f$ as above has
+coefficient field of degree $r\ge2$ in place of rational coefficients
+and has no nontrivial inner twists.
+\end{theorem}
+
+The prime case detects every possible failure of Conjecture B.
+Indeed, by multiplicativity it suffices to consider prime powers.
+Write $\alpha,\beta$ for the roots of $T^2-\tau(p)T+p^{11}$.
+Equal roots give $\tau(p^j)=(j+1)\alpha^j\ne0$. For distinct
+roots the Hecke recurrence gives
+$\tau(p^j)=(\alpha^{j+1}-\beta^{j+1})/(\alpha-\beta)$.
+Vanishing forces $\xi=\alpha/\beta$ to be a root of unity and
+$\tau(p)^2/p^{11}=2+\xi+\xi^{-1}$ to be a rational algebraic integer
+in $[0,4)$. For $p\ge5$ a positive value would give an odd
+$p$-adic valuation for a square. At $2,3$ the respective values
+$-24,252$ of $\tau(p)$ give nonintegral quotients. Thus a zero
+requires $\tau(p)=0$.
+
+\subsection*{Comparison and dependence on the Langlands input}
+
+Zywina \cite[Theorem 1.2]{Z} obtained $O_E(x^{3/4}/\sqrt{\log x})$
+under GRH. Pham \cite[Theorems 1.1 and 1.4]{P} gives the exact local
+norm used below for one trace and a bound of this order for rational
+newforms under Dedekind GRH. His separate work \cite{P2} treats
+explicit constants by symmetric powers. We use the stronger Artin
+hypothesis in \art. The saving in \eqref{eq:one} relative to that
+scale is a factor $\sqrt{\log\log x}$.
+Murty, Murty and Wong \cite[Corollary 1.5]{MMW} obtain a smaller
+bound with an additional pair correlation hypothesis on zeros.
+The single-curve estimate is shared with a parallel draft in this
+project and serves as a comparison. The principal claims here
+concern simultaneous vanishing, the joint norm, and its applications
+to coefficient fields. No comparison of implicit constants is intended.
+
+The relevant assertion in the anonymous Lean project \cite{GLN} is
+the Artin clause of \texttt{Results.\allowbreak artin\_type\_\allowbreak implies\_artin}.
+In \texttt{Challenge.lean}, lines 22706--22715 define
+\texttt{ArtinConjecture\allowbreak AndRiemannHypothesis}. Line 22724 includes it
+in \texttt{Artin.Correspondence}, invoked at line 37684.
+The proof entry is in \texttt{Results/Main.lean}, imported by
+\texttt{Results/All.lean}. This suggests using every irreducible
+character of a finite image, including those of large degree.
+The argument here starts from the classical statement \art.
+An independent check of formal declarations \cite{Suth} does not
+by itself identify all their definitions with the classical ones.
+We give no such verification and no independent proof of \art.
+The same input appears separately in \cite[Theorem 1.1]{OA},
+which credits the work of Alp\"oge, an anonymous collaborator
+and Claude. The deductions below are conditional on the stated
+analytic hypothesis regardless of the status of those projects.
+
+\section{The character norm of simultaneous involutions}
+
+For a finite group $G$ and a class function $u$ put
+\[
+ \mu_G(u)=|G|^{-1}\sum_{g\in G}u(g),\qquad
+ \lambda_G(u)=\sum_{\chi\in\Irr G}\chi(1)
+      \big|\langle u,\chi\rangle_G\big|,
+ \qquad\langle u,v\rangle_G=\mu_G(u\overline v).
+\]
+We use a set as an argument for its indicator. This is the
+Littlewood norm studied by Bella\"iche \cite{B}. Both quantities
+multiply on external products, by the description of irreducible
+characters of a direct product.
+
+Let $q$ be an odd prime, $G_q=\PG_2(\F_q)$, and $\epsilon$ the
+quadratic character of the determinant. Set
+\[
+ H_{q,r}=\{(g_1,\ldots,g_r)\in G_q^r:
+          \epsilon(g_1)=\cdots=\epsilon(g_r)\}.
+\]
+An invertible matrix has trace zero precisely when its projective
+class is a nonidentity involution. In one direction use
+Cayley--Hamilton and odd characteristic. Conversely, if the square
+is scalar, Cayley--Hamilton makes the matrix scalar or its trace
+zero. Write $S,T$ for the split and nonsplit involution classes,
+respectively. Their determinant signs are opposite, since the
+characteristic polynomial of a trace-zero lift $g$ is $X^2+\det(g)$.
+It follows that the joint trace-zero set in $H_{q,r}$ is
+\[
+ D_{q,r}=S^r\ \dot\cup\ T^r.
+\]
+
+\begin{theorem}\label{thm:norm}
+Write $d_r(q)=\mu_{H_{q,r}}(D_{q,r})$ and
+$L_r(q)=\lambda_{H_{q,r}}(D_{q,r})$. Then
+\begin{align}
+ d_r(q)&=\tfrac12\big((q-1)^{-r}+(q+1)^{-r}\big),\label{eq:d}\\
+ L_r(q)&=\left(\frac{q+1}{2}\right)^r+
+         \left(\frac{q^2+3}{2(q+1)}\right)^r-1.\label{eq:l}
+\end{align}
+In particular $L_1(q)=(q^2+1)/(q+1)$.
+\end{theorem}
+
+\begin{proof}
+The two centralizer orders are $2(q-1)$ and $2(q+1)$. Indeed a
+centralizing projective map preserves the unordered pair of
+eigenlines, giving the normalizer of the corresponding torus.
+Thus the ambient masses are $s=1/(2(q-1))$ and $t=1/(2(q+1))$.
+Multiplying $s^r+t^r$ by the index $2^{r-1}$ gives \eqref{eq:d}.
+
+For a normal subgroup $H$ of $G$, a $G$-invariant class function
+on $H$ and its extension by zero to $G$ have equal Littlewood norms.
+Restriction cannot increase the norm, by decomposition into
+irreducibles with nonnegative multiplicities preserving total
+dimension. In the other direction the zero extension equals
+$[G:H]^{-1}\operatorname{Ind}_H^G u$. Induction multiplies total
+dimension by the index. This proves equality by the triangle
+inequality. Apply this observation to $H_{q,r}\triangleleft G_q^r$.
+
+For the first four rows, the Steinberg character counts fixed
+points on the projective line minus one, and twisting multiplies
+by the determinant sign. The last two rows use the usual principal
+and cuspidal series formulas \cite[\S4]{Ad}.
+Put $e=\epsilon(S)$. In the last two rows the signs may depend on
+the representation. They come from evaluating the respective torus
+character at its element of order two.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Family & Number & Degree & $S$ & $T$\\
+\midrule
+Trivial &1&1&1&1\\
+$\epsilon$ &1&1&$e$&$-e$\\
+$\St$ &1&$q$&1&$-1$\\
+$\epsilon\St$ &1&$q$&$e$&$e$\\
+Principal series &$(q-3)/2$&$q+1$&$\pm2$&0\\
+Cuspidal series &$(q-1)/2$&$q-1$&0&$\pm2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two individual norms are
+\begin{align*}
+ \lambda(S)&=s(2+2q+(q-3)(q+1))=\frac{q+1}{2},\\
+ \lambda(T)&=t(2+2q+(q-1)^2)=\frac{q^2+3}{2(q+1)} .
+\end{align*}
+For the sum of the two tensor powers, the only possible
+cancellation is on tuples drawn from the first four rows.
+Their relative signs, in order, are $+,-,-,+$ and the total
+degree on each side is $q+1$. Thus tuples of negative relative
+sign have total degree $[2(q+1)]^r/2$. On each, the decrease
+in absolute coefficient is $2t^r$ since $s>t$. The loss in the
+norm is exactly one. This gives \eqref{eq:l}.
+\end{proof}
+
+For example at $q=5$, $\lambda(S)=3$ and $\lambda(T)=7/3$.
+Two coordinates of common determinant sign have joint norm
+$9+49/9-1=121/9$, whereas multiplying the two one-coordinate
+norms gives $169/9$. The density in the subgroup is $13/288$.
+The difference persists at every large prime. Indeed
+\begin{align}
+ d_r(q)&=q^{-r}(1+O_r(q^{-2})),\nonumber\\
+ L_1(q)&=q(1-1/q+O(q^{-2})),\qquad
+ L_r(q)=2^{1-r}q^r(1+O_r(q^{-2}))\quad(r\ge2).\label{eq:asym}
+\end{align}
+The two terms of order $q^{r-1}$ cancel. For $r=1$ the subtraction
+of one in \eqref{eq:l} must still be retained.
+
+\section{Frobenius and the choice of the modulus}
+
+\begin{lemma}\label{smoothed}
+Let $K/\Q$ be finite Galois with group $G$, let
+$R$ be the product of its ramified primes and put $B=2R|G|$.
+Under Artin holomorphy and GRH for this extension, a nonnegative
+class function $u$ satisfies
+\begin{equation}\label{eb}
+ \sum_{\substack{p\le x\\p\nmid R}}u(\Frob_p)
+ \ll \mu_G(u)\frac{x}{\log x}
+   +\lambda_G(u)\frac{\sqrt{x}\log B}{\log x}\qquad(x\ge4).
+\end{equation}
+The constant is absolute.
+\end{lemma}
+
+\begin{proof}
+Fix once and for all a nonnegative smooth $w$ supported in
+$(1/4,2)$ and at least one on $[1/2,1]$. We use the character
+estimate of Zywina \cite[Lemma 7.1]{Z} over $\Q$. In its sum over
+prime powers, the term at a ramified prime uses the trace on inertia
+invariants. For $\chi\in\Irr G$ and $y\ge2$, the estimate reads
+\[
+ \sum_{p,\,j\ge1}^{*} \chi(\Frob_p^j)\log p\,w(p^j/y)
+ =\one_{\chi=1}\,y\int_0^\infty w(t)\,dt
+ +O_w\big(\chi(1)\sqrt y\log B\big).
+\]
+The star means that $p$ is prime and that we use the ramified
+convention just specified. In particular there is no additional
+factor $\log y$ here. Removing $j\ge2$ costs $O_w(\chi(1)\sqrt y)$,
+since $\sum_{p^j\le2y,\ j\ge2}\log p\ll\sqrt y$ by Chebyshev's
+estimate and summation over $j$. Removing the ramified primes at
+$j=1$ costs at most $O_w(\chi(1)\log R)$.
+
+Expand $u$ in irreducible characters and sum the errors absolutely.
+By nonnegativity the sum of $u(\Frob_p)\log p$ on $y/2<p\le y$,
+$p\nmid R$, is at most a constant times
+$\mu_G(u)y+\lambda_G(u)\sqrt y\log B$.
+Use $y=x,x/2,\ldots$ down to $\sqrt x$ and divide by
+$\tfrac12\log x$ on the part $p>\sqrt x$. Below this point use
+$\|u\|_\infty\le\lambda_G(u)$ and $\pi(\sqrt x)\ll\sqrt x/\log x$.
+\end{proof}
+
+\begin{lemma}\label{im}
+In each case of Theorem~\ref{thm:main} one can choose a set of
+primes $\mathcal P$ with $\min\mathcal P\ge5$ and
+$\sum_{q\le y,\ q\in\mathcal P}\log q\sim\kappa y$ for a constant
+$\kappa>0$ as follows. For each squarefree $m$
+supported on $\mathcal P$, the simultaneous projective image is
+\[
+ G(m)=\prod_{q\mid m}H_{q,r}.
+\]
+For rational coefficients or a list of curves one can take
+$\mathcal P$ cofinite. The extension is unramified outside $m$ and
+a fixed finite set. Away from these primes every prime counted in
+the theorem has Frobenius in $D(m)=\prod_{q\mid m}D_{q,r}$.
+\end{lemma}
+
+\begin{proof}
+For one curve use Serre's open image theorem \cite{Ser}.
+For a list of length $r\ge2$, the image is open in the subgroup
+of $\GL_2(\widehat{\Z})^r$ with equal determinants, by
+Lombardo \cite[Theorem 1.1]{Lom}. An open subgroup contains all
+factors away from a finite set, simultaneously, because an open
+identity neighborhood in a product restricts only finitely many
+coordinates. Reduction gives the full group with equal determinants
+over each remaining $\F_q$. Indeed, arbitrary lifts with the correct
+residues can have their determinants adjusted by multiplying one row
+by a unit congruent to one. Projectivization gives exactly $H_{q,r}$,
+since scalars can equalize determinants in the same square class.
+
+For a form take the primes splitting completely in the normal
+closure of its coefficient field, omitting the finite exceptional
+set and primes dividing the level. Chebotarev gives the asserted
+prime number theorem. For rational coefficients the splitting
+condition is empty. There are no nontrivial inner twists in the
+rational non-CM case, since a nontrivial self-twist would give CM.
+With no inner twists the open image theorem of Loeffler
+\cite[Theorems 2.2.2 and 2.3.1]{Loe} gives, simultaneously away
+from finitely many primes, the full local factors with a common
+determinant $u^{k-1}$ for a unit $u$ in weight $k$ (inverting $u$
+amounts to a change of convention). At the chosen split primes
+there are $r$ copies over $\Z_q$. Since $k-1$ is odd, both square
+classes occur among these powers. Representatives of any tuple
+in $H_{q,r}$ can therefore be rescaled to give a common such
+determinant modulo $q$, and lifted as above. This proves the image
+assertion. In particular $\Delta$, of level one and weight twelve,
+has rational coefficients and cannot have CM, since the discriminant
+of the CM field would divide its level.
+
+In either case the standard Frobenius polynomial of the residual
+representation has trace given by the corresponding coefficient
+modulo $q$ at good primes away from $q$. For the form this holds at
+each prime above $q$. Inversion of a two by two matrix divides its
+trace by the determinant and hence preserves vanishing. The usual
+ramification statement for the Tate module or Deligne representation
+now gives both remaining claims.
+\end{proof}
+
+Write $d(m)=\prod_{q\mid m}d_r(q)$, $L(m)=\prod_{q\mid m}L_r(q)$
+and $\omega(m)=\#\{q:q\mid m,\ q\text{ prime}\}$. By
+Lemmas~\ref{smoothed} and \ref{im}, for either counting function $Z$,
+uniformly for admissible $2\le m\le x$,
+\begin{equation}\label{budget}
+ Z(x)\ll d(m)\frac{x}{\log x}+\sqrt x\,L(m).
+\end{equation}
+Indeed $|G(m)|\le m^{3r}$ and $R\ll m$. The omitted primes
+contribute $O(1+\log m)$, absorbed since $L(m)\ge1$.
+The implicit constant is independent of the number of prime factors.
+From \eqref{eq:asym} and convergence of $\sum q^{-2}$ we have
+\begin{equation}\label{growth}
+ d(m)\asymp_r m^{-r},\qquad L(m)\asymp_r
+ \begin{cases}
+ \varphi(m),&r=1,\\
+ 2^{-(r-1)\omega(m)}m^r,&r\ge2.
+ \end{cases}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First let $r=1$. Put
+\[
+ Y=\frac{\log x}{8},\qquad
+ P=\prod_{\substack{q\le Y\\q\in\mathcal P}}q,\qquad
+ T=x^{1/4}\sqrt{\frac{\log\log x}{\log x}} .
+\]
+Since $P=x^{1/8+o(1)}$, Bertrand's postulate supplies a prime $b$
+between $T/P$ and $2T/P$, exceeding $Y$ and all excluded primes for
+large $x$. Take $m=Pb$. Mertens' product formula gives
+$\varphi(m)/m\asymp 1/\log Y\asymp1/\log\log x$.
+Using $m\asymp T$ in \eqref{budget} proves \eqref{eq:one}.
+
+Now take $r\ge2$ and write $a=(r-1)\log 2$. Multiply successive
+primes in $\mathcal P$ until for the first time
+\begin{equation}\label{cross}
+ m^r e^{-a\omega(m)/2}\ \ge\ x^{1/4}(\log x)^{-1/2}.
+\end{equation}
+Each factor $q^r e^{-a/2}$ exceeds one. If $y$ is the last prime,
+the logarithm on the left is $r\kappa y+o(y)$ by Lemma~\ref{im}
+and partial summation. Its overshoot in logarithms is $O_r(\log y)$.
+Consequently
+\[
+ y\sim \frac{\log x}{4r\kappa},\qquad
+ \omega(m)\sim\frac{\log x}{4r\log\log x},\qquad
+ \log m\sim\frac{\log x}{4r}.
+\]
+The upper and lower estimates at the crossing show that the
+right side of \eqref{budget} is
+\[
+ \ll_r \frac{x^{3/4}}{\sqrt{\log x}}\,
+     \exp\big(-a\omega(m)/2+O_r(\log\log x)\big).
+\]
+This proves \eqref{eq:many}, including the constant in the exponent.
+\end{proof}
+
+\section{What the absolute estimates can give}
+
+We first optimize the two terms in \eqref{budget}. This quantifies
+a limitation of the argument, without inferring a lower bound on the
+actual count of primes.
+
+\begin{proposition}\label{best}
+Let $\mathcal B_r(x)$ be the minimum of
+$d(m)x/\log x+\sqrt x\,L(m)$ over the admissible squarefree
+$2\le m\le x$. Use the cofinite set of Lemma~\ref{im} for $r=1$.
+Then
+\begin{align*}
+ \mathcal B_1(x)&\asymp\frac{x^{3/4}}{\sqrt{\log x\log\log x}},\\
+ \log\big(\mathcal B_r(x)/x^{3/4}\big)
+ &=-\left(\frac{(r-1)\log 2}{8r}+o(1)\right)
+       \frac{\log x}{\log\log x}\qquad(r\ge2).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Only the lower bounds remain. For $r=1$,
+$\varphi(m)/m\gg1/\log\log x$ uniformly for $m\le x$.
+Indeed the primes up to $\log x$ cost at most the full Mertens
+product in the reciprocal, and the sum of reciprocals of larger
+prime divisors is $O(1/\log\log x)$. Apply the arithmetic--geometric
+mean inequality to \eqref{growth} in the two terms.
+
+For $r\ge2$, the elementary inequality $m\ge\omega(m)!$ gives
+$\omega(m)\le(1+o(1))\log m/\log\log m$ as $m\to\infty$.
+At a minimizing $m$ the upper bound already proved forces
+$\log m=(1/(4r)+o(1))\log x$. Indeed the first term gives the
+lower bound on $\log m$ and the second gives the upper bound
+since $\omega(m)=o(\log m)$. The geometric mean of the terms
+is $\gg_r x^{3/4}e^{-a\omega(m)/2}/\sqrt{\log x}$. Inserting
+the bound on $\omega(m)$ proves the assertion.
+\end{proof}
+
+Can one improve the single trace estimate by changing the
+indicator? We give three finite group inequalities. They are
+independent of \art. Throughout this section $r=1$, $q\ge5$,
+$D_q=S\cup T$, $d=d_1(q)=q/(q^2-1)$ and $L=L_1(q)$.
+
+\begin{theorem}\label{local}
+If $u$ is a real class function on $G_q$ satisfying
+$u\ge\one_{D_q}$ pointwise, then
+$\mu(u)\lambda(u)\ge dL$. Equality is attained by $\one_{D_q}$.
+\end{theorem}
+
+\begin{proof}
+Put $t=\mu(u)$, $K_q=(q^2-1)\one_{D_q}-(q-1)$ and
+$J=K_q+(q-1)\St$. In the six rows of the table the absolute
+character coefficients of $K_q$ are
+\[
+     1,\quad 1,\quad 1,\quad q,\quad q+1,\quad q-1.
+\]
+Their signs are those of the coefficients of $\one_{D_q}$.
+Adding $(q-1)\St$ raises the Steinberg coefficient from one
+to $q$, so $\langle\one_{D_q},J\rangle=L$ and
+$|\langle u,J\rangle|\le\lambda(u)$. The Steinberg character
+is the number of fixed points on the projective line minus one.
+Hence $J\ge-2(q-1)$. Applying this to $u-\one_{D_q}$ gives
+\[
+  \lambda(u)\ge L-2(q-1)(t-d).
+\]
+After multiplication by $t$, the difference of this lower bound
+from $dL$ is $(t-d)(L-2(q-1)t)$, nonnegative up to
+$t=L/(2(q-1))>1/2$.
+
+For the remaining range, evaluate $u$ at one member of each of
+$S,T$ and take the unweighted average. Its value is at least one.
+The $\epsilon$ coefficient makes no contribution. For every other
+nontrivial character the average of the two values has modulus
+at most one, and its degree is at least $q-1$. Thus for $t\le1$,
+$\lambda(u)\ge t+(q-1)(1-t)$. The product with $t$ is at least
+one for $1/(q-2)\le t\le1$, covering the gap. For $t\ge1$,
+$\lambda(u)\ge t$. Finally $dL<1$ for $q\ge5$.
+\end{proof}
+
+By multiplicativity, nonnegative products of local majorants cannot
+lower the order in Proposition~\ref{best} for $r=1$.
+The next inequalities also allow functions coupling different
+primes. Set $D=D(m)$, $\delta=d(m)$ and $Q=\min_{q\mid m}q$.
+
+\begin{theorem}\label{global}
+Let $m>1$ be squarefree with $Q\ge5$, and let $u\ge\one_D$ be a
+real class function on $\prod_{q\mid m}G_q$. Write $t=\mu(u)$.
+Then
+\begin{align}
+ \lambda(u)&\ge L(m)
+      \left(1-\frac{t/\delta-1}{Q}\right)
+       \prod_{q\mid m}\frac{q^2}{q^2+1},\label{near}\\
+ t\lambda(u)&\ge
+       \prod_{q\mid m}\left(2-\frac1q-\frac1{q^2}\right)^{-1}.
+       \label{arbitrary}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The coefficients of $K=\bigotimes_{q\mid m}K_q$ are bounded
+in absolute value by the corresponding degrees. On $D$ its value
+is $V=\prod q(q-1)$, and off $D$ its absolute value is at most
+$V/Q$. Thus $\lambda(u)\ge\langle u,K\rangle
+\ge V(\delta-(t-\delta)/Q)$. Since
+$d_1(q)q(q-1)=L_1(q)q^2/(q^2+1)$, this is \eqref{near}.
+
+For \eqref{arbitrary} put $v_q=\one_{D_q}/d_1(q)-1$.
+Its mean is zero, $\|v_q\|_\infty=q-1-1/q$, and by the same table
+every character coefficient has absolute value at most its degree
+divided by $q$. For a subset $A$ of the prime divisors of $m$ let
+$v_A=\prod_{q\in A}v_q$ with the other coordinates constant one.
+Let $\lambda_A(u)$ be the part of $\lambda(u)$ from tuples of
+characters nontrivial exactly at $A$. These parts are disjoint.
+Writing $b_A=|\langle u,v_A\rangle|$ gives
+\[
+  b_A\le t\prod_{q\in A}(q-1-1/q),\qquad
+  b_A\le \lambda_A(u)\prod_{q\in A}q^{-1}.
+\]
+Multiply the bounds, take square roots, and use
+$\sum_A v_A=\one_D/\delta$. Cauchy--Schwarz gives
+\[
+ 1\le\sum_A b_A\le
+ \left(t\lambda(u)\sum_A\prod_{q\in A}(1-1/q-1/q^2)\right)^{1/2}.
+\]
+Expanding the product proves \eqref{arbitrary}.
+\end{proof}
+
+When $1\le t/\delta\le Q$, the product of $t/\delta$ and the
+parenthesis in \eqref{near} is at least one. Such functions therefore
+give the same order of obstruction as the indicator. Without any
+restriction on $t$, \eqref{arbitrary} gives $t\lambda(u)\ge
+2^{-\omega(m)}$. Uniformly for $m\le x^B$ with fixed $B$, this is
+$x^{-o(1)}$ or larger. Thus even a nonproduct majorant cannot give
+an exponent below $3/4$ by minimizing the two positive terms
+$t x/\log x+\sqrt x\,\lambda(u)$. Cancellation in the prime sums
+before taking absolute values lies outside this argument.
+
+
+\begin{proposition}\label{jointbarrier}
+For any $r\ge1$ and any real class function $u\ge\one_{D(m)}$
+on $\prod_{q\mid m}H_{q,r}$, one has
+\[
+           \mu(u)\lambda(u)\ \ge\ 6^{-r\omega(m)}.
+\]
+In particular the same exponent obstruction holds for simultaneous
+vanishing at any fixed $r$ and polynomially bounded squarefree moduli.
+\end{proposition}
+\begin{proof}
+Average $u$ over conjugation by the ambient product of all $G_q^r$,
+then extend by zero. The norm cannot increase, since conjugation
+permutes the irreducibles of the normal subgroup and zero extension
+preserves the norm of this average. The mean can only decrease.
+The resulting function $w$ majorizes the indicator of the product
+of the split involution classes, one for each of the $r\omega(m)$
+coordinates. Put $T=\mu(w)$ in the ambient group.
+
+For each coordinate use the normalized split indicator
+$\one_S/s=b+c$ with $b=1+e\epsilon$ and $s=1/(2(q-1))$.
+The spectra of $b$ and $c$ are disjoint by the table. The respective
+supremum norms are bounded by $2$ and $2(q-1)$, and the absolute
+character coefficients divided by degree are bounded by $1$
+and $2/(q-1)$. For any tensor term $v$ in the expansion of the
+product of these indicators, let $M_v$ and $C_v$ be the products
+of the corresponding two types of bounds. Then
+\[
+     |\langle w,v\rangle|\le\min\{T M_v,\lambda_v(w) C_v\},
+\]
+where $\lambda_v$ sums over the character support of $v$.
+These supports are disjoint. The product of the normalized
+indicators pairs with $w$ to at least one. The geometric mean
+bound followed by Cauchy--Schwarz gives
+\[
+      1\le T\lambda(w)\sum_v M_v C_v
+        =T\lambda(w)(2+4)^{r\omega(m)} .
+\]
+This proves the claim. Since $\omega(m)=o(\log m)$, the factor
+on the right of the lower bound is at least $x^{-o(1)}$ uniformly
+for $m\le x^B$ with $B$ fixed.
+\end{proof}
+
+\section*{Verification}
+
+The companion program \texttt{spectrum.py} enumerates projective
+matrices at $q=3,5,7,11,13$. It forms the two class convolution
+operators directly and computes their joint eigenvalue
+multiplicities by rational spectral projection. The trace norm of
+unnormalized central convolution divided by the group order equals
+$\lambda$, since a degree $d$ irreducible occurs $d$ times in the
+regular representation. Taking tensor products tests both
+\eqref{eq:d} and \eqref{eq:l} for $1\le r\le6$ without supplying
+the character table. All 30 comparisons agree.
+The calculations do not certify the analytic estimates. No finite
+computation is needed in the proofs.
+
+\section*{AI assistance and verification}
+OpenAI Codex assisted with the derivations, searches for prior work,
+internal proof checks, code and manuscript. The computations above
+are finite checks. Independent human peer review and full priority
+checks remain outstanding. No Lean verification is claimed.
+
+\smallskip
+\noindent Original draft completed 29 December 2026 at 23:12:01 UTC.
+Public version dated 29 December 2026, 23:22:26 UTC (15:22:26 PST).
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/joint-trace-zero}{Source, checks and comparison with prior work}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ad}
+J. Adams, \href{https://math.umd.edu/~jda/characters/characters.pdf}
+{Character tables for $\GL(2)$, $\mathrm{SL}(2)$, $\PG(2)$ and
+$\mathrm{PSL}(2)$ over a finite field}, University of Maryland
+notes, 2002, \S4. See the
+\href{https://math.umd.edu/~jda/characters/pgl2/}{table for odd $q$}.
+
+\bibitem{AP}
+A. Akbary and J. Parks, \href{https://arxiv.org/abs/1711.00176}
+{On the Lang--Trotter conjecture for two elliptic curves},
+arXiv:1711.00176, Conjecture 1.2.
+
+\bibitem{B}
+J. Bella\"iche,
+\href{https://doi.org/10.24033/asens.2291}
+{Th\'eor\`eme de Chebotarev et complexit\'e de Littlewood},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{49} (2016), no.~3.
+
+\bibitem{GLN}
+\texttt{constantterm}, \href{https://github.com/constantterm/gln/tree/2e2c0bfdd88e}
+{\texttt{gln}}, revision \texttt{2e2c0bfdd88e},
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean\#L22706-L22724}
+{Artin clauses} and
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Results/Main.lean\#L208-L209}
+{proof entry}, accessed 29 December 2026.
+
+\bibitem{DP}
+C. Daw and G. Papas,
+\href{https://arxiv.org/abs/2605.00759}{Lang--Trotter phenomena
+and unlikely intersections}, arXiv:2605.00759, \S5.1.
+
+\bibitem{LT}
+S. Lang and H. Trotter, \emph{Frobenius distributions in
+$\mathrm{GL}_2$-extensions}, Lecture Notes in Mathematics
+\textbf{504}, Springer, 1976, especially p.~37, Remark~2.
+
+\bibitem{Leh} D. H. Lehmer, \href{https://doi.org/10.1215/S0012-7094-47-01436-1}{The vanishing of Ramanujan's function
+$\tau(n)$}, Duke Math. J. \textbf{14} (1947), 429--433.
+
+\bibitem{Loe}
+D. Loeffler, \href{https://arxiv.org/abs/1411.1789}
+{Images of adelic Galois representations for modular forms},
+arXiv:1411.1789, \S2.
+
+\bibitem{Lom}
+D. Lombardo, \href{https://arxiv.org/abs/1501.04600}
+{An explicit open image theorem for products of elliptic curves},
+arXiv:1501.04600, Theorem 1.1.
+
+\bibitem{MMW}
+M. R. Murty, V. K. Murty and P.-J. Wong,
+\href{https://www-math.nsysu.edu.tw/~pjwong/stuff/PCC-JRMS.pdf}
+{The Chebotarev density theorem and the pair correlation conjecture},
+J. Ramanujan Math. Soc. \textbf{33} (2018), 399--426.
+
+\bibitem{OA} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex\#L142-L162}
+{Artin holomorphy and positive interpolation}, 25 December 2026,
+Theorem~1.1 and attribution immediately following it.
+\bibitem{P}
+M. K. Pham,
+\href{https://github.com/robertkohahimn/cartan-involution-frobenius-traces/blob/a335343ed80afab81f257260bda8dc8c3db3292a/main.tex}
+{A Cartan-involution fixed-field sieve and strictly self-dual
+symmetric powers for Frobenius traces}, preprint,
+December 2026, Theorems 1.1 and 1.4.
+
+\bibitem{P2}
+M. K. Pham, \href{https://hexagonmath.org/2612.04869v2}
+{Explicit Sato--Tate discrepancy for all conductors, sub-$x^{3/4}$
+Lang--Trotter bounds, quadratic-logarithmic Linnik bounds, and first
+sign changes for non-CM elliptic curves over $\Q$},
+Hexagon 2612.04869v2, December 2026.
+
+\bibitem{Ser}
+J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des
+courbes elliptiques, Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{Suth}
+A. V. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean
+proofs of Langlands reciprocity for $\GL_n$ and related results},
+MIT, accessed 29 December 2026.
+
+\bibitem{Z}
+D. Zywina, \href{https://arxiv.org/abs/1508.07682}
+{Bounds for the Lang--Trotter conjectures}, arXiv:1508.07682,
+Theorem 1.2 and Lemma 7.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,534 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp trace densities for regular algebraic cusp forms},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp trace densities}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ind}{Ind}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bbA}{\mathbb A}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\src}[2]{\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean\#L#1-L#2}{#1--#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp trace densities for regular\\[3pt] algebraic cusp forms\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:22:26 UTC (15:22:26 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+We give a proof of the trace form of Ramakrishnan's refined strong
+multiplicity one conjecture for regular algebraic cuspidal pairs
+over totally real and CM fields, in every rank. The sharp uniform
+lower density in this class is $1/(2n)$. In ranks $n\le60$ the
+natural densities below $1/n$, allowing the field to vary, are exactly
+$(M-1)/(Mn)$ for integers $M\ge2$. Examples over $\Q(i)$ suffice.
+In arbitrary rank we identify the only possible additional values
+and a two-step tower of Galois extensions required for them.
+The argument uses regular Hodge--Tate weights, without assuming
+irreducibility of the attached Galois representations. The key
+finite group step concerns small unions of cosets.
+\end{abstract}
+
+\section{Results}
+
+Let $F$ be a totally real or CM number field. By CM here we mean
+a totally imaginary quadratic extension of a totally real field.
+Let $\pi,\pi'$ be inequivalent unitary cuspidal automorphic
+representations of $\GL_n(\bbA_F)$, both regular algebraic in the
+cohomological convention. Thus each infinitesimal character agrees
+with that of an algebraic representation. For a finite place $v$
+unramified for both, let $a_v$ denote the trace of the Satake
+parameter in unitary normalization. Put
+\[
+ D=\{v:a_v(\pi)\ne a_v(\pi')\},\qquad
+ \delta=\lim_{X\to\infty}
+ \frac{\#\{v\in D:Nv\le X\}}{\#\{v\text{ finite}:Nv\le X\}} .
+\]
+We omit finitely many bad places.
+
+Ramakrishnan's refinement of strong multiplicity one in its trace
+form predicts lower Dirichlet density at least $1/(2n^2)$ for
+inequivalent unitary cuspidal pairs over any number field
+\cite[p.~1]{Wal}. It would follow from Ramanujan.
+Our restriction at infinity changes the optimal constant.
+
+\begin{theorem}\label{main}
+The natural density exists and $\delta\ge1/(2n)$.
+If $\delta<1/n$, there are integers $t,M$ with
+\begin{equation}\label{spec}
+        n/2<t\le n,\qquad M\ge2,\qquad \delta=\frac{M-1}{Mt}.
+\end{equation}
+Either $t=n$ or $t\ge60$. Every value with $t=n$ occurs over
+$\Q(i)$, even for pairs related by a finite order twist.
+Consequently for $n\le60$ the list below $1/n$ is exactly
+$\{(M-1)/(Mn):M\ge2\}$ as $F$ varies.
+\end{theorem}
+
+For example, in degree three the list begins $1/6,2/9,1/4,4/15$.
+The lower bound for traces also applies to lower densities of
+different unramified Euler factors. We do not assert that the two
+disagreement sets agree. Natural density implies the corresponding
+Dirichlet density by partial summation. In arbitrary rank no
+irreducibility conjecture, proposed Langlands correspondence or
+analytic Riemann hypothesis enters the result. We do use the
+local-global compatibility theorem of A'Campo, Hevesi, Thorne and
+Whitmore \cite{AHTW}.
+
+\begin{theorem}\label{rigidity}
+If $\delta<1/n$, the two attached semisimple Galois representations
+in a common Tate normalization have the form
+\[
+  R\oplus\Ind_{G_E}^{G_F}\alpha,\qquad
+  R\oplus\Ind_{G_E}^{G_F}\beta ,
+\]
+where $G_K=\Gal(\overline F/K)$, $[E:F]=t$, and $\alpha,\beta$
+are characters with nontrivial finite order ratio. There is a field
+$F\subseteq L\subseteq E$ with $L/F$ and $E/L$ both Galois.
+If both Galois groups are solvable then $t=n$ and the pair comes
+from automorphic induction. Also $t=n$ whenever either attached
+representation is irreducible.
+\end{theorem}
+
+This explains the role of $60$. Every group of order less than $60$
+is solvable. A proper $t<n$ would require a nonsolvable group of
+order dividing $t$. The cutoff is sufficient and need not be optimal.
+
+\paragraph{Comparison.}
+Rajan's algebraic Chebotarev theorem \cite{Raj} counts connected
+components. His separate result \cite[Theorem 5]{RajAB} gives a
+$1/(2n)$ threshold for local components of sums of idele class
+characters and a $1/(2n^2)$ threshold for a prime-rank family that
+includes cyclic inductions. Here the objects are regular algebraic
+cusp forms and we compare just traces. Martin and Walji \cite{MW} study finite images and
+primitive characters. Mattioni \cite{Mat} gives a classification
+in the unrestricted automorphic degree two problem below $1/4$.
+Van Rijn \cite[Theorem 2 and Lemma 3]{VR} separates matrix
+coefficients on components in the K3 setting and obtains a related
+formula when the stabilizer is common. Here different conjugate
+stabilizers must be allowed. The contributions proposed for review
+are the coset calculation, the two-step field restriction and the
+recovery of the small-density list in the stated ranks. The lower
+bound alone requires much less than the classification.
+
+\section{From primes to a finite set of components}
+
+Fix a prime $\ell$ and an isomorphism $\iota:\overline{\Q}_\ell
+\to\C$. To each form attach the continuous semisimple representation
+$r_\pi$ of $G_F$ over $\overline{\Q}_\ell$ with the unramified
+parameters of $\pi|\det|^{(1-n)/2}$ under $\iota$, using geometric
+Frobenius and the corresponding reciprocity convention. This is the
+construction of Harris--Lan--Taylor--Thorne and Scholze, as recalled
+in \cite{Var}. It is unramified outside finitely many places.
+The normalization multiplies both traces by the same nonzero scalar
+at each place. The representations are inequivalent by strong
+multiplicity one for $\GL_n$.
+
+Over a CM field they are de Rham at every place above $\ell$,
+with labelled Hodge--Tate weights
+\[
+       \lambda_{\iota\tau,1}+n-1,\ 
+       \lambda_{\iota\tau,2}+n-2,\ \ldots,\ \lambda_{\iota\tau,n}
+\]
+at each embedding $\tau$, by \cite[Theorem 1.2.1]{AHTW}.
+These integers are distinct by dominance.
+Over a totally real $F$ choose a totally imaginary quadratic extension
+$F'/F$ ramified at a finite place where both forms are unramified.
+Such an extension is obtained by weak approximation, prescribing
+negative signs and valuation one at an odd place. Neither form
+can have the associated quadratic self-twist, since a ramified
+scalar twist changes its unramified local parameter. Quadratic
+base change thus stays cuspidal \cite{AC}, and preserves regular
+algebraicity by archimedean base change. The associated Galois
+representations over $F'$ are the restrictions of the original
+ones by unramified compatibility, Chebotarev and Brauer--Nesbitt.
+Restriction to a finite-index normal subgroup preserves
+semisimplicity by Clifford theory. This gives the required
+properties also over $F$, since de Rhamness descends through finite
+extensions and labelled weights are unchanged on extension of
+embeddings.
+
+Let $\Gamma$ be the joint image, $\mathcal G$ its Zariski closure
+over $\overline{\Q}_\ell$, $N=\Gamma\cap\mathcal G^\circ$ and
+$Q=\Gamma/N$. The representations can be taken over a finite
+extension of $\Q_\ell$. Indeed the compact joint image is covered by
+the countably many closed subgroups obtained by intersecting it
+with $\GL_{2n}(K)$ in the direct sum representation, for finite
+extensions $K/\Q_\ell$. By Baire one has interior and hence finite
+index, and we can adjoin finitely many coset representatives. Here
+one uses the finiteness of local extensions of bounded degree.
+Each component meets $\Gamma$ in a Zariski dense subset which is
+closed and open in $\Gamma$. Apply \cite[Theorem 3]{Raj} to the
+closed invariant trace-equality locus. This proves existence and gives
+\begin{equation}\label{count}
+  \delta=\frac{\#\{x\in Q:\text{the traces differ as functions on }x\}}{|Q|}.
+\end{equation}
+Here $x$ in a statement about functions denotes its coset in
+$\Gamma$. A trace difference nonzero as a function need not be
+nonzero at every point of a coset.
+
+The two restrictions to $N$ are semisimple and multiplicity-free.
+Indeed the inverse image of $N$ is the absolute Galois group of
+a finite extension. A repeated irreducible constituent there would
+repeat at least one labelled Hodge--Tate weight, since the de Rham
+category is closed under direct summands and weights add as multisets.
+The matrix coefficient spaces of pairwise inequivalent irreducibles
+of $N$ are independent. The algebra spanned by their simultaneous
+matrices on their direct sum acts faithfully and semisimply and
+is a product of full matrix algebras by Artin--Wedderburn. Now
+use the nondegenerate trace pairing.
+
+\section{A single orbit of lines}
+
+Let $Q$ act by conjugation on the equivalence classes of
+constituents on $N$. Each representation permutes its constituent
+spaces accordingly. On a coset $gN$, a moving constituent contributes
+zero to the trace. A fixed constituent with representation $\theta$
+contributes the function $y\mapsto\tr(A\theta(y))$ for $y\in N$,
+where $A$ is the invertible matrix acting on its space at $g$.
+This function is nonzero by the full matrix span.
+
+If a constituent occurs in only one representation, its contribution
+cannot be cancelled on any coset fixing it. Its orbit has size at
+most $n$, so \eqref{count} gives $\delta\ge1/n$. Suppose henceforth
+that $\delta<1/n$. Identify the two restrictions to $N$. For an
+orbit of $t$ constituents and an index $j$ in it, let $I_j\subseteq Q$
+be its stabilizer. On the preimage of $I_j$ the two actions on
+that space differ by a scalar character $\lambda_j$ of $I_j$ by
+Schur's lemma. Indeed both operators implement the same conjugation
+on $N$, and their ratio is trivial on $N$. Characters on the
+different stabilizers are conjugate under transport of the index,
+since the two transport maps differ by a scalar which cancels on
+conjugating. Write $m$ for their common order.
+
+The orbit contributes precisely the following subset of the
+components counted in \eqref{count},
+\[
+          U=\bigcup_{j=1}^t S_j,\qquad
+          S_j=I_j\setminus\ker\lambda_j .
+\]
+Contributions of different fixed constituents cannot cancel as
+functions, by independence of their matrix coefficients. If $m=1$
+the two representations agree up to isomorphism on the orbit sum.
+In fact each orbit sum is induced from the action on a single
+constituent by its stabilizer, since the translates are exactly
+the summands. If $m>1$, then
+\[
+                \delta\ge\frac{|S_j|}{|Q|}
+                        =\frac{1-1/m}{t}\ge\frac1{2t}.
+\]
+Inequivalence requires at least one such orbit. Each has $t>n/2$,
+so there is exactly one and its constituents are lines. This already
+gives the lower bound. It also gives the stated decomposition with
+$E$ the fixed field of the preimage of $I_1$ in $G_F$ and
+$\alpha,\beta$ the characters on the two corresponding lines.
+In particular $\delta=|U|/|Q|$ for this orbit and $[E:F]=t$.
+If either Galois representation is irreducible there is no room for
+a nonzero common summand $R$.
+
+\section{The finite group step}
+\begin{lemma}\label{cosets}
+Let $U$ be a nonempty union of left cosets of possibly different
+subgroups of a finite group, each coset having size $L$.
+If $|U|<2L$, then $|U|=2L(1-1/M)$ for an integer $M\ge2$.
+\end{lemma}
+\begin{proof}
+Discard duplicates. A single coset gives $M=2$. Two distinct cosets
+must meet, and the intersection is a coset of their subgroup
+intersection, of size $L/a$ for an integer $a\ge2$.
+
+If all pairwise intersections have size $L/2$, remove one coset
+$A$ from the union. For every other coset $B$, the difference
+$B\setminus A$ is itself a coset of size $L/2$, the other half
+of $B$ relative to the subgroup defining $A\cap B$. The remaining
+union has size less than $L$. Induction on the number of cosets
+gives $|U|=L+L(1-1/M')$, as desired.
+
+Otherwise fix $A,B$ with intersection $L/a$ in size, $a\ge3$.
+For any third coset $C$, the three reciprocal indices sum to more
+than one by inclusion--exclusion. In increasing order the indices
+are $(2,2,a)$ or $(2,3,b)$ with $3\le b\le5$.
+In the latter case, inside the coset meeting the other two in a
+half and a third, the triple intersection has size $L/6$.
+Indeed subgroups of coprime indices two and three have product
+the whole group and intersection of index six. The union would
+have size $(7/3-1/b)L\ge2L$.
+
+In the first case the two halves in $C$ meet in zero, a quarter
+or a half of $C$. A half exceeds $L/a$. A quarter would force
+$a\mid4$ since the triple intersection is a subcoset of $A\cap B$.
+Then $a=4$ gives union size $2L$. Thus the halves are disjoint
+and $C\subset A\cup B$. This proves $|U|=(2-1/a)L$.
+\end{proof}
+
+
+\begin{proposition}\label{tower}
+In the preceding orbit, write $s=|Q|/t$. Then $|U|=s(1-1/M)$
+for some integer $M\ge2$. Each $I_j$ is normal in
+$B=\langle I_1,\ldots,I_t\rangle$, which is normal in $Q$.
+\end{proposition}
+\begin{proof}
+We have $|U|<s$. If $m\ge3$ and two stabilizers are distinct,
+their intersection has size at most $s/2$. The fraction on this
+intersection where the first character is nontrivial is at most
+$1-1/m$. Thus the union of the two sets has size at least
+$3s(1-1/m)/2\ge s$, a contradiction. For a common stabilizer $I$
+take $M=[I:\bigcap_j\ker\lambda_j]$.
+
+Let $m=2$. Each $S_j$ is a coset of size $L=s/2$, so
+Lemma~\ref{cosets} gives the size assertion. Also $S_j$ generates
+$I_j$, since its quotients give the kernel. Conjugation by $Q$ is
+transitive on the family of distinct $S_j$. If there are at most two,
+$I_i$ preserves each of them by conjugation, since it preserves
+$S_i$. Suppose there are at least three. All pair intersections
+among distinct sets have size $L/2$. To see this, a pair with
+smaller intersection would already have union $U$ by the proof
+of the lemma. Every third set would avoid their intersection
+and meet each of them in a half. By transitivity that third set
+would itself belong to a pair with smaller intersection. Its
+partner must also be outside the original pair, so this new pair
+cannot cover the original intersection, a contradiction.
+
+Fix distinct $S_i,S_j$. If $I_i=I_j$ then conjugation by $I_i$
+preserves $S_j$. Otherwise $S_i\cap S_j$ has size $s/4$, lies
+in $I_i\cap I_j$ and is contained in the nontrivial half for
+$\lambda_i$ there. Thus $I_i\cap I_j$ has index two in $I_i$
+and $S_i\cap S_j=S_i\cap I_j$. This last intersection is invariant
+under conjugation by $I_i$. If $I_i$ moved $S_j$ to a different
+$S_k$, all three would share $L/2$ points. Inclusion--exclusion
+would give union size $2L$, impossible. Thus $I_i$ normalizes all
+$S_j$ and hence all $I_j$. Their generated subgroup is normal in
+$Q$ by conjugacy.
+\end{proof}
+
+\section{Eliminating a common summand}
+
+For an example of distinct stabilizers in the finite step, take
+$Q=(C_2\times C_b\times C_b)\rtimes C_2$ for $b\ge2$, where
+the last involution exchanges the two $C_b$ factors. Take
+$I=C_2\times C_b\times1$ with the sign on its first factor.
+The two distinct conjugate sets have size $b$ and meet in one
+element, giving $|U|=2b-1<|I|$. This illustrates the group argument
+only. We do not need automorphic realizations of this action.
+
+Taking $L$ to be the fixed field of the inverse image of $B$ in
+$G_F$ proves the tower assertion. The two Galois groups have
+orders $[Q:B]$ and $[B:I_1]$ with product $t$.
+
+Suppose both are solvable. Refining composition series gives a
+tower from $F$ to $E$ with each step cyclic of prime degree.
+The line characters $\alpha,\beta$ are de Rham, being direct
+summands after restriction to $G_E$. They therefore correspond to
+algebraic Hecke characters $\xi,\xi'$ of $E$ by rank one class
+field theory \cite[Theorem 2.3.13]{Pat}. Their ratio has finite
+order. Let $A,A'$ be the iterated automorphic inductions of these
+characters along the tower, twisted on $\GL_t$ by $|\det|^{(n-1)/2}$.
+These are isobaric sums of twists of cusp forms. For this step
+only unramified induction is required. Apply cyclic automorphic
+induction \cite[Chapter 3, Theorem 6.2]{AC} to each constituent in
+turn, using its compatibility with twists. At almost every finite
+place the two parameters are exactly those of the two induced
+Galois summands under $\iota$, with the same shift that recovers
+$\pi,\pi'$ from their rank $n$ representations. This follows
+by transitivity of induction, or by decomposing at the places
+above $v$ at each step.
+
+The common summand need not be automorphic. Cancelling it in the
+identity of multisets gives equality of the unramified parameters
+of
+\[
+                       \pi\boxplus A'\quad\text{and}\quad
+                       \pi'\boxplus A .
+\]
+Uniqueness of isobaric constituents by strong multiplicity one
+\cite{JS} forces $\pi$ to occur in $A$ since $\pi\not\simeq\pi'$.
+In particular $t\ge n$. Thus $t=n$, $A=\pi$ and $A'=\pi'$.
+This proves Theorem~\ref{rigidity}. Proposition~\ref{tower} gives
+\eqref{spec}. Whenever $t<60$ both steps are solvable, so a proper
+$t<n$ requires $t\ge60$. It remains to realize the claimed values.
+
+
+\section{Examples in every rank}
+
+Fix $n\ge1$ and $M\ge2$. Over $F=\Q(i)$ take linearly disjoint
+cyclic extensions $E$ and $B$ of degrees $n$ and $M$, respectively.
+For instance compose $F$ with real cyclic subfields of cyclotomic
+fields of distinct odd prime conductors congruent to one modulo
+$2n$ and $2M$, respectively. This uses Dirichlet's theorem and
+disjointness for coprime conductors. Let $\eta$ be a finite order
+Hecke character cutting out $B$, also viewed as a Galois character.
+
+The field $E$ is CM. Label the embeddings above one embedding of
+$F$ by $1\le j\le n$ and choose $e\in\{0,1\}$ congruent to $n-1$
+modulo two. Choose a unitary Hecke character $\chi$ of $E$ with
+infinity components
+\[
+                 (z_j/|z_j|)^{2j+e}.
+\]
+Here $|z_j|$ is the ordinary complex modulus. Existence follows
+from \cite[Lemma 2.3.1]{Pat}. In detail, choose a rational modulus
+$d\ge3$ excluding every nonidentity root of unity of $E$ from
+$1+d\mathcal O_E$. A global unit $u$ congruent to one modulo $d$
+has $u/\bar u$ a root of unity by Kronecker's theorem. Hence it
+is real, and its norm from $E^+$ to $\Q$ is $+1$ by reduction
+modulo $d$. The displayed character is therefore trivial on such
+units since all exponents have the same parity. It defines a
+character on the image of the infinite ideles times these finite
+congruence units, trivial on the latter. This is an open subgroup
+of the idele class group. Extend to the full group using divisibility
+of the circle, which preserves continuity on the open subgroup.
+
+Put $\pi=\operatorname{AI}_{E/F}\chi$ and $\pi'=\pi\otimes\eta$.
+The infinity characters are distinct and the conjugates of $\chi$
+are distinct. Cyclic automorphic induction gives a cuspidal
+representation with the prescribed local parameters
+\cite[Lemma 5.1.2]{BLGG}. Its central character is unitary, so
+it is unitary. At the chosen embedding the exponents
+$j+e/2$ are distinct and lie in $(n-1)/2+\Z$, and at the conjugate
+embedding their negatives have the same property. This is regular
+algebraicity in our convention. Equivalently
+$\chi|\cdot|_E^{(1-n)/2}$ has integral exponents, distinct above
+each embedding of $F$, using the normalized local absolute values.
+
+Let $\alpha$ be the $\ell$-adic character of this last algebraic
+Hecke character. The associated representations are
+$\Ind_{G_E}^{G_F}\alpha$ and its twist by $\eta$ by matching
+unramified parameters. The $n$ conjugates of $\alpha$ remain
+distinct on every open subgroup of $G_E$, since their labelled
+weights differ. Twisting by $\eta|_{G_E}$ fixes none of them
+and cannot identify distinct conjugates. Thus the two forms are
+inequivalent. In the joint image, permutation of the constituent
+lines by $\Gal(E/F)$ and the scalar ratio $\eta$ between the
+two matrices are constant on each connected component of the
+Zariski closure. Indeed these are finitely many disjoint closed
+conditions within the invertible matrices. The identity component
+has both choices trivial. Outside $G_E$ the permutation has no
+fixed points, and on $G_E$ the trace is nonzero as a function on
+each component by independence of the distinct characters there.
+Consequently
+\[
+             \delta=\frac1n\left(1-\frac1M\right)
+\]
+by disjointness and \eqref{count}. This finishes the proof of
+Theorem~\ref{main}.
+
+\section*{Scope and verification}
+
+The unrestricted conjecture includes nonalgebraic cusp forms and
+arbitrary number fields. Without regularity the constituent spaces
+on $N$ can have repeated copies and a stabilizer can act by matrices
+on the multiplicities. The scalar-character calculation then fails.
+The argument above leaves that general case open.
+
+The program \texttt{cosets.py} enumerates every union of equal-size
+left cosets below twice that size for each size in $S_3,S_4$, the
+dihedral groups of orders $8,12,16,24$, and $(\Z/2)^4,(\Z/3)^2$.
+All $11{,}357$ cases pass. The program \texttt{orbits.py} tests
+the normality and size assertions directly on conjugate families
+of character kernels. Of $3{,}983$ cyclic quotients tested,
+$3{,}014$ lie below the cutoff, including $174$ with distinct
+stabilizers. These checks do not certify the general
+proof or the arithmetic inputs.
+
+\section*{AI assistance and verification}
+OpenAI Codex assisted with the derivations, searches for prior work,
+internal proof checks, code and manuscript. The computations above
+are finite checks. Independent human peer review and full priority
+checks remain outstanding. No Lean verification is claimed.
+
+\smallskip
+\noindent Original draft completed 29 December 2026 at 23:19:37 UTC.
+Public version dated 29 December 2026, 23:22:26 UTC (15:22:26 PST).
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/regular-trace-densities}{Source, checks and comparison with prior work}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AHTW}
+L. A'Campo, B. Hevesi, J. A. Thorne and D. Whitmore,
+\href{https://arxiv.org/abs/2607.11763}{Local-global compatibility of
+automorphic Galois representations over CM fields at $p$},
+arXiv:2607.11763, Theorem 1.2.1.
+\bibitem{AC}
+J. Arthur and L. Clozel,
+\href{https://www.claymath.org/library/cw/arthur/pdf/30.pdf}
+{Simple algebras, base change, and the advanced theory of the trace formula},
+Annals of Mathematics Studies 120, Princeton, 1989, Chapter 3.
+\bibitem{BLGG}
+T. Barnet-Lamb, T. Gee and D. Geraghty,
+\href{https://www.ma.imperial.ac.uk/~tsg/Index_files/satotatetotallyreal.pdf}
+{The Sato--Tate conjecture for Hilbert modular forms}, Lemma 5.1.2.
+\bibitem{JS}
+H. Jacquet and J. Shalika, On Euler products and the classification
+of automorphic representations I, II, Amer. J. Math. \textbf{103}
+(1981), 499--558 and 777--815.
+\bibitem{MW} K. Martin and N. Walji,
+\href{https://arxiv.org/abs/1607.07586}{Distinguishing finite group
+characters and refined local-global phenomena}, Acta Arith.
+\textbf{179} (2017), 277--300.
+\bibitem{Mat} C. Mattioni,
+\href{https://hexagonmath.org/2612.10013v1}{The trace disagreement
+spectrum below one quarter on $\GL_2$}, Hexagon 2612.10013v1 (2026).
+\bibitem{Pat} S. Patrikis,
+\href{https://people.math.osu.edu/patrikis.1/variationsrevision.pdf}
+{Variations on a theorem of Tate}, \S2.3.
+\bibitem{Raj} C. S. Rajan,
+\href{https://doi.org/10.1155/S1073792898000142}{On strong multiplicity
+one for $\ell$-adic representations}, IMRN (1998), no.~3, 161--172.
+\bibitem{RajAB} C. S. Rajan,
+\href{https://doi.org/10.1090/S0002-9939-99-05616-6}{Refinement
+of strong multiplicity one for automorphic representations of
+$\GL(n)$}, Proc. Amer. Math. Soc. \textbf{128} (2000), 691--700.
+\bibitem{VR} R. van Rijn, \href{https://hexagonmath.org/2612.11048v1}
+{Sharp multiplicity one for K3 point counts modulo $p$},
+Hexagon 2612.11048v1 (2026).
+\bibitem{Var} I. Varma,
+\href{https://arxiv.org/abs/1411.2520}{Local-global compatibility
+for regular algebraic cuspidal automorphic representations when
+$\ell\ne p$}, arXiv:1411.2520.
+\bibitem{Wal} N. Walji,
+\href{https://arxiv.org/abs/1812.11232}{A conjectural refinement of
+strong multiplicity one for $\GL(n)$}, arXiv:1812.11232v3.
+\end{thebibliography}
+\end{document}
