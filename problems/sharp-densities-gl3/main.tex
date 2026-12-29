@@ -1,0 +1,938 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=8.94in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp densities in strong multiplicity one for GL(3)},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Sharp densities for GL(3)}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\low}{\underline d}
+\newcommand{\dlow}{\underline\delta}
+\newcommand{\N}{\mathrm N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Dt}{D_{\mathrm{tr}}}
+\newcommand{\Df}{D_{\mathrm{fac}}}
+\newcommand{\sat}{\mathcal A}
+\newcommand{\pin}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451}
+\newcommand{\source}[2]{\href{\pin/Challenge.lean\#L#1-L#2}{#1--#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp densities in strong multiplicity one\\[.15em] for $\GL(3)$\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:20 UTC (15:20 PST)\quad Unrefereed preprint\par}
+\end{center}
+\begin{abstract}
+We give a proposed proof of the rank-three case of Ramakrishnan's
+refinement of strong multiplicity one over any number field. Distinct
+unitary cuspidal representations differ in Hecke trace on a set of
+lower natural density at least $1/18$. For the entire local Euler
+factor the sharp lower bound is $2/27$. The proof uses the weak
+adjoint lift of Gan, Shin and Takanashi and two criteria of Gan.
+One fourth moment suffices when either representation is
+nonmonomial. For two monomial representations we use the diameter
+of the trace set with fixed determinant. We characterize equality
+for both lower natural and lower Dirichlet density. Separately, a joint
+distribution hypothesis from the proposed Langlands correspondence
+gives the Martin--Walji bound $2/7$ for two nonmonomial representations.
+\end{abstract}
+
+\section{Two sets of primes}
+Let $F$ be a number field. Fix two inequivalent unitary cuspidal
+automorphic representations $\pi,\pi'$ of $\GL_n(\A_F)$. Omit a
+finite set $S$ containing the archimedean places and all ramification.
+At the remaining places write $q_v=\N v$ and let $A_v,B_v$ be the
+Satake classes in the unitary normalization. Put
+\[
+ a_v=\tr A_v,\qquad P_v(T)=\det(1-TA_v),\qquad
+ b_v=\tr B_v,\qquad Q_v(T)=\det(1-TB_v).
+\]
+Thus $L_v(s,\pi)=P_v(q_v^{-s})^{-1}$. We distinguish
+\[
+ \Dt=\{v:a_v\ne b_v\},\qquad
+ \Df=\{v:P_v\ne Q_v\}.
+\]
+Write $\low$ for lower natural density relative to the finite places
+ordered by norm, and $\dlow$ for lower Dirichlet density. A lower
+bound for the first gives the same bound for the second by partial
+summation. No density is presumed to exist.
+
+\begin{conjecture}[Ramakrishnan, trace formulation {\cite{R,W}}]
+For every $n\ge1$ one has $\dlow(\Dt)\ge 1/(2n^2)$.
+\end{conjecture}
+
+\begin{theorem}\label{th:main}
+For $n=3$ one has
+\[
+ \low(\Dt)\ge\frac1{18}, \qquad \low(\Df)\ge\frac2{27}.
+\]
+Both constants are attained. If at least one representation is
+not induced from a Hecke character of a cubic extension, then
+\[
+ \low(\Df)\ \ge\ \low(\Dt)\ \ge\
+ c_3:=\frac{1-\sqrt{2/3}}{2}=0.0917517\ldots .
+\]
+\end{theorem}
+
+Here and below, \emph{monomial} in rank three allows both cyclic and
+nonnormal cubic extensions, in the sense of \cite[\S8.2]{G}.
+The theorem uses \cite[Corollary 3.11]{GST} and
+\cite[Theorems 8.2 and 8.4]{G} as inputs. It requires neither the
+generalized Ramanujan conjecture nor the Lean repository \cite{gln}.
+The transfer is cited in its preprint version of 24 December 2026.
+
+\subsection*{Prior work}
+Ramakrishnan proved the rank-two refinement. Walji
+\cite[Theorem 1.6(a)]{W} obtained $1/28$ in rank three assuming
+weak automorphy of the two adjoints. The estimate here uses the
+decomposition of just one adjoint and the mass of its trace on
+the agreement set. We keep prime powers until the fourth moment
+has been bounded. This also gives natural density estimates.
+The usual implication from temperedness to the trace bound is
+classical \cite{W,MR}.
+
+Martin and Walji \cite[pp.~280--281]{MW} discuss the conjecture
+using whole local factors as well as characters. The distinction
+affects sharpness. In Serre's example with a quadratic twist the
+two traces vanish together at many places, while the determinants
+in odd rank differ wherever the twist is $-1$. Section~\ref{sec:sharp}
+gives examples for both questions. The order-$27$ construction also
+occurs in Gan \cite[\S\S11.1--11.3]{G}. Walji's independent twist
+formula \cite[p.~7]{WM} already yields an example with agreement
+$8/9+(1/9)/3=25/27$ by a cubic twist of a representation with
+zero-trace proportion $8/9$. The determinant is unchanged and
+determines the other coefficients together with the trace in this
+unitary rank. The issue here is the universal bound and its converse.
+
+For one representation, Serre \cite[\S6.5, Lemma 8 and remark]{S}
+gives the projective order criterion for maximal trace vanishing.
+Martin and Walji \cite[p.~283]{MW} credit Christina Durfee with the
+necessity of induction for finite-group pairs attaining the trace
+bound. Proposition~\ref{prop:equality} concerns the joint image of
+an automorphic pair and includes the equality case for full factors.
+For a recent rank-two trace classification see \cite{Mat}.
+
+\begin{conjecture}[Martin--Walji prediction {\cite[p.~281]{MW}}]
+Two nonmonomial cuspidal representations of $\GL_3$ whose local
+factors agree on a set of density greater than $5/7$ are isomorphic.
+\end{conjecture}
+
+Section~\ref{sec:compact} treats this question under an explicit
+additional hypothesis. We separate that argument from Theorem~\ref{th:main}.
+
+\section{Positive sums over prime powers}
+For a unitary cusp form $\sigma$ write
+$a_\sigma(v,k)=\tr(A_{\sigma,v}^k)$ for $k\ge1$. Extend the notation
+additively to isobaric sums. Unitarity implies that the multiset
+of inverse Satake parameters is the complex conjugate multiset.
+In particular the trace for the contragredient is the conjugate trace,
+even at a nontempered place.
+
+\begin{lemma}\label{lem:ike}
+Let $\sigma_1,\ldots,\sigma_r$ be unitary cuspidal representations,
+possibly of different ranks, pairwise inequivalent modulo twists by
+$|\det|^{it}$ for $t\in\mathbb R$. For real numbers $c_j$,
+\[
+ \sum_{\substack{v\notin S,\ k\ge1\\ q_v^k\le x}}
+ \left|\sum_j c_j a_{\sigma_j}(v,k)\right|^2\log q_v
+ =\left(\sum_j c_j^2\right)x+o(x).
+\]
+\end{lemma}
+\begin{proof}
+In an initial right half-plane the Dirichlet series with these
+nonnegative coefficients is
+\[
+ -\sum_{i,j}c_i c_j
+ \frac{(L^S)'(s,\sigma_i\times\widetilde\sigma_j)}
+      {L^S(s,\sigma_i\times\widetilde\sigma_j)} .
+\]
+By Rankin--Selberg theory and nonvanishing on the one-line
+\cite{JS,Sh,W}, the only possible singularity on $\Re s\ge1$ is
+at $1$, with principal part $\sum c_j^2/(s-1)$. Indeed a shifted
+pole requires a norm twist, and a nonzero self twist of this kind
+is excluded by the central character. Omitting finitely many places
+does not change these conclusions, since local factors of two
+unitary generic representations have no pole on $\Re s\ge1$.
+Landau's theorem for nonnegative Dirichlet series gives convergence
+to the right of $1$. Grouping equal norms and applying the
+Wiener--Ikehara theorem proves the claim.
+\end{proof}
+
+We also use logarithmic averages. For bounded functions of prime
+powers set
+\[
+ \mathcal L_s(f)=
+ \frac{\displaystyle\sum_{v\notin S}\sum_{k\ge1}
+        f(v,k)q_v^{-ks}/k}{\log(1/(s-1))}, \qquad 1<s<2 .
+\]
+Then $\mathcal L_s(1)\to1$ as $s\downarrow1$.
+For unitary cusp forms $\sigma,\tau$ and $u\in\mathbb R$,
+\begin{equation}\label{eq:log}
+ \lim_{s\downarrow1}\mathcal L_s
+ \left(a_\sigma\overline{a_\tau}\,q_v^{-iku}\right)
+ =\one_{\sigma|\det|^{iu}\simeq\tau}.
+\end{equation}
+This follows by taking the Euler logarithm of the incomplete
+Rankin--Selberg function at $s+iu$. The diagonal series converge
+for $s>1$ by Lemma~\ref{lem:ike}, and Cauchy--Schwarz handles mixed
+series. A local branch of the logarithm near the limiting point,
+after removing any pole, contributes $O(1)$. We use the same
+notation when convergence follows from this argument.
+
+
+\section{The adjoint and a possible pair of twists}
+For a unitary cuspidal $\sigma$ of rank three, the weak lift
+of \cite[Corollary 3.11]{GST} is an isobaric sum $\Ad\sigma$ of
+unitary cuspidal representations of total rank eight. Its Satake
+parameters are the nine ratios $\alpha_i/\alpha_j$ with one copy of
+$1$ removed, outside a finite set. We enlarge $S$ as needed. Therefore
+\begin{equation}\label{eq:end}
+ E_\sigma=\one\boxplus\Ad\sigma,\qquad
+ a_{E_\sigma}(v,k)=|a_\sigma(v,k)|^2 .
+\end{equation}
+Here $\one$ denotes the trivial Hecke character. We need the
+unitarity of the individual summands, which is part of the conclusion
+of the cited corollary.
+
+By \cite[Theorems 8.2 and 8.4]{G}, a rank-one constituent of the
+adjoint forces cyclic cubic induction, and a rank-two cuspidal
+constituent forces nonnormal cubic induction. Thus for nonmonomial
+$\sigma$ the only possible lists of ranks are
+\[
+                    8,\qquad 3+5,\qquad 4+4.
+\]
+To use a prime number theorem one must rule out even a pair of
+distinct constituents related by an imaginary norm twist. We give
+the argument without using the further hypothesis in
+\cite[Theorem 10.1]{G}. Compare also \cite[p.~13]{T}, where
+distinctness and orthogonal type are recorded outside the cyclic
+case. Those properties would suffice here, since two self-dual
+constituents related by a norm twist give a self twist by the
+square of that norm twist.
+
+\begin{lemma}\label{lem:twins}
+One cannot have $\Ad\sigma=\tau\boxplus(\tau|\det|^{it})$ for a
+unitary cuspidal $\tau$ on $\GL_4$ and any real $t$.
+\end{lemma}
+\begin{proof}
+If a Satake triple is nontempered, invariance under
+$z\mapsto1/\bar z$ implies that its moduli are $r,1,r^{-1}$
+with $r>1$. In the adjoint there is then exactly one parameter of
+largest modulus $r^2$. The proposed decomposition pairs parameters of
+equal modulus. Hence all triples outside $S$ are unitary in modulus.
+
+Set $u=q_v^{-ikt}$ and $Y=|a_\sigma(v,k)|^2$, so $0\le Y\le9$.
+For $t=0$ every ratio in the adjoint of the powered triple has
+even multiplicity. If two eigenvalues coincide, their sum with the
+third has modulus at least one. If all are distinct, an opposite pair
+must occur. Otherwise the three unordered pairs fall into classes
+$\{z,z^{-1}\}$ with $z\ne\pm1$, each containing an even number of
+pairs, which is impossible. An opposite pair leaves trace of modulus
+one. Thus $Y\ge1$. But \eqref{eq:log} and \eqref{eq:end} give
+$\mathcal L_s(Y)\to1$ and $\mathcal L_s(Y^2)\to1+2^2=5$.
+This contradicts $Y^2-1\le10(Y-1)$.
+
+Now let $t\ne0$. For every continuous function $f$ on the unit
+circle, with probability Haar measure $dz$, we have
+\begin{align}
+ \lim_{s\downarrow1}\mathcal L_s(f(u))
+   &=\lim_{s\downarrow1}\mathcal L_s(f(u)Y)=\int f(z)\,dz ,
+   \label{eq:arc1}\\
+ \lim_{s\downarrow1}\mathcal L_s(f(u)Y^2)
+   &=\int f(z)(3+2\Re z)\,dz .\label{eq:arc2}
+\end{align}
+For $f(z)=z^j$ these follow from \eqref{eq:log}. In the second
+line the three diagonal pairs in $E_\sigma$ contribute at $j=0$
+and the two ordered cross pairs of rank four contribute once each
+at $j=1,-1$. Uniform approximation applies since $Y$ is bounded.
+
+For $u\ne1$, a copy of $1$ in the powered adjoint must pair with
+$u$ or $u^{-1}$. Two eigenvalues of the powered triple therefore
+have sum of modulus $|1+u|$. Thus $\sqrt Y\ge |1+u|-1$.
+Choose a nonnegative continuous $f$ of positive integral supported in
+$\{\Re z>0.99,\ z\ne1\}$. On its support $Y>0.98$, and
+\[
+ Y^2-1=10(Y-1)+(Y-1)(Y-9)\le10(Y-1)+0.18.
+\]
+After multiplication by $f(u)$ and averaging, the left side has
+limit at least $3.98\int f$, and the right side has limit
+$0.18\int f$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+For nonmonomial $\sigma$ of rank three,
+\[
+ \sum_{q_v^k\le x}|a_\sigma(v,k)|^4\log q_v
+       =m_\sigma x+o(x),\qquad m_\sigma\in\{2,3\}.
+\]
+For monomial $\sigma$ the sum is at most $9x+o(x)$.
+All sums omit $S$.
+\end{proposition}
+\begin{proof}
+In the first case apply Lemma~\ref{lem:ike} to the constituents
+of $E_\sigma$ using Lemma~\ref{lem:twins} and \eqref{eq:end}.
+In the second case the inducing character is unitary. Indeed its
+absolute value is a real power of the idelic norm, and the determinant
+of the induced representation is unitary only when this power is
+zero. The induced Weil representation is unitary, so
+$|a_\sigma(v,k)|\le3$. Apply Lemma~\ref{lem:ike} to $\sigma$ and
+use $|a_\sigma|^4\le9|a_\sigma|^2$.
+\end{proof}
+
+\section{Proof of the density bounds}
+Write $\E_x f=x^{-1}\sum_{q_v\le x} f(v)\log q_v$, omitting $S$.
+The prime ideal theorem gives $\E_x1=1+o(1)$. The total weight of
+higher prime powers is $O_F(\sqrt x\log^2 x)$. Hence, by
+Proposition~\ref{prop:four} and Cauchy--Schwarz,
+\[
+ \sum_{\substack{q_v^k\le x\\ k\ge2}} |a_\sigma(v,k)|^2\log q_v
+ \ll_F (x+o(x))^{1/2}(\sqrt x\log^2 x)^{1/2}=o(x).
+\]
+In particular $\E_x|a|^2,\E_x|b|^2\to1$. If $\pi'$ is not a
+norm twist of $\pi$, Lemma~\ref{lem:ike} with coefficients $1,-1$
+and the same removal of higher powers give
+\begin{equation}\label{eq:orth}
+ \E_x|a-b|^2\longrightarrow2,\qquad
+ \Re\E_x(a\bar b)\longrightarrow0 .
+\end{equation}
+
+\begin{lemma}\label{lem:mass}
+Assume $\E_x|a|^2,\E_x|b|^2\to1$, \eqref{eq:orth}, and $\limsup_x\E_x|a|^4\le M$,
+where $M\ge1$. Then
+\[
+ \liminf_{x\to\infty}\E_x\one_{\Dt}
+       \ \ge\ \frac{1-\sqrt{1-1/M}}2 .
+\]
+\end{lemma}
+\begin{proof}
+Pass to a sequence realizing the lower limit $d$ and then a
+subsequence on which $\E_x(\one_{\Dt}|a|^2)\to y$. Since $a=b$
+off $\Dt$, we also have $\E_x(\one_{\Dt}|b|^2)\to y$.
+The real part of the mixed moment off $\Dt$ tends to $1-y$.
+On $\Dt$, Cauchy--Schwarz gives
+$\limsup_x|\E_x(\one_{\Dt}a\bar b)|\le y$. By \eqref{eq:orth}, $1-y\le y$.
+Centering both factors now gives
+\[
+ y-d=\lim_x\E_x\big((\one_{\Dt}-d)(|a|^2-1)\big)
+        \le\sqrt{d(1-d)(M-1)} .
+\]
+If $d<1/2$, squaring gives $Md(1-d)\ge1/4$. The other case is immediate.
+\end{proof}
+
+We recall the elementary containment for the trace figure of
+$\SU(3)$, a special case of the geometry studied in \cite{K}.
+
+\begin{lemma}\label{lem:triangle}
+The traces of matrices in $\SU(3)$ lie in the closed triangle
+with vertices $3,3\omega,3\omega^2$, where $\omega=e^{2\pi i/3}$.
+The squared diameter is $27$, attained only by distinct vertices.
+\end{lemma}
+\begin{proof}
+Write the eigenangles as $\alpha,\beta,-\alpha-\beta$. With
+$t=\cos((\alpha+\beta)/2)$ the real part of the trace is at least
+$2t^2-2|t|-1=2(|t|-1/2)^2-3/2$. Rotate by $\omega$ and $\omega^2$
+to obtain the other two sides. The diameter assertion follows
+from the equilateral triangle and strict convexity of squared distance.
+\end{proof}
+
+\begin{proof}[Proof of the inequalities in Theorem~\ref{th:main}]
+First suppose $\pi'=\pi|\det|^{it}$ with $t\ne0$.
+The equation $q_v^{it}=1$ is possible over at most one rational
+prime, since two such primes would have rationally related logarithms.
+Thus the traces differ wherever $a_v\ne0$, up to finitely many places.
+By Cauchy--Schwarz the lower weighted proportion of these places is
+at least $1/9$, or $1/3$ for nonmonomial $\pi$, by
+Proposition~\ref{prop:four}. The determinants differ outside a finite
+set, by the same argument with $3t$.
+
+For the remaining pairs, if one member is nonmonomial, put it first
+and use Lemma~\ref{lem:mass} with $M=3$. This proves the stronger
+bound since $c_3>2/27>1/18$. If both members are monomial then
+$|a_v-b_v|\le6$, and \eqref{eq:orth} gives $2/36=1/18$.
+
+For the full factors, differing central characters already force
+a lower weighted proportion of at least $1/2$ of unequal determinants.
+Indeed, apply Lemma~\ref{lem:ike} in rank one to the two characters
+with coefficients $1,-1$ and bound the squared difference by four.
+Higher powers have negligible weight. A nontrivial imaginary norm
+ratio gives disagreement outside a finite set directly.
+
+It remains to treat the monomial pair with common determinant.
+Multiply both triples by the same cube root of its inverse.
+The trace distance is unchanged. Lemma~\ref{lem:triangle} gives
+$|a_v-b_v|^2\le27\one_{\Df}(v)$, proving the bound $2/27$.
+Finally $\sum_{v\in D,\ q_v\le x}\log q_v\le\#\{v\in D:q_v\le x\}\log x$
+and the prime ideal theorem pass every lower weighted bound to
+lower natural density.
+\end{proof}
+
+
+\section{Sharpness and the equality case}\label{sec:sharp}
+Let $H$ be the group of triples $(a,b,c)\in\F_3^3$ with law
+\[
+ (a,b,c)(a',b',c')=(a+a',b+b',c+c'+ba').
+\]
+With $j\in\F_3$ put $V(a,b,c)e_j=\omega^{c+bj}e_{j+a}$.
+The diagonal subgroup $a=0$ has three distinct weight lines,
+permuted transitively by translation. Thus $V$ is irreducible and
+induced from a character of a normal subgroup of index three.
+On the center $Z=\{(0,0,c)\}$ it is scalar. Off the center its trace
+vanishes, and since $H$ has exponent three, its spectrum there is
+$\{1,\omega,\omega^2\}$.
+
+On $H\times C_2$ compare $V$ with its twist by the sign of $C_2$.
+The traces differ on $Z\times\{-1\}$, giving $3/54=1/18$.
+The determinants differ on the whole negative coset. This is the
+rank-three instance of the construction of Serre described in
+\cite[\S2.2]{MW}. For full factors compare $V$ and $\bar V$ on
+$H$ itself. They agree off the center and at the identity, and
+disagree at the other two central elements. Their determinants
+are both trivial. This gives $2/27$.
+
+Both groups are solvable. By the solvable inverse Galois theorem
+\cite{NSW} they occur over $\Q$. Over the cyclic cubic field cut
+out by the index-three subgroup, class field theory realizes the
+inducing character as a finite order Hecke character. Its three
+conjugates are distinct, so cyclic automorphic induction \cite{AC}
+is cuspidal and gives the indicated unramified factors. Chebotarev
+gives the asserted natural densities. This finishes the proof of
+Theorem~\ref{th:main}.
+
+\subsection*{Which pairs attain the bounds?}
+For a monomial pair let $V,W$ be the unitary induced Weil
+representations and $G\subset U(3)\times U(3)$ the compact closure
+of their joint image. Use $V,W$ also for the projections on $G$.
+Write $N$ for the subgroup where \emph{both} matrices are scalar.
+On $N$ let $\lambda$ be the scalar of $W$ divided by that of $V$.
+
+\begin{proposition}\label{prop:equality}
+Among the inequivalent pairs in Theorem~\ref{th:main}, the following
+criteria hold for either lower natural or lower Dirichlet density.
+\begin{enumerate}
+\item Trace disagreement attains $1/18$ exactly for monomial
+pairs with $[G:N]=9$ and $|\lambda(N)|=2$.
+\item Full-factor disagreement attains $2/27$ exactly for monomial
+pairs with $[G:N]=9$ and $\det V=\det W$.
+In this case $|\lambda(N)|=3$.
+\end{enumerate}
+In either case $G/N\simeq C_3\times C_3$ and the corresponding
+natural density exists.
+\end{proposition}
+\begin{proof}
+The strict bound of Theorem~\ref{th:main} reduces both questions to
+monomial pairs. We first justify how prime averages detect the joint
+image, including the effect of imaginary powers of the norm.
+
+\smallskip
+\noindent\emph{Moments.}
+Every monomial in the traces, determinants and their conjugates
+is the character of a tensor product of $V,W$, their determinant
+characters and their duals. Its basis lines are permuted through
+a finite Galois quotient. Each orbit gives an induction of a unitary
+Hecke character $\xi$ of an intermediate field $E$. Indeed, take
+a common Galois closure of the cubic fields. The stabilizer of a
+basis line is the preimage of a subgroup in this finite quotient,
+hence the Weil group of the fixed field. Its action on the line
+is a character, and we use class field theory on its abelianization.
+The orbit contributes one invariant exactly when $\xi$ is trivial,
+by Frobenius reciprocity. Invariants are unchanged under closure.
+
+Let $h$ be a real-valued polynomial with real coefficients in these
+functions, and $h_v$ its value on a joint Frobenius class. We claim
+\begin{equation}\label{eq:spectrum}
+ \E_x h_v=\int_G h\,dg+
+ \Re\sum_{t\in T} c_t\,\frac{x^{it}}{1+it}+o(1)
+\end{equation}
+for a finite set $T$ of nonzero real numbers and constants $c_t$.
+Haar measure $dg$ has mass one. For an orbit as above the induced
+trace at $v$ is the sum of $\xi(w)$ over $w\mid v$ of relative
+residue degree one, by the fixed cosets of Frobenius. These terms
+have $\N w=q_v$. Adding the higher residue degrees to the sum over
+$E$ costs $O_E(\sqrt x\log^2 x)$ before division by $x$.
+For $\xi$ not a norm power the weighted real part has mean zero
+by Lemma~\ref{lem:ike} over $E$ applied to $1,\xi$ with coefficients
+$1,-1$, since $|1-\xi(w)|^2=2-2\Re\xi(w)$ and higher powers are
+negligible. For $\xi(w)=(\N w)^{it}$ partial summation of the prime
+ideal theorem gives $x^{it}/(1+it)+o(1)$. The zero frequency is
+the invariant dimension for each orbit, proving \eqref{eq:spectrum}.
+
+Consequently the mean of $\E_{e^u}h_v$ over $0\le u\le L$ tends
+to $\int_G h$ as $L\to\infty$. Taking the two squared trace norms
+gives one for each by Section~4, hence both representations are
+irreducible. If the two were equivalent the Satake classes would agree
+outside $S$, contrary to strong multiplicity one. In particular
+$\int_G|\tr V-\tr W|^2=2$. The same moment argument for two
+presentations of a single form gives trace distance zero everywhere,
+so the criteria are independent of the chosen inductions.
+For equal central characters apply it to $|\det V-\det W|^2$
+to get $\det V=\det W$ on $G$.
+
+\smallskip
+\noindent\emph{Necessity.}
+It suffices to assume equality for lower natural density since
+$\low\le\dlow$ and both satisfy the lower bound. Nontrivial norm
+twists have already been excluded by the strict bounds of Section~4.
+For full-factor equality the central characters must agree.
+Write $D=|\tr V-\tr W|^2$. Set $B=36$ for traces and $B=27$
+for full factors. In the corresponding case $0\le D\le B$.
+Let $I_v$ indicate the disagreement in question. On a sequence
+$x_j\to\infty$ attaining the lower natural density $2/B$,
+\[
+ 2+o(1)=\E_{x_j} D_v\le B\E_{x_j} I_v
+ \le\frac{B\log x_j}{x_j}\sum_{q_v\le x_j}I_v=2+o(1).
+\]
+Thus $h=D(B-D)$ is nonnegative with $\E_{x_j}h_v\to0$, since
+$h_v\le B(BI_v-D_v)$.
+
+The oscillating terms of \eqref{eq:spectrum} cannot mask positive
+Haar mass along such a sequence. For fixed $L>0$ and $0\le u\le L$,
+\[
+ 0\le\E_{x_j e^{-u}}h_v\le e^L\E_{x_j}h_v.
+\]
+Average \eqref{eq:spectrum} at these arguments over $u$.
+The absolute value of the average of each nonconstant term is at most
+$2|c_t|/(L|t|\sqrt{1+t^2})$, and the error tends uniformly to zero
+for fixed $L$. Letting first $j$ and then $L$ tend to infinity gives
+$\int_G h=0$. By continuity and full support of Haar measure,
+$D$ takes only the values $0,B$.
+
+If $D=B$, the matrices are distinct scalars, by equality in the
+triangle inequality for traces, or by Lemma~\ref{lem:triangle}
+for full factors. The set has measure $2/B$, so $N$ has finite index
+and $\lambda$ is nontrivial. For traces the discrepant scalars are
+opposite, so $|\lambda(N)|=2$. For full factors the determinant
+condition gives $|\lambda(N)|=3$. Thus
+\[
+                 \frac2B=\frac{1-1/|\lambda(N)|}{[G:N]},
+\]
+giving index nine in both cases. Since $N$ is central, a cyclic
+quotient would make $G$ abelian, contradicting irreducibility.
+This proves the assertion about $G/N$.
+
+\smallskip
+\noindent\emph{Sufficiency.}
+If $[G:N]=9$, the contribution of $N$ to each trace norm squared
+is already one. Hence both traces vanish off $N$ by continuity.
+Inequivalence forces $\lambda$ to be nontrivial. In rank three a
+unitary matrix of trace $a$ and determinant $d$ has Euler polynomial
+$1-aT+d\bar aT^2-dT^3$. Under each stated condition the corresponding
+indicator therefore equals $D/B$ everywhere. The determinant ratio
+has finite image since on $N$ it equals $\lambda^3$ and $N$ has
+finite index. This excludes a nonzero norm twist, whose determinant
+ratio takes infinitely many values at primes. By \eqref{eq:orth}
+the weighted density tends to $2/B$. Partial summation gives the
+same natural density, hence also the Dirichlet density.
+\end{proof}
+
+\subsection*{The pairs in terms of twists}
+Here is an equivalent description within the inequivalent monomial
+pairs. In each case the projective image of $V$ must have order nine.
+With this requirement, the following criteria are necessary and
+sufficient. All characters here are continuous characters of $G$.
+\begin{itemize}
+\item At $1/18$, $W\simeq V\otimes\chi$ for a quadratic character $\chi$.
+\item At $2/27$, either $W\simeq V\otimes\chi$ with $\chi^3=1$,
+or a common twist makes $V,W$ a determinant-one representation
+and its dual.
+\end{itemize}
+The general description of the fibers of the weak adjoint lift
+up to twisting and duality is due to Takanashi
+\cite[Corollary 21.1]{T}. Here the two endomorphism characters
+coincide at equality, being $9\one_N$. We give the short argument
+on the joint group to make the character orders explicit.
+
+Indeed, each projective image is a quotient of $G/N$ and cannot
+be cyclic by irreducibility. Both projective kernels thus equal $N$.
+In the trace case let $\delta=\det W/\det V$. On $N$ it equals
+$\lambda^3=\lambda$, so $\delta^3$ also agrees with $\lambda$ there.
+Since $g^3\in N$ for all $g$, $\delta^3$ has order two. The traces
+vanish off $N$, giving $W\simeq V\otimes\delta^3$.
+
+In the full-factor case lift a basis of $G/N$ to $x,y$. Their
+commutator acts by a nontrivial cube root of unity in each
+representation, since its determinant is one and commuting lifts
+would force reducibility. Choose $U=V$ or $V^\vee$ so that $U,W$
+agree on this commutator. The scalar ratio $W/U$ on $N$ then
+extends to a character $\chi$ of $G$. Choose its values on $x,y$
+as cube roots of the prescribed values on $x^3,y^3$. Every element
+has a unique expression $n x^i y^j$ with $n\in N$ and $0\le i,j<3$.
+Reordering introduces only powers of the commutator, on which the
+ratio is trivial. This gives multiplicativity, and continuity follows
+since $N$ is open. The trace comparison gives $W\simeq U\otimes\chi$.
+Writing $d=\det V=\det W$, we get $\chi^3=1$ if $U=V$.
+Otherwise $\chi^3=d^2$, so $\zeta=d/\chi$ satisfies $\zeta^3=d$
+and $\zeta^2=\chi$. Twisting both by $\zeta^{-1}$ gives the claimed
+dual pair. Conversely, the listed operations preserve the projective
+kernel. The full-factor alternatives preserve determinant equality.
+A quadratic character is nontrivial on $N$ since the quotient has odd
+order. Proposition~\ref{prop:equality} now applies.
+
+
+\subsection*{Why the determinant condition is global}
+Order three for $\lambda$ alone does not suffice at $2/27$. Inside
+$H\times\mathbb Z/9\mathbb Z$ take the subgroup of pairs $((a,b,c),j)$
+with $j\equiv a\bmod 3$. Pull back $V$ along the surjection to $H$
+and twist it by $e^{2\pi i j/9}$ to obtain $W$. The joint action
+is faithful. The common scalar subgroup has $a=b=0$, hence index
+nine, and the scalar ratio has order three there. Yet the determinant
+ratio is $e^{2\pi i j/3}$, unequal to one on two thirds of the group.
+This example already works at the level of finite groups.
+
+\section{The primitive bound under joint equidistribution}\label{sec:compact}
+Normalize each unitary cusp form by an imaginary norm twist so its
+central character is trivial on the diagonally embedded positive real scalars at infinity.
+This fixes the twist uniquely. The following hypothesis describes
+the additional input used in this section.
+
+\medskip
+\noindent\textbf{Hypothesis J.}
+For each pair of normalized rank-three cusp forms there are a
+compact subgroup $G\subset U(3)\times U(3)$ and conjugacy classes
+$g_v$ in $G$ projecting to the two Satake classes outside a finite
+set. The $g_v$ are naturally equidistributed for continuous class
+functions with respect to probability Haar measure. For each
+irreducible unitary representation of $G$ of dimension one or two
+occurring in a trace-zero endomorphism representation of a projection,
+its values on the $g_v$ are the Satake classes of a unitary cusp
+form of the same rank, outside a finite set.
+
+\begin{theorem}[Conditional]\label{th:primitive}
+Assume J. For two inequivalent nonmonomial unitary cuspidal
+representations of $\GL_3(\A_F)$ one has
+\[
+                    \low(\Df)\ge\low(\Dt)\ge 2/7.
+\]
+In particular Conjecture B follows under J.
+\end{theorem}
+
+We first record the group argument. An irreducible three-dimensional
+representation is called primitive if there is no decomposition
+into three lines permuted by the group.
+
+\begin{lemma}\label{lem:primitive}
+On a compact Lie group $G$ with probability Haar measure, the trace
+of a primitive three-dimensional unitary representation vanishes
+on a set of measure at most $1/3$. For two inequivalent such
+representations $V,W$, the traces agree on a set of measure at most $5/7$.
+\end{lemma}
+\begin{proof}
+For the single assertion take $W=V$ and omit the comparison. Replace the group by its joint image. Put $H=G^\circ$.
+The $H$-isotypic spaces of $V$ are permuted transitively, so
+primitivity gives a single type. Since three is prime, $V|_H$
+is irreducible or scalar. The same holds for $W$.
+
+If $V|_H$ is irreducible, then on each coset $gH$ Schur
+orthogonality gives
+$\int_H|\tr(V(g)V(h))|^2\,dh=1$.
+The squared modulus is a nonzero real analytic function on the
+connected coset, so its zero set has measure zero. Equality with the other trace on a set of positive
+measure implies equality throughout some coset, by real analyticity.
+Orthogonality of matrix coefficients forces $W|_H\simeq V|_H$.
+After identifying the restrictions, Schur's lemma shows that
+$W(g)=\chi(g)V(g)$ for a nontrivial character of $G/H$.
+Agreement has measure at most $1/2$. The same proof applies with
+the roles reversed.
+
+For a scalar restriction, the projection has finite projective
+image. Adjoining all scalars and intersecting with $\SU(3)$ gives
+a finite group projecting onto that projective image. Irreducibility
+and primitivity are unchanged since scalar multiplication preserves
+every line. Trace vanishing depends only on the projective class,
+so \cite[Table~1, p.~291]{MW} gives the bound $1/3$.
+If both restrictions are scalar but with different characters of
+$H$, the traces can agree on positive measure in a coset only
+when both vanish there. This suffices.
+
+Finally, if $H$ acts through the same scalar character on both
+spaces, adjoin the common scalar circle $Z$ to $G$ and put
+$K=\{g\in ZG:\det V(g)=1\}$. The quotient $ZG/Z$ is finite
+and $K$ surjects onto it with kernel of order three. The two
+representations of $K$ remain primitive and inequivalent, since
+$ZK=ZG$ and the common scalars act identically. Equality of traces
+is unchanged under $Z$, so its Haar probability on $G$ is the
+uniform probability on $K$. Now apply \cite[Theorem~1.3]{MW}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:primitive}]
+Use J for the normalized pair. The two projections $V,W$ are
+irreducible, since their character norms are one by
+\eqref{eq:log}, bounded Satake parameters, and equidistribution.
+If either permutes three lines, the diagonal endomorphisms of
+trace zero in that basis form an invariant space of dimension two.
+Select an irreducible summand $U$ of this space. By J it gives
+a cusp form $\tau$ of rank one or two. The Haar inner product
+of the adjoint character with $\tr U$ is positive. By the weak
+lift, \eqref{eq:log}, and equidistribution it is the multiplicity
+of $\tau$ in the adjoint. Here all the parameters in that calculation
+have modulus one outside $S$, so the higher powers are negligible.
+Gan's criteria now contradict nonmonomiality, which is invariant
+under a norm twist. Both projections are primitive.
+
+Write the original traces as $q_v^{it_1}\tr V(g_v)$ and
+$q_v^{it_2}\tr W(g_v)$. If $t_1=t_2$, then $V,W$ are inequivalent
+by strong multiplicity one. The equality set is closed. The
+upper bound for closed sets under weak convergence and
+Lemma~\ref{lem:primitive} give the result.
+
+For $t=t_2-t_1\ne0$, the joint limit of
+$(\tr V(g_v),\tr W(g_v),q_v/x)$ over $q_v\le x$ is the trace
+distribution times uniform measure on $[0,1]$. Indeed, restriction
+to $q_v\le ux$ for fixed $0<u\le1$ multiplies each limiting
+continuous trace average by $u$, by the prime ideal theorem.
+Approximation by step functions proves the assertion.
+Along a subsequence attaining the upper agreement proportion,
+pass further so $x^{it}\to c$. On $q_v/x\ge\epsilon>0$, equality
+requires in the limit
+\[
+                   \tr V(g)=c\,u^{it}\tr W(g).
+\]
+For rigor one may first take the closed set where the two sides
+differ by at most $\eta$, then let $\eta\downarrow0$ and
+$\epsilon\downarrow0$. Unless both traces vanish, the set of
+$u$ solving this equation has measure zero. Fubini and
+Lemma~\ref{lem:primitive} bound agreement by $1/3$. This also
+covers the case of equal normalized representations.
+\end{proof}
+
+
+\section{Other ranks and the proposed Langlands input}\label{sec:inputs}
+Only a bound on the unramified parameters is needed for the
+following comparison.
+
+\begin{proposition}\label{prop:odd}
+Suppose both unitary cusp forms of rank $n$ are tempered outside
+a finite set. Then $\low(\Dt)\ge1/(2n^2)$. For odd $n\ge3$,
+\[
+                   \low(\Df)\ge
+          \frac{1}{2n^2\cos^2(\pi/(2n))}.
+\]
+The first assertion is the familiar Ramanujan implication.
+We make no optimality claim for the second when $n>3$.
+\end{proposition}
+\begin{proof}
+Boundedness removes higher powers immediately from
+Lemma~\ref{lem:ike}. For a nontrivial imaginary norm twist, traces
+differ on the nonvanishing set of lower density at least $1/n^2$,
+and the determinants differ almost everywhere. Otherwise
+\eqref{eq:orth} holds and $|a-b|\le2n$. Different central characters
+again give $1/2$ for full factors, so assume a common determinant
+and reduce to $\SU(n)$.
+
+For a direction $\phi$ maximize $\sum_j\cos(\theta_j-\phi)$
+subject to $\sum_j\theta_j=0$ modulo $2\pi$. At a maximum all
+$\sin(\theta_j-\phi)$ agree. If the angles are not all equal
+modulo $2\pi$, the cosines have two opposite values and the sum
+is at most $n-2$. Yet a scalar matrix gives at least
+$n\cos(\pi/n)>n-2$ for $n\ge3$, by strict concavity of cosine
+on $[0,\pi/2]$. Hence the convex hull is the regular polygon with
+vertices $n\zeta$, $\zeta^n=1$. For odd $n$ its diameter is
+$2n\cos(\pi/(2n))$. Apply \eqref{eq:orth}.
+\end{proof}
+
+\subsection*{Reading the proposed Langlands input}
+For reproducibility we give the identifiers at revision
+\texttt{9924a353b78b} of \cite{gln}. The line links below refer to
+the statement file. Its placeholders are compared with proofs in
+the solution modules specified by
+\href{\pin/comparator.json}{\texttt{comparator.json}}.
+
+The finite-place conclusion of \texttt{Model.Ramanujan}
+(\href{\pin/Challenge.lean\#L23632}{line 23632}) is the modulus condition used in
+Proposition~\ref{prop:odd}, with the spherical normalization in
+\source{8648}{8662}. Its proposed source is
+\href{\pin/Results/Main.lean\#L127-L130}{\texttt{Results.ramanujan\_selberg}}.
+For J the relevant assertion is
+\href{\pin/Results/Main.lean\#L178-L188}{the joint distribution theorem}
+through \texttt{Gb.SatoTate} (\source{33271}{33272}).
+Here is the intended passage to classical statements.
+\begin{enumerate}
+\item Use existence of local data in \texttt{LLC}
+(\source{8289}{8292}, \source{37621}{37625}).
+Normalize the forms using \texttt{Twists}. The clauses of
+\texttt{Parameters} associate unitary parameters to normalized
+cuspidal data and identify irreducibility with cuspidality
+(\source{33148}{33176}).
+\item Use \texttt{Sums.satake} and \texttt{Sums.joint}
+(\source{33234}{33240}) for the same Frobenius elements in both
+coordinates. The closure of their joint image is compact by
+\texttt{Distribution.compact}. Normalization gives
+\texttt{Untwisted}, which yields the natural distribution in
+\source{33189}{33197} and \source{19936}{19939}.
+\item Compose with a low-dimensional irreducible summand on the
+compact image. The \texttt{primes} clause of \texttt{Distribution}
+gives parameter data for this composition. In \texttt{Joint.image}
+(\source{25411}{25413}) the range is dense in its closure. Any
+invariant subspace for the pullback is invariant under the closure
+by continuity, so irreducibility is preserved. The parameter and
+Satake clauses then give the last assertion of J.
+\end{enumerate}
+This identifies the formal statements that motivate J. It leaves
+open independent verification of the imported proofs and of their
+correspondence with the classical automorphic objects. Theorem
+\ref{th:primitive} assumes J as stated. No conclusion about a Lean
+build or about the general Langlands program is needed for
+Theorem~\ref{th:main}.
+
+
+\subsection*{An endpoint example for the conditional assertion}
+For this example assume in addition strong Artin for the two
+primitive characters of degree three used below. The proposed
+source in \cite{gln} is \texttt{Model.StrongArtin}
+(\source{23645}{23649}, \source{37639}{37641}).
+
+Put $P=\mathrm{PSL}_2(\F_7)\simeq\GL_3(\F_2)$. It occurs as a Galois
+group over a number field. For instance, embed it in $S_7$ by the
+action on nonzero vectors, take an $S_7$-extension of $\Q$ and pass
+to the fixed field of $P$. By \cite[Theorem~1.3]{MW} there is a
+pair of inequivalent primitive degree-three characters disagreeing
+on $2/7$ of $P$. Their determinants are trivial since $P$ is
+nonabelian simple. Thus the full Euler polynomials disagree on
+the same set. The two cuspidal transfers have this same density by
+Chebotarev.
+
+To check nonmonomiality on the automorphic side, the absolute
+character distribution in \cite[Table~1]{MW} gives for either trace
+\[
+ \begin{array}{c|rrrr}
+ |\chi|^2 & 9& 1& 0& 2\\ \hline
+ \#\text{ elements} & 1& 63& 56& 48
+ \end{array}
+ \qquad
+ \frac{81+63+4\cdot48}{168}=2 .
+\]
+Consequently the Dirichlet mean of the fourth power of the absolute
+trace is two. By \eqref{eq:log} and \eqref{eq:end} the sum of squares
+of the multiplicities in the transferred $E_\sigma$ is two. The
+adjoint must be cuspidal, since the trivial summand accounts for
+one and the remaining rank is eight. Gan's criteria rule out both
+kinds of cubic induction. Thus $2/7$ is attained under this additional
+Artin input. The finite group bound and its example belong to
+Martin and Walji.
+
+\clearpage
+\section*{AI assistance and verification}
+OpenAI Codex and parallel research agents developed the argument,
+searched for prior work and checked the proof internally. The
+accompanying program verifies the two sharp examples by exact
+arithmetic, including the Euler polynomials. It compares the criteria
+on $66$ pairs for $H\times C_6$, tests two ways they can fail and
+checks the local pairing test on a finite grid. The analytic and group-theoretic
+arguments are written proofs. This preprint has not been
+formally verified or independently refereed. The quoted adjoint
+transfer is used as stated. Its proof was not independently
+reconstructed. Priority remains subject to further review.
+
+\medskip
+\noindent\textbf{Publication record.} Open Conjectures, version 1.
+The original manuscript was completed on 29 December 2026 at 23:06:07 UTC.\par
+\noindent Published \texttt{2026-12-29T23:20:40Z} (\texttt{2026-12-29T15:20:40-08:00}).\par
+\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/sharp-densities-gl3}
+{\texttt{problems/sharp-densities-gl3}} contains the source, proof
+audit, literature search and verification files.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{AC} J. Arthur and L. Clozel.
+\emph{Simple Algebras, Base Change, and the Advanced Theory of the
+Trace Formula}. Annals of Mathematics Studies 120, Princeton
+University Press, 1989, Chapter III, \S6.
+\bibitem{G} W.~T. Gan.
+\href{https://arxiv.org/abs/2512.08307v3}{Triality and adjoint lifting for $\GL(3)$}.
+Preprint, version 3, 13 May 2026, \S8 and Theorems 8.2, 8.4.
+\bibitem{GST} W.~T. Gan, S.~W. Shin and Y. Takanashi.
+\href{https://arxiv.org/abs/2612.41383v1}{Twisted endoscopy and triality}.
+Preprint, 24 December 2026, Corollary 3.11, pp.~37--38.
+\bibitem{JS} H. Jacquet and J.~A. Shalika.
+On Euler products and the classification of automorphic forms. II.
+\emph{Amer. J. Math.} \textbf{103} (1981), 777--815.
+\bibitem{K} N. Kaiser.
+\href{https://arxiv.org/abs/math-ph/0609082}{Mean eigenvalues for
+simple, simply connected, compact Lie groups}. 2006.
+\bibitem{Mat} C. Mattioni.
+\href{https://hexagonmath.org/2612.10013v1}{The trace disagreement
+spectrum below one quarter on $\mathrm{GL}_2$}. Preprint, 28 December 2026.
+\bibitem{MR} K. Martin.
+\href{https://arxiv.org/abs/1511.00586}{Strong local-global phenomena
+for Galois and automorphic representations}. See Conjecture 6 and
+the following discussion.
+\bibitem{MW} K. Martin and N. Walji.
+\href{https://doi.org/10.4064/aa170120-1-5}{Distinguishing finite group
+characters and refined local-global phenomena}.
+\emph{Acta Arith.} \textbf{179} (2017), 277--300.
+\bibitem{NSW} J. Neukirch, A. Schmidt and K. Wingberg.
+\emph{Cohomology of Number Fields}. Second edition, Springer, 2008,
+\S9.6.
+\bibitem{R} D. Ramakrishnan. Pure motives and automorphic forms.
+\emph{Proc. Sympos. Pure Math.} \textbf{55}, part 2 (1994), 411--446.
+\bibitem{S} J.-P. Serre.
+\href{https://doi.org/10.1007/BF02698692}{Quelques applications du
+th\'eor\`eme de densit\'e de Chebotarev}.
+\emph{Publ. Math. IH\'ES} \textbf{54} (1981), 123--201.
+\bibitem{Sh} F. Shahidi. On certain $L$-functions.
+\emph{Amer. J. Math.} \textbf{103} (1981), 297--355.
+\bibitem{T} Y. Takanashi.
+\href{https://arxiv.org/abs/2612.41393}{Twisted endoscopy for triality
+and adjoint lifting from $\GL_3$}. Preprint, 24 December 2026,
+\S6 and Corollary 21.1.
+\bibitem{WM} N. Walji.
+\href{https://arxiv.org/abs/1501.07343}{Matching densities for
+Galois representations}. 2015, p.~7.
+\bibitem{W} N. Walji.
+\href{https://arxiv.org/abs/1812.11232v3}{A conjectural refinement
+of strong multiplicity one for $\GL(n)$}. Version 3, 2020.
+See \S\S1--2 and Theorem 1.6.
+\bibitem{gln} Anonymous.
+\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}
+{\texttt{constantterm/gln}}. Proposed Lean results, 29 December 2026.
+See Section~\ref{sec:inputs} for the precise dependencies.
+\end{thebibliography}
+\end{document}
+

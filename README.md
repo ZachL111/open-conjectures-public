@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-17T23:18:26Z` (`17 December 2026, 23:18 UTC` / `15:18 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 186 public preprints (1448 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-29T23:20:40Z` (`29 December 2026, 23:20 UTC` / `15:20 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 187 public preprints (1460 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -29,6 +29,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
+- **Automorphic Forms and L-functions:** 1 paper
 
 ## Lean 4.33.1 Formalizations
 
@@ -98,7 +99,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (186 Preprints)
+## Published Papers (187 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -290,10 +291,11 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 184 | [Descent for primitive weird numbers of large excess](problems/erdos470-i/descent/descent.pdf) | Large primitive weird numbers with log(2n/E) = O(√(log n log log n)) yield smaller ones of the same parity. The existence of unbounded families in this range is equivalent to a condition on deficient integers. | [Code & checks](problems/erdos470-i/descent/) | 12 | `2026-12-17 23:18:25Z` | `2026-12-17 23:18:21Z` |
 | 185 | [Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/localrank.pdf) | For abundant integers, the rank of the valuations of local divisor sums modulo any fixed prime grows faster than the logarithm of the least prime factor. The proof counts geometric sums of unrestricted length above a fixed minimum. | [Code & checks](problems/erdos470-i/localrank/) | 11 | `2026-12-17 23:18:25Z` | `2026-12-17 23:18:21Z` |
 | 186 | [Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/powerful.pdf) | When the divisor sum has at most two distinct odd prime factors, an odd powerful integer is nondeficient precisely when both 3 and 7 have exponent three and 25 divides it. None is weird. | [Code & checks](problems/erdos470-i/powerful/) | 11 | `2026-12-17 23:18:26Z` | `2026-12-17 23:18:21Z` |
+| 187 | [Sharp densities in strong multiplicity one for GL(3)](problems/sharp-densities-gl3/sharp-densities-gl3.pdf) | For inequivalent unitary cuspidal GL(3) pairs over a number field, the proposed sharp lower natural densities of disagreement are 1/18 for Hecke traces and 2/27 for Euler factors. Both equality cases are characterized. | [Code & checks](problems/sharp-densities-gl3/) | 12 | `2026-12-29 23:20:40Z` | `2026-12-29 23:06:07Z` |
 
 ## Lean Proof Status
 
-One line per paper, generated on 20 December 2026 from the [status table](https://github.com/ZachL111/lean-proofs/blob/3ca5866d22426c969046dabbd81bb665df4c8abd/STATUS.md) of the separate Lean development at commit `3ca5866`. A statement counts as proved in full when a Lean 4 theorem states it as the paper does, the proof depends on no axioms beyond Lean's standard three, and the Lean statement was compared with the paper by a reviewer that did not write the proof. The reviewers were AI models; independent human review remains open. Counts include lemmas. A line says nothing about statements it does not count as proved, and this table is separate from the per-paper Lean projects listed above.
+The first 186 rows were generated on 20 December 2026 from the [status table](https://github.com/ZachL111/lean-proofs/blob/3ca5866d22426c969046dabbd81bb665df4c8abd/STATUS.md) of the separate Lean development at commit `3ca5866`. Later rows record the status at publication. A statement counts as proved in full when a Lean 4 theorem states it as the paper does, the proof depends on no axioms beyond Lean's standard three, and the Lean statement was compared with the paper by a reviewer that did not write the proof. The reviewers were AI models; independent human review remains open. Counts include lemmas. A line says nothing about statements it does not count as proved, and this table is separate from the per-paper Lean projects listed above.
 
 | # | Paper | Lean proof status | Lean module |
 |---:|---|---|---|
@@ -483,6 +485,7 @@ One line per paper, generated on 20 December 2026 from the [status table](https:
 | 184 | [Descent for primitive weird numbers of large excess](problems/erdos470-i/descent/descent.pdf) | Not yet verified |  |
 | 185 | [Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/localrank.pdf) | Not yet verified |  |
 | 186 | [Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/powerful.pdf) | Not yet verified |  |
+| 187 | [Sharp densities in strong multiplicity one for GL(3)](problems/sharp-densities-gl3/sharp-densities-gl3.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

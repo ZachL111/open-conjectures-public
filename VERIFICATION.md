@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-17T23:18:26Z` (`2026-12-17T15:18:26-08:00`)
+Last updated: `2026-12-29T23:20:40Z` (`2026-12-29T15:20:40-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 186 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 187 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -702,6 +702,14 @@ Run `sh verify.sh` in each listed directory with Python 3.9 or newer. These fini
 | [185. Geometric sums of varying length and the rank of local divisor sums](problems/erdos470-i/localrank/) | Compares local ranks and valuation supports, verifies the arithmetic weights of the geometric sums and tests repeated square classes at length three. |
 | [186. Odd powerful numbers with two odd primes in the divisor sum](problems/erdos470-i/powerful/) | Reconstructs the 3,758 triples, verifies short-vector certificates at three precisions, screens 306,778,532 pairs of lengths, and checks the small exceptional bases and an explicit representation. |
 
+### Preprint 187
+
+Run `sh verify.sh` in [the paper directory](problems/sharp-densities-gl3/) with Python 3.10 or newer. The script uses only the standard library, compares its output with the supplied transcript and exits on a mismatch.
+
+| Paper | Checks |
+|---|---|
+| [187. Sharp densities in strong multiplicity one for GL(3)](problems/sharp-densities-gl3/) | Checks the sharp finite examples, all 66 pairs in a family of Heisenberg representations, two counterexamples to weaker criteria, a 24th-root grid and the GL(3,2) order counts. The analytic proof, the general equality theorem and the automorphic inputs require mathematical review. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -719,4 +727,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 186 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 187 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
