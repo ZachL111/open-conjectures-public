@@ -1,0 +1,1315 @@
+% Open Conjectures preprint. Compile three times with pdfLaTeX or use Tectonic.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Quantum unique ergodicity on moving horocycles},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdftexversion
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Maass forms on moving horocycles}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ST}{\mathrm{ST}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[2]
+\newcommand{\symm}{\operatorname{sym}}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\primes}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\om}{\omega}
+\newcommand{\av}{\langle\psi\rangle}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\e}{\mathrm{e}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Quantum unique ergodicity\\[3pt] on moving horocycles\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:50:22 UTC (15:50:22 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+
+\begin{abstract}
+We study Young's closed-horocycle conjecture for Hecke--Maass forms of
+level one. We give an unconditional density-one argument and an
+all-forms argument under specified generalized Riemann hypotheses.
+The latter uses no conjectural bound for the finite Satake parameters.
+After deleting the frequency pair nearest the Bessel turning point,
+we obtain the two-point limit $J_0(\sqrt{a^2+b^2})$ for a horizontal
+and vertical displacement of order one wavelength. The result is
+uniform for $1\ll y\ll T^{1-\epsilon}$. In the same range the full
+wave equidistributes after division by its horocycle mass. We
+identify the contribution of the deleted pair and exhibit a positive
+excess at heights of order $T^{2/3}$. Under the stated hypotheses
+and finite-place Ramanujan this exponent is optimal. For the $r$th
+absolute moment of the mass error over $T^\gamma\le T/(2\pi y)
+\le 2T^\gamma$ with uniform measure in $T/(2\pi y)$, we obtain
+a transition at $\gamma=(r-2)/(3(r-1))$ in density one for
+$2<r\le13$. The moment diverges at equality.
+\end{abstract}
+
+\section{A conjecture of Young}
+Let $u$ run through a simultaneous orthogonal Hecke basis of the
+cuspidal spectrum of $\SL_2(\Z)\backslash\mathbb H$, of Laplace
+eigenvalue $1/4+T^2$, with
+\[
+ \frac{3}{\pi}\int_{\SL_2(\Z)\backslash\mathbb H}|u(z)|^2
+             \frac{\dd x\dd y}{y^2}=1.
+\]
+Write $\av=\int_0^1\psi(x)\dd x$. Ambient quantum unique ergodicity
+does not directly test a measure supported on a single curve.
+The following is the Maass part of \cite[Conjecture 1.4]{Y}, written
+additively to include tests of mean zero.
+
+\begin{conjecture}[Young]\label{conj}
+For fixed $y>0$ and smooth periodic $\psi$ of period one,
+\[
+       \int_0^1\psi(x)|u(x+iy)|^2\dd x=\av+o(1)
+       \qquad(T\longrightarrow\infty).
+\]
+\end{conjecture}
+
+The constant test goes back to Hejhal and Rackner \cite[Eq.~(6.12)]{HR}.
+Ghosh, Reznikov and Sarnak \cite{GRS} obtained bounds within powers
+$T^{\pm\epsilon}$ at fixed height. Toth and Zelditch
+\cite[Proposition 38]{TZ} give a fixed-horocycle quantum ergodic
+restriction result. We focus on uniformity as the height varies,
+on displacement in both directions, and on the all-forms question.
+Young \cite[\S4.2]{Y} distinguished
+the shifted sums from the constant test. Both present a difficulty
+even at $y=1$. Squaring a Bessel wave leaves a second, rapidly
+oscillating term on the diagonal.
+
+\subsection*{The two sets of conclusions}
+Write $\Pi_j=\sym^j u$ for $j=2,3$. Use the usual unitary normalization
+of finite $L$-functions. The following hypothesis concerns an individual
+form and is to hold throughout any sequence to which it is applied.
+
+\medskip
+\noindent\textbf{Hypothesis H.}
+Assume zero-freeness in $\Re s>1/2$, with the usual poles understood,
+for all functions in the list
+\begin{equation}\label{H}
+ \begin{gathered}
+ L(s,\chi),\qquad L(s,\Pi_2\otimes\chi)
+       \quad(\chi\text{ primitive, including conductor }1),\\
+ L(s,\Pi_2\times\widetilde\Pi_2),\qquad
+ L(s,\Pi_3\times\widetilde\Pi_3).
+ \end{gathered}
+\end{equation}
+Only small conductors are used below. A second, optional assumption
+\textbf{R} is $|\alpha_p|=|\beta_p|=1$ for the two Satake parameters
+of $u$ at every finite prime.
+
+\begin{theorem}\label{main}
+Conjecture~\ref{conj} holds for a density-one family without hypotheses,
+and for every sequence satisfying \textup{H}. In both cases one may
+take any continuous $\psi$, uniformly in $y$ for
+\[
+                  y_0\le y\le T^{43/75-\epsilon}
+\]
+with $y_0,\epsilon>0$ fixed. Under \textup{H} and \textup{R} the upper
+limit can be replaced by $T^{2/3-\epsilon}$.
+\end{theorem}
+
+Here and below a density-one conclusion means that for each fixed
+choice of parameters and each positive tolerance, the number of forms
+with $L\le T\le2L$ whose supremum error exceeds that tolerance is
+$o(L^2)$. Weyl's law gives $\asymp L^2$ forms in the interval.
+The usual diagonal selection on dyadic blocks gives a common
+density-one subsequence, using a countable dense set of tests,
+integer bounds on the shifts and rational endpoints for the exponents.
+
+Put $e(t)=\exp(2\pi it)$ and write
+\begin{equation}\label{fourier}
+ u(x+iy)=\rho(1)\sqrt y\sum_{n\ne0}
+  \lambda(n)K_{iT}(2\pi|n|y)e(nx),\qquad
+ \lambda(-n)=\pm\lambda(n)\quad(n>0).
+\end{equation}
+The sign is the parity, $\lambda(1)=1$, and the positive coefficients
+are real. For $a,b\in\R$ define
+\[
+ X=\frac{T}{2\pi y},\quad n_*=\lfloor X+1/2\rfloor,\qquad
+ u_{a,b}(x)=u(x+ay/T+i y\exp(b/T)).
+\]
+A superscript $\flat$ deletes the two frequencies $\pm n_*$ in the
+variable $x$. Both factors use the same integer, even if the nearest
+integer changes at the second height.
+
+\begin{theorem}\label{moving}
+Fix $0<\epsilon<1$, $A,C>0$ and continuous periodic $\psi$.
+Uniformly for $T^\epsilon\le X\le CT$ and $|a|,|b|\le A$,
+\begin{equation}\label{kernel}
+ \int_0^1\psi(x)u^\flat_{0,0}(x)
+    \overline{u^\flat_{a,b}(x)}\dd x
+   =\av J_0\big(\sqrt{a^2+b^2}\big)+o(1).
+\end{equation}
+This holds unconditionally in density one, and for all forms under
+\textup{H}. Both superscripts may be dropped in the respective
+ranges of Theorem~\ref{main}. Without a cutoff in the larger range,
+the unweighted mass satisfies
+\begin{equation}\label{raw}
+ \int_0^1 |u(x+iy)|^2\dd x
+ =1+2y|\rho(1)|^2\lambda(n_*)^2K_{iT}(2\pi n_*y)^2+o(1).
+\end{equation}
+The error in \eqref{raw} is absolute.
+\end{theorem}
+
+The possible failure of the mass asymptotic does not prevent
+equidistribution along the horocycle after normalization. Put
+$M(y)=\int_0^1|u(x+iy)|^2\dd x$.
+
+\begin{theorem}\label{normed}
+In both settings of Theorem~\ref{moving}, throughout
+$T^\epsilon\le X\le CT$, for every continuous periodic $\psi$,
+\begin{equation}\label{ratio}
+ \frac{\int_0^1\psi(x)|u(x+iy)|^2\dd x}{M(y)}
+       =\av+o(1).
+\end{equation}
+For smooth $\psi$, one has the stronger absolute estimate
+\begin{equation}\label{absolute}
+ \int_0^1(\psi(x)-\av)|u(x+iy)|^2\dd x=o(1)
+ \qquad\big(T^{16/51+\epsilon}\le X\le CT\big).
+\end{equation}
+With \textup{R} as well, $16/51$ may be replaced by $2/9$.
+\end{theorem}
+
+\begin{corollary}\label{excess}
+For some absolute $d>0$ there exists a height $y\asymp T^{2/3}$
+at which the mass is at least $1+d$. More generally for each fixed
+$0<\gamma<1/3$ there is a height $y\asymp T^{1-\gamma}$ with mass
+$\gg T^{1/3-\gamma}$. Both statements hold unconditionally in
+density one and for every sequence satisfying \textup{H}.
+\end{corollary}
+
+The excess concerns a height chosen separately for each form.
+Theorem~\ref{moving} describes a second moment. We leave open higher
+Gaussian moments, the holomorphic clause of Young's conjecture and
+the removal of \textup{H} for the full Maass sequence.
+
+\subsection*{A transition for moments in the height variable}
+The excess is large on some horocycles, but those horocycles occupy
+little of a long interval in $X$. Write $y(X)=T/(2\pi X)$ and set
+\[
+ {\cal D}_\psi(X)=\sup_{|a|,|b|\le A}
+ \left|\int_0^1\psi(x)u_{0,0}(x)\overline{u_{a,b}(x)}\dd x
+           -\av J_0(\sqrt{a^2+b^2})\right|.
+\]
+Here the waves retain \emph{all} frequencies. For $r\ge1$ use
+$\|f\|_{r,N}=(N^{-1}\int_N^{2N}|f(X)|^r\dd X)^{1/r}$.
+
+\begin{theorem}\label{momheight}
+Fix $A>0$ and a continuous periodic test $\psi$. In either setting of
+Theorem~\ref{moving},
+\[
+        \sup_{T^\epsilon\le N\le CT}\|{\cal D}_\psi\|_{2,N}=o(1).
+\]
+For fixed $2<r<\infty$, let $N=T^\gamma$, $0<\gamma<1$, and put
+\[
+                   \gamma_r=\frac{r-2}{3(r-1)} .
+\]
+The following alternatives hold unconditionally in density one
+for $2<r\le13$, under \textup{H} for $2<r\le4$, and under \textup{H} and \textup{R} for all finite $r>2$.
+\begin{align}
+ \|{\cal D}_\psi\|_{r,N}&\longrightarrow0
+                               &&(\gamma>\gamma_r),\label{convh}\\
+ \|M(y(\,\cdot\,))-1\|_{r,N}&\longrightarrow\infty
+                               &&(0<\gamma\le\gamma_r).\label{divh}
+\end{align}
+In fact \eqref{divh} holds for every fixed $r>2$ in both settings
+of Theorem~\ref{moving}, without \textup{R}.
+\end{theorem}
+
+For the constant test, taking $a=b=0$ in the supremum gives the corresponding mass convergence in \eqref{convh}. A limit of infinity in density one means that for every fixed bound
+the fraction of forms below it tends to zero. In particular for
+$N=T^{1/6}$ the mean square tends to zero while the third absolute
+moment of the mass error tends to infinity. The equality case uses
+the distribution of the Hecke weights in addition to the width of
+the Bessel transition. The moments here are taken over different
+heights of a single form, with $x$ integrated first.
+
+\section{Normalization and the arithmetic estimates}
+Write $F(n)=\lambda(n)^2$ and $B(n)=\lambda(n^2)$ for $n>0$. The Hecke
+relations give $F=1*B$ and
+\begin{equation}\label{dir}
+ D(s)=\sum_{n\ge1}F(n)n^{-s}
+ =\zeta(s)\frac{L(s,\Pi_2)}{\zeta(2s)},\qquad
+ c=\mathop{\rm Res}_{s=1}D(s)=\frac{L(1,\Pi_2)}{\zeta(2)}.
+\end{equation}
+We use $c=L^{o(1)}>0$ in the two-sided sense \cite{HL}, and
+$|\lambda(n)|\le\tau(n)n^\theta$ with $\theta=7/64$ \cite{Kim}
+or $\theta=0$ under \textup{R}. Here $\tau(n)$ counts the positive divisors. Unfold the level-one Eisenstein
+series against $|u|^2$. Its residue $3/\pi$ makes the residue of
+the integral one. By \eqref{fourier} the latter is also
+\[
+ \frac{2|\rho(1)|^2 c}{2\pi}\int_0^\infty K_{iT}(v)^2\dd v
+  =\frac{|\rho(1)|^2 c\pi}{4\cosh(\pi T)}.
+\]
+Thus $e^{-\pi T}|\rho(1)|^2c=(2/\pi)(1+e^{-2\pi T})$.
+
+Fix $0<\eta<\epsilon$, restrict $L\le T\le2L$, and take $D_0=\lceil C_0L\rceil$
+with $C_0$ sufficiently large in terms of $C$. Set
+\[
+ \kappa=\eta/1000,\quad 0<\nu\le\kappa/e,\quad
+ \primes=\{p\text{ prime}:L^\nu<p\le L^\kappa\},\qquad
+ V=\log(\kappa/\nu)\ge1 .
+\]
+We first let $L$ tend to infinity with $\nu$ fixed. Only at the end
+will we let $V$ increase. In particular the constant in $O(V)$ in
+the prime estimates below is absolute.
+
+For $r=1,p$ or $pq$ with distinct primes in $\primes$, define
+multiplicative densities in the modulus by $g_h(1)=1$ and
+\begin{align}
+ B_p(s)&=\sum_{j\ge0}B(p^j)p^{-js}
+ =\frac{1+p^{-s}}{(1-\alpha_p^2 p^{-s})(1-\beta_p^2 p^{-s})},
+ \nonumber\\
+ g_h(p)&=
+ \begin{cases}
+ 1-(1-p^{-1})/B_p(1),&p\mid h,\\
+ 1/(p B_p(1)),&p\nmid h.
+ \end{cases}\label{loc}
+\end{align}
+
+\begin{proposition}\label{ar}
+For fixed $\nu$ and arbitrarily small fixed $\xi>0$ the following
+estimates hold under \textup{H}, and unconditionally outside
+$o(L^2)$ forms. For some $c_*=c+O(L^{-1/6})$ and $1\le Y\le D_0$,
+\begin{align}
+ \sum_{n\le Y} F(n)&=c_*Y+O(L^\xi\sqrt Y),&
+ \sum_{n\le Y}F(n)^2&\ll YL^\xi. \label{means}
+\end{align}
+For $L^\eta\le Y\le D_0$ and $h=0$ or $(h,r)=1$,
+\begin{equation}\label{progress}
+ \sum_{\substack{n\le Y\\ n\equiv h\bmod r}} F(n)
+   =cYg_h(r)+O(YL^{-\eta/10}).
+\end{equation}
+Finally, writing $w_p=B(p)=F(p)-1$,
+\begin{equation}\label{prime}
+ \sum_{\primes}\frac{w_p}{p}=o(1),\qquad
+ \sum_{\primes}\frac{w_p^2}{p}=V+o(1),\qquad
+ \sum_{\primes}\frac{|w_p|^3}{p}\ll V .
+\end{equation}
+\end{proposition}
+
+All sums over $\primes$ run over $p\in\primes$. It suffices to
+prove the assertion for sufficiently small $\xi$ since the bounds
+weaken as it increases. The distinction between $c_*$ and $c$ in
+\eqref{means} matters when subtracting nearby prefixes.
+
+\section{Proof of Proposition~\ref{ar} in density one}
+Use $\mathbb E_L$ for the counting average over the dyadic family.
+The spectral large sieve of Deshouillers and Iwaniec, in the
+normalization of \cite[(3.27)--(3.28)]{KY}, gives for $M\le L^4$
+\begin{equation}\label{sieve}
+ \mathbb E_L\left|\sum_{m\le M}a_m\lambda(m)\right|^2
+ \ll L^{o(1)}(1+M/L^2)\sum_{m\le M}|a_m|^2 .
+\end{equation}
+Indeed the first-coefficient weight can be removed at cost $L^{o(1)}$
+by \eqref{dir} and \cite{HL}. Here and below an upper bound with
+$L^{o(1)}$ permits an arbitrarily small fixed power with its own
+constant. In particular the loss for sums of $B(d)$ up to $D_0$
+is only $L^{o(1)}$.
+
+\subsection*{Discrepancies for all prefixes}
+For any interval $I$ of $H$ consecutive integers in $[1,D_0]$, set
+\[
+ t_d=\frac{(d,r)}{r}\ind_{(d,r)\mid h},\qquad
+ a_d(I)=\#\{n\in I:d\mid n,\ n\equiv h\bmod r\}-Ht_d/d.
+\]
+We have $|a_d(I)|\le1$ by the Chinese remainder theorem. Moreover
+\begin{equation}\label{disc}
+ \sum_{d\le D_0}|a_d(I)|^2
+ \ll H+\sum_{n\in I}\tau(n)+\sum_{d>H}H^2/d^2
+ \ll H L^{o(1)} .
+\end{equation}
+For $d>H$ the count is zero or one, proving the middle bound.
+Write $c_{r,h}^*=\sum_{d\le D_0}B(d)t_d/d$. By \eqref{sieve}
+applied at indices $d^2$, the mean square of
+\[
+ E(I)=\sum_{n\in I,\ n\equiv h\bmod r}F(n)-H c_{r,h}^*
+     =\sum_{d\le D_0}B(d)a_d(I)
+\]
+is $\ll HL^{o(1)}$. For $N$ a power of two, decompose any prefix
+of $[1,\min(N,D_0)]$ into disjoint dyadic intervals, at most one
+per scale. Cauchy's inequality bounds the square of its error by
+$(1+\log_2N)$ times the sum of the squared errors over \emph{all}
+dyadic subintervals. Their total length is at most $N(1+\log_2N)$.
+Thus the expected squared maximum is $\ll NL^{o(1)}$.
+
+Apply Markov's inequality at each dyadic $N\le 2D_0$. Outside
+$o(L^2)$ forms, simultaneously for all prefixes of length $Y$,
+\begin{equation}\label{pref}
+ |E([1,Y])|\ll
+ \begin{cases}
+ L^\xi\sqrt Y,&r=1,\\
+ L^{\xi+4\kappa}\sqrt Y,&r>1 .
+ \end{cases}
+\end{equation}
+There are $O(L^{4\kappa})$ choices of modulus and residue. Rounding
+$Y$ to its integer part is harmless once the slopes are bounded.
+
+\subsection*{Identification of the slopes}
+Choose smooth $W$ on $[0,\infty)$ equal to one up to $1/2$ and
+zero from one onwards. Put $U=L^{3/2}$. The difference between
+$c_{r,h}^*$ and $\sum_d B(d)t_d W(d/U)/d$ has mean square
+\[
+ \ll L^{o(1)}\sum_{\substack{R\ {\rm dyadic}\\D_0/2\le R\le U}}
+       (1+R^2/L^2)/R\ll L^{-1/2+o(1)}
+\]
+by \eqref{sieve} and Cauchy's inequality over the blocks. The
+difference is $O(L^{-1/5})$ simultaneously for all $r,h$ off
+$o(L^2)$ forms.
+
+For $\Re s$ large the Dirichlet series for $B(d)t_d$ is
+\begin{equation}\label{correct}
+ \frac{L(s,\Pi_2)}{r\,\zeta(2s)}
+ \prod_{p\mid r}
+ \begin{cases}
+ p+(1-p)/B_p(s),&p\mid h,\\
+ 1/B_p(s),&p\nmid h.
+ \end{cases}
+\end{equation}
+This follows by separating $p^0$ from positive powers. On
+$\Re s\ge1/2+\delta$ the product including $1/r$ is bounded
+uniformly by \eqref{loc} and $2\theta<1/2$. Mellin invert with
+$\widehat W(s-1)U^{s-1}$, where
+$\widehat W(z)=\int_0^\infty W(v)v^{z-1}\dd v$. The transform has
+residue one at zero and rapid vertical decay. Shifting to
+$\Re s=1/2+\delta$ gives residue $cg_h(r)$ and error
+\[
+ \ll_\delta U^{-1/2+\delta}L^{1/2+\delta}\ll L^{-1/5}
+\]
+for $0<\delta<1/50$. Here we used convexity, since the
+archimedean shifts $0,\pm2iT$ give conductor
+$\ll L^2(1+|\Im s|)^3$. Thus $c_{r,h}^*=cg_h(r)+O(L^{-1/5})$.
+Taking $c_*=c_{1,0}^*$ in \eqref{pref} proves the first part of
+\eqref{means}. For \eqref{progress} the error in replacing the slope
+is allowed, since $\eta<1$.
+
+\subsection*{Fourth and prime moments}
+Since $F(n)^2\le\tau(n)\sum_{d\mid n}|B(d)|^2$, applying
+\eqref{sieve} to a single square index bounds $\mathbb E_L F(n)^2$
+by $L^{o(1)}$ for $n\le D_0$. Use Markov's inequality on dyadic
+prefixes and positivity. For $j=1,2,3$, \eqref{sieve} also gives
+\[
+ \mathbb E_L\left|\sum_{\primes}\lambda(p^{2j})/p\right|^2
+ \ll L^{-\nu+o(1)},
+\]
+since $6\kappa<2$. The exact identities
+\[
+ w_p^2=1+w_p+\lambda(p^4),\qquad
+ w_p^3=1+3w_p+2\lambda(p^4)+\lambda(p^6)
+\]
+and Mertens' theorem now give \eqref{prime}. For the absolute
+third moment use $w_p\ge-1$, so $|w_p|^3\le w_p^3+2$.
+This completes the density-one proof.
+
+\section{Proof for an individual form under H}
+The symmetric square and cube are automorphic by \cite{GJ} and \cite[Theorem 6.1]{KS}.
+The level-one form has no nontrivial quadratic self-twist, since
+twisting at a ramified prime would destroy unramifiedness. This
+excludes the dihedral case and gives cuspidality of $\Pi_2$. The
+exceptional cubic self-twist of $\Pi_2$ in the cuspidality criterion
+for $\Pi_3$ is excluded in the same way. In particular the two
+self-products in \eqref{H} have a simple pole at one. We use their
+standard analytic continuation, functional equations and polynomial
+bounds in vertical strips \cite{IK}. All conductors here are bounded
+by a fixed power of $L(2+|t|)$ at ordinate $t$ for the characters
+of conductor at most $L^{2\kappa}$ that occur.
+
+\subsection*{Consequences of the zero-free half-plane}
+For clarity we record the amount of analytic information used.
+For each function $\mathcal L$ of \eqref{H}, remove a possible pole by
+multiplying by $((s-1)/(s+1))^m$, $m=0$ or $1$, and call the result $G$.
+Under \textup{H} the holomorphic logarithm normalized on the right
+satisfies, for each fixed $0<\delta<1/4$,
+\begin{equation}\label{lind}
+ |\log G(\sigma+it)|=o_\delta(\log(L(2+|t|)))
+ \qquad(1/2+\delta\le\sigma\le3).
+\end{equation}
+Indeed the Euler products are bounded absolutely on $\sigma=3$
+by the parameter bound, including $6\theta<1$. On disks centered at
+$3+it$ extending left to $1/2+\delta/4$, the real part of the logarithm
+is $\ll_\delta\log(L(2+|t|))$ by polynomial growth. Borel--Carath\'eodory
+on the smaller disks reaching $1/2+\delta/2$ gives the same bound
+for its modulus. Interpolate to the line $3$ by three lines applied
+to $\log G(s)\exp((s-it)^2)$ at fixed $t$. This saves a fixed positive
+power of the logarithm. Cauchy's formula also gives
+$G'/G\ll_\delta\log(L(2+|t|))$ on the indicated strip.
+
+For a possibly imprimitive character modulo $r$ we have
+\begin{equation}\label{twist}
+ \sum_{n\ge1}F(n)\chi(n)n^{-s}
+ =\frac{L(s,\chi)L(s,\Pi_2\otimes\chi)}{L(2s,\chi^2)} ,
+\end{equation}
+with all primes dividing $r$ omitted. The finitely many corrections
+are uniformly bounded on $\Re s\ge1/2+\delta$ by \eqref{loc}, as is
+the reciprocal denominator there. For the condition $r\mid n$ use
+$D(s)$ times $\prod_{p\mid r}(1-(1-p^{-s})/B_p(s))$ instead.
+The residue is $cg_0(r)$ in this case. For a reduced residue class
+the principal character in \eqref{twist} gives $cg_h(r)$ after division
+by $\varphi(r)$, and all other characters have zero residue.
+
+Truncated Perron summation on $\Re s=2$ at height $L^{10}$, with
+endpoint $\lfloor Y\rfloor+1/2$, permits a shift to $1/2+\delta$.
+The truncation error is $\ll Y^3L^{-10}$ by absolute convergence
+on the initial line and the half-integer separation. The horizontal
+integrals are $\ll Y^2L^{-10+o(1)}$ by \eqref{lind}. The vertical
+integral is $\ll_\delta Y^{1/2+\delta}L^{o(1)}$. Averaging the
+characters costs no further factor. Taking $\delta$ sufficiently
+small in terms of $\xi$ proves \eqref{progress} and the first
+estimate in \eqref{means} with $c_*=c$.
+
+For the second, fix $\sigma=1+\delta$. In the logarithm of the
+Euler product for $\sum F(n)^2n^{-\sigma}$ the linear coefficient
+is $F(p)^2=1+2w_p+w_p^2$. Thus
+\[
+ \sum_{n\ge1}F(n)^2n^{-\sigma}
+ \ll_\delta \zeta(\sigma)L(\sigma,\Pi_2)^2
+            L(\sigma,\Pi_2\times\widetilde\Pi_2)
+ \ll_\delta L^{o(1)}.
+\]
+Indeed the local remainders in the logarithms are
+$O(p^{-2\sigma+8\theta})$, summable since $8\theta<1$.
+Absolute convergence of the prime terms at real $\sigma>1$
+follows by applying Landau's theorem to the Dirichlet series of the
+Rankin logarithm. Its coefficients are nonnegative, and it is analytic
+along the real interval $(1,\infty)$ under \textup{H}. The resulting
+convergence of $\sum_p w_p^2p^{-\sigma}$ controls the linear terms
+in $w_p$ by Cauchy's inequality. Positivity and
+$\delta<\xi/2$ finish \eqref{means}.
+
+\subsection*{Prime sums}
+For $\mathcal L=L(s,\Pi_2)$ or either self-product let
+$-\mathcal L'/\mathcal L=\sum \Lambda_{\mathcal L}(n)n^{-s}$.
+The same Perron shift, now using the logarithmic derivative
+bound above, gives uniformly for $L^\nu\le z\le L^\kappa$
+\[
+ \sum_{n\le z}\Lambda_{\mathcal L}(n)
+     =mz+O_\delta(z^{1/2+\delta}\log^2 L+1).
+\]
+The coefficients at $p^j$ are bounded by a constant times
+$p^{2j\theta}\log p$ for $\Pi_2$ and $p^{4j\theta}\log p$ for
+its self-product. Hence the contribution of $j\ge2$ in these
+two cases is $\ll z^{1/2+4\theta}\log^2 z=o(z)$. The coefficients
+at primes are $w_p\log p$ and $w_p^2\log p$ respectively. Partial
+summation against $1/(z\log z)$ proves the first two claims of
+\eqref{prime}.
+
+For the cube self-product the logarithmic coefficients are
+nonnegative, being squared absolute traces times $\log p$.
+Retaining only primes gives
+$\sum_{\primes}\lambda(p^3)^2/p\le V+o(1)$ by partial summation
+with the upper bound for the cumulative sum (the lower endpoint
+contributes at most $O(1/\log(L^\nu))$). Since
+$\lambda(p^3)=\lambda(p)^3-2\lambda(p)$,
+$|w_p|^3\ll1+\lambda(p^3)^2$. This proves \eqref{prime} without
+a Ramanujan hypothesis and completes Proposition~\ref{ar}.
+
+\section{Two statistics of prime divisors}
+Take $Y\asymp X$ with $Y$ in the range of \eqref{progress}, and let
+$h$ be a fixed positive integer. On $n\le Y$ use the measures
+$\mu_0,\mu_h$ assigning masses $F(n)/(cY),F(n+h)/(cY)$,
+respectively. Write
+\[
+ \omega(n)=\sum_{\substack{p\in\primes\\p\mid n}}1,\qquad
+ S(n)=\sum_{\substack{p\in\primes\\p\mid n}}w_p .
+\]
+The distinction is useful. The unweighted count permits removal of
+one prime divisor, while the signed count detects whether the weight
+is attached to $n$ or to $n+h$.
+
+\begin{lemma}\label{sep}
+Uniformly in $Y\asymp X$,
+\begin{align}
+ \int(\omega-V)^2\dd\mu_0+\int(S-V)^2\dd\mu_0+
+                  \int S^2\dd\mu_h&\ll V+o(1),\label{var}\\
+ \frac{1}{cY}\sum_{n\le Y}|\lambda(n)\lambda(n+h)|
+                 &\ll V^{-1/2}+o(1).\label{shift}
+\end{align}
+The implied constants in front of $V$ and $V^{-1/2}$ are
+independent of $\nu$.
+\end{lemma}
+\begin{proof}
+Both masses are $1+o(1)$. Up to errors $O(L^{-\eta/10+o(1)})$
+the mass of $r\mid n$ for $\mu_i$ is $g_i(r)$, $i=0,h$, by
+\eqref{progress}. Translating the two endpoints by $h$ costs
+$O_h(Y^{2\theta+o(1)}/(cY))$. These errors still total $o(1)$
+in the first two moments since there are at most $L^{2\kappa}$
+pairs and each weight product is $O(L^{4\kappa\theta})$.
+All primes in the window exceed $h$ for large $L$. Expanding
+\eqref{loc} gives
+\begin{equation}\label{localerr}
+  g_0(p)=F(p)/p+O(p^{-2+4\theta}),\qquad
+  g_h(p)=1/p+O(p^{-2+2\theta}).
+\end{equation}
+Even after weighting by $w_p^2$ the errors sum to $o(1)$ because
+$8\theta<1$ and the lower endpoint tends to infinity.
+
+The means of $\omega,S$ under $\mu_0$ are therefore $V+o(1)$ and
+$V+o(1)$, using $F(p)=1+w_p$. The mean of $S$ under $\mu_h$ is
+$o(1)$. For weights $v_p=1$ or $w_p$, put $m_i=\sum v_pg_i(p)$.
+Multiplicativity for distinct primes makes the centered second
+moment about $m_i$ equal to
+\[
+           \sum_{\primes}v_p^2g_i(p)(1-g_i(p))+o(1).
+\]
+The sum is $O(V)$ by \eqref{prime} and \eqref{localerr}, proving
+\eqref{var}. On $S\le V/2$ the $\mu_0$ mass is $O(1/V)+o(1)$.
+On its complement the same holds for $\mu_h$. Cauchy's inequality
+on each set gives \eqref{shift}.
+\end{proof}
+
+\section{The oscillating diagonal}
+For $0<x<1$ put
+\[
+ g(x)=\acosh(1/x)-\sqrt{1-x^2},\qquad
+ g'(x)=-\sqrt{1-x^2}/x.
+\]
+We supply details of the derivative estimate because $X$ can be
+a small power of $T$.
+
+\begin{lemma}\label{vdC}
+Let $k\ge2$ be fixed and $0<\beta<1/2$. On an interval of length
+at most $M$ suppose $|f^{(k)}|\asymp D M^{-k}$ with $f$ real and
+$C^k$, and $M^\beta\le D\le M^{k-\beta}$. Then
+$\sum_n e(f(n))\ll M^{1-\sigma}$ there for some $\sigma>0$
+depending on $k,\beta$ and the comparison constants.
+\end{lemma}
+\begin{proof}
+The second derivative test gives $\ll\sqrt D+M/\sqrt D$ for $k=2$.
+For $k\ge3$ use van der Corput differencing with
+$H=\lceil\max(M^{\beta/4},M^{1+\beta/2}/D)\rceil$. The squared
+sum is
+\[
+ \ll M^2/H+(M/H)\sum_{1\le h\le H}
+     \left|\sum_n e(f(n+h)-f(n))\right|,
+\]
+on intersected intervals. Discard $h<HM^{-\beta/8}$ trivially,
+saving $M^{\beta/8}$. For the rest the derivative of order $k-1$
+has size comparable to $(hD/M)M^{-(k-1)}$ by constant sign.
+For large $M$, $M^{\beta/4}\le hD/M\le M^{k-1-\beta/4}$.
+Induction with parameter $\beta/4$ proves the claim.
+\end{proof}
+
+
+\begin{lemma}\label{osc}
+Fix $0<\delta<1/4$. For every interval $I\subset[\delta X,(1-\delta)X]$,
+\[
+        \frac{1}{cX}\left|\sum_{n\in I}F(n)
+                     \exp(2iTg(n/X))\right|\ll V^{-1/2}+o(1).
+\]
+The same bound holds with an extra factor $W_0(n/X)$ of bounded
+supremum and total variation, with the bound multiplied by the sum
+of these two norms.
+\end{lemma}
+\begin{proof}
+Write $z_n=\exp(2iTg(n/X))$. Replacing $F(n)$ by
+$F(n)\omega(n)/V$ costs $O(cX/\sqrt V)+o(cX)$ by \eqref{var}
+with $Y=X$. The resulting sum, before division by $V$, is
+\begin{equation}\label{bil}
+  \sum_{p\in\primes}F(p)\sum_{pm\in I}F(m)z_{pm}+o(cX).
+\end{equation}
+Only $p\mid m$ needs correction. By
+\eqref{means} and Cauchy's inequality, $\sum_{m\le Z}F(m)\ll Z L^\xi$
+for all $1\le Z\le D_0$. Separating exact powers $p^j\Vert n$,
+both the original and replacement contributions with $j\ge2$
+are bounded together by
+\[
+ \ll XL^\xi\sum_{p>L^\nu}\sum_{j\ge2}(j+1)^2p^{-j(1-2\theta)}
+ \ll XL^{\xi-\nu(1-4\theta)}=o(cX)
+\]
+on taking $\xi$ small enough.
+
+Split \eqref{bil} into dyadic blocks $P<p\le2P$, $M=X/P$,
+so $m\asymp_\delta M$. For distinct $p>q$ in a block, the
+summation interval with $pm,qm\in I$ is an interval. There
+\begin{equation}\label{der}
+ \frac{\dd^2}{\dd m^2}\big(g(pm/X)-g(qm/X)\big)
+ =\frac{(1-(pm/X)^2)^{-1/2}-(1-(qm/X)^2)^{-1/2}}{m^2}.
+\end{equation}
+For every fixed $k\ge2$ its derivative of total order $k$ in
+the original difference has size
+$\asymp_{\delta,k}(p-q)/(PM^k)$. To see the lower bound expand
+$(1-t^2)^{-1/2}=\sum_{j\ge0}d_jt^{2j}$, $d_j>0$. The $j=0$
+term cancels. After $k-2$ more derivatives all surviving terms are
+positive and the term $j=\lceil k/2\rceil$ alone suffices, since
+$p^{2j}-q^{2j}\asymp_j P^{2j-1}(p-q)$. Uniform convergence of the
+differentiated series on the compact interval gives the upper
+bound, using $p^{2j}-q^{2j}\le 2j p^{2j-1}(p-q)$.
+
+Take $k>3/(\eta-\kappa)$. We have
+$M\gg L^{\eta-\kappa}$, $M\ll L$ and
+$L^{1-\kappa}\ll T(p-q)/P\ll L$. Hence Lemma~\ref{vdC} with $\beta=1/4$
+applied to $(T/\pi)(g(pm/X)-g(qm/X))$ gives
+\[
+       \left|\sum_{m:\,pm,qm\in I}z_{pm}\overline{z_{qm}}\right|
+                \ll_{\delta,\eta} M L^{-\sigma_1}
+\]
+for some $\sigma_1>0$. If $S_P$ denotes the block sum, Cauchy's
+inequality in $m$ and \eqref{means} now give
+\begin{align*}
+ |S_P|^2
+ &\ll ML^\xi\left(M\sum_{p\asymp P}F(p)^2+
+      ML^{-\sigma_1}\Big(\sum_{p\asymp P}F(p)\Big)^2\right)\\
+ &\ll X^2L^{2\xi}(P^{-1}+L^{-\sigma_1}).
+\end{align*}
+All prime sums here are restricted to the block. Since
+$P\gg L^\nu$, we can choose $\xi$ so small that summing over
+$O(\log L)$ blocks gives $o(cX)$. Partial summation proves the
+weighted assertion.
+\end{proof}
+
+\section{The turning point and the correlation}
+Put $K_T^*(x)=e^{\pi T/2}K_{iT}(Tx)$. We recall the relevant
+estimates, including the constants (compare \cite[Lemma 3.1 and (19)]{GRS}).
+For fixed $0<\delta<1/4$,
+\begin{align}
+ K_T^*(x)&=\sqrt{2\pi/T}\,(1-x^2)^{-1/4}
+     \cos(Tg(x)-\pi/4)+O_\delta(T^{-1}),
+                &&\delta\le x\le1-\delta,\label{stat}\\
+ |K_T^*(x)|&\ll\min\{T^{-1/3},T^{-1/2}|1-x|^{-1/4}\},
+                &&0<x\le 3,\label{env}\\
+ |K_T^*(x)|&\ll 1/(T(x-1)),&&x>1.\label{tail}
+\end{align}
+At $x=1$ use just the first entry of the minimum. Moreover
+\begin{equation}\label{airy}
+ T^{1/3}K_T^*(1)\longrightarrow
+ B_0=\frac{6^{1/3}}{3}\Gamma(1/3)\cos(\pi/6).
+\end{equation}
+
+\begin{proof}
+Shift the real-line integral for $K_{iT}$ by $i\pi/2$, pairing the
+two half-lines. This gives the improper integral
+\[
+ K_T^*(x)=\Re\int_0^\infty\exp(iT(s-x\sinh s))\dd s .
+\]
+For fixed $T,x$ the vertical sides at real parts $\pm R$ vanish,
+by the bound $\exp(-Tx\cosh R\cos v)$ at height $v\in[0,\pi/2]$.
+The phase derivative $1-x\cosh s$ decreases, proving \eqref{tail}.
+For $x\ge1/2$ the absolute third derivative is at least $1/2$,
+giving $O(T^{-1/3})$. For $x<1$ the stationary point is
+$s_0=\acosh(1/x)$, with phase $g(x)$ and second derivative
+$-\sqrt{1-x^2}$. Ordinary stationary phase on compact subintervals
+gives \eqref{stat}, bounding the nonstationary tail by one integration
+by parts. If $1-x\gg T^{-2/3}$ with a sufficiently large constant,
+remove $|s-s_0|\le (T\sqrt{1-x^2})^{-1/2}$. The derivative at
+both ends is comparable in absolute value to the removed half-width
+times $\sqrt{1-x^2}$, by the addition formula for $\cosh$. The
+first derivative bound outside yields \eqref{env}. On the other
+side use \eqref{tail} for $x-1\ge T^{-2/3}$.
+Finally at $x=1$ put $s=T^{-1/3}v$. Beyond $v=R\ge1$ the scaled
+integral is $O(R^{-2})$ by the derivative bound. On fixed intervals
+its real part tends to the integral of $\cos(v^3/6)$, giving
+\eqref{airy}.
+\end{proof}
+
+\begin{lemma}\label{ends}
+Truncate either projected wave to $\delta X\le|n|\le(1-\delta)X$.
+The squared $L^2([0,1])$ norm of the discarded part is
+$O(\sqrt\delta)+o(1)$, uniformly for $|a|,|b|\le A$. The squared
+norm of the whole projected wave is $O(1)$.
+\end{lemma}
+\begin{proof}
+Write $x_n=n/X$ for positive $n$. By Parseval the pair contributes at most a constant times
+\[
+              \frac{T F(n)}{cX}|K_T^*(x_n e^{b/T})|^2 .
+\]
+Below $\delta X$ use
+\eqref{env} and \eqref{means}, obtaining $O(\delta)+o(1)$. Above
+$2X$ use \eqref{tail} and the individual coefficient bound, giving
+$O(T^{-1}X^{2\theta+o(1)}/c)=o(1)$. From $(1+\delta)X$ to $2X$
+the same conclusion follows from \eqref{tail} and \eqref{means}
+for fixed $\delta$.
+
+For $0<|n-X|\le\delta X$, $n\ne n_*$, each contribution is
+\begin{equation}\label{endterm}
+             \ll \frac{F(n)}{c\sqrt{X|n-X|}}.
+\end{equation}
+Indeed the change in $x_n$ is $O_A(T^{-1})$. If this is comparable
+to or larger than $|1-x_n|$, the bound $T^{-1/3}$ in \eqref{env}
+still suffices. The common deletion ensures $|n-X|\ge1/2$.
+On each dyadic shell $H\le|n-X|<2H$, \eqref{means} gives
+$\sum F(n)\ll cH+L^\xi\sqrt X$. For $H\ge L^{8\xi}$ the sum of
+\eqref{endterm} over these shells is
+$O(\sqrt\delta)+O(L^{-3\xi}/c)$. Below this threshold the pointwise
+bound gives in total
+$\ll L^{4\xi+o(1)}X^{2\theta-1/2}/c=o(1)$ for small enough $\xi$.
+The norm bound follows by taking a fixed cutoff, say $\delta=1/8$,
+and using \eqref{means} on the remaining compact interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{moving}]
+First take $\psi=e(hx)$ with fixed integer $h$. By
+Lemma~\ref{ends} and Cauchy's inequality it costs
+$O(\delta^{1/4})+o(1)$ to use the two truncated waves.
+For $h\ne0$ the matched frequencies in the bulk have equal sign
+for large $T$ and absolute indices differing by $|h|$. Thus by
+\eqref{stat} and \eqref{shift} this part is bounded by
+\[
+ \ll_\delta \frac{1}{cX}\sum_{n\le X}|\lambda(n)\lambda(n+|h|)|
+          \ll_\delta V^{-1/2}+o(1).
+\]
+
+For $h=0$ sum the two diagonal contributions at $+n$ and $-n$, giving $2\cos(ax_n)$. The change
+of height gives
+\[
+ Tg(x_ne^{b/T})=Tg(x_n)-b\sqrt{1-x_n^2}+O_{\delta,A}(T^{-1}).
+\]
+Multiplying the two cosines in \eqref{stat} leaves a phase difference
+and a phase sum. Since
+$2y|\rho(1)|^2e^{-\pi T}\pi/T=(2+o(1))/(\pi cX)$,
+the integral over the retained frequencies equals
+\begin{align*}
+ \frac{2}{\pi cX}\sum_{\delta\le x_n\le1-\delta}
+  \frac{F(n)\cos(ax_n)}{\sqrt{1-x_n^2}}
+    \Big\{&\cos(b\sqrt{1-x_n^2})\\
+        &+\cos(2Tg(x_n)-\pi/2-b\sqrt{1-x_n^2})\Big\}
+       +o(1).
+\end{align*}
+All errors are uniform by \eqref{means}. The second cosine contributes
+$O_{\delta,A}(V^{-1/2})+o(1)$ by Lemma~\ref{osc}. For the first,
+partial summation in \eqref{means} and $c_*/c\to1$ give the
+corresponding integral on $[\delta,1-\delta]$.
+
+For each tolerance choose $\delta$ small, then $V$ large, then
+$\xi$ small enough for the preceding arguments. The excluded family
+in Proposition~\ref{ar} is $o(L^2)$ for these fixed choices.
+The limiting integral is
+\[
+ \frac{2}{\pi}\int_0^1\frac{\cos(ax)\cos(b\sqrt{1-x^2})}
+                                {\sqrt{1-x^2}}\dd x
+       =J_0(\sqrt{a^2+b^2}).
+\]
+Indeed $x=\cos t$ and reflection in the axes turn the left side
+into the average of $\exp(i(a\cos t+b\sin t))$ around the circle.
+Finite linearity and uniform approximation by trigonometric
+polynomials prove \eqref{kernel}, since the two norms are bounded.
+
+Parseval gives \eqref{raw} exactly up to the error for the
+projected mass. For either wave the omitted pair has squared norm
+\[
+       \ll T^{1/3}X^{-1+2\theta+o(1)}/c
+\]
+by \eqref{env}. It tends to zero if
+$X\ge T^{1/(3(1-2\theta))+\epsilon'}$, for any fixed $\epsilon'>0$.
+The exponent is $32/75$ with Kim--Sarnak and $1/3$ with \textup{R}.
+Cauchy's inequality permits restoration in the indicated ranges.
+\end{proof}
+
+\begin{proof}[Proofs of Theorem~\ref{main} and Corollary~\ref{excess}]
+Take $a=b=0$ and reduce the exponent margin slightly to absorb $2\pi$.
+For the excess take $0<\gamma\le1/3$. By \eqref{means}, with
+$\eta<\gamma$ and $\xi$ sufficiently small, some integer
+$n\in[T^\gamma,2T^\gamma]$ has $F(n)\ge c/2$. Choose $y=T/(2\pi n)$,
+so $n_*=X=n$. By \eqref{airy} the extra term in \eqref{raw} is
+\[
+        \left(\frac{2B_0^2}{\pi^2}+o(1)\right)
+                \frac{F(n)}{c}\frac{T^{1/3}}{n}.
+\]
+At $\gamma=1/3$ this permits, for example, $d=B_0^2/(4\pi^2)$.
+For smaller $\gamma$ it gives the claimed growth.
+\end{proof}
+
+
+\section{Keeping the resonant pair}
+\begin{proof}[Proof of Theorem~\ref{normed}]
+Write $v=u^\flat_{0,0}$ and $r=u_{0,0}-v$. Put $D=\|r\|_2$, so
+$M(y)=1+D^2+o(1)$ by orthogonality and Theorem~\ref{moving}. For fixed
+$h\ne0$ and large $T$ the coefficient of $|r|^2$ at $h$ is zero.
+The coefficient of $|v|^2$ there is $o(1)$ by \eqref{kernel}. Each
+of the two mixed products involves at most two Fourier coefficients
+of $v$ with indices at distance $|h|$ from $\pm n_*$. More generally
+for $0<|h|\le X/2$ every such nondeleted coefficient is bounded by
+\[
+             \ll c^{-1/2}X^{\theta-1/4+o(1)}.
+\]
+Indeed its absolute index $m$ satisfies $m\asymp X$, $|m-X|\ge1/2$,
+so \eqref{env} gives \eqref{endterm} for its square. Thus the mixed
+products at fixed $h$ contribute $o(1)$ after division by $M(y)$,
+since $D/(1+D^2)\le1/2$. This proves \eqref{ratio} on characters.
+Uniform approximation now suffices because the normalized measure
+has total mass one.
+
+For \eqref{absolute} replace $\psi$ by $\psi-\av$.
+The $|v|^2$ integral is already $o(1)$. The $|r|^2$ integral is
+$O_N(D^2X^{-N})$ for all $N$, since only $\pm2n_*$ can contribute.
+The mixed terms with $|h|>X/2$ are $O_N(DX^{-N})$ by Cauchy's
+inequality and rapid Fourier decay. Both errors tend to zero as
+$D$ grows at most polynomially in $T$ and $X\ge T^\epsilon$.
+For the other mixed terms use the coefficient bound above,
+$\sum_h|\widehat\psi(h)|<\infty$ and the bound for the omitted
+pair from Theorem~\ref{moving}. The result is
+\[
+ \ll_\psi D c^{-1/2}X^{\theta-1/4+o(1)}
+ \ll_\psi c^{-1}T^{1/6}X^{-3/4+2\theta+o(1)}.
+\]
+This is $o(1)$ beyond the exponent $1/(6(3/4-2\theta))$, equal
+to $16/51$ or $2/9$ respectively.
+\end{proof}
+
+In particular a smooth test of mean zero still tends to zero
+at the heights where Corollary~\ref{excess} first gives an excess.
+The unweighted excess and normalized equidistribution are compatible
+because the squared modulus of the isolated pair has only a constant
+term and frequencies tending to infinity.
+
+\section{Moments across a band of heights}
+
+\subsection*{Size and shape of one peak}
+For $n\ge1$ put $A_n=F(n)/c$ and $I_n=[n-1/2,n+1/2)$.
+Write $R_b(X)=\|u_{0,b}-u^\flat_{0,b}\|_2^2$, where the norm
+is in $x$, and let $R^*(X)=\sup_{|b|\le A}R_b(X)$.
+On $I_n$ the exact formula is
+\begin{equation}\label{exactR}
+ R_b(X)=\frac{2T(1+e^{-2\pi T})}{\pi^2 X}
+  A_n e^{b/T} K_T^*(ne^{b/T}/X)^2 .
+\end{equation}
+For $n$ in the ranges in question, with $t=X-n$, \eqref{env} yields
+\begin{equation}\label{envelopeR}
+ R^*(n+t)\ll_A A_n\min\left(\frac{T^{1/3}}n,
+                                      \frac{1}{\sqrt{n|t|}}\right).
+\end{equation}
+In fact the turning point in $X$ moves by $O_A(n/T)$. When
+$|t|$ is at most a constant times $n/T$, the first bound already
+implies the second. Otherwise we can use the distance to the moved
+turning point. Integrating \eqref{envelopeR} on one cell, splitting
+at $nT^{-2/3}$ if this lies inside the positive half-cell, gives
+\begin{align}
+ \int_{I_n}(R^*)^2\dd X&\ll_A A_n^2 n^{-1}\log(2T),\label{Rsq}\\
+ \int_{I_n}(R^*)^r\dd X&\ll_{A,r} A_n^r T^{(r-2)/3} n^{1-r}
+                                      \qquad(r>2).\label{Rr}
+\end{align}
+For the second inequality one can integrate the envelope on the
+whole real line.
+
+\begin{lemma}\label{airycell}
+For fixed $r>2$ and $n\asymp T^\gamma$, $0<\gamma<2/3$,
+\begin{align*}
+ \int_{I_n}R_0(X)^r\dd X
+      &=(C_r+o(1)) A_n^r T^{(r-2)/3} n^{1-r},\\
+ C_r&=\left(\frac2{\pi^2}\right)^r
+                 \int_{\R}|\mathcal B(v)|^{2r}\dd v\in(0,\infty),
+\end{align*}
+where $\mathcal B(v)=2^{1/3}\pi\operatorname{Ai}(-2^{1/3}v)$.
+The error inside the parentheses is uniform in $n$, including
+indices with $A_n=0$.
+\end{lemma}
+\begin{proof}
+Set $X=n(1+vT^{-2/3})$. Then, uniformly on compact $v$-intervals,
+\[
+ T^{1/3}K_T^*((1+vT^{-2/3})^{-1})
+ \longrightarrow \int_0^\infty\cos(vz-z^3/6)\dd z=\mathcal B(v).
+\]
+Indeed use $s=T^{-1/3}z$ in the integral representation used to prove
+\eqref{airy}. The phase tends to $vz-z^3/6$ on compact sets.
+For $z\ge Z$ with $Z$ large in terms of the compact $v$-interval,
+its derivative is negative, decreasing and of magnitude $\gg Z^2$,
+by $\cosh s\ge1+s^2/2$. This bounds the tail by $O(Z^{-2})$.
+The Airy identity follows on rescaling the usual cosine integral.
+
+Factor out $A_n^r T^{(r-2)/3}n^{1-r}$ from the integral in
+\eqref{exactR}, using $\dd X=nT^{-2/3}\dd v$. The remaining integrand,
+extended by zero outside $|v|\le T^{2/3}/(2n)$, is bounded by a
+constant times $\min(1,|v|^{-r/2})$ by \eqref{envelopeR}. The interval
+expands to the real line uniformly. Dominated convergence gives
+the formula, with positivity from $\mathcal B(0)=B_0>0$.
+\end{proof}
+
+\subsection*{How the Hecke weights affect the endpoint}
+It is important to distinguish a bounded lower estimate from
+divergence at the critical exponent.
+
+\begin{lemma}\label{concentration}
+In both settings of Theorem~\ref{moving}, for each fixed $r>1$,
+$0<\gamma<1$, $N=T^\gamma$ and $1<d_1<d_2<2$,
+\[
+              \frac1N\sum_{d_1N<n\le d_2N} A_n^r\longrightarrow\infty .
+\]
+\end{lemma}
+\begin{proof}
+Use the prime window with $\eta<\gamma$ and the statistic $S$
+of Lemma~\ref{sep}. Let $E$ consist of the integers in the given
+interval with $S(n)>V/2$. Under ordinary counting measure divided
+by $N$, the second moment of $S$ on the interval is $O(V)+o(1)$.
+Indeed the counts for multiples of $p$ and $pq$ have their expected
+main terms with errors $O(1)$, whose total after division by $N$
+is $O(L^{(2+4\theta)\kappa}/N)$. The main terms use
+$\sum_{\primes} w_p/p=o(1)$ and $\sum_{\primes} w_p^2/p=V+o(1)$.
+Thus $|E|/N\ll 1/V+o(1)$. In contrast, \eqref{var} on the prefix
+ending at $d_2N$ and the first estimate of \eqref{means} give
+\[
+              \frac1N\sum_{n\in E} A_n
+                 \ge d_2-d_1-O(1/V)-o(1).
+\]
+H\"older's inequality now gives a lower bound $\gg_{d_1,d_2,r}V^{r-1}$
+for the moment once $V$ and then $L$ are large. An arbitrarily
+large fixed $V$ may be chosen before taking the spectral limit.
+\end{proof}
+
+\subsection*{Upper moments}
+We need a one-index consequence of Kuznetsov. We give the
+argument to specify the dependence on the index.
+
+\begin{lemma}\label{index}
+For fixed $B>0$ and $1\le m\le L^B$,
+\[
+          \mathbb E_L|\lambda(m)|^2
+                 \ll_B L^{o(1)}(1+\sqrt m/L^2).
+\]
+\end{lemma}
+\begin{proof}
+Fix small $\delta>0$, put $\Delta=L^{1-\delta}$, and cover $[L,2L]$
+by $O(L^\delta)$ intervals of radius $\Delta$ with centers $P\asymp L$.
+For each center take
+\[
+ h(t)=\frac{t^2+1/4}{P^2}
+       \left(e^{-(t-P)^2/\Delta^2}+e^{-(t+P)^2/\Delta^2}\right).
+\]
+This is positive and bounded below on the indicated real interval.
+Apply \cite[Proposition 2.1 and Lemma 2.2]{YK} with indices $m,m$, taking $\delta/2$ as the window parameter in that lemma.
+The discrete terms are nonnegative, as is the continuous term. Even
+for $t$ imaginary with $|\Im t|<1/2$ the paired Gaussians have
+positive sum for large $L$, since $P/\Delta^2=o(1)$. The diagonal
+is $O(P\Delta)$. The other side to bound in absolute value is
+\[
+ \sum_{q\ge1}\frac{S(m,m;q)}q H_\infty(4\pi m/q),\qquad
+ H_\infty(x)=2i\int_{\R}\frac{J_{2it}(x)t h(t)}{\cosh(\pi t)}\dd t,
+\]
+where $S(m,m;q)$ is the classical Kloosterman sum. For $x\ge1$
+in our polynomial range the quoted transform estimate gives
+$H_\infty(x)\ll_\varepsilon L^\varepsilon\sqrt x$. Indeed it is
+rapidly decreasing in $L$ below its essential range. Within that range
+$x\gg\Delta P^{1-\varepsilon}$ and the bound is
+$O(\Delta P/\sqrt x)+O(L^{-10})$.
+
+For $0<x<1$ move the contour to $t=v-i$, with the pole at $-i/2$
+removed by the numerator. The Bessel series and Stirling give
+\[
+ |J_{2+2iv}(x)|\ll x^2 e^{\pi |v|}(1+|v|)^{-5/2}.
+\]
+The Gaussian factors make the vertical sides negligible and
+$|h(v-i)|\ll1$ uniformly. Thus $H_\infty(x)\ll x^2$.
+By Weil's bound the part $q\le 4\pi m$ is at most
+\[
+ \ll L^\varepsilon\sqrt m
+       \sum_{q\le4\pi m}\tau(q)(m,q)^{1/2}/q
+       \ll L^{\varepsilon+o(1)}\sqrt m .
+\]
+For $q>4\pi m$ the bound is
+$\ll m^2\sum_{q>4\pi m}\tau(q)(m,q)^{1/2}q^{-5/2}
+\ll L^{o(1)}\sqrt m$. In both estimates expand the gcd bound
+as $\sum_{d\mid m,\,d\mid q}\sqrt d$ and sum in $q/d$.
+Remove the first-coefficient weight as in \eqref{sieve}, sum over
+the intervals, and divide by the family size. Taking $\delta$ and
+$\varepsilon$ arbitrarily small proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{upperA}
+For $N=T^\gamma$, $0<\gamma<1$, put
+$U_j(N)=N^{-1}\sum_{N/2\le n\le3N}A_n^j$. For each fixed $\xi>0$,
+\[
+ U_4(N)\ll_\xi L^\xi
+ \quad\text{for all forms},\qquad
+ U_{13}(N)\ll_\xi L^\xi(1+N^{13/2}/L^2)
+ \quad\text{in density one}.
+\]
+\end{lemma}
+\begin{proof}
+For the first assertion we use the eighth moment over primes
+\cite[Lemma 2.1, (2.8)]{Huang} obtained from the symmetric fourth
+lift and its Rankin--Selberg convolution. In our notation it gives
+\[
+         \sum_{p\le Z}\frac{|\lambda(p)|^8\log p}{p}
+                      \ll\log Z+\log L.
+\]
+Consequently $\sum_{p\le 3N}(1+|\lambda(p)|^8)/p=o(\log L)$.
+Below $\log L$ use $8\theta<1$ and the pointwise bound. Above that
+cutoff divide the displayed estimate by $\log\log L$ and use
+Mertens' theorem. If $Q_p=\max(|\alpha_p|,|\beta_p|)$, then
+$Q_p\le p^\theta$ and $Q_p\le1+|\lambda(p)|$ by $\alpha_p\beta_p=1$.
+Thus
+\[
+ \sum_{j\ge1}\frac{|\lambda(p^j)|^8}{p^j}
+ \le \frac{Q_p^8}{p}
+       \sum_{j\ge1}(j+1)^8p^{-(1-8\theta)(j-1)}
+ \ll \frac{1+|\lambda(p)|^8}{p}.
+\]
+Expanding the finite product over $p\le3N$ therefore bounds
+$\sum_{n\le3N}|\lambda(n)|^8/n$ by $L^{o(1)}$.
+This proves the first estimate since $c^{-1}=L^{o(1)}$.
+
+For the second, iterating the Hecke relations expresses
+$\lambda(n)^{13}$ as a sum, with repetitions, of $\lambda(m)$ for
+$m\mid n^{13}$. The number of summands is at most $\tau(n)^{12}$
+since each multiplication by $\lambda(n)$ introduces at most
+$\tau(n)$ choices. For each fixed $n\le 3(2L)^\gamma$, Cauchy's
+inequality and Lemma~\ref{index} give
+\[
+        \mathbb E_L|\lambda(n)|^{26}
+               \ll L^{o(1)}(1+n^{13/2}/L^2).
+\]
+The indices and multiplicities are independent of the form.
+Sum up to the common endpoint $3(2L)^\gamma$ and apply Markov's
+inequality, using $L^\gamma\le N\le(2L)^\gamma$ and the two-sided
+bound for $c$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{momheight}]
+Apply Theorem~\ref{moving} on $[N,2N]$ with the upper constant
+enlarged as needed. Cauchy's inequality and Lemma~\ref{ends} give
+\[
+ \mathcal D_\psi(X)\le o(1)+O_\psi\big((R^*(X))^{1/2}+R^*(X)\big)
+\]
+uniformly. The averaged measure has mass one. It therefore suffices
+for convergence in any stated norm to show that $\|R^*\|_{r,N}=o(1)$.
+By \eqref{Rsq} and \eqref{means},
+$\|R^*\|_{2,N}^2\ll N^{-1}L^{\xi+o(1)}\log(2T)$, uniformly
+over the whole range after enlarging $D_0$. This proves the first
+assertion.
+
+For $r>2$ put $E_r=(r-2)/3-\gamma(r-1)$. Summing over every cell
+meeting the interval, \eqref{Rr} gives
+\[
+                   \|R^*\|_{r,N}^r\ll_{A,r} T^{E_r} U_r(N).
+\]
+Under \textup{H} use $U_r\ll_r U_4^{r/4}$ for $2<r\le4$.
+The extra assumption \textup{R} gives $U_r\ll_r L^{o(1)}$ for every fixed $r$.
+In density one, for $2<r\le13$, use $U_r\ll_r U_{13}^{r/13}$.
+The power of $T$ to check in the last case is
+\[
+       E_r+\max\{0,r(\gamma/2-2/13)\}.
+\]
+For $\gamma_r<\gamma\le4/13$ it equals $E_r<0$. At $\gamma=4/13$
+it equals $(r-14)/39<0$ and thereafter has slope $1-r/2<0$.
+Choosing $\xi$ sufficiently small gives \eqref{convh}.
+
+For $0<\gamma\le\gamma_r$ we have $\gamma<1/3$. All cells with
+$5N/4<n\le7N/4$ lie inside the interval for large $T$. By
+Lemmas~\ref{airycell} and \ref{concentration},
+\[
+          T^{-E_r}\|R_0\|_{r,N}^r
+              \gg_r \frac1N\sum_{5N/4<n\le7N/4} A_n^r
+                        \longrightarrow\infty .
+\]
+Since $E_r\ge0$ this includes equality. Finally \eqref{raw} and
+the reverse triangle inequality give
+$\|M(y(\,\cdot\,))-1\|_{r,N}\ge\|R_0\|_{r,N}-o(1)$.
+The absolute error in \eqref{raw} suffices even when the peaks
+are unbounded.
+\end{proof}
+
+\section{Scope of the argument}
+The random-wave covariance appears here by an angular integral
+after controlling the signed second term on the diagonal. The
+use of distinct prime dilates in Lemma~\ref{osc} is related to
+K\'atai's orthogonality argument \cite{Kat}. The weight $F$ is
+unbounded and has a moving conductor, so our use of the method
+requires the fourth moment and the weighted variance in
+Proposition~\ref{ar} and Lemma~\ref{sep}. The shifted absolute
+products are closely related to Holowinsky's sieve \cite{Hol}.
+Here the small-modulus progression estimates allow a direct
+separation of the two measures.
+
+\subsection*{Fixed curves and averages}
+Toth and Zelditch \cite[\S10.3, Proposition 38]{TZ} state quantum
+ergodicity of restrictions to a fixed closed horocycle of the
+modular surface. Their discussion treats an embedded horocycle in
+the parabolic end. In particular the fixed-curve density-one
+phenomenon has a precedent, including a microlocal statement.
+A limit for each fixed curve separately gives no uniform supremum
+over a band of heights tending into the cusp.
+
+There is also prior control of the single unweighted second moment
+in the height variable. Under generalized Lindel\"of, the continuous
+spectrum estimate of Buttcane and Khan \cite[Lemma 2.1 and \S4]{BK}
+gives, in the setting of their lemma and up to fixed normalization,
+\[
+  \int_0^\infty |M(y)-1|^2\frac{\dd y}{y^2}\ll_\epsilon T^{-1+\epsilon}.
+\]
+Indeed unfold the Eisenstein pairing to obtain the Mellin transform
+of $M$ with kernel $y^{s-2}$ for $\Re s>1$. Shift inversion to
+$\Re s=1/2$, crossing the residue one at $s=1$. The gamma factors
+in the unfolded expression give vertical decay for each fixed form.
+Mellin Plancherel identifies the integral with $1/(2\pi)$ times the
+integral of the squared pairing on that line. We claim no priority
+for that consequence. Theorem~\ref{momheight} treats a supremum
+of weighted correlations, and distinguishes convergence from
+divergence in higher moments, including at equality.
+
+\subsection*{A normalization issue for large heights}
+Ghosh, Reznikov and Sarnak \cite[Proposition 3.4]{GRS} already
+isolate the Airy contribution at $y=T/(2\pi n)$ for even forms.
+There is a discrepancy with the uniform upper bound in
+\cite[Theorem 5.1(2)]{GRS} if the norm is taken with $\dd x$ as
+in part (1) of that theorem. To see it independently of any
+density-one assertion, choose $n=2$ or $4$ with $|\lambda(n)|\ge1/2$,
+which is possible by $\lambda(4)=\lambda(2)^2-1$. At this height
+Parseval and \eqref{airy} give
+\[
+ M(T/(2\pi n))\ge
+ \left(\frac{2B_0^2}{\pi^2}+o(1)\right)
+ \frac{F(n)}{c}\frac{T^{1/3}}n\gg_\epsilon T^{1/3-\epsilon}.
+\]
+Thus a bound $O_\epsilon(T^\epsilon)$ for the norm throughout
+that range cannot hold with this measure. Arclength instead
+introduces a factor $1/y$ in the squared norm. The fixed-height
+bound in part (1) is unaffected. All references here to the
+numbering of \cite{GRS} are to arXiv version 3.
+
+\subsection*{The individual-form assumptions}
+
+The targets \texttt{ramanujan\_selberg} and
+\texttt{riemann\_hypothesis\_\allowbreak standard\_and\_pairs} in \cite{gln}
+suggest the two analytic inputs. In classical terms, twisting a
+degree-three lift by a Dirichlet character accounts for
+\eqref{twist}, and two Rankin--Selberg products control the prime
+statistics. The individual-form proof needs the precise zero-free
+assertions \eqref{H}. We have not verified a translation of the
+formal objects and their local factors into these classical
+functions. No step of the density-one proof uses the repository.
+
+More precisely, the formal pair assertion supplies a tensor product
+with specified local parameters. To apply it here one would need to
+realize each classical lift as a unitary input and identify the
+resulting Euler product on a right half-plane. For a self-product,
+one must also match the pole removed at one. Equality there after
+completion would extend by analytic continuation. The archimedean
+parameters here have real parts zero or one, so their gamma factors
+have neither poles nor zeros in $\Re s>1/2$. The missing verification
+concerns the identification of the inputs and factors.
+
+The point where averaging remains indispensable in the unconditional
+argument is Proposition~\ref{ar}. In particular, the second moment
+in \eqref{sieve} allows an exceptional family. Given those estimates for any sequence, the
+proofs of Theorems~\ref{main}--\ref{normed} are deterministic.
+For the higher moments we also use Lemma~\ref{upperA}. Obtaining those estimates, or weaker
+ones that suffice for the two statistics and the turning point,
+uniformly without \textup{H} remains open here.
+
+\clearpage
+\section*{AI assistance and verification}
+OpenAI Codex assisted with derivations, literature and code searches,
+the manuscript, computational tests and internal proof review.
+Independent human review of the mathematics and priority is outstanding.
+No formal verification is claimed. The accompanying \texttt{checks.py}
+tests finite Hecke identities, interval counts, phase derivatives,
+angular integrals, the turning profile and the exponent arithmetic.
+These computations do not certify the uniform limits or the
+zero-free hypotheses.
+
+\smallskip
+\noindent\small
+Original manuscript completed 29 December 2026, 23:40:56 UTC (15:40:56 PST).\\
+Published 29 December 2026, 23:50:22 UTC (15:50:22 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/horocycle-que}{\texttt{ZachL111/open-conjectures-public/problems/horocycle-que}}
+\normalsize
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1.5pt}
+\bibitem{BK} J.~Buttcane and R.~Khan,
+\emph{On the fourth moment of Hecke Maass forms and the random wave
+conjecture}, \href{https://arxiv.org/abs/1606.06703}{arXiv:1606.06703}.
+\bibitem{gln} \texttt{constantterm}, \emph{gln}, Lean repository,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}{\texttt{Challenge.lean}}
+and \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean}{\texttt{Results/Main.lean}},
+revision \texttt{2e2c0bfdd88e}. See also A.~Sutherland's
+\href{https://math.mit.edu/~drew/gln/}{verification files}.
+\bibitem{GJ} S.~Gelbart and H.~Jacquet, \emph{A relation between
+automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542.
+\bibitem{GRS} A.~Ghosh, A.~Reznikov and P.~Sarnak,
+\emph{Nodal domains of Maass forms I},
+\href{https://arxiv.org/abs/1207.6625}{arXiv:1207.6625}.
+\bibitem{HR} D.~A.~Hejhal and B.~N.~Rackner,
+\emph{On the topography of Maass waveforms for $\mathrm{PSL}(2,\Z)$},
+Experiment. Math. \textbf{1} (1992), 275--305.
+\bibitem{HL} J.~Hoffstein and P.~Lockhart,
+\emph{Coefficients of Maass forms and the Siegel zero}, with an
+appendix by D.~Goldfeld, J.~Hoffstein and D.~Lieman,
+Ann. of Math. (2) \textbf{140} (1994), 161--181.
+\bibitem{Hol} R.~Holowinsky, \emph{Sieving for mass equidistribution},
+Ann. of Math. (2) \textbf{172} (2010), 1499--1516.
+\bibitem{Huang} B.~Huang, \emph{Effective quantum unique ergodicity
+on the modular surface}, \href{https://arxiv.org/abs/2612.22318}{arXiv:2612.22318}.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory},
+AMS Colloquium Publications \textbf{53} (2004).
+\bibitem{Kat} I.~K\'atai, \emph{A remark on a theorem of H. Daboussi},
+Acta Math. Hungar. \textbf{47} (1986), 223--225.
+\bibitem{Kim} H.~H.~Kim, \emph{Functoriality for the exterior square
+of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$},
+Appendix 2 by H.~H.~Kim and P.~Sarnak,
+J. Amer. Math. Soc. \textbf{16} (2003), 139--183.
+\bibitem{KS} H.~H.~Kim and F.~Shahidi,
+\emph{Functorial products for $\mathrm{GL}_2\times\mathrm{GL}_3$
+and the symmetric cube for $\mathrm{GL}_2$},
+Ann. of Math. (2) \textbf{155} (2002), 837--893.
+\bibitem{KY} E.~M.~K{\i}ral and M.~P.~Young,
+\emph{The fifth moment of modular $L$-functions},
+\href{https://doi.org/10.4171/JEMS/1011}{J. Eur. Math. Soc.
+\textbf{23} (2021), 237--314}.
+\bibitem{TZ} J.~A.~Toth and S.~Zelditch, \emph{Quantum ergodic restriction
+theorems, II. Manifolds without boundary},
+\href{https://arxiv.org/abs/1104.4531}{arXiv:1104.4531}.
+\bibitem{Y} M.~P.~Young, \emph{The quantum unique ergodicity
+conjecture for thin sets}, \href{https://arxiv.org/abs/1306.1554}{arXiv:1306.1554},
+Conjecture 1.4 and \S4.2.
+\bibitem{YK} M.~P.~Young, \emph{On the spectral large sieve
+inequality for symmetric-squares},
+\href{https://arxiv.org/abs/2205.07754}{arXiv:2205.07754}.
+\end{thebibliography}
+\end{document}
