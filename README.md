@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-29T23:55:13Z` (`29 December 2026, 23:55 UTC` / `15:55 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 204 public preprints (1669 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-29T23:56:37Z` (`29 December 2026, 23:56 UTC` / `15:56 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 205 public preprints (1683 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -31,6 +31,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Extremal and Additive Number Theory:** 20 papers
 - **Automorphic Forms and L-functions:** 16 papers
 - **Elliptic Curves and Frobenius Traces:** 2 papers
+- **Arithmetic Geometry:** 1 paper
 
 ## Lean 4.33.1 Formalizations
 
@@ -100,7 +101,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (204 Preprints)
+## Published Papers (205 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -310,6 +311,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 202 | [Half-space discrepancy for joint Sato–Tate moments](problems/angle-halfspaces/angle-halfspaces.pdf) | Sharp orders for angular half-spaces under moment and box bounds. Includes a single integer trace sequence for all large cutoffs and a conditional comparison for two elliptic curves. | [Code & checks](problems/angle-halfspaces/) | 9 | `2026-12-29 23:54:10Z` | `2026-12-29 23:28:14Z` |
 | 203 | [The least prime in a progression and a sharp Fourier inequality](problems/least-prime/least-prime.pdf) | Under Dirichlet GRH the least-prime constant is below 0.857629 on the quadratic scale. The Fourier sharpness, attainment and duality results are independent of GRH. | [Code & checks](problems/least-prime/) | 16 | `2026-12-29 23:55:13Z` | `2026-12-29 23:41:43Z` |
 | 204 | [Positive lower density in the Shanks–Rényi prime number race](problems/prime-races/prime-races.pdf) | Under GRH, all triple orders for prime moduli 5 through 97, all quadruples at 7, 11, 13 and 17, and 21 full orders modulo five. Three more require an extra condition. | [Code & checks](problems/prime-races/) | 9 | `2026-12-29 23:55:13Z` | `2026-12-29 23:40:09Z` |
+| 205 | [Tate classes on Hilbert schemes of quadratic twists of K3 surfaces](problems/k3-tate-twists/k3-tate-twists.pdf) | The proposed results give arithmetic thresholds for determinant classes on K3 Hilbert schemes. For families of quadratic twists with a single full odd relation, mixed products of surfaces and Hilbert squares realize every limiting determinant proportion in middle Tate cohomology. | [Code & checks](problems/k3-tate-twists/) | 14 | `2026-12-29 23:56:37Z` | `2026-12-29 23:39:05Z` |
 
 ## Lean Proof Status
 
@@ -521,6 +523,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 202 | [Half-space discrepancy for joint Sato–Tate moments](problems/angle-halfspaces/angle-halfspaces.pdf) | Not yet verified |  |
 | 203 | [The least prime in a progression and a sharp Fourier inequality](problems/least-prime/least-prime.pdf) | Not yet verified |  |
 | 204 | [Positive lower density in the Shanks–Rényi prime number race](problems/prime-races/prime-races.pdf) | Not yet verified |  |
+| 205 | [Tate classes on Hilbert schemes of quadratic twists of K3 surfaces](problems/k3-tate-twists/k3-tate-twists.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

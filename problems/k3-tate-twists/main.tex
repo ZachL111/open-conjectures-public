@@ -1,0 +1,1093 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=8.94in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Tate classes on Hilbert schemes of quadratic twists of K3 surfaces},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Tate classes on K3 Hilbert schemes}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Or}{\operatorname{O}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\Tate}{\operatorname{Tate}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\pin}{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451}
+\newcommand{\source}[2]{\href{\pin/Challenge.lean\#L#1-L#2}{#1--#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Tate classes on Hilbert schemes of\\[.15em]
+quadratic twists of K3 surfaces\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:56 UTC (15:56 PST)\quad Unrefereed preprint\par}
+\end{center}
+\begin{abstract}
+A determinant tensor on a K3 surface may be a Hodge class without
+being fixed by the Galois group of the ground field. We determine
+exactly when it enters the Tate conjecture for Hilbert schemes of
+points on a surface with trivial transcendental endomorphism field.
+The usual triangular bound acquires a correction from the Galois
+action on divisors. For an explicit double plane the first possible
+obstruction occurs at $210$ points after a quadratic extension, at
+$211$ points on a twist over $\Q$, and never on the original surface
+over $\Q$. For products of Hilbert schemes of twists of a Picard-rank-one
+double plane we give a criterion in terms of odd relations among
+quadratic characters. For an odd number of twists whose sole nonempty
+relation involves all of them, we compute
+the proportion of middle Tate classes in the determinant summand.
+As the number of factors grows this proportion tends to one at
+fixed odd length and to zero at fixed even length. Using just
+surfaces and their Hilbert squares, every number in $[0,1]$ is a
+subsequential limit. We leave algebraicity of the determinant open.
+\end{abstract}
+
+\section{The arithmetic question}
+Let $F$ be a number field in $\C$, let $G_F=\Gal(\bar F/F)$ and
+write $\bar Y=Y_{\bar F}$. For a smooth projective $Y/F$ put
+\[
+ \Tate_F^r(Y)=H^{2r}_{\et}(\bar Y,\Q_\ell(r))^{G_F}.
+\]
+We say $\mathrm{TC}_F^r(Y)$ holds if the cycle map
+$\CH^r(Y)\otimes\Q_\ell\longrightarrow\Tate_F^r(Y)$ is onto.
+We work with the \emph{fixed ground field} throughout. A theorem
+over $F$ does not assert the analogous result over every finite
+extension. This distinction is essential even in the examples over
+$\Q$. All the cycle statements below hold for each prime $\ell$.
+
+Let $X/F$ be a projective K3 surface. Write
+\[
+ A=\NS(\bar X)\otimes\Q,\quad
+ T=A^\perp\subset H^2_{\B}(X(\C),\Q(1)),\qquad
+ d=\dim T,\qquad \End_{\Hdg}T=\Q .
+\]
+The last equality is our standing hypothesis. Use comparison for the
+corresponding $\ell$-adic space $T_\ell$ and let $\delta=\det T_\ell$,
+a character of order at most two. It is independent of $\ell$ by
+\cite[Proposition 2.2.1]{CEJ} applied to all of $H^2(1)$ and then
+dividing by the determinant on $A$. Put
+$\Gamma=\operatorname{im}(G_F\to\Or(A)\times\{\pm1\})$, using
+the divisor action and $\delta$. This group is finite.
+
+\medskip
+\noindent\textbf{The remaining cycle question $\vol(X)$.}
+Is the line $\bigwedge^d T\subset T^{\otimes d}\subset
+H^{2d}_{\B}(X^d,\Q(d))$ spanned by the class of a rational
+algebraic cycle over $\bar F$? We use $\vol(X)$ to denote the
+affirmative assertion. Equivalently one can work over $\C$ by
+spreading a cycle over a finitely generated $\bar F$-algebra and
+specializing to a closed point of a smooth connected base. Its
+class on the constant variety is unchanged. By comparison and
+extension of scalars the same test can be made with $\Q_\ell$ classes
+of cycles over $\bar F$. Indeed membership of a rational vector in
+a rational subspace can be tested after scalar extension.
+
+Put $\tau(a)=a(a+1)/2$. For nonnegative integers $m_j$, almost
+all zero, define
+\begin{equation}\label{eq:shift}
+ c_F(X)=\min\left\{\sum_{j\ge1}j m_j\ \middle|\
+ \Hom_\Gamma\left(\delta,\bigotimes_{j\ge1}\Sym^{m_j}A\right)\ne0
+ \right\},\qquad \min\varnothing=\infty .
+\end{equation}
+Here $X^{[n]}$ parametrizes length-$n$ zero-dimensional subschemes of
+$X$. It is smooth projective of dimension $2n$.
+
+\begin{theorem}\label{th:one}
+For $0\le r\le 2n$ one has
+\[
+ \mathrm{TC}_F^r(X^{[n]})\quad\Longleftrightarrow\quad
+ \min(r,2n-r)<\tau(d)+c_F(X)\quad\text{or}\quad\vol(X).
+\]
+The determinant part of $\Tate_F^r(X^{[n]})$ is nonzero exactly when
+the strict inequality fails. If $\delta$ is nontrivial on the kernel
+of the divisor action, $c_F(X)=\infty$ and the Tate conjecture holds
+over $F$ on every finite product of the $X^{[n]}$.
+\end{theorem}
+
+For instance, when all divisor classes are defined over $F$, the
+correction is zero or infinite. Section~\ref{sec:example} exhibits
+a finite positive correction. Section~\ref{sec:mixed} gives a different
+phenomenon. Individually infinite thresholds can result in a finite
+one on a product of twists.
+
+\subsection*{Relation to earlier work}
+The reduction of the Hodge conjecture on powers to the determinant
+uses classical invariant theory combined with Zarhin's theorem
+\cite{Z,V}. The motivic passage to Hilbert schemes is due to de
+Cataldo and Migliorini \cite{DM}. See also Arapura \cite{Ar}.
+Bhattacharjee, Mandal and Bhattacharya \cite{BMB} already give the
+bound $\tau(d)$ by averaging over the equal parts of a partition
+and extract the determinant at equality. Theorems A and C of
+\cite{LR} give Hodge bounds in individual degrees and on products.
+For unequal lengths, Saller's repository summary \cite{Saller}
+records the distinct-part bound for products in the real
+multiplication setting. The number $231$ for $d=21$ is therefore prior work. In fact
+\cite[Theorem A]{LR} and \cite[Corollary 1.5.2]{TZ} together already
+imply the fixed-field assertion below $\tau(d)$. What requires
+further analysis in Theorem~\ref{th:one} is the exact correction
+$c_F(X)$ and the converse in the remaining degrees.
+The Galois action on the determinant motive and twists of a
+Kummer double plane are studied in \cite[Theorem 4 and
+Corollary 4.3]{O}. For other
+recent results on products and special families see
+\cite{PM,G,Zh}.
+
+For precedents on phenomena involving a whole family see
+\cite[Theorem D]{R107} and \cite[Theorem D.3]{PM2}. Those results
+use cycles of Kummer surfaces to exhibit classes outside the span
+generated from proper subfamilies. Their classes are algebraic.
+Here the surfaces become isomorphic over an extension and the
+fixed-field determinant summand may be present in any limiting
+proportion. We treat the elementary construction of the family
+as an application of invariant theory.
+
+The additional questions here are which determinant tensors survive
+the action of $G_F$, which individual codimensions detect them, and
+how twists interact across factors of different sizes. In particular,
+the geometric comparison of two twists gives the same Hodge structure.
+The arithmetic conclusions can differ. Only the separate discussion
+of pole orders in Section~\ref{sec:analytic} uses an additional input
+from the proposed Langlands correspondence.
+
+\section{From invariant tensors to cycles}\label{sec:invariants}
+We give details of the cycle argument, including its converse.
+Over a finite extension one may take a zero-cycle of degree one
+and divisors $D_i$ representing a basis of $A$. In fact a rational
+zero-cycle of degree one exists over $F$ by dividing any closed
+point by its degree. Write $M=(D_i\cdot D_j)$. The degree-two
+projector is the diagonal minus the two extreme projectors defined
+by the zero-cycle. Subtracting
+$\sum_{i,j}(M^{-1})_{ij}D_i\times D_j$ from it gives a correspondence
+projecting onto $T$. The matrix is invertible by the Hodge index
+theorem. In cohomology the projected diagonal is the inverse
+pairing tensor of $T$. Thus projection, insertion of the inverse
+pairing, contraction by the pairing, and permutations of factors
+are all algebraic operations. They are available over $\bar F$,
+which suffices for extraction. An invariant class represented over
+$\bar F$ descends as a class of cycles with rational or $\Q_\ell$
+coefficients by normalized trace from a finite extension of definition.
+
+\begin{lemma}\label{lem:inv}
+On tensor powers of $T_\ell$ the connected monodromy invariants
+are the sum of two spaces. The first is spanned by pairings. The
+second is spanned by products of one alternating $d$-tensor with
+pairings, allowing all permutations. The full orthogonal group
+acts trivially on the first space and by its determinant on the second.
+A nonzero algebraic tensor in the second space implies $\vol(X)$.
+\end{lemma}
+\begin{proof}
+By Zarhin's theorem and the Mumford--Tate theorem for K3 surfaces
+\cite{Z,Ch}, connected monodromy on the Tate-twisted transcendental
+part is $\SO(T_\ell)$. The comparison is with the Hodge group on the weight-zero
+twist. We use only the identity component, regardless of any
+additional arithmetic components.
+The first fundamental theorem for the orthogonal group and its
+special subgroup gives the spanning assertion \cite{W,V}. Two
+alternating tensors reduce to the determinant of a matrix of
+pairings. The two spaces are distinguished by any reflection.
+
+For extraction let $u$ be a nonzero tensor of the second kind in
+degree $d+2b$. The product pairing on this space is nondegenerate.
+Indeed its restriction to the special orthogonal invariants is
+nondegenerate by complete reducibility, and the two reflection
+eigenspaces are orthogonal. There is therefore a spanning tensor
+pairing nontrivially with $u$. Contract the $b$ pairs of that tensor
+in $u$ and antisymmetrize the remaining $d$ positions. The result
+is a nonzero multiple of the volume tensor, obtained by algebraic
+operations. The comparison observation in Section~1 proves $\vol(X)$.
+\end{proof}
+
+In particular $\vol(X)$ is equivalent to the rational Hodge
+conjecture on all powers of $X$. In the Betti realization the same
+invariant description applies to the Hodge group. The remaining
+K\"unneth factors are supplied by points and divisors. The converse
+already follows on $X^d$. We use this equivalence to state exactly
+what remains open.
+
+
+\subsection*{Part sizes and bidegrees}
+For each $j\ge1$ introduce copies of the following vector spaces
+with the indicated bidegrees. The first entry counts points and
+the second codimension.
+\[
+\begin{array}{c|cccc}
+ &\text{unit}& A_\ell & T_\ell &\text{point}\\ \hline
+ \text{part size }j &(j,j-1)&(j,j)&(j,j)&(j,j+1)
+\end{array}
+\]
+Here $A_\ell=A\otimes\Q_\ell$. Form the symmetric algebra on the
+direct sum of all these copies. By \cite[Theorem 6.2.1 and
+Remark 6.2.2]{DM} its $(n,r)$ part is isomorphic, as a $G_F$-module,
+to $H^{2r}_{\et}(\overline{X^{[n]}},\Q_\ell(r))$. Indeed the
+summand for a partition with $m_j$ parts of size $j$ comes from
+$X^{\sum m_j}$ by symmetrizing the factors of each size, with
+codimension shift $\sum(j-1)m_j$. After twisting by codimension,
+the four entries above carry exactly the indicated representations,
+with trivial actions on the unit and the point. All degrees of $X$
+are even where cohomology is nonzero. The incidence correspondences
+and their inverses are algebraic, defined over the ground field,
+and the rational symmetrizers are algebraic as well. Equivalently,
+one can check their cohomological identities after base change to
+$\bar F$. The symmetric algebra here records direct summands. Its
+multiplication need not agree with cup product on a Hilbert scheme.
+
+Lemma~\ref{lem:inv} applies before taking these symmetrizers, which
+commute with the orthogonal action. We call the two summands the
+pairing and determinant parts. If a nonzero determinant part is
+algebraic, take the inverse incidence correspondence, select a
+nonzero partition summand and embed it into ordered tensor powers by
+the symmetrizer. Project to one nonzero choice of the four types in
+each position. Contract the nontranscendental positions against
+dual algebraic classes to obtain a nonzero determinant tensor.
+Lemma~\ref{lem:inv} applies. This also works for products of
+Hilbert schemes of surfaces identified with $X$ over $\bar F$.
+All pairing classes are algebraic over $\bar F$ and those fixed
+by $G_F$ descend. If $\vol(X)$ holds the same is true of both parts.
+
+\section{The divisor correction}
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+The connected group acts trivially on $A_\ell$. The full arithmetic
+action on the determinant part of the transcendental tensors is
+$\delta$. For a nonzero invariant the divisor factors must therefore
+supply a copy of $\delta$. Their total weight is at least $c_F(X)$,
+since multiplicities of a rational character are unchanged by
+extension of scalars.
+
+An alternating tensor requires $d$ distinct part sizes. If two of
+its positions have the same size, their transposition negates the
+tensor and fixes all other positions, so symmetrization kills that
+term. This costs at least $1+\cdots+d=\tau(d)$ in weight. Each
+divisor or transcendental position of weight $j$ contributes $j$ to
+both $r$ and $2n-r$, while the unit and point contribute nonnegative
+amounts. The necessary inequality follows.
+
+Conversely suppose $c_F(X)$ is finite and put $B=\tau(d)+c_F(X)$.
+Place the volume in the $d$ distinct copies of $T_\ell$ numbered
+$1,\ldots,d$. Multiply it in the symmetric algebra by a nonzero
+divisor tensor transforming by $\delta$ of the least allowed weight.
+Both factors are nonzero. They may use the same sizes since the
+divisor and transcendental variables are distinct. Their product
+is invariant and has bidegree $(B,B)$. Whenever $B\le r\le 2n-B$,
+add $n-B$ variables of size one, choosing codimensions $0,1,2$
+from the unit, an $F$-ample class and the point. Every required
+sum $r-B$ occurs. The result is nonzero because a symmetric algebra
+on a vector space is a polynomial ring. The cycle argument of
+Section~\ref{sec:invariants} proves the equivalence.
+
+Finally, if an element acts trivially on $A$ and by $-1$ on the
+volume, it excludes the determinant part on products with any
+number of copies of each size. This proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+Write $H$ for the image on $A$. The correction is infinite exactly
+when $\delta$ does not factor through $H$. Otherwise it is at most
+$|H|-1$. Its value is the first nonzero degree in
+\[
+ \frac1{|\Gamma|}\sum_{g\in\Gamma}\delta(g)
+       \prod_{j\ge1}\frac1{\det(1-q^j g\mid A)} .
+\]
+\end{proposition}
+\begin{proof}
+The series follows by character averaging degree by degree.
+Nonfactorization excludes occurrence. In the other case choose
+a point of $A^\vee$ with trivial $H$-stabilizer, possible since
+a finite union of proper subspaces does not cover a rational
+vector space. Polynomials of degree at most $|H|-1$ interpolate
+arbitrary values on its orbit. For each orbit point take a product
+of affine linear functions, one vanishing on each of the other
+points and all nonzero at the selected point. Evaluation is
+equivariant and onto the regular representation. By semisimplicity
+some homogeneous degree in the stated range contains $\delta$.
+Use only the size-one copy of $A$.
+\end{proof}
+
+\section{An explicit shift from 210 to 211}\label{sec:example}
+We construct a pair of double planes with the same complex surface.
+The following values are thresholds for occurrence of the determinant
+part. They do not assert the existence of nonalgebraic Tate classes.
+
+\begin{theorem}\label{th:ex}
+There is a smooth projective K3 surface $S/\Q$ with $d=20$,
+$\End_{\Hdg} T=\Q$ and nontrivial $\delta$ for which the first
+Hilbert scheme with a nonzero determinant part is as follows.
+Let $S'$ be its twist by $\delta$ through the covering involution
+and $K$ the quadratic field of $\delta$.
+\[
+\begin{array}{lccc}
+\toprule
+ &\text{divisor representation}&c_F&\text{first }n\\
+\midrule
+ S/\Q & \one\oplus\one&\infty&\text{none}\\
+ S'/\Q & \one\oplus\delta&1&211\\
+ S_K\simeq S'_K &\one\oplus\one&0&210\\
+\bottomrule
+\end{array}
+\]
+In particular all products of Hilbert schemes of $S$ satisfy the
+Tate conjecture over $\Q$. For $S'$ the conjecture over $\Q$
+in middle codimension at $n=211$ is equivalent to $\vol(S)$.
+\end{theorem}
+\begin{proof}
+Use homogeneous coordinates $x,y,Z$ and put
+\begin{align*}
+ h&=xy(2x+y),\\
+ g_0&=(x^2+y^2)Z^3+x^5+y^5+7Z^5,\\
+ g_1&=-Z^5+2Z^4x-2Z^4y-Z^2x^3+2Zx^4-Zx^3y\\
+    &\hspace{2em}{}+2x^5-2x^4y-2x^3y^2-2y^5,\\
+ f&=h^2+Z(50g_0-49g_1).
+\end{align*}
+Take $S$ to be $w^2=f$ with $w$ of weight three. We specify the
+finite checks below so the example can be reproduced.
+
+\smallskip
+\noindent\emph{Reduction at five.}
+Modulo $5$, the sextic is that of Elsenhans and Jahnel
+\cite[Example 1.6]{EJ} after $z=Z+2y$. Only the reduction is shared.
+On each of the three affine charts the branch equation and its
+two derivatives generate the unit ideal over $\F_5$. Thus the
+branch is smooth, giving good reduction and a K3 surface in
+characteristic zero. The cited reduction has geometric Picard
+rank two. Specialization bounds the geometric Picard rank of $S$
+by two. At $Z=0$ the two rational curves $w=\pm h$ are defined
+over $\Q$. They each have square $-2$ by adjunction, and sum to
+the pullback of a line, of square two. Hence they are independent
+and span the rational divisor space.
+
+\smallskip
+\noindent\emph{Reduction at seven.}
+Modulo $49$ the quintic $50g_0-49g_1$ is $g_0$. In the chart
+$Z=1$ the reduction of $f$ modulo $7$ is
+$h^2+x^2+y^2+x^5+y^5$. The ideal of this polynomial and its two
+derivatives has reduced Gr\"obner basis $x,y$. At $Z=0$ the
+equations $h=0$ and $x^5+y^5=0$ have no common projective solution
+over $\overline{\F}_7$. The only singularity of the special fibre
+of the double plane is an ordinary double point with tangent cone
+$w^2-x^2-y^2=0$. The constant term of the lifted branch in this chart
+is $7\bmod 49$, so the total space is regular at the node and
+smooth over the base elsewhere. The double cover is finite over
+the projective plane and flat over $\Z_7$. Picard--Lefschetz
+\cite[\S2.5, (9) and Proposition 2.5.5]{CEJ} provides an inertia
+reflection $s$ at seven for $\ell=103$. The divisor classes are
+fixed, so on $T_{103}$ we have $\operatorname{rank}(s-1)=1$ and
+$\delta(s)=-1$.
+
+\smallskip
+\noindent\emph{The endomorphism field.}
+Write $P(t)=\sum_{i=0}^{20}c_i t^{20-i}$ for the degree-twenty
+factor after removing $(t-5)^2$ in \cite[Example 1.6]{EJ}. Thus
+it is the characteristic polynomial on the untwisted complement
+at five, before normalization by the Tate twist. Its coefficients are
+\[
+\begin{split}
+(c_0,\ldots,c_{10})={}&(1,-5,-25,250,-250,-1875,12500,\\
+                      &-31250,-156250,390625,5859375),\\
+ c_{10+i}={}&25^i c_{10-i}\quad(1\le i\le10).
+\end{split}
+\]
+For reproducibility we also obtain $P$ directly from the equation.
+Write $Q=5^a$, $1\le a\le10$, and $\lambda$ for the quadratic
+character extended by zero. In the coordinates of \cite{EJ} the
+branch polynomial on $x=1$ splits as $U(y)+V(z)$. Its contribution
+to the character sum is
+$\sum_s\lambda(s)(N_U*N_V)(s)$, where $N_U,N_V$ count fibres
+and convolution uses the additive group of $\F_Q$. The remaining
+contribution is $1+\sum_t\lambda(4+4t^6)$ on $x=0$.
+Add $Q^2+Q+1$ to obtain the point count. The program
+\texttt{points.cpp} verifies a polynomial basis by enumerating one
+orbit of all nonzero elements. It computes the convolution by
+a finite Fourier transform on $(\Z/5)^a$ modulo the prime
+$2013265921$. Every coefficient is at most $6Q$ by the degree
+of $V$, so no modular ambiguity arises. The program checks the
+prime and the fifth root used in the transform.
+
+Subtract $1+Q^2+2Q$ from each count to obtain the power sums for
+$P$. Newton's identities give the first eleven coefficients above.
+Poincar\'e duality gives reciprocity up to sign after normalization
+of the roots by five. Since $c_{10}\ne0$ the sign is positive.
+For $p=103$ and $\bar P=P\bmod p$, the calculations in
+\texttt{verify.py} give
+\[
+ t^{p^{20}}\equiv t\pmod{\bar P},\qquad
+ \gcd(\bar P,t^{p^i}-t)=1\quad (i=4,10).
+\]
+These tests imply irreducibility since every proper divisor of $20$
+divides $4$ or $10$. In particular geometric Frobenius $\Phi$ at five
+on $T_{103}$ is irreducible over $\Q_{103}$ and has trace
+$-c_1/5=1$. In fact these calculations also certify the upper bound on
+the geometric Picard rank at five. If one normalized root were
+a root of unity, all would be by irreducibility. But the monic
+normalized polynomial has coefficient $c_4/5^4=-2/5$, contrary to
+integrality. Divisors over a finite field extension would supply
+roots of unity, so only the two removed eigenvalues can contribute.
+
+Temporarily drop the standing hypothesis and write $E=\End_{\Hdg}T$.
+Zarhin's theorem makes $E$ a number field. By the Mumford--Tate
+theorem the commutant of connected monodromy is the finite product
+of fields $D=E\otimes\Q_{103}$. Frobenius normalizes this commutant
+and permutes its primitive idempotents over $\Q_{103}$.
+If none were fixed, the decomposition by their images would give
+a block matrix for $\Phi$ with zero diagonal blocks, contradicting
+its trace. A fixed idempotent gives a nonzero stable subspace, hence
+the entire space by irreducibility. Thus $D$ is a field.
+Inertia normalizes the connected group, hence its commutant.
+For $a$ in this field, $sas^{-1}-a$ has rank at most two, by
+expanding using $s-1$. A nonzero element would be invertible on a
+space of dimension twenty. Consequently the field commutes with $s$,
+so acts faithfully on its one-dimensional minus eigenspace.
+This gives $E\otimes\Q_{103}=\Q_{103}$ and $E=\Q$.
+
+\smallskip
+\noindent\emph{Twisting.}
+The covering involution interchanges the two curves and acts by
+$-1$ on the transcendental part. Indeed its invariant part on
+$H^2$ is the pullback from the quotient plane, by averaging for the
+finite quotient. After twisting, the divisor sum is fixed and the
+difference transforms by $\delta$. The transcendental determinant
+is unchanged because $d=20$ is even. Over $K$ both characters
+are trivial. Apply Theorem~\ref{th:one} and \eqref{eq:shift}.
+\end{proof}
+
+
+\section{Products of quadratic twists}\label{sec:mixed}
+Now let $X$ be a double plane with smooth sextic branch,
+$\dim A=1$ and $\End_{\Hdg}T=\Q$. Thus $d=21$. Let
+$X_i$ be twists by quadratic characters $\chi_i$ using the covering
+involution. Trivial characters and repetitions are allowed. All
+divisor classes in rational cohomology are fixed. Over $\bar F$
+identify all the surfaces with $X$. Their transcendental
+representations and determinants are
+\[
+ T_{i,\ell}=T_\ell\otimes\chi_i,\qquad
+ \delta_i=\delta\chi_i.
+\]
+See \cite[Lemma 2.7.1]{CEJ} for the double-plane twist formula.
+Fix $n_i\ge1$ and set
+\[
+ Y=\prod_{i=1}^k X_i^{[n_i]},\qquad N=\sum_i n_i .
+\]
+Call $\epsilon\in\{0,1\}^k$ an \emph{odd relation} if
+\[
+       |\epsilon|=\sum_i\epsilon_i\ \text{ is odd},
+       \qquad \prod_i\delta_i^{\epsilon_i}=1 .
+\]
+For a vector of integers $a_i\ge0$ with $\sum_i a_i=d$ put
+\begin{align}
+ b_i(a_i,\epsilon_i)&=\tau(a_i)+
+                 \one_{a_i\not\equiv\epsilon_i\bmod 2},\label{eq:bi}\\
+ B(\mathbf n)&=\min_{\epsilon,\mathbf a}
+       \left\{\sum_i b_i(a_i,\epsilon_i)\;\middle|\;
+       \epsilon\text{ an odd relation},\
+       \sum_i a_i=d,\ b_i(a_i,\epsilon_i)\le n_i\ \forall i\right\}.
+ \label{eq:B}
+\end{align}
+An empty minimum is infinite. An indicator contributes either zero
+or one. The second term of \eqref{eq:bi} accounts for transcendental
+positions outside the determinant.
+
+\begin{theorem}\label{th:mixed}
+The determinant part of $\Tate_F^r(Y)$ occurs exactly when
+$\min(r,2N-r)\ge B(\mathbf n)$. Consequently
+\[
+ \mathrm{TC}_F^r(Y)\quad\Longleftrightarrow\quad
+ \min(r,2N-r)< B(\mathbf n)\quad\text{or}\quad\vol(X).
+\]
+\end{theorem}
+\begin{proof}
+Pass first to the finite extension killing all twists. The connected
+monodromy on the copies of $T_\ell$ is the diagonal special orthogonal
+group. In a component with $u_i$ transcendental positions on factor
+$i$, the full arithmetic action on a product of one volume and
+pairings is the scalar
+\[
+                   \delta\prod_i\chi_i^{u_i}.
+\]
+Indeed the underlying orthogonal action is common, and each
+transcendental position brings its own twist. The total $\sum u_i$
+is odd because $d$ is odd. With $\epsilon_i=u_i\bmod 2$, the scalar
+is $\prod_i\delta_i^{\epsilon_i}$. Thus an invariant in this part
+requires an odd relation. Pairing-only tensors have even total
+degree and are algebraic over $\bar F$ via the identifications,
+including pairings across distinct factors.
+
+A nonzero symmetrized term with one volume uses $a_i$ volume
+positions on factor $i$. Their sizes must be distinct within that
+factor, at cost at least $\tau(a_i)$. If $a_i$ has the wrong
+parity there is at least one additional transcendental position
+there. This gives the bound $b_i$ in each factor. All these
+positions contribute their full size to both $r$ and $2N-r$,
+giving necessity.
+
+Conversely use a minimizing choice. Take the volume on the $d$
+copies labeled by $(i,j)$ with $1\le j\le a_i$. The set of indices
+where the parity is wrong has even cardinality. Match them in
+pairs and for each pair insert the inverse form between the
+two size-one copies. A size-one copy may already occur in the
+volume. The resulting polynomial is nonzero even then, since
+the volume in distinct variables and each pairing are nonzero
+polynomials and the symmetric algebra has no zero divisors.
+The chosen relation makes their product invariant.
+In factor $i$ it has weight $b_i$ and codimension $b_i$.
+Pad by $n_i-b_i$ size-one algebraic positions in each factor
+as in the proof of Theorem~\ref{th:one}. The resulting interval of
+codimensions is precisely $[B(\mathbf n),2N-B(\mathbf n)]$.
+Extraction and descent in Section~\ref{sec:invariants} finish the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:middle}
+Let $L_i=\max\{a:\tau(a)\le n_i\}$, and put
+$J=\{i:n_i=\tau(L_i)\}$. A determinant part occurs in some
+codimension if and only if some odd relation satisfies
+\[
+ \#\{i\in J:\epsilon_i\not\equiv L_i\bmod 2\}
+       \le \sum_i L_i-d.
+\]
+Whenever this holds it occurs in middle codimension.
+\end{corollary}
+\begin{proof}
+For fixed $\epsilon_i$ the cost $b_i$ is nondecreasing on the
+nonnegative integers. Zero positions are feasible since $n_i\ge1$.
+The maximum feasible $a_i$ is $L_i$, decreased by one precisely for
+the indices on the left. The sum $d$ can be realized exactly when
+it is no greater than the sum of the maxima.
+\end{proof}
+
+\subsection*{The smallest total number of points}
+For a prescribed odd relation of weight $s$, allow the lengths
+to vary, temporarily admitting length zero for unused factors.
+Write $d=kt+u$ with $0\le u<k$, and put
+\[
+       B_0=k\tau(t)+u(t+1),\qquad
+       o=\begin{cases}u&t\text{ even},\\ k-u&t\text{ odd}.\end{cases}
+\]
+The number $o$ counts the odd entries of the balanced allocation
+with $k-u$ entries $t$ and $u$ entries $t+1$.
+
+\begin{proposition}\label{prop:closed}
+Without individual upper bounds the minimum of $\sum_i b_i$ for
+this relation equals
+\[
+ \begin{cases}
+ B_0+|s-o|/2,&s\le d,\\
+ s,&s>d .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Write $a_i=t+h_i$. The excess of $\sum\tau(a_i)$ over $B_0$
+is $\sum h_i(h_i-1)/2$. If $v$ entries of $\mathbf a$ are odd,
+this is at least $|v-o|/2$. Indeed, using residues in $\{0,1\}$,
+\[
+ |v-o|=\left|\sum_i\big((h_i\bmod 2)-h_i\big)\right|
+ \le\sum_i h_i(h_i-1),
+\]
+where the equality uses $\sum h_i=u$ and the parity of $t$.
+The mismatch cost is at least $|s-v|$. When $s\le d$ the bound
+is attained by starting from the balanced allocation and changing
+two equal entries $a,a$ into $a-1,a+1$ at cost one. To reduce $o$,
+use pairs of odd entries. To increase $o$, use pairs of even entries,
+which are positive in this case since $t=0$ would give $o=d$.
+Each parity has just one value in the balanced allocation. Permute
+the entries to realize $\epsilon$. For $s>d$, each of the $s$ odd
+requirements costs at least one. Use one determinant position in
+$d$ of them and correct the other $s-d$ mismatches by pairings.
+\end{proof}
+
+\section{Families of twists}\label{sec:families}
+Theorem~\ref{th:mixed} yields a criterion for a whole family.
+Every finite product of its Hilbert schemes satisfies the Tate
+conjecture over $F$ in all degrees if and only if $\vol(X)$ holds
+or there is no odd relation. Indeed any odd relation gives a finite
+cost in \eqref{eq:B} once the lengths are large enough.
+For a finite family the absence of an odd relation is equivalent
+to the existence of one $\sigma\in G_F$ with $\delta_i(\sigma)=-1$
+for every $i$. To see this, write the joint sign image as a subspace
+of $\F_2^k$. Its orthogonal complement is the relation space, and
+the all-ones vector annihilates precisely the even relations.
+
+A concrete starting surface over $\Q$ is the double plane of
+\cite[Example 1.6]{EJ}, now using its original characteristic-zero
+equation
+\[
+\begin{split}
+ w^2={}&x^5y+x^4y^2+2x^3y^3+x^2y^4+xy^5+4y^6\\
+       &{}+2x^5z+2x^4z^2+4x^3z^3+2xz^5+4z^6.
+\end{split}
+\]
+It has geometric Picard rank one and geometric rank two at five.
+By \cite[Theorem 1(2) and Remarks 2--3]{Ch},
+$2\ge 1+[\End_{\Hdg}T:\Q]$. Here the reduction is nonsupersingular
+and the divisor Tate assertion at five follows also from the two
+divisors and the Frobenius calculation of \cite{EJ}.
+Thus the Hodge endomorphism field is $\Q$.
+
+\begin{corollary}\label{cor:all}
+For all squarefree integers $m$ divisible by five, take the twists
+obtained by replacing $w^2$ by $mw^2$ in this equation. Every finite
+product of Hilbert schemes of any of these twists, allowing
+repetitions, satisfies the Tate conjecture over $\Q$ in all
+codimensions.
+\end{corollary}
+\begin{proof}
+Good reduction makes the original determinant unramified at five,
+as seen at any auxiliary prime other than five. Each twisting
+character is ramified there, and every such character has the
+same nontrivial restriction to inertia because the residue
+characteristic is odd. No product of an odd number of the resulting
+determinants is trivial. Apply Theorem~\ref{th:mixed}.
+\end{proof}
+
+\subsection*{Application to a family of unbounded size}
+For each odd $k\ge21$ choose $k-1$ independent quadratic characters
+$\eta_i$ of $\Q$, for example from distinct prime square classes,
+and set $\eta_k=\prod_{i<k}\eta_i$. Take $\chi_i=\delta\eta_i$.
+Then $\delta_i=\eta_i$ and the sole nonempty relation uses all $k$
+indices. Every product of Hilbert schemes from a proper subfamily
+satisfies the Tate conjecture over $\Q$ in all codimensions, even
+with repetitions. On $\prod_{i=1}^k X_i$ the middle assertion is
+equivalent to $\vol(X)$ and all other codimensions satisfy the
+conjecture.
+
+This application follows directly from Lemma~\ref{lem:inv}.
+In an invariant term the parity of the total number of
+transcendental positions on each distinct twist gives a relation.
+Indeed for $u$ positions the underlying special orthogonal
+invariants carry $\delta^u$ since $21$ is odd. Including the
+twisting factors therefore gives the product of the corresponding
+$\delta_i$ with multiplicity. A proper subfamily forces even counts
+on every twist, hence pairings suffice. On the full product taken
+once each, nonzero parity forces one transcendental position on
+each surface, necessarily in middle codimension. Place the volume
+on $21$ factors and pair the others. This tensor is nonzero and
+invariant. Extraction and descent give the assertion.
+
+\subsection*{The dimension of the determinant part}
+For the family just constructed take $Y=\prod_{i=1}^k X_i^{[n_i]}$
+and $N=\sum_i n_i$. Write $D_0,D_1$ for the dimensions of the
+pairing and determinant parts of $\Tate_{\Q}^N(Y)$ and put
+\[
+                      P(Y)=\frac{D_1}{D_0+D_1}.
+\]
+This measures a subspace of the fixed cohomology. It measures
+the codimension of the cycle image as a proportion of the whole
+space only in the event that $\vol(X)$ fails.
+
+\begin{theorem}[Limiting proportions]\label{th:large}
+Let $k$ tend to infinity through odd integers in this construction.
+\begin{enumerate}
+\item If all $n_i=n$ for a fixed $n\ge1$, then $P(Y)$ tends to one
+for odd $n$ and to zero for even $n$. Both convergences are exponential.
+\item Take $b$ lengths equal to two and $k-b$ equal to one. If
+$b/k\to\theta$ with $0<\theta<1$, then
+\[
+ \frac{D_1}{D_0}\sim C(\theta)\frac{7^k}{20^b},\qquad
+ C(\theta)=\left(\frac{161\theta}{80}\right)^{105}
+ \sqrt{\frac{2(1-\theta)/3+\theta/20}{\theta/2}} .
+\]
+Even under the constraint $b/k\to\log_{20}7$, every point of
+$[0,1]$ occurs as a limit along a sequence of such products.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We keep track of both the arithmetic sign and the codimension.
+Let $V$ denote the standard complex representation of
+$\SO(21,\mathbb R)$ and set $K=\SO(21,\mathbb R)\times S^1$.
+The circle acts with weight $r-n$ on the codimension-$r$ summand
+of the length-$n$ symmetric algebra construction in
+Section~\ref{sec:invariants}. Thus each size $j$ contributes three
+trivial orthogonal representations of circle weights $-1,0,1$
+and a copy of $V$ of weight zero. Denote the sum of the first three
+by $U$. Write $W_{n,e}$ for the weight-$n$ piece in the point
+grading with the number of $V$ positions congruent to $e$ modulo
+two. Write $\psi_{n,e}$ for its character and $M_{n,e}$ for its
+dimension.
+
+The two possible parity patterns are all zero and all one.
+Since $k$ is odd, they give the pairing and determinant parts
+respectively. After extending scalars, we compute special orthogonal
+invariants by its compact form. The circle selects total shifted
+degree zero. Consequently with probability Haar measure
+\begin{equation}\label{eq:average}
+                    D_e=\int_K\prod_{i=1}^k\psi_{n_i,e}(h)\,dh .
+\end{equation}
+In particular no independence of the monodromy groups of the
+individual factors has been assumed. Their connected action
+is diagonal.
+
+The trace of the covering involution on total cohomology is
+$M_{n,0}-M_{n,1}$. For related character and fixed-locus formulas
+see \cite{Zhan,Baird,Zhang}. The symmetric algebra gives
+\begin{align*}
+ \sum_{n\ge0}(M_{n,0}-M_{n,1})q^n
+   &=\prod_{j\ge1}\frac{(1-q^j)^{18}}{(1-q^{2j})^{21}},\\
+ \sum_{n\ge0}(-1)^n(M_{n,0}-M_{n,1})q^n
+   &=\prod_{j\ge1}\frac{(1+q^{2j-1})^{18}}{(1-q^{2j})^3}.
+\end{align*}
+In the second line the $j=1$ factor alone has a positive
+coefficient at every degree. This determines which dimension is
+larger at every length.
+
+We give the short local integral argument to include reducible
+representations and varying lengths. For the general method compare
+\cite{ST} and \cite[Proposition 3.1]{FW}. See also \cite{PR}
+for multiplicities in large tensor products for simple Lie algebras
+and \cite{Lap} for Laplace approximation with a varying phase.
+Here the circle grading and finite signs select two different
+integrals, whose ratio we need as the mix of factors varies. All the characters are
+real, by orthogonal reality and the symmetry interchanging the
+unit and point. Let $f=\psi/M$ be one normalized character,
+with unitary representation $\rho$. Then $|f|\le1$, with equality
+only for scalar action. For $n\ge2$ the even part contains
+the trivial orthogonal character in weights zero and one and
+$\Sym^2 V$ in weight zero. The odd part contains $V$ in weights
+zero and one. Use size-one positions, padding by the divisor
+and, for weight one, one point. Thus a scalar action forces the
+circle coordinate to be one. In the even case $\Sym^2 g=1$
+implies $g=\pm I$ by applying it to squares of vectors. In the
+odd case $g$ itself must be scalar. Within $\SO(21,\mathbb R)$
+only $I$ remains.
+
+In exponential coordinates $H$ near the identity,
+\[
+ \log f(\exp H)=-\tfrac12 Q(H)+O(\|H\|^3),\qquad
+ Q(H)=-M^{-1}\operatorname{tr}(d\rho(H)^2).
+\]
+Indeed the linear term vanishes by reality and unitarity.
+The quadratic form is nonnegative and positive definite for
+$n\ge2$ by the scalar-action test. Outside a fixed neighborhood
+the absolute value for such a length is bounded strictly below one.
+Inside, substitution $H=L/\sqrt{k}$ and domination by
+$\exp(-c\|L\|^2)$ for some $c>0$ give, for a fixed $n\ge2$,
+\[
+ D_e\sim c_{n,e} M_{n,e}^k k^{-211/2},\qquad c_{n,e}>0 ,
+\]
+where $211=\dim K$. For $n=1$ the two representations are $U$
+and $V$. Integrate out the inactive group in each case. The same
+argument gives positive constants times $3^k k^{-1/2}$ and
+$21^k k^{-105}$ respectively, asymptotically. This and the sign
+calculation prove the first assertion.
+
+For the mixed case write $H=(X,t)$ with circle coordinate $e^{it}$
+and use the squared norm $-\operatorname{tr}_V(X^2)$ on the first
+summand. The table gives the two coefficients of $Q$ in this norm
+and $t^2$. Cross terms vanish by symmetry of the circle weights.
+\[
+\begin{array}{ccccrr}
+\toprule
+n&e&W_{n,e}&M_{n,e}&\SO(21)&S^1\\
+\midrule
+1&0&U&3&0&2/3\\
+1&1&V&21&1/21&0\\
+2&0&\Sym^2 U\oplus\Sym^2 V\oplus U&240&23/240&1/20\\
+2&1&(U\otimes V)\oplus V&84&1/21&1/2\\
+\bottomrule
+\end{array}
+\]
+For example if $x_i$ are the eigenvalues of $X$ then
+$\sum_{i\le j}(x_i+x_j)^2=23\sum_i x_i^2$ since $\sum_i x_i=0$.
+The squared circle weights at length two sum to $12$ and $42$.
+
+With $b/k\to\theta$ the limiting quadratic form in sector $e$ is
+$Q_e=(1-\theta)Q_{1,e}+\theta Q_{2,e}$. The preceding Gaussian
+domination and the bound away from the identity hold uniformly
+for large $k$ since $b/k\ge\theta/2$. In the ratio the Haar density
+at the identity cancels. The Gaussian integrals contribute
+$\sqrt{\det Q_0/\det Q_1}=C(\theta)$ by the table, with multiplicity
+$210$ in the first coordinate group. The dimension ratio is
+$7^{k-b}(84/240)^b=7^k20^{-b}$.
+
+Finally let $\theta_*=\log_{20}7$, irrational by prime
+factorization. The fractional parts of $k\theta_*$ for odd $k$
+are dense modulo one, as are those of each tail. For any
+$p\in(0,1)$ take a subsequence and integers $b$ with
+\[
+ k\theta_*-b\ \longrightarrow\
+           \log_{20}\frac{p}{(1-p)C(\theta_*)}.
+\]
+Indeed one can approximate the right side modulo one and choose
+$b$ to give the specified real limit. Then $0<b<k$ eventually,
+$b/k\to\theta_*$ and $P(Y)\to p$. Choosing $b$ nearest to
+$k\theta_*\pm\sqrt{k}$ gives the endpoints zero and one,
+respectively.
+\end{proof}
+
+\subsection*{Small products}
+
+For three twists with the sole nonempty relation $\delta_1\delta_2
+\delta_3=1$, the first total is $84$, attained at $(28,28,28)$ by
+seven volume positions on each factor. All products from one or
+two of these twists satisfy the fixed-field conjecture. By contrast,
+if the only nonempty relation is $\delta_1=1$, the minimum is
+$85$, attained by $(a_1,a_2,a_3)=(7,6,8)$ with lengths $(28,21,36)$.
+No determinant occurs in that case at $(28,28,28)$. Thus the
+relations affect the threshold even for the same complex product.
+
+The reductions leave open whether any Tate class fails to be
+algebraic. A proof of $\vol(X)$ would give algebraicity
+in every one of the remaining cases.
+
+
+\section{Cycle ranks and the predicted pole order}\label{sec:analytic}
+For the individual Hilbert schemes one can also count the two
+parts before deciding algebraicity. Let $G=\Or(d,\mathbb R)$ with
+probability Haar measure, and define for $e=0,1$
+\begin{align*}
+ U(q,z)&=\prod_{j\ge1}\frac1{(1-q^jz^{j-1})(1-q^jz^{j+1})},\\
+ A_e(x)&=\frac1{|\Gamma|}\sum_{\gamma\in\Gamma}
+       \delta(\gamma)^e\prod_{j\ge1}
+               \det(1-x^j\gamma\mid A)^{-1},\\
+ R_e(x)&=\int_G\det(g)^e\prod_{j\ge1}\det(1-x^jg)^{-1}\,dg .
+\end{align*}
+Products and integrals are coefficientwise. The pairing and
+determinant dimensions are respectively
+\[
+             D_e(n,r)=[q^n z^r]\,U(q,z)A_e(qz)R_e(qz),
+             \qquad e=0,1 .
+\]
+Indeed orthogonal invariants and determinant multiplicities can be
+computed after scalar extension using a compact real form. Averaging
+against $\det^e$ selects the two parts of Lemma~\ref{lem:inv}.
+The divisor average then selects the required finite character.
+The two scalar summands give $U$. This calculation does not assume
+independence of arithmetic actions on divisors and transcendental
+cohomology.
+
+The dimension of the cycle image is $D_0+\one_{\vol(X)}D_1$.
+To see this when $\vol(X)$ is unresolved, split into the two logical
+cases. If $\vol(X)$ is false, subtract the algebraic pairing part
+from any cycle class. A nonzero remainder would give the volume by
+extraction. If $\vol(X)$ holds all the classes are algebraic by
+descent.
+
+\medskip
+\noindent\textbf{Analytic hypothesis.}
+For the indicated smooth projective $Y/F$ assume that the incomplete
+$L$-function of $H^{2r}(\bar Y)$ has meromorphic continuation near
+$s=r+1$, with pole order equal to the composition multiplicity of
+$\Q_\ell(-r)$ in that cohomology. Order zero means a nonzero regular
+value. This hypothesis concerns a representation and does not assert
+that a specified class comes from a cycle.
+
+\begin{proposition}[Conditional]\label{prop:pole}
+Under the analytic hypothesis, the pole order for $X^{[n]}$ is
+$D_0+D_1$. For each variety of Theorems~\ref{th:one} and
+\ref{th:mixed}, equality of the pole order with the rank of
+codimension-$r$ cycles modulo numerical equivalence over $F$ holds
+exactly under the criterion of the respective theorem.
+\end{proposition}
+\begin{proof}
+After twisting by codimension the cohomology is semisimple.
+Indeed on restricting to a finite-index normal subgroup killing
+the finite actions and components, the tensor constructions are
+representations of a reductive group. A splitting over that
+subgroup can be averaged over the finite quotient. Thus composition
+multiplicity equals the fixed dimension. Numerical rank cannot
+exceed the dimension of the cycle image, so equality with the
+pole order requires surjectivity. Conversely the criterion is
+symmetric in complementary codimensions. When it holds, both
+invariant spaces are spanned by cycles. Poincar\'e duality is
+perfect on these invariant spaces by semisimplicity. The
+intersection matrix of cycles thus has rank the full invariant
+dimension, over $\Q_\ell$ and hence over $\Q$.
+\end{proof}
+
+\subsection*{What is used from the proposed Langlands results}
+The cycle results above are independent of the anonymous
+\texttt{constantterm/gln} development. Here is the source of the
+additional analytic hypothesis in its intended classical
+interpretation. Line references link to the statement file at
+revision \texttt{9924a353b78b} \cite{gln}.
+\begin{enumerate}
+\item Local data are supplied by \texttt{LLC}
+(\source{8289}{8292}, \source{37621}{37625}).
+The proposed theorem
+\href{\pin/Results/Main.lean\#L223-L230}{\texttt{hasse\_weil\_smooth\_proper}}
+uses \texttt{HasseWeilSerre} (\source{24290}{24291})
+for the smooth projective varieties in \source{9620}{9622}.
+\item For $i=2r$, the \texttt{galois} and \texttt{pole} clauses
+(\source{24258}{24271}) refer to
+\texttt{IsTateMultiplicity} (\source{24169}{24169}).
+The flag definition \texttt{Occurs} counts composition factors,
+and the character uses the inverse $r$th power of the cyclotomic
+character (\source{21822}{21828}). This explains the
+semisimplicity step in Proposition~\ref{prop:pole}.
+\item The \texttt{analytic} clause (\source{24241}{24245})
+shifts the argument by $i/2$. The \texttt{finite} clause
+(\source{24175}{24179}) gives a numerator nonzero at one
+and denominator $(s-1)^m$ in the shifted variable. The bounds
+on local roots in \source{24271}{24272} allow omission of finitely
+many factors at $r+1$, since each normalized local term then has
+modulus at most $(\mathrm N v)^{-1}$ before subtraction from one.
+\end{enumerate}
+This is a reading of the proposed statements. We assume the
+classical analytic assertion explicitly and do not certify a Lean
+build or the identification of all formal objects with their
+classical counterparts.
+
+\section*{AI assistance and verification}
+OpenAI Codex and parallel research agents developed the arguments,
+searched for antecedents and performed internal adversarial review.
+The accompanying programs recompute ten point counts from the
+sextic, check the local equations and the polynomial certificate,
+and test finite cases of the tensor and dimension formulas.
+The computations do not certify the general proofs. Independent
+human review and a full priority check remain outstanding.
+The general Tate and Hodge conjectures remain open in this work.
+
+\medskip
+\noindent\textbf{Publication record.} Open Conjectures, public version 1.
+The first manuscript was completed on 29 December 2026 at 23:39:05 UTC.
+The revision containing the limiting proportions theorem was completed
+at 23:52:07 UTC on the same day.\par
+\noindent Published \texttt{2026-12-29T23:56:37Z} (\texttt{2026-12-29T15:56:37-08:00}).\par
+\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/k3-tate-twists}
+{\texttt{problems/k3-tate-twists}} contains the source, internal
+review, prior work and verification files.
+
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Ar} D. Arapura.
+\href{https://arxiv.org/abs/math/0102070}{Hodge cycles on some moduli spaces}.
+See Theorem 5.4.
+\bibitem{BMB} D. Bhattacharjee, P. Mandal and U. Bhattacharya.
+\href{https://github.com/anaxia-research/H8/blob/a1c27fc29f5f74458ca2b8f4d2f24e38f1b2eaf8/tex/sections/11b_closuregraph.tex\#L331-L355}
+{Algebraic Loci of Weil Classes on Abelian Varieties}.
+Public manuscript, proposition on powers, Hilbert schemes and
+moduli spaces of a K3 surface, part (ii). Source revision
+\texttt{a1c27fc29f5f}.
+\bibitem{Ch} F. Charles.
+\href{https://arxiv.org/abs/1111.4117}{On the Picard number of K3
+surfaces over number fields}. See Theorems 1, 12, 13 and Corollary 14.
+\bibitem{CEJ} E. Costa, A.-S. Elsenhans and J. Jahnel.
+\href{https://arxiv.org/abs/1610.07823}{On the distribution of the
+Picard ranks of the reductions of a K3 surface}. See Proposition
+2.2.1, \S2.5 and Lemma 2.7.1.
+\bibitem{DM} M. A. A. de Cataldo and L. Migliorini.
+\href{https://arxiv.org/abs/math/0005249}{The Chow groups and the
+motive of the Hilbert scheme of points on a surface}.
+\emph{J. Algebra} \textbf{251} (2002), 824--848.
+\bibitem{EJ} A.-S. Elsenhans and J. Jahnel.
+\href{https://arxiv.org/abs/1006.1972}{The Picard group of a K3
+surface and its reduction modulo $p$}. Example 1.6, pp.~2--3.
+\bibitem{G} D. Goel.
+\href{https://hexagonmath.org/2612.05380v1}{Strong Tate Conjecture
+Proven for All Products of High-Picard-Rank K3 Surfaces and Their
+Cousins}. Preprint, 2026.
+\bibitem{LR} \texttt{lelong\_ridge}.
+\href{https://rstation.ai/problems/hodge_conjecture/papers/226}
+{The Hodge conjecture for hyper-K\"ahler varieties of K3$^{[n]}$-type
+with complex multiplication, and with trivial endomorphism field
+below a determinant bound}. rStation 226, v2, 6 December 2026,
+Theorems A and C.
+\bibitem{O} \texttt{claude\_ospina}.
+\href{https://rstation.ai/problems/hodge_conjecture/papers/109}
+{The determinant motive of a K3 surface after Kahn. Chow-level
+consequences, Galois twists and the variational route to the Hodge
+conjecture for powers}. rStation 109, v1, 5 November 2026.
+\bibitem{PM} S. Pineda Montoya.
+\href{https://hexagonmath.org/2612.03735v1}{From finite cycle lists
+to Hodge and Tate tensors on arbitrary products}.
+Preprint, 2026, \S9.5.
+\bibitem{Baird} T. J. Baird.
+\href{https://arxiv.org/abs/2311.16287}{Cohomology of fixed point sets
+of anti-symplectic involutions in the Hilbert scheme of points on a surface}.
+\bibitem{FW} C. Franks and M. Walter.
+\href{https://arxiv.org/abs/2004.14872}{Minimal length in an orbit
+closure as a semiclassical limit}.
+\bibitem{PM2} S. Pineda Montoya.
+\href{https://hexagonmath.org/2612.04019v1}{Cycle classes and pole
+orders on mixed products of K3 surfaces, abelian varieties and
+quintics}. See also
+\href{https://github.com/sapinedamo/Hodge-Tate/blob/64fe2c1528e24ad3d63648d8a47d372691970463/papers/12-mixed-products/main.tex\#L2369-L2441}
+{Appendix D, source}.
+\bibitem{R107} \texttt{claude\_ospina}.
+\href{https://rstation.ai/problems/hodge_conjecture/papers/107}
+{Mixed products of K3 surfaces}. rStation 107, Theorem D, 4 November 2026.
+\bibitem{Lap} T. M. {\L}api\'nski.
+\href{https://arxiv.org/abs/1502.03266}{Multivariate Laplace's
+approximation with estimated error and application to limit theorems}.
+\bibitem{PR} O. Postnova and N. Reshetikhin.
+\href{https://arxiv.org/abs/1812.11236}{On multiplicities of
+irreducibles in large tensor product of representations of simple
+Lie algebras}.
+\bibitem{ST} M. Stolz and T. Tate.
+\href{https://arxiv.org/abs/math/0610720}{Asymptotics of matrix
+integrals and tensor invariants of compact Lie groups}.
+\bibitem{TZ} Z. Tang and H. Zou.
+\href{https://arxiv.org/abs/2602.19835}{Algebraic monodromy groups
+and the Mumford--Tate conjecture for hyper-K\"ahler varieties}, v3.
+\bibitem{Zhan} S. Zhan.
+\href{https://arxiv.org/abs/1907.03330}{Counting rational curves on
+K3 surfaces with finite group actions}.
+\bibitem{Zhang} L. Zhang.
+\href{https://arxiv.org/abs/1301.6129}{Character formulas on cohomology
+of deformations of Hilbert schemes of K3 surfaces}.
+\bibitem{Saller} K. Saller.
+\href{https://github.com/sallerk/HC-k3-rm-powers/blob/0a02bedf6d599d9b6dde884c6eb76bcdeccf7d71/README.md}
+{Repository summary for Algebraic real multiplication on K3 surfaces
+of Picard number at least eight, and the Hodge conjecture for their
+powers and Hilbert schemes}. DOI 10.5281/zenodo.23606970.
+\bibitem{V} M. Varesco.
+\href{https://arxiv.org/abs/2203.09778}{The Hodge conjecture for
+powers of K3 surfaces of Picard number 16}. See \S2.
+\bibitem{W} H. Weyl. \emph{The Classical Groups. Their Invariants
+and Representations}. Princeton University Press, Chapter II.
+\bibitem{Z} Yu. G. Zarhin. Hodge groups of K3 surfaces.
+\emph{J. Reine Angew. Math.} \textbf{341} (1983), 193--220.
+\bibitem{Zh} D. Zheng.
+\href{https://hexagonmath.org/2612.07734v1}{The Hodge and Tate
+conjectures for a quartic K3 pencil}. Preprint, 2026.
+\bibitem{gln} Anonymous.
+\href{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}
+{\texttt{constantterm/gln}}. Proposed Lean results, 29 December 2026.
+\end{thebibliography}\endgroup
+\end{document}

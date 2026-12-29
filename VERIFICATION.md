@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:55:13Z` (`2026-12-29T15:55:13-08:00`)
+Last updated: `2026-12-29T23:56:37Z` (`2026-12-29T15:56:37-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 204 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 205 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -804,6 +804,14 @@ Run `sh verify.sh` in each paper directory with Python 3.10 or later and asserti
 | [203. The least prime in a progression and a sharp Fourier inequality](problems/least-prime/) | Checks the rational test integrals, three prime-count bounds and two brackets for the extremal equation. |
 | [204. Positive lower density in the Shanks–Rényi prime number race](problems/prime-races/) | Checks 3,125 signed entries, ordering coverage, Hardy function signs, phase margins and scalar bounds. The integer relations among zero ordinates remain untested. |
 
+### Preprint 205
+
+Run `sh verify.sh` in [the paper directory](problems/k3-tate-twists/) with a C++17 compiler, Python 3.10 or newer and SymPy. The script recomputes ten finite-field point counts from the sextic and compares both computational transcripts with the supplied files.
+
+| Paper | Checks |
+|---|---|
+| [205. Tate classes on Hilbert schemes of quadratic twists of K3 surfaces](problems/k3-tate-twists/) | Checks local equations and the Frobenius polynomial, 11,630 model bidegrees, 49 unrestricted minima, the sign identity through length 64 and the Hessian constants. The general cycle and limit arguments require mathematical review. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -821,4 +829,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 204 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 205 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
