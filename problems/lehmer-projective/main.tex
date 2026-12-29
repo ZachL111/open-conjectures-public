@@ -1,0 +1,1414 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Prime zeros of Ramanujan tau and projective character bounds},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Prime zeros and projective characters}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\muf}{\mu_{\rm ST}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Prime zeros of Ramanujan's tau function\\[3pt] and projective character bounds\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:47:30 UTC (15:47:30 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+
+\begin{abstract}
+How many zeros can individual character estimates exclude?
+We construct integral sequences indexed by the primes which obey
+the weight-twelve Hecke recurrence, agree with Ramanujan's $\tau$
+modulo any one fixed integer, and satisfy simultaneous estimates
+for projective and symmetric power characters. Their number of
+prime zeros up to $x$ has order
+\[
+       B(x)=\frac{x^{3/4}}{\sqrt{\log x\,\log\log x}}.
+\]
+This is the largest order allowed by the stated tests. We also
+determine the sharp order in shorter intervals in terms of their
+prime count. Under additional analytic hypotheses, using smooth
+tests, we can impose determinant $p^{11}$ and make the matrix trace
+agree with the chosen integer modulo one prescribed auxiliary
+modulus up to $p^{4-\eps}$ at each prime $p$. We do not assert that
+these sequences are modular. Lehmer's conjecture remains open.
+\end{abstract}
+
+\section{Results}
+
+Write
+\[
+ \Delta(z)=q\prod_{j\ge1}(1-q^j)^{24}=\sum_{n\ge1}\tau(n)q^n,
+ \qquad q=\exp(2\pi iz).
+\]
+Lehmer's conjecture \cite{leh} asserts that $\tau(n)\ne0$ for every positive
+integer $n$. It suffices to exclude prime zeros. Indeed, if
+$\tau(p^r)=0$, the Hecke recurrence gives a root of unity $\zeta$
+as the ratio of the roots of $t^2-\tau(p)t+p^{11}$. The repeated
+root case cannot give zero. Thus
+$\tau(p)^2/p^{11}=2+\zeta+\zeta^{-1}$ is an integer in $[0,4]$.
+A nonzero value would have odd $p$-adic valuation, possible only
+at $2$ or $3$, excluded by $\tau(2)=-24$ and $\tau(3)=252$.
+Multiplicativity finishes the reduction.
+
+For a normalized non-CM newform $f$ of even weight $k\ge2$,
+level $N$, trivial character and rational coefficients, let $L_m$
+be the fixed field of the kernel of its projective representation
+modulo $m$. We take $m$ squarefree, supported outside a fixed
+finite exceptional set as in Section~\ref{arithmetic}.
+
+\begin{theorem}[{\cite[Theorem 1]{notes}}]\label{real}
+Assume holomorphy of the Artin $L$-functions of nontrivial
+irreducible characters of $\operatorname{Gal}(L_m/\Q)$ and GRH
+for $\zeta_{L_m}$ for every such $m$. Then
+\begin{equation}\label{main}
+ \#\{p\le x:p\nmid N,\ a_f(p)=0\}\ll_f B(x),
+ \qquad B(x)=\frac{x^{3/4}}{\sqrt{\log x\,\log\log x}}\quad(x\ge 16).
+\end{equation}
+This includes $\Delta$ and the supersingular primes of a non-CM
+elliptic curve over $\Q$, apart from the primes $2,3$ in the latter case.
+\end{theorem}
+
+The Artin clause of the Langlands repository \cite{gln} motivates these hypotheses.
+The independent checks in \cite{mit} concern the formal statements.
+We keep the classical hypotheses explicit throughout.
+
+\subsection*{The information retained in the converse}
+
+Fix an integer $M\ge1$ and a finite set $S$ of primes containing
+$2,3$ and the prime divisors of $M$. Put
+\[
+ G=\prod_{\ell\notin S}\PGL_2(\Z_\ell),\qquad
+ G_d=\PGL_2(\Z/d\Z)\quad ((d,\textstyle\prod_{\ell\in S}\ell)=1).
+\]
+The quotient at $d=1$ is trivial. Write $\chi$ for an irreducible
+character of a finite quotient $G_d$, pulled back to $G$, and use
+its least such $d$. Write $\chi^\circ=\chi/\chi(1)$. For a projective
+matrix $g_\ell$, the valuation of the trace of a representative is
+well defined, since two representatives differ by a unit scalar.
+We use $v_\ell(0)=+\infty$.
+
+Let $U_j$ be the Chebyshev polynomial of the second kind. The normalized
+$\mathrm{SU}(2)$ character and the test height are
+\[
+ u_j(\cos\theta)=\frac{U_j(\cos\theta)}{j+1}
+       =\frac{\sin((j+1)\theta)}{(j+1)\sin\theta},\qquad
+ H=2d(j+1),\qquad j\ge0 .
+\]
+An integral sequence $A_p$ with $|A_p|\le 2p^{11/2}$ and labels
+$g_p\in G$ is called compatible here if
+\begin{equation}\label{compat}
+ v_\ell(\tr g_{p,\ell})=v_\ell(A_p) \qquad(\ell\notin S,\ \ell\ne p).
+\end{equation}
+Set $z_p=A_p/(2p^{11/2})$. Consider the following family of bounds
+for every $X\ge16$, every interval $J\subset(X,2X]$ and every
+$(d,j)\ne(1,0)$, with one implied constant.
+\begin{equation}\label{tests}
+ \left|\sum_{p\in J,\ p\nmid d}\chi^\circ(g_p)u_j(z_p)\log p\right|
+       \ll \sqrt X\log H .
+\end{equation}
+These are sharp cutoff tests. The upper bound below only needs a
+smooth majorant in the case $j=0$. We do not assume that GRH
+gives \eqref{tests} with sharp cutoffs for the genuine coefficients.
+
+\begin{theorem}\label{sharp}
+Every compatible sequence satisfying \eqref{tests} has
+$\#\{p\le x:A_p=0\}\ll B(x)$. Conversely, for every fixed $M,S$
+as above there exists a compatible sequence satisfying
+\eqref{tests} and
+\[
+ A_p\equiv\tau(p)\pmod M,\qquad
+ \#\{p\le x:A_p=0\}\asymp_{M,S} B(x).
+\]
+It extends to a multiplicative integer sequence with $A(1)=1$,
+$A(p)=A_p$ and
+$A(p^{r+1})=A_p A(p^r)-p^{11}A(p^{r-1})$. In particular
+$A(n)\equiv\tau(n)\pmod M$ for every $n$.
+\end{theorem}
+
+The upper bound depends only on $S$ and the constant in \eqref{tests}.
+Here $M$ is fixed \emph{before} choosing the sequence.
+Section~\ref{short} gives the sharp interval version. In the first construction the split type at a zero is free.
+We can prescribe it if the tests are smoothed. Let
+$K_M$ be the fixed field of the kernel of the full mod $M$
+representation of $\Delta$, with $K_1=\Q$. For odd squarefree $r>1$
+outside $S$, let $F_r$ be the quadratic field of the Jacobi
+character $(\cdot/r)$, and put $F_1=\Q$. Use the smooth tests
+\begin{equation}\label{smooth-tests}
+ \left|\sum_{p\nmid d}\chi^\circ(g_p)u_j(z_p)\log p\,w(p/X)\right|
+ \ll_w \sqrt X\log H
+ \quad\big(w\in C_c^\infty((0,\infty)),\ (d,j)\ne(1,0)\big).
+\end{equation}
+
+\begin{theorem}[Determinants and traces]\label{det}
+Assume Artin holomorphy for nontrivial irreducibles and Dedekind
+GRH for the composita $K_MF_r$ for all such $r$, including $1$.
+Fix $0<\eps\le1$. At each prime $p$ prescribe one positive integer
+$m_p\le p^{4-\eps}$ coprime to $p$ and supported outside $S$.
+There is a sequence as in Theorem~\ref{sharp} with
+\eqref{smooth-tests} in place of \eqref{tests}, still with
+$\asymp_{M,S,\eps} B(x)$ prime zeros. For every $\ell\notin S$,
+$\ell\ne p$, the label $g_{p,\ell}$ has a representative $G_{p,\ell}$
+such that
+\begin{equation}\label{signgoal}
+ \det G_{p,\ell}=p^{11},\qquad
+ \tr G_{p,\ell}\equiv A_p\pmod{\ell^{v_\ell(m_p)}} .
+\end{equation}
+The constants are uniform in the prescribed moduli.
+Estimate \eqref{tests} holds too except possibly when $j=0$ and
+$\chi$ is a product of quadratic determinant characters.
+For $M=1$ it suffices to assume RH for the Riemann zeta
+function and GRH for the indicated quadratic Dirichlet $L$-functions.
+\end{theorem}
+
+The upper bound in Theorem~\ref{sharp} also holds with
+\eqref{smooth-tests}, by using a fixed smooth majorant.
+For example, take $m_p$ to be the least common multiple of all
+prime powers outside $S$ up to $c\log p$, omitting $p$.
+For each fixed $0<c<4$ this is admissible for large $p$ and small
+enough $\eps$, by the prime number theorem. Thus a single sequence
+can satisfy every fixed auxiliary trace congruence eventually.
+At zeros the representative already has trace zero. Away from zero,
+even this conclusion leaves open the exact local identity
+$(\tr G_{p,\ell})^2/\det G_{p,\ell}=A_p^2/p^{11}$.
+Neither construction supplies a Galois representation or an
+automorphic $L$-function.
+
+\subsection*{Relation to previous work}
+
+Rouse and Thorner \cite{rt} used symmetric powers to study
+Lehmer-type questions. Bella\"iche \cite{bel} developed the
+Littlewood norm method for Chebotarev estimates. Pham
+\cite[Theorems 1.1 and 1.4]{pham} gives the exact local norms at
+exponents one and two and a one-prime bound
+$O_f(x^{3/4}/\sqrt{\log x})$ under a Dedekind zeta hypothesis.
+The additional Artin hypothesis permits a product of the exact
+norms, saving $\sqrt{\log\log x}$ over that order. The upper bound
+is a short application of the level-one computation and smoothed
+Chebotarev. With additional pair correlation assumptions,
+Murty, Murty and Wong \cite[Corollary 1.5]{mmw} give the stronger
+$O_f(\sqrt x\log x)$ for trace zero.
+
+The product bound is Theorem~1 of \cite{notes}, whose proof
+also gives the upper bound for the model. For one prime see
+Blem's uncertainty inequality \cite[Theorem B1]{blem}. A related
+unpublished calculation \cite{cost} gives the local formula at
+all odd prime powers and bounds the cost assigned to positive
+majorants. Section~\ref{local} gives another proof for primes
+at least five.
+
+A lower bound on the cost of a majorant leaves a realizability
+question. Can a single sequence of integers at the actual primes
+obey the estimates and have that many zeros? The angular examples
+of \cite{omori,grenfell} and the two constructions of
+\cite[Theorems 5 and 6]{pair} are relevant here. The latter give
+integer pairs for angular tests and, separately, a measure for
+mixed tests at squarefree levels. Here the integer at each prime
+governs both the angle and every local trace valuation. The
+construction works at all powers of the permitted primes. In
+Theorem~\ref{det} it also recovers the determinant dictated by the
+indexing prime and permits growing trace moduli. Pande
+\cite[Corollary 5.5]{pande} constructs a deformation at a single
+auxiliary prime with more zeros than an $O(x^{3/4})$ bound
+allows. Such counts are incompatible with our full test family.
+
+\section{The local calculation}\label{local}
+
+For a finite group use probability counting measure and the norm
+\[
+ \cL(F)=\sum_\chi\chi(1)|\langle F,\chi\rangle|
+\]
+on class functions, summed over the irreducible characters. It
+multiplies on external products. Fix a prime $\ell\ge5$ and now
+write $q=\ell$, $R_a=\Z/q^a\Z$, $P_a=\PGL_2(R_a)$.
+Let $C_a$ be the trace-zero set in $P_a$. An irreducible character
+at level $a$ is primitive if it does not factor through $P_{a-1}$,
+with $P_0=1$.
+
+\begin{proposition}\label{norm}
+For $a\ge1$ we have
+\[
+ p_a=\frac{|C_a|}{|P_a|}=\frac{q^{-a}}{1-q^{-2}},
+ \qquad \cL(\one_{C_a})=\frac{q^{2a}+1}{q^{a-1}(q+1)}.
+\]
+If $\chi$ is primitive, then
+$\displaystyle |b_\chi|=\left|\E_{C_a}\chi^\circ\right|\le q^{-a}$.
+\end{proposition}
+
+\begin{proof}
+A representative $h$ of an element of $C_a$ satisfies $h^2=D I$
+for a unit $D$. Its reduction is nonscalar, so a cyclic basis
+puts it in the form $\left(\begin{smallmatrix}0&D\\1&0\end{smallmatrix}\right)$.
+There are two projective classes according to the square class of
+$D$, denoted by $\sigma=1$ in the split case and $-1$ otherwise.
+The units of $R_a[h]$ modulo scalars have order
+$q^{a-1}(q-\sigma)$, by reduction in the split or unramified
+quadratic algebra. The projective centralizer is twice as large,
+since conjugation can also take $h$ to $-h$ and the only scalars
+with square one are $\pm1$. This gives $p_a$ and the proportions
+$(q+\sigma)/(2q)$ in $C_a$. Each element at level $a$ has $q^3$
+lifts, and a trace-zero element has $q^2$ trace-zero lifts.
+Indeed, in a lift $h(1+q^a Y)$ the next digit is one nonzero
+linear condition on $Y$ modulo scalars.
+
+At level one we give the character calculation for reference. For
+higher levels see also the general character formulas in \cite{bcw}.
+The table gives the absolute normalized averages at level one.
+Here $\eta$ is the quadratic determinant character.
+\[
+\begin{array}{lrrc}
+\toprule
+ &\text{number}&\text{degree}&|b_\chi|\\
+\midrule
+ 1&1&1&1\\
+ \eta&1&1&1/q\\
+ \St&1&q&1/q^2\\
+ \eta\St&1&q&1/q\\
+ \text{principal}&(q-3)/2&q+1&1/q\\
+ \text{cuspidal}&(q-1)/2&q-1&1/q\\
+\bottomrule
+\end{array}
+\]
+For completeness, $\St$ is the permutation character on the
+projective line minus one, irreducible by double transitivity.
+Its values are $1,-1$ on the two classes, and those of $\eta$
+are opposite. For the principal series induce a character of the
+diagonal ratio from the upper triangular group, omitting the two
+characters of order dividing two and identifying inverse pairs.
+The two double cosets give orthogonality by the induction formula.
+The values are $\pm2,0$ on the split and nonsplit classes.
+
+For the last row let $U$ be the upper unitriangular group,
+$\psi$ a nontrivial character of $U$, and $T'$ the nonsplit
+torus of order $q+1$. For a character $\beta$ of $T'$ with
+$\beta^2\ne1$ take the virtual character
+$\operatorname{Ind}_U^{P_1}\psi-\operatorname{Ind}_{T'}^{P_1}\beta$.
+It has degree $q-1$, value $-1$ on nontrivial unipotents,
+zero on split regular elements and value
+$-\beta(t)-\beta(t)^{-1}$ on nonsplit $t\ne1$. These follow by
+summing over conjugates in the inducing subgroup. In the torus
+the intersections are inverse pairs, with doubled centralizer at
+the involution. Its squared norm is
+\[
+ \frac{(q-1)^2+q^2-1}{q(q^2-1)}
+ +\frac{1}{2(q+1)}\sum_{t\ne1}|\beta(t)+\beta(t)^{-1}|^2=1 .
+\]
+Thus it is irreducible by positive degree. Distinct inverse pairs
+give distinct characters by restriction. The degrees squared
+exhaust $|P_1|$, and summing $p_1\chi(1)^2|b_\chi|$ gives the
+asserted first norm.
+
+For $a\ge2$ set $r=\lfloor a/2\rfloor$ and $s=a-r$.
+The kernel $K$ of reduction to $P_s$ is the additive group
+$\mathfrak{sl}_2(R_r)$ via $1+q^s Y$ modulo scalars. Its weights
+are indexed by trace-zero matrices $X$ under the perfect pairing
+$\exp(2\pi i\tr(XY)/q^r)$. In a primitive irreducible the weights
+form one conjugacy orbit with equal multiplicities, since the sum
+over any orbit is invariant. Each $X$ is nonzero modulo $q$,
+or the last reduction kernel acts trivially.
+
+Only weights commuting with $h$ contribute to its trace.
+They have $X=t h\bmod q^r$ with $t$ a unit, so there are at most
+two by the determinant. Their orbit has just one type $\sigma$
+and size $q^{2r-1}(q+\sigma)$, by the ordinary centralizer modulo
+scalars. If there is no fixed weight the trace is zero. Otherwise the absolute
+normalized average over $C_a$
+is at most
+\[
+ \frac{q+\sigma}{2q}\frac{2}{q^{2r-1}(q+\sigma)}=q^{-2r}.
+\]
+This proves the desired estimate for even $a$.
+
+For $a=2r+1$ take $Y=\operatorname{diag}(1,-1)$ and $Z=Yh$
+in the cyclic basis. Conjugation by $h$ negates both and
+$\tr(X[Y,Z])=4tD$ is a unit modulo $q$. Write
+\[
+ U_Y=(1+q^rY/2)(1-q^rY/2)^{-1},\qquad
+ U_Z=(1+q^rZ/2)(1-q^rZ/2)^{-1}.
+\]
+Both centralize $K$. Modulo $q^{2r+1}$ their group commutator
+is $1+q^{2r}[Y,Z]$ and $U_Y^q=1+q^{r+1}Y$, by expansion.
+On the fixed weight space the commutator acts by a primitive
+$q$th root and $U_Y^q$ acts trivially since $\tr(XY)=0$.
+Hence $U_Z$ cycles the $q$ eigenspaces of $U_Y$ with equal
+dimensions. Conjugation by $h$ inverts $U_Y$. Only the
+$1$-eigenspace contributes to the trace, giving the missing
+factor $1/q$.
+
+Still assuming $a\ge2$, put $D_a=\one_{C_a}/p_a$. Its projection to level $a-1$
+is $D_{a-1}$ by the lift count. Plancherel gives
+\begin{equation}\label{planch}
+ \sum_{\chi\ {\rm primitive}}\chi(1)^2 |b_\chi|^2
+ =p_a^{-1}-p_{a-1}^{-1}=q^{-2a}|P_a|(1-1/q).
+\end{equation}
+The only possible nonzero terms have $X$ invertible modulo $q$.
+In the regular representation of $P_a$ each weight of $K$ occurs
+equally often. Exactly $1-1/q$ of these weights are invertible
+modulo $q$, since $x^2+yz=0$ has $q^2$ solutions over $\F_q$.
+Thus the right side of \eqref{planch} exhausts the upper bound
+from $|b_\chi|\le q^{-a}$. Every eligible term attains equality.
+The old characters contribute $1/q$ times the previous norm and
+the primitive ones contribute $p_a q^a(p_a^{-1}-p_{a-1}^{-1})$.
+The recurrence
+\[
+ \cL(\one_{C_a})=q^{-1}\cL(\one_{C_{a-1}})+q^a(1-1/q)
+\]
+gives the formula.
+\end{proof}
+
+\section{The bound at genuine primes}\label{arithmetic}
+
+For squarefree $m$ outside $S$ write $C(m)=\prod_{\ell\mid m} C_1(\ell)$
+in $G_m$. In this notation the prime in a local factor is explicit.
+By Proposition~\ref{norm},
+\begin{align}
+ P(m):=\frac{|C(m)|}{|G_m|}&=\frac1m\prod_{\ell\mid m}(1-\ell^{-2})^{-1}
+           \asymp \frac1m, \nonumber\\
+ L(m):=\cL(\one_{C(m)})&=\varphi(m)
+       \prod_{\ell\mid m}\frac{\ell^2+1}{\ell^2-1}\asymp\varphi(m).
+       \label{prod}
+\end{align}
+Both comparisons have absolute constants. The distinction between
+$m$ and $\varphi(m)$ matters when the number of prime factors grows.
+
+\begin{lemma}\label{choose}
+For large $Y$ there is a squarefree $m\asymp Y$ outside any
+fixed finite set $S$ with
+$\varphi(m)/m\ll_S1/\log\log Y$.
+\end{lemma}
+\begin{proof}
+Take the product $b$ of the primes outside $S$ up to
+$\tfrac14\log Y$. Then $b=Y^{1/4+o(1)}$ by the prime number
+theorem. Bertrand's postulate gives a prime in $(Y/b,2Y/b]$.
+Multiply $b$ by it and apply Mertens' product theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{real}]
+By the adelic open image theorem \cite[Theorem 2.3.1]{loe},
+outside finitely many primes the simultaneous projective image
+is the full product. Indeed the coefficient field is $\Q$ and
+non-CM excludes a nontrivial self-twist. The local factors in the
+open image theorem contain $\mathrm{SL}_2$ and have determinant
+given by the cyclotomic coordinate to the power $1-k$ or $k-1$,
+according to convention. This power is odd, so both determinant
+square classes occur independently. Choose a finite set $S_f$ containing the
+exceptional primes and the primes dividing $6N$.
+
+Fix $w\ge0$ smooth of compact support in $(0,\infty)$ with
+$w\ge1$ on $[1,2]$. Under the hypotheses, Zywina's smoothed
+character estimate \cite[Lemma 7.1]{zyw} gives
+\begin{equation}\label{zy}
+ \sum_{p\nmid Nm}\chi(\Frob_p)\log p\,w(p/X)
+ =\one_{\chi=1}X\int_0^\infty w(t)\dif t
+   +O_{w,f}\big(\chi(1)\sqrt X\log(2m)\big).
+\end{equation}
+Indeed $[L_m:\Q]<m^3$ for $m>1$, and ramification is supported
+on $Nm$, so the parameter in that lemma is at most $2Nm^4$.
+In passing to \eqref{zy}, powers $p^b$ with $b\ge2$ cost
+$O_w(\chi(1)\sqrt X)$ by Chebyshev's bound, and omitted first
+powers cost $O_w(\chi(1)\log(2Nm))$.
+
+A zero of $a_f(p)$ with $p\nmid Nm$ puts $\Frob_p$ in $C(m)$.
+Using inverse Frobenius or scaling the matrix gives the same
+condition. Expand the indicator in \eqref{zy} and divide by
+$\log X$. The count on $(X,2X]$ is at most a constant times
+\begin{equation}\label{bal}
+ \frac{X}{m\log X}
+ +\frac{\sqrt X\,\varphi(m)\log(2m)}{\log X}
+ +\log(2m).
+\end{equation}
+Use Lemma~\ref{choose} with
+\begin{equation}\label{T}
+ T=T(X)=X^{1/4}\sqrt{\frac{\log\log X}{\log X}},\qquad Y=T .
+\end{equation}
+Use $S_f$ for the excluded primes in this application.
+Both principal terms in \eqref{bal} are $O_{S_f}(B(X))$. A dyadic
+sum proves \eqref{main}. For an elliptic curve use modularity and
+the Hasse bound, since for $p\ge5$ divisibility of the trace by
+$p$ forces zero.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{sharp}]
+Use \eqref{tests} with $j=0$ and the expansion of $\one_{C(m)}$.
+The trivial character contributes at most $O(XP(m))$ before
+division by $\log X$. Each other character has least modulus
+dividing $m$. Removing the extra primes dividing $m$ costs at
+most $\log m$ per normalized character. Thus \eqref{bal} holds
+again, and the same choice gives the assertion.
+\end{proof}
+
+\section{Matching the local valuations}\label{valuation}
+
+We now prove the converse. The proof of Theorem~\ref{sharp} is unconditional. The primes $\ell$ in local products lie outside $S$.
+Write $e(t)=\exp(2\pi i t)$ and
+\[
+ c_d(n)=\sum_{a\bmod d,\ (a,d)=1}e(an/d),\qquad c_1(n)=1.
+\]
+Let $\nu_{\ell,v}$ be Haar probability conditioned on trace
+valuation $v$ in $\PGL_2(\Z_\ell)$ for $v=0,1,\ldots$.
+For $v=\infty$ take the compatible uniform laws on $C_a$ at all
+levels. For any integer $n$ put
+\[
+ \nu_n=\bigotimes_{\ell\notin S}\nu_{\ell,v_\ell(n)},\qquad
+ W(n)=\prod_{\ell\notin S} W_\ell(n),\qquad
+ W_\ell(n)=1+\frac{c_\ell(n)}{(\ell-1)(\ell^2-1)}.
+\]
+Since $|W_\ell-1|\le(\ell^2-1)^{-1}$, the product is bounded
+above and away from zero uniformly, including at $n=0$.
+
+\begin{lemma}\label{ram}
+For a character of least modulus $d$ put
+$V_\chi(n)=W(n)\int_G\chi^\circ\dif\nu_n$.
+There are constants $b_\chi$ with $b_{\mathbf 1}=1$, $|b_\chi|\le1/d$, such that
+\begin{equation}\label{vchi}
+ V_\chi(n)=\frac{b_\chi}{\varphi(d)}
+ \prod_{\ell\mid d}(1-\ell^{-2})^{-1}
+ \sum_{\substack{e\ {\rm squarefree}\\(e,d)=1\\\ell\mid e\Rightarrow\ell\notin S}}
+        \gamma_e c_{de}(n),\qquad
+ \gamma_e=\prod_{\ell\mid e}\frac1{(\ell-1)(\ell^2-1)} .
+\end{equation}
+In addition $|\int\chi^\circ\dif\nu_n|\le1/d$.
+\end{lemma}
+\begin{proof}
+At $\ell^a\parallel d$ the local factor is primitive. Let $b$ be
+its normalized average on $C_a$ and use $q=\ell$. On valuations
+$v\ge a$ the same average holds by uniform lifting. For $a\ge2$
+it is zero on $v<a-1$ since the character averages to zero over
+each fiber of the last reduction. On $v=a-1$ the average is
+$-b/(q-1)$, by subtracting the $1/q$ fraction that lifts to
+$C_a$. For $a=1$, the complementary average is $-p_1 b/(1-p_1)$.
+These values have modulus at most $|b|$.
+
+The factor $W_q$ equals $(1-q^{-2})^{-1}$ on multiples of $q$
+and $(1-p_1)/(1-1/q)$ elsewhere. It makes the weighted average
+in all cases equal to
+\[
+ b(1-q^{-2})^{-1}\frac{c_{q^a}(n)}{\varphi(q^a)}.
+\]
+The normalized Ramanujan sum takes the values $1,-1/(q-1),0$
+at $v\ge a,v=a-1,v<a-1$, respectively. Multiply these identities,
+take $b_\chi$ to be the product of the $b$'s, and expand the remaining
+weights. The expansion converges absolutely and uniformly since
+$|c_e(n)|\le\varphi(e)$. Proposition~\ref{norm} gives both bounds.
+\end{proof}
+
+Two estimates for \eqref{vchi} will be useful. For squarefree $e$,
+$\gamma_e\ll e^{-3}e/\varphi(e)$ and
+\begin{equation}\label{gamma}
+ \sum_{e\le Y}e^3\gamma_e\ll Y,\qquad
+ \sum_{e>Y}e\gamma_e\ll 1/Y \quad(Y\ge1).
+\end{equation}
+Here and below terms with excluded prime factors are omitted.
+The first estimate follows by summing
+$e/\varphi(e)=\sum_{r\mid e}\mu^2(r)/\varphi(r)$ and using
+$\sum_r\mu^2(r)/(r\varphi(r))<\infty$, where $\mu$ is the
+M\"obius function. The second follows by dyadic summation.
+
+\begin{lemma}[Fine lattice]\label{fine}
+Let $F$ be supported on $[-1,1]$ with supremum and total variation
+at most $C$. Uniformly in the residue $b\bmod M$ and $R\ge1$,
+\[
+ \frac{M}{R}\sum_{n\equiv b\bmod M} V_\chi(n)F(n/R)
+       =\one_{d=1}\int_\R F(z)\dif z+O_C(M/R).
+\]
+\end{lemma}
+\begin{proof}
+For a term $c_{de}$ split the progression into $de$ progressions
+of step $Mde$. This sees all residues since $(M,de)=1$.
+The constant term is zero unless $de=1$. The Riemann sum error
+is at most $O_C(M/R)$ times the sum of $|c_{de}|$ over a period,
+at most $de\,\varphi(de)$. To avoid the unnecessary factor
+$\varphi(de)$, use instead the mean estimate
+\[
+ \sum_{n\bmod k}|c_k(n)|\le k\sum_{r\mid k}|\mu(k/r)|=k2^{\omega(k)}
+\]
+from $c_k(n)=\sum_{r\mid(k,n)}r\mu(k/r)$. Multiplying by the
+prefactor in \eqref{vchi} gives total error
+\[
+ \ll_C \frac{M}{R}\frac{2^{\omega(d)}}{\varphi(d)}
+                    \sum_e e\,2^{\omega(e)}\gamma_e\ll_C M/R
+\]
+by the convergent Euler product and $\ell\ge5$.
+\end{proof}
+
+\section{An atom at the central angle}\label{atom}
+
+In the coordinate $z=\cos\theta$ the Sato--Tate density is
+$w(z)=2\sqrt{1-z^2}/\pi$ on $[-1,1]$ and zero elsewhere.
+Choose $f\in C_c^\infty((-1/4,1/4))$ with $0\le f\le w/2$
+and $f(0)>0$, and choose a smooth probability density $\rho$
+compactly supported in $(1,2)$. In this section $f$ denotes a
+test function. Put $L=j+1$, $F_j=f u_j$.
+We replace the density $f$ by an average of coarser lattices.
+The site $n=0$ then has mass of order $1/T$ on every lattice.
+
+\begin{lemma}[Coarse lattice]\label{coarse}
+For $T\ge 16$ let
+\[
+ D_{\chi,j}(T)=\int_1^2\rho(s)\frac1{sT}
+    \sum_{n\in\Z} V_\chi(n) F_j\big(n/(sT)\big)\dif s
+      -\one_{d=1}\int_\R F_j(z)\dif z .
+\]
+Uniformly in $d,j$,
+\begin{equation}\label{lowhigh}
+ |D_{\chi,j}(T)|\ll
+ \begin{cases}
+  T^{-2} d/\varphi(d), &dL\le T,\\
+  (1+\log(dL/T))/(T L\varphi(d)), &dL>T.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $\widehat F(t)=\int F(z)e(-tz)\dif z$.
+Poisson summation in each additive character of $c_{de}$ gives
+the sum of $\widehat F_j(ksT/(de))$ over $(k,de)=1$.
+Indeed the translated progressions of frequencies run once through
+all such $k$. The zero frequency occurs only for $de=1$ and is
+exactly the integral already subtracted.
+
+On the fixed support of $f$,
+$\|F_j\|_\infty\ll L^{-1}$ and $\|F_j''\|_\infty\ll L$ by the
+sine formula. For $v\ne0$ write
+\[
+ \int\rho(s)\widehat F_j(vs)\dif s
+        =\int F_j(z)\widehat\rho(vz)\dif z .
+\]
+Since $\rho$ vanishes in a neighborhood of zero, the constant and
+linear moments of $\widehat\rho$ vanish. Subtracting the linear
+Taylor polynomial of $F_j$ at zero gives a bound $O(L/|v|^3)$.
+The trivial bound and the integral of $|\widehat\rho(vz)|$ give
+two others. Together the bound is
+\[
+ \ll \min\left(\frac1L,\frac1{L|v|},\frac{L}{|v|^3}\right).
+\]
+The logarithm in the second range below comes from summing $|v|^{-1}$. For $h>0$ we obtain
+\begin{equation}\label{po}
+ \sum_{k\ne0}\left|\int\rho(s)\widehat F_j(khs)\dif s\right|
+ \ll
+ \begin{cases}
+  L/h^3,& h\ge L,\\
+  (1+\log(L/h))/(Lh),& h<L .
+ \end{cases}
+\end{equation}
+This follows by splitting at $|k|=L/h$.
+
+Put $Y=T/(dL)$. When $Y\ge1$, use $h=T/(de)$ and
+\eqref{gamma}. After multiplication by $\gamma_e$ the sum over
+$e\le Y$ is $O(L(d/T)^3Y)$, and the sum over $e>Y$ is
+\[
+ \ll\frac{d}{TL}\sum_{e>Y}e\gamma_e(1+\log(e/Y))
+       \ll\frac{d}{TLY}.
+\]
+The last estimate follows on dyadic blocks. Both expressions are
+$O(d^2/T^2)$. When $Y<1$ the second sum alone is
+$O((d/(TL))(1+\log(1/Y)))$. Multiply by the prefactor
+$O(1/(d\varphi(d)))$ in \eqref{vchi}. These estimates also
+justify summing the integrated formulas, since the original series
+converges uniformly and the integrated terms are absolutely summable.
+\end{proof}
+
+\begin{lemma}\label{law}
+Let $X$ be sufficiently large, $T$ as in \eqref{T}, and
+$p\in(X,2X]$. There is a probability law on integers $A$ and
+labels $g\in G$ with
+\[
+ |A|\le R=2p^{11/2},\quad A\equiv\tau(p)\pmod M,\quad
+ v_\ell(\tr g_\ell)=v_\ell(A)\ \ (\ell\notin S).
+\]
+For every nonconstant test it satisfies
+\begin{equation}\label{one}
+ |\E[\chi^\circ(g)u_j(A/R)]|\ll_{M,S} X^{-1/2}\log(2dL).
+\end{equation}
+If $M\mid\tau(p)$ then $\Pr(A=0)\asymp_{M,S}1/T$.
+\end{lemma}
+
+\begin{proof}
+A fine lattice with density $b(z,g)$ relative to Sato--Tate times
+Haar will mean the following positive measure when $b\ge0$.
+\begin{equation}\label{fine-law}
+ A=n\equiv\tau(p)\pmod M,\qquad
+ \frac{M}{R}W(n) w(n/R)b(n/R,g)\dif\nu_n(g).
+\end{equation}
+For $b=1$ all its normalized moments, including its total mass,
+differ from the product Haar moments by $O(M/R)$.
+Indeed $w u_j$ is a constant multiple of
+$\sin(L\arccos z)/L$ on $[-1,1]$, extended by zero, with uniformly
+bounded total variation. Apply Lemma~\ref{fine}. This already
+suffices after normalization if $M\nmid\tau(p)$.
+
+Suppose $M\mid\tau(p)$. We first describe an idealized measure in
+$(z,g)$, before enforcing the lattice $z=A/R$. Use the coarse
+part
+\begin{equation}\label{central}
+ z=n/(sT),\qquad
+ \rho(s)\dif s\,\frac{W(n)}{sT}f(n/(sT))\dif\nu_n(g)
+ \qquad(n\in\Z).
+\end{equation}
+Add \eqref{fine-law} with $b=1-f/w$, taking the ratio to be zero
+off the support of $f$. The discrepancy from product Haar for each
+test $\psi_{\chi,j}(g,z)=\chi^\circ(g)u_j(z)$ is
+$D_{\chi,j}(T)+O(M/R)$, since $fu_j$ also has bounded variation.
+Lemma~\ref{coarse} and $d/\varphi(d)\ll\log\log(3d)$ give
+\begin{equation}\label{uniform}
+ |D_{\chi,j}(T)|\ll T^{-2}\log\log(3T).
+\end{equation}
+For $dL>T$ use boundedness of $(1+\log v)/v$ on $v\ge1$
+and, if $d>T$, the bound
+$\log\log(3d)\le\log\log(3T)+\log(d/T)$.
+For $dL>T^{1/10}$, this suffices since
+\[
+ T^{-2}\log\log(3T)\ll X^{-1/2}\log X\ll X^{-1/2}\log(2dL).
+\]
+
+We correct all smaller moments at once, including the mass.
+With $r_{\chi,j}=\chi(1)L$ define
+\[
+ P(g,z)=\sum_{dL\le T^{1/10}}\ 
+       \sum_{\chi\ {\rm of\ least\ modulus}\ d}
+       r_{\chi,j}^2 D_{\chi,j}(T)\overline{\psi_{\chi,j}(g,z)}.
+\]
+This is real by conjugate pairing. The sum of absolute coefficients
+in this normalized basis is at most
+\[
+ \ll T^{-2}\log\log(3T)
+       \sum_{dL\le T^{1/10}}d^3 L^2
+ \ll T^{-2+4/10}\log\log(3T)=o(1)
+\]
+by $\sum_{\chi\in\widehat G_d}\chi(1)^2=|G_d|\le d^3$.
+Replace the fine density by $b=1-f/w-P$, which is positive for
+large $X$. Under product Haar, orthogonality integrates
+$P\psi_{\chi,j}$ to precisely $D_{\chi,j}(T)$ for selected tests
+and to zero otherwise. This calculation on the fine lattice has
+error $O(M/R)$ uniformly in the test. In fact products of normalized
+characters, including conjugates, are convex combinations of
+normalized irreducible characters by tensor decomposition. Thus
+the error estimate for $b=1$ applies term by term with total cost
+bounded by the coefficient sum above. This correction avoids a
+loss of $\log X$ at small moduli and degrees.
+
+It remains to realize \eqref{central} on the right lattice.
+Take $Q_s$ to be the largest prime at most $R/(MsT)$ and put
+$A=M Q_s n$, using $\nu_A$ in place of $\nu_n$. The prime gap
+theorem of Baker, Harman and Pintz \cite[Theorem 1]{bhp} gives
+\[
+ Q_s=\frac{R}{MsT}(1+O_M(X^{-2})),\qquad Q_s>X^4
+\]
+for large $X$, since $R/(MsT)\gg_M X^{21/4}$. Then
+$|A/R|\le |n/(sT)|$ and the change of coordinate is $O_M(X^{-2})$.
+The $u_j$ have uniformly bounded first derivative on $[-1/3,1/3]$.
+The local laws on the support of $\chi$ do not change unless
+$Q_s\mid d$, in which case their two normalized averages have
+modulus at most $1/d<X^{-4}$ by Lemma~\ref{ram}. The weights
+in \eqref{central} still use $W(n)$. The coarse part has bounded
+total mass, so these changes cost $O_M(X^{-2})$ in every moment.
+
+The total mass is $1+O_M(M/R)$, since moving the atoms and their
+probability labels preserves mass. Normalize to obtain \eqref{one}.
+The term $n=0$ in \eqref{central} contributes
+$W(0)f(0)T^{-1}\int\rho(s)s^{-1}\dif s$, and the corresponding
+fine term is $O_M(1/R)$. This proves the last assertion.
+\end{proof}
+
+\section{Choosing one integer at each prime}\label{round}
+
+The last step must preserve the smaller error allowed for tests
+of low height. Independent sampling with a union bound over all
+tests would lose this feature.
+
+\begin{lemma}[Simultaneous selection]\label{selection}
+Suppose $N\asymp X/\log X$ ordered sites carry probability laws
+and real observables of modulus at most one. Each observable $b$
+has height $H_b\ge2$, and at most $C h^C$ observables have height
+at most $h$, with fixed $C$. Assume that for each finite list
+the joint distribution of its values at each site has finite support.
+One can select a single outcome at each site so that on every
+interval $I$ of sites,
+\[
+ \left|\sum_{i\in I}(b_i-\E b_i)\right|
+     \ll_C \frac{\sqrt N}{\sqrt{\log X}}\log H_b .
+\]
+Here the constants may also depend on the comparison for $N$.
+\end{lemma}
+
+\begin{proof}
+Heights with $\log H_b>2\sqrt{N\log X}$ need no constraint.
+Only finitely many rows remain. First use equally weighted lists
+of $2^k$ outcomes per site. At one halving step pair the entries
+within each site. Write $P$ for the total number of pairs and
+assign a sign to each pair to choose one of its two entries.
+The change in a site's average is the sum of signed differences
+divided by twice its number of pairs.
+
+Pad the sites to the next power of two and use aligned binary
+intervals at depths $j=0,\ldots,\lceil\log_2 N\rceil$.
+For each such interval and observable take the vector of pair
+differences there, zero elsewhere. It has at most $2P2^{-j}$
+nonzero entries, each of modulus at most two. Set
+\[
+ t_{j,b}=K(1+j+\log H_b)/\sqrt{\log X}
+\]
+for a sufficiently large fixed $K$. The sum of
+$\exp(-t_{j,b}^2/16)$ over all the rows, counting the intervals,
+is at most $X^{1/8}$ for large $X$. Indeed at
+$r\le1+j+\log H_b<r+1$ there are at most $C_1\exp(C_1r)$
+rows. Completing the square in
+$C_1 r-K^2r^2/(16\log X)$ gives the claim.
+
+Start all signs at zero. While $n\ge X^{1/4}$ signs remain
+unfixed, apply the partial coloring lemma of Lovett and Meka
+\cite[Theorem 4]{lm} on these coordinates. Its sum condition
+holds since $X^{1/8}\le n/16$ for large $X$. At least half
+the remaining coordinates can be fixed at $\pm1$, and the change
+in a row is at most $t_{j,b}$ times its restricted Euclidean norm.
+The exact boundary version follows by compactness as their
+approximation parameter tends to zero. At iteration $i$ starting
+with $i=0$ the norm is $O(\sqrt P\min(2^{-i/2},2^{-j/2}))$.
+Consequently the total change on one row is at most
+\[
+ O\left(t_{j,b}(1+j)2^{-j/2}\sqrt P\right).
+\]
+An interval uses at most two aligned pieces per depth. Sum these
+bounds over $j$, then round the fewer than $X^{1/4}$ unfixed
+coordinates arbitrarily at cost $O(X^{1/4})$ for the whole
+interval. The resulting signed difference is
+$O_C(\sqrt{P/\log X}\log H_b)$ since $P\ge N$.
+
+At $2^l$ entries per site, $P=N2^{l-1}$ and the divisor in the
+change of average is $2^l$. Summing the geometric series from
+$l=k$ down to $1$ proves the lemma for lists. For general laws
+approximate the finitely many joint probabilities at each site
+by dyadic rationals. A subsequence has the same selected outcomes
+on the finite lists of possible values. Choose realizing outcomes in the
+full-measure set on which all required local conditions hold.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{sharp}]
+Apply Lemma~\ref{law} on each sufficiently large dyadic interval
+$(X,2X]$, $X=2^k$. At its prime sites use the real and imaginary
+parts of
+\[
+ \one_{p\nmid d}\frac{\log p}{\log(2X)}\chi^\circ(g)u_j(A/R)
+\]
+and the indicator of $A=0$, assigning height two to the latter.
+There are polynomially many tests of bounded height since
+$|\widehat G_d|\le d^3$. For a finite list only finitely many
+integers and finite quotient labels occur at each site.
+Lemma~\ref{selection} therefore applies. After multiplication by
+$\log(2X)$ its error is $O(\sqrt X\log H)$, and the means in
+\eqref{one} contribute the same order. Any $(Y,2Y]$ meets at
+most two adjacent dyadic blocks. This proves \eqref{tests}.
+
+A positive proportion of the primes in each large block satisfy
+$M\mid\tau(p)$. For $M>1$ use the mod $M$ representation of
+$\Delta$ and the conjugacy class of complex conjugation. Its
+trace is zero, since in characteristic zero its eigenvalues are
+$1,-1$ by oddness. The ordinary Chebotarev density theorem in
+this one fixed extension gives the assertion, including the
+dyadic form by subtraction. For $M=1$ it is immediate.
+The expected zero count is therefore comparable to
+$X/(T\log X)=B(X)$, and the selection error is
+$O(\sqrt X/\log X)=o(B(X))$. A completed dyadic block below $x$
+gives the lower bound for all large $x$.
+
+At the finitely many earlier primes take the genuine coefficient
+and labels with its trace valuations, using for instance the
+matrix with rows $(A_p,-1)$ and $(1,0)$. Deligne's bound ensures
+the size condition. Extend by the stated recurrence and
+multiplicativity. Reduction modulo $M$ commutes with both
+operations, completing the proof.
+\end{proof}
+
+\section{Prescribing determinants and trace congruences}\label{signs}
+
+We prove Theorem~\ref{det}. In this section $X$ is a large dyadic
+scale and $T=T(X)$. Write
+\[
+ Q=\prod_{q\le X^2,\ q\notin S}q,\qquad
+ \eta_r=\prod_{q\mid r}\eta_q,\qquad
+ \epsilon_r(p)=(p/r)
+\]
+for squarefree $r$ outside $S$, where $\eta_q$ is the quadratic
+determinant character at $q$ and $\epsilon_1=1$. We first deal
+with the primes dividing $Q$. Multiplication of a measure by
+\begin{equation}\label{filter}
+ \Lambda_p(g)=\prod_{q\mid Q}(1+\epsilon_q(p)\eta_q(g))
+             =\sum_{r\mid Q}\epsilon_r(p)\eta_r(g)
+\end{equation}
+enforces the signs except at $q=p$, where the factor is one.
+Against Haar measure this has integral one. The main point is to
+control its effect on the errors without paying for all $2^{\omega(Q)}$
+terms separately at the worst rate.
+
+\subsection*{Summation over twists}
+
+Write $\chi=\eta_b\xi$ by removing every local factor equal to
+$\eta_q$. Let $h$ be the least modulus of $\xi$, so $d=bh$ and
+$(b,h)=1$. For a character $\alpha$ let $d_\alpha$ be its least
+modulus. Define
+\[
+ E_{\alpha,j}=
+ \begin{cases}0,&d_\alpha L\le T^{1/10},\\
+ D_{\alpha,j}(T),&d_\alpha L>T^{1/10},
+ \end{cases}\qquad L=j+1 .
+\]
+These are exactly the ideal discrepancies after the correction
+by $P$ in Lemma~\ref{law}. For $r\mid Q$ write $r=vu$ with
+$v\mid\operatorname{rad}(h)$ and $(u,h)=1$. Then
+$d_{\xi\eta_r}=hu$. Indeed twisting a local factor of exponent at
+least two by $\eta_q$ preserves that exponent, and at exponent
+one we removed the only factor which could become trivial.
+
+\begin{lemma}\label{twist}
+Uniformly in $\xi,j$,
+\begin{align}
+ \sum_{r\mid Q}(1+\log r)|E_{\xi\eta_r,j}|
+       &\ll T^{-1}(\log X)^3, \label{twD}\\
+ \sum_{r\mid Q}\frac{2^{\omega(d_{\alpha\eta_r})}}
+                         {\varphi(d_{\alpha\eta_r})}
+       &\ll(\log X)^2 \qquad(\alpha\text{ arbitrary}).\label{twF}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $A=1,2$ and $k=0,1,2$ we have
+\[
+ \sum_{u\mid Q}\frac{A^{\omega(u)}(1+\log u)^k}{\varphi(u)}
+ \ll (\log X)^{A+k}.
+\]
+Indeed bound the logarithmic factor by $O((\log X)^ku^{1/\log X})$
+and multiply the Euler factors. Mertens' theorem applies since
+$\sum_{q\le X^2}(q^{1/\log X}-1)/(q-1)\ll1$ by
+$\sum_{q\le X^2}(\log q)/q\ll\log X$.
+Both ranges of Lemma~\ref{coarse} give
+\[
+ |E_{\xi\eta_r,j}|\ll\frac{1+\log(huL)}{TL\varphi(h)\varphi(u)}.
+\]
+Sum over $u,v$, using
+$2^{\omega(h)}(1+\log(hL))^2/(L\varphi(h))\ll1$.
+For \eqref{twF} first remove pure sign factors of $\alpha$ at
+primes dividing $Q$ by permuting the divisors $r$ by symmetric
+difference. With $h$ now the level of the remaining character,
+the same factorization gives the result since
+$4^{\omega(h)}/\varphi(h)\le1$ for primes at least five.
+\end{proof}
+
+\subsection*{Construction of the laws}
+
+Put $a(p)=\one_{M\mid\tau(p)}$, $\delta=\eps/8$ and
+$R_0=\lfloor X^{1/2+\delta}\rfloor$. At this stage we work with
+an integer $n$, an angle coordinate $z$ and labels $g$.
+Use $R_0$ in place of $R$ on the fine lattice \eqref{fine-law},
+so $z=n/R_0$. If $a(p)=1$, take the ideal measure of
+Lemma~\ref{law} after correction by $P$ but \emph{before} the
+change of lattice or normalization. Its coarse component is
+\eqref{central}, with $z=n/(sT)$. If $a(p)=0$ use just the fine
+lattice with density one. In both cases multiply by $\Lambda_p$.
+For $\xi$ as above, the resulting integral of $\psi_{\xi,j}$ is
+\begin{equation}\label{newmoment}
+ \one_{\xi=1,\ j=0}
+ +a(p)\sum_{r\mid Q}\epsilon_r(p)E_{\xi\eta_r,j}
+ +O_M((\log X)^2/R_0).
+\end{equation}
+Here the first term uses the fact that $\xi$ has no pure sign
+factor. To verify the error, the proof of Lemma~\ref{fine} gives
+$O((M/R_0)2^{\omega(d_\alpha)}/\varphi(d_\alpha))$ for each
+character $\alpha$. Sum by \eqref{twF}, also for products with
+$P$, by decomposing the product with $\psi_{\xi,j}$ before
+twisting. The sum of absolute coefficients of $P$ is $o(1)$.
+There is no approximation in the coarse part at this stage.
+
+The mass in \eqref{newmoment} is $1+\delta_p$ with
+$|\delta_p|\ll_M T^{-1}(\log X)^3=o(1)$.
+Let $\lambda_p$ be the fine measure of density one multiplied by
+$\Lambda_p$, divided by its mass $1+O_M((\log X)^2/R_0)$.
+Subtract $\delta_p\lambda_p$. The result is positive for large
+$X$ since the original fine density before filtering is at least
+$1/2-o(1)$. It has mass exactly one. For $(\xi,j)\ne(1,0)$ the
+integral of $\psi_{\xi,j}$ against $\lambda_p$ is
+$O_M((\log X)^2/R_0)$, so \eqref{newmoment} still holds for these
+tests. This additive step protects the small moments from a
+multiplicative error.
+
+At every $q\notin S$ above $X^2$, independently conditional on
+$n$, use $\nu_{q,v_q(n)}$ restricted to the required determinant
+sign and normalized. Both signs have positive mass, since the
+mean of $\eta_q$ has modulus at most $1/q$ by Lemma~\ref{ram}.
+For a local irreducible $\alpha\notin\{1,\eta_q\}$ of least
+level $q^e$, the conditional normalized mean has modulus at most
+\[
+ \frac{2q^{-e}}{1-1/q}.
+\]
+This follows by applying that lemma to $\alpha$ and
+$\alpha\eta_q$. The high coordinates previously had the
+unrestricted valuation laws given $n$ and the low coordinates,
+since $P$ depends only on primes below $T^{1/10}$. Thus a
+nontrivial factor of $\xi$ above $X^2$ gives $O(X^{-2})$ for
+the entire expected test. Otherwise \eqref{newmoment} applies to
+$\xi$ unchanged, and for $p\nmid d$ we multiply it by
+$\epsilon_b(p)$ to recover the moment for $\chi$.
+
+\subsection*{Realizing the prescribed trace residues}
+
+We now turn $z$ into a normalized integer without losing the
+estimated moments. Write $z=n/V$ with $(V,c)=(R_0,1)$ on the
+fine part and $(V,c)=(sT,M)$ on the coarse part. Set
+\[
+  Y=\frac{2p^{11/2}}{cV},\qquad \lambda=X^{-1/2-\delta},
+  \qquad Z=X^{1/4+\delta}.
+\]
+We shall put $A=ckn$, choosing a positive multiplier $k$ in
+$((1-\lambda)Y,Y]$, coprime to every prime up to $Z$.
+This ensures $|A|\le2p^{11/2}$. Require $k\equiv1\bmod M$, so the
+desired congruence with $\tau(p)$ holds on both parts.
+
+For each $q^a\parallel m_p$ fix a representative of $g_q$ of
+determinant $p^{11}$. It exists by the prescribed sign, since a
+unit square modulo $q$ lifts to a square in $\Z_q^\times$. The
+representative can be chosen using the first unit entry to
+normalize and a fixed choice of square root modulo $q$ followed
+by lifting. Write $t_q$ for its trace. We have
+$v_q(t_q)=v_q(n)=v$. When $v<a$, impose
+\[
+ k\equiv(t_q/q^v)(cn/q^v)^{-1}\pmod {q^{a-v}},
+\]
+extending arbitrarily to a unit class modulo $q^a$. If $v\ge a$,
+including $n=0$, take any unit class. These choices and the
+condition modulo $M$ give a single reduced residue class modulo
+$Mm_p$.
+
+The length of this progression, up to an additive unit, is
+\[
+ K=\frac{\lambda Y}{Mm_p}\gg_{M,\eps}X^{1/2+6\delta},
+\]
+since $V\le R_0$ for large $X$ and $\eps=8\delta$. At least
+$\gg_\eps K/\log X$ terms have no prime divisor at most $Z$.
+Indeed, use the lower linear sieve \cite[Lemma 2]{pratt} with
+level $D=X^{1/2+4\delta}$, omitting the primes dividing $Mm_p$.
+For squarefree $e$ supported on the sieving primes the count of
+multiples is $K/e+O(1)$ by the Chinese remainder theorem. The
+dimension-one product condition holds uniformly by Mertens'
+theorem, even after arbitrary omissions. The ratio
+$\log D/\log Z>2$ is fixed, so the lower sieve function is positive.
+The main term is $\gg_\eps K/\log X$ and the total remainder is
+$O(D)=o(K/\log X)$.
+
+Choose $k$ uniformly from these surviving terms, using only the
+component, $n,V$ and the coordinates over $m_p$ as input. For
+$q\nmid Mm_p$, conditional on that input,
+\begin{equation}\label{hit}
+ \Pr(q\mid k)\ll_\eps (\log X)(1/q+1/K)
+\end{equation}
+by counting the multiples before sieving. Keep the old labels
+except at $q\mid k$ outside $S$. At these primes resample
+independently at valuation $v_q(A)$ with the required sign,
+omitting the sign condition at $p$. No changed prime divides
+$m_p$. We now have \eqref{compat} and \eqref{signgoal}.
+
+We bound the change of each expected test at $p\nmid d$.
+Given the input above and $k$, the old coordinates at $q\mid k$
+are independent of the others and have the signed valuation laws
+for $n$ (unsigned at $p$). Indeed $q>Z$ is outside the support
+of the correction $P$, and the filter factors by prime. A pure
+sign factor is unchanged. For any other nontrivial local factor
+both normalized means are $O(1/q)$ by the conditional estimate
+above. Telescoping the products and averaging by \eqref{hit}
+bounds the effect of changing labels by
+\[
+ \ll_\eps (\log X)\sum_{\substack{q\mid d\\q>Z}}
+       \left(\frac1{q^2}+\frac1{qX^{1/2+6\delta}}\right)
+ \ll_\eps X^{-1/2-2\delta}\log(2d).
+\]
+Here the number of terms is at most $\log d/\log Z$.
+The coordinate changes from $z$ to $zk/Y$ towards zero.
+Differentiating the sine formula gives
+$|u_j'(z)|\le2/(1-z^2)$ on the open interval. The coarse
+part is supported on $|z|\le1/4$. On the fine part each integer
+has mass $\ll_M (\log X)w(n/R_0)/R_0$ since the fine density
+is bounded and the integral of the filter against $\nu_n$ is at
+most $\prod_{q\mid Q}(1+1/q)$. The endpoints have mass zero
+and
+\[
+ \frac1{R_0}\sum_{|n|<R_0}
+  \frac{w(n/R_0)}{1-(n/R_0)^2}\ll1
+\]
+by summing the inverse square roots of distances to the endpoints.
+The angular change therefore costs $O_M(\lambda\log X)$.
+Both costs are $O_{M,\eps}(X^{-1/2}\log H)$. The event of a
+zero remains exactly $n=0$.
+
+\subsection*{Averaging over the primes}
+
+For $c>1$ squarefree outside $S$, on any interval
+$J\subset(X,2X]$ we have
+\begin{equation}\label{quad}
+ \sum_{p\in J}a(p)\epsilon_c(p)\log p
+ \ll_M \sqrt X\log X\log(2cX).
+\end{equation}
+Indeed $F_c$ is ramified at every prime dividing $c$, whereas
+$K_M$ is unramified outside $M$, so the two fields are linearly
+disjoint. Apply \cite[Theorem 2.1(i)]{zyw} to each sign with the
+trace-zero condition in the fixed factor of the direct product.
+The main terms cancel, the degrees are bounded in terms of $M$,
+and the ramified prime product divides $Mc$. Partial summation
+gives \eqref{quad}. The same argument works without $a(p)$.
+
+For $(\xi,j)\ne(1,0)$, the product
+$\epsilon_b(p)\epsilon_r(p)$ on $p\nmid d$ equals
+$\epsilon_c(p)$ for $c=br/(b,r)^2$. The unique possible term
+with $c=1$ is $r=b$. It contributes
+$O_M(\sqrt X\log H)$ to the weighted sum of expectations by
+\eqref{uniform} and the cutoff in $E_{\chi,j}$. For $c>1$ use
+\eqref{quad}, allowing $O(\log d)$ for exclusions. Equation
+\eqref{twD} bounds their combined contribution by
+\[
+ \ll_M \frac{(\log X)^3}{T}
+       \big(\sqrt X\log X\log(2dX)+\log d\big)
+ \ll_M \sqrt X\log H .
+\]
+Both the lattice error in \eqref{newmoment} and the subsequent
+changes contribute $O_{M,\eps}(\sqrt X\log H)$ after summation.
+If $\xi=1$ and $j=0$, the observed test for $b>1$ is already
+$\epsilon_b(p)$ at $p\nmid b$. Its smooth estimate follows
+directly from \cite[Lemma 7.1]{zyw} in $F_b$ under the stated
+hypotheses, since $\zeta_{F_b}$ satisfies GRH by Artin
+factorization for $K_MF_b$. Removing higher prime powers costs
+$O_w(\sqrt X)$ as in \eqref{zy}. Complex smooth weights follow
+by linearity from nonnegative ones, using a smooth majorant.
+
+Finally the probability of a zero is
+\[
+ a(p)\frac{W(0)f(0)}T\left(\int_1^2\frac{\rho(s)}s\dif s\right)
+ \prod_{q\mid Q}\big(1+b_{\eta_q}\epsilon_q(p)\big)
+ +O_M((\log X)/R_0).
+\]
+This follows by taking $n=0$ in the coarse law. The fine
+density is bounded and the filtered mass at its origin costs at
+most a factor $\prod_{q\mid Q}(1+1/q)\ll\log X$.
+Expand the displayed product. Its coefficient at $r$ has
+modulus $1/r$ by the first-level table. The constant term gives
+$\asymp_M X$ after summing against $a(p)\log p$ as in the proof
+of Theorem~\ref{sharp}. All other terms together contribute
+$O_M(\sqrt X(\log X)^3)=o(X)$ by \eqref{quad} and the Euler
+product estimate of Lemma~\ref{twist}. Hence the expected
+unweighted zero count is $\asymp_{M,S} B(X)$.
+
+Apply Lemma~\ref{selection} as before. It preserves the zero
+count up to $o(B(X))$ and gives \eqref{tests} for all tests
+except the pure signs with $j=0$. Partial summation on the
+bounded number of dyadic blocks meeting the support of $w(p/X)$
+then gives \eqref{smooth-tests}. At early primes use $A_p=\tau(p)$
+and matrices with rows $(A_p,-p^{11})$ and $(1,0)$ for
+$\ell\ne p$, choosing any label at $p$. This finishes the
+proof of Theorem~\ref{det}.\hfill$\square$
+
+\begin{remark}
+There is a reason that a hypothesis on quadratic zeros appears.
+With the determinant fixed, \eqref{smooth-tests} for pure signs
+already implies GRH for each of the nonprincipal quadratic
+characters $\epsilon_b$ in question. Indeed, the Mellin integral
+of the weighted prime sum against $X^{-s}\dif X/X$ on $(0,\infty)$
+is holomorphic on $\operatorname{Re} s>1/2$ by that bound and compact support
+of $w$ away from zero. For $\operatorname{Re} s>1$ it equals
+\[
+ \left(\int_0^\infty w(t)t^{s-1}\dif t\right)
+ \sum_p\epsilon_b(p)(\log p)p^{-s}.
+\]
+Higher powers in the logarithmic derivative converge absolutely
+for $\operatorname{Re} s>1/2$. At any proposed zero in that half-plane the
+Mellin factor can be made nonzero by choosing $w$ supported close
+to one, contradicting the pole of the logarithmic derivative.
+The functional equation gives the assertion.
+\end{remark}
+
+\section{Sharp concentration on subintervals}\label{short}
+
+For the unconditional model there is a more local question. An
+interval can have few primes even when its endpoints are large.
+We measure its size by its actual prime count. Put
+\[
+ R_X=\frac{\sqrt X}{\log X},\qquad
+ W_*(y)=\frac{\log(2+y)}{\log\log(3+y)},\qquad
+ F_X(n)=\min\{n,\sqrt{nR_X W_*(n/R_X)}\}.
+\]
+
+\begin{theorem}\label{interval}
+In the model of Theorem~\ref{sharp}, any interval
+$J\subset (X,2X]$ containing $n$ primes contains $O(F_X(n))$
+prime zeros. Conversely, take $M=1$ and prescribe one such
+interval $J_X$ in each sufficiently large dyadic block $X=2^k$.
+One compatible sequence satisfying \eqref{tests} attains
+$\asymp_S F_X(n)$ zeros on every prescribed interval, with
+no other prime zeros. The constants are independent of the intervals.
+\end{theorem}
+
+\begin{proof}
+Write $y=n/R_X$. For bounded $y$ use the trivial upper bound.
+For large $y$ choose a squarefree modulus of size
+$t=\sqrt{y/W_*(y)}$ by Lemma~\ref{choose}. The proof of the
+upper bound in Theorem~\ref{sharp}, with the trivial contribution
+estimated using $n$ primes, gives
+\[
+ \#\{p\in J:A_p=0\}
+ \ll_S n/t+ R_X t\frac{\log(2t)}{\log\log t}+\log(2t)
+ \ll_S n/t .
+\]
+Here and below the test constant is understood in the upper
+bound. This is the claimed order.
+
+For the converse use the normalized fine law of density one with
+its zero deleted outside $J_X$. Every nonconstant moment is
+$O(X^{-11/2})$ there. If $y$ is bounded by a sufficiently large
+fixed threshold, take all $n$ primes in $J_X$ to be zeros with
+labels of law $\nu_0$. Their total cost is $O(R_X\log X)$
+and $F_X(n)\asymp n$.
+
+For larger $y$ repeat the proof of Lemma~\ref{law} with $t$
+in place of $T$ throughout the coarse measure and correction.
+Here $t\ll X^{1/4}$ and it exceeds a sufficiently large constant.
+The correction is positive in the sense that the remaining fine
+density is positive. The movement by a large prime still costs
+$O(X^{-2})$, since $2p^{11/2}/(st)\gg X^{21/4}$.
+The probability of a zero is $\asymp_S 1/t$, and each nonconstant
+moment is
+\[
+ \ll t^{-2}\log\log(3t)\,\one_{dL>t^{1/10}}+O(X^{-2}).
+\]
+This follows directly from \eqref{uniform} and the cancellation
+of all smaller moments. The right side times $n$ is
+$O(R_X\log H)$, since $n/t^2=R_XW_*(y)$ and
+$\log H\gg\log(2+y)$ in the indicated range.
+
+To specify the count even when it is close to the selection
+error, choose an integer $b=\lceil C t\rceil$ with a sufficiently
+large fixed $C$. At each prime of $J_X$ mix the preceding law
+with the zero-deleted fine law to give probability exactly $1/b$
+to zero. To make the conditional label law at zero exactly $\nu_0$,
+observe that the entire fine mass at zero is $O(X^{-11/2})$. Replace its labels there by $\nu_0$
+before mixing, at this same cost. The coarse zero already has
+that law. Denote the resulting expectation of a test by $e_p$,
+and its mean at zero by $a=\int\chi^\circ\,\dif\nu_0\cdot u_j(0)$.
+
+Force the primes numbered $b,2b,3b,\ldots$ in $J_X$ to be
+zeros. At the others take the mixture conditioned on a nonzero
+integer. If $I_p$ marks the forced sites, the new expectation is
+\[
+  \frac{(1-I_p)e_p}{1-1/b}
+    +a\,\frac{I_p-1/b}{1-1/b}.
+\]
+The first term has the required absolute sum bound just proved.
+The numerator $I_p-1/b$ has bounded sums on all consecutive
+subintervals. Partial summation inserts $\log p$ at cost
+$O(\log X)$ and omitting primes dividing $d$ costs $O(\log d)$.
+Thus all interval expectations satisfy the required bounds.
+Apply Lemma~\ref{selection} on the full block as before, with
+the support of every law now fixing its zero status. The number
+of forced sites is $\lfloor n/b\rfloor\asymp n/t$ for large $X$,
+since $n/t\gg R_X$. At the finitely many early primes choose
+$A_p=1$ and a matrix of trace one and determinant one. The
+recurrence extends the result to all integers.
+\end{proof}
+
+\section{What remains}
+
+Even a single zero of $\tau(p)$ would contradict Lehmer's
+conjecture. Theorem~\ref{real} allows infinitely many.
+Theorem~\ref{sharp} concerns the information lost when each
+character sum is replaced by its absolute upper bound. It leaves
+open the use of joint cancellation among the errors, the full
+projective trace invariant, and identities of the modular form itself.
+Theorem~\ref{det} shows that the loss persists for smooth tests
+even with determinant and trace congruences at the stated moduli.
+For example, for a squarefree $m$ comparable to $X^{1/2}$ a bound
+of order $X^{1/2+\eps}$ for the \emph{signed} sum
+\[
+ \sum_{\chi\ne1}\langle\one_{C(m)},\chi\rangle
+       \sum_{p\nmid Nm}\chi(\Frob_p)\log p\,w(p/X)
+\]
+would give $O_{f,\eps}(X^{1/2+\eps})$ prime zeros in a dyadic
+interval. The individual estimates \eqref{zy} give only
+$O_f(\sqrt X\,\varphi(m)\log(2m))$ for that sum. Even the
+proposed improvement would leave a further gap to nonvanishing.
+
+\section*{AI assistance and verification}
+
+Run \texttt{sh verify.sh} with Python 3.10 or later. The program
+checks finite trace counts, the norm recurrence, the local
+Ramanujan sum identities, determinant signs, congruence lifts, interval placements and sample products
+by exact arithmetic.
+No computation is used as a proof of an infinite assertion.
+OpenAI Codex assisted with derivation, source comparison, drafting
+and internal checks. This is an unrefereed preprint.
+Independent human review of the proofs and priority remains open.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{bhp}
+R.~C. Baker, G. Harman and J. Pintz,
+\href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf}
+{The difference between consecutive primes, II},
+Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
+
+\bibitem{bcw}
+R. Barrington Leigh, G. Cliff and Q. Wen,
+\href{https://www.math.ualberta.ca/~gcliff/version5.pdf}
+{Character values for $\mathrm{GL}(2,\Z/p^\ell\Z)$}.
+See also the direct calculation in Section~\ref{local}.
+
+\bibitem{bel}
+J. Bella\"iche,
+\href{https://doi.org/10.24033/asens.2291}
+{Th\'eor\`eme de Chebotarev et complexit\'e de Littlewood},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{49} (2016), 579--632.
+
+\bibitem{blem}
+M. Blem,
+\href{https://github.com/SlackEight/tau-vanishing/blob/main/paper/note.tex}
+{Vanishing of Fourier coefficients from a uniform zero-free half-plane,
+and an uncertainty principle for involutions in $\PGL_2(\F_\ell)$},
+GitHub manuscript, Theorem B1.
+
+\bibitem{gln}
+constantterm,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean\#L22706-L22720}
+{Langlands reciprocity for $\mathrm{GL}_n$, comparator statements},
+\texttt{Challenge.lean}, lines 22706--22720 and 37684,
+revision \texttt{2e2c0bfdd88e} (2026).
+
+\bibitem{grenfell}
+M. Grenfell,
+\href{https://github.com/macklpgr/joint-sato-tate-moments}
+{Sharp box discrepancy from joint Sato--Tate moments},
+research preprint (2026).
+
+\bibitem{leh}
+D.~H. Lehmer,
+\href{https://doi.org/10.1215/S0012-7094-47-01436-1}
+{The vanishing of Ramanujan's function $\tau(n)$},
+Duke Math. J. \textbf{14} (1947), 429--433.
+
+\bibitem{loe}
+D. Loeffler,
+\href{https://arxiv.org/abs/1411.1789}{Images of adelic Galois representations
+for modular forms}, Glasgow Math. J. \textbf{59} (2017), 11--25.
+
+\bibitem{lm}
+S. Lovett and R. Meka,
+\href{https://arxiv.org/abs/1203.5747}{Constructive discrepancy
+minimization by walking on the edges}, arXiv:1203.5747.
+
+\bibitem{mmw}
+M.~R. Murty, V.~K. Murty and P.-J. Wong,
+\href{https://www-math.nsysu.edu.tw/~pjwong/stuff/PCC-JRMS.pdf}
+{The Chebotarev density theorem and the pair correlation conjecture},
+J. Ramanujan Math. Soc. \textbf{33} (2018), 399--426.
+
+\bibitem{omori}
+omoriray,
+\href{https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein}
+{Maximal Sato--Tate discrepancy in large boxes and sharp powers
+for angular Wasserstein distances}, version 3.1.0 (2026).
+
+\bibitem{notes}
+Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/joint-trace-zero}
+{Simultaneous trace zero for elliptic curves and modular forms},
+Open Conjectures, preprint 190 (2026).
+
+\bibitem{pair}
+Z.~J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/lang-trotter-fixed-pair}
+{Small sums of two Frobenius traces}, Open Conjectures,
+preprint 194 (2026).
+
+\bibitem{cost}
+Open Conjectures, \emph{Trace zero in the Lang--Trotter conjecture
+and the cost of positive tests}, unpublished research draft,
+Section~2 (2026).
+
+\bibitem{pande}
+A. Pande,
+\href{https://arxiv.org/abs/0908.1752}{Deformations of Galois
+representations and the theorems of Sato--Tate, Lang--Trotter
+and others}, arXiv:0908.1752.
+
+\bibitem{pratt}
+K. Pratt,
+\href{https://arxiv.org/pdf/2209.11124\#page=4}
+{The irrationality of a divisor function series of Erd\H{o}s and Kac},
+Lemma~2.
+
+\bibitem{pham}
+M.~K. Pham,
+\href{https://hexagonmath.org/2612.09532v1}{A Cartan-involution
+fixed-field sieve and strictly self-dual symmetric powers for
+Frobenius traces}, Hexagon 2612.09532v1 (2026).
+\href{https://github.com/robertkohahimn/cartan-involution-frobenius-traces}{Source and checks}.
+
+\bibitem{rt}
+J. Rouse and J. Thorner,
+\href{https://arxiv.org/abs/1305.5283}{The explicit Sato--Tate
+conjecture and densities pertaining to Lehmer-type questions},
+Trans. Amer. Math. Soc. \textbf{369} (2017), 3575--3604.
+
+\bibitem{mit}
+A.~V. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean
+proofs of Langlands reciprocity for $\mathrm{GL}_n$ and related
+results}, December 2026.
+
+\bibitem{zyw}
+D. Zywina,
+\href{https://arxiv.org/abs/1508.07682}{Bounds for the Lang--Trotter
+conjectures}, arXiv:1508.07682, Sections 2 and 7.
+\end{thebibliography}
+\end{document}
