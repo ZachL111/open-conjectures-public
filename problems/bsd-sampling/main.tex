@@ -1,0 +1,976 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sparse Euler products and the original Birch and Swinnerton-Dyer conjecture},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Sparse Euler products}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PG}{\mathrm{PGL}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\art}{\textup{(A)}}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sparse Euler products and the original\\[3pt] Birch and Swinnerton-Dyer conjecture\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:39:01 UTC (15:39:01 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\av}{\mathop{\mathrm{Av}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\begin{abstract}
+How much information survives if the cutoff in an Euler product runs
+through $2^{n^2}$? For the Riemann zeta function and for elliptic curves
+over $\Q$, we recover the supremum of the real parts of the nontrivial
+zeros from real logarithms of moduli at sparse cutoffs. The formula
+holds outside a set of vertical parameters of logarithmic capacity zero.
+It requires no hypothesis on zeros.
+
+For the original Birch and Swinnerton-Dyer product we then assume RH
+for the curve. Outside a set of bases $b>1$ of Hausdorff dimension zero,
+the normalized errors at $b^n,b^{n^2},\ldots,b^{n^d}$ become independent
+copies of the law from continuous sampling, with convergence of all mixed
+moments. No linear independence of zeros is needed. Failure of the
+full asymptotic would force a residual set of exceptional bases and
+impose a lower bound for its logarithmic Hausdorff measure.
+\end{abstract}
+
+\section{Two questions about sparse cutoffs}
+
+Write $E/\Q$ for an elliptic curve of conductor $N_E$. At good primes
+let $a_p=p+1-\#E(\mathbf F_p)$, and at bad primes use $1,-1,0$ for
+split multiplicative, nonsplit multiplicative and additive reduction.
+In the normalization with center $1$, put
+\[
+ D_p(s)=1-a_pp^{-s}+\mathbf1_{p\nmid N_E}p^{1-2s},
+ \qquad P_E(x,t)=\prod_{p\le x}D_p(1+it).
+\]
+Thus $P_E(x,0)$ multiplies the ratios of nonsingular point counts to $p$,
+including at bad primes. We ask first what growth along a
+prescribed sequence detects. Then we ask whether sparse sampling
+preserves fluctuations at the scale of the original product conjecture.
+
+\subsection{A criterion from moduli}
+Let $L$ stand for $\zeta$ or $L(E,\cdot)$ and let $c$ be $1/2$ or $1$,
+respectively. Write $\rho$ for the nontrivial zeros and put
+$\Theta_L=\sup_\rho(\Re\rho-c)$.
+By symmetry $0\le\Theta_L\le1/2$. Set
+\begin{align*}
+ H_E(x,t)&=\log|P_E(x,t)|,\\
+ H_\zeta(x,t)&=\sum_{p\le x}\log|1-p^{-1/2-it}|
+       +\int_2^x\frac{\cos(t\log u)}{\sqrt u\log u}\dd u .
+\end{align*}
+The integral removes the pole contribution. Write $H_L$ for the
+corresponding function and $\log^+v=\log\max(1,v)$ for $v\ge0$.
+
+\begin{theorem}\label{th:polar}
+Fix any strictly increasing $y_n\to\infty$ with $y_{n+1}/y_n\to1$.
+Then
+\begin{equation}\label{eq:polar}
+ \limsup_{n\to\infty}\frac{\log^+ |H_L(e^{y_n},t)|}{y_n}
+       =\Theta_L
+\end{equation}
+for all real $t$ outside a polar set, which may depend on $L$ and the
+sequence. The upper bound holds for every $t$.
+\end{theorem}
+
+A polar subset of the line has logarithmic capacity zero, and hence
+Hausdorff dimension zero. In particular RH for $L$ is equivalent to
+$|H_L(e^{y_n},t)|\ll_{t,\epsilon}e^{\epsilon y_n}$ for every $\epsilon>0$
+on some set of $t$ of positive logarithmic capacity. One may prescribe
+$y_n=(\log 2)n^2$ or even $y_n=e^{\sqrt n}$. The theorem leaves open
+the lower bound at a prescribed individual height such as $t=0$.
+
+\subsection{Sampling the original product}
+Put $r=\operatorname{ord}_{s=1}L(E,s)$, $L^*=L^{(r)}(E,1)/r!$,
+and let $\gamma_0$ denote Euler's constant. Define
+\[
+ C_E=\frac{\sqrt2\,e^{r\gamma_0}}{L^*},\qquad
+ R(y)=\frac{P_E(e^y,0)}{C_E y^r},\qquad Z(y)=y\log R(y)\quad(y>0,\ C_E>0).
+\]
+Here $R$ is defined for all $y>0$ regardless of the sign of $C_E$.
+The analytic form of the original Birch and Swinnerton-Dyer prediction \cite{BSD}
+is $R(y)\to1$ through all real $y\to\infty$. Identifying $r$ with
+the Mordell--Weil rank is a separate issue. In what follows
+$\RH_E$ means that the zeros of the completed elliptic $L$-function
+have real part $1$. Under $\RH_E$, positivity on the real axis for
+$s>3/2$ extends by continuity and nonvanishing to $s>1$, so $L^*>0$.
+
+\begin{theorem}\label{th:sample}
+Assume $\RH_E$. There is a symmetric probability measure $\nu_E$ on
+$\R$ with full support and finite moments of every order. Fix polynomials
+$P_1,\ldots,P_m\in\Q[X]$ of positive leading coefficient, linearly
+independent modulo constants. Put $d_j=\deg P_j$ and
+$y_{j,n}=P_j(n)\log b$. Outside a set of $b>1$ of Hausdorff
+dimension zero,
+\begin{equation}\label{eq:rate}
+ R(y_{j,n})=1+O_{E,b,P_j}\bigl((\log(2n))^2/n^{d_j}\bigr).
+\end{equation}
+For every fixed $A>0$ and every continuous $f$ of polynomial growth on
+$\R^m$,
+\begin{equation}\label{eq:sample}
+ \lim_{N\to\infty}\ \sup_{0\le M\le N^A}
+ \left|\frac1N\sum_{M<n\le M+N} f\big((Z(y_{j,n}))_{j=1}^m\big)
+ -\int f\dd\nu_E^{\otimes m}\right|=0.
+\end{equation}
+Here $M,N$ are integers. Finitely many nonpositive arguments may be
+assigned arbitrary finite values. The same assertion holds with
+$y(R(y)-1)$ or $y(1-R(y)^{-1})$ in place of $Z(y)$.
+The marginal $\nu_E$ is the limiting law under uniform continuous
+sampling of $y$ on $[1,Y]$ as $Y\to\infty$.
+\end{theorem}
+
+One exceptional set works for all these polynomials by countability.
+For example, take $n,n^2,\ldots,n^m$ or take the $d$ consecutive
+samples $(n+j)^d$, $0\le j<d$. In the latter case the coefficient
+matrix in degrees $1,\ldots,d$ is a scaled Vandermonde matrix.
+For example, writing $u=\log b$, we have for the permitted bases
+\[
+ \frac1N\sum_{n=1}^N Z(nu)^2 Z(n^2u)^2
+    \longrightarrow \left(\int t^2\dd\nu_E(t)\right)^2 .
+\]
+Every nonempty open box of prescribed deviations is visited with
+positive lower frequency, uniformly over the allowed starting
+points. Section~\ref{sec:fixed} treats two ways of fixing the base.
+
+\begin{theorem}\label{th:gauge}
+For $s>0$ let $h_s(t)=(\log(1/t))^{-s}$ near zero. Fix $d\ge1$ integral
+and write
+\[
+ \mathcal B_d=\{b>1:R(n^d\log b)\text{ fails to tend to }1\}.
+\]
+Under $\RH_E$, $\HH^{h_s}(\mathcal B_d)=0$ for every $s>2+1/d$.
+Independently of $\RH_E$, if $R(y)$ fails to tend to $1$, then
+$\mathcal B_d$ contains a dense $G_\delta$ and
+$\HH^{h_{1/d}}(\mathcal B_d\cap J)=\infty$ on every nonempty open
+interval $J\subset(1,\infty)$.
+\end{theorem}
+
+Thus convergence on a nonmeagre set of bases, even for one $d$, would
+imply the full analytic prediction. The gauge exponents refer only
+to convergence of the product. We do not claim they are sharp.
+
+\subsection{What was already known}
+Goldfeld \cite{Goldfeld} and Conrad \cite{Conrad} explain the implications
+of full convergence and the constant at the center. Under $\RH_E$,
+Sheth \cite{Sheth} proves the asymptotic outside a set of finite
+logarithmic measure. This already gives convergence for Lebesgue almost
+every base for $P(n)=n^d$. Indeed, if $S$ has finite length in log time
+and $0<a<b$, then
+\[
+ \sum_{n\ge1}\int_a^b\mathbf1_S(n^d u)\dd u
+ =\int_S\sum_{(t/b)^{1/d}\le n\le(t/a)^{1/d}}n^{-d}\dd t
+ \ll_{a,b,d}|S|,
+\]
+where the inner sum runs over positive integers and $S\subset(0,\infty)$.
+
+For continuous sampling, the explicit formula and full-support
+law used below occur in \cite[Proposition 5 and Corollary 9]{Twin}.
+Removing finitely many bad factors changes the constant and leaves
+$R$ unchanged for large $y$. See also the general limiting-distribution
+method of Akbary, Ng and Shahabi \cite{ANS} and the Stepanov
+almost periodicity theorem of Kaczorowski and Ramar\'e \cite{KR}. The discrete step here is
+a uniform estimate for high frequencies on prescribed polynomial
+samples. Equality almost everywhere in log time gives no information
+on an individual progression. For a related zero-detection problem,
+Chen \cite[\S\S9--10]{Chen} studies weighted sums and moving
+frequencies. Theorem~\ref{th:polar} uses the sharp cutoff at a fixed
+height and the real log modulus alone.
+
+The Langlands input behind the question is standard $L$-function
+theory for the modular representation of $E$ and its Rankin--Selberg
+product. The standard and pairwise RH statements in the
+\texttt{constantterm/gln} project \cite{GLN} motivate distinguishing
+the two inputs. We use an established prime number theorem for the
+pair. We state $\RH_E$ explicitly wherever needed and use no
+identification of formal definitions with classical objects as a
+proof of it.
+
+\section{Recovering the edge of the zero set}
+
+We give the argument for both $L$-functions together. Write
+$\delta=\mathbf1_{L=\zeta}$ and let $\lambda_p$ be $1$ for $\zeta$
+and $a_p/\sqrt p$ for $E$. The signed measure in the log variable is
+\[
+ \dd\mu(v)=\sum_p\frac{\lambda_p}{\sqrt p}\,\delta_{\log p}(\dd v)
+     -\delta\,\mathbf1_{v\ge\log2}\,\frac{e^{v/2}}v\dd v.
+\]
+Here $\delta_w$ denotes a point mass. The factors at each prime have
+at most two reciprocal roots in unitary normalization, of modulus at
+most one. Expanding the logarithm and bounding powers $k\ge2$
+absolutely gives, uniformly for real $t$ and $y\ge2$,
+\begin{equation}\label{eq:mu}
+ H_L(e^y,t)=-\Re\int_{[0,y]}e^{-itv}\dd\mu(v)+O(\log(2y)).
+\end{equation}
+
+\begin{lemma}\label{le:edge}
+For every $\epsilon>0$,
+$\mu([0,y])\ll_{L,\epsilon}e^{(\Theta_L+\epsilon)y}$.
+If $0\le b<\Theta_L$, the Laplace transform
+$\int e^{-sv}\dd\mu(v)$, initially defined on $\Re s>1/2$,
+has no holomorphic continuation to the entire half-plane $\Re s>b$.
+\end{lemma}
+\begin{proof}
+Let $-L'/L(c+s)=\sum_{m\ge2}w_m m^{-s}$, where
+$|w_m|\le2\Lambda(m)m^{-1/2}$ and $\Lambda$ is the von Mangoldt
+function. We use
+\begin{equation}\label{eq:perron}
+ \sum_{m\le X}w_m=2\delta\sqrt X+O_{L,\epsilon}(X^{\Theta_L+\epsilon}).
+\end{equation}
+For clarity, if $\Theta_L+\epsilon>1/2$ the bound is immediate,
+and we can decrease $\epsilon$ in the equality case. Otherwise use
+truncated Perron on $\Re s=1$, at a half-integer $X$ with height
+$T=X^3$. Its error is bounded by a constant times
+\[
+ \sum_m |w_m|\frac Xm\min\{1,(T|\log(X/m)|)^{-1}\}
+ \ll X/T+\sqrt X\log^2(2X)/T
+\]
+by splitting at $X/2,2X$. Move the line to
+$\sigma=\Theta_L+\epsilon/2$. The only possible pole crossed is the
+zeta pole at $s=1/2$ of residue $1$ in $-L'/L(c+s)$.
+On the new line and the horizontal segments the logarithmic derivative
+is $O_{L,\epsilon}(\log(2+|\Im s|))$. Indeed the local partial fraction
+formula retains the zeros within one unit in height with an
+$O_L(\log(2+|\Im s|))$ remainder, and the retained denominators
+are bounded away from zero. This standard estimate follows also by
+subtracting the completed logarithmic derivatives at $s$ and at
+$2+i\Im s$ and summing the distant terms with the unit-interval
+zero count \cite[Ch.~5]{IK}. Thus the new integrals cost
+$O_{L,\epsilon}(X^\sigma\log^2 T+X\log T/T)$. Rounding gives
+\eqref{eq:perron} for all $X\ge2$.
+
+Terms with $m=p^k$, $k\ge2$, cost $O(\log^2(2X))$ in absolute value.
+Subtract the continuous main term and partially sum with weight
+$1/\log m$ to obtain the first assertion. For the second, the
+negative derivative of the transform equals
+\[
+ -\frac{L'}{L}(c+s)-\sum_p\sum_{k\ge2} w_{p^k}p^{-ks}
+       -\delta\frac{2^{1/2-s}}{s-1/2},
+\]
+where $p$ ranges over the primes. The series is holomorphic for $\Re s>0$, and the last term cancels
+the zeta pole. Every zero with $\Re\rho>c+b$ supplies a pole at
+$\rho-c$, which is impossible for the derivative of a holomorphic
+continuation.
+\end{proof}
+
+For related bounds on Dirichlet polynomials from a nonpolar compact
+set see Gardiner and Manolaki \cite[Lemma 12]{GM}. Here we apply
+potential theory to the successive differences of the samples. For entire functions
+$F_n$ and $y_n\to\infty$ positive, put
+\[
+ \mathcal U(F)=\lim_{j\to\infty}
+ \left(\sup_{n\ge j} y_n^{-1}\log^+|F_n|\right)^* ,
+\]
+where the star denotes upper semicontinuous regularization.
+Assume local uniform upper bounds for the normalized logarithms.
+By Cartan's theorem \cite[p.~449]{Son}, the regularized suprema
+are subharmonic and agree with the suprema off a countable union of
+polar sets. Their decreasing limit is nonnegative and subharmonic.
+It agrees with the pointwise limsup outside a polar set. If the limit
+is everywhere below a constant $B$, the normalized logarithms are
+eventually below $B$ on each compact set. Indeed the open sets where
+the successive regularizations are below $B$ form an increasing cover.
+
+\begin{proof}[Proof of Theorem~\ref{th:polar}]
+Write $\Theta=\Theta_L$. Partial summation in \eqref{eq:mu} with
+Lemma~\ref{le:edge} gives the upper bound. We can suppose
+$\Theta>0$. For the lower bound pass if necessary to a subsequence
+by always taking the first subsequent value at least one larger.
+Successive ratios still tend to one, since the preceding term in the
+original sequence is less than the previous retained value plus one.
+Relabel so that $y_n\gg n$, and write $\Delta_n=y_{n+1}-y_n=o(y_n)$.
+
+Consider the entire functions
+\[
+ B_n(z)=\int_{(y_n,y_{n+1}]} e^{-iz(v-y_n)}\dd\mu(v).
+\]
+On $|z|\le D$, integration by parts bounds their moduli by
+\[
+ O_{L,\epsilon}\bigl((1+D\Delta_n)e^{D\Delta_n}
+                      e^{(\Theta+\epsilon)y_{n+1}}\bigr).
+\]
+Consequently $\mathcal U(B)\le\Theta$ everywhere. A subharmonic
+function bounded above on the plane is constant. If this constant
+were below some $b<\Theta$, the series
+\[
+ \sum_n e^{-s y_n}B_n(-is)
+\]
+would converge locally normally for $\Re s>b$, by the compact
+bound just proved and $y_n\gg n$. Up to the initial finite interval
+this is the transform in Lemma~\ref{le:edge}. Hence
+$\mathcal U(B)=\Theta$.
+
+To pass from complex values to real parts, form
+\[
+ F_n(z)=e^{-iy_nz}B_n(z)+e^{iy_nz}\overline{B_n(\bar z)}.
+\]
+Then $\mathcal U(F)(z)\le\Theta+|\Im z|$. For $\Im z>0$ off a
+polar set, the first summand has upper exponential rate
+$\Theta+\Im z$, while the modulus of the second is bounded by
+$\exp((\Theta-\Im z+o(1))y_n)$. Taking a subsequence realizing the first rate shows
+equality there. By upper semicontinuity and density from above,
+$\mathcal U(F)(t)=\Theta$ at every real $t$. Cartan's theorem now
+gives that rate for $F_n(t)$ outside a polar set. On the real axis
+\[
+ F_n(t)=-2\{H_L(e^{y_{n+1}},t)-H_L(e^{y_n},t)\}+O(\log(2y_{n+1})).
+\]
+A strictly smaller limsup in \eqref{eq:polar} would contradict this
+identity since $y_{n+1}/y_n\to1$ and $\Theta>0$.
+\end{proof}
+
+Taking differences has a specific benefit. Their frequencies,
+after translation, lie in a band of width $o(y_n)$. This makes the
+regularized growth bound independent of the complex parameter.
+Neither a zero attaining the supremum nor an estimate for gaps
+between zeros is required.
+
+\section{From the sharp product to a series at every cutoff}
+
+For the rest of the analytic estimates assume $\RH_E$. Write the
+noncentral zeros as $1+i\gamma$ and always count repetitions, unless
+a multiplicity $m_\gamma$ is displayed. Let
+\[
+ S(y)=\sum_{\gamma\ne0}\frac{e^{i\gamma y}}{i\gamma}
+     =2\sum_{\gamma>0}\frac{\sin(\gamma y)}{\gamma}.
+\]
+Fix a real even smooth function $\chi$ supported in $[-2,2]$ and
+equal to one on $[-1,1]$. Use the multiplier $\chi(\gamma/2)$ for
+the initial finite sum $S_0$, and for $k\ge1$ put $T=2^k$ and
+\[
+ S_k(y)=\sum_\gamma c_{k,\gamma}e^{i\gamma y},\qquad
+ c_{k,\gamma}=\frac{\chi(\gamma/(2T))-\chi(\gamma/T)}{i\gamma}
+       \quad(\gamma\ne0).
+\]
+Repeated ordinates are distinct indices in this notation. Each band
+has $T\le|\gamma|\le4T$, $|c_{k,\gamma}|\ll T^{-1}$, and
+$O_E(k)$ entries in each unit frequency interval by the standard
+zero count. In particular $\sum_\gamma |c_{k,\gamma}|\ll_E k$.
+
+\begin{lemma}\label{le:cell}
+For every unit interval $I$,
+\begin{equation}\label{eq:cell}
+ \int_I (|S_k|^2+T^{-2}|S'_k|^2)\dd y\ll_E k^2/T,\qquad
+ \sum_{J\cap I\ne\varnothing}\sup_J |S_k|^2\ll_E k^2,
+\end{equation}
+where $J$ ranges over cells of a grid of mesh $1/T$. The series
+converges in $L^p$ locally with uniform bounds over unit intervals for
+each $1\le p<\infty$.
+\end{lemma}
+\begin{proof}
+Majorize $\mathbf1_I$ by a translate of a fixed smooth bump.
+Frequencies in unit bins $i,j$ contribute at most a constant times
+$u_i u_j/(1+|i-j|^2)$, with $u_i$ the sum of absolute coefficients
+in bin $i$. Their total is $O(\sum u_i^2)=O_E(k^2/T)$, also for
+$S'_k/T$. On each cell use
+\[
+ \sup_J |g|^2\le 2T\int_J|g|^2+2T^{-1}\int_J|g'|^2
+\]
+and enlarge $I$ by one unit on each side. Interpolating the first
+bound with $\|S_k\|_\infty\ll_E k$ gives summable $L^p$ norms.
+\end{proof}
+
+\begin{proposition}[Continuous input and choice of values]\label{pr:formula}
+At every $y\ge2$ the ordinary sum of smooth bands satisfies
+\begin{equation}\label{eq:bridge}
+ Z(y)=\sum_{k\ge0}S_k(y)+O_E(1/y).
+\end{equation}
+Moreover for $J\ge1$ and $2^{J}\ge e^{2y}$,
+\begin{equation}\label{eq:trunc}
+ Z(y)=\sum_{k=0}^{J}S_k(y)+O_E(1/y).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We detail the choice of representative in the continuous formula
+of \cite[Lemmas 3--4 and Proposition 5]{Twin}. Let $b(p^\ell)$ be
+the sum of the $\ell$th powers of the reciprocal roots in arithmetic
+normalization, so $|b(p^\ell)|\le2p^{\ell/2}$. Write
+\[
+ A(y)=-\sum_{p^\ell\le e^y} b(p^\ell)p^{-\ell}\log p,\qquad
+ Q=\sqrt{N_E}/(2\pi).
+\]
+On $y>0$ the representative
+\begin{equation}\label{eq:rep}
+ S_+(y)= A(y)-ry-\gamma_0+\log Q-\log(1-e^{-y})
+\end{equation}
+equals $S$ almost everywhere. Indeed the Laplace transform of $A$
+at $s>1/2$ is $L'/L(E,1+s)/s$. Pairing zeros in the Hadamard
+product for the completed function, which is even or odd about the
+center, gives the transform
+\[
+ \frac r{s^2}+\sum_{\gamma>0}\frac{2}{s^2+\gamma^2}
+   +\frac{\gamma_0-\log Q}{s}
+   -\sum_{j\ge1}\frac1{j(j+s)}.
+\]
+Lemma~\ref{le:cell} justifies termwise transformation of the bands.
+Uniqueness proves \eqref{eq:rep}. The series for $S$ has a bounded
+primitive since $\sum_{\gamma\ne0}\gamma^{-2}<\infty$.
+
+For the prime-power cutoff, integration of $t^{-1}\dd A(t)$ gives
+\[
+ -\sum_{p^\ell\le e^y}\frac{b(p^\ell)}{\ell p^\ell}
+ =r\log y+C_0+S_+(y)/y+O_E(y^{-2}).
+\]
+In fact the remaining integral of $S(t)/t^2$ from $y$ to infinity
+is $O_E(y^{-2})$ by the bounded primitive. The constant is
+$C_0=r\gamma_0-\log L^*$, by multiplying the Laplace transform by
+$s$ and comparing with $-\log L(E,1+s)$ as $s\downarrow0$.
+The transform identity extends from $\Re s>1/2$ to $\Re s>0$ by
+the displayed estimate, Lemma~\ref{le:cell} and $\RH_E$.
+
+Passing to the prime cutoff adds
+\[
+ -\tfrac12\sum_{e^{y/2}<p\le e^y}\frac{a_p^2/p-2}{p}
+       +O_E(e^{-y/6})=\tfrac12\log2+O_E(y^{-2})
+\]
+for large $y$. For the first error, split primes at $e^{y/3}$ and
+sum the geometric tails of powers at least three. For the equality,
+use the prime number theorem and its fixed Rankin--Selberg analogue
+for $E$ paired with its dual \cite[Theorem 2.5]{KT}. As detailed
+in \cite[(10)]{Twin}, the latter gives
+$\sum_{p\le X,\,p\nmid N_E}(a_p^2/p)\log p
+=X+O_E(Xe^{-c_E\sqrt{\log X}})$ with $c_E>0$.
+Partial summation suffices. This proves $Z(y)=S_+(y)+O_E(1/y)$.
+
+The sum through band $J$ is convolution of $S$ with
+$U K(U\cdot)$, where $U=2^{J+1}$ and $K$ is the even Schwartz
+inverse Fourier transform of $\chi$ in angular frequency, of integral
+one. This follows by first convolving finite sums and using the
+uniform local bounds. Thus it converges to the midpoint at a jump.
+On $|v|\le e^{-y}$ the variation from $S_+(y)$ to $S_+(y-v)$ is
+$O_E(y e^{-y/2})$, since only boundedly many integers can intervene.
+On $e^{-y}<|v|\le1$ use $|S_+(y-v)|\ll_E (1+y)e^{y/2}$ from
+\eqref{eq:rep} and rapid decay of $K$ when $U\ge e^{2y}$. For
+$|v|>1$ sum the decaying kernel against the uniform local $L^1$
+bound. This gives \eqref{eq:trunc} and \eqref{eq:bridge}, including
+at the jumps.
+\end{proof}
+
+For later use, with a distinct coordinate for each distinct positive
+ordinate, define the compact group
+\[
+ G=\overline{\{(e^{i\gamma t})_{\gamma>0}:t\in\R\}}
+  \subset\prod_{\gamma>0}\mathbf S^1.
+\]
+Finite band sums lift to real functions on $G$ by using conjugate
+coordinates for the negative ordinates. Their $L^p(G)$ norms for
+Haar probability are their limiting continuous mean norms, by
+character integration and approximation. Lemma~\ref{le:cell} therefore
+gives a limit in every finite $L^p(G)$. Its law $\nu_E$ is the
+continuous law of $Z$ by \eqref{eq:bridge}, first for bounded Lipschitz
+tests and then for polynomial growth by higher moments. Inversion
+makes the law symmetric, and orthogonality gives
+\[
+ \int t^2\dd\nu_E(t)=2\sum_{\gamma>0\ {\rm distinct}}
+                         \frac{m_\gamma^2}{\gamma^2}.
+\]
+
+For completeness, full support follows as in \cite[Corollary 9]{Twin}.
+Translations approximating $S$ in the supremum of local unit $L^2$
+norms occur with bounded gaps, by finite truncation and compactness
+of the corresponding torus orbit closure. Near zero on the right
+\eqref{eq:rep} tends to $+\infty$, and oddness gives $-\infty$ on
+the left. Two small intervals with values on opposite sides of a
+given target interval can thus be transported simultaneously
+arbitrarily far to the right, retaining at least one point on each
+side by the $L^2$ bound. There, jumps tend to zero and only finitely
+many occur on compact intervals. Piecewise continuity gives a
+subinterval on which values lie strictly inside the target with
+a positive margin. Translating this last interval with sufficiently
+small local $L^2$ error preserves at least half its length inside a
+fixed closed subinterval of the target. Choosing disjoint translates
+with bounded gaps proves positive mass by a continuous minorant.
+
+\section{Restriction to polynomial samples}
+
+Put $u=\log b$. We work on a compact interval $I=[a,b_0]\subset
+(0,\infty)$ of $u$ values. On such intervals exponentiation preserves
+dimension and changes the gauges in Theorem~\ref{th:gauge} by bounded
+factors. For $p\ge1$ write $\|g\|_{M,N,p}$ for the $p$th mean norm
+over integers $M<n\le M+N$.
+
+\begin{lemma}[Uniform control of a band]\label{le:poly}
+Let $P$ be a fixed real polynomial of degree $d\ge1$ with positive
+leading coefficient $l$. Off a set of $u$ of Hausdorff dimension zero,
+for every $A,B>0$ and all sufficiently large $k$,
+\begin{equation}\label{eq:max}
+ \sup_{N\ge1,\ 0\le M\le N^A}
+  \|S_k(uP(n))\|_{M,N,2}^2 \le k^{-B}.
+\end{equation}
+At those parameters $\sum_k S_k(uP(n))=O_{E,u,P}(\log^2(2n))$
+for all $n$ with $P(n)>0$.
+\end{lemma}
+
+\begin{proof}
+It suffices to take $A,B$ positive integers. Discard a fixed initial
+segment on which $P(n)<1$, assigning the band value zero there.
+For the unmodified statement any finitely many nonzero arguments
+are handled by the same cell estimate on their fixed ranges, and
+$S_k(0)=0$. In the long averages below the discarded terms cost
+$O_P(k^2/N)$.
+
+Fix $0<\eta<1$. First require
+\begin{equation}\label{eq:short}
+ |S_k(uP(n))|\le k^{-B-2}\quad(1\le n\le T^\eta).
+\end{equation}
+For each $n$ with $P(n)\ge1$, its range in log time has length
+$O_I(P(n))$. By \eqref{eq:cell} at most
+$O_{E,I}(k^{2B+6}(1+P(n)))$ cells can violate the bound.
+Their inverse images have length at most $1/T$. The limsup of all
+these bad covers has dimension at most $(d+1)\eta$, by summing
+$O(k^{2B+6}T^{(d+1)\eta})$ intervals per band. This proves
+\eqref{eq:max} for $N<N_0=T^{\eta/(2(A+1))}$ eventually, since
+$M+N\le T^\eta$.
+
+For $N\ge N_0$ we give a separate argument uniform even in $M$.
+Group the ordinates in bins of length $D=k^{B+5}$. There are
+$O(T/D)$ occupied bins for large $k$. Cauchy's inequality across
+bins, followed by expansion inside each bin, gives
+\begin{equation}\label{eq:bin}
+ \|S_k(uP(n))\|_{M,N,2}^2
+ \ll \frac TD\sum_{\gamma,\gamma'\ \mathrm{in\ the\ same\ bin}}
+ |c_{k,\gamma}c_{k,\gamma'}|
+ \left|\frac1N\sum_{h=1}^N
+      e^{i(\gamma-\gamma')uP(M+h)}\right|.
+\end{equation}
+The total weight, including $T/D$, is $O_E(k^2)$ since the
+coefficient mass per bin is $O_E(kD/T)$. Pairs with
+$|\gamma-\gamma'|<1$ contribute $O_E(k^2/D)$ by the unit zero count.
+For the remaining pairs set $\Delta=\gamma-\gamma'$, so
+$1\le|\Delta|\le D$. Terms with normalized inner sum at most
+$k^{-B-5}$ also cost $O_E(k^{-B-3})$.
+
+For a larger inner sum, the inverse Weyl estimate
+\cite[Corollary 5]{Tao} applied to the leading coefficient gives
+some integer $1\le q\le k^C$ with
+\begin{equation}\label{eq:res}
+ \left\|q\Delta ul/(2\pi)\right\|_{\R/\Z}
+       \le k^C N^{-d}\le k^C/N_0 .
+\end{equation}
+Here $C$ may depend on $B,d$ and may increase below. This condition
+is independent of $M$. For a given pair its union over $q$ meets at
+most $O_{I,l}(k^{C'})$ cells in a single common parameter grid of
+mesh $1/N_0$. Indeed each $q$ produces $O_{I,l}(1+qD)$ intervals,
+each of length $O_l(k^C/N_0)$.
+
+Charge to a grid cell the \eqref{eq:bin} weight of every pair whose
+condition meets it. The total charge is polynomial in $k$, and so
+only polynomially many cells can have charge exceeding $k^{-B-2}$.
+Their limsup has dimension zero since $N_0$ grows exponentially in
+$k$. Elsewhere \eqref{eq:bin} is eventually at most $k^{-B}$.
+This completes the long-average bound.
+
+For fixed $A,B$ the failure set thus has dimension at most
+$(d+1)\eta$ for every $\eta>0$. Take $\eta\downarrow0$, then a
+countable union over $A,B$. To include the pointwise assertion, for
+each $\eta$ the bound \eqref{eq:short} with $B=2$ gives a summable
+tail starting at $k\ge\eta^{-1}\log_2 n$ once $k$ is large.
+The earlier bands cost $O_{E,u,\eta,P}(\log^2(2n))$. Failure of
+this big-O estimate also has dimension at most $(d+1)\eta$ for every
+$\eta$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sample}]
+For every fixed $p\ge2$, interpolation with $\|S_k\|_\infty\ll_E k$
+bounds the mean $p$-norm in Lemma~\ref{le:poly} by
+$O_{E,p}(k^{1-2/p-B/p})$. Choosing $B>3p$ makes the tails summable,
+uniformly in the indicated blocks. The conclusion for $1\le p<2$
+follows by monotonicity. The finitely many small positive arguments
+omitted by \eqref{eq:bridge} affect no limit. The $O_E(1/y)$ errors
+tend to zero in mean, uniformly in $M$. The pointwise assertion
+of the lemma gives $Z(y_{j,n})=O(\log^2(2n))$ and hence
+\eqref{eq:rate}. It also gives
+\[
+ y_{j,n}(R(y_{j,n})-1)-Z(y_{j,n})
+     =O\bigl(\log^4(2n)/n^{d_j}\bigr),
+\]
+and the reciprocal version follows in the same way.
+
+For finitely many bands consider the orbit on $G^m$ at times
+$(uP_1(n),\ldots,uP_m(n))$. Each character from the ambient torus
+takes the form
+\[
+ \exp\left(iu\sum_j \omega_j P_j(n)\right)
+\]
+where $\omega_j$ is an integer linear combination of the ordinates.
+It is trivial on $G^m$ precisely when all $\omega_j=0$.
+Otherwise $\sum_j\omega_j P_j$ is nonconstant, since the rational
+coefficient matrix has full column rank even over $\R$. Exclude
+the countably many $u$ making the leading coefficient after scaling
+by $u/(2\pi)$ rational for any such character. The normalized
+character sums tend to zero uniformly in $M$. Indeed, a fixed
+positive lower bound along a subsequence would by inverse Weyl
+force a bounded positive multiple of the same irrational leading
+coefficient to approach an integer. Character approximation proves
+equidistribution for Haar probability on $G^m$.
+
+Apply this first to bounded Lipschitz tests of finite band sums.
+The uniform mean tail bounds and their continuous counterparts
+allow removal of the truncation. For general continuous tests of
+growth $O(1+\|x\|^h)$, a uniform moment of order greater than $h$
+controls the complement of a large ball. Continuous approximation
+on compact sets finishes the proof.
+\end{proof}
+
+The product law comes from independent polynomial time coordinates.
+The argument allows all zeros of a single curve to be used repeatedly.
+It also applies to different curves under their individual RH
+assumptions by using the respective groups in the character argument.
+
+\section{Two results with the base prescribed}\label{sec:fixed}
+
+A set of dimension zero can contain every integer. In particular
+Theorem~\ref{th:sample} alone says nothing about sampling at $2^n$.
+We give two alternatives in which the base is arbitrary and fixed.
+
+\begin{theorem}\label{th:shift}
+Assume $\RH_E$ and fix $u>0$. For all $v\in\R$ outside a set of
+Hausdorff dimension zero the relative error at $y_n=nu+v$ is
+$O_{E,u,v}(\log^2(2n)/n)$, and $Z(y_n)$ has a limiting distribution
+with convergence of all moments over $1\le n\le N$. Finitely many terms with $y_n\le0$ can be
+assigned arbitrary finite values. If
+\[
+ u\omega\notin2\pi\Z
+ \quad\text{for every nonzero }\omega\in
+      \operatorname{span}_{\Z}\{\gamma:\gamma>0\},
+\]
+the law is $\nu_E$. In general the law is obtained by taking the
+$L^p$ limit of the finite band sums on the translate by
+$(e^{i\gamma v})_\gamma$ of the closed subgroup generated by
+$(e^{i\gamma u})_\gamma$, with its translated Haar probability.
+\end{theorem}
+\begin{proof}
+For $v$ in any fixed bounded interval the short range argument
+\eqref{eq:short} costs $O(k^{2B+6}T^\eta)$ cells, since the parameter
+range for each $n$ has bounded length. This gives the pointwise
+estimate off a set of dimension zero as before.
+
+For the averages set
+\[
+ A_j(v)=2^{-j}\sum_{n=1}^{2^j}|S_k(nu+v)|^2,\qquad j\ge0.
+\]
+By \eqref{eq:cell}, the sum of the suprema of $A_j$ over parameter
+cells of length $1/T$ in our fixed interval is $O_E(k^2)$ with a
+constant depending on the interval, uniformly in $j,u$. Moreover
+\begin{equation}\label{eq:var}
+ \sum_{j\ge0}\|A_{j+1}-A_j\|_\infty\ll_E k^2.
+\end{equation}
+Indeed, expanding the square reduces each pair to
+$D_m(\theta)=m^{-1}\sum_{n=1}^m e^{2\pi in\theta}$ with
+$\theta=(\gamma-\gamma')u/(2\pi)$. For $m=2^j$ the difference
+$D_{2m}-D_m$ is zero at integral $\theta$, and otherwise is
+$O(\min(m\|\theta\|,(m\|\theta\|)^{-1}))$, by the geometric sum
+and $D_{2m}=(1+e^{2\pi im\theta})D_m/2$. Summing the two geometric
+tails and then the absolute pair weights proves \eqref{eq:var}.
+
+At most $O_E(1+k^{B+2})$ indices give a $k^{-B}$ net for the
+$A_j$ in supremum norm, by dividing their cumulative variation into
+intervals of length $k^{-B}$. For each selected index only
+$O_E(k^{B+2})$ cells can have supremum above $k^{-B}$.
+The limsup of the union of these cells has dimension zero. Thus
+$\sup_j A_j(v)\le2k^{-B}$ eventually outside that set. Positivity
+bounds every initial average by twice the next dyadic average.
+Taking all integer $B$ supplies the same summable mean tails as
+before. Finite sums sample the stated coset by character integration.
+In particular their mean bounds pass to the Haar norms on that
+coset, so the $L^p$ limits there exist even in the resonant case.
+\end{proof}
+
+\begin{theorem}\label{th:power}
+Assume $\RH_E$. For each fixed $b>1$, outside a set of $\theta>0$
+of Hausdorff dimension zero, the samples at $b^{n^\theta}$ satisfy
+\[
+ R(n^\theta\log b)=1+O_{E,b,\theta}(\log^2(2n)/n^\theta).
+\]
+For every positive integer $m$, the vector of errors
+$(Z(n^{\theta+j}\log b))_{0\le j<m}$ has limiting law
+$\nu_E^{\otimes m}$ with convergence of all mixed moments over
+$1\le n\le N$.
+\end{theorem}
+\begin{proof}
+Write $u=\log b$. Work on a compact interval $[a,B_0]$ with
+$a>0$ avoiding the integers. For $n\ge2$ the map $\theta\mapsto
+un^\theta$ has derivative bounded below by a positive constant,
+and range of length $O_u(n^{B_0})$. The argument of
+\eqref{eq:short} gives an exceptional dimension at most
+$(B_0+1)\eta$ for $n\le T^\eta$, with $n=1$ omitted. This also
+proves the pointwise estimate by letting $\eta$ decrease.
+
+For $N\ge T^\eta$, expand the mean square without binning.
+Pairs with $|\Delta|=|\gamma-\gamma'|<1$ cost $O_E(k^2/T)$.
+On $X<n\le2X$ with $X\ge\sqrt N/2$, for the remaining pairs choose
+an integer $h>B_0+2/\eta+2$, $h\ge3$. The $h$th derivative in
+absolute value of $u\Delta x^\theta/(2\pi)$ is comparable to
+$\lambda=|\Delta|X^{\theta-h}$ uniformly on the chosen compact
+parameter interval. We have $\lambda\ll X^{-1}$ and
+$\lambda X^h\ge X^a$. The derivative estimate \cite{Arias} bounds
+the normalized sum by a constant times
+\[
+ X^{-2/2^h}+\lambda^{1/(2^h-2)}
+                  +(\lambda X^h)^{-2/2^h}\ll X^{-\kappa}
+\]
+for some $\kappa>0$, reversing the sign of the phase if needed.
+Use successive halvings from $N$ and discard the first $O(\sqrt N)$
+terms. The resulting bound beats every inverse power of $k$ after
+multiplication by $O_E(k^2)$, the total pair weight. For $N<T^\eta$
+use the short bound. The single sample $n=1$ can throughout be
+assigned zero and restored after taking limits.
+
+Repeat for $\theta+j$ by translation of the exceptional sets.
+A nontrivial character now has phase proportional to
+$\sum_j\omega_j x^{\theta+j}$. The highest surviving power has
+nonintegral exponent. Choosing an integer $h>B_0+m+2/\eta+2$
+afresh, for each fixed character the same derivative estimate applies on large dyadic intervals, with this power dominant
+in the derivative. The character argument and the moment bounds
+from Theorem~\ref{th:sample} give the product law.
+\end{proof}
+
+\section{Logarithmic Hausdorff gauges}
+
+We first save one factor of $k$ in the cell estimate on long intervals.
+For a gauge $h$, Hausdorff measure $\HH^h$ uses the covering cost
+$\sum_i h(\operatorname{diam} I_i)$ with diameters tending to zero.
+
+\begin{lemma}\label{le:pair}
+Under $\RH_E$, for $T=2^k$ the number of ordered pairs of band
+ordinates with $|\gamma-\gamma'|\le1/k$ is $O_E(Tk)$.
+Consequently for any interval $I$ of length $H\ge1$,
+\begin{equation}\label{eq:long}
+ \sum_{J\cap I\ne\varnothing}\sup_J |S_k|^2\ll_E (H+k)k
+\end{equation}
+on any grid of mesh $1/T$.
+\end{lemma}
+\begin{proof}
+Take a nonnegative even Schwartz function $\phi\ge1$ on $[-2,2]$
+with Fourier transform in angular frequency supported in
+$[-(\log2)/4,(\log2)/4]$. One can square a sufficiently dilated
+real bandlimited Schwartz function nonzero at the origin and rescale
+its value. For $|t|\le5T$ put $F(t)=\sum_\gamma\phi(k(\gamma-t))$,
+now including the central zeros. The elliptic explicit formula
+\cite[\S2]{Bober}, applied to the translate or its even part, yields
+\[
+ F(t)=O_E(1)+\Re\sum_{m\le T^{1/4}} b_m m^{it},\qquad
+ |b_m|\ll_E\frac{\Lambda(m)}{k\sqrt m}.
+\]
+Indeed the gamma integral costs $O_E(\log(2+T)/k)$ by Stirling,
+and the Fourier scaling gives both the support and the factor $1/k$.
+The integral of $F^2$ over this range is $O_E(T)$.
+To see this, $\sum|b_m|^2\ll1$ by
+$\sum_{m\le U}\Lambda(m)^2/m\ll\log^2(2U)$.
+On expanding, the off-diagonal integrals are bounded by a constant
+times $T^{1/4}/|m-m'|$, hence contribute $O_E(T^{1/4}\log(2T))$
+by $2|b_m b_{m'}|\le|b_m|^2+|b_{m'}|^2$. Positivity shows that
+each pair in question contributes at least $1/k$ to the integral.
+This proves the pair bound, including identical and repeated zeros.
+
+Majorize $I$ by a nonnegative bandlimited weight of scale $H+k$
+centered at its midpoint and of Fourier support in $[-1/k,1/k]$,
+using the same construction. Thus
+\[
+ \int_I(|S_k|^2+T^{-2}|S'_k|^2)\dd y
+    \ll_E (H+k)T^{-2}\cdot Tk .
+\]
+The cell inequality in Lemma~\ref{le:cell} gives \eqref{eq:long}.
+\end{proof}
+
+\begin{proof}[Upper estimate in Theorem~\ref{th:gauge}]
+Work again on $a\le u=\log b\le b_0$. Let $Y=n^d$ and fix
+$\epsilon>0$. Take $J=\lceil C Y\rceil$ with $C\log 2>2b_0$ and
+$K=\lfloor c_\epsilon\sqrt Y\rfloor$. Choose $c_\epsilon>0$ small
+enough that the bands below $K$ cost at most $\epsilon aY/4$ for
+large $n$, by the supremum bound. Thus by \eqref{eq:trunc},
+$|\log R(Yu)|>\epsilon$ requires
+\begin{equation}\label{eq:large}
+  \sum_{k=K}^J |S_k(Yu)|>\epsilon aY/2 .
+\end{equation}
+
+Use dyadic cells in $u$ of length $2^{-k-\lceil\log_2Y\rceil}$,
+and on each cell take the supremum of $|S_k(Yu)|$, denoted by
+$V_k(u)$ there. Their images have lengths between $1/(2T)$ and
+$1/T$, so \eqref{eq:long} applies up to a constant factor. For each
+$k$ we obtain
+\[
+ \sum_{\text{cells }I\text{ at }k} h_s(|I|)
+                  (V_k|_I)^2 \ll_{E,a,b_0,C} Y k^{1-s}.
+\]
+Let $v_k=k^{(1-s)/2}$ and $W=\sum_{k=K}^J v_k$.
+Give each such cell weight
+$4W(V_k|_I)^2/(\epsilon^2 a^2 Y^2 v_k)$.
+By Cauchy's inequality the weights on the chain through any point of
+\eqref{eq:large} sum to at least one. The total weighted covering
+cost is $O_{E,a,b_0,C,\epsilon}(W^2/Y)$.
+
+This fractional cover gives an ordinary cover of at most the same
+cost. Choose a common threshold uniformly in $(0,1)$ and retain
+a dyadic cell when the cumulative weight on the chain first reaches
+the threshold there. The probability of retention is at most its
+weight, and every required point is covered. One may use half-open
+cells and then their closures.
+
+For $2<s<3$ the resulting cost is $O(Y^{2-s})$, for $s=3$ it is
+$O(Y^{-1}\log^2(2Y))$, and for $s>3$ it is
+$O(Y^{(1-s)/2})$. In every case with $s>2+1/d$ the costs are
+summable over $n$. Diameters tend uniformly to zero. Taking tails
+of the covers and then $\epsilon=1/j$ proves the upper estimate.
+\end{proof}
+
+\begin{proof}[Lower estimate in Theorem~\ref{th:gauge}]
+If $L^*<0$ then $R(y)<0$ and every base is exceptional, giving
+both conclusions immediately. Suppose $L^*>0$.
+If the full limit fails, choose $Y_i\to\infty$ with
+$|\log R(Y_i)|>2\epsilon$ for some $\epsilon>0$.
+On $[Y_i,Y_i+e^{-Y_i}]$ only boundedly many integers enter the
+cutoff, each prime causing a logarithmic jump $O_E(e^{-Y_i/2})$
+by Hasse's bound. The change in $r\log y$ tends to zero as well.
+Hence $|\log R|>\epsilon$ throughout these intervals for large $i$.
+
+Let $U_i=Y_i+e^{-Y_i}/2$. For $u$ in a fixed bounded open interval
+whose closure lies in $(0,\infty)$ take balls of centers and radii
+\[
+ u_{i,n}=U_i/n^d,\qquad r_{i,n}=e^{-Y_i}/(4n^d)
+\]
+with centers in a slightly larger relatively compact interval.
+Here $n\asymp Y_i^{1/d}$ and the gaps between successive centers
+are $O(Y_i^{-1/d})$ by the mean value theorem. The limsup of the
+open balls lies in the exceptional set in the $u$ coordinate. Each
+tail union is dense in the chosen interval. Taking all $n$ globally
+in these open unions gives the stated dense $G_\delta$ by Baire.
+
+Now take any nondegenerate closed subinterval $X$ in the chosen
+interval, retaining only centers in $X$. The distances from the
+endpoints to the nearest retained centers also satisfy the gap bound.
+Since $h_{1/d}(r_{i,n})\asymp Y_i^{-1/d}$, the balls of radii
+$C h_{1/d}(r_{i,n})$ cover $X$ at every sufficiently large stage
+for a fixed large $C$. Apply the mass transference principle
+\cite[Theorem 3]{BV} on $X$ with $g(t)=t$ and $f(t)=C h_{1/d}(t)$.
+The length of a small relative ball is between its radius and twice
+its radius, and $f(t)/t$ is monotone near zero. The original limsup
+has full $\HH^f$ measure in each interior interval, which is infinite. Removing the constant and exponentiating proves the result.
+\end{proof}
+
+In particular the upper estimate cannot by itself give convergence
+at every base. The lower argument uses only persistence of a bad
+value on a very short interval. It does not assert the existence of
+any such values at unbounded heights.
+
+\section*{AI assistance and verification}
+OpenAI Codex assisted with the derivations, literature and repository
+searches, proof checks, code and manuscript. Independent review of
+the proofs and priority is outstanding. No Lean verification is
+claimed. This paper proves neither RH nor convergence of the original
+product through all cutoffs.
+
+The accompanying \texttt{checks.py} counts points on $y^2=x^3-x$
+at the 564 primes through 4096 and gives $P_E(4096,0)=2.0470829461$
+to ten decimal places. It compares the direct log-modulus increments
+against the block formula with higher powers through 99 for four
+blocks and five heights, to absolute tolerance $10^{-11}$.
+It checks the shift determinants and the next finite-difference
+identity in exact arithmetic through degree 16. These finite tests
+address normalization and signs only.
+
+\smallskip
+\noindent Original manuscript completed 29 December 2026, 23:38:10 UTC.
+Public version dated 29 December 2026, 23:39:01 UTC (15:39:01 PST).
+\par\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/bsd-sampling}{\texttt{ZachL111/open-conjectures-public/problems/bsd-sampling}}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ANS} A. Akbary, N. Ng and M. Shahabi,
+\emph{Limiting distributions of the classical error terms of prime
+number theory}, \href{https://arxiv.org/abs/1306.1657}{arXiv:1306.1657}.
+\bibitem{Arias} J. Arias de Reyna,
+\emph{Explicit van der Corput's $d$-th derivative estimate},
+\href{https://arxiv.org/abs/2407.02094}{arXiv:2407.02094}.
+\bibitem{BV} V. Beresnevich and S. Velani,
+\emph{A mass transference principle and the Duffin--Schaeffer conjecture for Hausdorff measures},
+Ann. of Math. \textbf{164} (2006), 971--992.
+\bibitem{BSD} B. J. Birch and H. P. F. Swinnerton-Dyer,
+\emph{Notes on elliptic curves. II}, J. Reine Angew. Math.
+\textbf{218} (1965), 79--108.
+\bibitem{Bober} J. W. Bober, \emph{Conditionally bounding analytic ranks
+of elliptic curves}, \href{https://arxiv.org/abs/1112.1503}{arXiv:1112.1503}.
+\bibitem{Chen} W. Chen, \emph{Prime power estimates and the generalized
+Riemann hypothesis for abelian surfaces},
+\href{https://hexagonmath.org/pdf/2612.09166v1}{Hexagon 2612.09166v1}.
+\bibitem{Conrad} K. Conrad, \emph{Partial Euler products on the critical
+line}, Canad. J. Math. \textbf{57} (2005), 267--297.
+\bibitem{GLN} \texttt{constantterm}, \emph{gln},
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean}{\texttt{Challenge.lean}, revision \texttt{2e2c0bfdd88e}},
+standard and pairwise RH statement in the formal challenge.
+\bibitem{GM} S. J. Gardiner and M. Manolaki,
+\emph{Boundary behaviour of Dirichlet series with applications to universal series},
+\href{https://arxiv.org/abs/1602.03323}{arXiv:1602.03323}.
+\bibitem{Goldfeld} D. Goldfeld, \emph{Sur les produits partiels
+eul\'eriens attach\'es aux courbes elliptiques}, C. R. Acad. Sci.
+Paris S\'er. I Math. \textbf{294} (1982), 471--474.
+\bibitem{IK} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, AMS Colloquium Publications
+\textbf{53}, 2004.
+\bibitem{KT} I. Kaneko and J. Thorner, \emph{Highly uniform prime
+number theorems}, Ann. Inst. Fourier \textbf{75} (2025), 1901--1923.
+\bibitem{KR} J. Kaczorowski and O. Ramar\'e,
+\emph{Almost periodicity of some error terms in prime number theory},
+Acta Arith. \textbf{106} (2003), 277--297.
+\bibitem{Sheth} A. Sheth, \emph{Euler product asymptotics for
+$L$-functions of elliptic curves},
+\href{https://arxiv.org/abs/2312.05236v4}{arXiv:2312.05236v4}.
+\bibitem{Son} D. N. Son, \emph{Remarks on subharmonic envelopes},
+Publ. Mat. \textbf{50} (2006), 447--456.
+\bibitem{Tao} T. Tao,
+\href{https://terrytao.wordpress.com/2015/08/06/equidistribution-for-multidimensional-polynomial-phases/}{\emph{Equidistribution for multidimensional polynomial phases}},
+6 August 2015, Corollary 5.
+\bibitem{Twin} \texttt{twinheterodox},
+\emph{Simultaneous crossings of elliptic curve prime products},
+\href{https://hexagonmath.org/pdf/2612.04721v1}{Hexagon 2612.04721v1}.
+\end{thebibliography}
+\end{document}

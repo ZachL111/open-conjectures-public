@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:25:04Z` (`2026-12-29T15:25:04-08:00`)
+Last updated: `2026-12-29T23:39:01Z` (`2026-12-29T15:39:01-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 194 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 195 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -745,6 +745,14 @@ Run `sh verify.sh` from each paper directory with Python 3.10 or later. Both scr
 | [193. The Lang–Trotter average for products of two elliptic curves](problems/lang-trotter-average/) | Checks local matrix counts, trace distributions at one and two primes, the scaling identity and index-four character corrections. The asymptotics and the Galois image estimates require the written proofs. |
 | [194. Small sums of two Frobenius traces](problems/lang-trotter-fixed-pair/) | Checks trigonometric identities, frequency exclusions and trace collisions in finite fields. The estimates for actual curves assume Hypothesis R. The model constructions are written arguments. |
 
+### Preprint 195
+
+Run `sh verify.sh` in the paper directory with Python 3.10 or later. The program checks finite examples and needs only the standard library. The general arguments remain unrefereed.
+
+| Paper | Checks |
+|---|---|
+| [195. Sparse Euler products and the original Birch and Swinnerton-Dyer conjecture](problems/bsd-sampling/) | Checks 564 local factors, 20 vertical increments and shift determinants through degree 16. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -762,4 +770,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 194 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 195 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
