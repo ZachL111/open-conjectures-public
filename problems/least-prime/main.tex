@@ -1,0 +1,1210 @@
+% Open Conjectures. Run pdfLaTeX twice, or run Tectonic.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The least prime in a progression and a sharp Fourier inequality},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{The least prime}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\allowdisplaybreaks[2]
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\loc}{\mathrm{loc}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The least prime in a progression\\[3pt] and a sharp Fourier inequality\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:55:13 UTC (15:55:13 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+
+\begin{abstract}
+Assume the generalized Riemann hypothesis for Dirichlet $L$-functions.
+We obtain a leading constant below $0.857629$ for the least
+prime on the scale $(\varphi(q)\log q)^2$. For every sufficiently
+large $q$, each reduced residue class modulo $q$
+contains at least $10^{-6}\varphi(q)\log q$ primes below
+$0.858(\varphi(q)\log q)^2$. The main step is an interval form of
+Iwaniec's Brun--Titchmarsh estimate at $q=X^{1/2+o(1)}$. Applied to
+the Fourier argument of Carneiro, Milinovich, Quesada-Herrera and Ramos,
+it changes the extremal parameter from $3$ to $11/5$. Independently of
+GRH, we determine the sharp Fourier constant for transforms
+nonnegative on a specified half-line, classify equality and prove
+a strict improvement on removing the sign restriction.
+For the unrestricted problem we prove attainment, compactness
+of maximizing sequences, strict convexity in the parameter and
+equality with the dual infimum. No integrable dual test attains
+this value for a finite positive parameter.
+We also treat a fixed Frobenius condition under Artin holomorphy and
+the corresponding Riemann hypotheses. The exponent in Chowla's
+conjecture remains open.
+\end{abstract}
+
+\section{The least prime and the number of primes}
+For $(a,q)=1$ let $P(a,q)$ be the least prime congruent to $a$ modulo
+$q$, and let $\pi(X;q,a)$ count such primes up to $X$. Write
+$Y_q=\varphi(q)\log q$. Chowla's least-prime conjecture is
+\[
+ \max_{(a,q)=1}P(a,q)\ll_\varepsilon q^{1+\varepsilon}
+ \qquad(\varepsilon>0).
+\]
+See R\'ev\'esz \cite[p.~83]{Revesz} for this formulation. The present
+question concerns the leading constant at the larger scale $Y_q^2$.
+Throughout, Dirichlet GRH means that the nontrivial zeros of every
+primitive Dirichlet $L$-function have real part $1/2$.
+
+\begin{theorem}\label{thm:least}
+Assume Dirichlet GRH. Then
+\[
+ \limsup_{q\to\infty}\ \max_{(a,q)=1}
+ \frac{P(a,q)}{Y_q^2}
+ \ \leq\ \mathcal C(11/5)^{-2}\ <\ 0.857629 .
+\]
+For all sufficiently large $q$ and every reduced class $a$ one has
+\begin{align*}
+ \pi(0.858Y_q^2;q,a)&\geq 10^{-6}Y_q,\\
+ \pi(0.9Y_q^2;q,a)&\geq 0.0016Y_q,\\
+ \pi(Y_q^2;q,a)&\geq 0.0064Y_q .
+\end{align*}
+\end{theorem}
+
+Carneiro, Milinovich, Quesada-Herrera and Ramos
+\cite[Theorems 3 and 5]{CMQR}, abbreviated CMQR, bound this limsup by
+$\mathcal C(3)^{-2}<8/9$. Bailleul \cite[Corollary 2]{Bailleul}
+reports $0.8866$ by optimizing the same functional. Since
+CMQR prove $\mathcal C(3)<1.06240$, even its exact value
+would give $\mathcal C(3)^{-2}>0.8859$. The improvement in
+Theorem~\ref{thm:least} requires a change in the arithmetic
+input. In both earlier arguments
+an interval upper bound controls the contribution of primes above
+the proposed threshold. At $q=X^{1/2+o(1)}$ the usual
+Brun--Titchmarsh inequality gives coefficient $4$ relative to the
+expected prime count in a fixed interval $(\alpha X,\beta X]$.
+Iwaniec's coefficient $16/5$ at the boundary suffices here. For
+intervals we obtain it by subtracting
+the two endpoint errors inside the sieve. Subtracting two upper
+bounds for cumulative prime counts would give no such estimate.
+
+\paragraph{The analytic assumption.}
+A possible source of Dirichlet GRH is the degree-one case over
+$\mathbb Q$ of the claimed \texttt{GrandRiemannIsobaric} assertion in
+\cite{gln}. In classical language a primitive Dirichlet character gives a
+unitary Hecke character of $\mathbb Q$. Its completed standard
+$L$-function is the completed Dirichlet function, up to normalization
+and the usual removal of poles for the trivial character. This application requires the identification of the formal
+characters and local factors with their classical counterparts.
+Sutherland \cite{av} separately reports machine checks of the
+Dirichlet statement \texttt{LFunction\_eq\_zero\_re}. We take
+the classical hypothesis explicitly. The interval sieve and
+Theorems~\ref{thm:sharp}--\ref{thm:dual} are independent of it.
+
+\section{An interval estimate at the square root}
+\begin{lemma}\label{lem:interval}
+Fix $0<\alpha<\beta$. As $X\to\infty$ with
+$\log q/\log X\to1/2$, uniformly in $(a,q)=1$,
+\[
+ \pi(\beta X;q,a)-\pi(\alpha X;q,a)
+ \leq \left(\frac{16}{5}+o(1)\right)
+ \frac{(\beta-\alpha)X}{\varphi(q)\log X}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $(d,q)=1$ write
+\[
+ r_y(d)=\#\{j\leq y:j\geq1,\ j\equiv a\bmod q,\ d\mid j\}
+              -\frac{y}{qd}.
+\]
+Fix $0<\delta<1/100$ and put
+\[
+ M_0=X^{1/2-\delta},\qquad N_0=X^{1/8-\delta},\qquad
+ D=M_0N_0=X^{5/8-2\delta}.
+\]
+For $y=\alpha X$ or $\beta X$ and arbitrary complex coefficients of
+modulus at most one we first prove, for some $\eta=\eta(\delta)>0$,
+\begin{equation}\label{eq:bilinear}
+ \sum_{\substack{m\leq M_0,\ n\leq N_0\\(mn,q)=1}}
+       u_m v_n r_y(mn)\ll_{\alpha,\beta,\delta} X^{1/2-\eta}.
+\end{equation}
+Partition into blocks $M<m\leq2M$, $N<n\leq2N$, extending by zero
+at the endpoints. If $MN\leq X^{1/2-\delta}$, use $|r_y(mn)|\leq1$
+by the Chinese remainder theorem. The same trivial bound handles a
+variable equal to $1$. Otherwise $M\gg X^{3/8}$.
+
+By Cauchy--Schwarz in $m$ and Iwaniec \cite[Theorem 4, (3.1)]{I82},
+the square of the absolute value on such a block is at most a
+constant times $MN X^\varepsilon$ times
+\begin{equation}\label{eq:seven}
+ \frac{X}{qN}+\frac{X}{q^{3/2}}+q^{1/2}N
+ +\frac{X}{q^{3/4}M^{1/2}}
+ +\frac{X^{3/2}}{q^{5/4}MN^{1/2}}
+ +\frac{X^{3/2}}{q^2 M^{1/2}N^{1/2}}
+ +\frac{X^2}{q^{7/4}M^{3/2}N}.
+\end{equation}
+Here $y\asymp X$. To check the powers, put $M=X^\mu$ and $N=X^\nu$.
+After multiplication by $MN$, the seven exponents, up to $o(1)$,
+are bounded as follows.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Term & Exponent & Upper bound\\
+\midrule
+1 & $1/2+\mu$ & $1-\delta$\\
+2 & $1/4+\mu+\nu$ & $7/8$\\
+3 & $1/4+\mu+2\nu$ & $1-3\delta$\\
+4 & $5/8+\mu/2+\nu$ & $1-3\delta/2$\\
+5 & $7/8+\nu/2$ & $15/16$\\
+6 & $1/2+(\mu+\nu)/2$ & $13/16$\\
+7 & $9/8-\mu/2$ & $15/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $\varepsilon<\delta/4$, take square roots and sum over
+$O(\log^2 X)$ blocks. This proves \eqref{eq:bilinear}.
+By linearity the same estimate holds for
+$r(d)=r_{\beta X}(d)-r_{\alpha X}(d)$.
+
+Apply the upper linear sieve of Iwaniec \cite{I80} in the formulation
+of Xi and Zheng \cite[Lemma 4.1 and (4.2)]{XZ}. The sequence consists
+of the integers in $(\alpha X,\beta X]$ congruent to $a$ modulo $q$.
+Its mass parameter is $Z=(\beta-\alpha)X/q$, its density at squarefree
+$d$ prime to $q$ is $1/d$, and its remainder is $r(d)$. Sieve by
+primes $p<z=\sqrt D$ with $p\nmid q$ and write $P_z$ for their
+product. The dimension-one product bound follows from Mertens'
+theorem, since omitting primes only reduces the inverse product.
+All primes in the interval survive for large $X$. For fixed
+$0<\epsilon<1/8$, the leading term of the upper bound is
+\[
+ Z \prod_{p\mid P_z}(1-1/p)
+          \bigl(e^\gamma+O(\epsilon)+o_\epsilon(1)\bigr),
+\]
+since the linear sieve function at $s=\log D/\log z=2$ is $e^\gamma$.
+The remainder is a bounded number, depending on $\epsilon$, of sums
+$\sum_{d\mid P_z}\lambda(d)r(d)$ with well-factorable weights of
+level $D$ and order one.
+
+For clarity, factor each such weight as $\lambda=u*v$ with the two
+factors bounded by one and supported up to $M_0,N_0$ respectively.
+Restrict $m,n$ separately to divisors of $P_z$. To impose $(m,n)=1$,
+color each prime of $P_z$ independently red or blue with equal
+probability. Multiply $u_m$ by $2^{\omega(m)}$ if every prime of $m$
+is red and by zero otherwise. Make the corresponding blue choice for
+$v_n$. Here $\omega$ counts distinct prime factors. The expectation of
+the two multipliers' product is exactly $\mathbf 1_{(m,n)=1}$.
+Their sizes are $X^{o(1)}$ by the divisor bound, so
+\eqref{eq:bilinear} gives an error $O(X^{1/2-\eta+o(1)})$.
+
+Finally the product is at most
+$(1+o(1))q e^{-\gamma}/(\varphi(q)\log z)$ by Mertens' theorem.
+The coefficient of $(\beta-\alpha)X/(\varphi(q)\log X)$ is therefore
+at most $(2+O(\epsilon))/(5/8-2\delta)+o_{\epsilon,\delta}(1)$.
+Let $X$ tend to infinity first, then $\epsilon,\delta$ to zero.
+\end{proof}
+
+\section{A Fourier bound with a Frobenius condition}
+We give the arithmetic-progression argument and its finite Galois
+extension together. The special case $E=\mathbb Q$, $w=1$ uses
+only Dirichlet GRH.
+
+Fix a finite Galois extension $E/\mathbb Q$ of discriminant $D_E$,
+with group $G$. Let $w$ be a nonnegative real class function on $G$
+of mean one. Expand in ordinary irreducible characters and put
+\[
+ w=\sum_{\rho} b_\rho\chi_\rho,\qquad
+ L=\sum_\rho |b_\rho|\dim\rho,\qquad M=\max_{g\in G}w(g).
+\]
+Thus $b_{\mathbf 1}=1$. For $(q,D_E)=1$ and $(a,q)=1$ write
+$\pi_w(X;q,a)$ for the number of primes $p\leq X$, unramified in
+$E$, with $p\equiv a\bmod q$ and $w(\mathrm{Frob}_p)>0$. Denote
+the first such prime by $P_w(a,q)$, with value $+\infty$ if needed.
+We use arithmetic Frobenius.
+
+\paragraph{Analytic hypothesis for $E$.}
+For every $\rho$ above with $b_\rho\ne0$ and every primitive
+Dirichlet character $\xi$ of conductor prime to $D_E$, suppose that
+for the nontrivial representations $r=\rho\otimes\xi$ the completed
+Artin $L$-function is entire of order at most one and all its zeros
+have real part $1/2$. We include the conductor-one character among
+the twists. We use the usual Artin functional equation. Strong Artin
+with the standard local factors and GRH for the resulting cuspidal
+functions would suffice for this hypothesis. We do not require a
+uniform assertion as $E$ varies.
+
+For $\widehat F(u)=\int_{\mathbb R}F(v)e^{-2\pi iuv}\,dv$ define
+\begin{align}
+ J_B(F)&=\int_{\mathbb R}\widehat F(u)e^{\pi u}\,du
+          -B\int_0^\infty \widehat F(u)_+ e^{\pi u}\,du,
+ \label{eq:J}\\
+ \mathcal C(A)&=\sup_F \frac{2\pi J_{A+1}(F)}{\|F\|_1}.
+ \label{eq:C}
+\end{align}
+Here $s_+=\max(s,0)$ and the supremum runs over nonzero $F$ with
+real $\widehat F\in C_c^\infty(\mathbb R)$. This is the smooth
+form of CMQR's constant \cite[Theorem 4(i)]{CMQR}. In particular, a
+tail coefficient $B$ gives parameter $B-1$.
+
+\begin{theorem}\label{thm:class}
+Under the analytic hypothesis for $E$, put $B=16M/5$. Then
+\[
+ \limsup_{\substack{q\to\infty\\(q,D_E)=1}}\ \max_{(a,q)=1}
+ \frac{P_w(a,q)}{(LY_q)^2}
+ \leq \mathcal C(B-1)^{-2}.
+\]
+More precisely, put
+$R=2\pi J_B(F)/\|F\|_1$ and
+$U=\sup_{u\leq0} e^{-\pi u}\widehat F(u)_+$.
+For fixed $t>0$ with $\sqrt t R>1$ one has $U>0$ and
+\begin{equation}\label{eq:count}
+ \pi_w(t(LY_q)^2;q,a)
+ \ \geq\left(\frac{\sqrt t\,(\sqrt t R-1)L^2\|F\|_1}{2MU}
+                    +o(1)\right)Y_q .
+\end{equation}
+\end{theorem}
+
+\subsection{The zero sum}
+We record the precise normalization of the explicit formula. For a
+nontrivial $r$ as above write $d=\dim r$, $Q_r$ for its conductor
+and $1/2+i\gamma_r$ for the zeros of its completion, with multiplicity.
+When $\xi$ has conductor $f\mid q$, coprimality gives
+$Q_r=Q_\rho f^d$. Indeed at primes of $f$ the representation $\rho$
+is unramified and the conductor exponent is multiplied by $d$.
+At all other primes the twist is unramified. In particular
+$\log Q_r\leq d\log q+O_E(1)$.
+
+Write $a_r(p^j)$ for the trace of the $j$-th power of Frobenius
+on the inertia invariants, so $|a_r(p^j)|\leq d$. For $H$ with smooth
+compactly supported Fourier transform, the explicit formula gives
+\begin{align}
+ \sum_{\gamma_r} H(\gamma_r)
+ &=\frac{\log Q_r}{2\pi}\widehat H(0)+I_r(H)\notag\\
+ &\quad-\frac{1}{2\pi}\sum_{p,j\geq1}\frac{\log p}{p^{j/2}}
+ \left[
+ a_r(p^j)\widehat H\left(\frac{j\log p}{2\pi}\right)
+ +\overline{a_r(p^j)}\widehat H\left(-\frac{j\log p}{2\pi}\right)
+ \right].
+ \label{eq:weil}
+\end{align}
+The sum runs over primes $p$ and positive integers $j$.
+The archimedean term satisfies
+\[
+ |I_r(H)|\ll_E\int_{\mathbb R}|H(v)|\log(2+|v|)\,dv .
+\]
+Indeed one integrates the logarithmic derivative of the completion
+against $H((s-1/2)/i)$ on the lines $\Re s=2,-1$ with opposite
+orientations. The functional equation changes the left line to the
+right line for the dual representation with test $H(-v)$. The
+Euler expansions give the two Fourier terms in \eqref{eq:weil}.
+The two factors $Q_r^{s/2}$ give the conductor term. Moving the
+gamma integrals to $\Re s=1/2$ gives the displayed bound by Stirling's
+formula, since the gamma factors are $\Gamma_{\mathbb R}(s+\kappa)$
+with $\kappa=0,1$. The usual contour limit applies here. In more
+detail, order at most one gives $O_r(T^{1+\varepsilon})$ zeros
+of modulus at most $T$. One can choose the top and bottom heights
+in $[T,T+1]$ and $[-T-1,-T]$ at distance at least $T^{-3}$ from
+all zero ordinates. The genus-one logarithmic derivative then has
+polynomial growth on these segments, while $H$ decreases faster
+than any power on fixed horizontal strips.
+
+For each fixed $F$ as in \eqref{eq:C} we claim, uniformly in the twists,
+\begin{equation}\label{eq:zero}
+ \sum_{\gamma_r}|F(\gamma_r)|
+   =\frac{\log Q_r}{2\pi}\|F\|_1+o_F(\log q).
+\end{equation}
+For a fixed band-limited Schwartz test $H$ the error after the
+conductor term in \eqref{eq:weil} is $O_{H,E}(1)$ because only
+finitely many prime powers occur. To pass to $|F|$, take a nonnegative
+Schwartz function $K$ with smooth compactly supported transform,
+integral one and positive minimum on $[-1,1]$. Such a function is
+obtained by dilating and normalizing the squared modulus of the
+inverse transform of a smooth bump of positive integral.
+Apply \eqref{eq:weil} to $K(v-j)$ for integers $j$. The Fourier
+terms are bounded independently of $j$, and the gamma integral is
+$O_E(\log(2+|j|))$ with $K$ fixed. Since the ordinates are real,
+the number in $[j,j+1]$ is $O_E(\log(2q)+\log(2+|j|))$.
+Now $|F|*K_h$, where $K_h(v)=h^{-1}K(v/h)$, has smooth compactly
+supported transform, integral $\|F\|_1$, and tends to $|F|$ in the
+norm $\sup_v(1+|v|)^3|\cdot|$ as $h\downarrow0$. The last assertion
+follows from rapid decay of $K,F$ and
+$\big||F(x)|-|F(y)|\big|\leq |F(x)-F(y)|$.
+The unit interval bound controls the summed approximation error
+divided by $\log q$. Taking $q\to\infty$ for fixed $h$, then
+$h\downarrow0$, proves \eqref{eq:zero}.
+
+\subsection{Keeping the primes up to the threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+Put $X=t(LY_q)^2$, $\Delta=(\log X)/(2\pi)$ and
+$u_p=(\log(p/X))/(2\pi)$. For $H(v)=e^{2\pi i\Delta v}F(v)$
+the transform is $\widehat F(u-\Delta)$, supported on positive
+frequencies for large $q$. Equations \eqref{eq:weil} and
+\eqref{eq:zero} imply
+\begin{equation}\label{eq:single}
+ \left|\sum_{p\nmid qD_E}
+       \chi_\rho(\mathrm{Frob}_p)\xi(p)
+       \frac{\log p}{\sqrt p}\widehat F(u_p)\right|
+ \leq d\log q\,\|F\|_1+o_F(\log q)
+\end{equation}
+for every nontrivial $r$. Here and below constants may depend on
+$E,w,t$. All contributing prime powers lie between fixed positive
+multiples of $X$. For squares the sum of $\log p/\sqrt{p^2}$ in this
+range is $O_F(1)$ by Chebyshev's estimate. For powers $j\geq3$
+the corresponding total is $O_F(X^{-1/6}\log X)$. Primes dividing
+$qD_E$ contribute $O_F(\log(q|D_E|)/\sqrt X)$ at $j=1$.
+The archimedean bound is independent of $\Delta$.
+
+Expand the congruence condition using all characters modulo $q$ and
+replace each at $p\nmid q$ by its primitive inducing character $\xi$.
+The fields $E$ and $\mathbb Q(\zeta_q)$ have trivial intersection,
+since their intersection is unramified at every finite prime and
+$\mathbb Q$ has no nontrivial such extension by Minkowski's bound.
+Thus the only trivial product is the trivial $\rho$ paired with the
+principal character. For that term the prime number theorem and
+the substitution $v=Xe^{2\pi u}$ give
+\[
+ \sum_{p\nmid qD_E}\frac{\log p}{\sqrt p}\widehat F(u_p)
+   =2\pi\sqrt X\int_{\mathbb R}\widehat F(u)e^{\pi u}\,du
+      +o_F(\sqrt X).
+\]
+Write $S$ for the sum of $w(\mathrm{Frob}_p)(\log p)\widehat
+F(u_p)/\sqrt p$ over unramified primes in the chosen class.
+The triangle inequality and \eqref{eq:single} give
+\begin{equation}\label{eq:total}
+ \varphi(q) S\geq
+ 2\pi\sqrt X\int_{\mathbb R}\widehat F(u)e^{\pi u}\,du
+       -LY_q\|F\|_1+o_F(Y_q).
+\end{equation}
+For $E=\mathbb Q$ this is also the combination of the principal
+term and (5.6) in \cite[\S5.2]{CMQR}, with the factor $1/2$ in
+the symmetrized transform removed.
+
+Let $S_>$ be the part with $p>X$. Since $q=X^{1/2+o(1)}$, apply
+Lemma~\ref{lem:interval} on a fixed partition of $1<p/X\leq K_0$,
+where $K_0$ covers the upper support of the test. Bound $w$ by $M$
+and use upper sums for the continuous function
+$v^{-1/2}\widehat F((\log v)/(2\pi))_+$.
+On this interval $\log p/\log X=1+o(1)$ uniformly. Let $q$ tend to
+infinity before sending the mesh to zero. The substitution
+$v=e^{2\pi u}$ yields
+\[
+ \varphi(q) S_>
+ \leq 2\pi B\sqrt X\int_0^\infty \widehat F(u)_+ e^{\pi u}\,du
+       +o_F(Y_q).
+\]
+Consequently $\varphi(q)(S-S_>)\geq
+LY_q\|F\|_1(\sqrt t R-1)+o_F(Y_q)$.
+If $\sqrt t R>1$, the defining integrals force $U>0$ since $B>1$.
+Each prime counted by $\pi_w$ contributes at most
+$M U\log X/\sqrt X$ to $S-S_>$. Dividing and using
+$\log X\sim2\log q$ proves \eqref{eq:count}. For any
+$t>\mathcal C(B-1)^{-2}$ choose a test with $\sqrt t R>1$.
+The positive lower bound proves the claimed limsup.
+\end{proof}
+
+\section{An elementary certificate}
+We evaluate the bound first with $w=1$ and $E=\mathbb Q$, so
+$L=M=1$ and $B=16/5$. Set $c=7/25$ and define
+\[
+ f(x)=
+ \begin{cases}
+ (5x/c-2x^2/c^2)/3,&0\leq x\leq c,\\
+ 1,& x>c .
+ \end{cases}
+\]
+For $c<T\leq\infty$ put $h_T(x)=e^{-x}f(x)$ on $[0,T]$ and zero
+elsewhere. Define $g_T(u)=h_T(c/2-\pi u)$ and
+$F_T=(\mathcal F^{-1}g_T)^2$. Crucially,
+$\widehat F_T=g_T*g_T\geq0$. Write
+\[
+ m_T=\int_0^T f(x)e^{-2x}\,dx,\quad
+ n_T=\int_0^T f(x)^2e^{-2x}\,dx,\quad
+ k=\int_{\substack{x,y\geq0\\x+y<c}}
+             f(x)f(y)e^{-2(x+y)}\,dx\,dy .
+\]
+Plancherel gives $\|F_T\|_1=n_T/\pi$. In the convolution integral
+the sum of the two frequencies is $(c-x-y)/\pi$. Thus the full
+integral in \eqref{eq:J} equals $e^c m_T^2/\pi^2$ and its positive
+frequency part equals $e^c k/\pi^2$. In particular
+\begin{equation}\label{eq:ratio}
+ R_T=\frac{2e^c}{n_T}\left(m_T^2-\frac{16}{5}k\right).
+\end{equation}
+For finite $T$, set $s=c-\pi u$. Since $0\leq f\leq1$,
+\[
+ e^{-\pi u}\widehat F_T(u)
+ =\frac{e^{-c}}{\pi}
+    \int_{[0,T]\cap[s-T,s]} f(x)f(s-x)\,dx
+ \leq \frac{T e^{-c}}{\pi}.
+\]
+To justify these tests, approximate $f\mathbf 1_{[0,T]}$ for finite
+$T$ by smooth functions supported in $(0,T)$, between zero and one,
+converging almost everywhere. The same upper bound holds at every
+stage. The three integrals converge by dominated convergence.
+Applying \eqref{eq:count} first to each smooth test and then taking
+limits yields, for $\sqrt t R_T>1$,
+\begin{equation}\label{eq:elementary}
+ \liminf_{q\to\infty}\ \min_{(a,q)=1}
+    \frac{\pi(tY_q^2;q,a)}{Y_q}
+ \geq \frac{\sqrt t\,(\sqrt t R_T-1)n_T e^c}{2T}.
+\end{equation}
+Letting $T\to\infty$ in the ratios separately gives
+$\mathcal C(11/5)\geq R_\infty$.
+
+\begin{proof}[Proof of the three count bounds in Theorem~\ref{thm:least}]
+With $v=e^{-14/25}$ one obtains
+\begin{align*}
+ m_\infty&=-\frac{125}{196}+\frac{1075}{588}v,&
+ n_\infty&=\frac{2171875-3745825v}{86436},\\
+ k&=\frac{15625}{38416}-\frac{3384681}{4802000}v,&
+ m_T-m_\infty&=n_T-n_\infty=-\frac{e^{-2T}}2 .
+\end{align*}
+For example, if $a_1=5/(3c)$ and $a_2=-2/(3c^2)$, the integral
+of $f(x)f(s-x)$ over $0\leq x\leq s\leq c$ at fixed $s$ is
+$a_1^2s^3/6+a_1a_2s^4/6+a_2^2s^5/30$.
+For all three integrals one can use
+$I_0=(1-v)/2$ and $2I_j=j I_{j-1}-c^jv$ for
+$I_j=\int_0^c x^j e^{-2x}\,dx$, $j\geq1$.
+
+Substitution gives $1.07964337<R_\infty<1.07964338$, and hence
+$R_\infty^{-2}<0.857906$. The following are strict lower bounds for
+the finite tests.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$ & $T$ & $R_T$ & Right side of \eqref{eq:elementary}\\
+\midrule
+$0.858$ & $6$ & $1.0796345$ & $0.00000178$\\
+$0.9$   & $3$ & $1.0760787$ & $0.00162$\\
+$1$     & $2$ & $1.0532585$ & $0.006406$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For rational checks, enclose $e^{-z}$ for $z=c,2c,1$ by the
+alternating Taylor sums through degrees $19$ and $20$. Invert the
+first interval for $e^c$ and raise the third to the integer power
+$2T$ for $e^{-2T}$. Bound $\sqrt t$ by consecutive multiples of
+$10^{-10}$ using integer squares. These enclosures in
+\eqref{eq:ratio} and \eqref{eq:elementary} give the displayed
+inequalities. The strict margins imply the three assertions for
+all sufficiently large $q$.
+\end{proof}
+
+
+\section{The sharp constant with a sign restriction}
+CMQR \cite[p.~6]{CMQR} ask in effect whether one can approach
+their supremum with a nonnegative Fourier transform. We give an
+exact value under this restriction and a strict separation for
+every positive parameter. The sign condition in the upper bound
+is needed only on a terminal half-line.
+
+An important precedent is the $B=2$ calculation of He
+\cite{He}. His sharp nonnegative self-convolution value is
+$1.146171960344\ldots$. His proof for signed factors already
+contains the modulus-one multiplier, pole cancellation and
+positive correction at that parameter. Indeed, writing $R$ for
+his constant $B$, one has $r=2R$, $c=\log R$ and twice his
+frequency in \eqref{eq:root}. The dual bound at $B=2$ also
+extends directly to transforms with the required sign on the
+terminal half-line. At that parameter the strict gap follows
+as well from his bound and Bailleul's
+$\mathcal C(1)\geq1.1465091$ \cite[Theorem~1]{Bailleul}.
+We treat all $B>1$ using a positive series of convolutions,
+classify equality and prove strict separation by a perturbation.
+
+For $B>1$ define $\omega>0$, $c$, $b$, $r$ and $\lambda$ by
+\begin{equation}\label{eq:root}
+ c=\frac{\pi-\arctan\omega}{\omega},\quad
+ r=\sqrt{1+\omega^2},\quad r e^{-c}=2(B-1),\quad
+ b=c/2,\qquad \lambda=B/r .
+\end{equation}
+The left side $r e^{-c}$ increases strictly from zero to infinity,
+so the solution is unique. Put $k=r e^{-c}$ and define
+\begin{equation}\label{eq:profile}
+ g(b-x)=h(x)=
+ \begin{cases}
+ 0& x<0,\\
+ k\sin(\omega x)/\omega&0\leq x\leq c,\\
+ e^{-x}&x>c.
+ \end{cases}
+\end{equation}
+The values and first derivatives agree at $c$.
+
+\begin{theorem}\label{thm:sharp}
+For nonzero $F\in L^1(\mathbb R)$ with real Fourier transform,
+suppose $\widehat F(u)\geq0$ for $u\geq c/\pi$. Then
+\[
+ \frac{2\pi J_B(F)}{\|F\|_1}\leq 2\lambda
+                       <\mathcal C(B-1).
+\]
+For this statement the integrand defining $J_B$ is combined
+before integration, allowing the value $-\infty$.
+Equality in the first inequality holds precisely when
+$\widehat F(u)$ is a positive multiple of $(g*g)(\pi u)$.
+The same supremum $2\lambda$ is obtained over smooth compactly
+supported nonnegative Fourier transforms.
+\end{theorem}
+
+\subsection{A majorant with a Fourier transform of modulus one}
+Set $\Phi(x)=\widehat F(x/\pi)$ and use the angular Fourier
+convention $A(i\xi)=\int\Phi(x)e^{-i\xi x}\,dx$, understood
+distributionally if necessary. Fourier inversion gives
+$A(i\xi)=\pi F(-\xi/2)$ almost everywhere. Write
+\[
+ N(\Phi)=\int_{\mathbb R}|A(i\xi)|\,\frac{d\xi}{2\pi}=\|F\|_1,
+ \quad
+ J(\Phi)=\int_{\mathbb R}e^x
+ \big(\Phi(x)-B\mathbf1_{x>0}\Phi(x)_+\big)\,dx .
+\]
+The quotient is $2J(\Phi)/N(\Phi)$. Define
+$K(x)=e^x(1-B\mathbf1_{x>0})$. We have $J(\Phi)\leq\int K\Phi$
+with equality for nonnegative $\Phi$.
+
+Define a positive measure on $[0,\infty)$ by
+\[
+ p(x)=\frac{r^2}{\omega}\sin(\omega x)\mathbf1_{0<x<c},
+ \qquad U=\delta_0+\sum_{j\geq1} p^{*j}(x)\,dx ,
+\]
+where $\delta_0$ denotes unit mass at zero. Let $U_c$ be its
+translate to the right by $c$. We claim that
+\begin{equation}\label{eq:majorant}
+ \ell=K/\lambda+U_c
+ \qquad\text{has Fourier transform }m(i\xi)
+ \text{ with }|m(i\xi)|=1 .
+\end{equation}
+In this sum $K$ denotes the measure with density $K(x)$.
+To prove the claim, let $P(s)=\int_0^c e^{-sx}p(x)\,dx$.
+Using $\cos(\omega c)=-1/r$ and $\sin(\omega c)=\omega/r$
+gives
+\[
+ 1-P(s)=\frac{(s-1)(s+1+r e^{-cs})}{s^2+\omega^2}.
+\]
+Thus $P(1)=1$ and $P(\sigma)<1$ for real $\sigma>1$.
+The series for $U$ converges in the weight $e^{-\sigma x}$
+and the Laplace transform of $U_c$ there is
+\[
+ V(s)=\frac{e^{-cs}(s^2+\omega^2)}
+             {(s-1)(s+1+r e^{-cs})}.
+\]
+
+In $\Re s\geq0$ the only pole of $V$ is at $1$. Indeed a zero
+of $s+1+r e^{-cs}$ there has $|\Im s|\leq\omega$. For $\Im s\geq0$
+the argument equation requires
+\[
+ \pi\leq c\Im s+\arg(1+s)
+       \leq c\omega+\arctan\omega=\pi .
+\]
+Equality forces $s=i\omega$. Conjugation gives the other possibility.
+Both zeros are simple, since the derivative is $1+c(1+s)$ at
+such a zero, and both cancel. The residue at $1$ is
+$e^{-c}r^2/(2+r e^{-c})=(B-1)/\lambda$.
+
+For a test function $\psi\in C_c^\infty$ pair $V(s)$ with
+$\int\psi(x)e^{sx}\,dx$ on the line $\Re s=\sigma>1$, with
+measure $ds/(2\pi i)$. Fourier inversion gives $\int\psi\,dU_c$.
+Shift the line to $\Re s=0$. The test transform decreases rapidly
+in this strip and $V$ stays bounded at large heights. The pole
+contributes the density $(B-1)e^x/\lambda$. Since
+$K(x)=B e^x\mathbf1_{x\leq0}-(B-1)e^x$, the growing terms cancel.
+Consequently the multiplier in \eqref{eq:majorant} is
+\[
+ m(s)=V(s)+\frac{r}{1-s}
+ =\frac{(s+1)((s-1)e^{-cs}-r)}{(s-1)(s+1+r e^{-cs})}
+                 \qquad(s=i\xi).
+\]
+It has modulus one by conjugation, with removable values
+understood. This proves \eqref{eq:majorant}.
+
+\subsection{Attainment and strict separation}
+For $A(i\,\cdot)\in L^1$ put
+$\mathcal L(\Phi)=\int m(i\xi)A(-i\xi)\,d\xi/(2\pi)$.
+For a smooth compactly supported $\Phi$ this equals
+$\int K\Phi/\lambda+\int\Phi\,dU_c$. The same identity holds
+if $\int e^x|\Phi(x)|\,dx$ is finite and $\Phi\geq0$ on $[c,\infty)$.
+Indeed, first apply the identity to compactly supported continuous
+cutoffs of $\Phi$ obtained by multiplication by $\eta(x/T)$, where
+$\eta$ is smooth, equals one near zero and decreases from one to
+zero as $|x|$ increases outside that neighborhood. For each fixed
+$T$ smooth the product by convolution with a compactly supported
+approximate identity. This gives uniform convergence on a common
+compact set and convergence in $N$ by dominated convergence
+on the Fourier side. Then let $T$ increase. The cutoffs converge
+in $N$ by the approximate identity theorem on the Fourier side.
+Dominated convergence handles $K$ and monotone convergence handles
+$U_c$. If the exponential integral diverges under the sign
+hypothesis then $J=-\infty$. Otherwise
+\begin{equation}\label{eq:chain}
+ J(\Phi)\leq\int K\Phi=\lambda\mathcal L(\Phi)
+    -\lambda\int\Phi\,dU_c\leq\lambda N(\Phi).
+\end{equation}
+
+Let $\Phi_0=g*g$. Its transform is $G(i\xi)^2$, where direct
+integration of \eqref{eq:profile} gives, for $\Re s\leq0$,
+\[
+ G(s)=\int_{\mathbb R}g(u)e^{-su}\,du
+  =k e^{-bs}\frac{1-s+r e^{cs}}{(1-s)(s^2+\omega^2)}.
+\]
+The zero calculation above shows that $G$ has no zeros in this
+half-plane, with the two removable values filled in. On the
+imaginary axis $m(s)=G(s)/G(-s)$. Thus
+$\mathcal L(\Phi_0)=N(\Phi_0)$. Since $\Phi_0\geq0$ and
+$\Phi_0=0$ on $[c,\infty)$, equality holds in \eqref{eq:chain}.
+Approximate $g$ by nonnegative smooth compactly supported
+functions in both $L^2$ and $L^1(e^x\,dx)$. Their self-convolutions
+converge in $N$ by Plancherel and Cauchy--Schwarz, and in
+$L^1(e^x\,dx)$ by the convolution inequality. This gives the
+smooth supremum.
+
+To improve strictly on this value take $0<\delta<c$ and a smooth
+$0\leq\psi\leq1$ supported in $(c-\delta,c+\delta)$ with $\psi(c)=1$.
+The positive-part penalty can only decrease on replacing $\Phi_0$
+by $\Phi_0-\epsilon\psi$ for $\epsilon>0$. Thus the change in
+$J$ is at least $-\epsilon\int e^x\psi(x)\,dx$. The derivative of
+$N(\Phi_0-\epsilon\psi)$ at zero is $-\mathcal L(\psi)$, by the
+phase identity for $G$ and dominated convergence. It follows that
+the lower right derivative of $J-\lambda N$ in this direction is
+at least
+\[
+ \lambda\mathcal L(\psi)-\int e^x\psi(x)\,dx
+ =\lambda\int\psi\,dU_c-B\int e^x\psi(x)\,dx
+ \ \geq\ \lambda-2B\delta e^{c+\delta}>0
+\]
+for sufficiently small $\delta$. Here the unit atom at $c$
+is essential. Fixing small positive $\epsilon$, we may replace
+$\Phi_0$ by the smooth approximations just constructed, since
+$J$ is continuous in $L^1(e^x\,dx)$. This proves the strict
+inequality with the test class of \eqref{eq:C}.
+
+\subsection{Uniqueness}
+Suppose equality holds in \eqref{eq:chain}. Then
+$\int\Phi\,dU_c=0$. Since $p^{*j}$ is strictly positive on
+$(0,jc)$, continuity and the sign assumption imply that $\Phi$
+vanishes on $[c,\infty)$. The phase equality implies
+$A(i\xi)/G(i\xi)^2\geq0$ almost everywhere. For $\Re s<0$ set
+\[
+ A(s)=\int_{-\infty}^c \Phi(u)e^{-su}\,du,\qquad
+ D(s)=A(s)/G(s)^2 .
+\]
+We show that the inverse Fourier transform of $D(i\,\cdot)$ is
+supported on $(-\infty,0]$. For $s=-t+i\xi$, $t>0$, boundedness
+of $\Phi$ and the formula for $G$ give
+\[
+ |e^{cs}A(s)|\leq\|\Phi\|_\infty/t,\qquad
+ |e^{-cs}/G(s)^2|\ll_B (1+|s|)^4.
+\]
+The second bound follows by cancellation of the exponential
+factors, using $c=2b$ and the absence of zeros on the closed
+half-plane. Also $e^{cs}A(s)$ is the Poisson convolution of
+$e^{ic\xi}A(i\xi)$ with $t/(\pi(t^2+\xi^2))$. Indeed the
+translated function $\Phi(c+u)$ is supported on $u\leq0$, where
+$e^{tu}=e^{-t|u|}$. This gives convergence of the translated
+transforms in $L^1$ as $t\downarrow0$.
+
+Pair $D(s)$ on $\Re s=-t$ with $\int\psi(u)e^{su}\,du$ for
+$\psi\in C_c^\infty((0,\infty))$. The pairing tends to its
+boundary value as $t\downarrow0$ by the $L^1$ convergence and
+the polynomial multiplier bound above. It is independent of $t$
+by a contour shift in the left half-plane. As $t\to\infty$ it
+vanishes by exponential decay of the test transform, with
+arbitrary vertical decay by integration by parts. This proves the
+support assertion. Since $D(i\xi)$ is real, the support is also
+in $[0,\infty)$ by reflection. A distribution supported at one
+point is a finite sum of derivatives of point mass. Hence
+$D(i\xi)$ is a polynomial in $\xi$.
+
+The polynomial is even since $\Phi,g$ are real. It has degree
+at most two since $A(i\,\cdot)\in L^1$ and
+$|G(i\xi)|\asymp_B(1+|\xi|)^{-2}$. Write it as $a+d\xi^2$,
+where $a,d\geq0$ by nonnegativity. Then
+$\Phi=a\Phi_0-d\Phi_0''$. For $0<x<c$,
+\[
+ \Phi_0(c-x)=\frac{k^2}{2\omega^3}
+ \big(\sin(\omega x)-\omega x\cos(\omega x)\big).
+\]
+Thus $\Phi_0(c-x)=O_B(x^3)$ while
+$\Phi_0''(c-x)=k^2 x+O_B(x^3)$. If $d>0$ then $\Phi$ would be
+negative immediately to the left of $c$, contradicting equality
+in $J(\Phi)\leq\int K\Phi$ on the positive half-line. Therefore
+$d=0$ and $a>0$. This proves Theorem~\ref{thm:sharp}.\hfill$\square$
+
+\begin{proof}[Completion of the least-prime bound in Theorem~\ref{thm:least}]
+Equation \eqref{eq:root} gives the following brackets for $\omega$.
+The last column is a strict upper bound.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$B$ & Lower endpoint & Upper endpoint & $(1+\omega^2)/(4B^2)$\\
+\midrule
+$16/5$ & $5.84195869$ & $5.84195870$ & $0.857629$\\
+$48/5$ & $18.73125327$ & $18.73125329$ & $0.954481$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{check.py} uses rational arithmetic.
+It writes $\pi-\arctan w=\pi/2+\arctan(1/w)$, bounds $\pi$
+by Machin's formula and bounds the exponential by its alternating
+series. Squaring $r e^{-c}$ avoids square roots. The first row and
+Theorems~\ref{thm:class} and \ref{thm:sharp} give the asserted
+limsup. The count bounds use the simpler finite tests above.
+\end{proof}
+
+
+
+\section{Extremizers without a sign restriction}
+Use the original $L^1$ class of CMQR \cite[Theorem~4]{CMQR},
+whose supremum equals \eqref{eq:C}. For $0<A<\infty$ and
+$\widehat F$ real put
+\[
+ \mathcal J_A(F)=2\pi\left(
+ \int_{-\infty}^0 e^{\pi u}\widehat F(u)\,du
+ -\int_0^\infty e^{\pi u}
+  \big(\widehat F(u)_-+A\widehat F(u)_+\big)\,du\right),
+\]
+where $v_-=\max(-v,0)$. This is $2\pi J_{A+1}(F)$ with the
+integrands combined.
+
+\begin{theorem}\label{thm:compact}
+For every finite $A>0$ the supremum $\mathcal C(A)$ is attained
+in the original class.
+Every maximizing sequence with $\|F_n\|_1=1$ has a subsequence
+converging in $L^1(\mathbb R)$ to a maximizer $F$, and along it
+\[
+  \int_0^\infty e^{\pi u}
+       |\widehat F_n(u)-\widehat F(u)|\,du\longrightarrow0 .
+\]
+For the restricted problem of Theorem~\ref{thm:sharp}, every
+normalized maximizing sequence converges to the unique normalized
+maximizer in both norms. On $(0,\infty)$ the function $\mathcal C$
+is strictly decreasing and strictly convex.
+\end{theorem}
+
+\begin{proof}
+We give the compactness proof for both classes. Write $C$ for
+the pertinent supremum, which is positive. Discard an initial
+segment to ensure $\mathcal J_A(F_n)>0$. Since $|\widehat F_n|\leq1$,
+\begin{equation}\label{eq:oneside}
+ \int_0^\infty e^{\pi u}|\widehat F_n(u)|\,du
+ \leq \frac{1}{\pi\min(1,A)} .
+\end{equation}
+The one-sided exponential weight gives a strip of fixed width.
+We will use disk factorization to rule out concentration on its boundary.
+
+\paragraph{A fixed strip.}
+For $0<y<1/2$ put
+\[
+ f_n(x-iy)=\int_{\mathbb R}
+    \widehat F_n(u)e^{2\pi y u}e^{2\pi i xu}\,du .
+\]
+These analytic functions are uniformly bounded on closed substrips
+in the interior. For $0<y\leq 1/8$, the difference from the Poisson
+extension of $F_n$ on that line is
+\[
+ \int_0^\infty \widehat F_n(u)(e^{2\pi yu}-e^{-2\pi yu})
+                        e^{2\pi i xu}\,du=O_A(y)
+\]
+uniformly by \eqref{eq:oneside}. The Poisson extensions converge
+to $F_n$ in $L^1$ as $y\downarrow0$ for each fixed $n$.
+
+Put $a=1/4$. Map the disk to $-a<\Im z<0$ by
+\[
+ z=\varphi(\zeta)=\frac a\pi\log\frac{1+\zeta}{1-\zeta}
+                              -\frac{ia}{2}.
+\]
+On each edge the image of normalized arclength has density
+$w(x)=(2a)^{-1}\operatorname{sech}(\pi x/a)$.
+Then $H_n=f_n\circ\varphi$ is bounded in disk $H^1$ and its
+traces on the two edges are $F_n(x)$ and $f_n(x-ia)$.
+Indeed for $0<\epsilon\leq1/8$ first use
+$f_n(\varphi(\zeta)-i\epsilon)$, a bounded analytic function.
+Its two boundary functions converge in $L^1(w\,dx)$ as
+$\epsilon\downarrow0$ by the Poisson estimate on top and
+dominated convergence below. Completeness of $H^1$ gives the
+claim, with a uniform norm bound from $\|F_n\|_1=1$ and the
+interior bounds.
+
+
+\paragraph{Boundary limits.}
+Use standard Hardy space results \cite[Chs.~1--2]{Duren}.
+By Riesz factorization write $H_n=U_n V_n$ with
+$\|U_n\|_2^2=\|V_n\|_2^2=\|H_n\|_{H^1}$ in disk Hardy norms.
+Pass to weakly convergent subsequences of both factors in $H^2$,
+with limits $U,V$. Point evaluation is continuous, so the
+compact-open limit is $H=UV\in H^1$. Boundary measures of $H_n$
+converge weakly against continuous functions on the circle to
+the boundary measure of $H$. Indeed the Fourier coefficients
+converge by Taylor coefficient convergence, and the total
+variations are bounded. After a further subsequence $f_n$ also
+converges uniformly on compact subsets of the larger strip by
+Montel's theorem. The limit composed with $\varphi$ is $H$,
+so on the bottom edge its restriction is the bottom trace of $H$.
+
+On the top edge let $F$ denote the trace of $H$ in the real
+coordinate. Testing on compact intervals and dividing the test
+function by the positive density $w$ shows that $F_n\,dx$
+converges vaguely to $F\,dx$. In particular $\|F\|_1\leq1$.
+The uniform variation bound extends convergence to tests
+in $C_0(\mathbb R)$. By Fourier duality and the Riemann--Lebesgue
+lemma, $\widehat F_n$ converges weak-star in $L^\infty$ to
+$\widehat F$. Reality and any imposed half-line sign condition
+pass to this limit.
+
+The negative-frequency integral in $\mathcal J_A$ therefore
+converges. The penalty on positive frequencies is lower
+semicontinuous since it is the supremum of the integrals of
+$e^{\pi u}v(u)\widehat F(u)$ over bounded measurable compactly
+supported $v$ on $[0,\infty)$ with $-1\leq v\leq A$.
+Consequently
+\[
+ C\leq\mathcal J_A(F)\leq C\|F\|_1\leq C.
+\]
+In particular $F$ has norm one and attains the supremum.
+
+\paragraph{Strong convergence.}
+The measures $|F_n|\,dx$ converge against bounded continuous
+tests to $|F|\,dx$. Indeed, for $0\leq v\leq1$ continuous,
+lower semicontinuity gives the lower bound on testing with
+$v$ by compact exhaustion. Apply it to $1-v$ for the upper
+bound, since all masses equal one. Thus the weighted norms on
+the top edge converge. On the bottom edge this follows by
+dominated convergence. Hence $\|H_n\|_{H^1}\to\|H\|_{H^1}$.
+The inequalities
+\[
+ \|H\|_{H^1}\leq\|U\|_2\|V\|_2\leq\lim_n\|H_n\|_{H^1}
+\]
+are equalities. Each factor norm converges by weak lower
+semicontinuity and the equal normalizations. The weak convergence
+in $H^2$ is therefore strong for both factors. Multiplication
+gives strong convergence in $H^1$. On the top edge this implies
+local $L^1$ convergence, and tightness of $|F_n|\,dx$ gives
+global convergence.
+
+Now $\widehat F_n$ converges uniformly to $\widehat F$ and
+the penalty integrals converge by equality in the limiting
+objective. Their tails are uniformly small for large $n$ by
+convergence on every compact interval. Since the integrands
+dominate $\min(1,A)e^{\pi u}|\widehat F_n(u)|$ on the positive
+half-line, the asserted weighted convergence follows. In the
+restricted class every subsequence has a further subsequence
+converging to the same normalized limit by Theorem~\ref{thm:sharp}.
+
+
+\paragraph{Dependence on the parameter.}
+In angular coordinates the test $\Phi(x)=(-x)e^x\mathbf1_{x<0}$
+has $N=1/2$ and $J=1/4$ by direct integration. Thus
+Theorem~\ref{thm:sharp} gives $\mathcal C(A)>1$.
+By $\mathcal C(\infty)=1$ \cite[Theorem~4(iii)]{CMQR},
+every unrestricted maximizer must have strictly positive
+Fourier transform somewhere on $(0,\infty)$. Using a maximizer
+at the larger of two finite positive parameters as a test at
+the smaller proves strict decrease.
+
+Convexity follows by taking the supremum of affine functions
+of $A$. If there were an interval of affinity, a normalized
+maximizer at an interior parameter would maximize at both
+endpoints. It is nonzero almost everywhere, by the boundary
+uniqueness theorem for the nonzero disk $H^1$ function constructed
+above. Take $P$ with nonzero nonnegative smooth transform compactly
+supported in $(-\infty,0)$. Differentiating the quotient at
+$F+\epsilon P$ for real $\epsilon$ gives at either endpoint
+\[
+ 2\pi\int_{-\infty}^0 e^{\pi u}\widehat P(u)\,du
+ =\mathcal C(A)\Re\int_{\mathbb R}P(x)
+                        \frac{\overline{F(x)}}{|F(x)|}\,dx .
+\]
+The norm derivative follows by domination by $|P|$.
+Since the left side is strictly positive, the two endpoint
+constants would coincide. This contradicts strict decrease.
+\end{proof}
+
+\section{The dual problem and the extent of the support}
+In the angular coordinates of Section~5, CMQR's second extremal
+problem is
+\[
+ \mathcal C^*(A)=2\inf_K\|\widehat K_{\rm ang}\|_\infty,\qquad
+ \widehat K_{\rm ang}(\xi)=\int K(x)e^{-i\xi x}\,dx,
+\]
+over real $K\in L^1$ equal to $e^x$ on $x<0$ and satisfying
+$-Ae^x\leq K(x)\leq e^x$ on $x>0$. For $A=\infty$ omit the
+lower bound. This follows by $x=\pi u$ and changing the sign
+of the positive-half-line test in \cite[\S2.1]{CMQR}.
+
+\begin{theorem}\label{thm:dual}
+One has $\mathcal C^*(A)=\mathcal C(A)$ for $0\leq A\leq\infty$.
+For $0<A<\infty$ the dual infimum is never attained in $L^1$.
+Every primal maximizer has Fourier support unbounded above.
+\end{theorem}
+
+\begin{proof}
+CMQR \cite[Proposition~8]{CMQR} give $\mathcal C\leq\mathcal C^*$.
+Fix $0<A<\infty$, put $\kappa=\mathcal C(A)/2$, and let
+$\Phi$ be a primal optimizer with $N(\Phi)=1$ from
+Theorem~\ref{thm:compact}. Denote its angular transform by $D(\xi)$.
+It is nonzero almost everywhere by the same boundary uniqueness
+argument. For a real compactly supported smooth variation $\psi$
+the derivative of $N$ is
+\[
+ L(\psi)=\frac{1}{2\pi}\int_{\mathbb R}
+   m(\xi)\widehat\psi_{\rm ang}(-\xi)\,d\xi,\qquad
+ m(\xi)=D(\xi)/|D(\xi)|.
+\]
+Here $m(-\xi)=\overline{m(\xi)}$. On the negative half-line the
+integrand in $J$ is linear, and on the positive half-line it
+is the minimum of two linear functions. Taking the right
+derivative of $J-\kappa N$ in directions $\psi$ and $-\psi$,
+for every nonnegative test $\psi$, therefore yields
+\[
+ \int_{x<0}e^x\psi(x)\,dx-A\int_{x>0}e^x\psi(x)\,dx
+ \leq\kappa L(\psi)\leq\int_{\mathbb R}e^x\psi(x)\,dx .
+\]
+A distribution between these two densities is a locally integrable
+density $K$ satisfying the stated bounds, by positivity of the
+two differences. On compactly supported tests this density represents
+the tempered distribution $\kappa L$ with transform $\kappa m$.
+
+For $R>0$ put $d_R(x)=e^{-x^2/R^2}$ and set
+\[
+ K_R=d_R K+(1-d_R)e^x\mathbf1_{x<0}.
+\]
+This is admissible in $L^1$. The transform of the first summand
+is a convolution of $\kappa m$ with a probability density.
+Indeed $d_R K$ represents the product $d_R\kappa L$ as tempered
+distributions, since both agree on compactly supported tests. The
+second summand tends to zero in $L^1$. Thus $\mathcal C^*(A)\leq
+2\kappa$. At $A=0$ use $K=e^x\mathbf1_{x<0}$ and
+$\mathcal C(0)=2$. At infinity use monotonicity of $\mathcal C^*$
+and continuity of $\mathcal C$ at infinity \cite[Theorem~4]{CMQR}.
+CMQR require a nonzero test on the positive half-line. When
+$K$ vanishes there one may add $\epsilon\mathbf1_{(0,1)}$ to $K$
+and let $\epsilon\downarrow0$, also at $A=0$.
+
+For finite positive $A$, attainment by an integrable dual kernel
+would force equality in
+\[
+ \kappa=J(\Phi)\leq \int K\Phi\leq
+                   \|\widehat K_{\rm ang}\|_\infty N(\Phi)=\kappa .
+\]
+Since $D\ne0$ almost everywhere, the transform of that kernel
+would have constant modulus $\kappa$ almost everywhere. This is
+impossible by the Riemann--Lebesgue lemma.
+
+
+\paragraph{Why the primal support cannot end at a finite point.}
+Return to the distributional kernel $K$ representing $\kappa L$.
+Suppose $\Phi$ vanishes on $(S,\infty)$. Then $e^{iS\xi}D(\xi)$
+is an upper half-plane $H^1$ boundary function. Indeed its Poisson
+extension is analytic by the one-sided Fourier support, with
+uniform $L^1$ bound. By half-plane Riesz factorization and the
+$H^2$ Fourier support theorem \cite{Duren}, we have
+\[
+ \Phi=g*h,\quad g,h\in L^2((-\infty,S/2]),\qquad
+ \|g\|_2\|h\|_2=N(\Phi)=1 .
+\]
+To see the normalization, factor $e^{iS\xi}D$ into two $H^2$
+functions of equal norm squared $\int |D(\xi)|\,d\xi/(2\pi)$
+using measure $d\xi/(2\pi)$. Take their inverse transforms,
+supported in $(-\infty,0]$, and translate each to the right
+by $S/2$. The factors may be complex.
+
+Fix $T>S/2$. On $L^2((-\infty,T])$ the operator with kernel
+$K(x+y)/\kappa$ is Hilbert--Schmidt since $|K(v)|\ll_A e^v$.
+It is also a contraction. For compactly supported smooth factors,
+pairing this kernel bilinearly against their product amounts to
+pairing $m$ with the reflected product of their angular transforms
+in measure $d\xi/(2\pi)$. Use $|m|=1$, Plancherel and density.
+For the pair $g,h$ this pairing equals
+$\int m(\xi)D(-\xi)\,d\xi/(2\pi)=1$. It remains equal to one for
+every pair $g(\cdot-t),h(\cdot+t)$ with $|t|<T-S/2$ since
+their convolution and norms are unchanged. Thus the operator
+preserves the norm of every such translate of $h$. For a compact
+contraction $V$, these vectors lie in the finite-dimensional
+eigenspace of $V^*V$ at one. Distinct translates of a nonzero
+$L^2$ function are linearly independent, since an exponential
+polynomial vanishing on a set of positive measure vanishes
+identically. This contradiction proves the support assertion.
+\end{proof}
+
+
+\section{A nonabelian example}
+Suppose $G=A_5$ and require Frobenius of order three. There are
+twenty such elements, forming one class, so take $w$ equal to three
+on this class and zero elsewhere. The permutation action on five
+letters minus the trivial representation gives a character of
+degree four and value one at a three-cycle. The action on the six
+Sylow $5$-subgroups minus the trivial representation gives a
+character of degree five and value $-1$ there, since the stabilizer
+has order ten. Both actions are doubly transitive. In the second
+action a subgroup of order five fixes its own point and acts
+transitively on the other five, as no other stabilizer contains it.
+The two subtracted characters are therefore irreducible.
+Their contributions and that of the trivial character exhaust
+$\langle w,w\rangle=3$ by orthogonality. Hence $L=1+4+5=10$ and
+$M=3$.
+
+\begin{corollary}
+Under the analytic hypothesis for this $E$, for all sufficiently
+large $q$ prime to $D_E$ each reduced class contains an unramified
+prime with Frobenius of order three below $0.954481(10Y_q)^2$.
+\end{corollary}
+\begin{proof}
+Here $B=48/5$. The second row of the preceding table and
+Theorems~\ref{thm:class} and \ref{thm:sharp} give the result.
+\end{proof}
+
+
+In fact the analytic hypothesis here can be weakened. Put
+$K=E^{A_4}$ and $H=E^{V_4}$, using a point stabilizer and
+its normal Klein four subgroup. It suffices to assume RH for
+the Dedekind zeta functions of $H\mathbb Q(\zeta_q)$ for the
+moduli under consideration. Indeed if $\nu$ is a nontrivial
+character of $A_4/V_4$, then
+\[
+ w=\operatorname{Ind}_{A_4}^{A_5}1-
+   \operatorname{Ind}_{A_4}^{A_5}\nu.
+\]
+Both induced characters agree at the identity and involutions
+and vanish at five-cycles. At a three-cycle the two classes in
+$A_4$ each contribute four elements. The two induced values are
+$2$ and the sum of the primitive cube roots, respectively.
+Thus the second induction is the degree-five irreducible above.
+
+By Artin formalism and abelian class field theory \cite{Neu},
+the twists of these inductions are degree-one Hecke functions
+over $K$. They are factors of the indicated Dedekind zeta
+function since the compositum over $K$ has group
+$C_3\times(\mathbb Z/q\mathbb Z)^\times$. All its nontrivial
+character factors are entire and the trivial factor is
+$\zeta_K$. Hence RH for the product puts every factor's
+nontrivial zeros on the line. In the proof of
+Theorem~\ref{thm:class} one may use these two degree-five
+inductions directly. Except for the first induction twisted by
+the trivial character the completions are entire of order at
+most one, and \eqref{eq:single} costs $5\log q$ times the norm
+for each. The exceptional term gives the same main integral by
+the prime ideal theorem in $K$. Its trace at unramified primes
+counts degree-one prime ideals, and prime ideals of degree
+at least two with norm comparable to $X$ contribute
+$O_{K,F}(1)$ to the weighted sum, by the prime-power estimate
+following \eqref{eq:single}. Thus the total cost remains $10$.
+
+
+\section*{AI assistance and verification}
+OpenAI Codex assisted with the mathematical arguments, prior-work
+search, code, proof checks and writing. The results are unrefereed.
+Independent review of the proofs and priority is outstanding.
+No Lean verification of the present results is claimed.
+
+The accompanying \texttt{check.py} derives the integral coefficients
+in Section~4 as exact rational pairs, checks the three lower bounds
+for prime counts and brackets both roots used in Section~5. All
+decisions use rational inequalities. These calculations do not
+validate the sieve, the zero estimates or the functional analysis.
+Chowla's exponent and the unrestricted numerical optimum remain
+undetermined here.
+
+\smallskip
+\noindent Original manuscript completed 29 December 2026, 23:41:43 UTC.
+Public version dated 29 December 2026, 23:55:13 UTC (15:55:13 PST).
+\par\noindent
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/least-prime}{\texttt{ZachL111/open-conjectures-public/problems/least-prime}}
+
+\begingroup\small
+\begin{thebibliography}{10}\raggedright
+\bibitem{Bailleul}
+A.~Bailleul (with Claude),
+\href{https://hexagonmath.org/pdf/2612.05981v1}{Improved constants in a
+Fourier extremal problem: the least quadratic non-residue and the least
+prime in an arithmetic progression under GRH},
+Hexagon 2612.05981v1, 22 December 2026.
+
+\bibitem{CMQR}
+E.~Carneiro, M.~B.~Milinovich, E.~Quesada-Herrera and A.~P.~Ramos,
+\href{https://arxiv.org/abs/2404.08380}{Fourier optimization, the least
+quadratic non-residue, and the least prime in an arithmetic progression},
+arXiv:2404.08380, especially Theorems 3--5 and \S5.
+
+\bibitem{Duren}
+P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, 1970.
+\bibitem{Neu}
+J.~Neukirch, \emph{Algebraic Number Theory}, Springer, 1999,
+Chapter VII, \S10.
+
+\bibitem{gln}
+\texttt{constantterm/gln}, revision \texttt{9924a353b78b}.
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/LFunctions/GrandRiemannHypothesis/Statement.lean\#L29-L40}{Grand Riemann hypothesis statement}
+and
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean\#L132-L143}{standard functions, pairs and strong Artin in the results module}.
+
+\bibitem{He}
+J.~He,
+\href{https://github.com/HJimmyK/research/blob/main/grh-mr-explicit/tex/main.tex}{Explicit Miller--Rabin witness bounds under GRH:
+piecewise improvements, cyclic-group reductions, and sharp variational
+obstructions}, December 2026, section on the sharp variational limit.
+
+\bibitem{I80}
+H.~Iwaniec,
+\href{https://doi.org/10.4064/aa-37-1-307-320}{A new form of the error
+term in the linear sieve}, Acta Arith. \textbf{37} (1980), 307--320.
+
+\bibitem{I82}
+H.~Iwaniec,
+\href{https://doi.org/10.2969/jmsj/03410095}{On the Brun--Titchmarsh
+theorem}, J. Math. Soc. Japan \textbf{34} (1982), 95--123.
+
+\bibitem{Revesz}
+Sz.~Gy.~R\'ev\'esz,
+\href{https://www.renyi.hu/~revesz/leastprimeap.pdf}{On the least prime
+in an arithmetic progression}, Studia Sci. Math. Hungar.
+\textbf{15} (1980), 83--87.
+
+\bibitem{av} A.~V.~Sutherland.
+\href{https://math.mit.edu/~drew/grh/}{Verification files for the Lean proofs of RH and Dirichlet GRH}.
+See also the \href{https://math.mit.edu/~drew/shortgrh/}{shorter proof report}.
+MIT, November 2026.
+
+\bibitem{XZ}
+P.~Xi and J.~Zheng,
+\href{https://arxiv.org/abs/2404.01003v4}{On the Brun--Titchmarsh
+theorem. I}, arXiv:2404.01003v4, Lemma 4.1.
+\end{thebibliography}
+\endgroup
+\end{document}

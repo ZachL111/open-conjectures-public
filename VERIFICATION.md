@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:54:10Z` (`2026-12-29T15:54:10-08:00`)
+Last updated: `2026-12-29T23:55:13Z` (`2026-12-29T15:55:13-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 202 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 204 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -795,6 +795,15 @@ Run `sh verify.sh` in each paper directory using Python 3.10 or later. Paper 201
 | [201. Recovering elliptic L-functions from short prime products](problems/prime-windows/) | Tests 42 prime cutoffs, local inversion, fitted variances, kernel frequencies, moving cutoffs and thresholding in finite noisy spectra. |
 | [202. Half-space discrepancy for joint Sato–Tate moments](problems/angle-halfspaces/) | Checks 840 Fourier coefficients, 54 scale and normal combinations, four central excesses and 120 integration-by-parts comparisons. |
 
+### Preprints 203–204
+
+Run `sh verify.sh` in each paper directory with Python 3.10 or later and assertions enabled. The least-prime verifier uses the standard library. The prime-race verifier also needs `python-flint==0.9.0` and uses Arb at 105 bits. Both scripts compare their output with the accompanying transcripts. The analytic proofs and GRH assumptions are outside these checks.
+
+| Paper | Checks |
+|---|---|
+| [203. The least prime in a progression and a sharp Fourier inequality](problems/least-prime/) | Checks the rational test integrals, three prime-count bounds and two brackets for the extremal equation. |
+| [204. Positive lower density in the Shanks–Rényi prime number race](problems/prime-races/) | Checks 3,125 signed entries, ordering coverage, Hardy function signs, phase margins and scalar bounds. The integer relations among zero ordinates remain untested. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -812,4 +821,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 202 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 204 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
