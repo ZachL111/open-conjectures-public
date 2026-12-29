@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:47:30Z` (`2026-12-29T15:47:30-08:00`)
+Last updated: `2026-12-29T23:47:39Z` (`2026-12-29T15:47:39-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 196 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 198 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -761,6 +761,15 @@ Run `sh verify.sh` in the paper directory with Python 3.10 or later. The script 
 |---|---|
 | [196. Prime zeros of Ramanujan’s tau function and projective character bounds](problems/lehmer-projective/) | Checks seven projective group norms by central convolution, local valuation formulas, determinant filters, trace congruences and placements of zeros. The general theorems require the written arguments. |
 
+### Preprints 197–198
+
+Run `sh verify.sh` in each paper directory with Python 3.9 or later. The checks use only the standard library. The analytic proofs remain unrefereed.
+
+| Paper | Checks |
+|---|---|
+| [197. The Weyl–Schanuel law and Sato–Tate for the universal family of cusp forms](problems/weyl-schanuel/) | Tests last-row elimination through rank five, fixed rows of 40,446 matrices and 4,200 local inversion identities. |
+| [198. The rank of the twists in a weak converse theorem](problems/converse-twists/) | Tests the twist thresholds, the three-variable Jacobian and the counts of archimedean factors. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -778,4 +787,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 196 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 198 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

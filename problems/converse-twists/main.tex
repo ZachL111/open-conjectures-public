@@ -1,0 +1,704 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The rank of the twists},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{The rank of the twists}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathrm N}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\pl}{\mathrm{pl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The rank of the twists in a\\[3pt] weak converse theorem\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Published 29 December 2026, 23:47:39 UTC (15:47:39 PST)\par}
+\vspace{.35em}
+{\small AI-assisted preprint for independent review\par}
+\end{center}
+
+\newcommand{\ttau}{\widetilde\tau}
+\newcommand{\tnu}{\widetilde\nu}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\GR}{\Gamma_{\R}}
+\newcommand{\GC}{\Gamma_{\C}}
+\newcommand{\dd}{\frac{dw}{2\pi i}}
+\begin{abstract}
+How many ranks of twists are needed to recognize an automorphic Euler
+product? Assume temperedness for unitary cuspidal representations of
+ranks at most $r$ over $\Q$ and the Riemann hypothesis for their
+Rankin--Selberg pairs. For $r\ge2$ and $d\ge4r+5$ we construct a
+tempered, locally generic representation of $\GL_d$ which is not
+nearly automorphic, although every cuspidal twist of rank at most $r$
+has the standard functional equation and an entire completion bounded
+in vertical strips. For unitary twists all zeros are simple and on the
+critical line. The proof extends the character construction of Gu and
+Iskander by using Rankin--Selberg orthogonality and a count uniform
+in the finite level. For rank two we dispense with temperedness and use
+a narrower zero-free region. Both results are conditional.
+\end{abstract}
+
+\section{The question}
+
+Call a twist \emph{nice} if its completion and that of the dual are
+entire, bounded on vertical strips and related by the functional equation
+with the prescribed epsilon factor. Near equivalence means isomorphism
+at almost every place. Piatetski-Shapiro conjectured that niceness of all
+character twists suffices for quasi-automorphy, with an automorphic
+representation realizing the same twisted factors \cite{CPS,Cog}.
+Gu and Iskander \cite[Corollary 13.2]{GI} give counterexamples in every
+degree $d\ge9$. They also treat character twists of several operations
+on the parameter. Here we vary the twisting representation itself.
+
+Let $m(d)$ be the least rank cutoff for which niceness of all cuspidal
+twists through that rank forces near equivalence to an automorphic
+representation over $\Q$, among irreducible admissible locally generic
+representations of $\GL_d(\A_\Q)$ with automorphic central character
+and absolute convergence in a right half-plane for the products in
+question. Set $m(d)=\infty$ if no cutoff works. We ask whether $m(d)$
+can stay bounded. This formulation concerns the weak conclusion. Changing
+one local component cannot give a counterexample here.
+
+\paragraph{Hypotheses.}
+For $1\le j\le r$ assume that every unitary cuspidal representation of
+$\GL_j(\A_\Q)$ is tempered everywhere. For any two such representations
+$\tau,\nu$, possibly of different ranks, assume the standard
+Rankin--Selberg Riemann hypothesis for $\tau\times\tnu$, with the
+usual poles removed. In fact we use zero-freeness to the right of
+$1/2$ for the pole-cleared functions. These are the classical inputs
+suggested by the statements \texttt{Results.ramanujan\_selberg} and
+\texttt{Results.riemann\_hypothesis\_standard\_and\_pairs} in \cite{GLN}.
+The interpretation of the formal statements is a separate issue from
+proof checking \cite{MIT}. We assume the stated classical facts directly.
+
+\begin{theorem}\label{main}
+Under these hypotheses, let $r\ge2$ and $d\ge4r+5$. There is a self-dual,
+irreducible admissible, everywhere tempered and locally generic $\Pi$ on
+$\GL_d(\A_\Q)$ with trivial central character, unramified at all finite
+places and regular algebraic at infinity, such that
+\begin{enumerate}
+\item every cuspidal twist through rank $r$ is nice, and for every
+unitary such twist all completed zeros are simple and have real part $1/2$,
+\item $\Pi$ is not nearly equivalent to any automorphic representation.
+\end{enumerate}
+Thus, assuming the inputs in all ranks,
+$m(d)\ge\lfloor(d-1)/4\rfloor$ for $d\ge13$.
+\end{theorem}
+
+The first case is $d=13$, with every character and every cuspidal
+$\GL_2$ twist. The result concerns lower bounds. It is compatible with
+the proposed converse theorems through half the rank
+\cite{Half}. Theorem~\ref{ranktworesult} weakens the hypotheses for $r=2$.
+We leave the original character problem in degrees
+$4$ through $8$ open.
+
+\section{The twisting family}
+
+Let $\cT$ consist of the unitary cusp forms through rank $r$, one per
+isomorphism class, with central character trivial on the positive
+real scalars. Thus no two are related by a nonzero imaginary norm twist.
+The family is stable under contragredients. For $\tau\in\cT$ of rank
+$j$ write $q_\tau$ for its finite conductor. At infinity list pairs
+$(b,u)$ as follows. A character $\sgn^\epsilon|\cdot|^{iu}$ gives
+$(0,u)$ once, and a discrete series of weight $k$ twisted by
+$|\det|^{iu}$ gives $((k-1)/2,u)$ twice. We have $\sum u=0$.
+For large positive integral $L$ write
+\[
+ A_{\tau,L}(t)=\prod_{(b,u)}(L+b+|t+u|),\qquad
+ \ell_\tau(t)=\log(q_\tau A_{\tau,L}(t)).
+\]
+Then $\ell_{\ttau}(-t)=\ell_\tau(t)$. No evenness for a single $\tau$
+is needed.
+
+
+\begin{lemma}\label{family}
+For $a>r+1$, $b'>r$,
+\[
+ \sum_{\tau\in\cT}\int_\R q_\tau^{-a} A_{\tau,L}(t)^{-b'}
+                            \ell_\tau(t)^2\,dt=o_{L\to\infty}(1).
+\]
+\end{lemma}
+\begin{proof}
+We need a count with the norm twist retained. For rank $j$ and fixed
+$q$ it is
+\begin{equation}\label{integrated}
+ \sum_{\tau:\,q_\tau=q,\ \mathrm{rank}\,\tau=j}
+     \operatorname{meas}\{t:A_{\tau,3}(t)\le X\}
+     \ll_j q^j X^j\log^{c_j}(2X).
+\end{equation}
+For $j=1$ use at most $q$ primitive characters and an interval of
+length $O(X)$. For larger $j$ we give the modification of the level
+estimate in \cite[\S3]{WS}. The estimate for centered parameters alone
+would not justify \eqref{integrated}.
+
+Take the smooth probability density $k_X$ on $\GL_j(\R)$ of
+\cite[\S2]{WS}, of width $c/X$ in the last row and fixed small width
+$c$ elsewhere. For $A_{\tau,3}(t)\le X$ the gamma conductor of
+$\tau_\infty|\det|^{it}$ is $\ll_j X$. By the last-row lemma there
+is a unit vector moved by at most $1/4$ by this average. One may also
+use Jana--Nelson \cite[Theorem 1]{JN} on their $K_1$ box since
+$|t|\ll_j X$. On $H=\GL_j(\R)^1$ the resulting operator for the
+normalized representation has kernel
+\[
+ k_{X,t}(h)=\int_\R k_X(e^{u/j}h)e^{itu}\,du
+\]
+with Haar measures disintegrated by $u=\log|\det|$. Its support is
+in a fixed compact, its $L^1$ norm is at most one and first derivatives
+along $H$ have $L^1$ norm $O_j(X)$ uniformly. Moreover,
+\[
+ \int_\R\|k_{X,t}\|_2^2\,dt=2\pi\|k_X\|_2^2\ll_j X^j.
+\]
+For each $t$ apply the truncation in \cite[\S3]{WS} at $T=CqX$ to
+one vector per contributing representation, using its finite newvector.
+Bessel's inequality bounds the count at $t$ by a constant times
+\[
+ \|k_{X,t}\|_2^2
+ \big(q^j+q^{j-1}d_2(q)\log^{j-1}(2qX)\big).
+\]
+Indeed the only kernel bound needed on the diagonal is
+$\|k_{X,t}*k_{X,t}^*\|_\infty\le\|k_{X,t}\|_2^2$. This is a pointwise
+inequality for the counting function, so no measurable selection of
+vectors is required. Integration proves \eqref{integrated}.
+Dyadic summation in $A_{\tau,3}$ and summation in $q$ give convergence
+with both exponents slightly decreased. These smaller exponents absorb
+the logarithms for all $L\ge3$. Dominated convergence proves the lemma.
+\end{proof}
+
+Write $b_\tau(p,k)$ for the $k$th power sum of the inverse roots in
+the local standard factor, padding with zeros to rank $j$. Put
+$a_\tau(p)=b_\tau(p,1)$. By temperedness $|b_\tau(p,k)|\le r$ and
+$b_{\ttau}(p,k)=\overline{b_\tau(p,k)}$.
+
+\begin{lemma}\label{kernel}
+For $0<\theta<1/4$ the kernel
+\[
+ H_{\tau\nu}(s)=\sum_p a_\tau(p)\overline{a_\nu(p)}
+           \frac{\log p}{p^s}-\frac{{\bf1}_{\tau=\nu}}{s-1},
+ \qquad \Re s>1,
+\]
+continues holomorphically to $\Re s>1/2$. For $\Re s\ge1-2\theta$
+and $\Im s=t\pm v$,
+\[
+ |H_{\tau\nu}(s)|+|H'_{\tau\nu}(s)|
+       \ll_{r,\theta}\ell_\tau(t)+\ell_\nu(v).
+\]
+\end{lemma}
+\begin{proof}
+Let $J(s)=((s-1)/(s+1))^{{\bf1}_{\tau=\nu}}
+ L_f(s,\tau\times\tnu)$ with the finite product continued. The
+normalization of $\cT$ leaves only the indicated possible pole in
+this half-plane. Our hypotheses give a holomorphic logarithm.
+The Euler logarithm is bounded at $2+iy$. On disks there of
+radius strictly less than $3/2$, the usual convexity bound gives
+\[
+ \log |J|\ll 1+\log\big(q_\tau q_\nu A_{\tau,3}(0)
+                       A_{\nu,3}(0)(3+|y|)\big)
+\]
+with constants depending on the rank bound and radius.
+Indeed the pair conductor is bounded by a fixed power of the argument
+of this logarithm, by the standard pair bounds \cite[\S3]{BTZ}.
+One can obtain the displayed estimate directly from absolute
+convergence on the right, the functional equation and Stirling on
+the left, and the strip principle after clearing the pole.
+Borel--Carath\'eodory followed by Cauchy's estimates on smaller disks
+of radius greater than $1+2\theta$ gives the same bound for the first
+two derivatives of $\log J$. Use absolute convergence farther right.
+
+In $H_{\tau\nu}+J'/J$ the pole cancels. Prime powers of exponent at
+least two converge absolutely with one derivative in the stated
+closed region by temperedness of the tensor parameters. First powers
+can differ only at $p\mid q_\tau q_\nu$ and there cost at most a
+constant times $\sum_{p\mid q_\tau q_\nu}(\log p)^2p^{-1+2\theta}
+\ll\log(q_\tau q_\nu)$. The remaining rational term is bounded.
+Finally $\sum u=0$ implies $|t|\le\max|u+t|$, so the logarithm with
+$y=t\pm v$ is $O_r(\ell_\tau(t)+\ell_\nu(v))$.
+\end{proof}
+
+
+\section{The local choices}
+
+Write $d=2h+\delta$, $\delta\in\{0,1\}$. At infinity induce normally
+from the discrete series of weights $k_i=2iL+\delta$, $1\le i\le h$,
+and include $\sgn^h$ if $\delta=1$. Their determinants multiply to
+one. The infinitesimal weights are the distinct numbers
+$\pm A_i$, $A_i=(k_i-1)/2$, and also zero in odd degree. They belong
+to $(d-1)/2+\Z$.
+
+At a finite prime start with the roots of $z^d=(-1)^{d+1}$.
+They have product one and power sums zero for $1\le k<d$.
+Vary three nonreal conjugate pairs using $x=2\cos\alpha$ as coordinate
+for $e^{\pm i\alpha}$. Their contributions for $k=1,2,3$ are
+$x,x^2-2,x^3-3x$. The derivative matrix has determinant six times a
+nonzero Vandermonde product up to sign. On a fixed small real interval
+$|u|\le u_0$ this gives smooth distinct roots $\alpha_l(u)$ on the
+unit circle, invariant as a set under inversion, of product one, with
+\[
+ S_k(u)=\sum_l\alpha_l(u)^k,\qquad
+ S_1(u)=u,\quad S_2(u)=S_3(u)=0,\qquad
+ |S_k|+k^{-1}|S'_k|\ll_d1.
+\]
+Use normalized unramified induction from these roots, with a parameter
+$u_p$ to be determined. These local inductions, including the one at
+infinity, are irreducible and tempered \cite{LM,BR}. Genericity follows
+by the Whittaker model for parabolic induction from generic data.
+
+For a twist by $\tau$ the finite logarithm in $\Re s>1$ is
+\begin{equation}\label{log}
+ \log F_\tau(s)=
+    \sum_{p,k\ge1} \frac{S_k(u_p)b_\tau(p,k)}{k p^{ks}} ,
+\end{equation}
+where $p$ runs over primes. The local parameter is a sum of unramified
+twists of that of $\tau_p$, also at its ramified primes. Thus its conductor
+exponent is $d$ times that of $\tau_p$. The unramified twist rule for
+local epsilon factors multiplies each root number by a fixed power of
+$\alpha_l(u_p)$ independent of $l$. These powers cancel, so the root
+number is independent of $u_p$. Use the standard global additive
+character throughout. Write $G_\tau(s)=q_\tau^{ds/2}L_\infty(s,\Pi_\infty
+\times\tau_\infty)$ and let $\omega_\tau$ be the resulting global root
+number. Local duality gives $G_{\ttau}(s)=\overline{G_\tau(\bar s)}$,
+$|\omega_\tau|=1$ and $\omega_{\ttau}=\overline{\omega_\tau}$, since
+the determinant of the tensor parameter is trivial on $-1$ globally.
+
+\begin{lemma}\label{gamma}
+For $|x|\le\theta<1/4$,
+\[
+ \Re\frac{G_\tau'}{G_\tau}(1/2+x+it)
+ \ge \frac d2\log q_\tau+
+       \frac{d-2}{2}\log A_{\tau,L}(t)-O_{r,d}(1).
+\]
+\end{lemma}
+\begin{proof}
+A character block contributes $\GC(s+A_i+iu)$ for each $i$.
+A discrete block with parameter $b$ contributes
+$\GC(s+A_i+b+iu)\GC(s+|A_i-b|+iu)$ by tensoring the two real
+Weil parameters. When $A_i=b$ the second factor uses the duplication
+identity for the two characters. The real logarithmic derivative of
+each complex gamma factor with shift $c+iu$, $c\ge0$, is
+$\log(1+c+|t+u|)+O(1)$ in this strip.
+
+All sum shifts have size comparable, after adding $1+|t+u|$, to
+$L+b+|t+u|$. For the differences at most one can fail this comparison.
+Indeed when $b>2hL$ all are large, and otherwise at most one $A_i$
+can be within $L/3$ of $b$. The discrete block therefore gives at
+least $(2h-1)\log(L+b+|t+u|)-O_d(1)$, and it occurs twice in
+$A_{\tau,L}$. The extra sign block in odd degree contributes at worst
+a bounded negative term. This gives the stated bound in both parities.
+\end{proof}
+
+\section{Simultaneous reflection}
+
+We adapt \cite[Proposition 10.1]{GI}. The two strict inequalities
+needed for the sum over cuspidal twists are
+\begin{equation}\label{threshold}
+ (d-2\rho)\theta>r+1,\qquad (d-2-2\rho)\theta>r .
+\end{equation}
+Choose $0<\rho<1/10$ small and $0<\theta<1/4$ close enough to $1/4$.
+For example $\rho=1/20$ and $\theta=1/4-1/(10d)$ work for
+$d\ge4r+5$. Set
+\[
+ E_\tau(t)=C_{r,d}q_\tau^{-(d-2\rho)\theta}
+     A_{\tau,L}(t)^{-(d-2-2\rho)\theta},\qquad
+ \eta=\sum_\tau\int_\R E_\tau(t)\ell_\tau(t)^2\,dt .
+\]
+By Lemma~\ref{family}, $\eta=o(1)$, even with any fixed sufficiently
+large $C_{r,d}$. Also $\inf\ell_\tau\to\infty$ as $L\to\infty$.
+
+On $|\Re z|\le\theta$ take families $D_\tau$ holomorphic inside
+and $C^1$ up to the edges, satisfying
+$D_{\ttau}(\bar z)=\overline{D_\tau(z)}$. Use the closed ball of
+radius $\rho$ in the real Banach space with norm
+\[
+ \|D\|=\sup_{\tau,z}
+ \frac{|D_\tau(z)|+|D'_\tau(z)|}{\ell_\tau(\Im z)} .
+\]
+Put $B_\tau(z)=G_\tau(1/2+z)\exp D_\tau(z)$ and
+\[
+ R_\tau(z)=\omega_\tau B_{\ttau}(-z)/B_\tau(z),\qquad
+ f_\tau(z)=\log(1+R_\tau(z))\quad (0<\Re z\le\theta).
+\]
+By Lemma~\ref{gamma}, $\Re B'_\tau/B_\tau\ge\ell_\tau(t)/2$
+on the strip for large $L$. Integrating horizontally, using
+$|B_{\ttau}(-x-it)|=|B_\tau(-x+it)|$, gives
+\[
+ |R_\tau(x+it)|\le e^{-x\ell_\tau(t)},\qquad
+ |R_\tau(\theta+it)|\le E_\tau(t).
+\]
+Use the logarithm given by its series. On $w=\theta+iv$,
+$|f_\tau(w)|\le2E_\tau(v)$ and differentiation along a segment in
+the ball gives $|\dot f_\tau(w)|\le4 E_\tau(v)\ell_\tau(v)\|\dot D\|$.
+
+
+Define the prime traces by upward vertical integrals
+\begin{equation}\label{prime}
+ u_p=\frac{\log p}{\sqrt p}\sum_{\nu\in\cT}\overline{a_\nu(p)}
+       \int_{(\theta)}
+       \big(f_\nu(w)p^w-f_{\tnu}(w)p^{-w}\big)\dd .
+\end{equation}
+They are real by pairing contragredients and conjugating the integral.
+The bounds just proved give
+\begin{equation}\label{traces}
+ |u_p|\ll\eta(\log p)p^{\theta-1/2},\qquad
+ |\dot u_p|\ll\eta(\log p)p^{\theta-1/2}\|\dot D\|.
+\end{equation}
+In particular $|u_p|\le u_0$ for large $L$.
+
+Denote by $U_\tau(z)$ the terms $k\ge4$ in \eqref{log} at $s=1/2+z$.
+On $\Re z\ge-\theta$ these terms and their first derivatives converge
+uniformly and absolutely, since $4(1/2-\theta)>1$. Their bounds are
+$O_{d,r,\theta}(1)$, and their Lipschitz constants are $O(\eta)$ by
+\eqref{traces} and the estimates for $S_k$. Define
+\begin{align*}
+ (TD)_\tau(z)=U_\tau(z)+\sum_{\nu\in\cT}\int_{(\theta)}
+  \big(&f_\nu(w)H_{\tau\nu}(1+z-w)\\
+       &-f_{\tnu}(w)H_{\tau\nu}(1+z+w)\big)\dd .
+\end{align*}
+Lemma~\ref{kernel} and the bound on $\dot f$ give
+\[
+ \|TD\|\ll (\inf\ell_\tau)^{-1}+\eta,\qquad
+ \|TD-TD'\|\ll\eta\|D-D'\|.
+\]
+For example the differentiated integral is dominated after division
+by $\ell_\tau(t)$ by a constant times
+$\sum_\nu\int E_\nu(v)\ell_\nu(v)^2\,dv$. For the other sign use
+$\ell_{\ttau}(-v)=\ell_\tau(v)$ and $\ell_\tau(-v)\ll_r\ell_\tau(v)$,
+the latter by $\sum u=0$.
+These estimates hold as well for the displayed extension to
+$\Re z\ge-\theta$. Conjugation preserves the required symmetry.
+For large $L$ this is a contraction into the ball. Take its fixed point
+and extend it by the formula for $TD$.
+
+\paragraph{Continuation.}
+For $0<c\le\theta$ and $\Re z\ne\pm c$ put
+\[
+ P_{\tau,c}(z)=\int_{(c)}
+    \left(\frac{f_\tau(w)}{z-w}
+               -\frac{f_{\ttau}(w)}{z+w}\right)\dd .
+\]
+Start with \eqref{log} for $\Re z>1/2$. By \eqref{traces} the
+first powers are majorized by a constant times
+$\sum_p(\log p)p^{-1-\Re z+\theta}$. Thus the Euler logarithm extends
+by absolute convergence to $\Re z>\theta$, where the same majorant
+justifies inserting \eqref{prime} and interchanging sums and integrals.
+The pole subtracted in Lemma~\ref{kernel}
+occurs just once, giving
+\[
+           \log F_\tau(1/2+z)=D_\tau(z)+P_{\tau,\theta}(z).
+\]
+For $c=\theta/4$ moving the line left leaves the integral unchanged
+on this half-plane. In $c<\Re z<\theta$ it gives
+$P_{\tau,c}=P_{\tau,\theta}+f_\tau(z)$, since the residue at $w=z$
+is $-f_\tau(z)$. Horizontal integrals vanish by
+$|f_\tau(x+iv)|\ll(2+|v|)^{-c}$ for $c\le x\le\theta$.
+Consequently the completion on $\Re z>c$ equals
+$B_\tau(z)\exp P_{\tau,c}(z)$, and on the overlapping strip
+$|\Re z|<\theta$ it is
+\[
+       \big(B_\tau(z)+\omega_\tau B_{\ttau}(-z)\big)
+                                  \exp P_{\tau,\theta}(z).
+\]
+The identity $P_{\ttau,\theta}(-z)=P_{\tau,\theta}(z)$ continues this
+to the left and proves the functional equation. For
+$|\Re z|\le\theta/2$ the last exponential is bounded by the boundary
+integral estimate. For $\Re z\ge\theta/2$ the kernels on the $c$ line
+are bounded by $O_\theta((1+|\Im z\pm v|)^{-1})$. H\"older's inequality
+with $f\in L^p$ for $p>1/c$ bounds the integrals uniformly in height.
+Since $D_\tau=O(\ell_\tau)$, Stirling's formula gives boundedness in
+vertical strips and growth of order at most one, using reflection on
+the left.
+
+There are no zeros off the critical line by $|R_\tau(x+it)|<1$ for
+$x>0$ and reflection. On the line $R_\tau(it)$ has modulus one and
+argument derivative $-2\Re(B'_\tau/B_\tau)(it)\le-\ell_\tau(t)$.
+Hence all crossings of $-1$ are simple. For the completion $\Lambda_\tau(s)=G_\tau(s)F_\tau(s)$, twisting
+$\tau$ by $|\det|^w$ gives
+\[
+  \Lambda_{\tau|\det|^w}(s)=q_\tau^{-dw/2}\Lambda_\tau(s+w).
+\]
+The dual twist has shift $-w$, giving the multiplier $q_\tau^{-dw}$
+in the reflected equation, as prescribed by the local epsilon factors.
+This covers the required twists.
+
+\paragraph{Exclusion of automorphy.}
+By \eqref{traces}, $\sum_p|u_p|^2/p<\infty$. An automorphic system
+agreeing almost everywhere would have unit-modulus Satake parameters
+there. In its cuspidal support each real norm shift is therefore zero
+by taking the determinant of that block. Absorb imaginary shifts into
+the unitary constituents. For an isobaric sum of this kind the
+incomplete convolution with its dual has a pole at one of order the
+sum of the squares of the multiplicities, by the pole and
+nonvanishing theorems \cite{HT}. See also \cite[Lemma 3.2]{GI}. Yet its logarithm for real $s>1$
+stays bounded as $s\downarrow1$. The first powers are bounded by the
+convergent sum above and higher powers by $O_d(\sum_p p^{-2})$.
+This contradiction proves Theorem~\ref{main}. \hfill$\square$
+
+\section{The endpoint}
+
+At $r=1$, \eqref{threshold} gives the known range $d\ge9$.
+For $d=8$ the first inequality would require $\theta>1/4$ even
+before allowing the loss in $\rho$. At $\theta=1/4$ the regular kernel
+would be evaluated on the critical line, and the prime fourth powers
+lack an absolute summability margin. Also the sum over primitive
+characters with weight $q^{-2}$ diverges. Their counting series
+is $\zeta(s-1)/\zeta(s)^2$ for $\Re s>2$. Thus simply taking a limiting
+strip cannot settle \cite[Question 19.4]{GI}. This computation concerns
+the proof above and gives no converse theorem in degree eight.
+
+\section{Rank two without a Ramanujan hypothesis}\label{ranktwo}
+
+For the first higher-rank case one can dispense with the temperedness
+assumption and narrow the zero-free region required for the construction.
+
+\begin{theorem}\label{ranktworesult}
+Let $d\ge13$. Suppose there is a fixed $\sigma_0$ with
+\[
+                  \frac12\le\sigma_0<1-\frac6d
+\]
+such that the Rankin--Selberg functions of all pairs of unitary
+cuspidal representations of ranks one or two over $\Q$, after removal
+of their poles, are zero-free in $\Re s>\sigma_0$.
+Then the conclusions of Theorem~\ref{main} for $r=2$ hold. In particular
+$m(d)\ge3$ under this hypothesis.
+\end{theorem}
+
+\begin{proof}
+Choose
+\[
+ \frac3d<\theta<\min\left(\frac14,\frac{1-\sigma_0}{2}\right).
+\]
+Then $(d-2)\theta>2$ and $d\theta>3$, so \eqref{threshold} holds
+with $r=2$ and sufficiently small $\rho>0$. All constants below may
+depend on these fixed choices. Write $\kappa=7/64$.
+The all-place bound \cite[Theorem 1]{RtwoBB} puts every real inducing
+exponent of a twist $\tau\in\cT$ in $[-\kappa,\kappa]$.
+Consequently the inverse roots of a standard local factor are bounded
+in modulus by $p^\kappa$, and those of a pair by $p^{2\kappa}$,
+including ramified primes. Indeed one tensors the tempered inducing
+parameters, adds the exponents, and takes inertia invariants in the
+kernel of monodromy. Tempered blocks contribute inverse roots of modulus
+at most one.
+
+\paragraph{The archimedean terms.}
+Allow the inducing twists $|\cdot|^{\beta+iu}$ with
+$|\beta|\le\kappa$ and retain the original $A_{\tau,L}$, omitting
+$\beta$ there. The gamma conductor is comparable to $A_{\tau,3}(t)$,
+and $\sum u=0$ still holds. Thus \eqref{integrated} and
+Lemma~\ref{family} are unchanged. In the proof of Lemma~\ref{gamma}
+the gamma arguments have the extra real summand $\beta$.
+Their real parts are at least $1/2-\theta-\kappa>0$,
+so Stirling's estimates and the separation of the weights give
+the same lower bound uniformly. The pole-free half-plane needed
+for the finite pair functions is also unaffected by gamma factors,
+since $\sigma_0>2\kappa$. Contragredients still give complex
+conjugate local data by unitarity.
+
+\paragraph{A fourth moment at unramified primes.}
+Put $C_\tau=q_\tau A_{\tau,3}(0)$ and let $M_\tau(p)$ be the largest
+of one and the moduli of the standard inverse roots. For each
+$\ep>0$ and fixed $j\ge0$,
+\begin{equation}\label{ranktwoM}
+ \sum_{p\nmid q_\tau}
+    \frac{M_\tau(p)^4(\log p)^j}{p^{1+\ep}}
+        \ll_{\ep,j}\log(3C_\tau).
+\end{equation}
+For characters and dihedral cusp forms this follows from temperedness
+at unramified primes, using induction from a unitary character in the
+dihedral case. Otherwise the Gelbart--Jacquet adjoint lift
+$\Sigma=\operatorname{Ad}\tau$ is cuspidal
+\cite[Lemma 4.1]{RtwoJT}. At an unramified prime the two roots
+$\alpha,\alpha'$ have product of modulus one, and
+$a_\Sigma(p)=1+\alpha/\alpha'+\alpha'/\alpha$.
+Taking $|\alpha|\ge|\alpha'|$ gives
+$M_\tau(p)^2\le |a_\Sigma(p)|+2$.
+
+The identity $\tau\otimes\ttau=\mathbf1\oplus\Sigma$ on local
+parameters and the pair conductor bound \cite[(2.7)]{RtwoJT} give
+polynomial bounds in $C_\tau$ for the conductors of $\Sigma$ and
+$\Sigma\times\widetilde\Sigma$. By positivity of the diagonal
+logarithmic coefficients \cite[Lemma 2.2]{RtwoJT},
+\[
+ \sum_{p\nmid q_\tau}|a_\Sigma(p)|^2p^{-1-\ep/2}
+ \le\log L_f(1+\ep/2,\Sigma\times\widetilde\Sigma)
+ \ll_\ep\log(3C_\tau).
+\]
+The last inequality follows from the polynomial convexity bound at
+a fixed distance from the pole. Absorbing $(\log p)^j$ with the
+remaining half of $\ep$ proves \eqref{ranktwoM}.
+
+\paragraph{The pair kernel.}
+Write $s_*=1-2\theta>1/2$. At good primes $p\nmid q_\tau q_\nu$,
+the terms of exponent $k\ge2$ of the pair logarithmic derivative
+and its first derivative on $\Re s\ge s_*$ have total absolute value
+\[
+ \ll \sum_{p\nmid q_\tau q_\nu}
+ \frac{(\log p)^2\big(M_\tau(p)^4+M_\nu(p)^4\big)}{p^{2s_*}}
+ \ll \log(3C_\tau C_\nu).
+\]
+Indeed the ratio after the second power is bounded by
+$p^{2\kappa-s_*}$, uniformly below one, and the factor $k$ from
+differentiation is summable. At the remaining primes all powers,
+including both possible first coefficients, cost
+\[
+ \ll \sum_{p\mid q_\tau q_\nu}(\log p)^2p^{2\kappa-s_*}
+ \ll \log(q_\tau q_\nu).
+\]
+The same argument works on every closed half-plane
+$\Re s\ge s'>1/2$ with constants depending on $s'$.
+In Lemma~\ref{kernel} take the outer radius of the disks at $2+iy$
+strictly between $1+2\theta$ and $2-\sigma_0$. The Euler logarithm
+is bounded at their centers since $2-2\kappa>1$. The zero-free
+hypothesis and the same convexity and Cauchy estimates now give the
+required bound for $H,H'$ on $\Re s\ge s_*$. Holomorphy is used only
+in $\Re s>\sigma_0$.
+
+\paragraph{The fixed point.}
+In \eqref{traces} the bounds for $|u_p|$ and
+$|\dot u_p|/\|\dot D\|$ become
+\[
+                   O\big(\eta(\log p)p^{\theta-1/2+\kappa}\big).
+\]
+The exponent is negative, so the roots remain in their prescribed
+neighborhood and $\sum_p |u_p|^2/p$ converges. Put
+$\lambda=1/2-\theta>1/4$. For $\Re z\ge-\theta$ the bounds for
+$U_\tau$ and its first $z$-derivative are
+\[
+ \ll \sum_p(1+\log p) M_\tau(p)^4p^{-4\lambda}.
+\]
+For their variations the same bound holds with an extra factor
+$O(\eta\|\dot D\|)$. In fact $|S_k'|\ll_d k$, and any factor $k$
+left after differentiation is summable since
+$M_\tau(p)p^{-\lambda}\le p^{\kappa-\lambda}<1$ uniformly.
+At good primes \eqref{ranktwoM} bounds the displayed sum by
+$O(\log(3C_\tau))$, and at bad primes use
+$\sum_{p\mid q_\tau}(1+\log p)p^{-4(\lambda-\kappa)}\ll\log q_\tau$.
+
+For the map into the ball we need smallness as well. Choose
+$0<\xi<\min(4\lambda-1,4(\lambda-\kappa))$.
+The same estimates with $4\lambda$ replaced in the displayed
+majorant by $4\lambda-\xi$ bound the tail $p>P$ of the original sum by
+$O(P^{-\xi}\log(3C_\tau))$. The part $p\le P$ is $O_P(1)$.
+Since $\log(3C_\tau)\ll\ell_\tau(t)$ by $\sum u=0$, dividing by
+$\ell_\tau(t)$ and letting first $L$ and then $P$ tend to infinity
+gives a uniform $o(1)$ for the norm of $U$. Its Lipschitz constant
+is $O(\eta)$. Thus the contraction argument still applies.
+
+Finally for each $\ep>0$ we have
+\[
+ \sum_p |a_\tau(p)a_\nu(p)|(\log p)p^{-1-\ep}
+                    \ll_\ep \log(3C_\tau C_\nu)
+\]
+by \eqref{ranktwoM} and the bad-prime estimate. This gives absolute
+convergence for the substitution of \eqref{prime} when $\Re z>\theta$,
+taking $\ep=\Re z-\theta$ and using Lemma~\ref{family} to sum the
+logarithmic cost over $\nu$. In particular the prime terms of the Euler logarithm converge
+absolutely there, since the same estimate applies after taking
+absolute values inside the formula for $u_p$. The higher powers
+were treated above, so this is the continuation of the original
+Euler logarithm from $\Re z>1/2$. The reflection, simplicity of the
+zeros and the exclusion of near automorphy now follow exactly as in
+Theorem~\ref{main}.
+\end{proof}
+
+\section*{AI assistance and verification}
+
+OpenAI Codex and parallel research agents developed and internally
+checked the proposed extension. The reflection method and the
+character case are due to Gu and Iskander. This unrefereed preprint requires independent review, including the integrated
+count and the simultaneous contraction. No formal certification or
+priority claim is made.
+
+\noindent Original manuscript completed 29 December 2026, 23:34:14 UTC.
+Public version dated 29 December 2026, 23:47:39 UTC (15:47:39 PST).
+
+\begin{thebibliography}{99}\small
+\bibitem{GLN} Anonymous,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean}{Langlands reciprocity and related results},
+\texttt{constantterm/gln}, revision \texttt{2e2c0bfdd88e},
+lines 23629--23644 and 37630--37638. See also
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Results/Main.lean}{the solution statements}.
+\bibitem{BR} I. Badulescu and D. Renard,
+\href{https://arxiv.org/abs/0905.4143}{Unitary dual of $\GL(n)$ at
+archimedean places and global Jacquet--Langlands correspondence},
+Theorem 8.2.
+\bibitem{BTZ} F. Brumley, J. Thorner and A. Zaman,
+\href{https://arxiv.org/abs/1804.06402}{Zeros of Rankin--Selberg
+$L$-functions at the edge of the critical strip}, \S3 and Appendix A.
+\bibitem{Cog} J. Cogdell,
+\href{https://doi.org/10.1090/conm/614/12247}{Piatetski-Shapiro's
+work on converse theorems}, Conjecture 5.1.
+\bibitem{CPS} J. Cogdell and I. Piatetski-Shapiro,
+\href{https://www.numdam.org/item/PMIHES_1994__79__157_0/}{Converse
+theorems for $\GL_n$}, Publ. Math. IHES \textbf{79} (1994), 157--214.
+\bibitem{GI} Q. Gu and J. Iskander,
+\href{https://hexagonmath.org/pdf/2612.02573v5}{The Riemann hypothesis,
+the orthogonality conjectures and the degree conjecture fail in the
+Selberg class}, Hexagon 2612.02573v5, \S\S3, 10--13 and 19.
+\bibitem{HT} G. Harcos and J. Thorner,
+\href{https://arxiv.org/abs/2303.16889}{A new zero-free region
+for Rankin--Selberg $L$-functions}, \S3.
+\bibitem{JN} S. Jana and P. D. Nelson,
+\href{https://arxiv.org/abs/1911.01880}{Analytic newvectors for
+$\GL_n(\R)$}.
+\bibitem{LM} E. Lapid and A. M\'inguez,
+\href{https://arxiv.org/abs/1411.6310}{On parabolic induction on inner
+forms of the general linear group over a non-archimedean local field},
+Corollary 6.4.
+\bibitem{MIT} A. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs
+of Langlands reciprocity for $\GL_n$ and related results}, MIT.
+\bibitem{Half} J. Chai,
+\href{https://hexagonmath.org/pdf/2612.04236v2}{A proof of Jacquet's
+global converse conjecture},
+Hexagon 2612.04236v2.
+\bibitem{WS} Open Conjectures,
+\emph{The Weyl--Schanuel law and Sato--Tate for the universal family of cusp forms},
+companion preprint, 29 December 2026, Sections 2--3.
+\bibitem{RtwoBB} V. Blomer and F. Brumley,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v174-n1-p18-p.pdf}{On the Ramanujan conjecture over number fields},
+Ann. of Math. (2) \textbf{174} (2011), 581--605, Definition 1 and Theorem 1.
+\bibitem{RtwoJT} J. Thorner,
+\href{https://arxiv.org/abs/2508.09984}{Exceptional zeros of
+$\GL_3\times\GL_3$ Rankin--Selberg $L$-functions},
+Lemmas 2.2 and 4.1 and (2.7).
+\end{thebibliography}
+\end{document}
+
