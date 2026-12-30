@@ -1,0 +1,510 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A five-letter word without weak abelian squares},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{A five-letter word without weak abelian squares}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\release}{Published 30 December 2026, 18:07:14 UTC (30 December, 10:07:14 PST)}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\VV}{\mathbb R^5}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A five-letter word without weak abelian squares\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research $\cdot$ Exact computational proof\par}
+\end{center}
+
+\begin{abstract}
+We construct an infinite word on five letters in which no two adjacent
+nonempty blocks have the same letter frequencies. Equivalently, the walk
+in $\NN^5$ that takes the corresponding positive coordinate steps has
+no three collinear vertices. This resolves the five-dimensional question
+of Cambie, Kalviainen and Shallit. We also determine the decay rate of the minimum distance between
+the frequency vectors of adjacent blocks in the first $N$ letters of
+this word. It is of order $N^{-\beta}$ with $\beta=0.216106\ldots$.
+The proof constructs a self-similar curve through the vertices and
+separates its adjacent chord slopes by finite integer calculations.
+\end{abstract}
+
+\section{The word}
+
+Let $\NN=\{0,1,\dots\}$. For a word $U$ over $\Sigma=\{0,1,2,3,4\}$,
+write $\Par(U)\in\NN^5$ for its vector of letter counts. For $U$ nonempty
+its frequency vector is $\nu(U)=\Par(U)/|U|$. A weak abelian square is
+a concatenation $UV$ of two nonempty words with $\nu(U)=\nu(V)$.
+The two lengths can differ. For instance, the blocks $01$ and $0011$
+have the same frequency vector.
+
+Let $L=133$. Concatenate the two lines below to form the word $w$.
+\begin{center}
+\small\ttfamily
+012030401020401040304010402010203040204010204020301030403020304031\\
+3230201030203040203020103010401030102010304030204030401040201040130
+\end{center}
+Define $\sigma(j)$ by adding $j$ to each letter of $w$ modulo five and
+extend $\sigma$ to words by concatenation. Since $w$ starts with $0$,
+the words $\sigma^n(0)$ form nested prefixes of a one-sided fixed point
+$W=\sigma^\omega(0)$. Each letter occurs in $w$.
+
+\begin{theorem}\label{thm:main}
+The word $W$ contains no weak abelian square. Set
+\[
+ \lambda=\sqrt{(4383-49\sqrt5)/2},\qquad
+ \beta=1-\log_L\lambda .
+\]
+For every factor $UV$ of $W$ with both blocks nonempty,
+\begin{equation}\label{eq:rate}
+ \norm{\nu(U)-\nu(V)}
+       \ \ge\ 10^{-24}\min(|U|,|V|)^{-\beta}.
+\end{equation}
+The exponent is sharp for this word. The minimum of
+$\norm{\nu(U)-\nu(V)}$ over all such pairs in the prefix of
+length $N$ is $\Theta(N^{-\beta})$ as $N\to\infty$.
+The norm is Euclidean.
+\end{theorem}
+
+Let $P(n)=\Par(W[0,n))$. The walk with vertices $P(n)$ starts at zero and
+uses only positive standard basis vectors. The sum of the coordinates
+of $P(n)$ is $n$. For $a<b<c$ the vertices at these times are therefore
+collinear precisely when
+\[
+ \frac{P(b)-P(a)}{b-a}=\frac{P(c)-P(b)}{c-b}.
+\]
+These are the two frequency vectors in the theorem.
+
+\begin{corollary}
+There is an infinite positive standard-basis walk in $\NN^5$
+with no three collinear vertices.
+\end{corollary}
+
+Cambie, Kalviainen and Shallit \cite[Theorem 3 and \S6]{CKS}
+constructed such a walk in dimension six. They asked about dimensions
+five and four and suggested a cyclic morphism of length fourteen for
+dimension five \cite[\S5]{Sh}. We use the cyclic form with a different word.
+The dimension-four question and the behavior of the length-fourteen
+word remain open in this work. The question with arbitrary bounded
+lattice steps has different hypotheses \cite{CK}.
+
+\section{A curve through the integer vertices}
+
+Let $\mathbf 1=(1,1,1,1,1)^t$, $e=\mathbf 1/5$, and let
+$H$ be the subspace of coordinate sum zero in $\VV$.
+The $j$th column of the matrix $M$ is $\Par(\sigma(j))$.
+Its first column is $(64,17,16,19,17)^t$ and the remaining columns are
+successive cyclic rotations. Thus $Me=Le$ and $M$ preserves $H$.
+On $H$ one has
+\begin{equation}\label{eq:sing}
+  46\norm{u}\le\lambda\norm{u}\le \norm{Mu}\le 48\norm{u}.
+\end{equation}
+Indeed, the first row of $M^tM$ has the form $(A,B,C,C,B)$
+with $(A,B,C)=(5291,3075,3124)$. Applying the five Fourier vectors
+gives the two squared singular values on $H$ as
+$(2A-B-C\pm\sqrt5(B-C))/2$. In particular $M$ is invertible.
+
+Extend $P$ by affine interpolation between consecutive integers.
+The morphism identity gives $P(Lj)=MP(j)$ for all $j\in\NN$.
+Let $p_i=\Par(w[0,i))$ and define
+\[
+ H_0=\max_{0\le i\le L}\norm{p_i-\tfrac{i}{L}p_L},
+ \qquad E=\frac{102}{1000}.
+\]
+Direct evaluation of these $134$ vectors gives $H_0\le45E$.
+Since $P(Lt)-MP(t)$ is a rotated copy of a deviation in the
+first substituted word, it belongs to $H$ and has norm at most $H_0$.
+This bound at nonintegral arguments follows from convexity on
+each of the linear pieces.
+
+\begin{lemma}\label{lem:curve}
+The curves $M^{-n}P(L^n t)$ converge uniformly on $[0,\infty)$ to a
+continuous function $Y$ satisfying
+\[
+ Y(Lt)=MY(t),\qquad Y(j)=P(j)\quad(j\in\NN),
+ \qquad \norm{Y(t)-P(t)}\le E .
+\]
+The coordinate sum of $Y(t)$ is $t$. On each unit interval its shape
+relative to its initial vertex depends only on the letter at that
+position. Adding a common residue to letters rotates the coordinates.
+\end{lemma}
+
+\begin{proof}
+The difference between successive curves has norm at most
+$H_0/46^{n+1}$ by \eqref{eq:sing}. The series sums to $H_0/45\le E$.
+The functional equation follows by shifting the index and each
+approximant takes the required values at integers. Coordinate sums
+are preserved in the stated form since $\mathbf1^tM=L\mathbf1^t$.
+The level-$n$ approximant on a unit interval with letter $j$ is
+obtained by traversing $\sigma^n(j)$ and applying $M^{-n}$, up to
+translation and rescaling of time. Both the substitution and $M$
+commute with cyclic relabeling, giving the last assertions.
+\end{proof}
+
+Write $Z(t)=Y(t)-te$. For $s<t$ let $S(s,t)=(Z(t)-Z(s))/(t-s)$.
+Adding back $e$ to both slopes does not affect equality. We will
+prove the following two assertions by exact computation.
+\begin{lemma}\label{lem:test}
+For real nonnegative times one has
+\begin{align}
+ \norm{S(a,c)}&\ge 72/1000 &&(1\le c-a\le L),\label{eq:lower}\\
+ \norm{S(a,b)-S(b,c)}&\ge10^{-22} &&(a<b<c,\quad 1\le c-a\le L).
+ \label{eq:sep}
+\end{align}
+\end{lemma}
+
+\begin{proof}[Deduction of \eqref{eq:rate} from Lemma~\ref{lem:test}]
+The slope transformation is $S(La,Lb)=(M/L)S(a,b)$.
+Every centered slope of length $s\ge1$ has norm at most $1+2E/s$
+by Lemma~\ref{lem:curve}, since the centered polygonal steps have
+norm below one. A slope of length at least $L^3$ consequently has
+norm at most $(1+2E)(48/L)^3<0.060$.
+
+Take any two adjacent intervals with shorter length in $[1,L]$.
+If the other length is at least $L^3$, the slope difference has
+norm at least $0.072-0.060$ by \eqref{eq:lower}. Otherwise the
+total length is at most $L+L^3<L^4$. Dividing times by $L^j$ for
+some $0\le j\le3$ places the total in $[1,L]$.
+By \eqref{eq:sep}, on returning to the original scale the slope
+difference has norm at least $(46/L)^3\,10^{-22}>10^{-24}$.
+
+For adjacent word factors of shorter length $m\ge1$, first divide
+times by $L^j$ with $j=\lfloor\log_L m\rfloor$, putting the shorter
+length in $[1,L]$. Returning multiplies the norm of the slope
+difference by at least $(\lambda/L)^j\ge m^{-\beta}$. The integer
+vertices give the frequency vectors. This proves \eqref{eq:rate}
+and the lower bound in the assertion about prefixes.
+\end{proof}
+
+\section{Reduction to finitely many tests}
+
+Every two consecutive letters of $W$ differ. This holds inside $w$
+and across the join of $\sigma(i)$ and $\sigma(j)$ for $i\ne j$,
+since $w$ begins and ends in $0$. Induction proves the assertion.
+Any span of length at most $L$ starting in a given substituted word
+fits in that word and the next one. By Lemma \ref{lem:curve}, it suffices
+to test the four length-$2L$ words
+\[
+               \sigma(0)\sigma(j),\qquad j=1,2,3,4 .
+\]
+For endpoints at integral positions either adjacent closed unit interval
+can be used. We may choose the first interval index $i$ in
+$\{0,\ldots,L-1\}$ and the last $k$ between $i$ and
+$\min(2L-1,i+L+1)$. The middle index ranges from $i$ to $k$.
+In the triple test, two such strings of consecutive unit intervals that
+become identical after subtracting their initial letter give equivalent
+tests by coordinate rotation and translation. We test the first occurrence
+of each normalized string.
+
+\subsection*{Coordinates and errors}
+
+At common depth $d$, all positions are multiplied by $L^d$ and the
+curve by $M^d$. A box is a product of closed time intervals called
+arcs. Each arc has two integer endpoint times and two integer endpoint
+vectors in these coordinates. The letters of an arc spell
+$\sigma^z(w[l,r)+b)$, where addition to letters is modulo five,
+$0\le l<r\le L$ and $0\le z\le d$. Initially a unit interval labeled
+$b$ has $(l,r,z)=(0,1,0)$, since $w_0=0$.
+
+Put $B_0=1000$. In units of $1/B_0$, the deviation from the arc's
+endpoint chord is bounded by the integer $R(l,r,z)$ given by
+\begin{align}
+ h(l,r) &=
+ \max_{l\le j\le r}
+ \norm{(r-l)(p_j-p_l)-(j-l)(p_r-p_l)}, \notag\\
+ R(l,r,z)&=48^z\left(102+
+             \left\lceil \frac{B_0 h(l,r)}{r-l}\right\rceil\right).
+ \label{eq:error}
+\end{align}
+Indeed the maximum deviation of the polygonal path at $z=0$ occurs
+at a vertex, and the curve adds at most $E$ by Lemma \ref{lem:curve}.
+The deviations have coordinate sum zero, so $z$ expansions cost at
+most $48^z$. All square roots used for ceilings are taken on integers,
+with upward rounding.
+
+To bisect an arc take $m=\lfloor(l+r)/2\rfloor$ and split the word
+at $m$. The increment to the new endpoint has time $(m-l)L^z$ and
+vector $M^z(p_m-p_l)$ rotated by $b$. If $r-l=1$ and $z>0$, first
+rewrite the arc with parameters $(0,L,z-1,b+w_l)$.
+If $r-l=1$ and $z=0$, first expand every arc of the box simultaneously,
+increasing $d$ and every $z$ by one. This operation preserves the
+question of equal slopes by Lemma \ref{lem:curve}. Both children of
+every split are tested.
+
+\subsection*{The slope check}
+
+Consider two arcs with error integers $R_1,R_2$ at depth $d$. If their
+time difference cannot lie in $[L^d,L^{d+1}]$, discard the box.
+Otherwise choose an integral vector $q$ with coordinate sum zero and
+write $Q=\lceil\norm{q}\rceil$. For each of the four endpoint pairs
+$(u,U),(v,V)$, with time followed by position, test
+\begin{equation}\label{eq:proj}
+ B_0L^d\, q\cdot(V-U)>
+ Q\big((R_1+R_2)L^d +72\cdot48^d(v-u)\big).
+\end{equation}
+If all four tests hold, their affine interpolation gives the same
+strict inequality for the points on the two endpoint chords. The
+error bound \eqref{eq:error} then gives
+$\norm{Z(v)-Z(u)}>(72/B_0)(48/L)^d(v-u)$ in the expanded
+coordinates whenever $v>u$. Here $Z$ on an expanded factor is
+understood up to translation. Using the upper bound in \eqref{eq:sing}
+to return to the original scale proves \eqref{eq:lower} on the box.
+The verifier uses the centered difference of the chord midpoints,
+scaled to an integral vector, as $q$. When the test fails it bisects
+the longer arc and continues.
+
+\subsection*{Eliminating very short chords}
+
+Suppose henceforth $1\le c-a\le L$ and $a<b<c$.
+For a gap $s\le L^{-j}$, $j\ge1$, we can multiply time by $L^k$
+for some $k\ge j+1$ to bring $s$ into $[1,L]$, allowing the upper
+endpoint. By \eqref{eq:lower} the original centered slope has norm
+at least $(72/B_0)(L/48)^{j+1}$. Thus a gap at most $L^{-2}$
+gives separation greater than $0.010$. Indeed
+\[
+ \frac{72}{B_0}(L/48)^3>1.010+\frac{2E}{1-L^{-2}},
+\]
+and the other centered slope has norm at most the right side minus $0.010$.
+We discard the box if either gap has upper bound at most $L^{-2}$.
+
+For a gap at most $1/L$, the lower bound is
+$(72/B_0)(L/48)^2>550/B_0$. We can therefore also discard a box
+when the opposite chord has centered slope below $540/B_0$. To check
+this last condition put $s_0=540$ and
+$s_{d+1}=\lfloor46s_d/L\rfloor$. For the opposite pair of arcs test
+all four corners for $v>u$ and
+\[
+   B_0\norm{V-U-(v-u)e}+R_1+R_2<s_d(v-u).
+\]
+Convexity gives the bound on the endpoint chords and then the error
+estimate gives a slope below $s_d/B_0$ on the curve.
+Since $s_d\le 540(46/L)^d$, the lower bound in \eqref{eq:sing}
+gives the desired bound in original coordinates.
+
+\subsection*{The eight-corner check}
+
+Take three arcs at common depth $d$. First apply the span restriction
+to the outer two and the preceding short-gap tests. For a remaining
+box choose a nonzero integral projection $q$ and set $Q=\lceil\norm q\rceil$.
+For each of the eight corners $(u,U),(v,V),(s,T)$ test
+\begin{multline}\label{eq:corner}
+ (s-v)\big(B_0 q\cdot(V-U)-Q(R_1+R_2)\big)\\
+ {}+(v-u)\big(B_0 q\cdot(V-T)-Q(R_2+R_3)\big)>\eta_d,
+\end{multline}
+where
+\[
+              \eta_d=10^{-22}B_0Q\,L^2(48L)^d/4 .
+\]
+The left side is affine in each time separately when $U,V,T$ are
+replaced by the respective chord interpolants. The two terms
+containing $vV$ cancel. Consequently the eight strict inequalities
+imply the same bound throughout the box. Apply the error bounds
+only at triples with $u<v<s$, where the weights are nonnegative.
+Then
+\[
+ B_0 q\cdot\big((s-v)(Y(v)-Y(u))+(v-u)(Y(v)-Y(s))\big)>\eta_d
+\]
+in expanded coordinates. For triples under consideration,
+$(s-v)(v-u)\le L^{2d+2}/4$. Dividing by this product and by
+$B_0Q$ gives slope separation greater than $10^{-22}(48/L)^d$
+at depth $d$. The upper singular value bound in \eqref{eq:sing}
+gives \eqref{eq:sep} at the original scale.
+
+This argument also handles boxes containing some unordered triples.
+The signed weights in \eqref{eq:corner} are used at every corner,
+without any assumption on the order there.
+
+The verifier chooses $q$ approximately parallel to the expression
+inside the last scalar product at the box center, evaluated with
+chord midpoints. If the test fails it chooses an arc to bisect and
+continues. Neither choice affects the validity of a successful test.
+
+\section{Verification record}
+
+The attached programs complete the proof of Lemma~\ref{lem:test}.
+The C++ program \texttt{prefix.cpp} checks triples down to common
+depth six. Whenever another common expansion is needed there, it
+writes the full box to a stream. The Python program \texttt{finish.py}
+first checks the singular values, errors and slopes and then continues
+each streamed box using arbitrary-precision integers. It uses only
+the eight-corner test for this continuation. A missing terminal count
+or any incomplete verification is a failure. The word is in
+\texttt{word.txt}. The three files suffice to reproduce the calculations.
+
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Test & Counts at successive depths\\
+\midrule
+Slope, $d=0,1$ & $71\,816,\ 4\,330$\\
+Triple, $d=0,1,2$ & $3\,677\,567,\ 175\,697\,982,\ 75\,250\,912$\\
+Triple, $d=3,4,5,6$ & $7\,489\,275,\ 680\,612,\ 254\,652,\ 44\,132$\\
+Continuation, $d=6,7,8$ & $503,\ 30\,516,\ 26\,602$\\
+Continuation, $d=9,10$ & $10\,152,\ 122$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There were $44\,370$ distinct normalized factors for the triple
+calculation. Counts in its first pass are taken after the span
+and $L^{-2}$ exclusions. All $503$ residual boxes were separated.
+No arbitrary cutoff is interpreted as a successful comparison.
+
+\paragraph{Arithmetic bounds.}
+In the first pass times and vector components are nonnegative
+and at most $T=2L^7<1.48\cdot10^{15}$. Differences of endpoint
+vectors have $\ell^1$ norm equal to the absolute difference of times.
+The code uses signed 64-bit integers for them. Projection coordinates
+are at most $48$ in absolute value, hence $Q\le108$. The radius
+before multiplication by $48^z$ is below $134\,000$, so
+$Q(R_i+R_j)<3.6\cdot10^{17}$. Products in the corner and direction
+tests fit in signed 128-bit integers. In particular the absolute
+left side of \eqref{eq:corner} is bounded by
+$2T(48B_0T+3.6\cdot10^{17})$.
+For the opposite-chord test write $h=v-u>0$ and $D=V-U$.
+Its squared comparison uses $\norm{5D-h\mathbf1}^2\le20h^2$.
+The two sides are at most $20B_0^2T^2$ and $25(540T)^2$, both
+below $2^{127}$. Ceiling roots are computed with integer arithmetic.
+The C++ test requires the integer left side of \eqref{eq:corner}
+to be greater than $\lfloor\eta_d\rfloor$ with $Q$ in $\eta_d$
+replaced by $108$. Its numerator $108B_0L^2(48L)^d$ is below
+$10^{33}$ for $d\le6$. The Python continuation checks the actual
+$Q$ at each successful test. In both programs an insufficient
+margin after a strictly positive test would abort the run. The
+following commands enable overflow traps as an additional check.
+\begin{verbatim}
+clang++ -O3 -std=c++17 -ftrapv prefix.cpp -o prefix
+./prefix < word.txt > boxes.txt
+python3 finish.py < boxes.txt
+\end{verbatim}
+
+\section{Why the exponent is sharp}
+
+We show that some adjacent chords have equal slopes after projection
+onto the plane on which $M$ expands fastest in $H$. This leaves
+only the slower pair of Fourier modes, with expansion factor
+$\lambda$, in their slope difference.
+
+Let $\zeta=\exp(4\pi i/5)$ and set
+$\pi_2(x)=\sum_{j=0}^4 x_j\zeta^j$.
+The operator norm of $\pi_2$ is $\sqrt{5/2}$, by orthogonality
+of its real and imaginary rows. On $H\cap\ker\pi_2$ the matrix $M$
+is $\lambda$ times an isometry. Indeed the removed pair of Fourier
+modes has squared singular value $(4383+49\sqrt5)/2$, by the row
+of $M^tM$ above.
+
+Fix $b=56$. Vary $a$ in $[46,47]$ and $c$ in $[65,66]$.
+Write $D(a,c)=\pi_2(S(a,b)-S(b,c))$ and use the two real
+functionals $F(z)=\Im z+\frac14\Re z$ and $G(z)=\Re z$.
+The signs needed below can be checked at the four corners.
+
+For clarity, the two left count vectors at $a=46,47$ are
+$(5,1,1,2,1)$ and $(5,1,0,2,1)$. The two right vectors at $c=65,66$
+are $(4,0,1,3,1)$ and $(4,1,1,3,1)$. Dividing each by its length
+and subtracting the right vector from the left gives
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{1000 F(D)}&\multicolumn{2}{c}{1000 G(D)}\\
+ &65&66&65&66\\ \hline
+46&(-67,-65)&(-79,-77)&(-62,-60)&(68,70)\\
+47&(52,55)&(41,43)&(-49,-46)&(81,84)
+\end{array}
+\]
+Each entry is an enclosing interval. These follow by substitution
+using $2.23606<\sqrt5<2.23607$,
+$\Re\zeta=-(1+\sqrt5)/4$, $\Re\zeta^2=(\sqrt5-1)/4$,
+$\Im\zeta\in(0.58778,0.58779)$ and
+$\Im\zeta^2\in(-0.95106,-0.95105)$, all verified by squaring
+or the fifth-root identities.
+
+Along each edge the polygonal approximation to $D$ lies on the
+segment joining its corner values, since an affine numerator
+divided by a positive affine denominator takes convex combinations
+of its endpoint values. Only one endpoint of one chord varies
+there. For either functional the error caused by replacing the
+polygonal approximation by the curve is at most
+$\sqrt{17/16}\sqrt{5/2}\,E/9<0.019$.
+Hence $F(D)$ is negative at $a=46$ and positive at $a=47$ on
+the full edges. Likewise $G(D)$ is negative at $c=65$ and
+positive at $c=66$.
+By the two-dimensional intermediate value theorem (Poincar\'e--Miranda)
+there exists $(a,c)$ with $D(a,c)=0$. For instance, apply Brouwer's
+fixed point theorem to the map subtracting $(F(D),G(D))$ and
+clamping to the rectangle. The signs force any fixed point into
+the interior, where both functionals must vanish.
+
+Now multiply these three times by $L^k$. The norm of the slope
+difference is multiplied by exactly $(\lambda/L)^k$.
+Round the two outer times down to integers, keeping $L^kb$ fixed.
+Each moved endpoint changes position by at most $1+E$, since it
+is within $E$ of the interpolated walk and that walk has unit speed.
+Each gap is at least $9L^k$ before and after rounding, and slopes
+of the uncentered curve over such lengths have norm at most
+$1+2E$. Thus rounding changes each slope by $O(L^{-k})$.
+The resulting blocks lie in the prefix of length $66L^k$ and
+their frequency vectors differ by $O((\lambda/L)^k)$.
+For $N\ge66$, take the largest $k$ with $66L^k\le N$.
+Since $N<66L^{k+1}$ this proves the upper bound
+$O(N^{-\beta})$ and completes Theorem~\ref{thm:main}.
+
+\paragraph{Scope and review.}
+This is a computer-assisted proof. The arithmetic checks and the
+mathematical reasoning linking them to the infinite word are open
+to independent review. Zachary J. Lewis directed the investigation.
+OpenAI Codex and its parallel agents developed the construction,
+proof and programs, performed internal checks and prepared the text.
+Independent human verification of the proof and priority is outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 18:05:45 UTC.\\
+Published 30 December 2026, 18:07:14 UTC (30 December, 10:07:14 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/five-letter-walk}{Source and verification files at \texttt{problems/five-letter-walk}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{CKS} S. Cambie, E. Kalviainen and J. Shallit,
+\emph{Brown--Gerver--Ramsey Theorems in Small Dimensions},
+2026, \href{https://arxiv.org/abs/2609.20366}{arXiv:2609.20366}.
+\bibitem{CK} S. Cambie and E. Kalviainen,
+\emph{An Infinite Small-Step $\mathbb Z^3$-Walk with No Collinear Triple},
+2026, \href{https://arxiv.org/abs/2609.01766}{arXiv:2609.01766}.
+\bibitem{Sh} J. Shallit,
+\emph{An infinite walk in $\NN^{16}$, using only unit steps, with no three collinear points},
+2026, \href{https://arxiv.org/abs/2609.05780}{arXiv:2609.05780}.
+\end{thebibliography}
+\end{document}
