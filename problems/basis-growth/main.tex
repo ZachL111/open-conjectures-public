@@ -1,0 +1,505 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Growth of restricted order and bounded-gap thresholds},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Growth of restricted order and bounded-gap thresholds}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\release}{Published 30 December 2026, 13:18:41 UTC (30 December, 05:18:41 PST)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Growth of restricted order and\\[3pt] bounded-gap thresholds\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.3em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+Among additive bases of ordinary order \(h\), let \(F(h)\) be the largest finite restricted order. Let \(k(h)\) be the number of distinct terms required for bounded gaps in the question of Hegyv\'ari, Hennecart and Plagne. We prove
+\(\log F(h)=\Theta(2^h)\) and \(\log k(h)=\Theta(2^h)\).
+The new upper bound replaces a factor \(h\log(2h)\) in the exponent by an absolute constant. The key step replaces rare repeated summands by distinct ones after a random additive shift. A weighted encoding of the remaining multiplicities preserves bounds on the probability of using any specified set of summands.
+\end{abstract}
+
+\section{The questions}
+
+For a set \(A\) of positive integers let \(S_h(A)\) be the set of sums of at most \(h\) terms from \(A\), allowing repetitions, and \(R_h(A)\) the analogous set with distinct terms. Both include zero. The ordinary and restricted orders are the least \(h\) making the corresponding set cofinite, with value \(+\infty\) if no such \(h\) exists. Let \(F(h)\) be the largest \emph{finite} restricted order at ordinary order exactly \(h\). Adjoining zero has no effect on these definitions.
+
+Write \(hA\) and \(h\times A\) for the sums of \emph{exactly} \(h\) terms with repetitions allowed and with distinct terms respectively. For an infinite increasing sequence, bounded gaps means a finite upper bound on the distances between consecutive terms. Following Hegyv\'ari, Hennecart and Plagne \cite{hhp}, put
+\[
+  k(h)=\max_{hA\ \mathrm{cofinite}}
+       \min\{k\ge1:k\times A\text{ has bounded gaps}\}.
+\]
+Translating \(A\) by one translates each exact sumset by its arity, so allowing zero gives the same extremum. All logarithms are natural unless a base is indicated.
+
+\begin{theorem}\label{thm:growth}
+As \(h\to\infty\),
+\[
+        \log F(h)=\Theta(2^h),\qquad \log k(h)=\Theta(2^h).
+\]
+\end{theorem}
+
+The estimates determine the order of magnitude of the logarithms. We make no claim about a limiting constant. The class defining \(F(h)\) is nonempty, as the positive integers congruent to \(1\bmod h\) have both orders \(h\).
+
+\begin{theorem}\label{thm:ap}
+For each integer \(h\ge1\) there exists a positive integer \(K=K(h)\) such that whenever \(S_h(A)\) is cofinite, some positive integer \(g\) satisfies
+\[
+                    \log(K+g)\le C2^h
+\]
+for an absolute \(C\), and some eventual arithmetic progression modulo \(g\) is contained in \(R_K(A\setminus E)\) simultaneously for every \(E\subset A\) of size at most \(g-1\). The starting point and residue class are independent of \(E\).
+\end{theorem}
+
+\subsection*{Previous work and scope}
+
+Erd\H{o}s and Graham \cite{eg} asked whether finite restricted order can be bounded in terms of ordinary order, among other questions now collected in Erd\H{o}s problem 338. Chen, Yang and Zhao \cite{cyz} characterized finiteness by completeness modulo each positive integer, using disjoint representations to produce an arithmetic progression. Gao \cite{gao} used several popularity thresholds at each order to show
+\[
+                     \log F(h)\ll 2^h h\log(2h).
+\]
+Gao explicitly left the determination of \(\log F(h)\) up to constant factors. Iqbal \cite{iqbal} formalized a uniform boundedness theorem and compared ordinary and restricted sumsets by a factor \(2^h\). Even this factor, used as an initial density loss in Gao's recurrence, introduces an unbounded factor in the exponent. Our focus is the quantitative growth question. The general characterization of equality of the two orders is separate. Gao has also proposed a \href{https://github.com/Leo66Gao/solved-conjectures/tree/main/erdos-338/part-iii}{completion criterion} for that question.
+
+The question after Conjecture 2 in the authors' version of \cite{hhp} asks for the asymptotic behavior of \(k(h)\). Davis \cite{davis} gave the analogous bound for \(\log k(h)\) and used the mixed-radix construction of \cite{gao} in the growing blocks of \cite{hhp} for the lower bound. An improved numerical lower bound is recorded in \cite{foundation}. We include a variant of the earlier construction giving both lower estimates on one basis.
+
+\subsection*{Why repeated terms matter}
+
+The progression argument works by descent from order \(h\). If a sumset at order \(r\) has density \(\alpha\) on a given scale, one hopes either to find many mutually compatible representations or to retain density of order \(\alpha^2\) at order \(r-1\). After repeated squaring, even a polynomial loss in \(h\) at the first step is too expensive. We instead allow losses depending on \(d=h-r\) whose logarithms grow only polynomially in \(d\).
+
+We start with ordinary representations at full density. The main difficulty is to make their terms distinct without sacrificing too much density. To remove a repeated term \(a\), draw an independent random subset \(S\) and condition on \(a+\sum S\). A second draw from this conditional distribution can replace both \(a\) and \(S\), preserving the shifted total. Most such replacements avoid the old support if the repeated term is sufficiently rare. To handle more common terms we encode the remaining multiplicities via a minimum-cost subset of the same support sum.
+
+The required shift distributions are built recursively. Section~\ref{sec:pop} states the two estimates that drive this recursion. Sections~\ref{sec:repair} and~\ref{sec:peel} establish them by resampling and encoding. Section~\ref{sec:many} passes to laws for fixed sums. Section~\ref{sec:progression} uses Gao's progression argument and selects the actual representatives by controlling how many elements they use from certain finite sets. The final section deduces Theorem~\ref{thm:growth}.
+\section{Laws on representations}\label{sec:pop}
+
+Throughout, \(u_0\) is a sufficiently large absolute integer. All comparisons requiring its enlargement are uniform for \(u\ge u_0\). Use
+\[
+ u_d=u_0+2d,\qquad \alpha_0=1/2,\qquad
+ \alpha_{d+1}=\alpha_d^2\exp(-u_d^{12}).
+\]
+Thus \(2^{d-1}\le\log(1/\alpha_d)\ll u_0^{12}2^d\le 2^{u_d/2}\), with the last inequality holding after including the absolute implied constant. Fix \(h\ge1\) and sufficiently large \(N\). Write \(M_s=|S_s\cap[0,N]|\). Choose the least \(r\) with \(M_r\ge\alpha_d N\), where \(d=h-r\). This is possible by cofiniteness, and \(r\ge1\). Then
+\[
+               M_{h-k}<\alpha_k N\quad(d<k\le h).                 \tag{1}
+\]
+Our label set is \(A\cap[1,N]\), a finite universe. We use two initial probability laws.
+
+\begin{itemize}
+\item \textbf{Main law.} Take \(u=u_d,\ Y=N\), and choose \(n\) uniformly in \(S_r\cap[0,N]\), with one representing multiset \(F_n\) of size at most \(r\) per value.
+\item \textbf{Auxiliary law.} Take an integer \(u\ge u_d\), \(N e^{-2^u}\le Y\le N\), and choose \(n\) uniformly in \(S_h\cap[0,Y/3]\), with a representing multiset \(F_n\) of size at most \(h\). We only use \(u\le U_h=u_0+3h+\lceil24\log_2(h+1)\rceil\), so for fixed \(h\) and all sufficiently large \(N\) there are at least \(Y/4\) choices.
+
+\end{itemize}
+Write \(m_T(F)\) for the number of labels from a set \(T\) in \(F\), counted with multiplicity, \(m=|T|\), and \(p_a=\mathbb E m_{\{a\}}(F_n)\). For \(k\ge1\), removing \(k\) terms in \(T\) bounds the probability of \(m_T(F_n)\ge k\) by
+\[
+ m^k \alpha_{d+k}/\alpha_d\ \ \text{in the main law},\qquad
+ 4 e^{2^u} m^k\alpha_k\ \ \text{in the auxiliary law if } k>d,       \tag{2}
+\]
+with zero probability when \(k\) exceeds the allowed size of the multiset. One only needs the removed labels and the residual value to determine \(n\). In particular the main law has \(\max p_a\le2\beta_d\), where \(\beta_d=\alpha_{d+1}/\alpha_d\).
+
+Put \(\lambda_m=\log(2+m)\). Both laws satisfy
+\[
+ \sum_{a\in T}p_a\ll u+\log(2+\lambda_m),\qquad \|p\|_{3/2}+\|p\|_2\ll u.    \tag{3}
+\]
+Indeed for \(k>C(u+\log(2+\lambda_m))\), (2) is at most \(\exp(-2^{k-2})\) by (1) and the estimates on \(\alpha\). Sum over \(k\). For the norm bounds, the \(i\)-th largest entry is at most \(C(u+\sqrt{\log(2+i)})/i\).
+
+For a law on subsets \(S\), write \(q_a=\Pr(a\in S)\). Its \emph{maximum mass} means \(\max_x\Pr(\sum_{a\in S}a=x)\). We will prove the following lemma.
+
+\begin{lemma}\label{lem:law} In the main case there is a law on subsets \(S\) of the label set with sum at most \(2N\), size at most \(K_h=(10^6h)^{h+3}\), maximum mass at most
+\[
+      D_d/N,\qquad D_d=\exp(u^6)/\alpha_d,
+\]
+and \(\max q_a\le1000\beta_d\). In the auxiliary case there is a law on subsets of sum at most \(Y\), size at most \(K(u)=(10^6h)^{2+\max(h-u,0)}\), maximum mass at most \(\exp(2^{40u})/Y\), and \(\|q\|_2\le e^{-2^u}\).
+
+In both cases every \(T\) satisfies
+\[
+ \mathbb E\bigl(|S\cap T|-t(m)\bigr)_+\le \exp(-2^{u-2}),             \tag{4}
+\]
+where \(x_+=\max(x,0)\), and \(t(m)\) is \(u^3\sqrt{\lambda_m}\) in the main case and \(2^{-u/4}\sqrt{\lambda_m}\) in the auxiliary case.
+
+\end{lemma}
+
+\subsection*{Minimax setup}
+
+We prove the auxiliary assertion by downward induction in \(u\), then the main assertion. For \(u\ge h\) there are no recursive calls. Otherwise for \(1\le j\le h\) use the auxiliary assertion at
+\[
+     v_j=u+\lceil24\log_2(j+1)\rceil,\qquad Y_j=Y/(10(j+1)^2).
+\]
+These parameters satisfy the prescribed range, since \(v_j\le U_h\) and \(2^{v_j}\ge2^u+\log(10(j+1)^2)\). Denote a draw by a pair \((s_j,S_j)\), with \(s_j=\sum S_j\).
+
+It suffices to enforce one weighted average of the constraints on \(q\) and (4) at a time, without relaxing the mass or size bounds. The laws satisfying those bounds form a compact convex set. Write the Euclidean norm as a supremum over nonnegative test vectors of norm at most one. Each resulting constraint is linear in the law. For a finite list of constraints normalized to have right hand side one, finite-dimensional minimax interchanges the minimum over laws and the maximum over probability weights on that list. Thus it suffices for every choice of weights to exhibit a law satisfying the corresponding average. Compactness then handles the full list by the finite intersection property.
+
+In the auxiliary case, omit the constraints (4) for \(\lambda_m\le2^{u-1}\) from this application of minimax. They follow at the end from \(\sqrt m\|q\|_2\le e^{-2^{u-2}}\). Let \(\mathcal T\) denote the remaining sets, or all nonempty sets in the main case. The empty set imposes no constraint. Given nonnegative weights \(w_a,c_T\) with
+\[
+ \sum_{T\in\mathcal T} c_T\le e^{2^{u-2}},\qquad
+ \begin{cases}
+   \sum_a w_a\le (1000\beta_d)^{-1} &\text{main},\\
+   \|w\|_2\le e^{2^u} &\text{auxiliary},
+ \end{cases}
+\]
+we aim for expected cost at most one for
+\[
+           \sum_{a\in S} w_a+\sum_{T\in\mathcal T}c_T(|S\cap T|-t(m))_+.
+                                                                    \tag{5}
+\]
+These choices include every convex combination of the normalized tests.
+
+\section{Repairing rare repetitions}\label{sec:repair}
+
+From the auxiliary initial multiset delete all labels for which \(e^{-2^u}w_a>\exp(-10\cdot 2^u)\). Call the remaining multiset \(F\), its value \(n'\). The deletion is used only to bound the expected cost of the auxiliary law for an arbitrary linear test. In the main case set \(F=F_n\), \(n'=n\). The deleted pool has size at most \(\exp(20\cdot2^u)\), so except with probability less than \(1/100\) at most \(u^2\) terms are deleted by (2). Further,
+\[
+                  \mathbb E\sum_{a\in F}w_a\le 1/200                  \tag{6}
+\]
+where sums over multisets use multiplicities. In the main case use the bound on \(\max p_a\). In the auxiliary case use (3) and Hölder, since the residual vector of \(w\) has cubed 3-norm at most \(e^{-9\cdot 2^u} e^{2\cdot 2^u}\).
+
+Suppose first \(u<h\). List the extra copies beyond the first of each label in \(F\) as \(a_1,a_2,\ldots\), in nonincreasing order of \(p_a\), with fixed tie breaking. At position \(j\) request a repair when the copy exists and \(p_{a_j}<\tau_j\), where
+\[
+             \tau_j=\exp(-2^{100v_j}).
+\]
+Otherwise there is no request. Put \(J=u^2\), and define \(v_J,\tau_J\) by the same formulas even if \(J>h\). If \(j>J\) and an existing copy is left unrepaired, then \(F_n\) contains at least \(j\) terms in \(\{a:p_a\ge\tau_j\}\), a pool of size \(O(u^2\tau_j^{-2})\) by (3).
+
+By (2) the probability of any such occurrence is below \(1/100\), since \(j>u^2\) implies \(j\gg u+\log(2+\lambda_m)\) with ratio tending to infinity uniformly in this range. Therefore except for this failure all unrequested extra copies lie in
+\[
+               T_0=\{a:p_a\ge\tau_J\},
+\]
+and there are at most \(J\) of them.
+
+Start with one copy of every label in \(F\), together with its unrequested extra copies. At each \(j=1,\ldots,h\) sample the child \((s_j,S_j)\) independently of the current history. With no request simply append \(S_j\). With a request we will append a new label \(a'_j\) and a subset \(S'_j\) such that
+\[
+              a'_j+\sum S'_j=a_j+s_j.                                \tag{7}
+\]
+The joint law of \(a'_j,S'_j\) on requested outcomes is that of \(a_j,S_j\) on those outcomes, as subprobability measures. Set \(S'_j=S_j\) elsewhere. The appended labels will avoid the previous support and one another except for a small probability of failure. For calculations we retain all outcomes, including failures, as multisets. In particular we do not condition the original history on the success of a step. Drawing a shift even at an unrequested position keeps the whole list of original shifts independent of the initial value.
+
+\subsection*{Conditional resampling}
+
+Fix \(j\), abbreviate \(\tau=\tau_j,\ v=v_j\), let \(B\) be the current support, and write \(P_b=\Pr(b\in B)\). Uniformly at this step,
+\[
+       \sum_{b\in T}P_b\ll u+\sqrt{\lambda_m},\qquad \|P\|_{3/2}+\|P\|_2\ll u. \tag{8}
+\]
+Indeed the initial counts and the total contributions from the previous replacement labels each have expectations at most \(p_b\) at label \(b\). The previously appended child supports have their original marginals. By (4) their expected counts on \(T\) sum to at most
+\[
+ \sum_i(2^{-v_i/4}\sqrt{\lambda_m}+e^{-2^{v_i-2}})\ll 2^{-u/4}\sqrt{\lambda_m}.
+\]
+Use (3), and the order-statistic argument after (3). The same estimate holds for expected multiplicities in the full multiset at the end.
+
+The chance that \(B\) and \(S_j\) intersect is \(O(u e^{-2^v})\) by independence and Cauchy–Schwarz. On this event mark failure and use the original labels. Let \(T^*=\{b:P_b\ge \tau\}\), of size \(O(u^2\tau^{-2})\). Put \(\gamma=10^{-5}(j+1)^{-2}\). Except with probability at most \(\gamma\),
+\[
+ |B\cap T^*|+|S_j\cap T^*|\le R=C\gamma^{-1}(u+\sqrt{\log(1/\tau)})
+\]
+by (8) and (4), with \(C\) an absolute constant. Again mark any violation as a failure and leave the labels unchanged.
+
+For the remaining requested outcomes, color \(T^*\) uniformly red and blue conditioned on \(B\cap T^*\) being red and \(S_j\cap T^*\) blue. Relative to the unconditioned uniform coloring the density is at most \(2^R\). Partition these outcomes by
+\[
+              (z,\chi)=(a_j+s_j,\text{coloring}).
+\]
+Independently resample the entire outcome within its cell, and take the requested label and child set of that copy as \(a'_j,S'_j\). This gives (7). Within each cell the new pair has exactly the conditional distribution of the old pair. On the other requested outcomes, including failures before coloring, keep the original pair. Averaging gives the claimed marginals. The new label does not belong to \(S'_j\), since its original copy belonged to the resampled previous support. The original \(B\) and \(S'_j\) cannot meet inside \(T^*\).
+
+To bound other intersections, measure the probability of each cell relative to the uniform probability of its color. Cells with this density below \(\gamma/Y\) have total probability at most \(3\gamma\), because \(0\le z\le2Y\). In each other cell
+\[
+ \Pr(b\in B\mid z,\chi,\text{remaining request})
+       \le P_b\,D,\qquad
+ D=2^R\,10(j+1)^2\exp(2^{40v})/\gamma .
+\]
+Indeed the unnormalized probability density is bounded by \(2^R P_b\max_s\Pr(s_j=s)\), since given the history there is just one possible child value for this \(z\). Divide by the lower density bound.
+
+Let \(q\) be the incidence vector of the child and \(r_b\) the probability that the original request occurs with \(a_j=b\). We have \(\sum r_b\le1\) and \(r_b\le\tau\). In one cell the two copies are independent. Thus the probability of a hit at label \(b\) is bounded by \(P_bD\) times the conditional probability of that label in the resampled pair. Summing over cells removes the conditioning from the second factor. For the child subset only \(b\notin T^*\) can give a hit. For the new label we allow all \(b\). The total chance of a remaining collision on these cells is at most
+\[
+ D\left(\sum_{b\notin T^*}P_b q_b+\sum_b P_b r_b\right)
+ \ll D\left(u^{3/4}\tau^{1/4}+u\sqrt\tau\right).
+\]
+Here \(\sum_{P_b<\tau}P_b^2\le\sqrt\tau\sum_bP_b^{3/2}\). This bound is below \(\gamma\) for large enough \(u_0\), uniformly in \(j\), because \(\log D=o(2^{100v})\) from the definitions of \(R,v\). This finishes the step. Summing all these failure bounds, including those for intersections with the originally sampled child, gives probability below \(1/100\).
+
+Call the resulting multiset \(M\). It has value
+\[
+                  n'+\sum_{j=1}^h s_j,                              \tag{9}
+\]
+where the original \(s_j\)'s are mutually independent and independent of \(n\). Its sum is at most \(Y\) in the auxiliary case and at most \(2N\) in the main case.
+
+If \(u\ge h\), take \(M=F\) with no shifts, \(T_0\) the whole label set and \(J=u^2\). This handles the base case directly.
+
+\section{Tail control and conversion to subsets}\label{sec:peel}
+
+For every nonempty \(T\in\mathcal T\) we claim
+\[
+ \mathbb E\bigl(m_T(M)-t(m)+J\bigr)_+\le e^{-2^u}.                  \tag{10}
+\]
+Indeed \(t=t(m)\ge u^3\) for large \(u_0\), since in the auxiliary case \(\lambda_m>2^{u-1}\). The original labels satisfy
+\[
+                 \mathbb E(m_T(F_n)-t/8)_+\le e^{-2^{u+1}}.
+\]
+To see this, sum (2) for \(k>t/8\). Here \(\lambda_m\le2^{u/2}t^2\), so \(2^{k-2}\) dominates \(2^u+k\lambda_m\) uniformly. The replacement labels have the same estimate. For the first \(\lfloor t/8\rfloor\) positions allow one each. The expected number in \(T\) at later positions is at most \(\sum_{j>t/8}m\tau_j\le e^{-2^{u+1}}\) by the request condition and preservation of marginals. This last bound follows from \(2^{100v_j}\ge 2^{100u}(j+1)^{2400}\) and the same inequality for \(\lambda_m\). There are no replacement labels when \(u\ge h\).
+
+For the child supports the thresholds sum to at most \(t/8\), since \(\sum_{j\ge1}(j+1)^{-6}<1/8\), and the expected excesses sum to at most \(e^{-2^{u+1}}\) by (4) at \(v_j\). Adding the estimates using subadditivity of positive parts, and \(J\le t/2\), proves (10).
+
+By (6) and preservation of the replacement marginals, the expected linear cost of \(M\) is at most
+\[
+    1/200+\|w\|_2\sum_j e^{-2^{v_j}}<1/100 .
+\]
+Indeed the original and replacement terms together retain the original expected cost of \(F\), and the child costs are bounded by their Euclidean incidence norms. In either case \(\|w\|_2\le e^{2^u}\) for large enough \(u_0\). Further \(\mathbb E m_{T_0}(M)\le H=\exp(u^2)\), by (8) for multiplicities and \(|T_0|\ll u^2\tau_J^{-2}\) when \(u<h\), since \(v_J=u+O(\log u)\). When \(u\ge h\) use \(|M|\le h\).
+
+Let \(L=h+\sum_j K(v_j)\) for a step with shifts and \(L=h\) otherwise, so \(|M|\le L\). Define label charges
+\[
+        \omega_a=w_a+1/(100L)+\mathbf 1_{a\in T_0}/(100H).
+\]
+For a multiset \(D\), let \(e(D)=|D|-|\mathrm{supp}(D)|\) be its excess and write
+\[
+    C(D)=\sum_{a\in D}\omega_a+
+           \sum_T c_T\bigl(|\mathrm{supp}(D)\cap T|-t(m)+e(D)\bigr)_+.
+\]
+Except for all marked failures, \(e(M)\le J\) and all extra copies are in \(T_0\). On \(e(M)\le J\) the nonlinear terms are bounded by those in (10) with weights \(c_T\). Therefore
+\[
+ \mathbb E[\mathbf1_{e(M)\le J} C(M)]
+    \le 3/100+\exp(2^{u-2}-2^u).
+\]
+The three terms contributing \(1/100\) each bound the expected linear cost, the length charge and the charge for \(T_0\). By Markov's inequality, with probability at least \(1/2\) no marked failure occurs, \(C(M)\le1\) and there were at most \(u^2\) original deletions.
+
+\subsection*{Weighted support peeling}
+
+Condition on this good event. Given \(D\) with excess \(e\le J\), let \(x\) be the sum of its support. For each pair \((x,e)\) fix a subset \(S_{x,e}\) of the label universe summing to \(x\) minimizing
+\[
+        \sum_{a\in S}\omega_a+
+          \sum_T c_T\bigl(|S\cap T|-t(m)+e\bigr)_+.
+\]
+The support of \(D\) is among the choices. Replace that support by \(S_{x,e}\) and reattach the original extra copies. The new multiset \(D'\) has the same total value. If \(l\) different labels of the extra copies were missing from \(S_{x,e}\), the support gains \(l\) labels beyond \(S_{x,e}\), and \(e(D')=e-l\). Thus for every \(T\),
+\[
+ |\mathrm{supp}(D')\cap T|+e(D')\le |S_{x,e}\cap T|+e.
+\]
+The linear charges on the reattached copies have not changed. The minimizing property now gives \(C(D')\le C(D)\). All extra copies still lie in \(T_0\). Iterate while \(l>0\). At termination the support is a canonical \(S_{x,e}\), every extra copy belongs to this support, and the total cost is at most one.
+
+Output that support. Its cost in (5) is at most one and its size at most \(100L\), within \(K(u)\) or \(K_h\) by the definitions. At each fixed output value \(x\), there are at most
+\[
+                   (J+1)(100H)^J\le \exp(u^5)
+\]
+possible original values of \(M\). Indeed the final \(e\) determines the support given \(x\), and at most \(J\) extra copies are drawn from at most \(100H\) of its labels in \(T_0\).
+
+It remains to check the maximum mass. In the main law (9) has maximum mass at most \(1/(\alpha_d N)\) before conditioning, because no original labels were deleted.
+
+In the auxiliary law, restricting to outcomes with at most \(u^2\) deletions, the mass at any value of (9) is at most
+\[
+        \frac4Y (1+\exp(20\cdot2^u))^{u^2}
+            \le \exp(2^{22u})/Y.
+\]
+For fixed original shifts the deleted list and (9) determine \(n\). The shifts are independent of \(n\). Conditioning on good outcomes costs at most a factor two. Multiplication by the preimage bound gives the asserted maximum masses in both laws. This proves Lemma~\ref{lem:law} by minimax.\hfill$\square$
+
+\section{Many representable values}\label{sec:many}
+
+Fix \(d=0,\ldots,h-1\) and \(j\ge0\), and write \(L_j=2^j\),
+\(J_d=\lceil\log_2(64D_d)\rceil\). Use only \(j\le J_d\). Let \(B_{d,j}\) be the set of positive integers \(z\) admitting a probability law on subsets of \(A\) that sum to \(z\), of size at most \(2K_h\), with
+\[
+   \max_a\Pr(a\in S)\le e^{-u_d^{10}}/L_j,\qquad
+   \mathbb E|S\cap T|\le 3u_d^3\sqrt{\lambda_m}\quad\text{for every finite }T.  \tag{11}
+\]
+These are fixed sets independent of \(N\).
+
+At every sufficiently large \(N\), with \(d\) chosen by (1), draw two independent copies of the main law in Lemma~\ref{lem:law}. Their probability of intersecting is at most \(\sum_a q_a^2<1/8\). Indeed (4) gives \(\|q\|_{3/2}\ll u_d^3\) by order statistics, and \(\sum q_a^2\le(\max q_a)^{1/2}\|q\|_{3/2}^{3/2}\). Their total sum is at most \(4N\). Write \(p_z\) for the probability that they are disjoint and have combined sum \(z\). We have \(p_z\le D_d/N\). The value zero and values with \(p_z<1/(64N)\) together have mass below \(1/4\) for all sufficiently large \(N\).
+
+For remaining \(z\) put \(j=\lfloor\log_2(64Np_z)\rfloor\). Condition on disjointness and the combined sum. The incidence of a given label in the union is at most
+\[
+       \frac{2D_d}{Np_z}\max q_a
+       \le 128D_d\,1000\beta_d/L_j\le e^{-u_d^{10}}/L_j .
+\]
+Indeed for a fixed first subset the second sum has only one possible value. Applying the same argument to the excess in (4), the conditional expected count on \(T\) for the union is at most
+\[
+   2u_d^3\sqrt{\lambda_m}+\frac{2D_d}{Np_z}e^{-2^{u_d-2}}
+                         \le3u_d^3\sqrt{\lambda_m}.
+\]
+Thus \(z\in B_{d,j}\).
+
+Since these \(z\)'s carry more than half the mass and \(p_z<L_j/(32N)\),
+\[
+               \sum_{j=0}^{J_d}L_j|B_{d,j}\cap[1,4N]|\ge16N .
+\]
+In particular at least one pair \((d,j)\) is active at \(N\), meaning
+\[
+           L_j(j+1)^2|B_{d,j}\cap[1,4N]|\ge N .                    \tag{12}
+\]
+
+\section{Finding a progression and distinct representatives}\label{sec:progression}
+
+We adapt Gao's progression argument \cite{gao}. Let \(j_*\) be the smallest \(j\) active infinitely often with some \(d_*\). Keep all pairs with \(j\ge j_*\) and \(B_{d,j}\) infinite. At every sufficiently large \(N\) some retained pair is active, since the list is finite. Put \(C_{d,j}=B_{d,j}\cup\{0\}\) and \(m_j=128(j+1)^2 L_j\). Form the ordinary sumset \(V\) of \(m_j\) copies of every retained \(C_{d,j}\). The sum of their counting functions divided by \(X\) has liminf at least 32 by (12) at \(N=\lfloor X/4\rfloor\). By the mixed form of Kneser's asymptotic addition theorem \cite{kneser}, \(V\) is eventually periodic. This form, stated in \cite[Lemma 1]{cyz}, compares lower density to the liminf of the \emph{sum} of the counting functions divided by \(X\). The summands are infinite and the lower density of \(V\) is at most one. Thus \(V\) contains an eventual progression, say modulo \(b\).
+
+Let \(B\) be the image of \(C_{d_*,j_*}\) modulo \(b\). Its size is at least \(b/(4L_{j_*}(j_*+1)^2)\) by the active subsequence. The subgroup \(H\) generated by \(B\) has index \(g\le 4L_{j_*}(j_*+1)^2\), and \(m_{j_*}B=H\). Indeed otherwise the stabilizer of this sumset in \(H\) is a proper subgroup \(W\). Since \(0\in B\) and \(B\) generates \(H\), it meets \(l\ge2\) cosets of \(W\). The finite Kneser theorem \cite{devos} gives
+\[
+ |m_{j_*}B|\ge(m_{j_*}(l-1)+1)|W|\ge m_{j_*}|B|/2>b.
+\]
+Choosing shifts realizing the finitely many residues of \(H\), we conclude that
+\[
+           V+m_{j_*}C_{d_*,j_*}
+\]
+contains an eventual progression modulo \(g\).
+
+\subsection*{Simultaneous avoidance}
+
+For an ordinary sum in this last set fix one representation by the indicated terms, and for each positive term fix a law witnessing (11). Omit zero terms. Order the terms by nondecreasing \(\ell=d+j\). The number of terms with \(\ell\le k\) is \(O((k+1)^2 2^k)\), including reserve copies. For each integer \(k\ge0\) let \(T_k\) be the union, over those terms, of the labels with incidence at least \(2^{-k}\) in their own law. We have
+\[
+                       \log(2+|T_k|)\ll u_0+k.
+\]
+In fact a single term contributes at most \(O((u_0+k)^6 2^{2k})\) labels by (11), using \(\sqrt{\log(2+m)}\ll\sqrt m\) for \(m\ge1\).
+
+For each term, with probability at least \(3/4\), a support from its law satisfies
+\[
+           |S\cap T_k|\le(u_0+k)^6\qquad(k\ge\ell).                 \tag{13}
+\]
+Use (11) and Markov's inequality. The sum of exceptional probabilities is \(O(\sum_{k\ge0}(u_0+k)^{-5/2})\).
+
+Choose supports successively, always satisfying (13), avoiding a prescribed set of at most \(g-1\) labels and all previously used labels. Indeed for a current term of indices \(d,j\) put \(u=u_d\), \(k_0=j+\lfloor u^{10}/2\rfloor\ge\ell\). Its maximum incidence is at most \(2^{-k_0}\). For a previously chosen support \(S\), the chance of hitting it is at most
+\[
+  \sum_{k\ge k_0}2^{-k}|S\cap T_{k+1}|
+        \ll 2^{-k_0}(u_0+k_0)^6 .
+\]
+This uses the dyadic intervals of incidence and the fact that all these pools include the current term when formed. Multiplication by \(O((\ell+1)^22^\ell)\) still gives less than \(1/4\), uniformly for large \(u_0\), since \(j\le J_d\le 2^u\) and \(d\le u\). The prescribed set is hit with probability at most \(4(j+1)^2 e^{-u^{10}}<1/4\), using \(j\ge j_*\). This proves that each choice exists.
+
+The total number of labels is at most
+\[
+        K=4K_h\sum_{d=0}^{h-1}\sum_{j=0}^{J_d}m_j .
+\]
+Here \(\log K_h=O(h\log(2h))\) and \(\max_d J_d=O(2^h)\) by the defining recurrence. Thus \(\log(K+g)=O(2^h)\), which proves Theorem~\ref{thm:ap}.\hfill$\square$
+
+
+\section{Consequences and the matching lower bound}
+
+If \(A\) has finite restricted order, its finite subset sums meet all residues modulo \(g\). For each residue choose a shortest such subset. Its size is at most \(g-1\), since otherwise among its initial partial sums including zero two coincide modulo \(g\), permitting a deletion. Correct each sufficiently large target to the eventual progression by subtracting a fixed subset of the appropriate residue and avoid that subset using the theorem. This proves the asserted upper bound for \(F(h)\). The same proof works whenever the finite subset sums meet every residue modulo each positive integer.
+
+For \(k(h)\), take the uniform integer \(K\) in Section~\ref{sec:progression}. Any late interval of length \(g\) contains a sum of at most \(K\) distinct terms. From a fixed set of \(2K\) elements of \(A\), add unused terms until the number is exactly \(K\). The additional displacement is bounded by the sum of that fixed set. This proves the upper bound for bounded gaps.
+
+For completeness here is a variant of the Gao denominations and Davis blocks yielding both lower bounds on one basis. For \(h\ge6\) let \(d=h-5\), \(P_0=1\), \(P_i=2^{2^{i-1}+i}\) for \(1\le i\le d\), \(P=P_d\), and \(b_i=P_i/P_{i-1}\). Use coins
+\[
+ \mathcal D=\{P\}\ \cup\ \{aP/P_i:1\le i\le d,\ 1\le a<b_i\}.
+\]
+A payment in \([0,5P)\) takes at most \(d+4=h-1\) coins by mixed radix. The value \(5P-1\) requires all \(h-1\). Indeed at any position the sum of \(l>0\) nonzero digits carries at most \(l-1\) units to the next position and leaves at most one coin, so normalization starting from the smallest weight never increases length. Moreover
+\[
+      \sum_{c\in\mathcal D}c/P
+         =1+\tfrac12\sum_{i=1}^d(b_i-1)/P_{i-1}<7/2 ,
+\]
+since \(b_1=4\) and \(b_i/P_{i-1}=2^{2-i}\) for \(i\ge2\).
+
+Begin at \(x=h\). At every step include the interval of integers \([x,x+x^2)\) and the values \(x+cx^2\) for \(c\in\mathcal D\), then replace \(x\) by \(5Px^2\). Put \(X=x^2\). Exact sums of \(h\) terms with repetitions cover \([hx,5PX+hx)\), using the quotient and remainder of the excess above \(hx\) on division by \(X\). Use coin terms for the quotient, one interval term for the remainder, and pad with copies of \(x\).
+
+The portion \([x+(h-1)h,hx)\) uses \(h-1\) copies of the first label \(h\) and one current interval term. The preceding block, when present, covers up to at least \(x+(h-1)h-1\).
+
+There are no sums of at most \(h-1\) terms in
+\[
+           ((5P-1)X+(h-1)x,\ 5PX).
+\]
+Indeed if \(m\) terms from this block have coin coefficient greater than one and their coefficients sum to \(z\), the other \(l\le h-1-m\) terms have size at most \(x+X\). The endpoints imply \(z\le5P-1\) and \(z+l\ge5P\). Adding at most \(l-1\) coins of value one to the \(m\) coins would pay \(5P-1\), impossible. The ordinary order is exactly \(h\).
+
+In a distinct sum of at most \(P\) terms below \(5PX\), all special coefficients from this block are used at most once. The sum is at most \(P(x+X)+X\sum\mathcal D<Px+(9P/2)X\), leaving unbounded gaps. The set has arbitrarily long intervals, hence meets every residue modulo every positive integer. The progression and correction argument proves that its restricted order is finite. Therefore \(F(h),k(h)>P\) and \(\log P\gg 2^h\), completing the proof of Theorem~\ref{thm:growth}.\hfill$\square$
+
+\section*{AI assistance and verification}
+
+At Zachary J. Lewis's direction, OpenAI Codex selected the question,
+developed the argument, checked for prior work and drafted this
+manuscript. Other AI passes reviewed the proof. The accompanying
+finite checks exercise the resampling and encoding rules and the
+lower-bound construction. The argument does not rely on these checks.
+This is an unrefereed preprint. Independent human verification of
+the proof and the priority assessment remains outstanding.
+
+To reproduce the examples run \texttt{sh verify.sh} in the companion
+directory. The script uses exact rational arithmetic for the conditional
+distribution in Section~\ref{sec:repair}. It checks the two marginals,
+the sum and the collision count over all ordered pairs within each cell
+of one small instance. It also tests the support replacement rule for
+all multisets in a bounded example and uses integer bitsets for the
+mixed-radix construction at orders six through nine.
+
+\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 13:12:21 UTC.\\
+Published 30 December 2026, 13:18:41 UTC (30 December, 05:18:41 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/basis-growth}{Source and verification files at \texttt{problems/basis-growth}.}
+\normalsize
+
+\clearpage
+\begin{thebibliography}{10}\small\setlength{\itemsep}{3pt}
+
+\bibitem{cyz}
+S.-Q. Chen, Q.-H. Yang and L. Zhao,
+\href{https://arxiv.org/abs/2611.33191v2}
+{On a Problem of Erd\H{o}s and Graham Related to Restricted Order},
+arXiv:2611.33191v2 (2026).
+
+\bibitem{davis}
+C. Davis with OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/hhp-restricted-sumset-gaps/proof/}
+{A double-logarithmic estimate for the bounded-gap threshold},
+research note, December 2026.
+
+\bibitem{devos}
+M. DeVos,
+\href{https://arxiv.org/abs/1303.3539}
+{A short proof of Kneser's addition theorem for abelian groups},
+arXiv:1303.3539 (2013).
+
+\bibitem{eg}
+P. Erd\H{o}s and R.~L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf}
+{On bases with an exact order},
+Acta Arith. \textbf{37} (1980), 201--207, p.~206, question 3.
+
+\bibitem{foundation}
+Foundation-0/math0,
+\href{https://github.com/Foundation-0/math0/blob/e41625250351df22fbbcf951adf69e3415ef6544/studies/restricted-addition-thresholds/README.md}
+{Exact thresholds for sums of distinct integers},
+research repository, accessed 30 December 2026.
+
+\bibitem{gao}
+L. Gao,
+\href{https://github.com/Leo66Gao/solved-conjectures/blob/359bf5bf4e310a2fd4de54850ec3e604e6974ee0/erdos-338/sharp-boundedness.tex}
+{Sharp double-logarithmic growth of finite restricted orders},
+AI-assisted manuscript, 27 November 2026.
+
+\bibitem{hhp}
+N. Hegyv\'ari, F. Hennecart and A. Plagne,
+\href{https://doi.org/10.1017/S0963548306008224}
+{Answer to a Question by Burr and Erd\H{o}s on Restricted Addition,
+and Related Results},
+Combin. Probab. Comput. \textbf{16} (2007), 747--756.
+Numbering follows the
+\href{https://www.cmls.polytechnique.fr/perso/plagne/Erdos-Burr.pdf}
+{authors' manuscript}, pp.~2--3.
+
+\bibitem{iqbal}
+R. Iqbal,
+\href{https://github.com/abdulrahimiqbal/erdos338-bounded-by-order}
+{Erd\H{o}s Problem 338, uniform boundedness by ordinary order},
+Lean 4 development, December 2026.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000018&version=1}
+{Palomar record, version 1}.
+
+\bibitem{kneser}
+M. Kneser,
+Absch\"atzung der asymptotischen Dichte von Summenmengen,
+Math. Z. \textbf{58} (1953), 459--484.
+\end{thebibliography}
+\end{document}
