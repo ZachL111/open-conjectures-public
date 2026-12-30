@@ -1,0 +1,927 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Leaders and sharp thresholds in prime number races},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}}{}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Prime number races}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\bs}{\mathbf a}
+\newcommand{\A}{\mathcal A}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\vp}{\varphi}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Leaders and sharp thresholds\\[.15em] in prime number races\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:57:45 UTC (15:57:45 PST)\par}
+\end{center}
+
+\begin{abstract}
+Assume GRH and linear independence of the nonnegative zero
+ordinates for Dirichlet $L$-functions. In a race among $n$ distinct
+reduced classes modulo $q$, the logarithmic density of a specified
+winner is asymptotic to $1/n$, uniformly up to $n=\varphi(q)$.
+This answers Question Q3 of Harper and Lamzouri under their
+hypotheses. We compute the correction for any fixed
+number of prescribed leading places. For complete orderings we
+obtain two different thresholds. The worst case over moduli
+is governed by $n\log n/\log q$, whereas for prime moduli the
+parameter is $n\log\log n/\log q$. We determine leading
+constants for both extreme biases at prime moduli, the largest
+positive bias at general moduli and the largest negative bias at
+powers of two. The proof combines a relative Gaussian comparison
+with entropy estimates for conductors and short multiplicative
+relations.
+\end{abstract}
+
+\section{The races}
+For $2\le n\le\vp(q)$ let $\A_n(q)$ denote the ordered tuples
+$\bs=(a_1,\ldots,a_n)$ of distinct units modulo $q$. Write
+$\pi_i(x)=\pi(x;q,a_i)$ for the number of primes up to $x$ in the
+$i$th class. For $1\le k\le n$ let $\delta_k(q;\bs)$ be the
+logarithmic density of
+\[
+       \pi_1(x)>\cdots>\pi_k(x)>\max_{j>k}\pi_j(x),
+\]
+omitting the final comparison when $k=n$. Logarithmic density
+means the limit of the integral of the indicator against $dx/x$
+from $2$ to $X$, divided by $\log X$. Write $(n)_k=n!/(n-k)!$.
+
+We assume the generalized Riemann hypothesis for Dirichlet
+$L$-functions and the usual linear independence hypothesis (LI).
+For each modulus take the nonnegative ordinates of the nontrivial
+zeros for all nonprincipal characters, with multiplicities, and
+require linear independence over $\mathbb Q$. In particular there
+are no central zeros in this family. All conclusions about primes
+below use both assumptions.
+
+\begin{theorem}\label{top}
+As $q\to\infty$,
+$\delta_1(q;\bs)=(1+o(1))/n$ uniformly in $n$ and $\bs$.
+More generally, for fixed $k$ and $n\to\infty$ through the full
+range $k\le n\le\vp(q)$,
+\[
+ (n)_k\delta_k(q;\bs)
+ =(1+o_k(1))\exp\left(2\log n\sum_{1\le i<j\le k} r_{ij}\right)
+\]
+uniformly in the tuple. Here $r_{ij}$ is the normalized covariance
+in \eqref{model} below.
+\end{theorem}
+For example if $a_1=1$, $a_2=-1$ and $\log n/\log q\to\alpha>0$,
+the first two places in that order have density asymptotic to
+$4^{-\alpha}/(n)_2$, by \cite[Lemma 2.2]{hl}. At full participation
+the limiting ratio is $1/4$, independent of the modulus sequence.
+
+To study all places at once set
+\[
+ B(\bs)=\log(n!\,\delta_n(q;\bs)),\qquad
+ B_+=\max_{\bs\in\A_n(q)}B(\bs),\qquad
+ B_-=-\min_{\bs\in\A_n(q)}B(\bs).
+\]
+Use natural logarithms and put
+\[
+ L=\log q,\qquad \ell=\log\log n,\qquad
+ D=D(q,n)=\sum_{\substack{p\le\log n\\p\mid q}}\frac{\log p}{p-1},
+ \qquad b=2\ell-D .
+\]
+Here $p$ always denotes a prime. Mertens' estimate gives
+$\ell-O(1)\le b\le2\ell$.
+
+\begin{theorem}\label{extreme}
+Uniformly for $n\to\infty$ with $n\le L^{3/2}$,
+\[
+ \frac{2L}{n}B_+=b+o(\ell),\qquad
+ b-o(\ell)\le\frac{2L}{n}B_-\le (1+o(1))\log n .
+\]
+For $q$ prime one has $B_\pm\sim n\ell/L$. For $q$ a power
+of two one has $B_-\sim n\log n/(2L)$.
+\end{theorem}
+
+\begin{corollary}\label{phase}
+Uniformly over all moduli and orderings, $n!\delta_n\to1$ if
+$n\log n=o(\log q)$. At $q=2^\nu$ and $n\sim c L/\log L$
+the smallest ratio tends to $e^{-c/2}$ for each $c>0$.
+For prime $q$ and $n\sim c L/\log\log L$ the smallest and
+largest ratios tend to $e^{-c}$ and $e^c$. For every sequence
+of moduli, if $n\log\log n/L\to\infty$, the smallest ratio
+tends to zero and the largest tends to infinity.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{extreme} gives the limits in its range. Fixed $n$
+is covered by Rubinstein and Sarnak \cite{rs}. For larger $n$ use
+$m=\min(n,\lfloor L\rfloor)$. Fix the relative order of the first
+$m$ entries and average $n!\delta_n$ over all its extensions to
+$n$ entries. The mean is $m!\delta_m(q;a_1,\ldots,a_m)$ for the race
+on just those $m$ contestants, since there are $n!/m!$
+such extensions and ties have density zero. This is the averaging
+argument of \cite{fhl}.
+\end{proof}
+
+\paragraph{Earlier results.}
+The original transition conjecture of Ford and Lamzouri, with
+ranges $(\log q)^{1\pm\epsilon}$, was settled under GRH and LI
+by Harper and Lamzouri \cite{hl} and Ford, Harper and Lamzouri
+\cite{fhl}. The former prove full uniformity when
+$n(\log n)^4=o(\log q)$ and leadership uniformity when
+$n=o(\vp(q)^{1/32})$. The latter exhibit both biases of logarithmic
+size at least $c\min(n,\vp(q)^{1/50})/\log q$. We address the
+remaining logarithmic scales. Leung \cite[Corollaries 3.4--3.6
+and p.~10]{leung} identifies a sharp transition for races between
+short intervals and asks about refining the transition for residue
+classes. Here the conductor contributions allow the transition
+scale itself to depend on the modulus.
+
+
+\section{A relative comparison for orderings}
+
+Use the random model of Rubinstein and Sarnak in the form
+\cite[\S2]{hl}. With independent uniform complex phases
+$U_{\chi,\gamma}$ indexed by characters and positive zero ordinates,
+write
+\begin{equation}\label{model}
+ \begin{split}
+ X_i&=-C_q(a_i)+
+    \sum_{\chi\ne\chi_0}\sum_{\gamma_\chi>0}
+    \frac{2\Re(\chi(a_i)U_{\chi,\gamma_\chi})}
+              {\sqrt{1/4+\gamma_\chi^2}},\\
+ C_q(a)&=\#\{u\bmod q:u^2\equiv a\bmod q\}-1,\qquad
+ V=\Var X_i,\qquad r_{ij}=\Cov(X_i,X_j)/V.
+ \end{split}
+\end{equation}
+The same phase occurs in every coordinate. Write $R=(r_{ij})$.
+Then $V\sim\vp(q)L$, $\max_i |C_q(a_i)|\le q^{o(1)}$,
+and $|r_{ij}|\ll 1/L$ for $i\ne j$.
+The sums converge in mean square. The density $\delta_k$ equals
+the corresponding probability for $X$. Each difference has a
+continuous law, as some character separates the two residues and
+a single corresponding phase has a continuous projection.
+This also treats a singular joint law.
+
+For $x\in\R^n$ let $E_k(x)$ denote the ordering in Section 1.
+Let $Z$ be centered Gaussian with covariance $R$.
+
+\begin{proposition}\label{soft}
+Uniformly for $1\le k\le\min(n,L^{3/2})$ and $n\le\vp(q)$,
+\begin{equation}\label{transfer}
+ \delta_k(q;\bs)=(1+O(q^{-1/20}))\,\Pr(E_k(Z)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use the multiplicative replacement strategy of \cite[\S3]{fhl}.
+The smoothing below has directional derivative bounds independent of
+the number of competitors outside the first $k$. Put $\beta=q^{1/12}$ and
+\[
+ F(x)=\prod_{i=1}^k\frac{e^{\beta x_i}}
+                         {\sum_{j=i}^n e^{\beta x_j}}.
+\]
+For $1\le j\le3$ differentiation on a line gives
+\[
+ |D_v^j\log F|\ll_j k\beta^j\|v\|_\infty^j,\qquad
+ |D_v^j F|\ll_j(k\beta\|v\|_\infty)^j F .
+\]
+Indeed the derivatives of each log sum are a weighted mean,
+variance and third central moment of $\beta v_i,\ldots,\beta v_n$.
+Also $F(x+tv)\le F(x)\exp(2k\beta |t|\|v\|_\infty)$.
+
+Normalize the centered vector in \eqref{model} by $\sqrt V$.
+A summand has sup norm at most $w=2/\sqrt{V(1/4+\gamma^2)}$.
+Replace its phase by a complex Gaussian with independent real and
+imaginary parts of variance $1/2$. This matches the first two
+moments of the entire summand and bounds the new sup norm by
+$w$ times the Gaussian modulus. For either increment $Y$,
+Taylor's formula at a fixed $x$ gives expected third-order
+remainder $O((k\beta w)^3F(x))$ by the exponential bound and
+$k\beta\max w=o(1)$. Either expectation is at least $F(x)/2$
+for large $q$, by the corresponding lower exponential bound.
+Conditioning on the other summands therefore gives relative
+error $O((k\beta w)^3)$ per replacement. Since $\sum w^2=2$
+and $\max w\le4/\sqrt V$, the total multiplicative factor is
+$\exp(O((k\beta)^3/\sqrt V))=1+O(q^{-1/5})$.
+This holds with any fixed translation. Apply it first to finite
+sums and then use bounded continuity and mean-square convergence.
+
+We justify removal of the smoothing even when the probability
+is very small. Let $A$ be the leading $k$ by $k$ block of $R$.
+By Correlation Estimate 1 of \cite{hl}, the absolute sum over
+any set of at most $k$ off-diagonal entries in a row is
+$O(\sqrt k\log^2(2k)/L)=o(1)$. Thus $A^{-1}$ has bounded
+maximum absolute row sum. Let $u_i=2k-i+1$ for $i\le k$,
+$v=A^{-1}u$, and $h_i=\sum_{j\le k}r_{ij}v_j$.
+The first $k$ entries of $h$ are $u$, while
+$\max_{j>k}|h_j|=o(k)$ when outsiders are present.
+In particular $h_i-h_j\ge1$ for $i\le k$ and $j>i$.
+For bounded measurable $g$,
+\begin{equation}\label{tilt}
+ \E g(Z+s h)=\E\left[g(Z)e^{sW-s^2\sigma^2/2}\right],
+ \quad W=v^\top Z_{1:k},\quad \sigma^2=u^\top A^{-1}u\ll k^3 .
+\end{equation}
+This follows by the joint Gaussian moment generating function and
+does not require invertibility of $R$.
+
+For $s=6\sqrt L$ the translated event holds with probability
+at least $1/2$, by a union bound on $|Z_j|\le 2\sqrt L$.
+Cauchy--Schwarz in \eqref{tilt} gives
+$P=\Pr(E_k(Z))\ge\frac14\exp(-36L\sigma^2)$.
+Take $\eta=L^7/\beta$. For $|s|\le3\eta$, on $|W|\le L^6$
+the exponential in \eqref{tilt} is $1+O(q^{-1/16})$.
+The discarded tail, including its tilted mass, is
+$O(\exp(-cL^{15/2}))$ by $\sigma^2\ll L^{9/2}$.
+Hence $\Pr(E_k(Z+s h))=P(1+O(q^{-1/16}))$.
+
+Finally, on $E_k(x)$ each factor of $F(x+\eta h)$ is at least
+$1-ne^{-\beta\eta}$. Off $E_k(x)$ one factor of
+$F(x-\eta h)$ is at most $e^{-\beta\eta}$.
+These inequalities bracket $\Pr(E_k(X))$ by expectations of
+translated $F$ applied to $X/\sqrt V$, with additive error
+$O(kn e^{-L^7})$. Replace the centered summands as above.
+Applying the inequalities once more to the translated Gaussian
+bounds the result between the event probabilities with shifts
+$-3\eta h$ and $3\eta h$, up to the stated errors. Here the
+deterministic means change any gap by $q^{-1/2+o(1)}<\eta$.
+The additive error is $o(Pq^{-1})$. This proves \eqref{transfer}.
+\end{proof}
+
+\section{The first few places}\label{sec:fixedleaders}
+
+Harper and Lamzouri \cite[Question Q3 and Theorem 1.4]{hl} ask
+whether each contestant has an asymptotically equal chance of
+leading. Their theorem gives this for $n=o(\varphi(q)^{1/32})$.
+For more than one specified place, biases can persist when $n$
+is a power of $q$ \cite[Theorem 1.7]{hl},
+\cite[Theorem 1.3]{fhl}. The following calculation identifies the
+factor responsible for this difference. For $k=1$ the Gaussian
+asymptotic alone already follows from \cite[Theorem 1.5 and
+Correlation Estimate 1]{hl}. The additional step for Q3 is the
+uniform passage to the arithmetic race in Proposition~\ref{soft}.
+
+\begin{theorem}\label{thm:gaussianleaders}
+Fix $k\ge1$ and write $(n)_k=n!/(n-k)!$.
+Let $Z$ be a centered Gaussian vector with the
+prime race correlation matrix $R=(r_{ij})$, under GRH.
+Uniformly as $n\to\infty$ with $n\le\varphi(q)$,
+\[
+ (n)_k\,\Pr\{Z_1>\cdots>Z_k>\max_{j>k}Z_j\}
+ =
+ \exp\left(2\log n\sum_{1\le i<j\le k}r_{ij}\right)
+ \left(1+O_k\left(\frac{\log\log n}{\log q}+n^{-2/5}\right)\right).
+\]
+\end{theorem}
+
+\begin{proof}
+In this proof only, put $b=\sqrt{2\log n}$. The arithmetic inputs
+are Lemma 2.2 and Correlation Estimate 1 of \cite{hl}, giving
+\begin{equation}\label{eq:hlrowbounds}
+ \max_{i\ne j}|r_{ij}|\ll\frac1{\log q},\qquad
+ \max_i\sum_{j\ne i}|r_{ij}|\ll
+ \frac{\sqrt n\,\log^2(2n)}{\log q},\qquad
+ \sum_{i\ne j}|r_{ij}|\ll\frac{n\log^2(2n)}{\log q}.
+\end{equation}
+Let $A$ be the leading $k$ by $k$ block of $R$. It is invertible
+for large $q$, since $A=I+O_k(1/\log q)$ in operator norm.
+Write $f_A$ for its Gaussian density. Condition on
+$(Z_1,\ldots,Z_k)=x$ with $x_1>\cdots>x_k=t$. We may restrict
+to $|x_i|\le Cb$ for all $i\le k$, where $C^2>k+3$ is fixed,
+at a total cost $O_k(n^{-k-3})$ by the normal tail bound.
+
+For $j>k$ write $v_j=(r_{j1},\ldots,r_{jk})$ and $d_j=\|v_j\|_2$.
+The remaining coordinates have conditional means $\mu_j$ and
+conditional covariances $s_{ij}$ given by
+\[
+ \mu_j=v_j A^{-1}x,\qquad
+ s_{ij}=r_{ij}-v_i A^{-1}v_j^{\top}.
+\]
+With $\sigma_j=\sqrt{s_{jj}}$, put $u_j=(t-\mu_j)/\sigma_j$
+and $\rho_{ij}=s_{ij}/(\sigma_i\sigma_j)$. Thus
+\[
+ |\mu_j|\ll_k b d_j,\quad
+ 1-\sigma_j\ll_k d_j^2,\quad
+ |u_j-t|\ll_k b d_j,\quad
+ |\rho_{ij}|\ll_k |r_{ij}|+d_i d_j\quad(i\ne j).
+\]
+It follows from \eqref{eq:hlrowbounds} that
+\[
+ \max_{j>k}|u_j-t|\ll_k b^{-1},\quad
+ \sum_{j>k}|u_j-t|\le n^{1/2+o(1)},\qquad
+ \max_{k<i<j}|\rho_{ij}|\ll_k\frac1{\log q},\qquad
+ \sum_{k<i<j}|\rho_{ij}|\le n^{1+o(1)}.
+\]
+These formulas require no inverse of the full matrix $R$.
+
+Let $F_x(t)$ denote the conditional probability that all remaining
+coordinates are below $t$. We first show that
+$F_x(t)\ll_k n^{-k-2}$ for $t\le b-M_k$, with a fixed sufficiently
+large $M_k$. Choose $\rho=D_k/\log q$ bounding all the
+off-diagonal conditional correlations from above. Slepian's lemma
+\cite[Normal Comparison Result 1]{hl}, with common threshold
+$\max_j u_j$, gives
+\[
+ F_x(t)\le
+ \Pr\left\{\max_{j>k}
+ \left(\sqrt{\rho}\,Y+\sqrt{1-\rho}\,Y_j\right)
+ \le b-M_k+O_k(b^{-1})\right\},
+\]
+where $Y$ and the $Y_j$ are independent standard normals.
+The event $Y<-Cb$ costs $O_k(n^{-k-3})$. On its complement
+the common threshold for each $Y_j$ is at most $b-1$ for large
+$n$ if $M_k>C\sqrt{2D_k}+2$. Indeed $\rho b=O_k(1/b)$.
+Now $\Phi(b-1)^{n-k}\le\exp(-c e^b/b)$ by the normal tail
+estimate, proving the assertion. The same bound applies with
+independent coordinates.
+
+For $t\ge b-M_k$, all $u_j$ are at least $b-M_k-1$. The normal
+comparison inequality of Li and Shao \cite[Theorem 2.1]{ls},
+applied in both directions against independence, yields
+\[
+ \left|F_x(t)-\prod_{j>k}\Phi(u_j)\right|
+ \ll \sum_{k<i<j}|\rho_{ij}|
+    \exp\left(-\frac{u_i^2+u_j^2}{2(1+|\rho_{ij}|)}\right)
+ \le n^{-1+o(1)}.
+\]
+Here $|\arcsin \rho_{ij}|\ll|\rho_{ij}|$. Both Gaussian comparisons
+extend to singular covariances by adding independent noise and
+renormalizing, since each marginal is continuous.
+Replacing all $u_j$ by $t$ costs at most
+$\phi(b-M_k-1)\sum_{j>k}|u_j-t|\le n^{-1/2+o(1)}$,
+where $\phi$ and $\Phi$ are the standard normal density and
+distribution function.
+
+Let $\mathcal B$ be the region $Cb\ge x_1>\cdots>x_k\ge b-M_k$.
+On the entire box $|x_i|\le Cb$, the likelihood ratio
+$f_A(x)/\prod_i\phi(x_i)$ is $O_k(1)$, since $b^2\le2\log q$.
+Consequently $\int_{\mathcal B} f_A(x)\,dx\le n^{-k+o(1)}$.
+The preceding conditional errors therefore give
+\[
+ \Pr\{Z_1>\cdots>Z_k>\max_{j>k}Z_j\}
+ =\int_{\mathcal B} f_A(x)\Phi(x_k)^{n-k}\,dx
+       +O_k(n^{-k-2/5}).
+\]
+
+Write $T_1>\cdots>T_k$ for the first $k$ order statistics,
+in decreasing order, of $n$ independent standard normals.
+Their joint density on the ordered region is
+$(n)_k\Phi(x_k)^{n-k}\prod_i\phi(x_i)$.
+The probability that $T$ falls outside $\mathcal B$ is
+$O_k(n^{-2})$ by the independent bounds above. Moreover
+\[
+ \mathbb E\!\left[\mathbf{1}_{\{T\in\mathcal B\}}
+ \sum_{i=1}^k|T_i-b|\right]\ll_k\frac{\log\log n}{b}.
+\]
+Indeed $\Pr(T_1>b+y)\le e^{-by}$ for $y\ge0$. At
+$b-4(\log\log n)/b$ the expected count of exceedances is
+$\gg(\log n)^{7/2}$ by the normal tail estimate. The probability
+of fewer than $k$ exceedances is $O_k(n^{-3})$ by the binomial
+formula. These two estimates give the displayed bound.
+
+Finally, on $\mathcal B$ the inverse and determinant expansions give
+\[
+ \log\frac{f_A(x)}{\prod_i\phi(x_i)}
+  =\sum_{1\le i<j\le k}r_{ij}x_i x_j
+       + O_k\left(\frac{b^2}{\log^2 q}\right).
+\]
+The diagonal of $A-I$ is zero. Replacing $x_i x_j$ by $b^2$
+in the sum costs $O_k(b\sum_i|x_i-b|/\log q)$.
+Both exponents are bounded in terms of $k$. Exponentiating and
+integrating against the law of $T$ now proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{top}]
+Under GRH and LI, \eqref{transfer} and
+Theorem~\ref{thm:gaussianleaders} give, for each fixed $k$,
+\[
+ (n)_k\,\delta_k(q;\mathbf a)
+   =(1+o_k(1))
+   \exp\left(2\log n\sum_{1\le i<j\le k}r_{ij}\right)
+\]
+uniformly for $n\to\infty$ up to $\varphi(q)$. In particular
+the empty sum for $k=1$ gives $\delta_1(q;\mathbf a)\sim1/n$.
+For bounded $n$ the same conclusion follows from
+\cite[Theorem 1.4]{hl}. This answers Question Q3 under the
+hypotheses used there.
+\end{proof}
+
+
+
+\section{From a complete order to a quadratic form}\label{quadsec}
+
+In the rest of the paper $n\to\infty$, $n\le L^{3/2}$. Let
+$T=(T_1,\ldots,T_n)$ be the decreasing rearrangement of $n$
+independent standard normals, and $f=\E T$. All operator norms
+are Euclidean. Set $E=R-I$. The two uses of the letter $E$
+for this matrix and $E_k$ for an event will be distinguished
+by the subscript.
+
+\begin{lemma}\label{normalorder}
+Uniformly in the tuple,
+\[
+  \|E\|_{\op}\ll (\log n)^3/L,\qquad
+  B(\bs)=\tfrac12 f^\top E f+o(n/L),\qquad
+  \|f\|^2=n+O(\log n).
+\]
+\end{lemma}
+
+\begin{proof}
+For $S,T'$ use Correlation Estimate 1 of \cite{hl}
+to get
+$\sum_{S\times T'}|E_{ij}|\ll\sqrt{|S||T'|}(\log n)^2/L$.
+Integrate on the level sets of a vector $v$. If $v^*$ is the
+decreasing rearrangement of $|v|$, then
+\[
+ \int_0^\infty \sqrt{\#\{i:|v_i|>t\}}\,dt
+ =\sum_{j=1}^n v_j^*(\sqrt j-\sqrt{j-1})
+ \ll\sqrt{\log n}\,\|v\|.
+\]
+This proves the norm estimate also for the entrywise absolute
+matrix.
+
+We record $\E\|T-f\|^2\ll\log n$. Indeed the normal quantile as
+a function of the log odds of its probability argument has bounded
+derivative, since $\Phi(x)(1-\Phi(x))/\phi(x)$ is bounded.
+The $j$th increasing uniform order statistic has the beta law
+with parameters $j,n+1-j$, so its log odds are the difference of
+the logarithms of two independent unit-rate gamma variables of
+those shapes. The log variance at integral shape $j$ is
+$(\log\Gamma)''(j)=\sum_{m\ge0}(m+j)^{-2}\ll1/j$.
+A Lipschitz map multiplies variance by at most its squared
+Lipschitz constant, by comparison to an independent copy.
+Summation proves the claim and the formula for $\|f\|^2$.
+
+By \eqref{transfer} and the Gaussian density on the ordered cone,
+\[
+ B(\bs)=-\tfrac12\log\det R+
+ \log\E\exp(\tfrac12 T^\top M T)+O(q^{-1/20}),\quad M=I-R^{-1}.
+\]
+Write $\epsilon=\|E\|_{\op}=o(1)$. The determinant term is
+$O(n\epsilon^2)$ since $\tr E=0$, and
+$\|M-E\|_{\op}\ll\epsilon^2$. Put $H=T-f$.
+Sorting is a contraction by the rearrangement inequality.
+Thus $f^\top M H$ is centered and $O(\sqrt n\epsilon)$-Lipschitz
+in the original standard normals. Also $\|H\|$ is 1-Lipschitz.
+Gaussian concentration \cite{blm} gives
+\[
+ \log\E e^{2 f^\top M H}\ll n\epsilon^2,\qquad
+ \log\E e^{\|M\|_{\op}\|H\|^2}\ll\epsilon\log n .
+\]
+For the second bound use $\|H\|^2\le2(\E\|H\|)^2+
+2(\|H\|-\E\|H\|)^2$ and integrate the subgaussian tail of the
+last difference. Cauchy--Schwarz gives the upper bound for the
+log expectation after subtracting $f^\top M f/2$.
+Jensen gives the lower bound $-O(\epsilon\log n)$ for this
+difference. Since $n\epsilon^2+\epsilon\log n=o(n/L)$,
+the assertion follows.
+\end{proof}
+
+\section{Arithmetic of the correlations}\label{arith}
+All operators on the full group $G=(\mathbb Z/q\mathbb Z)^\times$
+use counting measure. We compress to the set $A$ of the $n$
+contestants by extending vectors by zero. Write $\langle K\rangle_v
+=v^\top K v$ for real vectors and $K^\circ$ for deletion of the
+diagonal. Write $U_r$ for the permutation operator
+$U_r v(a)=v(ra)$ when $(r,q)=1$.
+
+For $p^\nu\parallel q$, $P_{p,j}$ denotes averaging over a full
+fiber of reduction modulo $q/p^j$ for $1\le j\le\nu$. Put
+\[
+ C_p=\log p\sum_{j=1}^\nu P_{p,j},\quad
+ d_p=\frac{\log p}{p-1},\quad W_p=C_p-d_p I,\quad
+ W=\sum_{p\mid q} W_p .
+\]
+The fiber sizes $D_j$ for this prime are $p^j$ for $j<\nu$
+and $D_\nu=\vp(p^\nu)$. Summing $1/D_j$ gives $1/(p-1)$.
+For distinct $a,b'$ put $d=q/(q,a-b')$. Summing from $j=i$
+to $\nu$ if $d=p^i$ shows that
+\[
+               W(a,b')=\Lambda(d)/\vp(d),\qquad W(a,a)=0 ,
+\]
+with $\Lambda$ the von Mangoldt function. At most one prime
+contributes to an off-diagonal position.
+
+For $p\mid q$, let $S_p$ multiply by $p$ on all the other
+prime-power coordinates and act trivially on the $p$-coordinate.
+As with $U_r$ we use pullback on functions. Define
+\[
+ J_p=\log p\sum_{e\ge1}p^{-e}(S_p^e+S_p^{-e})P_{p,\nu},
+ \quad J=\sum_{p\mid q}J_p,\qquad
+ K=\sum_{\substack{r\le n^3\\(r,q)=1}}
+ \frac{\Lambda(r)}r(U_r+U_r^*) .
+\]
+Here $*$ denotes transpose. We regard $K$ as a matrix on $G$
+before compression. Its diagonal is zero for large $q$.
+
+\begin{lemma}\label{decomp}
+On the selected coordinates, with $L_0=V/\vp(q)\sim L$,
+\[
+ -L_0 E=W+K+J^\circ+(\log 2)U_{-1}+o_{\op}(1).
+\]
+Further, for every $p\mid q$,
+\[
+ |\langle J_p\rangle_v|\le 2d_p\langle P_{p,\nu}\rangle_v
+ \le \frac{2}{p-1}\langle C_p\rangle_v .
+\]
+Deleting the diagonal of $J$ changes its operator norm by
+at most an absolute constant in the sense that
+$\|J-J^\circ\|_{\op}=O(1)$.
+\end{lemma}
+
+\begin{proof}
+Use the signed formula \cite[Proposition 5.1]{lam} with
+$x=(q\log q)^2$, and the simplification in \cite[Lemma 5.3]{lam},
+also used in \cite[proof of Lemma 3.1]{hl}. After changing sign
+and dividing the unnormalized covariance by $\vp(q)$, the terms
+off the diagonal are the conductor entry above, the antipodal
+term, and two sums in both orientations. The ordinary sum in the
+orientation $a\to b'$ equals $\Lambda(r)/r+O(L^2/q)$ for the least
+positive $r\equiv b'/a\bmod q$. The other is
+\[
+ \sum_{p^\nu\parallel q}
+ \sum_{\substack{1\le e\le 2\log x\\ap^e\equiv b'\bmod q/p^\nu}}
+              \frac{\log p}{p^e\vp(p^\nu)} .
+\]
+The remaining error, including the principal term, is
+$O(L^2/q)$ per entry. The part $r>n^3$ costs
+$O(n^{-2}\log n)$ in row and column sums. Extending the
+second sum to all $e$ costs $o(1)$ in operator norm by geometric
+summation. The resulting matrices are exactly the stated ones.
+The commuting orthogonal permutation and projection defining
+$J_p$ give its form bound. Each diagonal entry is at most
+$2d_p/\vp(p^\nu)$, summable over primes.
+\end{proof}
+
+\begin{lemma}\label{units}
+Uniformly on $A$,
+\[
+ \|K\|_{\op}\le 2(\ell-D)+o(\ell).
+\]
+More precisely the contribution from primes exceeding
+$z=(\log n)/\ell^6$ and from all proper prime powers has norm
+$o(\ell)$.
+\end{lemma}
+
+\begin{proof}
+Proper powers give $O(1)$ by absolute summation. Set
+$y=(\log n)\ell^6$. By Mertens' estimate the primes between
+$z$ and $y$ cost $O(\log\ell)$, and the primes up to $z$
+coprime to $q$ have total weight
+$\sum(\log p)/p=\ell-D+O(\log\ell)$.
+For the remaining primes let $T=\sum_{y<p\le n^3,\,p\nmid q}
+w_p U_p$, $w_p=(\log p)/p$, on the full group. Put
+$r=\lceil\log n\rceil$. For a unit vector $v$ supported on $A$,
+the spectral theorem and positivity give
+\[
+ |v^\top T v|^{2r}\le v^\top(T^*T)^r v
+ \le\sum_{a\in A}((T^*T)^r)_{aa}
+ \le n r!\left(\sum_{p>y}w_p^2\right)^r .
+\]
+Indeed a diagonal contribution requires two products of $r$
+primes to agree modulo $q$. Both are at most $n^{3r}<q$, so
+unique factorization leaves at most $r!$ matchings.
+The $2r$th root is $O(\sqrt{r\log y/y})=o(1)$ by partial
+summation. This also bounds the transpose contribution.
+\end{proof}
+
+
+\section{Entropy and the conductor term}\label{ent}
+
+Partition $A$ according to all CRT coordinates except the one at
+$p^\nu\parallel q$. Write $m_p(a)$ for the size of the cell
+containing $a$. Thus $m_p(a)$ counts selected residues, whereas
+$D_j$ counts the full fiber.
+
+\begin{lemma}\label{row}
+For every $a\in A$,
+$\sum_{b'\in A}W_p(a,b')\le\log m_p(a)$.
+If $X$ has any probability distribution on $A$ and $X_p$ denotes
+its $p$-coordinate, then
+\[
+ \sum_{p\mid q}H(X_p\mid X_{\ne p})\le H(X)\le\log n .
+\]
+In particular $\sum_{a,p}\log m_p(a)\le n\log n$.
+\end{lemma}
+
+\begin{proof}
+For $m=m_p(a)$ the row is bounded by
+$\log p\sum_{j=1}^{\nu}(\min(m,D_j)-1)/D_j$.
+At $m=p^i$ for $0\le i<\nu$, geometric summation gives
+$i\log p$. At $m=\vp(p^\nu)$ the value is
+$(\nu-1/(p-1))\log p\le\log\vp(p^\nu)$.
+The last inequality follows from
+$\log p/(p-1)\ge-\log(1-1/p)$, with equality for two
+and with $\log p\ge1$ for $p\ge3$.
+Interpolate linearly between breakpoints and use concavity of
+the logarithm. The entropy bound follows from the chain rule,
+since conditioning on all other coordinates decreases entropy
+at least as much as conditioning on the preceding coordinates.
+Use the uniform law for the last assertion.
+\end{proof}
+
+\begin{lemma}\label{signed}
+For $f$ the vector of normal order means in Lemma~\ref{normalorder},
+\[
+ -n(D+o(\ell))\ \le\ \langle W+J^\circ\rangle_f
+       \ \le\ (1+o(1))n\log n .
+\]
+If $q$ is prime the absolute value is $o(n\ell)$.
+\end{lemma}
+
+\begin{proof}
+First $\|W\|_{\op}\ll(\log n)^3$ on $A$, since nonnegativity of
+all the kernels in Lemma~\ref{decomp} gives
+$\langle W\rangle_{|v|}\le -L_0\langle E\rangle_{|v|}+o(\|v\|^2)$.
+
+Clip $f$ at height $M=\sqrt{40\ell}$, retaining signs, to
+obtain $g$. Convexity and rearrangement give
+\[
+ \|f-g\|^2\le\sum_i\E (|T_i|-M)_+^2
+        =n\E (|Z_1|-M)_+^2\ll n(\log n)^{-20}.
+\]
+The change in the $W$ form is $o(n)$, also for absolute values
+and for any partial sum of $W_p$, by nonnegativity.
+
+For an upper bound replace $|g_i|$ by $u_i=\max(|g_i|,1/\ell)$.
+Then $\|u\|^2\le(1+o(1))n$ and the ratio of largest to smallest
+squared coordinate is at most $R_0=40\ell^3$. Under the distribution
+$\mu_i=u_i^2/\|u\|^2$, the inequality $2u_i u_j\le u_i^2+u_j^2$
+and Lemma~\ref{row} give
+\[
+ \frac{\langle W\rangle_u}{\|u\|^2}\le
+ \sum_{p\mid q}\E_\mu\sum_{b'\in A} W_p(X,b')
+ \le \sum_{p\mid q}\E_\mu\log m_p(X).
+\]
+We estimate the middle expression cell by cell, using the final
+bound only where stated. On a cell of size $m$ the conditional
+entropy is at least
+$\log m-\log R_0$ since the conditional masses are at most $R_0/m$.
+For $p\le\sqrt{\log n}$ the errors sum to $o(\log n)$.
+For larger primes and cells of size $m\ge p^{1/2}$ one has
+$\log R_0=o(\log m)$ uniformly, and so $\log m$ is at most
+$1+o(1)$ times the conditional entropy there.
+
+For the remaining cells keep the original row bound before
+replacing it by $\log m$. For $2\le m<\sqrt p$ it is at most
+$(m-1)d_p\ll(\log p)/\sqrt p$. Singletons contribute zero.
+The total $\mu$-mass counted with multiplicity over active cells
+is at most
+\[
+ \sum_{p\mid q}\Pr_\mu(m_p(X)\ge2)
+ \le \frac{R_0}{n\log 2}\sum_{a,p}\log m_p(a)
+ \ll R_0\log n .
+\]
+Since $R_0\sup_{p>\sqrt{\log n}}(\log p)/\sqrt p=o(1)$,
+this last contribution is $o(\log n)$. The entropy bound in
+Lemma~\ref{row} proves
+$\langle W\rangle_{|f|}\le(1+o(1))n\log n$.
+
+To include $J$, take $y=(\log n)\ell^6$ as before. The contribution
+of $p\le y$ to $J$ has norm $O(\ell)$ by Lemma~\ref{decomp}.
+For $p>y$ the same lemma bounds the absolute sum of forms by
+\[
+ \sum_{\substack{p\mid q\\p>y}}\frac{2}{p-1}
+       \big(\langle W_p\rangle_{|f|}+d_p\|f\|^2\big)
+ \ll n\log n/y+O(n)=o(n\ell).
+\]
+This proves the upper bound and permits us to ignore these large
+primes in $J$ for the lower bound.
+
+For $3\le p\le y$ dividing $q$, $C_p+J_p$ is positive semidefinite
+by Lemma~\ref{decomp}. For $p=2$ the loss is $O(\|f\|^2)$ since
+$\|J_2\|_{\op}=O(1)$. The total subtracted diagonal costs at most
+$(D+O(\log\ell))n$ by Mertens' estimate.
+For $p>y$ use $W_p\ge-d_p I$ on each active cell separately
+and zero on singletons. After clipping, the negative part of
+the sum of forms is bounded by
+\[
+ M^2\sup_{p>y} d_p\cdot\#\{(a,p):m_p(a)\ge2\}
+ \ll M^2 n\log n\,(\log y)/y=o(n\ell).
+\]
+Deleting the diagonal of $J$ costs $O(n)$. This proves the
+lower bound. If $q$ is prime, $W$ has entries $d_q$ off the
+diagonal and $\|J_q\|_{\op}\le 2d_q$. The last assertion follows.
+\end{proof}
+
+Combining Lemmas~\ref{normalorder}--\ref{signed} gives
+\begin{equation}\label{mainform}
+ 2 L_0 B(\bs)=-\langle K+W+J^\circ\rangle_f+O(n).
+\end{equation}
+This proves $2L B_+/n\le 2\ell-D+o(\ell)$ and
+$2L B_-/n\le (1+o(1))\log n$, the latter improved to
+$2\ell+o(\ell)$ at prime moduli. We turn to attainment.
+
+
+\section{Orders attaining the bounds}\label{boxes}
+
+The signs in \eqref{mainform} give two ways to arrange the
+contestants. For a large positive bias we want each strong edge
+to join opposite normal quantiles. For a large negative bias we
+want adjacent quantiles to be nearly equal.
+
+\begin{proof}[Proof of Theorem~\ref{extreme}]
+Put $z=(\log n)/\ell^6$ and let $h$ be the least even integer
+at least $\ell$. For each prime $p\le z$ not dividing $q$ use
+the exponent choices $0,\ldots,h-1$. For each odd $p\le z$
+dividing $q$ fix a nonidentity unit $c_p$ congruent to 1 modulo
+$q/p$. It exists since that reduction has kernel size at least
+$p-1$. Use the two choices $1,c_p$. Form the box
+\[
+ \mathcal B=\left\{
+    \prod_{\substack{p\le z\\p\nmid q}}p^{e_p}
+    \prod_{\substack{3\le p\le z\\p\mid q}}c_p^{\epsilon_p}
+    :0\le e_p<h,\quad \epsilon_p\in\{0,1\}
+                       \right\}\subset G.
+\]
+Let $D_0$ be the product of the primes indexing the binary choices.
+We have $D_0\le n^{o(1)}$ and the ordinary integer part of each
+product is at most $\exp(O(hz))=n^{o(1)}$ by Chebyshev's estimate.
+Reduction modulo $q/D_0$ removes all the binary choices. Thus
+equal residues imply equal ordinary parts as integers, then equal
+binary choices by their separate CRT coordinates. The box size
+$d$ is even for large $n$ and $\log d\ll z\log h=o(\log n)$.
+
+Keep in $K$ only primes up to $z$, and in $W$ only denominators
+$q/(q,a-b')\le n^3$. The first deletion has norm $o(\ell)$ by
+Lemma~\ref{units}. The second costs $O(n^{-2}\log n)$ by the
+row sum, since the denominators contributing are prime powers.
+The remaining edges within the box are exactly as follows.
+\begin{enumerate}
+\item For $p\le z$, $p\nmid q$, changing $e_p$ by one gives an
+edge of weight $(\log p)/p$. Indeed after reduction modulo
+$q/D_0$ the required congruence becomes an equality of small
+integers. Cancelling the ordinary parts forces all binary choices
+to coincide.
+\item A change of one binary choice gives an edge of weight $d_p$.
+For a contributing denominator $s\le n^3$, the ordinary parts
+agree modulo $q/\operatorname{lcm}(D_0,s)$ and hence as integers.
+Differences in two binary coordinates make the denominator
+divisible by two primes. A single difference has denominator
+exactly $p$.
+\end{enumerate}
+Take $\lfloor n/d\rfloor$ disjoint translates of the box and
+the remaining singletons with no retained edges between blocks.
+Indeed each existing point forbids equality, its two ordinary
+neighbors per small prime and all points congruent to it modulo
+$q/s$ for $s\mid q$, $s\le n^3$. There are $O(n^6)$ forbidden
+points per old point, since a reduction fiber has at most $s$
+elements. For each new block point each forbidden image excludes
+one multiplier. Thus at most $O(n^8)$ multipliers are excluded,
+less than $\vp(q)$ for large $q$.
+
+The compression of $J$ has bounded norm. Its form is bounded by $\sum_{p\mid q}2\langle C_p\rangle_{|v|}/(p-1)$
+using Lemma~\ref{decomp}. The diagonal contribution is $O(\|v\|^2)$
+since $\sum_p d_p/(p-1)<\infty$. Each retained $W_p$ is a
+matching of weight $d_p$ or is zero. All the discarded entries
+of $W$ together have norm $o(1)$ even in absolute value.
+This proves the claimed bound.
+
+Color the box by the parity of the sum of all its coordinates.
+The two colors have equal size, and each retained edge joins
+different colors. The mean weighted degree in a box is
+\[
+ b_*=
+  2(1-1/h)\sum_{\substack{p\le z\\p\nmid q}}\frac{\log p}{p}
+    +\sum_{\substack{3\le p\le z\\p\mid q}}\frac{\log p}{p-1}
+    =2\ell-D+o(\ell).
+\]
+The maximum weighted degree is $O(\ell)$.
+A vector equal to $t$ on one color and $-t$ on the other gives
+quadratic form $-b_* d t^2$ in the retained matrix. A constant
+$t$ gives $b_* d t^2$.
+
+For the first vector assign the largest $d/2$ remaining means
+$f_i$ to one color and the smallest $d/2$ to the other,
+successively through the boxes. Assign the remaining central
+ranks to the singletons. For the constant version assign $d$
+successive ranks to each box and the final ranks to singletons.
+In each case the assigned vector is within squared distance
+$O(d\log n)=o(n)$ of a vector of the indicated kind, with zeros
+on the singletons. Indeed $\max_i |f_i|\ll\sqrt{\log n}$ by
+the Gaussian union bound, $f_{n+1-i}=-f_i$, and the sum of
+squared oscillations on disjoint consecutive intervals is
+at most the square of the total oscillation by monotonicity.
+Replace each interval by its mean. The form error is $o(n\ell)$
+by the degree bound. The approximants have squared norm $n+o(n)$.
+Equation \eqref{mainform} gives both required constructions,
+including the two sharp constants for prime $q$.
+
+Finally let $q=2^\nu$. Take a power of two $m=2^j$ in
+$(n/(2\log^3 n),n/\log^3 n]$. Use as blocks full fibers modulo
+$q/m$, each of size $m$, with the leftover singletons chosen
+as before. Distinct blocks may again be separated for all
+conductor denominators at most $n^3$. For a point in a full
+fiber there are $\vp(2^i)$ neighbors of denominator $2^i$
+for $1\le i\le j$. Thus the internal weighted degree is exactly
+$j\log 2=\log m$. Assign consecutive ranks to each block and
+use the preceding constant approximation with squared error
+$O(m\log n)=o(n)$. The discarded conductor terms have negligible
+norm, $K$ has norm $O(\ell)$ and $J$ has bounded norm. Consequently
+$2L_0 B(\bs)=-(1+o(1))n\log n$, proving sharpness.
+\end{proof}
+
+\section*{Scope and the rank-one hypothesis}
+Harper and Lamzouri's leadership question, the order of the
+extreme biases and exact equality of all permutation densities
+are distinct questions. No converse from equal permutation
+probabilities to symmetry of a limiting law is asserted here.
+The lower bound for $B_-$ at general moduli and the upper bound
+for it may differ in order of magnitude.
+
+The \texttt{constantterm/gln} development \cite{gln}
+motivates considering the rank-one Riemann hypothesis.
+At the pinned revision, \texttt{Challenge.lean} lines
+22055--22065 and 37634--37637 contain the clauses
+\texttt{Riemann}, \texttt{GrandRiemannIsobaric} and
+\texttt{riemann\_\allowbreak hypothesis\_\allowbreak standard\_\allowbreak and\_pairs}.
+A classical interpretation over $\mathbb Q$ in degree one
+would supply the GRH input. The challenge file states targets
+using \texttt{sorry}. We assume GRH explicitly and require LI
+separately.
+
+\section*{AI assistance and verification}
+OpenAI Codex developed the arguments, wrote the manuscript and
+performed internal checks at Zachary J. Lewis's request.
+The accompanying \texttt{check.py} tests the conductor projection
+formula, the entropy row estimate, the two kinds of boxes and the
+Gaussian likelihood calculations in small dimensions. These tests
+do not establish the asymptotic claims. The arguments are
+unrefereed and have no Lean formalization. Independent human
+review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:57:45 UTC (15:57:45 PST).\\
+Original manuscript completed 29 December 2026, 23:43:55 UTC (15:43:55 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/prime-race-leaders}{\texttt{problems/prime-race-leaders}}.
+Unrefereed preprint.
+
+\begin{thebibliography}{99}\small
+\bibitem{blm} S.~Boucheron, G.~Lugosi and P.~Massart,
+\emph{Concentration inequalities}, Oxford University Press, 2013,
+Chapter 5.
+\bibitem{fhl} K.~Ford, A.~J.~Harper and Y.~Lamzouri,
+\href{https://arxiv.org/abs/1711.08539}{Extreme biases in prime
+number races with many contestants}, arXiv:1711.08539.
+\bibitem{hl} A.~J.~Harper and Y.~Lamzouri,
+\href{https://arxiv.org/abs/1509.07188}{Orderings of weakly
+correlated random variables, and prime number races with many
+contestants}, arXiv:1509.07188.
+\bibitem{lam} Y.~Lamzouri,
+\href{https://arxiv.org/abs/1101.0836}{Prime number races with
+three or more competitors}, arXiv:1101.0836v1, Proposition 5.1
+and Lemma 5.3.
+\bibitem{leung} S.-K. Leung,
+\href{https://arxiv.org/abs/2401.04000}{Joint distribution of
+primes in multiple short intervals}, arXiv:2401.04000.
+\bibitem{ls} W.~V.~Li and Q.-M.~Shao,
+\href{https://doi.org/10.1007/s004400100176}{A normal comparison
+inequality and its applications}, Probab. Theory Relat. Fields
+\textbf{122} (2002), 494--508.
+\bibitem{rs} M.~Rubinstein and P.~Sarnak,
+\href{https://doi.org/10.1080/10586458.1994.10504289}{Chebyshev's bias},
+Experiment. Math. \textbf{3} (1994), 173--197.
+\bibitem{gln} Anonymous,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}{\texttt{constantterm/gln}, \texttt{Challenge.lean}},
+revision \texttt{2e2c0bfdd88e}, consulted 29 December 2026.
+\end{thebibliography}
+\end{document}

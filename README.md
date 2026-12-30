@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-29T23:57:48Z` (`29 December 2026, 23:57:48 UTC` / `15:57:48 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 207 public preprints (1702 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T00:00:30Z` (`30 December 2026, 00:00:30 UTC` / `16:00:30 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 209 public preprints (1724 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -29,7 +29,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
-- **Automorphic Forms and L-functions:** 16 papers
+- **Automorphic Forms and L-functions:** 18 papers
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
 
@@ -101,7 +101,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (207 Preprints)
+## Published Papers (209 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -314,6 +314,8 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 205 | [Tate classes on Hilbert schemes of quadratic twists of K3 surfaces](problems/k3-tate-twists/k3-tate-twists.pdf) | The proposed results give arithmetic thresholds for determinant classes on K3 Hilbert schemes. For families of quadratic twists with a single full odd relation, mixed products of surfaces and Hilbert squares realize every limiting determinant proportion in middle Tate cohomology. | [Code & checks](problems/k3-tate-twists/) | 14 | `2026-12-29 23:56:37Z` | `2026-12-29 23:39:05Z` |
 | 206 | [Recovering the local laws in vertical Sato–Tate](problems/ma-vertical/ma-vertical.pdf) | Proposed solution of Ma’s Conjecture 5.9 for finite-valued products. Classifies subsequential limits of isogeny class sizes and gives a quantitative separation bound. | [Code & checks](problems/ma-vertical/) | 6 | `2026-12-29 23:57:48Z` | `2026-12-29 23:51:06Z` |
 | 207 | [Vertical Sato–Tate in short intervals of traces](problems/short-vertical/short-vertical.pdf) | Uniform short intervals on average over primes, shifted correlations and a Lang–Trotter average with one fixed curve. The exact single-trace coefficient uses additional hypotheses. | [Code & checks](problems/short-vertical/) | 13 | `2026-12-29 23:57:48Z` | `2026-12-29 23:55:12Z` |
+| 208 | [Unbiased prime number races and rigidity of limiting laws](problems/prime-race-rigidity/prime-race-rigidity.pdf) | Under GRH and LI, every sufficiently large race with at least √q (log q)⁷ contestants is biased. Includes a stronger prime-power bound and a classification of equal limiting laws. | [Code & checks](problems/prime-race-rigidity/) | 10 | `2026-12-29 23:57:45Z` | `2026-12-29 23:43:54Z` |
+| 209 | [Leaders and sharp thresholds in prime number races](problems/prime-race-leaders/prime-race-leaders.pdf) | Under GRH and LI, each contestant leads with asymptotic probability 1/n up to full participation. The thresholds for complete orderings differ at primes and powers of two. | [Code & checks](problems/prime-race-leaders/) | 12 | `2026-12-29 23:57:45Z` | `2026-12-29 23:43:55Z` |
 
 ## Lean Proof Status
 
@@ -528,6 +530,8 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 205 | [Tate classes on Hilbert schemes of quadratic twists of K3 surfaces](problems/k3-tate-twists/k3-tate-twists.pdf) | Not yet verified |  |
 | 206 | [Recovering the local laws in vertical Sato–Tate](problems/ma-vertical/ma-vertical.pdf) | Not yet verified |  |
 | 207 | [Vertical Sato–Tate in short intervals of traces](problems/short-vertical/short-vertical.pdf) | Not yet verified |  |
+| 208 | [Unbiased prime number races and rigidity of limiting laws](problems/prime-race-rigidity/prime-race-rigidity.pdf) | Not yet verified |  |
+| 209 | [Leaders and sharp thresholds in prime number races](problems/prime-race-leaders/prime-race-leaders.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

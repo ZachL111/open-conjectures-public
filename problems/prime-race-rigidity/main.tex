@@ -1,0 +1,774 @@
+% Compile twice with pdfLaTeX. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Unbiased prime number races and rigidity of limiting laws},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}}{}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Unbiased prime number races}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\rred}{\mathrm{red}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Unbiased prime number races\\[.15em]and rigidity of limiting laws\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:57:45 UTC (15:57:45 PST)\par}
+\end{center}
+
+\begin{abstract}
+Assume GRH and linear independence for Dirichlet $L$-functions.
+We prove that every sufficiently large modulus $q$ and every
+set of at least $\sqrt q\,(\log q)^7$ contestants give a biased
+prime number race. In fact a three-way subrace witnesses the
+bias. For powers of a fixed prime the upper bound on the size of
+an unbiased race improves to $O_p(q^{1/3}(\log q)^{2/3})$. These are partial
+results on the Rubinstein--Sarnak conjecture for ordering densities.
+We also answer a question of Feuerverger and Martin about equality
+of limiting laws. A single standardized difference law recovers
+the modulus up to doubling an odd number, and the residue ratio
+up to inversion. The proof uses an unconditional separation
+theorem for differently scaled zero multisets.
+\end{abstract}
+
+\section{The two questions}
+
+Write $U_q=(\Z/q\Z)^\times$. Let $A$ consist of $n$ distinct units
+modulo $q$. For $a\in A$ compare the counts $\pi(x;q,a)$ of primes
+up to $x$ in these classes. All probabilities for prime counts
+refer to logarithmic density, the limiting mean of the indicator
+on $[2,X]$ with measure $dx/(x\log X)$ as $X\to\infty$.
+We assume GRH and LI as specified below. Ties have density zero
+by the continuous difference laws of \cite{rs}. A race is
+\emph{unbiased} if all $n!$ strict orders have probability $1/n!$.
+
+\begin{conjecture}[Rubinstein--Sarnak, ordering version]
+For $n\ge3$ a race is unbiased exactly when $n=3$ and the
+contestants form a coset of a subgroup of order three in $U_q$.
+\end{conjecture}
+
+We use the formulation of Lamzouri \cite[Definition 1 and
+Conjecture 1]{lam}. The cosets in question do give unbiased races.
+The open direction asks for necessity. Denote by $P(a,b,c)$
+the probability that $b$ is strictly between $a$ and $c$ in a
+three-way race. Put $L=\log q$.
+
+\begin{theorem}\label{sqrt}
+Assume GRH and LI. For all sufficiently large $q$, if $n\ge\sqrt q\,L^7$, then
+some distinct $a,b,c\in A$ satisfy
+\[
+ \left|P(a,b,c)-\tfrac13\right|\gg
+ \frac{\log X}{LX},\qquad X=(q/n)^2 L^{11}.
+\]
+In particular the race is biased.
+\end{theorem}
+Every subrace of an unbiased race is unbiased by summing over
+extensions of each order \cite[\S1]{lam}. This gives the final
+assertion. Theorem~\ref{powerbias} will improve the size threshold
+for powers of small primes. The proofs for the ordering
+probabilities begin in Section~\ref{angle}.
+
+Lamzouri \cite[Theorems B and C]{lam} constructs biased races
+among classes of the same square status and treats fixed
+representatives with particular ratios or an opposite pair.
+Our size criterion is uniform over the set of contestants.
+We force a small prime ratio inside the set, then compare its
+covariance with that of a second pair. For composite moduli
+we must first control the contribution of induced characters.
+
+\subsection*{Limiting laws}
+For an ordered tuple $A=(a_1,\ldots,a_r)$ of distinct units, $r\ge2$, put
+\[
+ E(x;q,a)=\frac{\log x}{\sqrt x}\bigl(\varphi(q)\pi(x;q,a)-\pi(x)\bigr),
+ \qquad c_q(a)=\#\{u\in U_q:u^2=a\}-1 .
+\]
+Let $\mu_{q,A}$ be the limiting law of $(E(x;q,a_j))_{j=1}^r$
+under logarithmic averaging, and $\rho_{q,A}$ its image under
+\[
+ D(x_1,\ldots,x_r)=(x_1-x_2,\ldots,x_{r-1}-x_r).
+\]
+These are the two laws in \cite[(2--4), (2--20)]{fm}. For claims
+about prime counts we assume GRH and LI in the sense of
+Rubinstein and Sarnak \cite{rs} for the moduli under consideration.
+In particular the nontrivial zeros used in the product formula are
+on the critical line, there are no central zeros, and the positive
+ordinates counted with multiplicity across the characters of each
+modulus are linearly independent over $\Q$. No joint independence
+across different moduli is needed.
+
+Put $q^\rred=q/2$ if $q\equiv2\bmod4$, and $q^\rred=q$ otherwise.
+Reduction identifies $U_q$ with $U_{q^\rred}$. Write
+$c_q(A)=(c_q(a_j))_j$ and use $\varepsilon\nu$ for the distribution
+of $\varepsilon X$ if $X$ has law $\nu$ and $\varepsilon=\pm1$.
+
+\begin{theorem}\label{main}
+Let $A$ modulo $q$ and $B=(b_1,\ldots,b_r)$ modulo $q'$ be as
+above. Then $\rho_{q',B}=\varepsilon\rho_{q,A}$ if and only if
+\begin{enumerate}
+\item $q^\rred=(q')^\rred=Q$,
+\item for some $u\in U_Q$ and a single $\tau\in\{1,-1\}$ we have
+$b_i=u a_i^\tau$ in $U_Q$ for every $i$,
+\item $D c_{q'}(B)=\varepsilon D c_q(A)$.
+\end{enumerate}
+For $\mu_{q',B}=\varepsilon\mu_{q,A}$ the criterion is the same with
+the last condition replaced by $c_{q'}(B)=\varepsilon c_q(A)$.
+\end{theorem}
+
+The question about equalities of laws appears in \cite[\S6, p.~568,
+question (1) under race-game symmetries]{fm}. Their Theorem~2 produces
+symmetries by multiplying and inverting residues, comparing means
+and allowing reflection. Rubinstein and Sarnak \cite[Proposition 3.1]{rs}
+classify full permutation invariance of $\mu$ for a single tuple.
+The issue here is necessity for two arbitrary tuples even after
+projection. The separate laws of the labeled pairwise differences
+determine the projected law and the centered full law. For the
+uncentered full law one further coordinate mean suffices and can
+be necessary. Modulo $7$, the pairs $(1,2)$ and $(3,6)$ have the
+same difference law but opposite nonzero mean vectors.
+
+\section{Separation of scaled zero multisets}
+
+Let $\chi$ be a primitive nonprincipal Dirichlet character. For
+a nontrivial zero $\varrho=\beta+i\gamma$ of $L(s,\chi)$ with
+$\gamma>0$ define
+\[
+ w(\varrho)=\sqrt{\varrho(1-\varrho)},\qquad \Re w(\varrho)>0 .
+\]
+The radicand has positive real part. For $a>0$ let $\calZ_{\chi,a}$
+be the counting measure of $w(\varrho)/a$ in $\C$, with multiplicity.
+Under GRH the points are real and equal to
+$\sqrt{1/4+\gamma^2}/a$. The following assertion needs no hypothesis
+on zeros.
+
+\begin{theorem}\label{sep}
+For a finite family of distinct pairs $(\chi,a)$ as above let
+$\nu=\sum_{\chi,a} b_{\chi,a}\calZ_{\chi,a}$, with complex coefficients
+not all zero. This is a locally finite complex Radon measure.
+There exist $c,C>0$ depending on the family and
+coefficients such that for all sufficiently large $T$ and
+$C\log T\le H\le T$,
+\[
+     |\nu|\{z:T<\Re z<T+H\}\ \ge\ cH ,
+\]
+where $|\nu|$ denotes total variation after cancellation.
+\end{theorem}
+
+\begin{proof}
+For fixed $x>2$ the Dirichlet version of Landau's formula
+\cite[Theorem 1.2]{banks} gives, for $V>U>1$,
+\[
+  \sum_{U<\gamma<V}x^{\varrho}
+    =-\frac{V-U}{2\pi}\Lambda(x)\chi(x)+O_{x,\chi}(\log(2V)),
+\]
+where $\Lambda(x)\chi(x)$ is zero off integral prime powers.
+The constant may depend on $x$, so the distance to the nearest
+other prime power in the uniform estimate causes no loss.
+For fixed $a,t>0$ with $x=\exp(t/a)>2$ we claim
+\begin{equation}\label{four}
+ \int_{T<\Re z<T+H}e^{itz}\,d\calZ_{\chi,a}(z)
+  =-\frac{aH}{2\pi\sqrt x}\Lambda(x)\chi(x)+O_{a,t,\chi}(\log T)
+ \qquad(0<H\le T).
+\end{equation}
+Indeed
+\[
+ w(\varrho)^2=(\gamma-i(\beta-1/2))^2+1/4,\qquad
+ w(\varrho)=\gamma-i(\beta-1/2)+O(1/\gamma).
+\]
+The number of zeros in a unit interval at height $Y$ is
+$O_\chi(\log(2Y))$ for $Y\ge1$ by differencing the zero count
+in \cite[Theorem 1.1]{count}. Hence changing the endpoints to
+$aT<\gamma<a(T+H)$ costs $O(\log T)$, since the summands are bounded.
+In that interval
+$e^{itw(\varrho)/a}=x^{\varrho}/\sqrt{x}+O_{a,t}(1/T)$.
+Summing the error over $O_{a,\chi}((H+1)\log T)$ zeros proves
+\eqref{four}.
+
+Discard zero coefficients and let $a_0$ be the smallest remaining
+scale. Choose a common multiple $M$ of the conductors. Distinct
+primitive characters induce distinct characters on $U_M$ by
+uniqueness of the primitive inducing character. By orthogonality
+there is a $v\in U_M$ with
+\[
+                 B=\sum_{\chi} b_{\chi,a_0}\chi(v)\ne0 .
+\]
+For each larger scale $a$ put $\alpha=a_0/a\in(0,1)$.
+If $\alpha$ is rational, $\ell^\alpha$ is never integral for prime
+$\ell$. If $\alpha$ is irrational, at most two primes $\ell$ make
+$\ell^\alpha$ algebraic. Indeed for three such primes their logarithms
+are linearly independent over $\Q$, as are $1,\alpha$. The six
+exponentials theorem \cite[Theorem 3.6]{six} contradicts algebraicity
+of all six numbers.
+
+By Dirichlet's theorem choose a single prime $\ell\equiv v\bmod M$
+large enough that every $\ell^{a_0/a}>2$ and avoiding the finitely
+many exceptions. Take $t=a_0\log\ell$. In \eqref{four} all larger
+scales have zero main term. The sum over the family is therefore
+\[
+   \int_{T<\Re z<T+H} e^{itz}\,d\nu(z)
+   =-\frac{a_0 B\log\ell}{2\pi\sqrt\ell}H+O(\log T).
+\]
+The integrand has bounded modulus on the support for large $T$ by
+the expansion of $w$. The assertion follows on choosing $C$ large.
+\end{proof}
+
+At a common scale, the prime selection and the use of Landau's
+formula for a finite linear combination already appear in
+\cite[Lemma 3.1]{hex}. The extra step here is to isolate one
+scale in the presence of arbitrary other positive scales,
+even when all transformed supports lie on the real line.
+Banks \cite[Theorem 1.1]{banks} compares two primitive characters
+at a common modulus with uniform conductor bounds. Theorem~\ref{sep}
+allows arbitrary fixed positive dilations and finite combinations.
+It makes no uniform claim in the conductors.
+
+\section{Recovering a difference from its law}
+
+For real weights $f:U_q\to\R$ define
+\[
+  \widehat f(\chi)=\sum_{v\in U_q} f(v)\chi(v).
+\]
+Let $Y_{q,f}$ be the centered limiting random variable for
+$\sum_{v\in U_q} f(v)E(x;q,v)$. The mean before centering is
+$-\sum_v f(v)c_q(v)$. By the Rubinstein--Sarnak formula
+\cite{rs}, in the notation of \cite[(2--13)]{fm}, its centered
+characteristic function is
+\begin{equation}\label{bessel}
+  \prod_{\substack{\chi\bmod q\\ \chi\ne\chi_0}}
+  \ \prod_{\substack{L(1/2+i\gamma,\chi)=0\\\gamma>0}}
+  J_0\left(\frac{2t|\widehat f(\chi)|}{\sqrt{1/4+\gamma^2}}\right).
+\end{equation}
+For a nonprincipal character the zeros in the open critical strip
+are exactly those of its primitive inducing character. The extra
+Euler factors have zeros only on $\Re s=0$.
+
+\begin{lemma}\label{recover}
+The law of $Y_{q,f}$ determines the multiset
+\[
+  \bigl\{(\chi^*,|\widehat f(\chi)|):
+       \chi\bmod q,\ \chi\ne\chi_0,\ \widehat f(\chi)\ne0\bigr\},
+\]
+where $\chi^*$ is the primitive inducing character. Conversely the
+multiset determines the law.
+\end{lemma}
+\begin{proof}
+Removing the zero weights, \eqref{bessel} is a product of
+$J_0(2t/\lambda)$ over the multiset of positive points in the sum
+of the corresponding $\calZ_{\chi^*,|\widehat f(\chi)|}$.
+This multiset is locally finite, bounded away from zero and
+$\sum\lambda^{-2}<\infty$ by the zero count. Thus the product is
+entire, using $J_0(z)=1+O(z^2)$ near zero, and cannot vanish unless
+some factor vanishes.
+
+We adapt the first-zero argument of Rubinstein and Sarnak
+\cite[proof of Proposition 3.1]{rs}. Here the weights are fixed,
+so we will need Theorem~\ref{sep} after recovering the product
+factors. Let $j$ be the first positive zero of $J_0$, which is simple
+\cite[\S10.21(i)]{dlmf}. For a nonempty multiset the first positive
+zero of the product is $j\min\lambda/2$. Its multiplicity gives the
+number of copies of $\min\lambda$. Cancel those factors and repeat.
+Every point is reached after finitely many cancellations by local
+finiteness. Equal laws therefore give equal sums of counting measures,
+including the empty case. Theorem~\ref{sep} forces equality of each
+coefficient after collecting identical pairs. The converse follows
+from \eqref{bessel}.
+\end{proof}
+
+For a fixed modulus this lemma also describes weighted comparisons.
+If $f,g$ have sum zero, their centered laws agree exactly when
+\[
+        \sum_{v\in U_q} f(v)f(vu)
+       =\sum_{v\in U_q} g(v)g(vu)\qquad(u\in U_q).
+\]
+Indeed the Fourier transforms of the two sides are
+$|\widehat f(\chi)|^2$ and $|\widehat g(\chi)|^2$, including the
+vanishing trivial term. Apply finite Fourier inversion and the lemma.
+
+\begin{proposition}\label{pair}
+For $a\ne b$ let $Y(q;a,b)=Y_{q,\mathbf1_a-\mathbf1_b}$,
+where $\mathbf1_a$ denotes the indicator of $\{a\}$.
+For $a'\ne b'$ modulo $q'$ and a real $s>0$,
+\[
+      Y(q;a,b)\ \stackrel{\rm law}= \ s Y(q';a',b')
+\]
+if and only if $q^\rred=(q')^\rred=Q$, $s=1$, and
+$a'/b'=(a/b)^{\pm1}$ in $U_Q$.
+\end{proposition}
+\begin{proof}
+Take $M=\operatorname{lcm}(q,q')$ and regard the dual of $U_q$
+as a subgroup $X_q$ of the dual of $U_M$ by inflation. Primitive
+labels identify the inflated characters unambiguously. For $d=a/b$
+the weights are $|1-\chi(d)|$ and the visible characters are
+$X_q$ outside its proper subgroup $\{\chi:\chi(d)=1\}$. They
+generate $X_q$, since any member of that subgroup is a quotient
+of two characters outside it. Lemma~\ref{recover} thus gives
+$X_q=X_{q'}$.
+
+Their annihilators are the same, so the two reduction maps out of
+$U_M$ have the same kernel. At each prime $\ell\mid M$ the index of
+the local kernel is $\varphi(\ell^e)$ for the exponent $e$ in the
+target modulus, with $\varphi(1)=1$. These indices strictly increase
+with $e$ except for $e=0,1$ at $\ell=2$. The Chinese remainder
+theorem gives exactly the asserted equality of reduced moduli.
+
+Identify the groups with $U_Q$. Lemma~\ref{recover} gives
+$|1-\chi(d)|=s|1-\chi(d')|$ for $d'=a'/b'$ and every $\chi$,
+inserting zeros on both sides. The sums of squares before scaling
+are both $2|U_Q|$ by orthogonality, so $s=1$. Squaring pointwise
+gives $\chi(d)+\chi(d^{-1})=\chi(d')+\chi((d')^{-1})$. Fourier
+inversion gives equality of the unordered pairs with multiplicities.
+Conversely the stated conditions give identical labeled weights.
+\end{proof}
+
+\section{From pairs to tuples}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Either equality of laws implies the asserted mean condition. Each
+pairwise difference is a sum of consecutive differences, up to sign.
+Since \eqref{bessel} is even, reflection has no effect on the centered
+scalar laws. Proposition~\ref{pair} gives a common reduced modulus $Q$
+and, for all $i,j$,
+\[
+         b_i/b_j\ \in\ \{a_i/a_j,a_j/a_i\}\qquad\text{in }U_Q .
+\]
+Put $x_i=a_i/a_1$ and $y_i=b_i/b_1$. Each $y_i=x_i^{\pm1}$.
+If $y_i=x_i$ and $y_j=x_j^{-1}$, the relation for this pair
+gives $x_ix_j=x_i/x_j$ or $x_ix_j=x_j/x_i$. Thus $x_i^2=1$
+or $x_j^2=1$. All signs can be chosen equal, giving (2).
+
+Conversely a translation and simultaneous inversion multiply
+$\sum_i t_i\chi(a_i)$ for real $t_i$ by a unit complex number,
+possibly after conjugation. Thus all its absolute values are
+unchanged. Reduction from twice an odd modulus preserves the
+primitive character labels as well as the square-root counts.
+Equation~\eqref{bessel} for arbitrary linear combinations gives
+the same centered joint law, invariant also under reflection.
+For consecutive differences take weights $D^{\top}t$.
+Restoring the means proves both assertions.
+\end{proof}
+
+\begin{corollary}
+The centered law of the consecutive differences is invariant under
+all permutations of the underlying contestants exactly for $r=2$
+or for a coset of a subgroup of order three when $r=3$. For the
+uncentered projected law one must additionally require equal
+$c_q(a_i)$, automatic in the order-three case.
+\end{corollary}
+\begin{proof}
+Here a permutation acts by the induced linear map on differences,
+well defined since the kernel of $D$ is the constant line.
+Full symmetry makes all pair ratios equal up to inversion. Fixing
+one contestant leaves at most two others. If there are two, after
+translation the tuple is $(1,u,u^{-1})$, and $u^2=u^{\pm1}$
+forces $u^3=1$. Translations by $u$ and inversion generate every
+permutation in this case. Elements of order three are squares.
+For uncentered invariance, permuting the vector of means may only
+add a constant vector, necessarily zero by summing the entries.
+\end{proof}
+
+A law determines the mass of every ordering chamber. The converse
+for these arithmetic distributions is a different problem. In
+particular we do not infer a classification of all unbiased races
+from the equality of the $r!$ chamber masses. This distinction is
+also made in \cite[\S6, question (2) on p.~568]{fm}.
+
+\section{Three contestants and a Euclidean triangle}\label{angle}
+
+From now on we work directly with ordering probabilities. Write
+$V$ for the variance of any coordinate of $\mu_{q,A}$, and
+$B_q(a,b)$ for the covariance of two coordinates. We use
+\cite[\S2 and Proposition 5.1]{lam} in the form
+\[
+ V\sim\varphi(q)L,\qquad
+ H(a,b)=-B_q(a,b)/\varphi(q)\ll1\quad (a\ne b).
+\]
+For a set $A$ of at least three contestants put
+$\Delta(A)=\max_{a,b,c}|P(a,b,c)-1/3|$, over ordered triples
+of distinct members.
+
+\begin{lemma}\label{triangle}
+If all members of $A$ have the same square status, then for
+any two unordered pairs of distinct members,
+\begin{equation}\label{flat}
+  |H(a,b)-H(u,v)|\ll L\Delta(A)+L^2/q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a triple. Its three means agree. Divide the three centered
+coordinates by $\sqrt V$ and let $Y$ be the two differences
+of the middle coordinate $b$ with $a,c$, taken in that order.
+The $3$ by $3$ correlation matrix $R$ is $I+O(1/L)$, so
+$\Sigma=\operatorname{Cov}Y$ has eigenvalues bounded above and
+away from zero.
+
+Lin and Martin \cite[\S9]{lm} give the equivalent three-way
+Gaussian orthant formula with a power-saving error. We need
+an explicit error at the scale of two potentially very close
+covariances. We obtain it directly on the difference plane. By \eqref{bessel},
+the characteristic function of $Y$ at $t\in\R^2$ is a product of
+$J_0(u_j)$ with $u_j\ge0$ and
+\[
+ \sum_j u_j^2=2t^\top\Sigma t,\qquad
+ \max_j u_j^2\ll\|t\|^2/V .
+\]
+The first equality follows by adding the independent variances
+$u_j^2/2$ of the projections of the phases. The second follows
+from $1/4+\gamma^2\ge1/4$.
+For $\|t\|\le L$ the logarithm of the product is
+$-t^\top\Sigma t/2+O(\|t\|^4/V)$ by Taylor expansion.
+The integral of the absolute difference from the corresponding
+Gaussian characteristic function on this disk is $O(1/V)$.
+
+For real $u$ we have $|J_0(u)|\le(1+c u^2)^{-1/4}$ with some
+absolute $c>0$. This follows from Taylor expansion at zero,
+strict inequality $|J_0(u)|<1$ off zero by the phase integral,
+and the large-argument estimate in \cite[\S10.17]{dlmf}.
+On $[0,T]$ concavity gives
+$\log(1+cx)\ge(x/T)\log(1+cT)$. Taking
+$T=C\|t\|^2/V$ with sufficiently large $C$ bounds the product by
+\[
+       (1+c_1\|t\|^2/V)^{-c_2 V}.
+\]
+Its integral outside the disk is $O(\exp(-c_3L^2))$ by polar
+integration, as is the Gaussian tail there.
+Fourier inversion gives a uniform density error $O(1/V)$.
+Integrate over $[-K\sqrt L,K\sqrt L]^2$ with $K$ large and fixed.
+The probability outside is $O(q^{-3})$ for either law. Indeed a
+single projection with amplitude $u$ has moment generating function
+$\sum_{k\ge0}(su/2)^{2k}/(k!)^2\le\exp(s^2u^2/4)$, and the
+squared amplitudes are summable. Thus the probability error on
+any measurable set is $O(L/V)$.
+
+Realize $R$ as the Gram matrix of three unit vectors
+$v_a,v_b,v_c$. The Gaussian differences are projections of
+a standard Gaussian onto $v_b-v_a$ and $v_b-v_c$. The signs are
+opposite with probability $\theta_b/\pi$, where $\theta_b$ is
+the interior angle at $v_b$, by rotational invariance in their
+plane. Thus
+\[
+   |\theta_b-\pi/3|\ll \Delta(A)+L/V ,
+\]
+and likewise at the other vertices. Each side is bounded and
+bounded away from zero and the angles tend uniformly to $\pi/3$
+since $R=I+O(1/L)$. By the sine law the squared side lengths
+differ by $O(\Delta(A)+L/V)$. But
+$\|v_a-v_b\|^2=2+2\varphi(q)H(a,b)/V$.
+This proves \eqref{flat} within a triple, since
+$L/\varphi(q)\ll L^2/q$. Use one intermediate edge for two
+disjoint pairs.
+\end{proof}
+
+For any unbiased race all members have the same square status by
+the two-way criterion \cite{rs}. To apply Lemma~\ref{triangle}
+without assuming unbiasedness we can always retain at least half
+the contestants by restricting to a single status.
+
+\section{A size bound for unbiased races}\label{sizes}
+
+For $a\ne b$ write $x,y$ for the least positive representatives of
+$b/a,a/b$ modulo $q$. Put $s=q/\gcd(a-b,q)$ and
+\[
+ W(a,b)=\frac{\Lambda(s)}{\varphi(s)},\qquad
+ K(a,b)=\frac{\Lambda(x)}x+\frac{\Lambda(y)}y .
+\]
+For each $p^\nu\parallel q$ put $t_p=q/p^\nu$ and
+\[
+ J_p(a,b)=\frac{\log p}{\varphi(p^\nu)}
+ \sum_{e=1}^{\lfloor10L\rfloor}
+ \frac{\mathbf1_{ap^e\equiv b\bmod t_p}+
+       \mathbf1_{bp^e\equiv a\bmod t_p}}{p^e},
+ \qquad J=\sum_{p\mid q}J_p .
+\]
+By \cite[Proposition 5.1 and Lemma 5.3]{lam},
+\begin{equation}\label{arith}
+ H(a,b)=W(a,b)+K(a,b)+J(a,b)
+          +(\log2)\mathbf1_{\{a=-b\}}+O(L^2/q).
+\end{equation}
+Indeed for the smoothing parameter $z=(q\log q)^2$ the first
+term in each ordinary progression gives its least representative
+up to $O(L/z)$. The remaining terms up to $2z\log z$ contribute
+$O(L^2/q)$ by harmonic summation. Extending the local sums
+from $2\log z$ to $10L$ costs $O(L^2/q)$ by geometric summation.
+The term $O(L)/\varphi(q)$ is absorbed. All four explicit terms
+are nonnegative.
+
+\begin{lemma}\label{mix}
+For $S\subset U_q$ of size $m$ and $2\le z<q$ let
+$N_S(r)=\#\{a\in S:ra\in S\}$. Then
+\[
+ \sum_{r\le z}\Lambda(r)N_S(r)
+   =\frac{m^2 z}{\varphi(q)}+O(m\sqrt z\,L^2).
+\]
+\end{lemma}
+\begin{proof}
+By character orthogonality the left side equals
+\[
+ \frac1{\varphi(q)}\sum_{\chi\bmod q}
+   \left|\sum_{a\in S}\chi(a)\right|^2
+   \sum_{r\le z}\Lambda(r)\chi(r) .
+\]
+Under GRH the inner sum is $\mathbf1_{\chi=\chi_0}z+
+O(\sqrt z\,L^2)$ by \cite[Theorem 13.7]{mv}. The squared
+coefficients sum to $m\varphi(q)$ by orthogonality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sqrt}]
+Retain a set $A_0$ of at least $n/2$ contestants of one square
+status. Take $X$ as in the theorem and put $Y=XL$. Then
+$L^{11}\le X\le q/L^3$ and $Y\le q/L^2$.
+We use two consequences of Lemma~\ref{mix} for any
+$S\subset A_0$ of size $m\ge n/(2L^3)$.
+
+First, some pair in $S$ has a ratio represented by a prime
+in $(X,2X]$. The main term on this interval dominates the error
+since $m\sqrt X/\varphi(q)\ge L^{5/2}/2$. Proper powers contribute
+$O(m\sqrt X\,L^2)$ by direct counting. Secondly, there are
+$o(m^2/L)$ ordered pairs in $S$ having a ratio in either direction
+represented by a prime power at most $Y$. Indeed their number is
+\[
+ \ll m^2 Y/\varphi(q)+m\sqrt Y\,L^2=o(m^2/L)
+\]
+since $\sqrt Y\,L^2/m\le 2qL^{11}/n^2\le2/L^3$,
+$\Lambda(r)\ge\log 2$ on prime powers,
+$q/\varphi(q)\ll\log L$ and the lower bound on $m$.
+The antipodal pairs number at most $m$.
+
+We now construct such a set $S$ and a number $w\ge0$ for which
+\[
+ W+J\ge w\quad\text{on all distinct pairs of }S,\qquad
+ W+J=w\quad\text{on }\gg m^2/L\text{ ordered pairs}.
+\]
+The equality here uses the truncated $J$ above.
+
+If every reduction fiber modulo $t_p$ for every $p\mid q$
+contains fewer than $n/L^3$ members of $A_0$, take $S=A_0$ and
+$w=0$. For fixed $a$, a nonzero $W(a,b)$ requires $a=b\bmod t_p$
+for some $p$. Each summand of $J$ also prescribes one such fiber
+for $b$, since $p$ is invertible modulo $t_p$. In total there
+are $O(L^2)$ fibers to avoid. They exclude $O(n/L)=o(n)$
+choices per row.
+
+Otherwise fix a prime $p$ and a fiber containing $m_0\ge n/L^3$
+members. Within this fiber reveal the $p$-coordinate one digit at
+a time, starting with reduction modulo $p$. At each step pass to
+the largest child. Starting with $m_0$, the sizes fall to one
+after $\nu\le L/\log 2$ steps. Up to and including the first
+step at which the size drops below $m_0/2$, some step loses
+$\gg m_0/L$ points. Take $S$ to be the parent at this step,
+of size $m\ge m_0/2$. If its child sizes are $m_i$, the number
+of ordered cross pairs is
+$m^2-\sum_i m_i^2\ge m(m-\max_i m_i)\gg m^2/L$.
+
+Suppose the parent fixes $j$ digits. Cross pairs have
+$s=p^{\nu-j}$, whereas all other distinct pairs have a smaller
+positive power of $p$ for $s$. Thus $W$ takes its minimum
+$\log p/\varphi(p^{\nu-j})$ on cross pairs. Also $J_p$ is
+constant on the fiber since $a\equiv b\bmod t_p$ and $a$ is
+a unit. Let $w$ be the sum of these two values. For any other
+prime $\ell\mid q$, each summand of $J_\ell$ specifies at most
+one $b$ for fixed $a$ in $S$, as it prescribes the entire
+$p$-coordinate and the other coordinates are fixed. Removing
+$O(mL^2)$ pairs leaves $\gg m^2/L$ cross pairs with $W+J=w$.
+This proves the construction.
+
+On the prime-ratio pair found in $S$, \eqref{arith} gives
+$H\ge w+(\log X)/(2X)-O(L^2/q)$. Among the equality pairs take
+one avoiding both small prime powers and antipodes. It has
+$H\le w+2\log Y/Y+O(L^2/q)$. Since $\log Y/Y=o(\log X/X)$
+and $L^2/q=o(\log X/X)$, Lemma~\ref{triangle} forces
+$\Delta(A)\ge\Delta(S)\gg\log X/(LX)$.
+\end{proof}
+
+The argument leaves the fixed three-contestant case of
+Conjecture A open in general. The next result covers some such
+triples and gives a smaller size threshold for powers of small primes.
+
+\section{Prime power moduli}\label{primepowers}
+
+\begin{theorem}\label{powerbias}
+Assume GRH and LI. Let $q=p^\nu$ and suppose that $A$ gives
+an unbiased race with $n\ge3$ contestants. Then
+\[
+                   n\ll (qp^2\nu^2)^{1/3}.
+\]
+Moreover there is an absolute constant $C_0$ such that, if
+$D=\max_{a\ne b\in A}\gcd(a-b,q)>C_0(q\nu)^{2/3}$,
+all contestants are congruent modulo $D$ and $n\le p$.
+In particular, for $q=2^\nu$ a triple containing a pair above
+this gcd threshold gives a biased race.
+\end{theorem}
+
+For fixed $p$ the size bound is $O_p(q^{1/3}(\log q)^{2/3})$.
+When $\nu=1$ it is trivial, and Theorem~\ref{sqrt} is stronger.
+
+\begin{proof}
+Choose $a,b$ attaining $D$. Here $D$ is a power of $p$ strictly
+below $q$, possibly $1$, so $pD\mid q$. No two contestants agree
+modulo $pD$ by maximality. Hence $n\le pD$, and at most $p$
+contestants agree with $a$ modulo $D$.
+
+It suffices to consider large $q$, with $\nu\ge2$ and
+$D\ge q^{1/6}$. Indeed for $\nu=1$ we have $D=1$, and for
+$\nu\ge2$ the inequality $D<q^{1/6}$ gives
+$n\le pD<p(q/p)^{1/3}$. In either case the additional condition
+on $D$ cannot hold. All bounded exceptions can be absorbed in
+the constants.
+
+For $d=\gcd(u-v,q)$ the conductor term in \eqref{arith} equals
+$d\log p/\varphi(q)$, since $q/d$ is a positive power of $p$.
+The term $J$ is bounded by $2\log p/((p-1)\varphi(q))$ by the
+geometric series. Thus, writing $x,y$ for the least positive
+representatives of $v/u,u/v$ modulo $q$, respectively, we have
+\[
+ H(u,v)=\frac{d\log p}{\varphi(q)}
+   +\frac{\Lambda(x)}x+\frac{\Lambda(y)}y
+   +(\log 2)\mathbf1_{\{u=-v\}}+O(L^2/q).
+\]
+Set $M=H(a,b)$. All explicit terms are nonnegative, so
+$M\ge (1-o(1))D\log p/\varphi(q)$. Since $\Delta(A)=0$,
+\eqref{flat} gives $H(u,v)=(1+o(1))M$ uniformly on all pairs.
+
+Consider $c\in A$ outside the common class of $a,b$ modulo $D$.
+Both $\gcd(c-a,q)$ and $\gcd(c-b,q)$ are at most $D/p$.
+The conductor term on either edge is at most $(1+o(1))M/p$.
+On a nonantipodal edge the two ratio terms therefore sum to
+at least $(1/2-o(1))M$ and at most $(1+o(1))M$. Choose the
+larger term. Its representative $r$ is a prime power with
+\begin{equation}\label{select}
+          M/8\le \Lambda(r)/r\le 2M,\qquad
+          r\le X=Cq\nu/D
+\end{equation}
+for an absolute $C$, using $\Lambda(r)\le L=\nu\log p$.
+
+Exclude for now the at most two choices $c=-a,-b$. Let $x,y$
+be the representatives selected in \eqref{select} for the edges
+to $a,b$, respectively. Thus $x$ represents either $c/a$ or $a/c$
+and $y$ either $c/b$ or $b/c$. For each of the four choices of
+orientations, $x$ determines $c$. With $v=b/a$ or $a/b$, we have
+either $x\equiv vy\bmod q$ or $xy\equiv v\bmod q$.
+In both cases $\gcd(v-1,q)=D$.
+
+In the first case write $x-y=jD$. There are $O(1+X/D)$ choices
+for $j$, and $(v-1)y\equiv jD\bmod q$ specifies one class modulo
+$q/D$. This gives
+\[
+   O\big((1+X/D)(1+XD/q)\big)=O(\nu+q\nu^2/D^2)
+\]
+possible pairs. In the second case there are $O(1+X^2/q)$ possible
+products. Each has at most five ordered factorizations satisfying
+\eqref{select}. Indeed a product with two distinct prime divisors
+forces the two prime powers up to interchange. For a product
+$\ell^k$ the two factors $\ell^i,\ell^{k-i}$ have the same
+von Mangoldt weight. By \eqref{select} their ratio lies in
+$[1/16,16]$, whence $|2i-k|\le4$. This proves the count.
+
+Including the common class and the two exceptions, we obtain
+\[
+       n\le p+2+O(\nu+q\nu^2/D^2)
+         \le p+2+O(\nu+q\nu^2p^2/n^2).
+\]
+As $p+\nu\ll(qp^2\nu^2)^{1/3}$, either $n\ll p+\nu$
+or $n^3\ll qp^2\nu^2$. This proves the size bound.
+
+Finally let $D>C_0(q\nu)^{2/3}$ with $C_0$ sufficiently large,
+so $X^2<D$. If an outside $c$ equals $-a$ or $-b$, its ratio
+with the other contestant in either orientation is $-1\bmod D$.
+This nonantipodal edge requires a representative at least $D-1>X$,
+contrary to \eqref{select}. Otherwise $x\equiv vy\bmod q$ forces
+$x=y$ by reduction modulo $D$. Since $y$ is a unit this would
+give $v=1$. Finally $xy\equiv v\bmod q$ forces $xy=1$ by the
+same reduction, again impossible. Thus all contestants lie in
+the common class, which contains at most $p$ of them.
+\end{proof}
+
+\section*{AI assistance and verification}
+OpenAI Codex developed the argument at Zachary J. Lewis's request.
+The accompanying \texttt{check.py} tests the common inversion
+criterion, branch counts, prime-power congruences and the
+Gaussian angle identity. These finite tests do not establish the
+asymptotic claims. There is no Lean formalization.
+Theorem~\ref{sep} is independent of the conjectures used in the
+application. No proposed formal proof of GRH is used.
+Independent review and confirmation of priority remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:57:45 UTC (15:57:45 PST).\\
+Original manuscript completed 29 December 2026, 23:43:54 UTC (15:43:54 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/prime-race-rigidity}{\texttt{problems/prime-race-rigidity}}.
+Unrefereed preprint.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
+\bibitem{banks} W.~D. Banks,
+\href{https://doi.org/10.5486/PMD.2025.9899}{Comparing zeros of distinct Dirichlet $L$-functions},
+Publ. Math. Debrecen \textbf{106} (2025), 327--335.
+\href{https://arxiv.org/abs/2302.07073v2}{arXiv:2302.07073v2}, Theorem 1.2.
+\bibitem{count} M.~A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer,
+\href{https://arxiv.org/abs/2005.02989}{Counting zeros of Dirichlet $L$-functions},
+arXiv:2005.02989, Theorem 1.1.
+\bibitem{fm} A. Feuerverger and G. Martin,
+\href{https://doi.org/10.1080/10586458.2000.10504659}{Biases in the Shanks--R\'enyi prime number race},
+Experiment. Math. \textbf{9} (2000), 535--570.
+\href{https://utstat.toronto.edu/andrey/pubs/PrimesRace2.pdf}{Author's copy}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.21}{\S10.21(i), Zeros} and \href{https://dlmf.nist.gov/10.17}{\S10.17, Large-argument expansions}.
+\bibitem{hex} GPT-6 Astra and Gemini 4 Neon,
+\href{https://hexagonmath.org/pdf/2612.00259v2}{Nonconstant residue weights force natural boundaries for Euler products},
+Hexagon 2612.00259v2 (2026), Lemma 3.1.
+\bibitem{lam} Y.~Lamzouri,
+\href{https://arxiv.org/abs/1101.0836}{Prime number races with
+three or more competitors}, arXiv:1101.0836v1.
+\bibitem{lm} J.~Lin and G.~Martin,
+\href{https://arxiv.org/abs/1908.10902}{Densities in certain
+three-way prime number races}, arXiv:1908.10902, \S9.
+\bibitem{mv} H.~L. Montgomery and R.~C. Vaughan,
+\emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge University Press, 2007, Theorem 13.7.
+\bibitem{rs} M. Rubinstein and P. Sarnak,
+\href{https://doi.org/10.1080/10586458.1994.10504289}{Chebyshev's bias},
+Experiment. Math. \textbf{3} (1994), 173--197.
+\bibitem{six} P. Sankaran,
+\href{https://indianmathsoc.org/ms/mathstudent-part-1-2022.pdf}{Transcendental numbers},
+Math. Student \textbf{91} (2022), nos.~1--2, 209--217,
+Theorem 3.6 and Example 3.7.
+\end{thebibliography}
+\end{document}
+

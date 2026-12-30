@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-29T23:57:48Z` (`2026-12-29T15:57:48-08:00`)
+Last updated: `2026-12-30T00:00:30Z` (`2026-12-29T16:00:30-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 207 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 209 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -821,6 +821,15 @@ Run `sh verify.sh` from each paper directory with Python 3.10 or later. Both scr
 | [206. Recovering the local laws in vertical Sato–Tate](problems/ma-vertical/) | Certifies two Mellin zero disks by rational inequalities and tail bounds. The analytic arguments, including the Wasserstein estimate, are written proofs. |
 | [207. Vertical Sato–Tate in short intervals of traces](problems/short-vertical/) | Checks complete character sums, translation maxima, matrix counts and shifted correlations. Theorem 1(3) and the exact asymptotics in Theorem 8 specify additional assumptions. |
 
+### Preprints 208 and 209
+
+Run `sh verify.sh` in each paper directory with Python 3.10 or newer. Both use the standard library. The finite tests cover the identities listed below. All prime-race probability results assume GRH and linear independence, and the analytic proofs have no Lean verification.
+
+| Paper | Checks |
+|---|---|
+| [208. Unbiased prime number races and rigidity of limiting laws](problems/prime-race-rigidity/) | Enumerates normalized triples, checks congruence fibers and selected prime-power factorizations, and compares Gaussian angles with quadrant probabilities. |
+| [209. Leaders and sharp thresholds in prime number races](problems/prime-race-leaders/) | Tests the conductor formula, congruence classes, entropy bounds, extremal constructions and Gaussian ordering calculations. The optional source audit locates the pinned challenge statements. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -838,4 +847,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 207 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 209 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
