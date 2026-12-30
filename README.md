@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T00:03:29Z` (`30 December 2026, 00:03:29 UTC` / `29 December, 16:03:29 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 210 public preprints (1745 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T00:05:59Z` (`30 December 2026, 00:05:59 UTC` / `29 December 2026, 16:05:59 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 211 public preprints (1760 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -29,7 +29,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
-- **Automorphic Forms and L-functions:** 19 papers
+- **Automorphic Forms and L-functions:** 20 papers
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
 
@@ -101,7 +101,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (210 Preprints)
+## Published Papers (211 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -317,6 +317,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 208 | [Unbiased prime number races and rigidity of limiting laws](problems/prime-race-rigidity/prime-race-rigidity.pdf) | Under GRH and LI, every sufficiently large race with at least √q (log q)⁷ contestants is biased. Includes a stronger prime-power bound and a classification of equal limiting laws. | [Code & checks](problems/prime-race-rigidity/) | 10 | `2026-12-29 23:57:45Z` | `2026-12-29 23:43:54Z` |
 | 209 | [Leaders and sharp thresholds in prime number races](problems/prime-race-leaders/prime-race-leaders.pdf) | Under GRH and LI, each contestant leads with asymptotic probability 1/n up to full participation. The thresholds for complete orderings differ at primes and powers of two. | [Code & checks](problems/prime-race-leaders/) | 12 | `2026-12-29 23:57:45Z` | `2026-12-29 23:43:55Z` |
 | 210 | [Random waves high in the modular cusp](problems/cusp-random-waves/cusp-random-waves.pdf) | A Gaussian field limit and a sharp horizontal sampling criterion at typical moving heights for a density-one family of Hecke–Maass forms. Rare heights change the fourth and higher moments. The fixed-region conjecture remains open. | [Code & checks](problems/cusp-random-waves/) | 21 | `2026-12-30 00:03:29Z` | `2026-12-29 23:44:02Z` |
+| 211 | [Simultaneous gaps at the symmetry point](problems/joint-gaps/joint-gaps.pdf) | Conditional joint gaps for four real characters twisted by a common prime. Exact symplectic marginals and all fixed-bandwidth factorial statistics allow changes to the joint first-point law. | [Code & checks](problems/joint-gaps/) | 15 | `2026-12-30 00:04:26Z` | `2026-12-29 23:54:17Z` |
 
 ## Lean Proof Status
 
@@ -534,6 +535,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 208 | [Unbiased prime number races and rigidity of limiting laws](problems/prime-race-rigidity/prime-race-rigidity.pdf) | Not yet verified |  |
 | 209 | [Leaders and sharp thresholds in prime number races](problems/prime-race-leaders/prime-race-leaders.pdf) | Not yet verified |  |
 | 210 | [Random waves high in the modular cusp](problems/cusp-random-waves/cusp-random-waves.pdf) | Not yet verified |  |
+| 211 | [Simultaneous gaps at the symmetry point](problems/joint-gaps/joint-gaps.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 
