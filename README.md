@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T12:52:49Z` (`30 December 2026, 12:52:49 UTC` / `30 December 2026, 04:52:49 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 215 public preprints (1804 pages total), 62 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T13:07:02Z` (`30 December 2026, 13:07:02 UTC` / `30 December 2026, 05:07:02 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 216 public preprints (1813 pages total), 62 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -28,7 +28,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
-- **Extremal and Additive Number Theory:** 21 papers
+- **Extremal and Additive Number Theory:** 22 papers
 - **Automorphic Forms and L-functions:** 22 papers
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
@@ -103,7 +103,7 @@ All 62 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | [`problems/abelian-saturation/lean`](problems/abelian-saturation/lean/) | Lean 4.33.1 (Mathlib) · Theorems 1 and 2, the binary counting identity and the impossibility of binary quadratic saturation. |
 
-## Published Papers (215 Preprints)
+## Published Papers (216 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -324,6 +324,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 213 | [Exact local traces and prime zeros in the weight-twelve Hecke recurrence](problems/exact-traces/exact-traces.pdf) | Under Dirichlet GRH, integral sequences attain the character bound for prime zeros with exact local traces and determinants. The matrices need not come from a Galois representation. Lehmer’s conjecture remains open. | [Code & checks](problems/exact-traces/) | 11 | `2026-12-30 00:07:24Z` | `2026-12-30 00:05:20Z` |
 | 214 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | Three letters are necessary and sufficient for quadratic abelian saturation. A dyadic summability criterion characterizes all attainable nondecreasing binary rates. | [Code & checks](problems/abelian-saturation/) · [Lean](problems/abelian-saturation/lean/) | 7 | `2026-12-30 12:43:25Z` | `2026-12-30 12:34:47Z` |
 | 215 | [The largest modulus in a disjoint covering system with one repeated modulus](problems/hashimoto/hashimoto.pdf) | An exact five-candidate formula solves Hashimoto’s extremal problem. Every nontrivial maximizer uses only primes 2 and 3. The bound proves completeness of the 395 lists through 32 repetitions. | [Code & checks](problems/hashimoto/) | 12 | `2026-12-30 12:52:49Z` | `2026-12-30 12:33:28Z` |
+| 216 | [Prime divisors in saturated disjoint covering systems](problems/beebee/beebee.pdf) | A uniform linear deficit bound answers Beebee’s and Fraenkel–Simpson’s questions on saturated disjoint systems with distinct moduli. The proof also bounds the reciprocal sum over large prime factors under bounded overlap. | [Code & checks](problems/beebee/) | 9 | `2026-12-30 13:07:02Z` | `2026-12-30 12:58:08Z` |
 
 ## Lean Proof Status
 
@@ -546,6 +547,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 213 | [Exact local traces and prime zeros in the weight-twelve Hecke recurrence](problems/exact-traces/exact-traces.pdf) | Not yet verified |  |
 | 214 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | Both main theorems proved in full. The two corollaries are outside Lean except for binary quadratic impossibility. | [`Saturation`](problems/abelian-saturation/lean/Saturation.lean) |
 | 215 | [The largest modulus in a disjoint covering system with one repeated modulus](problems/hashimoto/hashimoto.pdf) | Not yet verified |  |
+| 216 | [Prime divisors in saturated disjoint covering systems](problems/beebee/beebee.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 
