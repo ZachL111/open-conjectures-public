@@ -1,0 +1,496 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Abelian saturation on two and three letters},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Abelian saturation on two and three letters}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Par}{\operatorname{Par}}
+\newcommand{\release}{Published 30 December 2026, 12:43:25 UTC (30 December, 04:43:25 PST)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Abelian saturation on two and three letters\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research $\cdot$ Lean 4 proofs\par}
+\end{center}
+
+\begin{abstract}
+We prove that three letters suffice for an infinite word in which
+every length-$n$ window contains factors with at least $2^{-44}n^2$
+distinct letter-count vectors. This is the smallest possible alphabet.
+The construction uses two digit-dependent sums and one finite
+averaging argument that controls all positions and scales.
+For binary words we characterize every attainable nondecreasing
+lower bound $f$, up to a constant factor, by the convergence of
+$\sum_{k\ge0}f(2^k)/4^k$. In particular the binary rate
+$n^2/(\log(n+2))^\alpha$ is attainable exactly when $\alpha>1$.
+\end{abstract}
+
+\section{The two thresholds}
+
+Let $\N=\{0,1,\ldots\}$. A factor of a word is a consecutive block of letters.
+The \emph{Parikh vector} of a finite word counts occurrences of each letter.
+For instance $010$ and $100$ have the same vector, while $01$ has a different
+one. For $w\colon\N\to\Sigma$ and a window $[a,a+n)$ put
+\[
+ S_w(a,n)=
+ \#\big\{\Par(w[a+i,a+i+d)) : 0\le i<n,\ 1\le d\le n-i\big\}.
+\]
+Only nonempty factors count. A word $w$ \emph{attains} $f$ if there is a
+constant $c>0$ such that $S_w(a,n)\ge c f(n)$ for every $a\ge0$, $n\ge1$.
+This is abelian $f(n)$-saturation in the sense of \cite[\S2]{ackps}.
+One may equivalently require the inequality only for all sufficiently large
+$n$, since every nonempty window contributes at least one vector.
+
+\begin{theorem}\label{t:ternary}
+There exists a word $w\colon\N\to\{0,1,2\}$ such that
+$S_w(a,n)\ge 2^{-44}n^2$ for every $a,n\in\N$.
+\end{theorem}
+
+\begin{theorem}\label{t:binary}
+For a nondecreasing function $f\colon\N\to[0,\infty)$, a binary infinite
+word attaining $f$ exists if and only if
+\begin{equation}\label{eq:criterion}
+                  \sum_{k=0}^\infty \frac{f(2^k)}{4^k}<\infty .
+\end{equation}
+\end{theorem}
+
+Avgustinovich, Cassaigne, Karhum\"aki, Puzynina and Saarela
+\cite[\S4]{ackps} ruled out binary quadratic saturation and attained
+each power $n^{2-\varepsilon}$ for $\varepsilon>0$. They asked which
+alphabets allow quadratic saturation \cite[\S6]{ackps}. Fici and
+Puzynina posed the existence question over alphabets larger than two
+\cite[Problem 99]{fp}. Graham \cite[Theorem 1]{graham} established
+existence on $1{,}025$ letters and explicitly left sizes $3$ to $1{,}024$
+open. Theorem~\ref{t:ternary} settles this remaining range.
+Theorem~\ref{t:binary} quantifies the loss at alphabet size two.
+
+\section{Two coordinates for a ternary word}
+
+We first construct a word for each finite depth $N\ge1$. We will control
+all positions simultaneously at each of the scales $0\le k\le N$.
+Set
+\[
+ B=16,\qquad L=4N+1,\qquad m=B^L,\qquad
+ d_j(i)=\lfloor i/B^j\rfloor\bmod B.
+\]
+Independently for $0\le j<L$ and $r\in\mathbb Z/B\mathbb Z$, choose vectors
+$Z_{j,r}$ uniformly from the square grid $\{0,\ldots,m-1\}^2/m$.
+Define the planar partial sums
+\[
+ F_p(u)=\sum_{0\le i<u}\ \sum_{0\le j<p}
+       \frac{Z_{j,d_j(i)}+Z_{j,d_j(i)-1}}{2^{j+1}},
+ \qquad 0\le p\le L.
+\]
+The predecessor in the second subscript is cyclic. Write $F=F_L$
+and take $G(u)=\lfloor F(u)\rfloor$ coordinatewise. The predecessor
+term will let one random vector control an entire short interval even
+when its digit changes.
+
+Each component of $F(i+1)-F(i)$ belongs to $[0,2)$ by geometric
+summation. Thus if $G(i+1)-G(i)=(v_i,w_i)$, both components belong to
+$\{0,1,2\}$. Replace step $i$ with the four letters
+\[
+ U_i=0^{v_i}1^{w_i}2^{4-v_i-w_i}
+\]
+and concatenate these blocks for $i\ge0$. The Parikh vector of the
+blocks with indices in $[a,c)$ determines $c-a$ by its total count,
+and $G(c)-G(a)$ by the counts of $0$ and $1$.
+
+\subsection*{Where to count factors}
+
+Fix $0\le k\le N$, let $M=B^k$, and consider $BM$ consecutive code
+blocks beginning at $Q=qBM$ for any $q\in\N$. Use just the $M^2$ factors
+whose starting and ending block indices are
+\begin{equation}\label{eq:endpoints}
+            a=Q+x,\quad c=Q+8M+y,\qquad 0\le x,y<M .
+\end{equation}
+The ending block is excluded. Two different choices giving the same
+vector have the same length. Ordering them by the first endpoint, they
+therefore have endpoints $(a,c)$ and $(a+h,c+h)$ for a single
+$h>0$, where $x+h,y+h<M$.
+
+For a function $V$ write $\Delta_h V(i)=V(i+h)-V(i)$. Equality of
+the vectors forces $\Delta_hG(a)=\Delta_hG(c)$. Each component of
+$\Delta_h F-\Delta_hG$ is a difference of two fractional parts, so
+\begin{equation}\label{eq:near}
+               \|\Delta_hF(a)-\Delta_hF(c)\|_\infty <2 .
+\end{equation}
+Graham \cite[Lemma 2]{graham} also uses this exchange of a factor
+length and a shift, followed by a count of repeated vectors. Our
+construction controls the \emph{average} number of collisions in
+\eqref{eq:endpoints}. It allows individual pairs to coincide.
+
+\section{One probability bound at many scales}
+
+Write $D_p(x,y;h)=\Delta_h F_p(x)-\Delta_h F_p(y)$.
+For $1\le h<B^N$ let $s$ be the unique integer with
+$B^{s-1}\le h<B^s$ and put $K=4s$. In particular $1\le s\le N$
+and $h<2^K$. A shift $h$ in \eqref{eq:endpoints} requires $k\ge s$.
+
+For $s\le k\le 4N$ define the fraction
+\[
+ X_{h,k}= B^{-2k}\#
+ \{(x,y)\in[0,B^k)^2:\|D_{k+1}(x,8B^k+y;h)\|_\infty\le2\},
+\]
+where all endpoints are integers. For $k\le N$ the number of starting
+pairs $(x,y)$ giving a collision at shift $h$ in \eqref{eq:endpoints}
+is at most $M^2 X_{h,k}$. Indeed, all digits of order $j\ge k+1$ are
+constant on $[Q,Q+BM)$, so their contributions cancel in
+\eqref{eq:near}. The remaining digit weights have period $BM$.
+Counting pairs that fail the endpoint restrictions after shifting
+can only increase the bound.
+
+One further fraction will suffice for every $k\ge K$ in this range.
+Put
+\[
+ Y_h=B^{-2K}\#
+ \{(x,y)\in[0,B^K)^2:\|D_K(x,y;h)\|_\infty\le4\}.
+\]
+For $K\le k\le4N$, we have $X_{h,k}\le Y_h$.
+In each component the increment from the levels $K$ through $k$ lies
+between $0$ and $h\sum_{j\ge K}2^{-j}<2$. The difference of two such
+increments has absolute value at most $2$. Dropping these levels
+therefore changes the tolerance from $2$ to at most $4$.
+The lower digit weights are periodic modulo $B^K$. The offset $8B^k$
+vanishes modulo this period, and each residue occurs exactly $B^{k-K}$
+times for either endpoint.
+
+\begin{lemma}\label{lem:mean}
+The finite averages over the random vectors satisfy
+\[
+   \E X_{h,k}\le 2^{11}\frac{4^s}{h^2}\quad(s\le k<K),
+   \qquad
+   \E Y_h\le 2^{11}\frac{4^s}{h^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Call two starts \emph{separated at $j$} if their digits at that level
+differ modulo $B$ by a value outside $\{0,1,-1\}$. Fix the starts and
+any such $j\ge s$ included in the test. Let $r$ be the first start's
+digit. The interval of length $h<B^j$ beginning here uses only digits
+$r$ and $r+1$ at level $j$. Both weights include $Z_{j,r}$ exactly once,
+by the predecessor in the definition of $F_p$. This holds also for
+$r=B-1$. The second interval never uses $Z_{j,r}$, since its starting
+digit is neither $r$ nor one of its two neighbors.
+
+Condition on every vector except $Z_{j,r}$. The expression tested is
+now $A+\lambda Z_{j,r}$ for a fixed vector $A$ and
+$\lambda=h/2^{j+1}$. Each component of $Z_{j,r}$ must belong to
+an interval of length at most $8/\lambda$, which contains at most
+$1+8m/\lambda$ grid points. The two components are independent.
+Since $h\le m$, the conditional probability is at most
+\begin{equation}\label{eq:cond}
+ \left(\frac1m+\frac{16\cdot 2^j}{h}\right)^2
+ \le 289\,\frac{4^j}{h^2}.
+\end{equation}
+
+For $X_{h,k}$ take independent uniform $x,y$ in $[0,B^k)$.
+At levels $s$ through $k-1$ the digits of $x,8B^k+y$ are independent
+and uniform, both between starts and across levels. Each level fails
+separation with probability $3/16$. Level $k$ has digits $0$ and $8$,
+so separation there is certain. The probability that $j$ is the first
+separated level starting at $s$ is at most $(3/16)^{j-s}$. This choice
+of $j$ depends only on the starts. Averaging \eqref{eq:cond} now costs
+at most
+\[
+  289\,\frac{4^s}{h^2}\sum_{\ell\ge0}(3/4)^\ell
+     =1156\,\frac{4^s}{h^2}.
+\]
+For $Y_h$ the same argument applies through level $K-1$. The fraction
+with no separation contributes at most
+$(3/16)^{K-s}\le 4^{s-K}\le 4^s/h^2$, since $h<2^K$.
+Both bounds are within the stated constant.
+\end{proof}
+
+\subsection*{From one finite average to all windows}
+
+For each $h$ we pay for the $3s$ tests before $K$ and for one test
+that works at all subsequent scales. Define
+\[
+ T=\sum_{s=1}^{N}\ \sum_{B^{s-1}\le h<B^s}
+             \left(Y_h+\sum_{k=s}^{4s-1} X_{h,k}\right).
+\]
+All tests are defined, since $4s\le4N$. By Lemma~\ref{lem:mean}
+the contribution to $\E T$ for a fixed $s$ is at most
+\[
+ B^s(3s+1)2^{11}\,\frac{4^s}{B^{2(s-1)}}
+       \le 2^{19}s\,4^{-(s-1)}.
+\]
+The sum of $s\,4^{-(s-1)}$ over $s\ge1$ is $16/9$. Choose vectors
+with $T\le2^{20}$, and call the resulting infinite word $w_N$.
+
+For any $k\le N$ and any $q$, let $m_v$ be the multiplicity of vector
+$v$ among the $M^2$ factors in \eqref{eq:endpoints}. We have
+\[
+ \sum_v m_v^2 \le M^2+2M^2\sum_{1\le h<M} X_{h,k}
+                \le M^2(1+2T)\le 2^{22}M^2 .
+\]
+The first term counts identical endpoint pairs and the factor two
+allows both orders of a collision. For the second inequality use
+$X_{h,k}\le Y_h$ when $k\ge 4s$. Cauchy--Schwarz and
+$\sum_v m_v=M^2$ give at least $2^{-22}M^2$ distinct vectors.
+
+\begin{proof}[Proof of Theorem~\ref{t:ternary}]
+Pass to a subsequence of the words $w_N$ with every finite prefix
+eventually constant. This is possible by successive infinite
+pigeonhole selections, one letter at a time, followed by a diagonal
+selection. Call the limit word $w$.
+
+For $n\ge128$ choose the largest $k\ge0$ with $8B^{k+1}\le n$.
+Every window of $n$ letters contains an aligned interval of
+$4B^{k+1}$ letters, by taking the first multiple of $4B^{k+1}$ at
+or after the window's start. Take $N\ge k$ in the subsequence with
+$w_N$ agreeing with $w$ throughout this window. As $n<8B^{k+2}
+=2048 M$, the preceding estimate gives
+\[
+                  S_w(a,n)\ge 2^{-22}M^2\ge 2^{-44}n^2 .
+\]
+For $0<n<128$ one factor suffices. The case $n=0$ is immediate.
+\end{proof}
+
+\section{The binary criterion}
+
+In a binary window a Parikh vector is determined by the length
+and the count of ones. Let $V(t)$ denote the number of distinct
+counts of ones among its factors of length $t$, with $V(0)=1$.
+For a window $[a,a+n)$,
+\[
+ S_w(a,n)=\sum_{t=1}^n V(t).
+\]
+Sliding a length-$t$ factor one position changes its count by at most
+one. Consequently the counts form an integer interval.
+
+\subsection*{The constraint from densest windows}
+
+Fix a binary word $w$. Write $p_k$ for the largest density of ones in
+any length-$2^k$ factor. A maximum exists because the counts take
+finitely many values. Splitting a factor into halves gives
+$p_{k+1}\le p_k$. Define
+\[
+ e_0=0,\qquad e_{k+1}=\tfrac12 e_k+p_k-p_{k+1}.
+\]
+These errors are nonnegative, and summation gives
+\[
+             \tfrac12\sum_{k=0}^{m-1} e_k+e_m+p_m=p_0 .
+\]
+In particular $\sum_{k\ge0} e_k\le2$.
+
+\begin{lemma}\label{lem:dense}
+For $L=2^k$, any factor of length $0\le t\le L$ has at most
+$tp_k+Le_k$ ones. Within a length-$L$ window of density $p_k$,
+every such factor has at least $tp_k-2Le_k$ ones.
+\end{lemma}
+
+\begin{proof}
+For the upper bound use induction on $k$, with $k=0$ immediate.
+For a factor of length $t\le2L$, remove a prefix of length $L$
+if $t>L$. That prefix has at most $Lp_k$ ones. Apply the induction
+hypothesis to the remaining factor, or to the whole factor if
+$t\le L$. The resulting bound is
+\[
+ tp_k+Le_k
+ \le tp_{k+1}+2L(p_k-p_{k+1})+Le_k
+ =tp_{k+1}+2L e_{k+1}.
+\]
+For the lower bound subtract the upper bounds for the complementary
+prefix and suffix from the total $Lp_k$.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{t:binary}]
+In the maximizing window the lemma gives $V(t)\le1+3Le_k$ at every
+length $1\le t\le L$. If the word attains $f$ with constant $c$,
+then
+\[
+          c\,\frac{f(2^k)}{4^k}\le 2^{-k}+3e_k.
+\]
+Summation proves \eqref{eq:criterion}. This direction does not need
+monotonicity.
+\end{proof}
+
+
+\subsection*{A word for each summable rate}
+
+\begin{proof}[Sufficiency in Theorem~\ref{t:binary}]
+Suppose \eqref{eq:criterion} holds and put
+\[
+ A=1+\sum_{k\ge0}\frac{f(2^k)}{4^k},\qquad
+ b_j=\frac{f(2^{j+3})}{4^{j+3}}.
+\]
+Write $\epsilon_j(i)$ for bit $j$ of $i$, numbering from zero.
+Define weights and their partial sums by
+\[
+ u(i)=\frac{1}{A}\sum_{j\ge0}b_j\ind_{\{\epsilon_j(i)=0\}},
+ \qquad P(t)=\sum_{0\le i<t}u(i).
+\]
+As $0\le u(i)\le1$, the word
+$w(i)=\lfloor P(i+1)\rfloor-\lfloor P(i)\rfloor$ is binary.
+On any interval its count of ones differs from the sum of the
+weights by less than one.
+
+In a length-$n$ window with $n\ge4$, choose $H=2^j$ so that
+$4H\le n<8H$. The window contains $2H$ consecutive positions
+beginning at a multiple of $2H$. Corresponding positions in the
+two halves differ only in bit $j$. The weight of the first half
+minus the weight of the second is therefore $Hb_j/A$. The count of ones in the first half minus
+the count in the second is some $D\ge Hb_j/A-2$.
+
+For $0\le t\le H$, split each half into lengths $t,H-t$.
+The two prefix counts differ by at most $V(t)-1$, since the counts
+in the whole window form an interval. Likewise the two suffix counts
+differ by at most $V(H-t)-1$. Hence
+\[
+               V(t)+V(H-t)\ge D+2\ge Hb_j/A .
+\]
+Summing this over $t$ and observing that $V(H+1)\ge1=V(0)$ gives
+\[
+ S_w(a,n)\ge \sum_{t=0}^H V(t)
+ \ge\frac{H^2 b_j}{2A}
+ =\frac{f(8H)}{128A}\ge\frac{f(n)}{128A}.
+\]
+For $1\le n<4$ we have $f(n)\le f(4)\le16A$ and $S_w(a,n)\ge1$.
+This proves attainment with the same constant at all lengths.
+\end{proof}
+
+\begin{corollary}\label{c:log}
+For $\alpha\in\mathbb R$, the binary rate
+$n^2/(\log(n+2))^\alpha$ is attainable if and only if $\alpha>1$.
+In particular a binary word cannot attain the quadratic rate.
+\end{corollary}
+
+\begin{proof}
+The rate is eventually increasing. Changing finitely many initial
+values to zero affects neither attainment nor convergence.
+The series in \eqref{eq:criterion} is then comparable in its tail to
+$\sum_{k\ge1}k^{-\alpha}$.
+\end{proof}
+
+
+\section{A consequence for palindromes}
+
+Two words are \emph{$k$-abelian equivalent} if the occurrence counts
+of all words of lengths $1$ through $k$ agree, including overlapping
+occurrences. A \emph{$k$-abelian palindrome} is equivalent in this
+sense to its reversal. At $k=1$ every word qualifies.
+
+\begin{corollary}\label{c:pal}
+For integers $k\ge1$ and alphabet size $d\ge2$, there is an infinite
+word whose every length-$n$ window contains at least $c n^2$ pairwise
+$k$-abelian inequivalent $k$-abelian palindromes for a fixed $c>0$
+if and only if $(k,d)\ne(1,2)$.
+\end{corollary}
+
+\begin{proof}
+For $k=1$ apply Theorems~\ref{t:ternary} and~\ref{t:binary}.
+For $k\ge2$ apply the reduction of
+\cite[Theorem 5.1]{ackps}. To see it directly, encode the three
+letters in Theorem~\ref{t:ternary} by the binary words
+\[
+             0^{2k+3},\qquad 0^{k+1}1\,0^{k+1},
+             \qquad 0^k111\,0^k .
+\]
+Each is a palindrome and every length-$\le k$ factor crossing a
+boundary consists entirely of zeros. Thus reversing the order of
+complete blocks preserves every required count. A concatenation of
+complete blocks is a $k$-abelian palindrome. Its length and its
+counts of $1$ and $11$ recover the original Parikh vector, since
+each block of the third type contributes two occurrences of $11$ and three
+ones, while the second contributes only a single one.
+
+Write $b=2k+3$. Each binary window of length $n\ge4b$ contains a
+run of at least $n/b-2\ge n/(2b)$ complete blocks. Apply
+Theorem~\ref{t:ternary} to the corresponding ternary window and
+decrease the constant to cover shorter lengths. Enlarging the
+available alphabet preserves the bounds.
+\end{proof}
+
+\section*{AI assistance and verification}
+
+The accompanying Lean~4 project proves Theorems~\ref{t:ternary}
+and~\ref{t:binary}. Their statements appear in
+\texttt{TernaryChallenge.lean} and \texttt{BinaryChallenge.lean}.
+A separate check in \texttt{BinaryAudit.lean} identifies the sum of
+the counts $V(t)$ for $1\le t\le n$ with the cardinality of the set of
+two-component Parikh vectors. The two corollaries are mathematical
+deductions presented here and are outside the formalization, except
+that binary quadratic impossibility is also checked.
+The finite averaging argument for resampling a coordinate uses the
+permutation idea in \cite{gln}. The Lean project imports no results
+from that repository.
+
+Zachary J. Lewis directed the investigation. OpenAI Codex and its
+parallel agents developed the proofs, prepared the manuscript, searched
+for prior work, conducted internal reviews and wrote the Lean
+formalizations. This preprint has not undergone independent human
+peer review. The literature search does not certify priority.
+
+\smallskip
+\noindent\small
+Original manuscript completed 30 December 2026, 12:34:47 UTC.\\
+\release.\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/abelian-saturation}{Sources, verification instructions and Lean proofs at
+\texttt{problems/abelian-saturation}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{ackps}
+S.~Avgustinovich, J.~Cassaigne, J.~Karhum\"aki, S.~Puzynina and
+A.~Saarela.
+\href{https://doi.org/10.1016/j.tcs.2018.05.013}{On abelian saturated infinite words}.
+\emph{Theoretical Computer Science} \textbf{792} (2019), 154--160.
+
+\bibitem{fp}
+G.~Fici and S.~Puzynina.
+\href{https://arxiv.org/abs/2207.09937v2}{Abelian combinatorics on words: a survey}.
+arXiv:2207.09937v2, \S9.3, Problem~99.
+
+\bibitem{graham}
+P.~Graham.
+\href{https://hexagonmath.org/pdf/2612.01689v1}{An abelian quadratically saturated infinite word}.
+Hexagon 2612.01689v1, December 2026.
+
+\bibitem{gln}
+\texttt{constantterm/gln}.
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AbcConjecture/Foundations/JetTheory/Lifts/LeaveOneOut/Collisions.lean\#L12-L19}{\texttt{expect\_update} in \texttt{LeaveOneOut/Collisions.lean}}.
+GitHub, commit \texttt{2e2c0bfdd88e}, December 2026.
+\end{thebibliography}
+\end{document}
