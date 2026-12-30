@@ -1,0 +1,2387 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Supersaturation for Oddtown at and below the square-root
+scale},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Supersaturation for Oddtown}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\release}{Published 30 December 2026, 16:46:22 UTC (30 December, 08:46:22 PST)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Supersaturation for Oddtown\\[.15em] at and below
+the square-root scale\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research \par}
+\end{center}
+
+\begin{abstract}
+We determine the minimum number of unordered pairs with odd
+intersection among $M$ distinct odd subsets of $[n]$ throughout
+$M=o(2^{n/2})$, for all sufficiently large $n$, and in explicit
+intervals at the critical scale. For even $n\ge12$ these results
+give the exact minimum for $M/2^{n/2}$ in $[0,5/16]$ and in
+$[3/5,1]$. For odd $n\ge9$ they cover $M\le(9/16)2^{(n-1)/2}$.
+Below the critical scale the minimum comes from balancing clique
+sizes or adding triples to a full collection of cliques. The lower
+bound uses a binary quotient, a basis of small total degree
+and the entropy of a threefold sum.
+At the critical scale we round a near-extremizer to an integer
+eigenvector and analyze its support. We also classify the families
+attaining the first linear segment, prove its sharp endpoint and
+show that parity affects the limiting density. For every critical
+ratio we prove finite attainment in a quadratic optimization model
+and give a separate effective approximation theorem. The limiting
+density is rational at every positive rational limiting ratio
+$M/2^{\lfloor(n-1)/2\rfloor}$.
+\end{abstract}
+
+\section{The minimum}
+
+Oddtown allows at most $n$ odd subsets of $[n]$ with all pairwise
+intersections even. Let $P_n(M)$ be the minimum number of unordered
+pairs with odd intersection among $M$ distinct odd subsets, where
+$n\ge1$ and $0\le M\le 2^{n-1}$. O'Neill \cite{oneill} initiated
+this problem. Wei, Zhao, Zhang and Ge \cite{wzzg} disproved his
+Oddtown conjecture and proved $P_n(n+s)=s+2$ for $1\le s\le n-4$.
+They gave asymptotic estimates for $s\sim cn$ and in a subexponential
+range, and asked for the extremizers, the sharp endpoint, further
+exact values and the limiting minimum density when $\log_2 s/n\to1/2$.
+
+Let $T_k(m)$ count edges in $k\ge1$ balanced disjoint cliques
+of total order $m\ge0$, allowing empty cliques. With $j=\lfloor m/k\rfloor$
+put $T_k(m)=jm-k\binom{j+1}{2}$ and $\Phi_k(m)=m+2T_k(m)$.
+
+\begin{theorem}\label{t:main}
+For $M\le n$ the answer is zero. When $M>n$, take the least
+nonnegative integer $D$ for which
+\[
+ R=n-2D\ge1,\qquad M\le R2^D,
+\]
+assuming that such a $D$ exists. If $R\ge9$, put
+\[
+ B=2^{D-1},\quad r=R+2,\quad t=M-rB,\quad
+ p=4\lfloor r/4\rfloor+\ind_{r\equiv3\pmod4}.
+\]
+Then $0<t\le(R-2)B$ and
+\begin{equation}\label{eq:min}
+ P_n(M)=F_n(M):=
+ \min\left\{T_R(M),\ r\binom B2+3Bt+T_p(t)\right\}.
+\end{equation}
+\end{theorem}
+
+In particular the formula holds eventually for every sequence
+$n<M=o(2^{n/2})$. Indeed, take $L=10$ or $9$ with
+$L\equiv n\pmod2$. The capacity $L2^{(n-L)/2}$ is at least a
+positive constant times $2^{n/2}$, so $D\le(n-L)/2$ eventually.
+The number $9$ is sufficient for the estimates below. We do not
+claim it is optimal.
+
+Theorem~\ref{t:class} classifies equality in the first segment.
+Theorem~\ref{t:density} describes the effect of parity on limiting
+densities and gives the first correction to $1/2$ above the critical
+scale when $M=o(2^n)$. Theorems~\ref{t:equality} and~\ref{t:critical}
+address spectral equality and give another interval of exact values
+at the critical scale. Sections~9 and~10 prove that all the critical profiles admit
+effective approximation and finite attainment, respectively.
+The explicit formulas for exact finite sizes still leave gaps for
+general $M$.
+
+Balancing by one-unit transfers shows that $\Phi_k(m)$ is the
+minimum sum of squares of $k$ nonnegative integers totaling $m$.
+In particular $T_k(m)$ is nonincreasing in $k$. With $a=m-kj$,
+\begin{equation}\label{eq:phi}
+ \Phi_k(m)=m^2/k+a(1-a/k),\qquad
+ T_k(m)-T_k(m-1)=\lfloor(m-1)/k\rfloor\quad(m>0).
+\end{equation}
+By convexity between $kB$ and $2kB$,
+\begin{equation}\label{eq:chord}
+ \Phi_k(m)\le 3Bm-2kB^2\qquad(kB\le m\le2kB).
+\end{equation}
+In the minimum in \eqref{eq:min} the first term increases by at
+most $2B$ per step in $t$ and the second by at least $3B$.
+Thus, within an interval of fixed $D$, the second construction
+can improve the first only in an initial segment.
+
+\section{Constructions and reduction to a quotient}
+
+Identify sets with vectors in $\F_2^n$ under the ordinary dot
+product. An odd set becomes a vector of self-pairing one. Form
+the graph on a family by joining distinct vectors when they
+pair to one. For a vertex $x$ write $D_x$ for its closed degree,
+counting itself as well as its neighbors. If the family has
+$M$ members and the graph has $e$ edges, put
+\[
+ P=\sum_x D_x=M+2e .
+\]
+
+For $d$ disjoint coordinate pairs let $L$ be the span of the
+sums of the corresponding unit vectors. Then $L$ is totally
+isotropic. Each unit vector on one of the other $n-2d$ coordinates
+gives a translate of $L$ of size $2^d$ made of odd sets. Each such
+translate is a clique, and different translates have no edges
+between them.
+
+For $M\le n$ take singletons. Otherwise $D$ pairs and $R$
+balanced translates give the first term of \eqref{eq:min}.
+For the second term take $D-1$ pairs, all $r$ resulting unit
+translates in full and $t$ further vectors balanced among
+translates whose representatives are sums of three remaining
+unit vectors. Each new translate is adjacent to exactly three
+unit translates. There are $p$ mutually orthogonal triple
+representatives, enough because $p\ge R$ and $t\le pB$.
+In each disjoint block of four coordinates use all four triples
+and, when three coordinates remain, use the triple on them.
+
+\newpage
+\begin{lemma}\label{l:triples}
+At most $p$ distinct mutually orthogonal triples exist on $r$
+points.
+\end{lemma}
+
+\begin{proof}
+Pairwise intersection sizes are zero or two. Thus intersecting
+is transitive among distinct triples, since two pairs inside the
+middle triple share a point. In a component containing $abc$ and
+$abd$, either all triples contain $ab$, or a triple $acd$ or
+$bcd$ rules out every $abe$ with $e$ outside these four points.
+Each component therefore lies on four points or has a fixed
+pair. The number of triples never exceeds the number of points,
+with equality only for all four triples on four points. A deficit
+of one comes only from an unused point or three triples on four
+points, with all other components complete. Hence
+$r\equiv2,3\pmod4$ requires deficit at least two.
+\end{proof}
+
+For the lower bound take the binary span $U$ of a family and
+write $L=U\cap U^\perp$ for its radical. Set $d=\dim L$ and
+$A=2^d$. The space $L^\perp/L$ is nondegenerate of dimension
+$n-2d$, and $U/L$ is a nondegenerate subspace. Each image
+vector has multiplicity at most $A$. In the original graph it
+gives a clique of its multiplicity. Two such cliques are completely
+joined precisely when their image vectors pair to one. Every
+independent set gives an orthonormal system in the quotient.
+Thus if $d\ge D$, the independence number is at most $R$ and
+the complementary form of Tur\'an's theorem gives $e\ge T_R(M)$.
+
+We will also use the following fact. For a collection of vectors
+its binary Gram matrix is the adjacency matrix with diagonal one.
+Its rank equals the dimension of their span modulo the radical of
+that span, as follows by writing the Gram matrix in a spanning
+system for the nondegenerate quotient. Each connected component
+contributes rank at least one. Any nonclique component contributes
+at least three, since it contains an induced three-vertex path
+and the corresponding principal submatrix has determinant one
+over $\F_2$.
+
+\section{One fewer dimension in the radical}
+
+Suppose $d=D-1$, so the quotient ambient dimension is $r$ and
+the multiplicity cap is $B$. Minimize the edge count over all
+integer weightings of the self-pairing-one vectors in this fixed
+space with total $M$ and cap $B$. Among minimizers take one with
+fewest positive weights less than $B$, called partial weights.
+It suffices to bound this minimum from below.
+
+If the graph has independence number at most $R$, apply Tur\'an
+again. Otherwise there are at least $r-1$ mutually orthogonal
+used directions. No two distinct used directions can pair
+identically with all used directions. Their difference would be
+nonzero and isotropic in the orthogonal complement of $r-1$
+orthonormal directions, a nondegenerate line.
+
+Let $S$ be the set of saturated directions, those of weight $B$.
+Write $k=|S|$ and $e_S$ for the number of adjacent pairs in
+$S$. Let $X$ consist of the directions with partial weights
+$w_x$. The latter are pairwise orthogonal. Indeed moving weight
+between adjacent partial directions at fixed sum changes the
+objective linearly. An endpoint would do at least as well,
+contradicting minimality of the number of partial weights.
+For $x\in X$ of degree $a_x$ into $S$ the closed degree of each
+copy is $D_x=Ba_x+w_x$, and
+\begin{equation}\label{eq:sat}
+ P=B^2(k+2e_S)+\sum_{x\in X}(w_x^2+2Ba_xw_x).
+\end{equation}
+
+For distinct $x,y\in X$ moving one copy from $x$ to $y$ changes
+$P$ by $2(D_y-D_x)+2$. Thus closed degrees on $X$ differ by at
+most one. The intervals $[aB+1,aB+B-1]$ for different integers
+$a$ are separated by at least two, so all $a_x$ agree if $X$
+is nonempty.
+
+This common value cannot be zero, since then transferring one
+copy from any saturated direction to a partial one gives
+$D_s\le w_x+1\le B$ on $S$. All used directions would be
+mutually orthogonal, impossible for $M>rB$. If $a_x=1$,
+transferring from the unique saturated neighbor $s$ to $x$
+changes $P$ by $2(D_x-D_s)$, so $D_s\le D_x=B+w_x$.
+This leaves no other neighbors for $s$. Then $x$ and $s$ pair
+identically with every used vector, a contradiction.
+Therefore $a_x\ge2$.
+
+If $S$ contains an edge then its graph has at most $r-2$
+connected components. Indeed, a nonclique component contributes
+at least three to the Gram rank. If all components are cliques,
+two vertices from a nonsingleton component have nonzero difference
+in the radical of the span of $S$. This span then has dimension
+at most $r-1$ and its Gram rank is at most $r-2$.
+
+Consequently $k+2e_S\ge3k-2R$ whenever $S$ contains an edge,
+and the same holds when $k\le R$. In both cases \eqref{eq:sat}
+gives $P\ge3BM-2RB^2\ge\Phi_R(M)$ by \eqref{eq:chord}. Only
+independent $S$ with $k=r-1$ or $k=r$ remain.
+
+If $k=r-1$, \eqref{eq:sat} gives
+\[
+ P\ge(r-1)B^2+(4B+1)(B+t).
+\]
+For $t\ge B$ this is at least $3BM-2RB^2$. For $0<t<B$ use
+\begin{align*}
+ \Phi_R(M)&=RB^2+2B(2B+t)+\Phi_R(2B+t)\\
+ &\le RB^2+(2B+1)(2B+t)+(2B+t)^2/R.
+\end{align*}
+The gap is at least $B^2-B+2Bt-(2B+t)^2/R>0$ for $R\ge9$.
+
+If $k=r$, then $S$ is an orthonormal basis, so the common degree
+$a_x$ is odd and at least three. When it equals three,
+Lemma~\ref{l:triples} gives $|X|\le p$, whence
+$\sum w_x^2\ge\Phi_p(t)$. Thus $P\ge rB^2+6Bt+\Phi_p(t)$,
+equivalent to the second bound in \eqref{eq:min}. For $a_x\ge5$
+the same conclusion follows from $\Phi_p(t)\le Bt$ since
+$t\le pB$.
+
+\section{A basis of small total degree}
+\subsection{The degree estimate}
+
+Suppose Theorem~\ref{t:main} fails at the least $M$ for fixed $n$. All smaller
+sizes $M'>n$ have $D'\le D$ and hence $R'\ge R\ge9$. Write $P=M+2e$ for the sum
+of closed degrees $D_x$. A counterexample has
+\[
+e<F_n(M)\le T_R(M),\qquad d\le D-2,\qquad B=2^{D-1}\ge2
+\]
+by Sections~2 and 3. The maximum closed degree satisfies
+\begin{equation}\label{eq:rank1}
+\Delta\le F_n(M)-F_n(M-1)\le 3B+t/p\le3M/r.
+\end{equation}
+Deleting $x$ removes $D_x-1$ edges, so the first inequality follows from
+integrality and induction. For $t>1$ the terms of the minimum increase by at
+most $2B$ and $3B+\lfloor(t-1)/p\rfloor$. For $t=1$ the previous size $M-1=rB$
+has least parameter $D-1$ since the capacities $(n-2j)2^j$ increase strictly up
+to $D$. Its optimum is $r\binom B2$. Indeed the other option in closed-degree
+form costs at least $(r+2)(B/2)^2+6(B/2)(r-2)(B/2)\ge rB^2$. Thus the current
+second option costs $3B$ additional edges. Finally $p\ge r-2\ge r/3$.
+
+For any nonempty subfamily on $m$ vertices let $P_0$ be the sum of closed
+degrees $D'_x$ in the induced graph, and $\Delta_0$ its maximum closed degree.
+Take $U_0$ the span, $L_0$ its radical of dimension $d_0$, $k=\dim(U_0/L_0)$.
+Scan the vertices in nondecreasing closed degree, retaining those enlarging the
+span of the quotient images. For this basis $I$ and each $0\le y\le\Delta_0$,
+the number of selected basis members of degree at most $y$ is the rank of all
+such images. This dominates the independence number of the graph induced on
+those vertices, at least $\sum_{D'_x\le y}1/D'_x$ by the Caro--Wei argument of
+keeping vertices first in their induced closed neighborhood in a random order.
+The retained set is independent and each probability is at least $1/D'_x$.
+Integrating gives
+\[
+\sum_{b\in I}D'_b\le m+\Delta_0(k-Z),\qquad Z=\sum_x1/D'_x\ge m^2/P_0.
+\]
+Whenever $P_0<\Phi_R(m)$, we also have $Z\ge R$. Indeed increasing the integer
+degrees to sum $\Phi_R(m)$ and balancing only decreases their reciprocal sum or
+leaves it unchanged. The resulting list is that of $R$ balanced cliques, with
+reciprocal sum $R$ since $m>R$.
+
+Encode each vertex by its $k$ pairing bits against the basis. These determine
+its image by nondegeneracy of the quotient. Each row occurs at most $2^{d_0}$
+times and satisfies $c\cdot y=1$ for a fixed $c\in\F_2^k$, since self-pairing is
+linear. For a uniformly random row $Y$,
+\begin{equation}\label{eq:rank2}
+w:=\mathbb E|Y|=m^{-1}\sum_{b\in I}D'_b\le1+(\Delta_0/m)(k-Z).
+\end{equation}
+
+\subsection{The case of two copies}
+
+When $B=2$, we have $D=2$, $d=0$, $n=R+4$ and $M=2r+t$. At $t=2$ the first
+option $T_R(M)=R+12$ is cheaper than the second $R+14$, and thereafter cheaper
+by the increment comparison in Section~1. Thus for $t\ge3$,
+$\Delta\le\lfloor(M-1)/R\rfloor$. Apply \eqref{eq:rank2} to the whole family.
+Since all rows are distinct and $k\le R+4$, we have
+\[
+2-(R+4)/M\le w\le1+4/R,
+\]
+impossible for $R\ge9$ and $M\ge2R+7$.
+
+For $t=1,2$ the predicted values of $F_n(M)$ are $R+8,R+12$,
+respectively, giving $\Delta\le6,4$ by \eqref{eq:rank1}.
+Remove vertices of current closed degree at least three until the
+remaining graph is a disjoint union of singletons and doubletons. Each removal
+drops the edge count by at least two, maintaining $e_0<T_R(m)$ since $M<3R$.
+If $a$ vertices were removed then $a\le e/2$. In particular
+$m\ge\min\{2R+5-(R+7)/2,2R+6-(R+11)/2\}>n$.
+There is a doubleton, whose difference belongs to the new radical.
+But the component count $c_0$ satisfies $R<c_0\le n-2d_0$ by Tur\'an and rank.
+Thus $d_0=1$ and $c_0\le r$. Also $c_0=m-e_0\ge M-e+a$,
+giving $a\le4,8$ respectively. The numbers of doubletons are therefore at
+least $R-1,R-4$, respectively, strictly above the degree bounds.
+All have the same nonzero difference spanning $L_0$.
+Any original vertex outside $L_0^\perp$ would have one neighbor
+in every doubleton, impossible. Hence $L_0$ lies in the original radical,
+contradicting $d=0$.
+
+\subsection{Removing vertices of high degree}
+
+Assume $B\ge4$. The case $R=9$ uses a different deletion
+threshold and is treated in Appendix~\ref{app:nine}. In the rest of
+this section take $R\ge10$. Put $f=6/5$ and $\rho=f/R$.
+Repeatedly remove a vertex whose current closed degree exceeds
+$\rho i$, where $i$ is the current size, stopping when none remains.
+Each removal preserves $e_0<T_R(m)$ since it costs at least
+$\lfloor(i-1)/R\rfloor$ edges. Thus the remaining $m$ exceeds $R$,
+its quotient rank $k$ exceeds $R$, and $h=D-d_0\ge1$. Set
+\[
+ \lambda=m/M,\quad K=R+2h,\quad S=r2^{h-1},\quad s=S\lambda.
+\]
+Here $k\le K$ and $B\ge B_0:=\max(4,2^{h-1})$.
+Represent a uniform remaining member by its image $Z_0$ in the
+nondegenerate space $W=L_0^\perp/L_0$ of dimension $K$.
+It has norm one, meaning self-pairing one. Its pairing row $Y$
+against the greedy basis specifies $Z_0$. We have
+\begin{equation}\label{eq:row}
+ \Pr(Y=y)\le 2^{d_0}/m\le 1/s,\qquad
+ \Pr([x,Z_0]=1)\le\rho\quad(x\text{ in the support of }Z_0).
+\end{equation}
+Here $[\ ,\ ]$ denotes the induced form. In particular each bit of $Y$
+has probability at most $\rho$ of being one. In the parity condition
+$c\cdot Y=1$, the vector $c$ consists of the basis coefficients of
+the vector representing the self-pairing functional on the span.
+Hence $C=|c|\ge1/\rho$ and $C\equiv k\pmod2$. Indeed the norm of
+this representing vector is $k$ modulo two, as one sees by splitting
+off orthogonal lines of norm one until an alternating space remains,
+necessarily of even dimension. The basis vectors all have norm one.
+
+The closed-degree sum lost is at least
+\[
+ \sum_{i=m+1}^M(1+2\lfloor \rho i\rfloor)
+ \ge\int_m^M(1+2\lfloor\rho x\rfloor)\,dx
+ \ge \rho(M^2-m^2)-1/(4\rho).
+\]
+For the last inequality the integral from zero to $z$ equals
+$\rho z^2+\theta(1-\theta)/\rho$ for $\theta=\{\rho z\}$.
+Using $P\le M^2/R+R/4-2$ and $M>rB$ gives
+\begin{equation}\label{eq:rank3}
+0<X:=\frac{R P_0}{m^2}\le f-\frac{u}{\lambda^2},\qquad
+u=f-1-\frac{11R^2/24-2R}{(rB_0)^2}.
+\end{equation}
+We may also use $B$ in place of $B_0$.
+In particular $u\ge .2-11/(24B_0^2)>.171$ and $\lambda>.37$.
+By \eqref{eq:rank2}, $w\le 1+\rho(k-R/X)$.
+For any $z>0$ apply $1/X\ge2z-z^2X$ to obtain, for real $j$,
+\begin{align}
+(j-w)\lambda&\ge A\lambda+b/\lambda,\label{eq:rank4}\\[-.35em]
+ A&=j-\rho k-(1-fz)^2,\qquad b=fuz^2.\nonumber
+\end{align}
+On $0<\lambda\le L$ the right hand side is at least
+\[
+ J(A,b,L)=
+ \begin{cases}
+ 2\sqrt{Ab},&A\ge b/L^2,\\
+ AL+b/L,&A<b/L^2 .
+ \end{cases}
+\]
+We use $L=1$ unless stated otherwise. All decimal bounds below
+are rational. The accompanying \texttt{basis.py} gives exact
+arithmetic for the finite comparisons, including an explicit
+loop for the short enumeration in Section~4.6.
+
+\subsection{The case \texorpdfstring{$h=1$}{h = 1}}
+
+There must be an original member $x$ outside $L_0^\perp$, since
+otherwise $L_0$ lies in the original radical whereas $d\le D-2$.
+At least $(2-w)m$ rows have weight one. There are at most $C$
+unit row types by parity, each lying in one coset of $L_0$.
+As $x$ pairs to zero with just $B/2$ points per coset,
+\begin{equation}\label{eq:h1}
+ 3/r\ge D_x/M\ge (2-w)\lambda-CB/(2M).
+\end{equation}
+Use $j=2,z=9/8$ in \eqref{eq:rank4}. For $R\ge14$,
+using $u>.171$ and $\rho k\le f(1+2/14)$ gives
+$(2-w)\lambda>.72>1/2+3/r$.
+For $11\le R\le13$ use $k\le r$. At $B=4$ the resulting lower
+bounds exceed $.723,.735,.745$ respectively, all above
+$3/r+2r/(4r+1)$. For $B\ge8$ use $8$ in place of $B_0$ in
+\eqref{eq:rank3}, giving bounds above $.741,.755,.766$,
+respectively, again contradicting \eqref{eq:h1}.
+
+For $R=10$ we get $(2-w)\lambda>.799$ if $k\le11$ and
+$(2-w)\lambda>.708$ for $k=12$. Thus $k=C=12$ by
+\eqref{eq:h1} and parity. Every row has odd weight.
+Use both terms of \eqref{eq:min} to get $P_0\le .12m^2-V$ with
+\[
+ V=.12M^2-\min\{M^2/10+5/2,\ 12B^2+6Bt+t^2/12+3\}+2-25/12.
+\]
+Then $V>(.12-1/12)(9B+t/12)^2$. To check this, divide by
+$B^2$, use $B\ge4$ in the constant error terms, and set $v=t/B$.
+The difference using the second option is decreasing on
+$[0,.66]$, that using the first is increasing on $[.66,8]$,
+and both exceed $.037$ at $.66$.
+Since $P_0\ge m^2/12$ by the rank bound,
+\[
+ m\ge m_*=\sqrt{V/(.12-1/12)}>9B+t/12 .
+\]
+The number of unit rows is at least
+\[
+ (3-w)m/2\ge m(.28+.06a),\qquad a=m^2/(.12m^2-V).
+\]
+This last bound increases with $m\ge m_*$, since its derivative
+$.28+.18a-.0144a^2$ is positive on $1/.12\le a\le12$.
+At $m_*$ the bound is $m_*$. Therefore $D_x\ge m_*-6B>3B+t/12$,
+contradicting \eqref{eq:rank1}.
+
+\subsection{Bounding the loss of dimension}
+
+First take $R\ge14$. For $0<z<1$ the sum of $z^{|y|}$ over the
+parity class $c\cdot y=1$ is
+$\big((1+z)^k-(1+z)^{k-C}(1-z)^C\big)/2\le(1+z)^K/2$.
+Thus $z^w\le\mathbb E z^{|Y|}\le (1+z)^K/(\lambda r2^h)$.
+Taking $z=1.5/r$ gives
+\begin{equation}\label{eq:rank5}
+ h\log 2+\log1.5
+ \le1.5+(3h-3)/r+(w-1)\log(r/1.5)-\log\lambda.
+\end{equation}
+For $R\ge32$ use $w\le 1+2.4h/R$ by \eqref{eq:rank2} and
+$Z\ge R$, and $-\log\lambda<1$. The resulting right hand side
+decreases in $r$ for $h\ge2$. At $r=34,h=6$ it is below $4.35$
+while the left hand side exceeds $4.56$, and its slope in $h$ is
+below $.33$. Thus $h\le5$ here.
+
+For $14\le R\le31$, suppose $h\ge10$. Then $u>.1999$.
+By \eqref{eq:rank4} with $z=1$,
+$w\le1.001+2.4h/R-.239(\lambda^{-2}-1)$. In \eqref{eq:rank5}
+we can drop $-.239(\lambda^{-2}-1)\log(r/1.5)-\log\lambda$
+as $\lambda^{-2}-1\ge-2\log\lambda$ and $.478\log(16/1.5)>1$.
+The remaining right hand side decreases for $16\le r\le33$,
+since $\log(r/1.5)/(r-2)$ decreases and $.001/r<(3h-3)/r^2$.
+At $r=16,h=10$ it is below $7.26$ while the left hand side
+exceeds $7.33$, and its slope in $h$ is below $.60$.
+Hence $h\le9$.
+
+Now take $10\le R\le13$. We claim $h\le14$. For $R=10$ we show
+$h\le8$, with $\lambda<.65$ if $h=8$. For these bounds consider
+the sum $T=Z_1+Z_2+Z_3$ of three independent copies of $Z_0$.
+Write $\mathcal H$ for entropy with natural logarithms and $g(x)$
+for the entropy of a bit of absolute bias $x\in[0,1]$, that is,
+of parameter $(1-x)/2$. We show
+\begin{equation}\label{eq:ent}
+ \mathcal H(T)\ge1.61\mathcal H(Z_0)\ge1.61\log s.
+\end{equation}
+
+For fixed $0\le b\le1$, $g(bx)$ is convex as a function of $g(x)$.
+Indeed its derivative $b\,\operatorname{atanh}(bx)/\operatorname{atanh}(x)$
+is decreasing in $x$, by the decreasing derivative ratio
+$b(1-x^2)/(1-b^2x^2)$ of the two inverse hyperbolic tangents.
+Here we use that the ratio of integrals from zero inherits
+monotonicity of the integrand ratio, by weighted averaging.
+Since $g$ decreases, this gives convexity.
+Write $g(x_i)=\mathcal H(Y_i\mid Y_{<i})\le g(.76)$ by
+\eqref{eq:row}, so $x_i\ge.76$.
+Apply the chain rule for the threefold sum in pairing coordinates,
+conditioning the $i$th bit further on all three separate prefixes.
+The three bits are then conditionally independent, so the absolute
+bias of their sum is the product of their absolute biases.
+Averaging and applying convexity in each of the three independent
+prefixes gives a lower bound $g(x_i^3)$ for this term.
+The ratio $g(x^3)/g(x)$ increases on $(0,1)$. It is the ratio
+of integrals from $x$ to one of $3u^2\operatorname{atanh}(u^3)$
+and $\operatorname{atanh}(u)$. Their ratio increases since
+$\operatorname{atanh}(u^3)/\operatorname{atanh}(u)$ increases by
+the derivative ratio $3u^2/(1+u^2+u^4)$.
+Use $g(.76^3)>1.61g(.76)$ and sum, including deterministic
+bits by continuity. The second inequality in \eqref{eq:ent} is
+the maximum atom bound.
+
+For the upper bound let $\nu$ be the law of $Z_0$ and
+$b_y=\mathbb E(-1)^{[y,Z_0]}$. For $y$ in the support of $T$,
+$b_y\ge1-6\rho\ge.28$ by the union bound in \eqref{eq:row}.
+Independence and convexity on nonnegative arguments give
+\[
+ \mathbb E b_T=\mathbb E b_{Z_0}^3\ge(\mathbb E b_{Z_0})^3
+ =(1-2X/R)^3\ge (1-X/5)^3.
+\]
+Let $r_*$ represent the self-pairing form on $W$. Orthogonality gives
+\begin{align*}
+ \sum_{y\in W} b_y^2&=2^K\sum_{z\in W}\nu(z)^2\le2^K/s,\\
+ \sum_{y\in W}(-1)^{[y,r_*]}b_y^2
+ &=2^K\sum_{z\in W}\nu(z)\nu(z+r_*)\ge0.
+\end{align*}
+Thus the half-space of norm-one vectors carries at most half
+the total energy. For even $R$, $r_*$ has norm zero, so translation
+by $r_*$ also preserves this half-space and negates $b_y$.
+Since $T$ is supported on norm-one vectors of positive bias,
+$\sum_{y\in\operatorname{supp}T}b_y^2\le2^{K-2+e'}/s$ with
+$e'=R\bmod2$. Let $\mu$ be the law of $T$. Apply Jensen to
+$\log(b_T^2/\mu(T))$, and then use the chord bound
+$\log b\ge(1-b)\log(.28)/.72$ on $[.28,1]$, to obtain
+\[
+ \mathcal H(T)\le\log(2^{K-2+e'}/s)-2\mathbb E\log b_T
+ \le\log(2^{K-2+e'}/s)+
+ \frac{2\log(25/7)}{.72}\big(1-(1-X/5)^3\big).
+\]
+
+For $h\ge8$, \eqref{eq:rank3} gives $u>.1999$. Combining this
+with \eqref{eq:ent} and the last display yields
+\[
+ D(h,\lambda)+2.61\log(r/12)-(R-10+e')\log 2\le0,
+\]
+where
+\[
+ D(h,\lambda)=.61\log(12\cdot2^{h-1}\lambda)+2\log(3\lambda/8)
+ -\frac{2\log(25/7)}{.72}
+ \left[1-\left(.76+\frac{.1999}{5\lambda^2}\right)^3\right].
+\]
+This function is convex in $\log\lambda$ and increases by
+$.61\log2$ per step in $h$. At $(9,.5)$ its value exceeds $.344$
+and its derivative in $\log\lambda$ lies between $-.262$ and zero.
+Hence $D(9,\lambda)>.344-.262\log2>0$ for $\lambda\le1$.
+For $R\ge11$ the correction to $D$ is at least
+$2.61\log(13/12)-4\log2$, so $h\ge15$ is impossible.
+For $R=10$ there is no correction. Then $h\le8$, and at
+$(8,.65)$ the value of $D$ exceeds $.060$ with positive derivative
+in $\log\lambda$. This proves the claims.
+All logarithmic comparisons here can be made by reducing the arguments
+to $[1,2]$ by powers of two, then using
+\[
+ 0\le\log x-2\sum_{i=0}^{29}\frac{t^{2i+1}}{2i+1}
+ \le\frac{2t^{61}}{61(1-t^2)},\qquad t=(x-1)/(x+1).
+\]
+
+\subsection{The remaining ranks}
+
+For any integer $j\ge2$, count the low-weight rows with
+$c\cdot Y=1$. By \eqref{eq:row},
+\begin{equation}\label{eq:low}
+ (j-w)s\le U_j(k,C):=
+ \sum_{\ell=1}^{j-1}(j-\ell)
+ \sum_{\substack{1\le i\le\ell\\ i\text{ odd}}}
+ \binom Ci\binom{k-C}{\ell-i}.
+\end{equation}
+This bounds $\mathbb E(j-|Y|)$ from above by its positive part
+and uses the multiplicity cap. In particular
+$U_2=C\le K$ and $U_3=2C+C(k-C)\le(K+2)^2/4$. Also
+\begin{equation}\label{eq:two}
+ (3-\rho(k-C)-w)s\le2C,
+\end{equation}
+since a weight-two word requires a one off the support of $c$
+and so has total probability at most $\rho(k-C)$.
+
+For $R\ge32$, $2\le h\le5$ take $j=2,z=1$ in
+\eqref{eq:rank4}. With $\rho k\le f(1+10/32)$ and $u>.171$
+we get $(2-w)\lambda>.56$, whereas $K/S\le36/68<.53$.
+For $14\le R\le31$ use $z=1$ again. The table gives strict lower
+bounds on $(j-w)\lambda$ using $k\le K$, $R\ge14$ and
+$u\ge.2-11/(24B_0^2)$ in $J$. It gives upper bounds on $U_j/S$
+by taking $r=16,33$ in the bounds for $U_2,U_3$ above, which
+after division by $S$ are convex functions of $r$.
+\[
+\begin{array}{c|rrrrrrrr}
+ h&2&3&4&5&6&7&8&9\\ \hline
+ j&2&2&2&3&3&3&3&3\\
+ \text{lower}&.585&.449&.305&.926&.836&.732&.610&.457\\
+ \text{upper}&.563&.313&.172&.876&.480&.262&.143&.077
+\end{array}
+\]
+In every column the bounds contradict \eqref{eq:low}.
+
+For $10\le R\le13$ use the following finite comparisons.
+They leave only $(R,h,k,C)=(10,4,18,10)$. We give the full
+enumeration rule to specify the calculation independently of the code.
+\begin{enumerate}
+\item Take $h=2,\ldots,14$, stopping at $8$ if $R=10$.
+Use $L=1$ except for $R=10,h=8$, where $L=.65$.
+For each $R+1\le k\le K$ take all integers
+$\lceil1/\rho\rceil\le C\le k$ with $k-C$ even.
+\item Take $z\in\{1,9/8,6/5,4/3\}$ and each of the seven tests
+\[
+ (j,U)=(j,U_j(k,C))\quad(2\le j\le7),\qquad
+ (j,U)=(3-\rho(k-C),2C).
+\]
+Discard the tuple if for any choice
+$J(A,b,L)>U/S$, using \eqref{eq:rank4} with that $j,z$.
+This is rational arithmetic. In the square-root branch compare
+$4Ab$ with $(U/S)^2$. By \eqref{eq:low} and \eqref{eq:two}
+no discarded tuple can occur.
+\end{enumerate}
+
+For the surviving tuple, take any used vector in the quotient and
+write its basis coefficient vector as $a$. Its weight is odd
+since the basis vectors have norm one. Suppose it has $i$ ones
+on the support of $c$ and $j'$ outside. Among the ten admissible
+unit words and eighty admissible weight-two words, the number
+with $a\cdot y=1$ is $N=i(9-j')+(10-i)j'$. The probability of
+that event is at most $.12$ by \eqref{eq:row}. In the bound for
+$(3-w)s$ the loss from these words alone is at least $N-.12s$,
+by summing $1-s\Pr(Y=y)$ over them. Consequently
+\[
+ N\le100-(2.88-w)s<19 ,
+\]
+using $j=2.88,z=9/8$ in \eqref{eq:rank4}. For odd $i+j'$ this
+leaves only $(1,0),(0,1),(9,8)$, hence at most $10+8+10=28$
+distinct used vectors in the quotient. But their number is at
+least $96\lambda>35$ by \eqref{eq:row}. This last contradiction
+completes the induction for $R\ge10$. The proof of
+Theorem~\ref{t:main} for $R=9$ is completed in Appendix~\ref{app:nine}.
+
+\section{All extremizers in the first segment}
+
+The next statement gives the sharp endpoint and a parametrization up to permutations
+of $[n]$, addressing the first two questions of
+\cite[\S V]{wzzg}.
+
+\begin{theorem}\label{t:class}
+Let $n\ge5$, $s\ge1$ and $M=n+s\le2^{n-1}$.
+Then $P_n(M)\ge s+2$, with equality precisely for $s\le n-4$.
+All families with $s+2$ edges are of the following types.
+\begin{enumerate}
+\item Take $n-2$ orthonormal vectors $v_i$ and a nonzero
+isotropic vector $w$ perpendicular to them all. Include all
+$v_i$ and also $v_i+w$ for $s+2$ of the indices.
+\item When $s=1$, take an orthonormal basis and adjoin the sum of
+three members of that basis.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The two constructions give $s+2$ edges. The first is possible
+whenever $s+2\le n-2$ by using $n-2$ coordinate vectors and the
+sum of the last two coordinate vectors.
+
+Suppose a family has $e\le s+2$. Its graph has at least
+$M-e\ge n-2$ components. If all are cliques, a nonsingleton
+component exists since $M>n$. The difference of any two of its
+members is nonzero and in the radical $L$ of the span. Thus
+$d\ge1$, and the Gram rank, equal to the number of components,
+is at most $n-2d$. It follows that $d=1$ and there are $n-2$
+components. Each has size at most two, since all its members
+differ by elements of $L$. This gives the first type with
+exactly $s+2$ doubletons.
+
+If a nonclique component exists, the Gram rank is at least
+$n-2+2=n$. Consequently there are $n-2$ components, exactly
+one is nonclique and the radical is trivial. Every other component
+must be a singleton. The nonclique component lies in the
+orthogonal complement of those $n-3$ orthonormal vectors, a
+nondegenerate space of dimension three. Its self-pairing is a
+nonzero linear functional, so at most four vectors in it have
+self-pairing one. Thus $M\le n+1$ and $s=1$. A connected graph
+on the remaining four vertices has at least three edges, and a
+three-edge path on four vertices would have binary Gram rank
+four, by direct determinant calculation. Thus the graph is a
+star. Its three leaves give an orthonormal basis of that complement,
+and the center is their sum.
+\end{proof}
+
+For clarity, the small grounds $n=3,4$ admit $s=1$ with three
+edges even though $1>n-4$. The second type above gives equality,
+and the proof of the classification still applies to both sizes.
+There are no admissible $s\ge1$ for $n=1,2$.
+
+For an explicit orbit description in the first type, order the
+doubled indices first. Record the histogram of binary columns of
+the matrix with rows $w,v_1,\ldots,v_{n-2}$. Retain the
+lexicographically least histogram under permutations within each
+of the two index classes and the replacements $v_i\mapsto v_i+w$
+at doubled indices. In the second type order the three leaves
+first and take the least histogram of the basis matrix under
+permutations within the three leaves and within the singleton
+components. These data, together with the type, are complete
+invariants. Indeed the graph identifies the relevant classes,
+and in the first type the difference in any doubleton recovers
+$w$. Equal histograms after the indicated choices are precisely
+equal matrices up to a permutation of columns. Thus the description
+does not identify arbitrary orthogonal changes of coordinates.
+
+\section{Density at the critical exponent}
+
+For $M\ge2$ define
+\[
+ \delta_n(M)=\frac{P_n(M)}{\binom M2},\qquad
+ C_n(M)=\frac{M+2P_n(M)}{M^2}.
+\]
+These differ by at most $1/M$. A uniformly random subfamily
+preserves the expected pair density, so $\delta_n(M)$ is
+nondecreasing and also equals the minimum density over families
+of at least $M$ members.
+
+\begin{theorem}\label{t:density}
+For $\epsilon\in\{0,1\}$ there is a continuous nondecreasing
+function $f_\epsilon:(0,\infty)\to(0,1/2)$ such that
+$\delta_n(M)\to f_\epsilon(x)$ whenever $n\equiv\epsilon\pmod2$
+and $M/2^{n/2}\to x\in(0,\infty)$ as $n\to\infty$.
+Write $c_R=R2^{-R/2}$. For $R\ge9$ of parity $\epsilon$ and
+$c_{R+2}\le x\le c_R$, with $r=R+2$, $p$ as in
+Theorem~\ref{t:main} and $u=2^{r/2}x-r$,
+\begin{equation}\label{eq:limit}
+ f_\epsilon(x)=\min\left\{\frac1R,\
+  \frac{r+6u+u^2/p}{(r+u)^2}\right\}.
+\end{equation}
+In particular $f_0(c_{16})=1/16$ and $f_1(c_{16})=1/15$.
+At the other end, as $x\to\infty$,
+\begin{equation}\label{eq:large}
+ f_\epsilon(x)=\frac12-\frac{1+o(1)}{2\lambda_\epsilon x},
+ \qquad \lambda_0=2,\quad\lambda_1=\sqrt2.
+\end{equation}
+\end{theorem}
+
+Thus the condition $\log_2 s/n\to1/2$ in \cite[\S V]{wzzg}
+does not imply any one limiting minimum density. Even with
+$M/2^{n/2}$ tending to a fixed positive number the two parities
+can differ. Every value in $[0,1/2]$ can occur as a limit.
+The theorem leaves the exact functions on part of the positive
+axis undetermined.
+
+\begin{proof}
+For $M\le N$, adding arbitrary new members gives
+\[
+ 0\le\delta_n(N)-\delta_n(M)
+ \le1-\binom M2\Big/\binom N2\le \frac{2(N-M)}{N-1}.
+\]
+If $x2^{n/2}$ is integral for some $n$ of the required parity it
+remains integral at every subsequent step of two. Appending $00$
+and $11$ to each vector of an optimal family doubles the family
+and preserves the pairing for every ordered pair, including the
+diagonal. Hence $C_{n+2}(2M)\le C_n(M)$, giving convergence for
+this dense set of $x$ and the exact sizes $M=x2^{n/2}$.
+The displayed estimate extends the limit continuously to all
+$x>0$ and to all sequences of the indicated ratio.
+
+For $c_{R+2}<x<c_R$ the least parameter in Theorem~\ref{t:main}
+has residual dimension $R$ eventually and $t/B\to u$. Divide
+the two closed-degree forms by $M^2$ and use \eqref{eq:phi}
+to obtain \eqref{eq:limit}, including the endpoints by continuity.
+Substitution gives the two values at $c_{16}$. For the odd case
+use $R=15$ and $u=16\sqrt2-17$. In particular both limit functions
+are positive everywhere and approach zero at zero.
+
+For the large-$x$ estimate put
+\[
+ q=2^{\lfloor(n-1)/2\rfloor},\qquad
+ \beta=M/q=\lambda_\epsilon M/2^{n/2}.
+\]
+For odd $n$, every odd vector equals $\mathbf1+v$ with $v$ in
+the even-weight subspace $V$, on which the dot product restricts
+to a nondegenerate alternating form $[\, ,\,]$. For even $n$
+first use this representation in the first $n-1$ coordinates
+and append zero, then allow the addition of the full all-ones
+vector. Thus the odd vectors are indexed by $(v,i)$ with
+$v\in V$ and $i=0$ for odd $n$, $i\in\F_2$ for even $n$.
+Their pairing is $1+i+j+[v,w]$ and $|V|=q^2$.
+
+Let $g_v$ count the selected vectors over $v$ with sign $(-1)^i$.
+For $H_{vw}=(-1)^{[v,w]}$, character orthogonality gives
+$H^2=q^2I$. Every family therefore satisfies
+\begin{equation}\label{eq:spectral}
+ 2P=M^2+\langle g,Hg\rangle\ge M^2-q\|g\|_2^2\ge M^2-qM .
+\end{equation}
+We construct a family approaching equality when $\beta\to\infty$
+and $\beta=o(q)$, that is, $2^{n/2}=o(M)$ and $M=o(2^n)$.
+
+Choose a power of two $Q$ in $[z,2z)$ for
+$z=\sqrt{\min(\beta,q/\beta)}$, and write $q=Q^2 b$.
+Then $Q\to\infty$, $Q^2\le4\sqrt q$, and eventually $b$ is a
+power of two tending to infinity. Split $V$ as
+an orthogonal sum of symplectic spaces of orders $Q^4$ and $b^2$.
+The matrix $H$ is then the tensor product of their matrices.
+This uses only equivalence of nondegenerate alternating forms in
+equal dimensions, obtained by successively splitting off two
+vectors with pairing one.
+
+For the first factor use the space
+$\F_Q\times\F_{Q^2}\times\F_Q$ with form
+\[
+ ((a,x,d),(a',x',d'))\longmapsto
+ ad'+a'd+xx'^{Q}+x^Q x'
+\]
+followed by a nonzero binary linear functional on $\F_Q$.
+This is nondegenerate since each nonzero vector pairs onto
+$\F_Q$. For the middle coordinate this uses that $y\mapsto y+y^Q$
+on $\F_{Q^2}$ has kernel and image $\F_Q$. Use the $Q^2+1$
+lines over $\F_Q$ generated by
+\[
+ (1,x,x^{Q+1})\quad (x\in\F_{Q^2}),\qquad (0,0,1).
+\]
+This is the classical elliptic quadric construction of an ovoid \cite{thas}.
+Distinct finite generators pair to $(x+x')^{Q+1}\ne0$ in
+$\F_Q$ and the last pairs to one with each finite generator.
+Consequently, on the union of the punctured lines, each row
+sum of the restricted matrix is
+\[
+ (Q-1)-Q^2=-(Q^2-Q+1),
+\]
+since a nontrivial character sums to $-1$ on a punctured line.
+The number of points is $a=(Q^2+1)(Q-1)$.
+
+For the second factor use $\F_b^2$ with the determinant followed
+by a nonzero binary linear functional. On the union of $m$
+punctured lines through zero, of size $m(b-1)$, each restricted
+row sum is $(b-1)-(m-1)=b-m$. Take the least $m$ with
+$N=am(b-1)\ge M$. Here $m\sim\beta/Q\to\infty$ and
+$m/b\sim\beta Q/q\to0$, so enough lines exist and $N\sim M$.
+Use the Cartesian product of the two sets, taking
+only $i=0$. Its closed density is
+\[
+ \frac12-\frac{(Q^2-Q+1)(b-m)}{2N}
+ =\frac12-\frac{1+o(1)}{2\beta}.
+\]
+An $M$-member subfamily can be chosen with pair density at most
+this closed density. Together with \eqref{eq:spectral} this proves
+the same asymptotic for $\delta_n(M)$ when $\beta\to\infty$ and
+$\beta=o(q)$. It implies \eqref{eq:large} by taking $n$
+sufficiently large along each parity for any sequence $x\to\infty$,
+with the density approximating $f_\epsilon(x)$ to $o(1/x)$.
+
+In particular both functions stay strictly below $1/2$ at every
+finite $x$. Continuity supplies all intermediate limiting densities,
+choosing a ratio separately in each parity if necessary.
+The ratios $1/n$ and $n$ give the endpoints by monotonicity and
+the preceding limits. All these choices have $\log_2 s/n\to1/2$.
+\end{proof}
+
+\section{Spectral equality at the critical scale}\label{sec:equality}
+Put $q=2^{\lfloor(n-1)/2\rfloor}$ and $\beta=M/q$. For a ground set of parity
+$\epsilon$, write $F_\epsilon(\beta)=f_\epsilon(\beta/\lambda_\epsilon)$ using
+Theorem~\ref{t:density}. By \eqref{eq:spectral},
+\[
+F_\epsilon(\beta)\ge \frac12-\frac{1}{2\beta}.
+\]
+\begin{theorem}\label{t:equality}
+The bound for $F_1$ is strict at every fixed $\beta>0$. For $F_0$ and
+$0<\beta<2$ equality holds precisely at
+\[
+\beta=2-2^{1-2j},\quad j=1,2,\ldots.
+\]
+It also holds at all positive even integer values of $\beta$. In the parameter
+$x=M/2^{n/2}$ this identifies all even-ground equality points in $0<x\le1$ as
+$1-4^{-j}$ and $1$.
+
+For even $n$, $P_n(M)=(M^2-(q+2)M)/4$ whenever $M/q=2-2^{1-2j}$ with
+$2j\le\log_2 q$, or $M/q=2m$ with $1\le m\le q/2$.
+
+\end{theorem}
+
+\subsection{Odd ground sets}
+
+Use $H_{xy}=(-1)^{[x,y]}$ on a nondegenerate binary symplectic space $V$ of size
+$q^2$. Define $g$ as in Section~6. For odd $n$ it is a set indicator of support
+$S$, of size $M$. Put $y=Hg/q$ and $a=-\sum_{x\in S}y_x/M$. Thus $|y_x|\le\beta$
+and $\sum y_x^2=M$. Character orthogonality gives
+\[
+\sum_x y_x^3=\frac1q\sum_{u,v} g_u g_v g_{u+v}\ge0.
+\]
+Consequently, for $a\ge0$,
+\[
+\beta M\ge\sum_x y_x^2(\beta-y_x)
+ \ge\sum_{x\in S}(\max(0,-y_x))^2(\beta+\max(0,-y_x))
+ \ge M a^2(\beta+a)
+\]
+by convexity. The positive solution of $a^2(\beta+a)=\beta$ is strictly less
+than one and depends continuously on $\beta$. Since $P/M^2=1/2-a/(2\beta)$, with
+$P=M+2e$, the desired strictness follows also in the limit.
+
+\subsection{Stability of the spectral lower bound}
+
+Use counting norms. The following rounding argument will also be needed for the
+exact formula in Section~8. For integer-valued $g$ let
+\[
+E=q\|g\|_2^2+\langle g,Hg\rangle,\qquad h=(qI+H)g.
+\]
+Then $Hh=qh$ and $\|h\|_2^2=2qE$. If $E<q^2/4$, write $h=qz+h'$ with $z$
+integral and $\|h'\|_\infty\le q/2$, by taking nearest representatives. Now
+\[
+h'\in H\mathbb Z^{q^2}+q\mathbb Z^{q^2},\qquad
+ \|h'\|_2^2/q^2\le2E/q<q/2.
+\]
+By Lemma~\ref{l:lift} in the appendix, since $H$ is a column permutation of an
+ordinary Walsh matrix, $h'=Hv$ with $v$ integral and $\|v\|_2^2\le2E/q$. Put
+$a=\|v\|_2^2/q<1/2$, $b=\|z\|_2^2/q$. From $Hh=qh$ we have $H(z-v)=q(z-v)$. If
+$z\ne v$, this gives $\|z-v\|_1\ge q$, so $a+b\ge1$ by integrality. Yet
+\[
+\frac{2E}{q^2}=\frac{\|qz+Hv\|_2^2}{q^3}
+ \ge a+b-2ab\ge a+(1-2a)(1-a)\ge\frac12,
+\]
+using $|\langle z,Hv\rangle|\le\|z\|_1\|v\|_1$. This is impossible. Hence
+\begin{equation}\label{eq:round}
+u=g-v,\qquad Hu=-qu,\qquad \|g-u\|_2^2\le2E/q.
+\end{equation}
+
+For any sequence of families with $M/q\to\beta\in(0,2)$ and densities tending to
+the spectral lower bound, we have
+\[
+o(q^2)=2P-M^2+qM=E+q(M-\|g\|_2^2),
+\]
+a sum of two nonnegative terms. Thus \eqref{eq:round} supplies integer negative
+eigenvectors with $\|u\|_2^2=(\beta+o(1))q$. Eventually $0<\|u\|_2^2<2q$. The
+eigenvector equation gives $q|u_x|\le\|u\|_1\le\|u\|_2^2<2q$, hence
+$u\in\{0,\pm1\}^{q^2}$. We next determine all possible support sizes in this
+interval.
+
+\subsection{Small negative eigenvectors}
+
+Let $u$ be a nonzero $\{0,\pm1\}$-valued vector with $Hu=-qu$ and support size
+$s<2q$. The signed translations $u_x\mapsto(-1)^{[x,a]}u_{x+a}$ commute with
+$H$, as follows by changing the summation variable from $y$ to $y+a$ and using
+$[a,a]=0$. Translate so the support contains zero and let $U$ be its span. Then
+$Hu$, and hence $u$, is constant on cosets of $U^\perp$. Thus $U^\perp\subset
+U$. The quotient $W=U/U^\perp$ is a nondegenerate symplectic space of dimension
+$2\ell $, with $Q=2^\ell =q/|U^\perp|$. The induced vector $w$ has support size
+$s'=s/|U^\perp|$, affinely spanning $W$, and
+\[
+H_W w=-Qw,\qquad 0<s'<2Q.
+\]
+
+There is no negative eigenvector when $\ell =0$. For $\ell \ge1$, $s'\ge Q$ from
+any nonzero coordinate of the equation, and $s'$ is even by the equation at
+zero. When $\ell =1$ an even support of size below four cannot affinely span the
+plane. When $\ell =2$ the only possible size is six, since at least five points
+are needed to affinely span dimension four.
+
+Let $\ell \ge3$. The indicator of the support, which is $w$ reduced modulo two,
+is a binary polynomial of degree at most $\ell $. Indeed for an affine flat
+$a+T$ of dimension $b\ge \ell +1$ the equation gives
+\[
+\sum_{x\in a+T}w_x=-2^{b-\ell }\sum_{y\in T^\perp}(-1)^{[a,y]}w_y,
+\]
+so every such sum is even. Apply this to the coordinate subspaces to see all
+coefficients of degree larger than $\ell $ vanish in the multilinear
+representation.
+
+The Kasami--Tokura theorem \cite{kt} classifies binary polynomials of degree at
+most $\ell $ on $2\ell $ variables with nonzero weight below $2^{\ell +1}$. Its
+two alternatives are reproduced in \cite[p.~2]{cs}. In the first case $\ell -2$
+linear factors multiply a quadratic, so the support lies in a flat of
+codimension at least $\ell -2$. The other case is, after invertible affine
+substitution, a product of $\ell -t$ coordinate factors with the sum of two
+monomials on disjoint blocks of $t$ coordinates. Because the support affinely
+spans $W$, only the latter case with $t=\ell $ survives. Thus it is the
+symmetric difference of two affine $\ell $-flats whose direction spaces are
+complementary. By a signed translation assume their unique intersection is zero.
+Write these complementary subspaces as $A,B$.
+
+Split $w=w_A+w_B$ with support on $A\setminus\{0\}$ and $B\setminus\{0\}$. The
+transforms are functions of the restrictions of the character index to $A$ and
+$B$, respectively, and every pair of these restrictions occurs. Since $H_W w$ is
+divisible by $Q$, all values of the transform of $w_A$ on $A^*$ agree modulo
+$Q$. They lie between $-(Q-1)$ and $Q-1$, are odd, and have mean zero and mean
+square $Q-1$ by orthogonality. Thus their possible values are $-a$ and $Q-a$ for
+$1\le a\le Q-1$. The mean square is $a(Q-a)$, forcing $a=1$ or $Q-1$.
+Consequently for some $\eta\in\{\pm1\}$ the transform is
+$\eta(Q\mathbf1_{\xi=\xi_0}-1)$. The other transform has the same description
+with opposite sign, since the values sum to multiples of $Q$.
+
+Hence the support of $H_W w$ is the symmetric difference of one coset of
+$A^\perp$ and one of $B^\perp$. They meet at one point. Each such affine $\ell
+$-flat has at least $Q-1$ points in $A\cup B$. It must equal $A$ or $B$. In
+fact, if it equaled neither then each intersection would have size at most
+$Q/2$, a power of two if nonempty. Both would need size $Q/2$ since $3Q/4<Q-1$.
+But the two intersection directions, of dimension $\ell -1$ each, meet trivially
+and cannot fit inside dimension $\ell $.
+
+The two cosets therefore equal $A,B$ in some order and intersect at zero. Thus
+both exceptional frequencies are zero, and inverting the transforms yields
+$w=\eta(\mathbf1_A-\mathbf1_B)$. Since $H_W\mathbf1_A=Q\mathbf1_{A^\perp}$ and
+likewise for $B$, the negative sign in the eigenvector equation requires
+$A^\perp=B$. Thus $A$ is nondegenerate alternating, so $\ell =2j$ is even. In
+every surviving case
+\[
+s/q=s'/Q=2-2^{1-2j},\qquad 2j\le\log_2 q.
+\]
+This list has no limit point strictly below two. That proves necessity also for
+limiting equality.
+
+\subsection{Exact constructions}
+
+For $Q=2^{2j}$ divide a symplectic $4j$-space into the orthogonal direct sum of
+two nondegenerate $2j$-spaces $A,B$. The vector $\mathbf1_A-\mathbf1_B$ has
+eigenvalue $-Q$ and support $2(Q-1)$. Tensor with the indicator of a Lagrangian
+in the remaining symplectic factor of size $(q/Q)^2$. A Lagrangian $L$ is a
+subspace satisfying $L=L^\perp$, obtained by choosing one vector from each
+orthogonal symplectic plane in a decomposition. Its indicator has eigenvalue
+$|L|$ by character orthogonality. This scales the support by $q/Q$ and the
+eigenvalue by $q/Q$. Encode the resulting $\{0,\pm1\}$ vector as odd sets in
+even ground using $i=0$ on positive and $i=1$ on negative entries.
+
+For $q\ge2$ the two-dimensional binary symplectic factor admits the negative
+eigenvector with value $-1$ at zero and $+1$ elsewhere. Tensor it with a signed
+sum on $m\le q/2$ distinct parallel translates of a fixed Lagrangian $L$ in the
+factor of order $(q/2)^2$. On $a+L$ use the signs $(-1)^{[x,a]}$. These are
+signed translates of the positive eigenvector $\mathbf1_L$, so together they
+give a positive eigenvector of support $mq/2$. The tensor has eigenvalue $-q$
+and support $2mq$, giving all the claimed even integer values. Each construction
+attains equality in \eqref{eq:spectral}, completing Theorem~\ref{t:equality}.
+
+\section{An exact interval on even ground sets}\label{sec:critical}
+Take $n$ even, $q=2^{n/2-1}\ge32$, $J=\lfloor(\log_2 q)/2\rfloor$, and define
+\[
+C(M)=M+2P_n(M),\qquad E(M)=2C(M)-M^2+qM.
+\]
+For $M\ge2$, $C(M)=M^2C_n(M)$. Thus $E(M)$ is the excess above the spectral
+lower bound in \eqref{eq:spectral} for an optimal family, measured in the
+normalization used there. Let
+\[
+b_j=q/4^j,\quad s_j=2q-2b_j\quad (1\le j\le J).
+\]
+
+\newpage
+\begin{theorem}\label{t:critical}
+The following identities hold, giving the minimum explicitly for every $6q/5\le
+M\le2q$.
+\begin{enumerate}
+\item If $0\le d\le3q/10$, then $E(s_1-d)=qd-d^2+2\Phi_6(d)$. Equivalently $P_n(M)=T_6(M)$ for $6q/5\le M\le3q/2$.
+\item For $1\le j<J$ and $s_j\le M\le s_{j+1}$, put $m=M-s_j$, $d=s_{j+1}-M$. Then
+\begin{equation}\label{eq:rec2}
+E(M)=\min\{E(m),\ qd-d^2+2\Phi_{4j+6}(d)\}.
+\end{equation}
+\item For $s_J\le M\le2q$, put $m=M-s_J$, $d=2q-M$. Then
+\[
+E(M)=\min\{E(m),\ qd-d^2+2d\}.
+\]
+
+\end{enumerate}
+\end{theorem}
+
+\subsection{Negative eigenvector families}
+
+Use $V,H,g$ from Section~6. A family on an even ground set can choose the
+positive sign, the negative sign, neither or both at each point of $V$. The
+resulting difference vector $g$ lies in $\{0,\pm1\}^{q^2}$. If $B$ points have
+both signs, its cost in the normalization defining $E$ is
+\[
+qM+\langle g,Hg\rangle
+ =q\|g\|_2^2+\langle g,Hg\rangle+2qB.
+\]
+
+For $Hu=-qu$, $u\in\{0,\pm1\}^{q^2}$ nonzero with $s=|\operatorname{supp}u|<2q$,
+the proof in Section~7 gives $s=s_j$ for some $1\le j\le J$. We claim a
+$d$-member subfamily of this signed family has minimum closed count
+$\Phi_{4j+2}(d)$ for $d\le (4j+2)b_j$.
+
+Indeed signed translations preserve odd intersections, since
+$(-1)^{[x,y]}u_xu_y$ is invariant under the induced simultaneous translation of
+$x,y$ and change of signs. By the reduction in Section~7 the graph is a clique
+blowup of multiplicity $b_j$ of a graph on $2(4^j-1)$ signed points. For $j=1$
+those six points are independent, since their closed degrees are $(6-4)/2=1$
+from the eigenvector equation. For $j\ge2$ the support on the quotient consists
+of punctured orthogonal nondegenerate symplectic subspaces of dimension $2j$,
+with opposite constant signs. There are no odd pairs across these parts. In each
+part an independent set is a collection of vectors pairing to one pairwise. The
+largest such collection has $2j+1$ vectors. The binary matrix with diagonal zero
+and off-diagonal one has rank at least its order minus one. At order $2j$ it is
+invertible alternating, so one realizes it in the given space, and the sum of
+those $2j$ basis members gives the additional vector.
+
+Consequently the independence number is $4j+2$, so Tur\'an gives the claimed
+lower bound, attained by balancing multiplicities on that many independent
+quotient directions. At size $2q$ the negative eigenvector from the last
+construction of Section~7 with $m=1$ similarly allows an independent subfamily
+of size four, by using the four points of the two-dimensional factor with any
+fixed point in the supporting coset of the other factor.
+
+\subsection{Upper bounds and a cost threshold}
+
+Deleting $d$ members of a negative eigenvector family $u$ changes the signed
+vector to $u-v$, where $v$ represents the deleted subfamily. Since $(qI+H)u=0$,
+the resulting cost is
+\[
+qd+\langle v,Hv\rangle=qd-d^2+2P_v,
+\]
+where $P_v$ is the closed count on the deleted points, including the diagonal.
+This gives every deletion upper bound above since $s_{j+1}-s_j=6b_{j+1}$ and
+$2q-s_J\le4$.
+
+One can also append an optimal $m$-family to the negative eigenvector family at
+$s_j$ when $m\le3q/8$. Indeed, under a uniformly random signed translation of
+one family the expected number of common underlying points is at most
+$ms_j/q^2<1$. Choose a disjoint position. The resulting cost is $E(m)$ by the
+same kernel identity.
+
+These upper bounds ensure
+\begin{equation}\label{eq:rec3}
+E(M)<q^2/4.
+\end{equation}
+In the first range the deletion cost is at most $qd-2d^2/3+3\le0.24q^2+3$. In
+the other ranges the nearer endpoint has distance $a\le3q/16$, and either
+endpoint construction costs at most $qa+a^2$, using the trivial bound $a^2$ for
+the closed count. This proves \eqref{eq:rec3}.
+
+\subsection{Low cost forces an exact comparison}
+
+Take an optimal family, let $B$ count double choices and apply \eqref{eq:round}
+to its vector $g$, using \eqref{eq:rec3}. This gives an integer $u$ with
+$Hu=-qu$ and, for $v=g-u$,
+\[
+L=\|v\|_2^2+2B\le 2E(M)/q<q/2.
+\]
+Let $s=\|u\|_1$. We have
+\begin{equation}\label{eq:rec4}
+|s-M|\le L,\qquad E(M)=qL+\langle v,Hv\rangle\ge L(q-L),
+\end{equation}
+by $M=\|g\|_1+2B$ and $\|v\|_1\le\|v\|_2^2$. Moreover
+\begin{equation}\label{eq:rec5}
+E(M)\ge L(q-L+2).
+\end{equation}
+In fact $\langle v,Hv\rangle\ge2\|v\|_2^2-\|v\|_1^2\ge2L-L^2$ when $L\ge2$,
+since $2t-t^2$ has its minimum on $[0,L]$ at $L$. For $L=1$ the discrepancy
+consists of one signed point, and $L=0$ is immediate.
+
+If $s<2q$, the inequality $q|u_x|\le s$ shows that $u$ is a signed family. Since
+$M>q$ and $L<q/2$, necessarily $u\ne0$. Thus $s=s_i$ for some $i$. Let
+$a=|s-M|$. If $M\ge s$, choose $a$ actual additions, meaning members of the
+original family missing from the family of $u$. If $s>M$ choose $a$ actual
+deletions, members of the family of $u$ missing in the original family. Write
+$w$ for their signed vector, multiplied by $-1$ in the deletion case.
+
+These changes satisfy
+\begin{equation}\label{eq:rec6}
+\|v-w\|_1\le L-a.
+\end{equation}
+To see this, list every addition and deletion. An addition contributes the sign
+of its new member and a deletion the negative of its old sign. The total number
+of changes is at most $L$. At a point outside the support of $u$, a single
+change contributes one to $L$ and a double addition contributes two. At a point
+inside that support, deleting, changing the sign or adding the other sign
+contributes respectively one, four or three to $L$. The change list sums to $v$,
+so removing any chosen $a$ changes proves \eqref{eq:rec6}.
+
+As $\|w\|_1\le a$, \eqref{eq:rec6} gives
+\begin{equation}\label{eq:rec7}
+E(M)\ge qa+\langle w,Hw\rangle+(L-a)(q-L-a)
+ \ge qa+\langle w,Hw\rangle.
+\end{equation}
+Indeed expanding the quadratic form at $w$ costs at most $2a(L-a)+(L-a)^2$. Thus
+in the addition case the lower bound is at least $E(a)$, and in the deletion
+case it is at least the cost of the best $a$-member subfamily of the eigenvector
+family with the deletion normalization above. The function $E(a)=qa-a^2+2C(a)$
+increases on $0\le a\le q/2$ because $C(a)$ is nondecreasing.
+
+\subsection{Comparing endpoints}
+
+For $M=s_1-d$ the choice $s=s_1$ gives the desired result by \eqref{eq:rec7}. If
+$s>s_1$, then $s\ge s_2$, so $L\ge3q/8+d$. This forces $d<q/8$. By
+\eqref{eq:rec4} the cost is then at least $15q^2/64$, greater than $qd+d^2$.
+
+For $s_j\le M\le s_{j+1}$, if $s\le s_j$ then \eqref{eq:rec7} and monotonicity
+give $E(M)\ge E(m)$. If $s=s_{j+1}$, \eqref{eq:rec7} gives exactly the asserted
+deletion bound. For $s>s_{j+1}$, put $b=b_{j+1}$, so $q\ge16b$, $m+d=6b$, and
+$s-s_{j+1}\ge3b/2$ whether or not $s\ge2q$. Hence $L\ge d+3b/2$.
+
+If $d\le3b$, \eqref{eq:rec4} gives
+\[
+E(M)\ge qd-d^2+(3b/2)(q-2d-3b/2)\ge qd-d^2+12.75b^2.
+\]
+This exceeds the deletion option because
+$2\Phi_{4j+6}(d)\le2(d^2/10+d)\le7.8b^2$. If $d\ge3b$, \eqref{eq:rec4} gives
+$E(M)\ge(9b/2)(q-9b/2)\ge(207/64)bq$. But one can use four balanced cliques for
+$m\le3b$ by taking $(n-4)/2$ disjoint coordinate pairs, with capacity $q/2$ per
+clique. Thus $E(m)\le qm-m^2+2\Phi_4(m)\le3bq+2<(207/64)bq$. This excludes every
+larger $s$.
+
+Finally for $s_J\le M\le2q$, either $s\le s_J$ and \eqref{eq:rec7} gives
+$E(M)\ge E(m)$, or $s\ge2q$ and \eqref{eq:rec5} gives $E(M)\ge d(q-d+2)$. This
+proves all three identities. For the equivalent formula in part~1, use
+$s_1=6b_1$ and $\Phi_6(6b_1-d)=6b_1^2-2b_1d+\Phi_6(d)$.
+
+Every smaller argument in parts 2 and 3 is at most $3q/8$.
+For $n\ge12$ even, the parameter $(n-10)/2$ gives capacity
+$10\cdot 2^{(n-10)/2}=5q/8$. Thus Theorem~\ref{t:main}
+covers all such arguments. This completes the proof of
+Theorem~\ref{t:critical}.
+
+\section{Effective approximation throughout the critical scale}
+\label{sec:compression}
+
+Here we give a two-sided approximation for any fixed ratio in Section~6,
+in either parity. The dimension bound is very large. In particular this
+does not give a simple closed form in the intervals left open by the exact
+formulas.
+
+Write $n=2d+1$ or $2d+2$ according to the chosen parity, and $q=2^d$.
+Use the point representation and symplectic matrix $H$ of
+Section~6. For $0\le\beta\le B$, where $B\ge1$ is an integer, put
+\[
+ A_d(\beta)=q^{-2}\min\langle g,Hg\rangle,\qquad M=\lfloor\beta q\rfloor.
+\]
+The minimum ranges over the odd families of size $M$, and we take
+$q\ge B$ so these exist. By Sections~6 and~7,
+\[
+ A_\infty(\beta):=\lim_{d\to\infty} A_d(\beta)
+ =\beta^2(2F_\epsilon(\beta)-1)
+\]
+for positive $\beta$, and $A_\infty(0)=0$.
+
+\begin{theorem}\label{t:compression}
+For each $0<\eta\le1$ there is an explicit
+$D(B,\eta)=O_B(\eta^{-164})$ such that
+\[
+ \sup_{0\le\beta\le B}|A_d(\beta)-A_\infty(\beta)|\le\eta
+ \qquad(d\ge D(B,\eta)).
+\]
+Thus either density profile can be approximated to prescribed error
+at any positive computable ratio. In particular, for a positive rational
+$\beta$ the finite optimization at $d=D(B,\eta)$ gives error at most
+$\eta/(2\beta^2)$ in the profile via the displayed limit formula.
+\end{theorem}
+
+We use an elementary additive extraction argument. Its ingredients
+are the path-counting method of Balog--Szemer\'edi--Gowers, a sumset
+argument of Petridis~\cite{petridis} and Ruzsa's covering argument.
+See also \cite[Sections~7.4 and~7.13]{zhao}. We provide the
+details for the constants. A second step groups the resulting flats
+together with their orthogonal complements and compresses the
+pairings of those groups.
+
+\subsection{Extraction from a large fourth moment}
+
+We use the parameters below, independently of those in earlier sections.
+\[
+ \tau=(\eta/(32B))^4,\qquad
+ \delta=\tau/(2B^3),\quad \gamma=\delta^2/128,\quad
+ \kappa=\tau/(8B^2),\quad
+ K=\left\lceil\frac{24}{\delta^6\gamma^2}\right\rceil .
+\]
+Set
+\[
+ m=\lceil B/\kappa\rceil,\qquad
+ L=K^4+\lceil\log_2(KB/\kappa)\rceil .
+\]
+For $S$ in a binary vector space let $\mathcal E(S)$ count ordered
+quadruples of members with sum zero.
+
+\begin{lemma}\label{l:additive}
+If $S\subseteq V$, $|S|\le Bq$, and $\mathcal E(S)\ge \tau q^3$,
+there is a subset of $S$ of size at least $\kappa q$ lying on an
+affine flat of dimension between $d-L$ and $d+L$.
+\end{lemma}
+\begin{proof}
+Write $N=|S|$. Since $\mathcal E(S)\le N^3$, we have $N\ge\tau q$.
+Let $P$ consist of the sums represented by at least
+$\tau q/(2B^2)$ ordered pairs in $S^2$. Then $|P|\le N/\delta$,
+and the pairs with sum in $P$ account for at least $\tau q^3/2$
+in the quadruple count. The bipartite graph on two copies of $S$
+with edges $x+y\in P$ therefore has at least $\tau q^3/(2N)\ge
+\delta N^2$ edges.
+Write $\delta_0=\tau q^3/(2N^3)\ge\delta$ for this lower bound
+on the edge density before using $N\le Bq$.
+
+Call an ordered pair on the left bad if it has fewer than $\gamma N$
+common neighbors. If $U$ is the neighborhood of a uniformly random
+right vertex, the expected number $b(U)$ of bad pairs in $U^2$ is
+at most $\gamma N^2$. Thus some $U$ has
+\[
+ |U|-16b(U)/(\delta_0 N)\ge \delta_0 N/2.
+\]
+In particular $|U|\ge\delta_0 N/2$ and $b(U)\le |U|^2/8$.
+Discard from $U$ the points with at least $|U|/3$ bad partners in
+$U$, leaving $T$ of size at least $|U|/2\ge\delta_0 N/4\ge\kappa q$.
+Any $x,y\in T$ have at least $|U|/3$ intermediate points in $U$
+forming good pairs with both. Hence there are at least
+$\delta\gamma^2 N^3/6$ walks of length four from $x$ to $y$.
+Their ordered edge sums are distinct for fixed $x,y$ and sum to
+$x+y$. Using one representative pair for each value of $x+y$ gives
+\[
+ |T+T|\le\frac{6|P|^4}{\delta\gamma^2 N^3}\le K|T|.
+\]
+
+Translate $T$ to include zero. For completeness, take a nonempty
+$X\subseteq T$ minimizing $k=|X+T|/|X|$. Then
+$|X+T+C|\le k|X+C|$ for every finite set $C$. Indeed, add the
+translates $X+c$ one at a time. If $Y\subseteq X$ is the part old
+at a given step, then $Y+T+c$ is old in the expanded union.
+The increase there is at most $|X+T|-|Y+T|\le k(|X|-|Y|)$.
+Iteration yields $|4T|\le |X+4T|\le K^4|T|$, where $jT$ denotes
+the $j$-fold sumset.
+Take $J\subseteq3T$ maximal with $x+T$ disjoint for $x\in J$.
+Then $|J|\le K^4$ and $3T\subseteq J+2T$.
+Consequently $\operatorname{span}T\subseteq\operatorname{span}J+2T$
+and its size is between $\kappa q$ and $2^{K^4}KBq$.
+This gives the required affine flat before the translation.
+\end{proof}
+
+\subsection{Selecting the interactions to preserve}
+
+Fix $d\ge d'$ where $d'$ will be specified below. Start with any
+family of size $\lfloor\beta q\rfloor$. Discard the pairs of opposite
+signs at the same point, which cancel from $g$. Repeatedly apply
+Lemma~\ref{l:additive} to the remaining support until its residual
+part $S_0$ has $\mathcal E(S_0)<\tau q^3$. This gives at most $m$
+disjoint pieces $S_i$ on flats $a_i+U_i$ with
+$|\dim U_i-d|\le L$. Keep their signs. The residual contributes
+at most $3 B^{3/4}\tau^{1/4}<\eta/8$ in absolute value to the
+normalized energy. Indeed, writing $g_0$ for the signed residual,
+\[
+ \sum_y (Hg_0)_y^4\le q^2\mathcal E(S_0)
+\]
+by character orthogonality. H\"older's inequality bounds each pairing
+with $g_0$ against a signed vector on at most $Bq$ points by
+$B^{3/4}\tau^{1/4}q^2$ in absolute value.
+
+Choose the integers
+\[
+ R=\left\lceil 2L+2\log_2(8Bm^2/\eta)\right\rceil,\qquad
+ h=L+2m(2L+2R)+m+1 .
+\]
+For linear spaces define
+$\partial(U,W)=\dim U+\dim W-2\dim(U\cap W)$.
+Make a graph with two labeled vertices per piece, carrying $U_i$
+and $U_i^\perp$. Join vertices at distance $\partial\le2L+2R$.
+Taking orthogonal complements preserves this distance and induces
+an involution $C\mapsto C^*$ on the connected components.
+Assign piece $i$ to the component carrying its labeled $U_i$.
+
+Keep only the ordered interactions from pieces in $C$ to pieces in
+$C^*$. The error is at most $\eta/8$ in the normalized energy.
+In fact, if the pairing between $U_i$ and $U_j$ has rank $r$,
+then
+\[
+ \partial(U_i,U_j^\perp)=2d-\dim U_i-\dim U_j+2r.
+\]
+Thus every discarded pairing has rank greater than $R$.
+The sign matrix between the two affine flats has operator norm
+$2^{(\dim U_i+\dim U_j-r)/2}$. One sees this by removing row
+and column signs from the offsets and taking a Walsh matrix on
+the two nondegenerate quotients with repeated rows and columns.
+The total discarded contribution is at most
+$m^2 B 2^{L-R/2}\le\eta/8$ after normalization.
+
+For each component $C$, intersect all its spaces, and then
+intersect with the common orthogonal complement of the offsets
+$a_i$. The result has dimension at least $d-h+1$. To see this,
+traverse a spanning tree, starting in dimension at least $d-L$
+and losing at most $2L+2R$ dimensions per edge. There are at most
+$2m-1$ such edges and at most $m$ offsets. We write $W_C$ for the
+result, possibly decreased in dimension by one at a later step.
+In particular, for every piece assigned to $C$,
+\begin{equation}\label{ext:component}
+ W_C\subseteq U_i,\qquad a_i+U_i\subseteq W_{C^*}^{\perp}.
+\end{equation}
+
+\subsection{Reproducing the retained interactions}
+
+Let $q'=2^{d'}$ and assume $d'\ge h+1$. We will draw the compressed
+points from a symplectic space $V'$ of dimension $2d'$. Handle each
+orbit of components separately. An orbit with no assigned pieces
+can be ignored.
+
+If $C=C^*$ then $W=W_C$ is totally isotropic, since each of its
+defining spaces occurs together with its orthogonal complement.
+Write $\dim W=d-a$, so $0\le a\le h$. All points assigned to
+$C$ lie in $W^\perp$. Group them by their images in the symplectic
+quotient $W^\perp/W$ of dimension $2a$. Their mutual pairings
+depend only on these images. Realize this quotient as an orthogonal
+summand of $V'$ and use a Lagrangian in its complement for
+multiplicities. For each image and each sign replace the old
+count $t$ by $\lfloor q't/q\rfloor$. The sum of the two new counts
+per image is at most $2^{d'-a}$, the available multiplicity, since
+the two old counts sum to at most $2^{d-a}$. Use distinct points
+for these counts.
+
+For a two-component orbit let $W=W_C$ and $Z=W_{C^*}$.
+These spaces are orthogonal to each other. Indeed for any space
+carried by $C$ the other component carries its orthogonal
+complement. Write $\dim W=d-a$, $\dim Z=d-b$, decreasing either
+dimension by one if necessary so that $d'-a$ and $d'-b$ are even.
+Here $-h\le a,b\le h$ and $a+b\ge0$. By \eqref{ext:component}, the retained cross
+pairings factor through the perfect pairing between
+\[
+ Z^\perp/W \quad\text{and}\quad W^\perp/Z
+\]
+of dimension $a+b$. Decompose $V'$ as the orthogonal direct
+sum of symplectic spaces of dimensions $d'-a,d'-b,a+b$. Map
+the two quotient spaces separately to the last summand so that
+the cross pairing is conserved, which is possible by choosing
+dual bases. Realize the multiplicities on the first side in the
+first summand and those on the second side in the second summand,
+using $\lfloor q't/q\rfloor$ copies as before. There is enough
+room by the same fibre count. This argument also works if one
+side is empty.
+
+Each side has at most $2^{2h}$ quotient points. Counting a
+one-component orbit as one side, there are at most $m$ nonempty
+sides. Rounding down therefore loses at most $2m2^{2h}/q'$
+in total normalized mass. The absolute error in the retained
+normalized quadratic form is at most $4Bm2^{2h}/q'$, by changing
+one factor at a time. The number of new points, counted with
+multiplicity, is at most $\lfloor\beta q'\rfloor$.
+The extra same-side interactions within two-component orbits
+have total normalized absolute value at most
+$B2^{(h-d')/2}$. Indeed, each such side lies in a nondegenerate
+subspace of dimension at most $d'+h$, so the norm of its
+symplectic sign matrix is at most $2^{(d'+h)/2}$.
+
+\subsection{Combining the orbits and choosing the dimension}
+
+Apply to each orbit an independent uniformly random symplectic
+automorphism of $V'$. Add independently uniform nonzero points
+with positive signs to bring the total count to
+$M'=\lfloor\beta q'\rfloor$, temporarily allowing repetitions.
+A nonzero vector is moved uniformly over the nonzero vectors,
+by extension to a symplectic basis. Thus each new off-diagonal
+interaction between independent nonzero points has expected
+signed contribution of absolute value at most $1/(q'^2-1)$. This follows by summing a nontrivial
+character away from zero. At most $m$ old points are zero.
+The combined error in expectation from the interactions across
+orbits and those involving added points, including their
+diagonals, is at most
+\[
+ \frac{(2m+1)B+2B^2}{q'}
+\]
+in the normalized form.
+
+Each two-component orbit has at most $2^{2h}$ coincidences
+between its two sides, as they can meet only in the last summand.
+The expected total number of coinciding unordered pairs is at
+most
+\[
+ m2^{2h}+m^2+2B^2 .
+\]
+Here we used the same independence for each pair of nonzero
+points in distinct orbits or involving an added point, and the
+trivial bound for pairs of zeros. Replace repeated points by
+unused points until all are distinct, keeping the signs.
+This takes at most one replacement per original coincidence,
+and each replacement changes the normalized form by at most
+$4B/q'$. There are enough points provided $q'\ge B$.
+The result is a permitted family in either parity.
+
+For example take
+\[
+ C_0=4Bm2^{2h}+(2m+1)B+2B^2+4B(m2^{2h}+m^2+2B^2)
+\]
+and set
+\[
+ D(B,\eta)=
+ \left\lceil\max\{h+1,\ h+2\log_2(4B/\eta),\
+ \log_2(4C_0/\eta),\ \log_2 B\}\right\rceil.
+\]
+Then for $d\ge d'\ge D(B,\eta)$ some outcome of the construction
+has cost giving $A_{d'}(\beta)\le A_d(\beta)+3\eta/4$.
+Sending $d$ to infinity gives one side of the desired estimate.
+
+For the other side, copy a family at $d'$ to higher dimensions
+using a Lagrangian on each new factor as in Section~6. This
+preserves its normalized cost. The missing mass from rounding
+$\beta q'$ down is less than $1/q'$. Adding arbitrary distinct
+points to attain the required size increases the cost by at most
+$2B/q'$. This gives the reverse estimate, including in the limit.
+The definitions give $K=O_B(\eta^{-40})$, $L=O_B(\eta^{-160})$
+and $m=O_B(\eta^{-4})$, proving the asserted bound on $D$.
+For an arbitrary computable positive ratio one may first
+approximate it by rationals, using continuity with the explicit
+modulus $|A_\infty(u)-A_\infty(v)|\le2B|u-v|$ on $[0,B]$.
+Indeed adding or deleting one member at a time proves this
+modulus in the limit. This completes the proof of
+Theorem~\ref{t:compression}.
+
+\section{Attainment and arithmetic of the critical profiles}
+\label{sec:attain}
+
+The effective approximation in Section~9 uses an increasing dimension
+as the requested accuracy increases. At each fixed ratio we can also
+prove attainment in a finite model, without an effective bound on
+the dimension needed for exact attainment. The distinction matters
+even on even ground sets, since the sequence of spectral equality
+points in Section~7 accumulates at $\beta=2$.
+
+Here is the finite model. Take finitely many copies of a binary
+symplectic space of dimension $2j$, allowing $j$ to vary between
+models. Each copy is either single or paired with another copy,
+and $i\mapsto i^*$ fixes the singles and interchanges the partners
+in each pair. Give each copy a function $u_i$ with values in $[0,1]$
+for odd ground sets and in $[-1,1]$ for even ground sets. Use
+\begin{equation}\label{ext:finitemodel}
+ \sum_i 2^{-j}\|u_i\|_1=\beta,\qquad
+ Q=2^{-2j}\sum_i\langle u_i,H_j u_{i^*}\rangle ,
+\end{equation}
+where $H_j$ is the symplectic sign matrix in that dimension.
+Thus the contribution of a pair is twice a cross term, without
+interactions on either side separately.
+
+\begin{theorem}\label{t:attain}
+For every $\beta>0$, $A_\infty(\beta)$ is the attained minimum of
+\eqref{ext:finitemodel} over the finite models just described.
+For even ground sets a single copy suffices. In either parity
+\[
+ A_\infty(\beta)\in\mathbb Q+\mathbb Q\beta+\mathbb Q\beta^2.
+\]
+In particular the limiting minimum density is rational at every
+positive rational value of $\beta=M/q$ in the limit. Moreover,
+$A_\infty$ locally equals a rational quadratic polynomial, possibly
+of lower degree, on a dense open subset of $(0,\infty)$.
+\end{theorem}
+
+We first allow a countable collection and a spatial limit within
+each copy. After showing that some such limit attains the minimum,
+we prove that every minimizer reduces to a finite model.
+
+\subsection{The common space}
+
+Let $D=\bigoplus_{\mathbb N}\F_2$ and $C=\prod_{\mathbb N}\F_2$.
+Use counting measure on $D$ and independent fair bits on $C$.
+Write $G=D\times C$ with their product measure and pairing
+\[
+ [(s,t),(s',t')]=s\cdot t'+s'\cdot t .
+\]
+Let $K_j$ consist of points whose first factor vanishes beyond
+position $j$. Put $N_j=K_j^\perp$, so the first factor is zero
+and the second vanishes through position $j$. The measures of
+$K_j$ and $N_j$ are $2^j$ and $2^{-j}$. The cells, meaning the cosets
+of $N_j$ in $K_j$, form a symplectic quotient of dimension $2j$.
+The pairing is constant on each product of two such cells.
+
+For $u\in L^1(G)$ put
+\[
+ Tu(x)=\int_G (-1)^{[x,y]}u(y)\,dy .
+\]
+We record two elementary facts. First, $Tu$ tends uniformly to
+zero off the increasing $K_j$ and is continuous in the topology
+with neighborhoods $x+N_j$. Indeed the integrable functions
+supported on some $K_j$ and constant on its cells are dense
+in $L^1(G)$ by finite-coordinate approximation. Their transforms
+are of the same kind by character orthogonality, and $T$ maps
+$L^1$ errors to uniform errors. Second, if $Tu$ is integrable
+then $T(Tu)=u$ almost everywhere. To see this use
+\begin{equation}\label{ext:inversion}
+ \int_{K_j}(-1)^{[x,y]}Tu(y)\,dy
+ =2^j\int_{x+N_j}u(z)\,dz .
+\end{equation}
+The left side converges uniformly to $T(Tu)$. The right side
+converges in $L^1$ to $u$ by the same density and the contraction
+property of averaging. Thus in this case $u$ has a continuous
+representative tending to zero off the $K_j$.
+
+On a finite or countable list of copies as above let $u_i$ be
+integrable functions with the same pointwise bounds as before.
+Allow unused mass, so that $b_i=\int |u_i|$ satisfy $\sum_i b_i\le
+\beta$. The energy is
+\[
+ \mathcal Q=\sum_i\int_G u_i(x)Tu_{i^*}(x)\,dx .
+\]
+It converges absolutely since each summand has modulus at most
+$b_i b_{i^*}$. The finite models are special cases, by taking
+functions supported on $K_j$ and constant on its cells.
+
+\subsection{Every such energy is feasible in the limit}
+
+We claim $A_\infty(\beta)\le\mathcal Q$. First truncate to finitely
+many orbits of $*$ and then to a common $K_j$, making the error
+arbitrarily small by absolute integrability. Average each remaining
+function on the cells at level $j$. This preserves all the
+retained interactions and does not increase total mass.
+For a single copy, the construction in Section~9 realizes these
+cell masses up to rounding in dimension $2d'$ as $d'\to\infty$,
+using a Lagrangian in the remaining coordinates. For a pair use
+the two-component construction there with $a=b=j$, taking
+$d'-j$ even. Each side occupies its own symplectic summand of
+dimension $d'-j$ in addition to the common $2j$ dimensions, and
+the extra same-side interactions tend to zero in the normalization
+of $A_{d'}$. Place the orbits independently, add the missing mass
+and repair coincidences as in Section~9. The number of orbits and
+$j$ are fixed in this step, so all the errors tend to zero.
+The limit exists along the whole sequence of dimensions. This
+proves the claim, including when mass was unused.
+
+\subsection{Extraction of a minimizer}
+
+Use optimal families as $d\to\infty$ and again remove opposite
+signs at the same point. We explain the simultaneous subsequence
+choices in detail.
+
+At stage $l=1,2,\ldots$, repeatedly extract disjoint signed
+pieces as in Lemma~\ref{l:additive} until the residual fourth
+moment count is less than $2^{-l}q^3$. Here use the proof of
+that lemma with $\tau=2^{-l}$ and fixed integer $B\ge\beta$.
+For each fixed $l$ only boundedly many pieces have been extracted
+by then. The residual error in normalized energy is at most
+$3B^{3/4}2^{-l/4}$. Pass to a diagonal subsequence on which
+the number of pieces at each fixed stage is eventually constant.
+Label pieces by stage and position. Each fixed piece lies on an
+affine flat $a_i+U_i$ with $\dim U_i=d+O_i(1)$, where the spaces
+and offsets depend on $d$.
+
+As in Section~9 introduce two vertices for every piece, carrying
+$U_i$ and $U_i^\perp$. By another diagonal choice every fixed
+pair of vertices has distances $\partial$ either eventually
+constant or tending to infinity. Bounded distance gives an
+equivalence relation since $\partial$ satisfies the triangle
+inequality, by the dimension formula for intersections.
+Orthogonal complementation induces $*$ on the resulting
+classes. Assign each piece to its class of $U_i$. Classes with
+only dual labels are allowed. The interaction between pieces
+in classes $I,J$ with $J\ne I^*$ tends to zero by the rank
+estimate of Section~9.
+
+For each class $I$ choose a reference space $L_I$ of dimension
+$d$ at bounded distance from a representative and satisfying
+$L_{I^*}=L_I^\perp$. In a single class the chosen representative
+$U$ is at bounded distance from $U^\perp$, so $U\cap U^\perp$
+is isotropic of dimension $d-O(1)$ and extends to a Lagrangian,
+which we take for $L_I$. For a pair, enlarge or shrink a
+representative to dimension $d$ on one side and use the
+orthogonal complement on the other. Each fixed piece assigned
+to $I$ now projects, modulo $L_I$, into a linear space of
+bounded dimension, allowing one dimension for its offset.
+
+We identify the original symplectic space with $K_d/N_d$ separately
+for each class. The identifications $T_I$ must satisfy
+\begin{equation}\label{ext:classmap}
+ [T_I x,T_{I^*}y]=[x,y].
+\end{equation}
+We can require that each fixed piece be mapped into $K_j/N_d$
+for some fixed $j$ depending on the piece. Indeed, in each
+quotient by $L_I$ take an ordered basis adapted to the nested
+spans of the projections of the pieces in their label order.
+The initial span through any fixed label has bounded dimension.
+Send this basis to the first-factor coordinates of $K_d/N_d$,
+and $L_I$ to the second factor. For a single class one can do
+this by a symplectic map. A basis of a quotient by a Lagrangian
+can be lifted to mutually orthogonal vectors by adding suitable
+elements of the Lagrangian to successive lifts, and their dual
+basis is in the Lagrangian. For a pair, on the first side send
+arbitrary lifts of the quotient basis to the first-factor basis.
+Send the basis in $L_I$ dual to the chosen quotient basis on the
+other side to the second-factor basis. Then the unique map on
+the other side satisfying \eqref{ext:classmap} induces exactly the desired basis
+map modulo $L_{I^*}$. Only finitely many labels are present at
+any finite stage of these constructions. More precisely, one
+can use the first $l(d)$ stages with $l(d)\to\infty$ so slowly
+that all counts and all bounded distances for those labels and
+their chosen class representatives have stabilized. Representatives
+can be chosen as the earliest labels of their respective classes,
+taking the earlier representative of the two in a paired orbit
+when defining its reference spaces.
+
+View each point of a mapped piece as its entire cell of measure
+$2^{-d}$ in $K_d$. Its positive and negative indicators are
+bounded by one and supported on a fixed $K_j$ for that piece.
+Pass to weak $L^2$ limits on these finite-measure sets along
+one more diagonal subsequence, using weak sequential compactness
+of bounded sequences in a Hilbert space. In particular integrals
+over fixed cells converge. Within each class the positive and
+negative limiting functions are nonnegative and sum over all
+pieces to at most one almost everywhere. This holds for every
+finite subcollection before the limit because the pieces were
+disjoint and used a common identification. Their total integrals
+over all classes are at most $\beta$ by finite partial sums.
+Let $u_I$ be the sum of the signed limits in class $I$.
+
+Every retained pair of fixed pieces has convergent interaction
+given by its limits. Indeed both pieces lie in a common fixed
+$K_j$, so \eqref{ext:classmap} reduces this assertion to convergence of finitely
+many cell integrals. All other fixed pairs have negligible
+interaction. Summing through any fixed extraction stage and
+then letting the stage tend to infinity proves
+$\mathcal Q=A_\infty(\beta)$ by the residual error bound
+and absolute convergence. This gives a minimizer.
+
+\subsection{A variational argument}
+
+In a minimizer all the mass is used and each nonempty orbit
+contributes strictly negatively. Indeed one can always put
+a small mass $\delta>0$ in a fresh single copy with cost
+$-\delta^2/3$. Use the three nonzero cells at level one with
+equal positive masses. Unused mass therefore contradicts
+minimality, and so does an orbit with nonnegative contribution,
+by deleting it and using a small part of the freed mass.
+
+On occupied points, meaning $|u_i(x)|>0$, put
+\[
+ p_i(x)=-\operatorname{sgn}(u_i(x))Tu_{i^*}(x).
+\]
+We have $p_i\ge0$ almost everywhere on these points.
+If a positive mass had $p_i$ bounded above by a negative
+constant, deleting a sufficiently small amount of it would
+improve the energy. Indeed a change $v$ in the collection has
+linear term $2\sum_i\int v_i Tu_{i^*}$ and a quadratic remainder
+of absolute value at most $(\sum_i\|v_i\|_1)^2$.
+
+Let $\theta$ be the essential infimum of $p_i$ with respect to
+the occupied mass in all copies. If $\theta>0$ then each
+nonempty side has $b_{i^*}\ge\theta$, so there are only finitely
+many. Its occupied points lie, up to null sets, in a fixed
+$K_j$ since $Tu_{i^*}$ tends uniformly to zero outside the
+$K_j$.
+
+It remains to consider $\theta=0$. Wherever $|u_i|<1$, we have
+almost everywhere
+\begin{equation}\label{ext:free}
+ Tu_{i^*}\ge0\quad\text{on odd ground sets},\qquad
+ Tu_{i^*}=0\quad\text{on even ground sets}.
+\end{equation}
+Indeed, if adding mass of an allowed sign had gain bounded
+below by a positive constant on a region of positive free
+capacity, transfer a small amount to that region from occupied
+points of arbitrarily small $p$. The strict improvement in
+the linear term exceeds the quadratic remainder. One may use
+a finite-measure subset of the receiving region. If the gain
+is positive and the receiving point is occupied, the sign must
+agree with that already there by $p_i\ge0$, so the source and
+target can be chosen disjointly.
+
+In even parity, \eqref{ext:free} implies
+$\|Tu_i\|_1\le b_i b_{i^*}$, since its support lies in the
+saturated region of the partner. In odd parity the same estimate
+holds for the negative part. But \eqref{ext:inversion} at zero gives
+$\int_{K_j}Tu_i\le1$, so $Tu_i$ is again integrable.
+Consequently in both cases $u_i$ has a continuous representative
+tending uniformly to zero outside the $K_j$. In odd parity each
+occupied side has $Tu_{i^*}(0)=b_{i^*}>0$, so $u_i$ vanishes
+near zero by $p_i\ge0$. Applying \eqref{ext:inversion} again yields
+$\int_G Tu_i=0$ and hence $\|Tu_i\|_1\le2b_i b_{i^*}$.
+An orbit of strictly negative cost has a region of positive
+gain on each side, necessarily saturated by \eqref{ext:free}. Fourier inversion
+therefore gives
+\[
+ 1=\|u_i\|_\infty\le\|Tu_i\|_1\le 2 b_i b_{i^*}
+\]
+for every occupied side. This proves finiteness of the list
+of nonempty copies. All the saturated regions lie in some
+common $K_j$ up to null sets.
+
+It remains to bound the location of the occupied points of
+zero gain. On a paired side no such positive mass is possible.
+Removing it has zero linear and quadratic costs, since there
+are no within-side interactions. This would leave unused mass.
+On a single copy let $E$ be the occupied set of zero gain
+and $\sigma(x)=\operatorname{sgn}(u_i(x))$. Then
+\begin{equation}\label{ext:clique}
+ \sigma(x)\sigma(y)(-1)^{[x,y]}=1
+ \quad\text{for almost every }(x,y)\in E^2.
+\end{equation}
+Otherwise there are two disjoint positive-mass subsets of $E$
+whose signed cross kernel is $-1$. Indeed one can work in a
+large enough $K_j$ and use cells at that level separated by
+sign. Removing the same small mass from each subset has zero
+linear cost and nonpositive quadratic cost, again impossible.
+If $E$ has positive mass, \eqref{ext:clique} gives
+\[
+ \big|T(u_i\mathbf1_E)(x)\big|=\int_E |u_i|
+ \quad\text{for almost every }x\in E .
+\]
+The transform tends to zero off the $K_j$, so $E$ too is
+contained in some $K_j$ up to a null set.
+
+We have proved in every case that the minimizer uses finitely
+many copies and is supported in a common $K_j$. Averaging on
+its cells preserves the cost and cannot waste any mass at
+a minimum. This proves attainment in \eqref{ext:finitemodel}.
+
+\subsection{One copy in even parity}
+
+In even parity a pair can be replaced by a single copy with
+one more symplectic plane. On the four points of this plane
+give zero sign $-1$ and the other three points sign $+1$.
+Conjugating its sign matrix by these signs gives $2I-J$,
+where $J$ is the all-ones matrix. Split the four points into
+two groups of two and reverse the signs of the second group.
+Each diagonal block now has sum zero and the cross block has
+all entries one. Repeat each partner's function on the two
+layers of its group with these signs. Since the square-root
+size has doubled, both mass and cost are preserved.
+
+Lift the resulting singles to a common dimension if needed
+by using Lagrangians on the additional factors. To merge them
+use one extra symplectic space with a Lagrangian $L$ having
+at least as many cosets as there are copies. Extend each single
+on a separate coset $a+L$ by the signs $(-1)^{[x,a]}$ for
+$x\in a+L$. Interactions within a coset are preserved after
+normalization. For distinct cosets the sum of the signed cross
+kernel is zero by the nontrivial character on $L$ indexed by
+the difference of the offsets. This produces the asserted
+single copy.
+
+\subsection{Arithmetic}
+
+Fix a finite model attaining the minimum and the signs of its
+coordinates. On the resulting box of nonnegative magnitudes the
+energy is a rational quadratic form and the mass is a rational
+linear form. Fix all coordinates at their active bounds. On
+the remaining variables, the first-order equations for a
+stationary point under the mass constraint are linear over
+$\mathbb Q$ with right sides in $\mathbb Q+\mathbb Q\beta$.
+Elimination gives a solution with entries in that same space.
+It need not obey the box constraints, but its value equals
+the minimum because the quadratic form is constant on the affine
+space of solutions to these stationary equations, since its
+derivative along every segment there vanishes. If no free
+variables remain the assertion is immediate. This proves the
+arithmetic claim of Theorem~\ref{t:attain}.
+
+When $\beta$ is rational one can also take all the optimal
+magnitudes rational. Indeed, rational solutions are dense in
+the nonempty rational affine space of stationary equations,
+and the original free coordinates satisfy strict box constraints.
+
+Finally $A_\infty$ is continuous and its graph is covered by
+the graphs of countably many rational polynomials of degree
+at most two. The sets of agreement are closed, so by the
+Baire category theorem the union of their interiors meets
+every open interval. This proves the last assertion.
+
+\subsection{The free coordinates for even ground sets}
+
+There is a more specific description in even parity. Among the
+optima in a fixed single copy attaining $A_\infty(\beta)$, choose
+one with the fewest free coordinates, those with $0<|u_x|<1$.
+Fix the signs and conjugate $H_j$ by these signs, using arbitrary
+signs at zero. Write $J$ for the resulting matrix, and put
+$Q=2^j$. Let $S$ be the set of indices of magnitude one and $I$
+the set of free indices. Write $k=|I|$ and $m=|S|$.
+
+Off the diagonal of $I\times I$, all entries of $J$ are $-1$.
+Indeed a $+1$ would allow mass transfer along a segment of zero
+curvature, and an endpoint would give an optimum with fewer
+free entries. Thus $k\le 2j+2$ by Oddtown on the ground set
+corresponding to this quotient. If $k>0$, all free magnitudes
+are equal. To see this put $c_i=\sum_{y\in S}J_{iy}$ and write
+$w_i=|u_i|$ for $i\in I$. Stationarity under transfers makes
+$c_i+2w_i-\sum_{\ell\in I}w_\ell$ independent of $i$. All $c_i$
+are integers of the same parity and $0<w_i<1$, so $c_i=c$
+and $w_i=w$ are both constant. In particular, with
+$t=\beta-m/Q$ we obtain the explicit form
+\[
+ A_\infty(\beta)=Q^{-2}\sum_{x,y\in S}J_{xy}
+       +\frac{2c}{Q}t+\left(\frac{2}{k}-1\right)t^2 .
+\]
+When $k=0$ the first term alone gives the value. This also shows
+directly that the set of ratios at which the even profile meets
+the spectral bound consists precisely of normalized support
+sizes of finite $\{0,\pm1\}$ negative eigenvectors. Indeed
+$\langle u,H_j u\rangle\ge-Q\sum u_x^2\ge-Q\sum |u_x|$,
+with equality throughout exactly for such vectors.
+Thus all these ratios are dyadic, including above the range
+classified in Section~7.
+
+\newpage
+\subsection{The error at each fixed ratio}
+
+The finite attainment result gives sharper convergence at any
+one ratio. Its constants need not be uniform as the ratio varies.
+For fixed $\beta>0$ in either parity,
+\[
+ A_d(\beta)-A_\infty(\beta)=O_\beta(2^{-d}).
+\]
+Indeed, fix an optimizing finite model. In even parity the single
+copy needs only the rounding step, with error $O_\beta(1/q)$.
+In odd parity use the finite realization above with $j$ fixed,
+increasing $j$ by one via a Lagrangian if needed to make $d-j$
+even. We improve the same-side error on each pair as follows.
+The extra symplectic summand on that side has $Q_0=2^{d-j}$
+points. In each fibre over a fixed quotient point, realize the
+rounded multiplicity by a uniformly random subset of this
+summand, independently between fibres. The sign matrix of
+the summand has entry sum $Q_0$, all from its diagonal.
+Thus within each fibre the expected off-diagonal contribution
+vanishes, with diagonal at most $Q_0$. Between two different
+fibres the expected contribution has modulus at most $Q_0$
+by independence, since the remaining sign from the common
+quotient is fixed. The number of fibres is bounded in terms
+of the chosen model. The resulting expected error, after
+division by $q^2$, is $O_\beta(1/q)$, as are all remaining errors
+in the realization. Some outcome achieves the same upper bound.
+In both parities the reverse estimate follows from lifting and
+rounding as in Section~9.
+
+For even ground sets and dyadic $\beta$ we can give an explicit
+bounded error in the original pair count. Take the single optimum
+of the preceding subsection. For $d\ge j$ with $M=\beta q$ integral,
+let $a$ be the remainder of $M-mq/Q$ modulo $k$ if $k>0$. Then
+\begin{equation}\label{ext:integer}
+ 0\le P_n(M)-\frac{M^2-2M+q^2 A_\infty(\beta)}4
+ \le \frac{a}{2}\left(1-\frac{a}{k}\right)\le\frac{k}{8},
+\end{equation}
+where the upper bounds are zero for $k=0$.
+Indeed the finite family itself is an admissible model after
+cancellation of opposite signs and allowing unused mass.
+For the reverse comparison lift each full coordinate to $q/Q$
+copies using a Lagrangian. Balance the remaining $M-mq/Q$ copies
+on the $k$ free coordinates, using counts differing by at most one.
+These fit since the unrounded count per coordinate is $wq/Q$.
+The linear contribution of rounding vanishes by stationarity.
+On the free block the matrix is twice the identity minus the
+all-ones matrix, so the cost increase in the unnormalized
+quadratic form is twice the sum of squared rounding errors,
+namely $2a(1-a/k)$. Dividing by four gives \eqref{ext:integer}.
+In particular for $k\le7$ the integer minimum equals the ceiling
+of the expression $(M^2-2M+q^2 A_\infty(\beta))/4$.
+
+\appendix
+\clearpage
+\section{The residual dimension nine case}\label{app:nine}
+
+We finish the induction in Section~4. The finite comparisons in
+this appendix are included in \texttt{nine.py}.
+
+Suppose a smallest counterexample for fixed $n$ has $R=9$. Thus $r=11,p=9$,
+$M=11B+t$, $0<t\le7B$. Put $x=t/B$, $y=M/B$ and $p_0=P/B^2$. The arguments of
+Sections~2 and~3 and the degree estimates in Section~4.1 apply verbatim. In
+particular
+\begin{equation}\label{nine:1}
+d\le D-2,\quad B\ge2,\quad \Delta\le3B+t/9,\qquad
+ p_0\le\min(y^2/9,\ 11+6x+x^2/9)+1/(4B^2).
+\end{equation}
+The terms of this last minimum coincide at $x=11/16$. If $B\ge4$ and $y>12$, the
+balanced option is cheaper even at $M-1$. Indeed the quadratic gap there after
+dividing by $B^2$ is larger than $(32/9)(.75-11/16)=2/9$, and the rounding loss is
+at most $9/(4B^2)$. Thus in this case $\Delta\le(M-1)/9$.
+
+The case $B=2$ was included in Section~4.2.
+
+\subsection{First pruning}
+
+For $B\ge4$ remove a vertex whenever its current closed degree exceeds $i/8$ at
+size $i$. As before, $e_0<T_9(m)$ is preserved to the final size $m>9$. Write
+$z=m/B$, $\lambda=m/M$, and use the quotient and greedy basis from Section~4.3.
+Thus $h=D-d_0\ge1$, $K=9+2h$ is the dimension of the nondegenerate ambient space
+$W=L_0^\perp/L_0$, and $9<k\le K$ is the quotient rank of the pruned family. We
+have $z\le y$, with equality if $y>12$ by \eqref{nine:1} and the degree estimate
+above. Put $s=2^{h-1}z=m/2^{d_0}$.
+
+Let $P_0$ be the sum of closed degrees on the remainder. Since
+\[
+\sum_{i=1}^m(1+2\lfloor i/8\rfloor)=m^2/8+H(m),\qquad
+ H(8a+b)=2a+b-b^2/8,\quad 0\le b<8,
+\]
+we have
+\begin{equation}\label{nine:2}
+\frac{P_0}{B^2}\le\frac{z^2}{8}-V,\qquad
+ V=\frac{y^2}{8}-p_0+\frac{H(M)-H(m)}{B^2}.
+\end{equation}
+The difference $H(M)-H(m)$ is at least $2\lfloor(M-m)/8\rfloor-2$. By
+\eqref{nine:1}, $V\ge 1.75$ always, since
+\[
+\frac{y^2}{8}-\min(y^2/9,\ 11+6x+x^2/9)
+ \ \ge\ \frac{(11+11/16)^2}{72}>1.897 .
+\]
+The minimum on the left occurs at the crossing, by differentiation. For $z\le9$ we
+have the stronger $V\ge1.897$. Indeed $M-m\ge2B$ so the difference of the $H$
+terms is at least two if $B\ge8$. For $B=4$ it is nonnegative and $x$ is a
+multiple of $1/4$. The quadratic comparison at $.5$ and $.75$ gives the stated
+margin even with the loss $1/64$.
+
+As in Section~4.3, each remaining vector in $W$ is determined by its $k$ pairing
+bits against the greedy basis. Let $Y$ be these bits for a uniform row. Each bit,
+and more generally the pairing against any used vector, is one with probability at
+most $1/8$. The maximum atom has probability at most $1/s$. We have $c\cdot Y=1$,
+where $c$ represents the self-pairing functional in the basis. Thus $C=|c|\ge8$
+and $C\equiv k\bmod2$. The greedy basis estimate gives
+\[
+w=\mathbb E|Y|\le1+\frac{k-Z}{8},\qquad Z\ge\max(9,m^2/P_0).
+\]
+Here $Z$ is the reciprocal-degree sum. For future reference the cap on $Y$ and the parity condition give
+\begin{equation}\label{nine:3}
+(2-w)s\le C,\quad (3-w)s\le C(2+k-C),\qquad
+ (3-(k-C)/8-w)s\le 2C.
+\end{equation}
+Indeed every weight-two word uses one coordinate outside the support of $c$.
+
+\subsection{Large codimension}
+
+We prove that $h\le8$, and that $\lambda<.677$ if $h=8$. Let $\nu$ be the law of a
+uniform remaining member projected into $W$ and let $T$ be the sum of three
+independent draws from this law. Write $b_v$ for the character bias
+$\sum_u\nu(u)(-1)^{[u,v]}$. Then $b_T\ge1/4$ by the union bound, and
+\[
+\mathbb E b_T=\mathbb E_{u\sim\nu}b_u^3\ge(1-2P_0/m^2)^3.
+\]
+By the entropy argument of Section~4.5 we have, with natural logarithms,
+\[
+H(T)\ge1.5959\log s ,
+\]
+using $g((3/4)^3)/g(3/4)>1.5959$ with $g$ as in Section~4.5.
+
+To improve the upper bound in odd dimension, let $r_*$ represent the self-pairing
+functional of $W$. For $j=3,5,7$, the sum of $j$ used rows cannot equal $r_*$.
+Otherwise their pairings with every used row include a one, contradicting the
+union bound $j/8<1$. Such a sum is also never zero by self-pairing parity.
+Character orthogonality therefore gives
+\[
+\sum_{v:[v,r_*]=1} b_v^j=0\quad(j=3,5,7),\qquad
+ \sum_{v:[v,r_*]=1} b_v^2\le 2^{K-1}/s.
+\]
+For the last estimate use Parseval and $\sum \nu(u)\nu(u+r_*)\ge0$ as in Section~4.
+
+Set $Q(v)=2.7v-3.7v^3+2v^5$. On $[-1,1]$ we have $|Q(v)|\le1$ by checking the
+endpoints and the critical points with $v^2=.36,.75$. Moreover
+\begin{equation}\label{nine:4}
+\log(v^2(1+Q(v)))\ge \log 2-3.98(1-v)\qquad(1/4\le v\le1).
+\end{equation}
+For this inequality, the derivative of the left minus right has the sign of
+$2(1+Q)+vQ'-3.98v(1+Q)$. Substitute $v=(1/4+t)/(1+t)$ and multiply by $(1+t)^6$.
+The coefficients in increasing order have signs $+++----$, so there is only one
+change, from positive to negative, on $t>0$. The two endpoints give
+\eqref{nine:4}.
+
+The weights $b_v^2(1+Q(b_v))$ on the norm-one half-space have sum at most
+$2^{K-1}/s$ by the odd moment identities. The support of $T$ lies in that
+half-space. Jensen applied to the logarithm of the ratio of this weight to the
+atom probability, together with \eqref{nine:4}, gives
+\[
+H(T)\le(K-2)\log2-\log s+3.98\big(1-(1-2P_0/m^2)^3\big).
+\]
+If $h\ge8$, then $B\ge128$, and \eqref{nine:1}--\eqref{nine:2} imply
+\[
+9P_0/m^2\le 9/8-.12498/\lambda^2
+\]
+since $9(2+1/4)/(11B)^2<.00002$. In particular $\lambda>.3$. Since $s\ge
+11\cdot2^{h-1}\lambda$, the two entropy estimates require
+\[
+D(h,\lambda):=.5959\log(11\cdot2^{h-1}\lambda)
+ +2\log(11\lambda)-9\log2
+ -3.98\left[1-\left(.75+\frac{2\cdot.12498}{9\lambda^2}\right)^3\right]\le0 .
+\]
+This is increasing in $h$ and convex in $\log\lambda$. At $(9,.449)$ the value
+exceeds $.016$ with derivative in $\log\lambda$ between $0$ and $.004$. Its
+tangent is positive for $\lambda>.3$. At $(8,.677)$ the value exceeds $.004$ and
+the derivative is positive. This proves the assertions.
+
+At $h=8$ apply $1/X\ge2a-a^2X$ for $X=9P_0/m^2$ and $a=1.173$. We obtain
+\[
+(3-w)s\ge1408\left[
+ \big(3-25/8-(1-9a/8)^2\big)\lambda+
+ \frac{9\cdot.12498a^2}{8\lambda}
+ \right] >185
+\]
+at $\lambda\le.677$, since the bracket decreases. Yet \eqref{nine:3} bounds this
+by $27^2/4$, a contradiction.
+
+
+\subsection{A short table}
+
+For $1\le h\le7$, \eqref{nine:2} gives
+\begin{equation}\label{nine:5}
+(j-w)s\ge 2^{h-1}\left(Az+\frac{b}{z}\right),\qquad
+ A=j-k/8-(1-9a/8)^2,\qquad b=\frac{81a^2 V}8,
+\end{equation}
+by the same tangent inequality for any $a>0$. For $0<z\le9$ take $V=1.897$ and the
+first listed $a$. For $9\le z\le12$ take $V=1.75$ and the second. For $z\ge12$ use
+$w\le1+(k-9)/8$. All three estimates give the strict lower bound in the last
+column. To check \eqref{nine:5}, the minimum occurs at the upper endpoint if
+$A\le0$ and otherwise at $\sqrt{b/A}$ clipped to the interval.
+
+\[
+\begin{array}{c|r|r|r|r|r}
+ h&k\le&j&a_1&a_2&\text{lower}\\\hline
+1&11&2&1.211&1.075&7.4\\
+1&11&3&1.498&1.075&14.1\\
+2&12&2&1.164&1.075&12.7\\
+2&13&2&1.111&1.075&10.5\\
+2&13&3&1.436&1.075&25.1\\
+2&13&2.75&1.369&1.075&21.9\\
+2&13&2.5&1.295&1.075&18.5\\
+3&14&2&1.094&1.052&16.4\\
+3&15&2&1.094&.985&11.1\\
+3&15&2.75&1.295&1.075&37\\
+4&16&3&1.333&1.075&80.9\\
+4&17&2.5&1.111&1.075&42\\
+4&17&2.875&1.255&1.075&67\\
+5&19&3&1.211&1.075&119\\
+6&21&3&1.111&1.075&168\\
+7&23&3&1.094&.985&178
+\end{array}
+\]
+
+For $5\le h\le7$ the second bound of \eqref{nine:3} is at most $(k+2)^2/4$,
+yielding an immediate contradiction. For $h=3$ the first bound forces $k=15$,
+$C\in\{13,15\}$. The third bound is then impossible with $j=2.75$.
+
+\subsection{Four dimensions of radical shortfall}
+
+At $h=4$ and $k\le16$ we have $C(2+k-C)\le80$ since $C\equiv k\bmod2$. Thus
+$k=17$. For $C\ge13$ the third bound of \eqref{nine:3} contradicts the table with
+$j=2.5$. It remains to consider $C=9,11$.
+
+Let $a$ be the coefficient vector of any used vector in the greedy basis. Thus $a$
+has odd weight, with $i$ ones on the support of $c$ and $l$ ones outside it. Among
+the admissible unit and weight-two words, the number with $a\cdot Y=1$ is
+\[
+N=i(18-C-l)+(C-i)l.
+\]
+The total probability on those $N$ words is at most $1/8$. As in Section~4.6,
+subtracting at least $N-s/8$ from the low-weight upper bound of \eqref{nine:3}
+yields
+\[
+N\le C(19-C)-(2.875-w)s<C(19-C)-67 .
+\]
+For either $C=9$ or $11$, the only possibilities with $i+l$ odd are
+$(1,0),(0,1),(C,17-C)$. Thus the support has at most 18 vectors, but
+$s=8z>8\sqrt{8\cdot1.75}>18$ by \eqref{nine:2}.
+
+\subsection{Two dimensions of radical shortfall}
+
+Here $s=2z$. The table and \eqref{nine:3} force $k=13$, $C\in\{11,13\}$. Write $U$
+for $s$ times the total probability of the unit words. We have
+\[
+U\ge (3-(13-C)/8-w)s/2 .
+\]
+For $C=11$ this gives $U>10.95$ and $U-s/8>9.25$. For $C=13$ it gives $U>12.55$
+and $U-s/8>10.95$. A coefficient vector of any used vector has at most $C-U+s/8$
+ones on the support of $c$, since at most $s/8$ unit mass can pair to one with it.
+
+First suppose $C=11$, supported on the first eleven coordinates. Every used
+coefficient vector then has at most one nonzero entry in the first eleven
+coordinates, so by oddness it is $e_{12},e_{13}$, or of the form $e_i$ or $e_i+d$
+for $1\le i\le11$, where $d=e_{12}+e_{13}$. Let $G$ be the Gram matrix of the
+basis, taking coefficients to pairing words. Every admissible unit word $e_i$ is
+used since $U>10$. Its coefficient has a one in coordinate $i$ by self-pairing, so
+$G(e_i+\epsilon_i d)=e_i$ for some $\epsilon_i\in\{0,1\}$. The last two
+coordinates of $Gd$ agree, as $G$ has diagonal one. Consequently the last two
+entries of $G e_i$ agree for each $i\le11$, so the first eleven entries of $Gd$
+vanish by symmetry. Invertibility gives $Gd=d$. Thus the pairing words for all
+$e_i,e_i+d$ have odd weight. Only the two remaining possibilities can contribute
+weight-two words, so $(3-w)s\le 2\cdot11+2$, contradicting the lower bound $25.1$.
+
+Now let $C=13$. Every used coefficient vector has at most two ones, hence exactly
+one by oddness. Every one of the 13 possible unit words is present since $U>12$.
+Therefore $G$ is a permutation matrix, necessarily the identity by its diagonal.
+The pruned family consists of 13 orthogonal cliques. Enlarge these cliques with
+all original members in the same 13 cosets of $L_0$. Their new total size, in
+units of $B/2$, is $u$ with $12.55<u\le13$. Every original member in $L_0^\perp$
+outside the enlarged cliques pairs to one with at least three of the directions,
+since its image belongs to the full 13-dimensional quotient and has norm one. It
+has at least $u-10$ neighbors in the cliques in the same units. Each original
+member outside $L_0^\perp$ has at least $u-13/2$ such neighbors since at most half
+a coset can be orthogonal to it.
+
+Here $m<M$ since $s\le13$ and $2y>22$, so $y\le12$. We obtain
+\[
+4p_0\ge u^2/13+2(u-10)(2y-u)
+ \ \ge\ 12.55^2/13+5.1(2y-13)
+ \ >\ 4(y^2/9+1/64),
+\]
+contradicting \eqref{nine:1}. The strict inequality follows at $y=11,12$ and hence
+throughout by concavity of the difference.
+
+\subsection{One dimension of radical shortfall}
+
+In this case $d_0=D-1$ and $s=z$. Some original vector lies outside $L_0^\perp$
+since $d\le D-2$. Thus $m<M$ and $y\le12$. We first show that each such outside
+vector hits at least $1.5B$ members of the pruned family. Indeed there are at
+least $(2-w)m$ unit rows, with at most $B/2$ members of each kind orthogonal to
+the outside vector. For $C\le10$ the table gives more than $(7.4-5)B$ neighbors.
+For $C=11$ all words are odd, so there are at least $(3-w)m/2$ unit rows, giving
+more than $(14.1/2-5.5)B$ neighbors.
+
+Return to the full original family, remove just the vertices outside $L_0^\perp$
+and then prune afresh at closed degree greater than $1.5B$. Every deletion in both
+steps costs at least $1.5B$ edges, the first step by the bound just proved. Thus
+$e'<T_9(m')$ is preserved since $\lfloor(M-1)/9\rfloor<1.5B$. The new remainder
+has rank $k'\ge10$ in the nondegenerate 11-dimensional quotient by $L_0$. Its span
+there has zero radical since its rank is at least ten, so every new pairing word
+still describes just one coset of the original $L_0$.
+
+Put $z'=m'/B$ and let $P'$ be the new closed-degree sum. The bound for $p_0$ in
+\eqref{nine:1}, using both candidates, gives
+\[
+0<P'/B^2\le p_0-3(y-z')<3z'-19.8.
+\]
+Indeed $p_0-3y$ is bounded above by the minimum of the two quadratics minus $3y$
+plus $1/64$, maximized at the crossing $x=11/16$ for $11\le y\le12$.
+
+Use the new greedy basis and let $C'$ be its parity weight. The count of unit rows
+in units of $B$ is at least
+\[
+z'-b\left(11-\frac{(z')^2}{3z'-19.8}\right),
+ \qquad b=
+ \begin{cases}
+ 1.5,& C'\le10,\\
+ .75,& C'=11,
+ \end{cases}
+\]
+using $\Delta'\le1.5B$ and again all words odd in the second case. Writing
+$z'=6.6+t'$ with $t'>0$, the expression is bounded below by
+\[
+6.6-6.6b+2\sqrt{(1+b/3)14.52b}> C'/2+3+1/9 .
+\]
+An original outside vector therefore has more than $(3+1/9)B$ neighbors,
+contradicting \eqref{nine:1} since $x\le1$. This concludes the proof for $R=9$.
+
+\clearpage
+\section{Lifting a Walsh congruence}
+
+For completeness we include the Walsh lifting argument also used in the
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/eventown}{companion manuscript on Eventown},
+which includes a Lean proof of this lemma.\par
+Let $G=\F_2^j$, $N=2^j$ and
+$W=W_j=((-1)^{x\cdot y})_{x,y\in G}$. Character orthogonality gives
+$W^2=NI$. For a vector $h$ on $G$ put $\mathcal E(h)=\|h\|_2^2/N$.
+All norms and inner products without this normalization use counting
+measure.
+
+\begin{lemma}\label{l:lift}
+Let $r$ be a positive divisor of $N$. Suppose that
+\[
+ h\in W\Z^N+r\Z^N,\qquad
+ \|h\|_\infty\le r/2,\qquad \mathcal E(h)<r/2.
+\]
+Then $h\in W\Z^N$.
+\end{lemma}
+
+\begin{proof}
+Choose a counterexample of least dimension $j$, then one minimizing
+$\mathcal E(h)/r$ among all counterexamples of that dimension,
+allowing $r$ to vary. The coordinate bound makes the latter choice
+finite. For $r=1$ the vector vanishes, and for $r=N$ we have
+$N\Z^N\subseteq W\Z^N$ because $W^2=NI$. Hence $1<r<N$.
+
+Put $m=N/r$ and $k=Wh/r$. Writing $h=Wf+rz$ with $f,z$ integral
+gives
+\begin{equation}\label{eq:dual}
+ k=mf+Wz,\qquad h=Wk/m,\qquad
+ \frac{\mathcal E(k)}m=\frac{\mathcal E(h)}r<\frac12 .
+\end{equation}
+We first show that $\|k\|_\infty\le m/2$. If this fails, take
+a nearest representative of each coordinate modulo $m$, obtaining
+$k'$ of strictly smaller mean square. Minimality at dimension $j$
+applied with modulus $m$ gives $k'=Wu$ with $u$ integral. Write
+$k=Wu+mv$ with $v$ integral. Then $h=ru+Wv$.
+
+Set $A=\|u\|_2^2=\mathcal E(k')<m/2$ and $B=\|v\|_2^2$. If
+$u_x\ne0$, the bound on $h_x$ forces $|(Wv)_x|\ge r/2$,
+so $B\ge\|v\|_1\ge r/2$ by integrality. Also
+$|\langle u,Wv\rangle|\le\|u\|_1\|v\|_1\le AB$. It follows that
+\[
+ \mathcal E(h)=\frac r m A+B+\frac2m\langle u,Wv\rangle
+ \ \ge\ \frac r m A+(1-2A/m)B
+ \ \ge\ r/2 .
+\]
+This contradicts the hypothesis. Thus $u=0$, which would give
+$h=Wv$. This contradiction proves the coordinate bound on $k$.
+
+Both $m$ and $r$ divide $N/2$. Split $G$ into any two parallel
+affine hyperplanes. The restriction of a Walsh character to either
+half, in affine coordinates there, is a signed Walsh character.
+For $k$ the half of smaller mean square therefore belongs to
+$W_{j-1}\Z^{N/2}+m\Z^{N/2}$ and has mean square strictly less than
+$m/2$. By the minimality of $j$ it equals $W_{j-1}a$ for some
+integral $a$. All entries on this half have absolute value at most
+$\|a\|_1\le\|a\|_2^2<m/2$. Two distinct points can be separated
+by parallel affine hyperplanes. Thus \emph{at most one} entry of
+$k$ has absolute value $m/2$.
+
+Now split $h$ along $x\cdot w=\varepsilon$, where $w\ne0$ and
+$\varepsilon\in\F_2$. On the half of smaller mean square its Walsh
+coefficients are integers, by the same lower-dimensional argument
+with modulus $r$. By~\eqref{eq:dual} these coefficients are, up to
+signs and order,
+\[
+ \frac{k_y+(-1)^\varepsilon k_{y+w}}m ,
+ \qquad y\in G/\langle w\rangle
+\]
+with one representative per coset. Indeed, the two characters in
+a coset agree up to the indicated sign on this half. Distinct
+cosets give distinct characters up to sign because the annihilator
+of the direction space is $\langle w\rangle$. Every coefficient
+has absolute value strictly below one by the bound on $k$ and the
+restriction on equality. Integrality forces this entire half to
+vanish.
+
+For every parallel splitting, one half of $h$ vanishes. Separating
+two points once more shows that $h$ is supported on at most one point.
+Since $Wh/r=k$ is integral and $\|h\|_\infty\le r/2$, this gives
+$h=0$, a contradiction.
+\end{proof}
+
+\section*{AI assistance and verification}
+
+Zachary J. Lewis directed the investigation. OpenAI Codex and its
+parallel agents developed the proofs, prepared the manuscript,
+searched for prior work and conducted internal checks. This
+preprint has not undergone independent human peer review. The
+literature search does not certify priority.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 16:46:02 UTC.\\
+Published 30 December 2026, 16:46:22 UTC (30 December, 08:46:22 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/oddtown}{Source and verification files at \texttt{problems/oddtown}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{cs}
+C.~Carlet and P.~Sol\'e.
+\href{https://doi.org/10.1016/j.disc.2023.113568}{The weight spectrum of two families of Reed--Muller codes}.
+\emph{Discrete Mathematics} \textbf{346} (2023), 113568.
+Page references are to \href{https://arxiv.org/pdf/2301.13497}{arXiv:2301.13497}.
+
+\bibitem{kt}
+T.~Kasami and N.~Tokura.
+\href{https://doi.org/10.1109/TIT.1970.1054545}{On the weight structure of Reed--Muller codes}.
+\emph{IEEE Transactions on Information Theory} \textbf{16} (1970), 752--759.
+
+\bibitem{oneill}
+J.~O'Neill.
+\href{https://doi.org/10.1016/j.dam.2023.03.003}{A short note on supersaturation for oddtown and eventown}.
+\emph{Discrete Applied Mathematics} (2023).
+\href{https://arxiv.org/pdf/2109.09925}{arXiv:2109.09925}.
+
+\bibitem{petridis}
+G.~Petridis.
+\href{https://arxiv.org/abs/1101.3507}{New proofs of Pl\"unnecke-type estimates for product sets in groups}.
+Preprint, arXiv:1101.3507 (2011).
+
+\bibitem{thas}
+J.~A.~Thas.
+\href{https://doi.org/10.1016/S0012-365X(96)00345-7}{Symplectic spreads in PG$(3,q)$, inversive planes and projective planes}.
+\emph{Discrete Mathematics} \textbf{174} (1997), 329--336.
+
+\bibitem{wzzg}
+X.~Wei, Y.~Zhao, X.~Zhang and G.~Ge.
+\href{https://doi.org/10.1137/23M1586781}{On supersaturation for Oddtown and Eventown}.
+\emph{SIAM Journal on Discrete Mathematics} \textbf{39} (2025).
+Section references are to
+\href{https://arxiv.org/pdf/2302.05586}{arXiv:2302.05586v2}.
+
+\bibitem{zhao}
+Y.~Zhao.
+\href{https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec22-25.pdf}{Structure of set addition}.
+MIT 18.225, Graph Theory and Additive Combinatorics, Fall 2023,
+Lectures~22--25.
+
+\end{thebibliography}
+\end{document}

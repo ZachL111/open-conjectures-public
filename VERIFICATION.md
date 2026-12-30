@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-30T15:39:58Z` (`2026-12-30T07:39:58-08:00`)
+Last updated: `2026-12-30T16:46:22Z` (`2026-12-30T08:46:22-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 223 PDFs from LaTeX source, re-verify all 65 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 224 PDFs from LaTeX source, re-verify all 65 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -933,6 +933,12 @@ Run `sh verify.sh` in [the paper directory](problems/operator-norm-balls/) with 
 
 Run `sh verify.sh` in [the paper directory](problems/chen/) with Python 3.8 or later. The script checks line incidences, forbidden-distance matrices, record reconstruction and parameter arithmetic. The asymptotic theorem is proved analytically.
 
+### Preprint 224
+
+[Supersaturation for Oddtown at and below the square-root scale](problems/oddtown/oddtown.pdf)
+
+Run `sh verify.sh` in [the paper directory](problems/oddtown/) using Python 3.8 or newer. The proof uses a finite enumeration of rank inequalities in Section 4.6, reproduced by `basis.py`. Appendix A uses the arithmetic in `nine.py`. The remaining scripts check small examples and the arithmetic of the constructions.
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -950,4 +956,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 223 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 224 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
