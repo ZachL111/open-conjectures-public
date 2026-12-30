@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-30T14:48:10Z` (`2026-12-30T06:48:10-08:00`)
+Last updated: `2026-12-30T15:16:05Z` (`2026-12-30T07:16:05-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 220 PDFs from LaTeX source, re-verify all 63 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 221 PDFs from LaTeX source, re-verify all 64 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (63 Papers)
+## 2. Lean 4.33.1 Formalizations (64 Papers)
 
-All 63 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 64 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -90,6 +90,16 @@ All 63 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [problems/erdos470-i/single/lean](problems/erdos470-i/single/lean/) | Mathlib `0df444a360ea` | Lemma 3 from the explicit hypothesis `Global Shape.Local`. The project checks the constants and all local estimates. It does not rebuild the upstream cyclic inequality or formalize the remaining arguments. |
 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | [problems/abelian-saturation/lean](problems/abelian-saturation/lean/) | Mathlib `0df444a360ea` | Theorems 1 and 2, the binary counting identity and the impossibility of binary quadratic saturation. |
 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | [problems/steinhaus/lean](problems/steinhaus/lean/) | Mathlib `0df444a360ea` | The two squared pairing estimates imply a finite second moment. The analytic estimates and the final contradiction are outside Lean. |
+| [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [problems/eventown/lean](problems/eventown/lean/) | Mathlib `0df444a360ea` | Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
+
+### Checking Lean for preprint 221
+
+~~~sh
+(cd problems/eventown/lean && lake exe cache get && lake build && lake env leanchecker --fresh --verbose Minimum)
+(cd problems/eventown && python3 verify.py | diff -u check.txt -)
+~~~
+
+See the [Lean guide](problems/eventown/lean/) for the theorem statements and offline checking instructions. The Python 3.8+ tests include exhaustive enumeration through ground set size five and independent finite checks for the Walsh and spread arguments.
 
 ### Checking Lean for preprint 220
 
@@ -924,4 +934,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 220 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 221 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

@@ -1,0 +1,445 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Exact supersaturation for Eventown},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Exact supersaturation for Eventown}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\release}{Published 30 December 2026, 15:16:05 UTC (30 December, 07:16:05 PST)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Exact supersaturation for Eventown\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research \par}
+\end{center}
+
+\begin{abstract}
+For every $n$ and $M$, we determine the minimum number of unordered
+pairs with odd intersection among $M$ distinct even subsets of $[n]$.
+In particular, writing $R=2^{\lfloor n/2\rfloor}$, the minimum at
+$M=R+s$ is $Rs/2$ throughout O'Neill's conjectured range.
+For $n\ge3$ the slope increases every
+$R-1$ additional sets for odd $n$ and every $R-2$ for even $n$.
+An integer inequality for a symplectic Walsh matrix gives the lower
+bound. Its proof uses an induction on coordinate hyperplanes that lifts
+a bounded vector from a congruence of Walsh transforms to an exact
+integer transform. A symplectic spread gives equality.
+\end{abstract}
+
+\section{The minimum}
+
+Write $e(\mathcal A)$ for the number of unordered pairs of distinct
+members of a family $\mathcal A$ whose intersection has odd size.
+For $n\ge1$ and $0\le M\le 2^{n-1}$ let $E_n(M)$ be the least
+$e(\mathcal A)$ over all families of $M$ distinct even subsets of
+$[n]$. Put
+\[
+ R=2^{\lfloor n/2\rfloor},\qquad
+ b=\begin{cases}1&\text{if $n$ is odd},\\2&\text{if $n$ is even}.\end{cases}
+\]
+The classical Eventown theorem says that $R$ is the last size at
+which the minimum is zero.
+
+\begin{theorem}\label{t:main}
+For $n\ge3$ and $b\le M\le 2^{n-1}$ write
+$M=b+\ell(R-b)+a$, where $0\le a<R-b$. Then
+\begin{equation}\label{eq:min}
+ E_n(M)=\frac{\ell(\ell-1)R(R-b)}4+\frac{\ell Ra}2.
+\end{equation}
+For $M<b$ or $n\le2$ the minimum is zero.
+\end{theorem}
+
+In particular $E_n(R+s)=Rs/2$ for $0\le s\le R-b$, including
+the right endpoint by continuity of the formula. This proves
+O'Neill's conjecture \cite[Conjecture~1]{oneill} for
+$3\le s\le R-2^{\lfloor n/4\rfloor}$. For families with
+\emph{at least} $R+s$ members the lower bound follows by taking a
+subfamily of that size.
+
+O'Neill \cite{oneill} proved the cases $s=1,2$.
+Antipov and Cherkashin \cite{ac} and Wei, Zhao, Zhang and Ge
+\cite{wzzg} studied spectral and Fourier bounds. The latter authors
+also proved the conjectured lower bound for sufficiently large $n$
+when $s\le 2^{\lfloor n/8\rfloor}/n$. Han, Zhang and Zhao
+\cite[Theorem~1.2]{hzz} extended the range to $s\le R/26$.
+On the construction side Niu, Hang and Cao \cite[Theorem~1.3]{nhc}
+attained $Rs/2$ for $1\le s\le R-2$.
+
+We first prove a statement about integer Walsh transforms. It
+will strengthen a nonnegative quadratic form by a term depending
+on a residue class. In the application, assigning a suitable
+integer value to the zero vector puts the changes of slope at the
+cardinalities in Theorem~\ref{t:main}.
+
+\section{Lifting a Walsh congruence}
+
+Let $G=\F_2^j$, $N=2^j$ and
+$W=W_j=((-1)^{x\cdot y})_{x,y\in G}$. Character orthogonality gives
+$W^2=NI$. For a vector $h$ on $G$ put $\mathcal E(h)=\|h\|_2^2/N$.
+All norms and inner products without this normalization use counting
+measure.
+
+\begin{lemma}\label{l:lift}
+Let $r$ be a positive divisor of $N$. Suppose that
+\[
+ h\in W\Z^N+r\Z^N,\qquad
+ \|h\|_\infty\le r/2,\qquad \mathcal E(h)<r/2.
+\]
+Then $h\in W\Z^N$.
+\end{lemma}
+
+\begin{proof}
+Choose a counterexample of least dimension $j$, then one minimizing
+$\mathcal E(h)/r$ among all counterexamples of that dimension,
+allowing $r$ to vary. The coordinate bound makes the latter choice
+finite. For $r=1$ the vector vanishes, and for $r=N$ we have
+$N\Z^N\subseteq W\Z^N$ because $W^2=NI$. Hence $1<r<N$.
+
+Put $m=N/r$ and $k=Wh/r$. Writing $h=Wf+rz$ with $f,z$ integral
+gives
+\begin{equation}\label{eq:dual}
+ k=mf+Wz,\qquad h=Wk/m,\qquad
+ \frac{\mathcal E(k)}m=\frac{\mathcal E(h)}r<\frac12 .
+\end{equation}
+We first show that $\|k\|_\infty\le m/2$. If this fails, take
+a nearest representative of each coordinate modulo $m$, obtaining
+$k'$ of strictly smaller mean square. Minimality at dimension $j$
+applied with modulus $m$ gives $k'=Wu$ with $u$ integral. Write
+$k=Wu+mv$ with $v$ integral. Then $h=ru+Wv$.
+
+Set $A=\|u\|_2^2=\mathcal E(k')<m/2$ and $B=\|v\|_2^2$. If
+$u_x\ne0$, the bound on $h_x$ forces $|(Wv)_x|\ge r/2$,
+so $B\ge\|v\|_1\ge r/2$ by integrality. Also
+$|\langle u,Wv\rangle|\le\|u\|_1\|v\|_1\le AB$. It follows that
+\[
+ \mathcal E(h)=\frac r m A+B+\frac2m\langle u,Wv\rangle
+ \ \ge\ \frac r m A+(1-2A/m)B
+ \ \ge\ r/2 .
+\]
+This contradicts the hypothesis. Thus $u=0$, which would give
+$h=Wv$. This contradiction proves the coordinate bound on $k$.
+
+Both $m$ and $r$ divide $N/2$, since both are powers of two
+strictly between $1$ and $N$. Choose any coordinate and split
+$G$ into the two halves on which this bit is $0$ or $1$.
+Write $v^0,v^1$ for the restrictions of a vector $v$, deleting
+this bit. With $W'=W_{j-1}$,
+\[
+ (Wv)^\varepsilon=W'\big(v^0+(-1)^\varepsilon v^1\big),
+ \qquad\varepsilon\in\{0,1\}.
+\]
+Thus each half of $k$ satisfies the lower-dimensional congruence
+with modulus $m$. One half, say $k^b$, has mean square strictly
+less than $m/2$. By minimality of $j$ it equals $W'a$ with $a$
+integral. Each of its entries has absolute value at most
+$\|a\|_1\le\|a\|_2^2=\mathcal E(k^b)<m/2$.
+
+Likewise, one half of $h$ equals $W'c$ with $c$ integral.
+Writing $\varepsilon$ for this bit value, \eqref{eq:dual} gives
+\[
+ mW'c=W'\big(k^0+(-1)^\varepsilon k^1\big).
+\]
+After canceling $W'$, the entries on the right have absolute
+value strictly less than $m$, since one half of $k$ satisfies the
+strict bound and the other satisfies the weak bound. Thus $c=0$.
+
+For each coordinate one half of $h$ therefore vanishes. Any two
+different points disagree in some coordinate, so $h$ is supported
+on at most one point. Since $Wh/r=k$ is integral and
+$\|h\|_\infty\le r/2$, this gives $h=0$, a contradiction.
+\end{proof}
+
+\section{An integral symplectic inequality}
+
+Let $V$ have dimension $2d$ over $\F_2$ and let $[\, ,\,]$ be a
+nondegenerate alternating form on $V$. Set $q=2^d$ and
+\[
+ H_{xy}=(-1)^{[x,y]},\qquad
+ Q(f)=q\|f\|_2^2-\langle f,Hf\rangle,\qquad g=(H-qI)f .
+\]
+In any basis $H$ is a column permutation of $W_{2d}$ by
+nondegeneracy. Since $H$ is symmetric, $H^2=q^2I$. Thus
+\begin{equation}\label{eq:eigen}
+ Hg=-qg,\qquad \|g\|_2^2=2qQ(f).
+\end{equation}
+We strengthen the resulting inequality $Q(f)\ge0$ by an
+integer correction.
+
+\begin{theorem}\label{t:integral}
+Every integer-valued $f$ on $V$ satisfies
+\[
+ Q(f)\ge t(q-t)\qquad
+ (x\in V,\ t\in\Z,\ t\equiv g_x\bmod q).
+\]
+In particular one may take $t$ to be the least nonnegative
+residue of $\sum_x f_x$ modulo $q$.
+\end{theorem}
+
+\begin{proof}
+The last assertion uses $x=0$, since $H_{0y}=1$ for all $y$.
+For the main assertion, choose a counterexample with $Q(f)$
+least, using integrality and~\eqref{eq:eigen}. Fix $x,t$ with
+$Q(f)<t(q-t)$, so that $0<t<q$.
+
+Suppose $w=|g_v|>q/2$ at some $v$. Put $\delta=\operatorname{sgn}(g_v)$
+and $f'=f+\delta e_v$ with $e_v$ the unit coordinate vector.
+As $H_{vv}=1$, we have
+\begin{equation}\label{eq:step}
+ Q(f')=Q(f)-2w+q-1<Q(f),\qquad
+ g'=(H-qI)f'=g+\delta H e_v-q\delta e_v.
+\end{equation}
+Minimality applies to $f'$ at \emph{every} coordinate. At $v$,
+$g'_v\equiv\delta(w+1)\bmod q$. Using $w+1$ when $\delta=1$
+and $q-(w+1)$ otherwise gives
+\[
+ Q(f')\ge(w+1)(q-w-1),\qquad Q(f)\ge w(q-w).
+\]
+Since $w(q-w)<t(q-t)$ and $2w>q$, completing squares gives
+$2w-q>|2t-q|$. Now set $s=\delta H_{xv}\in\{-1,1\}$.
+At $x$ the integer $t+s$ represents $g'_x$ modulo $q$. Hence
+\begin{align*}
+ Q(f)&\ge(t+s)(q-t-s)+2w-q+1\\
+     &=t(q-t)+s(q-2t)+2w-q>t(q-t),
+\end{align*}
+a contradiction. We conclude that $\|g\|_\infty\le q/2$.
+
+But $g\in W_{2d}\Z^{q^2}+q\Z^{q^2}$, and
+\[
+ \mathcal E(g)=2Q(f)/q<2t(q-t)/q\le q/2 .
+\]
+Lemma~\ref{l:lift} gives $g=Hz$ with $z$ integral. Now
+$z=Hg/q^2=-g/q$ by~\eqref{eq:eigen}. The coordinate bound
+forces $g=0$, impossible since $g_x\equiv t\bmod q$ with
+$0<t<q$.
+\end{proof}
+
+The argument uses only symmetry, the diagonal entries one, and
+the fact that $H$ is a column permutation of the Walsh matrix.
+Thus the coordinate inequality holds for every matrix satisfying
+these conditions.
+
+\section{From the inequality to the minimum}
+
+For $q\ge2$ and a function $p:V\to[0,1]$, define $e(p)$ to be the
+sum of $p_xp_y$ over unordered pairs with $[x,y]=1$. Let $B_q$
+be zero on $[0,1]$ and for $1\le m\le q^2$ set
+\begin{equation}\label{eq:B}
+ B_q(m)=\frac{\ell(\ell-1)q(q-1)}4+\frac{\ell qt}2,
+ \qquad m=1+\ell(q-1)+t,\quad 0\le t<q-1 ,
+\end{equation}
+where $\ell$ is integral and $t$ may be real.
+
+\begin{proposition}\label{p:weighted}
+If $\sum_xp_x=m$, then $e(p)\ge B_q(m)$.
+\end{proposition}
+
+\begin{proof}
+For every integer $\ell\ge0$ we will show the supporting line bound
+\begin{equation}\label{eq:support}
+ 4 e(p)\ge\ell q\big(2(m-1)-(\ell+1)(q-1)\big).
+\end{equation}
+Substituting the $\ell$ from~\eqref{eq:B} gives the assertion for
+$m\ge1$. The assertion for smaller $m$ is immediate.
+For a fixed $\ell$ both sides of~\eqref{eq:support} are affine in
+each individual weight when all the others are held fixed, since
+there are no loops. Thus it suffices to prove the inequality at
+the vertices of the cube.
+
+Suppose all weights are zero or one. Write $u=m-p_0$ and let
+$f$ equal $p$ except that $f_0=\ell$. This change does not
+affect the pair count since the zero vector is isolated. We have
+\[
+ \sum_x f_x=u+\ell,\quad \|f\|_2^2=u+\ell^2,\quad
+ \langle f,Hf\rangle=(u+\ell)^2-4e(p).
+\]
+Using $x=0$ in Theorem~\ref{t:integral} with
+$t=u-\ell(q-1)$ gives
+\begin{align*}
+ 4e(p)&\ge (u+\ell)^2-q(u+\ell^2)+t(q-t)\\
+      &=\ell q\big(2u-(\ell+1)(q-1)\big).
+\end{align*}
+Now $u\ge m-1$, proving~\eqref{eq:support}.
+\end{proof}
+
+For comparison, take $u$ nonzero points with unit weights.
+The tight-set bound for polar spaces, recalled in \cite[\S3]{bklp},
+gives the quadratic lower bound
+\[
+ \frac{qu(u-(q-1))}{4(q-1)}
+\]
+on pairs with pairing one in this binary symplectic setting.
+It also follows here by assigning the value $u/(q-1)$ at zero
+and using only $Q(f)\ge0$. If $u=\ell(q-1)+t$,
+Proposition~\ref{p:weighted}, after adjoining zero, improves the
+bound by $qt(q-1-t)/(4(q-1))$. Thus the gain occurs precisely
+between the consecutive multiples of $q-1$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Identify even subsets with the even-weight subspace of $\F_2^n$.
+The ordinary dot product gives intersection parity and restricts to
+an alternating form. The orthogonal complement of this subspace in
+$\F_2^n$ is the line spanned by the all-ones vector, which has even
+weight exactly when $n$ is even. Thus the radical has size $b$.
+Its elements are isolated, giving the zero cases in the statement.
+
+For $n\ge3$ the quotient by the radical is symplectic of order
+$q^2$ with $q=R/b\ge2$. Give each point of the quotient weight
+equal to the number of selected vectors in its fiber divided by $b$.
+The total weight is $M/b$, and the original count is $b^2e(p)$,
+since the pairing is constant on pairs of fibers.
+Substituting $m=M/b$ and $t=a/b$ into~\eqref{eq:B} proves the
+lower bound in~\eqref{eq:min}.
+
+For equality use the classical symplectic spread from a finite
+field, as in \cite{spread}. Here are the details. Identify the
+quotient with $\F_q^2$ viewed over $\F_2$, with form
+\[
+ [(x,y),(u,v)]=L(xv-yu)
+\]
+for any nonzero $\F_2$-linear map $L:\F_q\to\F_2$. This form is
+alternating and nondegenerate, since the determinant against a
+fixed nonzero vector ranges over $\F_q$. All nondegenerate
+alternating forms over $\F_2$ of the same dimension are equivalent,
+by successively splitting off two vectors with pairing one and
+passing to their orthogonal complement.
+
+The $q+1$ lines through the origin over $\F_q$, with zero removed,
+partition the nonzero points. Within a line the pairing vanishes.
+Against any fixed nonzero point on one line the pairing on a
+different line is a nonzero binary linear functional, so is one
+on exactly $q/2$ points. The inverse images of the punctured
+lines therefore have size $R-b$, have no internal odd pairs, and
+each of their members has $R/2$ neighbors in every other part.
+Take the radical, all of $\ell$ parts and $a$ members of one more
+part if $a>0$. At full size $\ell=q+1$ and $a=0$. Counting across
+these parts gives~\eqref{eq:min}.
+\end{proof}
+
+\subsection*{Coordinates for the construction}
+We record the change of basis used in the formal proof. This
+gives a direct way to recover the actual sets from the field lines.
+Write $\pi(z)$ for the sum of the coordinates of a binary vector.
+For $n=2d+1$, every even vector is uniquely $(\pi(z),z)$ with
+$z\in\F_2^{2d}$. For $n=2d+2$, first complement an even vector
+if necessary to make its initial bit zero, then drop that bit.
+The two choices of lift differ by the radical vector. In either
+case the quotient pairing is
+\[
+ B(z,z')=z\cdot z'+\pi(z)\pi(z').
+\]
+For $x,y\in\F_2^d$, put $(Ty)_i=\sum_{j<i}y_j$ and
+$\Phi(x,y)=(x+Ty,x+Ty+y)$. This map is invertible since
+the two halves sum to $y$. We have
+\[
+ B(\Phi(x,y),\Phi(u,v))=x\cdot v+u\cdot y ,
+\]
+because $(Ty)\cdot v+y\cdot(Tv)+y\cdot v=\pi(y)\pi(v)$.
+Choose a basis $e_1,\ldots,e_d$ of $\F_q$ over $\F_2$. To
+encode $(X,Y)\in\F_q^2$, use the basis coordinates of $X$
+for $x$ and set $y_i=L(e_iY)$. The latter map is also invertible,
+since $Y\ne0$ implies $L(tY)\ne0$ for some $t$. The displayed
+pairing becomes $L(XV-YU)$ for field points $(X,Y),(U,V)$,
+as required.
+
+\clearpage
+\section*{AI assistance and verification}
+
+Zachary J. Lewis directed the investigation. OpenAI Codex and its
+parallel agents developed the proofs, prepared the manuscript,
+searched for prior work and conducted internal checks. This
+preprint is accompanied by a Lean~4 formalization of
+Theorem~\ref{t:main} and O'Neill's conjecture. The formalization
+uses integer fiber sizes and proves the supporting lines by
+splitting weights equal to one into the endpoints zero and two
+in the case $b=2$. The finite-field construction uses an
+explicit change of binary coordinates. This preprint has not undergone independent human peer review. The
+literature search does not certify priority.
+
+\smallskip
+\noindent\small
+Original proof of the exact minimum completed 30 December 2026,
+14:40:36 UTC.\\
+\release.\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/eventown}{Source and verification files at \texttt{problems/eventown}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{spread}
+K.~Abdukhalikov.
+\href{https://doi.org/10.1007/s10801-014-0565-y}{Symplectic spreads, planar functions, and mutually unbiased bases}.
+\emph{Journal of Algebraic Combinatorics} \textbf{41} (2015), 1055--1077.
+
+\bibitem{ac}
+M.~Antipov and D.~Cherkashin.
+\href{https://arxiv.org/abs/2201.01379}{Lov\'asz theta approach to eventown problem}.
+Preprint, 2022, arXiv:2201.01379.
+
+\bibitem{bklp}
+J.~Bamberg, S.~Kelly, M.~Law and T.~Penttila.
+\href{https://doi.org/10.1016/j.jcta.2007.01.009}{Tight sets and $m$-ovoids of finite polar spaces}.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{114} (2007), 1293--1314.
+
+\bibitem{hzz}
+Z.~Han, X.~Zhang and Y.~Zhao.
+\href{https://arxiv.org/abs/2608.16321}{Supersaturation for Eventown via generator switching}.
+arXiv:2608.16321, 2026.
+
+\bibitem{nhc}
+X.~Niu, Y.~Hang and H.~Cao.
+\href{https://arxiv.org/abs/2607.20812}{Constructions for supersaturation of eventown problems}.
+arXiv:2607.20812, 2026.
+
+\bibitem{oneill}
+J.~O'Neill.
+\href{https://doi.org/10.1016/j.dam.2023.03.003}{A short note on supersaturation for oddtown and eventown}.
+\emph{Discrete Applied Mathematics} (2023).
+\href{https://arxiv.org/pdf/2109.09925}{arXiv:2109.09925}, Conjecture~1.
+
+\bibitem{wzzg}
+X.~Wei, Y.~Zhao, X.~Zhang and G.~Ge.
+\href{https://doi.org/10.1137/23M1586781}{On supersaturation for Oddtown and Eventown}.
+\emph{SIAM Journal on Discrete Mathematics} \textbf{39} (2025).
+
+\end{thebibliography}
+\end{document}

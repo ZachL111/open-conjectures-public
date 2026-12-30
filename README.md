@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T14:48:10Z` (`30 December 2026, 14:48:10 UTC` / `30 December 2026, 06:48:10 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 220 public preprints (1863 pages total), 63 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T15:16:05Z` (`30 December 2026, 15:16:05 UTC` / `30 December 2026, 07:16:05 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 221 public preprints (1869 pages total), 64 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -34,10 +34,11 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Arithmetic Geometry:** 1 paper
 - **Combinatorics on Words:** 1 paper
 - **Harmonic Analysis:** 1 paper
+- **Extremal Set Theory:** 1 paper
 
 ## Lean 4.33.1 Formalizations
 
-All 63 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 64 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -104,8 +105,9 @@ All 63 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | [`problems/abelian-saturation/lean`](problems/abelian-saturation/lean/) | Lean 4.33.1 (Mathlib) · Theorems 1 and 2, the binary counting identity and the impossibility of binary quadratic saturation. |
 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | [`problems/steinhaus/lean`](problems/steinhaus/lean/) | Lean 4.33.1 (Mathlib) · The two squared pairing estimates imply a finite second moment. The analytic estimates and the final contradiction are outside Lean. |
+| [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 
-## Published Papers (220 Preprints)
+## Published Papers (221 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -331,6 +333,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 218 | [Turán equality for the cross-polytopes in dimensions three and four](problems/cross-polytopes/cross-polytopes.pdf) | Positive quadrature formulas give the exact continuous Turán constants 1/6 and 1/24 for the unit cross-polytopes in dimensions three and four. Both bodies have simplex facets and cannot tile by translations. | [Code & checks](problems/cross-polytopes/) | 11 | `2026-12-30 13:30:23Z` | `2026-12-30 13:14:49Z` |
 | 219 | [Turán equality for operator norm balls](problems/operator-norm-balls/operator-norm-balls.pdf) | The exact Turán constant for twice the operator norm unit ball equals its undilated volume for complex rectangular, complex Hermitian, real skew-symmetric and quaternionic skew-Hermitian matrices in every rank. A sharp weighted inequality on the cube gives all four formulas. | [Code & checks](problems/operator-norm-balls/) | 8 | `2026-12-30 14:04:37Z` | `2026-12-30 13:49:00Z` |
 | 220 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | No Lebesgue measurable set meets almost every rotated and translated copy of the square lattice exactly once. The theorem extends to all planar lattices with Gram matrix rational up to scale. | [Code & checks](problems/steinhaus/) · [Lean](problems/steinhaus/lean/) | 19 | `2026-12-30 14:48:10Z` | `2026-12-30 14:43:20Z` |
+| 221 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | The exact minimum number of odd intersections among even subsets at every family size. The sharp lower bound proves O’Neill’s conjecture, and a symplectic spread attains it. | [Code & checks](problems/eventown/) · [Lean](problems/eventown/lean/) | 6 | `2026-12-30 15:16:05Z` | `2026-12-30 14:40:36Z` |
 
 ## Lean Proof Status
 
@@ -558,6 +561,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 218 | [Turán equality for the cross-polytopes in dimensions three and four](problems/cross-polytopes/cross-polytopes.pdf) | Not yet verified |  |
 | 219 | [Turán equality for operator norm balls](problems/operator-norm-balls/operator-norm-balls.pdf) | Not yet verified |  |
 | 220 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | Partial formalization. The proof of integrability takes the two pairing inequalities as explicit hypotheses. | [`FiniteMoment`](problems/steinhaus/lean/FiniteMoment.lean) |
+| 221 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | Full proof of the exact minimum and O’Neill’s conjecture. Proposition 4 for arbitrary real weights is outside Lean. | [`Minimum`](problems/eventown/lean/Minimum.lean) |
 
 ## Supporting Shared Verification Directories
 
