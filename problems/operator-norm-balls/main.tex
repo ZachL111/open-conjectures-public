@@ -1,0 +1,608 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Turán equality for operator norm balls},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Turán equality for operator norm balls}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Int}{\operatorname{int}}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\Sinc}{\operatorname{sinc}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Op}{\mathrm{op}}
+\newcommand{\PW}{\mathcal P}
+\newcommand{\release}{Published 30 December 2026, 14:04:37 UTC (30 December, 06:04:37 PST)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Turán equality for operator norm balls\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+For the operator norm unit ball $K$ of complex rectangular matrices,
+we prove that a continuous positive definite function supported in
+$2K$ with value one at the origin has integral at most $|K|$, in all
+matrix sizes. The same sharp bound holds on the spaces of complex
+Hermitian, real skew-symmetric and quaternionic skew-Hermitian matrices.
+We prove a point-evaluation inequality for nonnegative functions
+bandlimited to a cube with a squared Vandermonde weight. Subtracting
+evaluation from integration in each coordinate gives a product of
+positive functionals. Terms with two evaluations vanish at a repeated
+coordinate. This yields a recursion in the rank, with sharpness also
+given by a determinant of Bessel functions.
+\end{abstract}
+
+\section{Introduction}
+
+For an origin-symmetric convex body $K$ in a real Euclidean space $V$,
+write
+\[
+ T(2K)=\sup\left\{\int_V f(x)\,dx:
+ \ f\text{ continuous and positive definite},\
+ f(0)=1,\ \supp f\subseteq 2K\right\}.
+\]
+Positive definiteness means that $[f(x_i-x_j)]_{i,j=1}^m$ is positive
+semidefinite for every finite family of points. The normalized
+autocorrelation $\one_K*\one_K/|K|$ gives $T(2K)\ge |K|$. We call
+$T(2K)=|K|$ the \emph{Turán volume identity}.
+
+\begin{theorem}\label{matrix}
+Let $K=\{X\in V:\|X\|_{\Op}\le1\}$, where $\|\cdot\|_{\Op}$ is the
+operator norm for the usual Euclidean, complex or quaternionic vector
+norms. The Turán volume identity holds in each of the following real
+vector spaces, in every positive dimension.
+\begin{enumerate}
+\item Complex rectangular matrices of any size.
+\item Complex Hermitian matrices.
+\item Real skew-symmetric matrices.
+\item Quaternionic skew-Hermitian matrices.
+\end{enumerate}
+\end{theorem}
+
+In particular, with Lebesgue measure on the real and imaginary entries
+of complex $r\times m$ matrices, $m\ge r\ge1$, the result is
+\begin{equation}\label{rect-volume}
+ T(2K)=\pi^{rm}\prod_{j=0}^{r-1}\frac{j!}{(m+j)!}.
+\end{equation}
+The volume on the right is classical, see e.g.\ \cite{jkp}. The result
+here concerns its extremal property. The proof also gives the volume
+identity for the bodies $|x|+|y|\le1$ in $\R^3\times\R^j$, $j=1,3$,
+where the two norms are Euclidean.
+
+\paragraph{Background.}
+Kolountzakis and Révész \cite{kr} treat spectral convex bodies,
+including translational tiles, and Euclidean balls. The equivalent
+bandlimited problem of Kelly and Vaaler is discussed in
+\cite[Section~4]{bk}. See \cite{klm} for duality. Recent preprints
+of Gorbachev \cite{gor} and Okechukwu \cite{oke} give counterexamples
+to the proposed identity for all symmetric convex bodies. The question
+of which bodies give equality is raised in \cite[Section~10, Question~1]{oke}.
+Wang \cite{wang} addresses coordinate power balls. The arguments
+below are independent of these recent results.
+
+For complex rectangular matrices with $m\ge r\ge2$, a diagonal section
+of $K$ is a cube, so $K$ cannot be an ellipsoid. The polar is the
+nuclear norm unit ball, whose extreme points are precisely the
+matrices $uv^*$ for unit vectors $u,v$. Indeed the singular value
+decomposition gives the convex hull of these matrices, and each is
+exposed by the corresponding inner product. This set is infinite and
+connected. In particular $K$ is not a polytope, ruling out
+translational tiling \cite{mcm}. It also cannot be linearly equivalent
+to a nontrivial Cartesian product. The extreme points of the polar
+of such a product lie in the union of two complementary subspaces,
+meet both and stay away from zero, hence form a disconnected set.
+
+\paragraph{Method.}
+We first work in $r$ real variables and allow a continuous parameter
+$d>0$. For $a=1,2$ set
+\[
+ \Delta_a(t)=\prod_{1\le i<j\le r}(t_j^a-t_i^a),\qquad
+ w_{r,d,a}(t)=\Delta_a(t)^2\prod_{i=1}^r |t_i|^{d-1},\qquad
+ c_d=2^d\Gamma(d/2)\Gamma(1+d/2).
+\]
+A function is \emph{bandlimited to a cube} here if it is the Fourier
+transform of a distribution supported in that closed cube. We use
+angular frequencies, so $\widehat f(t)=\int f(x)e^{ix\cdot t}\,dx$.
+
+\begin{theorem}\label{weighted}
+For every $r\ge1$, $d>0$ and $a\in\{1,2\}$, the sharp inequality
+for $H$ bandlimited to $[-2,2]^r$ and nonnegative on $\R^r$ is
+\begin{equation}\label{point}
+ \int_{\R^r} H(t)w_{r,d,a}(t)\,dt
+ \ \ge\ r!\left(\prod_{j=0}^{r-1} c_{d+2aj}\right)H(0).
+\end{equation}
+Equality is attained by a function with $H(0)=1$.
+\end{theorem}
+
+The one-variable input is a power-weight point-evaluation estimate.
+For related sharp inequalities see Gorbachev \cite{nik} and, for
+Dunkl weights with Euclidean ball support, Gorbachev and Dobrovolskii
+\cite{dunkl}. We include a direct proof for the whole range $d>0$.
+The higher-rank step in \eqref{point} uses the zeros of the
+Vandermonde. In Section~\ref{polar} a determinant computation
+identifies the resulting constant with the one required by
+Theorem~\ref{matrix}.
+
+\section{The point-evaluation problem}
+
+\subsection{A one-dimensional reproducing identity}
+
+For $d>0$ put
+\[
+ b_d(t)=
+ \frac{\Gamma(1+d/2)}{\sqrt\pi\,\Gamma((d+1)/2)}
+ \int_{-1}^1 e^{itx}(1-x^2)^{(d-1)/2}\,dx
+ =\sum_{k=0}^\infty\frac{(-t^2/4)^k}{k!(1+d/2)_k},
+\]
+where $(s)_k=\prod_{\ell=0}^{k-1}(s+\ell)$.
+This is the normalized Bessel function of order $d/2$, with $b_d(0)=1$.
+On the real line
+\begin{equation}\label{decay}
+ |b_d(t)|\le C_d(1+|t|)^{-(d+1)/2}.
+\end{equation}
+For a direct proof take $|t|>2$ and bound the endpoint intervals of
+length $|t|^{-1}$ by absolute values. On the remaining interval
+integrate by parts $k>(d+1)/2$ times. The derivative of order $\ell$
+of the density is $O_{d,\ell}((1-|x|)^{(d-1)/2-\ell})$. This gives
+the asserted bound for the boundary terms and the remaining integral.
+
+Write $M_d h=\int_{\R}|t|^{d-1}h(t)\,dt$ and $Eh=h(0)$.
+
+\begin{lemma}\label{reproduction}
+If $g$ is bandlimited to $[-1,1]$ and $M_d(|g|^2)<\infty$, then
+\begin{equation}\label{rep}
+ M_d(b_d g)=c_d g(0).
+\end{equation}
+In particular $M_d(b_d^2)=c_d$.
+\end{lemma}
+
+\begin{proof}
+For $\Re s>0$ define
+\[
+ U(s)=\int_0^\infty t^{d-1}b_d(t)e^{-st}\,dt .
+\]
+Then $-U'(s)=\Gamma(d+1)(1+s^2)^{-(d+1)/2}$, with the branch positive
+for $s>0$. Indeed for real $s>1$ this follows from the power series
+above and
+$(d+1)_{2k}=4^k((d+1)/2)_k(1+d/2)_k$.
+Termwise integration is justified by the exponential decay for $s>1$.
+Analytic continuation gives the formula in the half-plane.
+Since $U(s)\to0$ as $s\to+\infty$, the beta integral yields
+\[
+ U(0+)=\Gamma(d+1)\frac{\sqrt\pi\,\Gamma(d/2)}
+                         {2\Gamma((d+1)/2)}
+       =c_d/2.
+\]
+The derivative formula continues across the segment
+$\{ix:|x|<1\}$ and is real there, so
+$U(ix)+U(-ix)=c_d$ for $|x|<1$.
+
+For $g=\widehat\varphi$ with $\varphi\in C_c^\infty(-1,1)$ insert
+$e^{-\epsilon|t|}$ in the left side of \eqref{rep}. Interchanging
+the integrals gives
+\[
+ \int_{-1}^1 \varphi(x)
+ \big(U(\epsilon-ix)+U(\epsilon+ix)\big)\,dx .
+\]
+The bracket converges uniformly to $c_d$ on $\supp\varphi$. The
+undamped integral converges absolutely by rapid decay. This gives
+\eqref{rep} for such $g$.
+
+For the general case let $\psi$ be the Fourier transform of an even
+nonnegative smooth function of integral one supported compactly in
+$(-1,1)$. The functions $g((1-2\epsilon)t)\psi(\epsilon t)$,
+$0<\epsilon<1/4$, are Fourier transforms of smooth functions compactly
+supported in $(-1,1)$. They converge to $g$ in $L^2(|t|^{d-1}dt)$ by
+continuity of dilations and dominated convergence, and have unchanged
+value at zero. Since $b_d$ belongs to this space by \eqref{decay},
+Cauchy--Schwarz gives \eqref{rep} in the limit. Taking $g=b_d$
+finishes the proof.
+\end{proof}
+
+\begin{lemma}\label{functional}
+On Fourier transforms of smooth functions compactly supported in
+$(-2,2)$, the functional $M_d-c_d E$ takes nonnegative values on
+functions that are nonnegative on the real line.
+\end{lemma}
+
+\begin{proof}
+For such a nonnegative $h$, periodize it with period $2\pi N$ for
+positive integers $N$. Poisson summation gives a nonnegative
+trigonometric polynomial of degree at most $2N$ in $t/N$.
+By the Fejér--Riesz theorem the periodization equals
+$|p_N(e^{it/N})|^2$ with $\deg p_N\le 2N$. Put
+$g_N(t)=e^{-it}p_N(e^{it/N})$. Rapid decay makes the periodizations
+uniformly bounded on $\R$, and they converge to $h$ locally uniformly
+there. The maximum modulus principle on the unit disk applied to
+$p_N$ and to its reversal gives $|g_N(z)|\le C e^{|\Im z|}$.
+A locally uniformly convergent subsequence yields an entire $g$
+with that bound and $h=|g|^2$ on the real line. By Paley--Wiener,
+$g$ is bandlimited to $[-1,1]$. Now \eqref{rep} and Cauchy--Schwarz
+give $c_d^2 h(0)\le c_d M_d h$, as required.
+\end{proof}
+
+\subsection{Iteration and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+First take $H$ to be the Fourier transform of a smooth function
+compactly supported in $(-2,2)^r$ and set $G=\Delta_a^2 H$.
+Multiplication by this polynomial preserves the Fourier support
+condition. Applying $M_d-c_d E$ successively in distinct variables
+preserves nonnegativity by Lemma~\ref{functional}. It also gives a
+function of the same class in the remaining variables. To see the
+latter, take a partial Fourier transform in the variable being removed
+and integrate with the weight $|t|^{d-1}$ or evaluate at zero. The
+partial transform is rapidly decreasing in $t$ with all derivatives
+in the remaining spatial variables and has support there in a compact
+subset of the projected cube.
+
+Consequently $(M_d-c_d E)^{\otimes r}G\ge0$. In the expansion every
+term containing two or more evaluations vanishes, since the two
+zero coordinates coincide. Therefore
+\begin{equation}\label{rec}
+ M_d^{\otimes r}G\ge
+ c_d\sum_{i=1}^r M_d^{\otimes(r-1)}(G|_{t_i=0}).
+\end{equation}
+In the $i$th summand, the restricted Vandermonde square is the
+smaller Vandermonde square times $\prod_{k\ne i}|t_k|^{2a}$.
+Thus \eqref{rec} reduces the rank by one and increases $d$ by $2a$.
+Iteration proves \eqref{point}.
+
+For general $H$ use $\psi$ from the proof of Lemma~\ref{reproduction}
+and replace $H$ by
+\[
+ H((1-2\epsilon)t)\prod_{i=1}^r\psi(\epsilon t_i)^2 .
+\]
+The replacement belongs to the smooth class and keeps $H(0)$. Its
+weighted integral is at most $(1-2\epsilon)^{-D}$ times the original
+integral, with $D=rd+ar(r-1)$, by homogeneity and $|\psi|\le1$.
+Let $\epsilon$ tend to zero.
+
+For equality set $F_j(t)=t^{aj}b_{d+2aj}(t)$ for $0\le j<r$. By
+Lemma~\ref{reproduction},
+\[
+ M_d(F_i F_j)=
+ M_{d+2ai}\big(b_{d+2ai}(t)\,t^{a(j-i)}b_{d+2aj}(t)\big)
+ =c_{d+2ai}\,\one_{\{i=j\}}\qquad (i\le j).
+\]
+The square integrability needed here follows from \eqref{decay}.
+Define
+\begin{equation}\label{extremal}
+ S(t)=\frac{\det[F_j(t_i)]_{1\le i\le r,\,0\le j<r}}{\Delta_a(t)} .
+\end{equation}
+The quotient is entire. Alternation removes the factors $t_j-t_i$,
+and when $a=2$ evenness also removes $t_j+t_i$. After each division
+the quotient still vanishes on the remaining hyperplanes, first away
+from intersections and then by continuity. The leading terms of the
+columns give $S(0)=1$.
+
+The numerator in \eqref{extremal} is bounded on $\C^r$ by a polynomial
+in $1+|t|$ times $\exp(\sum_i|\Im t_i|)$. Division by each linear
+factor preserves such a bound. Where the factor has modulus below
+one, vary $t_j$ alone on a circle of radius two and use the maximum
+modulus principle for the removable quotient. By Paley--Wiener the
+function $S$ is bandlimited to $[-1,1]^r$. It is real on $\R^r$,
+so $H=S^2$ is admissible. Expanding the squared determinant and
+using the orthogonality just proved gives exactly the right side
+of \eqref{point}.
+\end{proof}
+
+\section{From a cube to an invariant body}\label{polar}
+
+\begin{lemma}\label{integrals}
+With $w=w_{r,d,a}$ and $D=rd+ar(r-1)$, write
+\[
+ A=\int_{\R^r}w(t)e^{-\pi|t|^2}\,dt,\qquad
+ B=\int_{[-1,1]^r} w(t)\,dt .
+\]
+Then
+\begin{equation}\label{normal}
+ (2\pi)^D A^2/B=r!\prod_{j=0}^{r-1} c_{d+2aj}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding two Vandermonde determinants shows that $A$ and $B$ equal
+$r!$ times the determinants of the respective moment matrices. Their
+$(i,j)$ entries integrate $t^{a(i+j)}|t|^{d-1}$ against the Gaussian
+or the interval indicator, with $0\le i,j<r$.
+
+For $a=2$ put $b=d/2$. The Gaussian entries are
+$\Gamma(b+i+j)/\pi^{b+i+j}$ and the interval entries are
+$1/(b+i+j)$. Factoring out gamma factors leaves the monic polynomials
+$(b+i)_j$ of degree $j$ in $i$. The Vandermonde determinant in the
+first case and the Cauchy determinant in the second give
+\begin{equation}\label{gram}
+ \frac A{r!}=\pi^{-rb-r(r-1)}
+       \prod_{j=0}^{r-1} j!\,\Gamma(b+j),\qquad
+ \frac B{r!}=\prod_{j=0}^{r-1}
+       \frac{(j!)^2\Gamma(b+j)}{\Gamma(b+r+j)}.
+\end{equation}
+Thus $A^2/B=r!\pi^{-D}\prod_{j=0}^{2r-1}\Gamma(b+j)$. Pairing
+consecutive factors gives \eqref{normal}.
+
+For $a=1$ each moment matrix splits into two blocks according to the
+parity of the indices. The even block is the $a=2$ matrix of size
+$\lceil r/2\rceil$ at $d$, and the odd block is the $a=2$ matrix
+of size $\lfloor r/2\rfloor$ at $d+2$. Combining the determinant
+ratios interlaces the two sequences $d+4j$ and $d+2+4j$, proving
+\eqref{normal} also in this case.
+\end{proof}
+
+\begin{proposition}\label{transfer}
+Suppose a compact group acts orthogonally on $V$, preserving a
+centered symmetric convex body $K$. Suppose there is a linear
+isometric embedding $\iota:\R^r\to V$ with
+\[
+ \iota^*K=[-1,1]^r,\qquad
+ \{t:\iota(t)\in K\}=[-1,1]^r.
+\]
+Assume the integration formula for invariant functions has the form
+\begin{equation}\label{integration}
+ \int_V F(x)\,dx=C\int_{\R^r} w_{r,d,a}(t) F(\iota(t))\,dt
+\end{equation}
+for a constant $C>0$, for $d>0$ and $a=1$ or $2$.
+Then $T(2K)=|K|$.
+\end{proposition}
+
+\begin{proof}
+A scaled Gaussian shows $\dim V=D$. By the standard Gaussian of
+integral one and the indicator of $K$, respectively, $C=1/A$ and
+$|K|=B/A$ in the notation of Lemma~\ref{integrals}.
+
+Take $f$ smooth and positive definite with support compactly contained
+in $\Int(2K)$. Average over the compact group. This preserves the
+support condition, positive definiteness, the integral and the value
+at zero. Then $H(t)=\widehat f(\iota(t))$ is nonnegative by Bochner's
+theorem and bandlimited to $[-2,2]^r$ by projection under $\iota^*$.
+Fourier inversion, \eqref{integration}, \eqref{point} and
+\eqref{normal} give
+\[
+ f(0)\ge \frac{r!}{A(2\pi)^D}
+   \left(\prod_{j=0}^{r-1}c_{d+2aj}\right)H(0)
+ =\frac1{|K|}\int_V f(x)\,dx .
+\]
+
+For general competitors contract the support by replacing $f(x)$
+by $f(x/s)$, $0<s<1$. Convolve this function with the autocorrelation
+of a nonnegative smooth bump of integral one supported in a
+sufficiently small ball. These smooth approximants have nonnegative
+Fourier transform and support compactly inside $2K$. Let the bump
+radius decrease to zero at fixed $s$, then let $s$ increase to one.
+The integral and the value at zero converge to those of the original
+function. The matching autocorrelation was given in the introduction.
+\end{proof}
+
+\section{Matrix applications}
+
+\begin{proof}[Proof of Theorem~\ref{matrix}]
+We verify the hypotheses of Proposition~\ref{transfer}. In each case
+the coordinate projection onto the indicated section consists of
+parts of individual matrix entries, bounded in absolute value by
+the operator norm. The norm on the section is exactly the maximum
+absolute coordinate. The two cube conditions follow.
+
+For completeness we give the Jacobians up to constant factors.
+On each regular set we may order the spectral parameters, making
+them positive when signs can be changed. In this chamber the
+stabilizer of a section point is a fixed subgroup, and the chamber
+times the quotient by that subgroup parametrizes the regular set
+by the orbit map. Its derivative at a section point consists of the
+section directions and the infinitesimal action modulo the
+stabilizer. The determinants below are nonzero on the chamber.
+Group invariance makes the remaining angular factor constant.
+Extending the chamber integral to all of $\R^r$ introduces only a
+fixed factor, absorbed into $C$ in \eqref{integration}.
+
+\paragraph{Complex rectangular matrices.}
+Take $r\times m$ matrices, $m\ge r$, with inner product
+$\Re\tr(XY^*)$. Interchanging dimensions uses the adjoint.
+The action is $X\mapsto UXV^*$ by unitary matrices and the section
+is the real diagonal with zero columns appended. The singular value
+decomposition gives the orbit parameters. Where they are positive
+and distinct, the stabilizer comprises simultaneous diagonal phases
+and a unitary action on the unused columns. Rank loss or a repeated
+singular value lies in a null set by the determinant and
+discriminant of $XX^*$.
+
+At a section point $T$ the infinitesimal action is $PT-TQ$ with
+skew-Hermitian generators $P,Q$. For $i<j\le r$, the $(i,j)$
+entry and the conjugate of the $(j,i)$ entry are obtained from
+$P_{ij},Q_{ij}$ by the complex matrix
+\[
+ \begin{pmatrix}t_j&-t_i\\-t_i&t_j\end{pmatrix}.
+\]
+The real Jacobian is $(t_i^2-t_j^2)^2$. The relative diagonal phase
+contributes $|t_i|$, and each extra complex column contributes
+$|t_i|^2$ per row $i$. This gives $a=2$ and $d=2(m-r)+2$.
+Substituting into $|K|=B/A$ using \eqref{gram} gives
+\eqref{rect-volume}.
+
+\paragraph{Complex Hermitian matrices.}
+Use the inner product $\tr(XY)$, unitary conjugation and the
+diagonal section. A simple spectrum has stabilizer the diagonal
+unitary matrices, and repeated spectrum is a null set by the
+discriminant. The commutator with a diagonal matrix multiplies
+each independent complex off-diagonal entry of the generator by
+$t_j-t_i$. Hence $a=1$ and $d=1$.
+
+\paragraph{Real skew-symmetric matrices.}
+Use half the Hilbert--Schmidt inner product and conjugation by the
+full orthogonal group. The real normal form has blocks $t_i J$,
+where $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+and an extra zero in odd size. The parameters form an isometric
+section. The regular stabilizer consists of rotations on each
+two-plane and an optional sign on the extra line. The repeated
+eigenvalue locus has measure zero by the complex discriminant.
+
+On an independent two-by-two block $X$ of the skew generator the
+derivative of conjugation is $t_j XJ-t_i JX$. Split the block space
+into the two real planes commuting and anticommuting with $J$.
+The absolute determinant is
+$(t_i-t_j)^2(t_i+t_j)^2$. In odd size the extra column contributes
+$t_i^2$ for each two-plane. Thus $a=2$ with $d=1$ in size $2r$
+and $d=3$ in size $2r+1$.
+
+\paragraph{Quaternionic skew-Hermitian matrices.}
+Use $\Re\tr(XY^*)$ and conjugation by the quaternionic unitary group.
+Fix a quaternionic imaginary unit $\mathbf i$. A section consists
+of the diagonal entries $\mathbf i t_j$. To see the normal form,
+regard $\HH^r$ as a complex space of dimension $2r$ by right
+multiplication by complex scalars in $\R+\R\mathbf i$. Right
+multiplication by a perpendicular imaginary unit gives an
+antiunitary $J$ with $J^2=-I$. Our matrices are complex
+skew-Hermitian and commute with $J$. If $v$ is an eigenvector for
+$\mathbf i t$, then $Jv$ is an orthogonal eigenvector for
+$-\mathbf i t$. The orthogonal complement of the pair is invariant
+under both maps. Iteration gives a quaternionic unitary eigenbasis.
+For distinct positive parameters the stabilizer consists of the
+independent complex phases, and the exceptional set has measure
+zero by the complex discriminant.
+
+On an off-diagonal entry $q$ of the generator the commutator acts by
+$q\mathbf i t_k-\mathbf i t_j q$. Splitting $\HH$ into the two real
+planes commuting and anticommuting with $\mathbf i$ gives absolute
+determinant $(t_j^2-t_k^2)^2$. On each imaginary diagonal entry
+perpendicular to $\mathbf i$ the commutator contributes $4t_j^2$.
+Hence $a=2$, $d=3$. This proves all four cases.
+\end{proof}
+
+\begin{corollary}\label{cones}
+The Turán volume identity holds for
+$\{(x,y)\in\R^3\times\R^j: |x|+|y|\le1\}$ for $j=1,3$.
+\end{corollary}
+
+\begin{proof}
+Scale the body by $\sqrt2$. Use orthogonal transformations of the
+two blocks and the isometric section
+\[
+ (u,v)\longmapsto ((u-v)e_1/\sqrt2,(u+v)e_1/\sqrt2).
+\]
+The cube conditions hold since $|x_1\pm y_1|\le |x|+|y|$ and
+$|u-v|+|u+v|=2\max(|u|,|v|)$. Polar integration with signed radii
+gives a Jacobian proportional to $(u-v)^2$ for $j=1$ and to
+$(u^2-v^2)^2$ for $j=3$. Apply Proposition~\ref{transfer} with
+$r=2,d=1$ and $a=1,2$, respectively, then undo the scaling.
+\end{proof}
+
+\paragraph{Scope.}
+The squared factors in \eqref{integration} matter. For example, the
+singular value density on real rectangular matrices generally contains
+an absolute Vandermonde to the first power. The polynomial
+multiplication in \eqref{rec} does not apply to that density.
+The quaternionic rectangular density has a fourth power, for which
+the same recursion need not give the required volume constant.
+These families and the general classification of equality bodies
+remain outside our conclusions.
+
+\section*{AI assistance and verification}
+OpenAI Codex generated the mathematical construction and proofs,
+tested the identities, screened the literature and assisted with
+manuscript preparation. The companion script \texttt{verify.py}
+checks determinant ratios and normalizations by exact arithmetic
+in finite examples. No part of the proof relies on those examples.
+This is an unrefereed preprint. Independent review of the arguments
+and of priority remains outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 13:49:00 UTC.\\
+Published 30 December 2026, 14:04:37 UTC (30 December, 06:04:37 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/operator-norm-balls}{Source and verification files at \texttt{problems/operator-norm-balls}.}
+\normalsize
+
+\begin{thebibliography}{10}
+\small
+\bibitem{bk}
+G.~Bianchi and M.~Kelly,
+\href{https://arxiv.org/abs/1312.0244}{A Fourier analytic proof of the
+Blaschke--Santaló inequality}, Proc. Amer. Math. Soc. \textbf{143}
+(2015), 4901--4912.
+\bibitem{nik}
+D.~V.~Gorbachev,
+\href{https://doi.org/10.21538/0134-4889-2018-24-4-92-103}{Nikolskii--Bernstein constants for nonnegative entire functions of
+exponential type on the axis}, Trudy Inst. Mat. i Mekh. UrO RAN
+\textbf{24} (2018), no.~4, 92--103.
+\bibitem{gor}
+D.~V.~Gorbachev,
+\href{https://doi.org/10.5281/zenodo.25132558}{The regular octagon is
+not a Turán body}, preprint, Zenodo 25132558 (2026).
+\bibitem{dunkl}
+D.~V.~Gorbachev and N.~N.~Dobrovolskii,
+\href{https://doi.org/10.22405/2226-8383-2018-20-3-394-400}{Extremal
+Nikolskii--Bernstein- and Turán-type problems for Dunkl transform},
+Chebyshevskii Sb. \textbf{20} (2019), no.~3, 394--400.
+\bibitem{jkp}
+M.~Juhos, Z.~Kabluchko and J.~Prochno,
+\href{https://arxiv.org/abs/2404.07145}{Asymptotic theory of Schatten
+classes}, arXiv:2404.07145 (2024).
+\bibitem{klm}
+M.~N.~Kolountzakis, N.~Lev and M.~Matolcsi,
+\href{https://arxiv.org/abs/2510.10172}{The Turán and Delsarte problems
+and their duals}, arXiv:2510.10172 (2025).
+\bibitem{kr}
+M.~N.~Kolountzakis and Sz.~Gy.~Révész,
+\href{https://arxiv.org/abs/math/0204086}{On a problem of Turán about
+positive definite functions}, Proc. Amer. Math. Soc. \textbf{131}
+(2003), 3423--3430.
+\bibitem{mcm}
+P.~McMullen,
+\href{https://doi.org/10.1112/S0025579300010007}{Convex bodies which
+tile space by translation}, Mathematika \textbf{27} (1980), 113--121.
+\bibitem{oke}
+O.~Okechukwu,
+\href{https://hexagonmath.org/2612.05361v1}{Most convex bodies are
+not Turán domains}, preprint, Hexagon 2612.05361v1 (2026).
+\bibitem{wang}
+Z.~Wang,
+\href{https://doi.org/10.5281/zenodo.25515619}{The Turán volume identity
+for power balls and the regularity of equality bodies}, preprint,
+Zenodo 25515619 (2026).
+\end{thebibliography}
+\end{document}

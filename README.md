@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T13:30:23Z` (`30 December 2026, 13:30:23 UTC` / `30 December 2026, 05:30:23 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 218 public preprints (1836 pages total), 62 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T14:04:37Z` (`30 December 2026, 14:04:37 UTC` / `30 December 2026, 06:04:37 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 219 public preprints (1844 pages total), 62 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -26,7 +26,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Probability and Statistical Physics:** 13 papers
 - **Extremal Graph Theory and Graph Complexity:** 25 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
-- **Convex Geometry:** 14 papers
+- **Convex Geometry:** 15 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 23 papers
 - **Automorphic Forms and L-functions:** 22 papers
@@ -103,7 +103,7 @@ All 62 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | [`problems/abelian-saturation/lean`](problems/abelian-saturation/lean/) | Lean 4.33.1 (Mathlib) · Theorems 1 and 2, the binary counting identity and the impossibility of binary quadratic saturation. |
 
-## Published Papers (218 Preprints)
+## Published Papers (219 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -327,6 +327,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 216 | [Prime divisors in saturated disjoint covering systems](problems/beebee/beebee.pdf) | A uniform linear deficit bound answers Beebee’s and Fraenkel–Simpson’s questions on saturated disjoint systems with distinct moduli. The proof also bounds the reciprocal sum over large prime factors under bounded overlap. | [Code & checks](problems/beebee/) | 9 | `2026-12-30 13:07:02Z` | `2026-12-30 12:58:08Z` |
 | 217 | [Growth of restricted order and bounded-gap thresholds](problems/basis-growth/basis-growth.pdf) | For additive bases of order h, both the maximum finite restricted order and the Hegyvári–Hennecart–Plagne bounded-gap threshold have logarithms of order 2^h. This closes the constant-factor question for the logarithms. | [Code & checks](problems/basis-growth/) | 12 | `2026-12-30 13:18:41Z` | `2026-12-30 13:12:21Z` |
 | 218 | [Turán equality for the cross-polytopes in dimensions three and four](problems/cross-polytopes/cross-polytopes.pdf) | Positive quadrature formulas give the exact continuous Turán constants 1/6 and 1/24 for the unit cross-polytopes in dimensions three and four. Both bodies have simplex facets and cannot tile by translations. | [Code & checks](problems/cross-polytopes/) | 11 | `2026-12-30 13:30:23Z` | `2026-12-30 13:14:49Z` |
+| 219 | [Turán equality for operator norm balls](problems/operator-norm-balls/operator-norm-balls.pdf) | The exact Turán constant for twice the operator norm unit ball equals its undilated volume for complex rectangular, complex Hermitian, real skew-symmetric and quaternionic skew-Hermitian matrices in every rank. A sharp weighted inequality on the cube gives all four formulas. | [Code & checks](problems/operator-norm-balls/) | 8 | `2026-12-30 14:04:37Z` | `2026-12-30 13:49:00Z` |
 
 ## Lean Proof Status
 
@@ -552,6 +553,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 216 | [Prime divisors in saturated disjoint covering systems](problems/beebee/beebee.pdf) | Not yet verified |  |
 | 217 | [Growth of restricted order and bounded-gap thresholds](problems/basis-growth/basis-growth.pdf) | Not yet verified |  |
 | 218 | [Turán equality for the cross-polytopes in dimensions three and four](problems/cross-polytopes/cross-polytopes.pdf) | Not yet verified |  |
+| 219 | [Turán equality for operator norm balls](problems/operator-norm-balls/operator-norm-balls.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 
