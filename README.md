@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T16:46:22Z` (`30 December 2026, 16:46:22 UTC` / `30 December 2026, 08:46:22 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 224 public preprints (1923 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T18:00:38Z` (`30 December 2026, 18:00:38 UTC` / `30 December 2026, 10:00:38 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 225 public preprints (1933 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -28,7 +28,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 15 papers
 - **Diophantine Equations:** 21 papers
-- **Extremal and Additive Number Theory:** 23 papers
+- **Extremal and Additive Number Theory:** 24 papers
 - **Automorphic Forms and L-functions:** 22 papers
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
@@ -108,7 +108,7 @@ All 65 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 
-## Published Papers (224 Preprints)
+## Published Papers (225 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -338,6 +338,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 222 | [Superpolynomial chromatic numbers for congruent ball packings](problems/chen/chen.pdf) | No polynomial in the dimension bounds the fractional chromatic number of contact graphs of congruent balls, even when the balls all touch an additional congruent ball. This rules out Chen’s polynomial alternative. | [Code & checks](problems/chen/) | 5 | `2026-12-30 15:19:52Z` | `2026-12-30 15:13:31Z` |
 | 223 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | No Lebesgue measurable set meets almost every rotated and translated copy of a full-rank lattice exactly once in dimension at least three, for every real positive definite Gram matrix. | [Code & checks](problems/steinhaus-lattices/) · [Lean](problems/steinhaus-lattices/lean/) | 14 | `2026-12-30 15:39:58Z` | `2026-12-30 15:38:12Z` |
 | 224 | [Supersaturation for Oddtown at and below the square-root scale](problems/oddtown/oddtown.pdf) | Classifies all extremizers of the first linear segment and proves its sharp endpoint for n ≥ 5. Gives exact odd-intersection minima throughout the subcritical range and finite attainment of both limiting profiles. | [Code & checks](problems/oddtown/) | 35 | `2026-12-30 16:46:22Z` | `2026-12-30 16:46:02Z` |
+| 225 | [A common modulus in squarefree covering systems](problems/common-modulus/common-modulus.pdf) | Any two covering systems with distinct squarefree moduli greater than one share a modulus. This gives the exact maximum of one for the squarefree pair problem, with a positive reciprocal mass bound for common moduli below 10³⁰. | [Code & checks](problems/common-modulus/) | 10 | `2026-12-30 18:00:38Z` | `2026-12-30 17:59:27Z` |
 
 ## Lean Proof Status
 
@@ -569,6 +570,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 222 | [Superpolynomial chromatic numbers for congruent ball packings](problems/chen/chen.pdf) | Not yet verified |  |
 | 223 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | Partial formalization. The lattice estimates are proved on paper. | [`Obstruction`](problems/steinhaus-lattices/lean/Obstruction.lean) |
 | 224 | [Supersaturation for Oddtown at and below the square-root scale](problems/oddtown/oddtown.pdf) | Not yet verified |  |
+| 225 | [A common modulus in squarefree covering systems](problems/common-modulus/common-modulus.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

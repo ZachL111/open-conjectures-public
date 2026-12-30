@@ -1,0 +1,708 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A common modulus in squarefree covering systems},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Squarefree covering systems}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\publicationdate}{Published 30 December 2026, 18:00:38 UTC (30 December, 10:00:38 PST)}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries A common modulus in\\[3pt]squarefree covering systems\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \publicationdate\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+Two covering systems of the integers, each using distinct squarefree
+moduli greater than one, must have a modulus in common. This determines
+the maximum number of systems with pairwise disjoint modulus sets in
+the squarefree case. In fact the common moduli below $10^{30}$ with
+no prime factor exceeding $32768$ have reciprocal sum greater than
+$10^{-5}$. The proof couples two products of residue sets, charges
+repeated supports separately and uses a finite calculation with
+directed integer rounding.
+\end{abstract}
+
+\section{The intersection theorem}
+A \emph{covering system} is a finite family of residue classes whose
+union is $\Z$. We call a system \emph{squarefree distinct} if its
+moduli are squarefree, greater than one and pairwise distinct.
+For such a system $\mathcal A$ write $D(\mathcal A)$ for its set
+of moduli. Two systems can use different classes for the same modulus.
+
+\begin{theorem}\label{thm:pair}
+Let $\mathcal A,\mathcal B$ be any two squarefree distinct covering
+systems. With $P^+(m)$ denoting the largest prime divisor of $m$, set
+\[
+ \mathcal D=\{m\in D(\mathcal A)\cap D(\mathcal B):
+               m<X,\ P^+(m)\le K\},\qquad X=10^{30},\quad K=32768.
+\]
+Then $\displaystyle\sum_{m\in\mathcal D}\frac1m>10^{-5}$.
+\end{theorem}
+
+Filaseta, Kalogirou and Klein \cite[Question~2]{fkk} ask for the
+maximum size of a family of distinct covering systems with pairwise
+disjoint sets of moduli. In the language of Balister and Walker Mackay
+\cite[p.~3]{bw}, this is the maximum multiplicity of a partitionable
+cover with distinct moduli. Theorem~\ref{thm:pair} gives the following answer for squarefree
+moduli.
+
+\begin{corollary}\label{cor:one}
+The maximum number of squarefree distinct covering systems with
+pairwise disjoint modulus sets is one.
+\end{corollary}
+
+\begin{proof}
+The upper bound follows from the theorem.
+To see that one system exists, first use a class modulo $2$.
+On the remaining progression, cover two of the three residues
+modulo $3$ using moduli $3,6$. On the remaining progression
+modulo $6$, cover four of the five residues modulo $5$ with
+$5,10,15,30$. Finally cover the seven refinements of the remaining
+progression modulo $30$ using $7d$ for seven different divisors
+$d$ of $30$. Each chosen class contains its assigned refinement.
+\end{proof}
+
+Eriksson \cite[Section~4]{erik} reports an upper bound of two
+in this squarefree problem, with 24 unresolved cases in a reduction
+modulo $30$. We use the same three small prime coordinates. The
+calculation here starts from all choices after adding unused supports,
+and uses none of the numerical estimates or classifications in
+\cite{erik}. The corollary leaves two distinct questions outside
+its scope. One could allow prime powers, as in the original question.
+Alternatively, one could ask for one squarefree distinct family
+covering each integer at least twice, without requiring a partition
+into two covering systems.
+
+\paragraph{Method.}
+We use increasing directionally convex functions, following Dai, Li,
+Li and Yi \cite[Section~3]{dlly}. A piecewise linear penalty on the
+number of excluded symbols gives a pointwise comparison close to
+their Lemma~3.2. We also use one distribution to bound all the
+tests on a small initial product, a form of common majorization
+related to Stroud's work on exceptional prime multiplicities
+\cite[Part~I]{stroud}.
+Here the tests are coupled across two boxes. A single support
+contributes just once to a test, in a box of its choice. We allow a
+second use of that support at an explicit cost. Each cost factors
+over the primes removed, so a reciprocal sum bound and a separate
+estimate for large products suffice to control all second uses.
+
+\section{A comparison on a union of products}\label{sec:compare}
+
+For squarefree moduli, the Chinese remainder theorem identifies a
+cover with a cover of a finite product. A prime $q$ gives an axis
+with $q$ symbols. A class of modulus $m$ specifies one symbol on
+each axis indexed by a prime divisor of $m$. We call the resulting
+set a \emph{cylinder} and the set of specified axes its \emph{support}.
+Distinct moduli correspond to distinct supports.
+
+Consider a disjoint union of finitely many boxes with the same axis
+labels. Each box is a finite product of nonempty sets of symbols.
+An initial list of axes, called the \emph{prefix}, can have different
+sizes in different boxes. Each remaining axis has a common size $q$
+in all boxes. The forbidden cylinders using at least one remaining
+axis consist of one per support, each assigned to one box. On the
+prefix alone allow any list of forbidden cylinders. A point survives
+if it avoids every forbidden cylinder specified on the axes already
+present. When processing axes we use the word prefix also for the
+initial list extended by the remaining axes processed so far.
+
+A \emph{test} on a prefix is the sum of one cylinder indicator for
+\emph{every} subset of its axes. Each indicator is supported in one
+box chosen separately. In particular the empty subset contributes
+the indicator of a whole box. Different tests can make completely
+different choices.
+
+A continuous function $\Phi$ on a nonnegative orthant is
+\emph{increasing and directionally convex} if for every $v\ge0$
+the increment $\Phi(x+v)-\Phi(x)$ is nonnegative and increasing in
+$x$ for the coordinatewise order. Its diagonal $f(z)=\Phi(z,\ldots,z)$
+is increasing and convex. Write $x_+=\max(x,0)$.
+
+\begin{lemma}\label{lem:back}
+Suppose the forbidden cylinders cover all boxes. Starting with the
+zero function after the last axis and removing the remaining axes in
+reverse order, one can maintain a necessary inequality
+\begin{equation}\label{eq:nec}
+          \Phi(T_1(x),\ldots,T_k(x))\ge1
+\end{equation}
+at every surviving point $x$ of the current prefix. Here $T_i$ are
+tests, $\Phi(0)=0$ and $\Phi$ is increasing and directionally convex.
+When removing an axis of size $q$, let $a(z)=f(2z)-f(z)$. For any
+$1\le d\le q-1$ the new diagonal can be taken to be
+\begin{equation}\label{eq:basic}
+        f_{\rm new}(z)=f(z)+\frac{a(z)+(z-d)_+}{q-d}.
+\end{equation}
+If $d$ is an integer and $a(d-1)\le q-d+1$, there is another choice
+with diagonal at \emph{integer} $z\ge0$ given by
+\begin{equation}\label{eq:sharp}
+        f_{\rm new}(z)=f(z)+\frac{a(z)+(z-d)_+}{q-\min(z,d)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the final product no point survives, so \eqref{eq:nec} holds
+vacuously for $\Phi=0$. Remove the last axis $q$ from the current
+prefix. At a surviving shorter point $x$, at most $V(x)$ choices of
+the last symbol $y$ are excluded by the cylinders involving $q$,
+where $V$ is the test obtained by projecting those cylinders. Each
+test in \eqref{eq:nec} has the form
+\[
+      T_i(x,y)=U_i(x)+D_i(x,y),\qquad
+      W_i(x)=\sum_y D_i(x,y).
+\]
+Here $D_i\ge0$, and both $U_i$ and $W_i$ are tests on the shorter
+prefix. Indeed the first uses supports omitting $q$, and summing
+over $y$ projects each indicator involving $q$ once.
+
+Suppress $x$ and write $F=\Phi(U)$, $G=\Phi(U+W)$ and $A=G-F$.
+Adding the increments $D(y)$ at a common base instead of successively
+gives
+\[
+       \sum_y\big(\Phi(U+D(y))-F\big)\le A.
+\]
+If $V<q$, at least $q-V$ of the extensions survive. Hence
+\begin{equation}\label{eq:fibre}
+                V<q\quad\Longrightarrow\quad F+\frac{A}{q-V}\ge1.
+\end{equation}
+A valid new function of $U,W,V$ is
+\begin{equation}\label{eq:basicjoint}
+                    F+\frac{A+(V-d)_+}{q-d}.
+\end{equation}
+For $V\le d$ use \eqref{eq:fibre} directly. For $d\le V<q$ with
+$F<1$, substitute $A\ge(q-V)(1-F)$. If $V\ge q$ or $F\ge1$ the
+claim is immediate. Expression \eqref{eq:basicjoint} is a convex
+combination of $F,G$ plus a nonnegative convex term in $V$, so it
+has the required properties and gives \eqref{eq:basic}.
+
+For the second choice, let $b(0)=0$ and take $b$ continuous and
+piecewise linear with slope
+\[
+    \frac{a(j)}{(q-j-1)(q-j)}
+      \quad\text{on }[j,j+1]\ \ (0\le j<d),
+    \qquad
+    \frac1{q-d}\quad\text{on }[d,\infty).
+\]
+The function $a$ is increasing by convexity and monotonicity of $f$.
+The condition at $d-1$ ensures the last change of slope is nonnegative.
+Thus $b$ is increasing and convex. Put
+\[
+     \psi(A)=\max_{0\le j\le d,\ j\in\Z}
+                   \left(\frac{A}{q-j}-b(j)\right).
+\]
+We take as new function
+\begin{equation}\label{eq:joint}
+                            F+\psi(A)+b(V).
+\end{equation}
+For $V\le d$ use $j=V$ and \eqref{eq:fibre}. For $V\ge d$ use $j=d$
+and \eqref{eq:basicjoint}. At the zero vector the new function vanishes.
+
+Both $F$ and $G$ are increasing and directionally convex in $(U,W)$.
+Also $A$ increases in $U$ by increasing differences, and in $W$ by
+monotonicity. Write $\Delta$ for the increment in any fixed
+nonnegative direction. Then
+\[
+  \Delta\big(F+\psi(A)\big)=(1-\lambda)\Delta F+\lambda\Delta G,
+\]
+where $\lambda$ is the secant slope of $\psi$ from $A$ to $A+\Delta A$,
+using its right derivative when the endpoints coincide. Both endpoints
+are increasing in the base point. Since $\psi$ is convex with slopes
+in $[0,1]$, $\lambda$ is increasing and takes values in $[0,1]$.
+The two increments $\Delta G\ge\Delta F\ge0$ are increasing, so their
+displayed combination is increasing as well.
+
+At integer diagonal value $z$, the change in the expression defining
+$\psi(a(z))$ from $j$ to $j+1$ is
+\[
+                    \frac{a(z)-a(j)}{(q-j-1)(q-j)}.
+\]
+It follows that $j=\min(z,d)$ attains the maximum. Substitution gives
+\eqref{eq:sharp}.
+\end{proof}
+
+\begin{remark}
+The squarefree specialization of \cite[Lemma~3.2]{dlly}, with
+$\delta=d/q$ and $\vartheta=1-\delta$, gives the same integer diagonal
+when $a(d-1)\le q-d$. Formula \eqref{eq:joint} uses a separate convex
+penalty for the projected test $V$ and the finite set of possible
+integer arguments. We use its pointwise form to keep the initial
+boxes and their test assignments coupled.
+\end{remark}
+
+\section{Two products and repeated supports}\label{sec:pair}
+
+Suppose Theorem~\ref{thm:pair} fails. No modulus $m>1$ dividing
+$30$ is common, since it would contribute at least $1/30$. Take
+one box per system and all primes up to a finite bound greater
+than $2^{22}$ and every prime factor of either system. Unused
+axes have no effect on the given cover.
+
+Call the axes $2,3,5$ by the names $A,B,C$, respectively. Add any
+missing singleton cylinders on them, one per missing support, in
+either box. Relabel the boxes so the singleton on $A$ is in the
+first. In each box restrict to the symbols avoiding its forbidden
+singletons. This gives the initial prefix sizes
+\begin{equation}\label{eq:pair}
+                  (1,b,c),\qquad (2,5-b,9-c),
+        \qquad b\in\{2,3\},\ c\in\{4,5\}.
+\end{equation}
+Discard cylinders made empty by restriction and keep all the others.
+These still cover the two restricted products. Complete the prefix
+supports so each of $AB,AC,BC,ABC$ has one forbidden cylinder
+in exactly one box. Here $AB$ denotes specifying symbols on $A$
+and $B$, leaving $C$ free, and similarly for the other pairs.
+
+For each support with largest prime $q>K$, add cylinders so that
+each box has one cylinder of that support. For $7\le q\le K$,
+if the support is unused in both boxes, add a single cylinder in
+one of them. Designate one cylinder of each such support as
+\emph{primary}.
+Any second cylinder is an \emph{extra} and belongs to a genuinely
+common modulus. Choices in these additions are arbitrary. The
+augmented family covers because all changes after restriction
+add classes.
+
+First remove the primes above $K$ in descending order separately
+in each box by Lemma~\ref{lem:back}. At this point extend every
+test to the union by assigning all of its indicators to its own
+box. Take as joint function the sum of the two functions on
+separate groups of arguments. This is increasing and directionally
+convex, vanishes at the origin and satisfies \eqref{eq:nec} on
+survivors. Indeed, at each point the other box contributes zero.
+With identical rules above $K$, this step doubles the diagonal.
+
+\begin{lemma}\label{lem:cost}
+For each prime $7\le q\le K$ choose either admissible update of
+Lemma~\ref{lem:back}, writing $d_q$ for its parameter. Use the same
+updates for the joint diagonal in descending prime order. At the end
+we have, on every surviving point $x$ of \eqref{eq:pair},
+\begin{equation}\label{eq:charge}
+ \Phi(T_1(x),\ldots,T_k(x))+
+ \sum_{m=du\ {\rm extra}} C_u\,\one_{E_m}(x)\ge1,
+ \qquad C_u=\prod_{q\mid u}\frac1{q-d_q}.
+\end{equation}
+Here $d=\gcd(m,30)$, $E_m$ is the projection of the extra onto
+its own initial box and products indexed by $q$ are over primes.
+The function and tests have the properties in Lemma~\ref{lem:back}.
+\end{lemma}
+
+\begin{proof}
+During the descent require the same inequality at every survivor,
+including charges only for extras whose largest prime has been
+removed. Project each of these onto the current prefix, with a factor
+$1/(q-d_q)$ for each removed prime of its support. Survival still
+requires avoiding all unprocessed cylinders, including extras.
+
+Remove $q$, fixing a survivor of the shorter prefix. Use $F,G,A$
+as in the proof of Lemma~\ref{lem:back}, and let $V$ count the
+projections of primaries at this step that hit the survivor. It is
+a test. Let $Y$ be the corresponding number for extras with largest
+prime $q$. Among the charges already incurred write $B$ for the sum
+at this point from projections omitting $q$, and $R(y)$ for the sum
+from the rest on the extension by $y$. If $V+Y<q$, summing over
+at least $q-V-Y$ surviving extensions gives
+\[
+    F+B+\frac{A+\sum_y R(y)}{q-V-Y}\ge1.
+\]
+Here the increment bound for $\Phi$ is unchanged, and nonnegativity
+allows us to sum $R$ over all extensions.
+
+For the basic update write $\psi(s)=s/(q-d_q)$ and
+$b(v)=(v-d_q)_+/(q-d_q)$. For the other use the functions from
+\eqref{eq:joint}. The scalar inequalities in Lemma~\ref{lem:back}, applied
+with base $F+B$, gain $A+\sum_y R(y)$ and count $V+Y$, imply
+\[
+       F+B+\psi\left(A+\sum_y R(y)\right)+b(V+Y)\ge1 .
+\]
+This holds also when $V+Y\ge q$ since then $b(V+Y)\ge1$.
+The slopes of both functions are between $0$ and $1/(q-d_q)$.
+Therefore
+\[
+          F+\psi(A)+b(V)+B+\frac{\sum_y R(y)+Y}{q-d_q}\ge1.
+\]
+The first three terms give exactly the update for the primaries.
+Each old charge involving $q$ occurs just once in $\sum_y R(y)$
+if its new projection hits the survivor. Each new extra hit
+contributes one to $Y$. This proves the induction and hence
+\eqref{eq:charge}.
+\end{proof}
+
+\section{Choosing a distribution on surviving points}\label{sec:price}
+
+It would be expensive to track the joint distribution of all tests
+in \eqref{eq:charge}. The following observation replaces that task by a
+small set of one-dimensional inequalities.
+
+\begin{lemma}\label{lem:hinges}
+Let $\mu$ be any probability measure on the surviving prefix points
+and $L$ an upper bound on every test there. Suppose $Z$ takes values
+in $\{0,\ldots,L\}$ and for every test $T$ and $t=0,\ldots,L-1$,
+\begin{equation}\label{eq:order}
+          \EE_\mu (T-t)_+\le\EE(Z-t)_+ .
+\end{equation}
+Then for the function in \eqref{eq:charge}, with diagonal $f$,
+\[
+             \EE_\mu\Phi(T_1,\ldots,T_k)\le\EE f(Z).
+\]
+\end{lemma}
+
+\begin{proof}
+Start with all entries of the argument of $\Phi$ zero and increase
+them to one in order, then to two in the same order, and so on up
+to $L$. Define $g_i(0)=0$ and let $g_i(t+1)-g_i(t)$ be the increment
+in $\Phi$ for the step raising entry $i$ from $t$ to $t+1$.
+Increasing differences make the $g_i$ increasing and discretely
+convex. For an arbitrary integer vector $x$ in this range, stop each
+entry at $x_i$. The increment at each performed step can only decrease.
+Consequently
+\[
+      \Phi(x)\le\sum_i g_i(x_i),\qquad f(t)=\sum_i g_i(t).
+\]
+Every $g_i$ is a nonnegative combination of $u\mapsto(u-t)_+$,
+$0\le t<L$, by successive differences. Now apply
+\eqref{eq:order} to $g_i(T_i)$ and sum over $i$.
+\end{proof}
+
+For a nonnegative weight function $w$ of positive total mass $N$ on
+the survivors define
+\[
+  H_t=\max_T \sum_x w(x)(T(x)-t)_+,\quad 0\le t<L.
+\]
+Extend by $H_{-1}=N+H_0$ and $H_L=H_{L+1}=0$. This is a decreasing
+convex sequence, being the maximum of decreasing convex functions.
+The distribution
+\begin{equation}\label{eq:weights}
+     \PP(Z=t)=\frac{H_{t-1}-2H_t+H_{t+1}}N,\qquad 0\le t\le L,
+\end{equation}
+has $\EE(Z-t)_+=H_t/N$ and satisfies \eqref{eq:order} for
+$\mu=w/N$. In our application $L=8$.
+
+\subsection{Two estimates for the extra cost}
+For $d\mid30$ let $h_d$ be the maximum $\mu$-mass of a single
+cylinder with support given by $d$, allowed to lie in either box.
+For $d=1$ this is the larger mass of a whole box.
+Each $E_m$ in \eqref{eq:charge} has mass at most $h_d$ for
+$d=\gcd(m,30)$. Averaging gives
+\begin{equation}\label{eq:necweight}
+             1\le\EE f(Z)+\sum_{m=du\ {\rm extra}}h_d C_u.
+\end{equation}
+
+Let $\mathcal U$ be the set of squarefree products of primes from
+$7$ through $K$, including $1$. Define
+\[
+  P=\prod_{7\le q\le K}\left(1+\frac{q^3}{(q-d_q)^4}\right),
+ \qquad B_d=\sum_{\substack{u\in\mathcal U\\du\ge X}}C_u.
+\]
+For extras with $m<X$, factor out $m^{-3/4}$ and apply H\"older's
+inequality with exponents $4/3$ and $4$. Each such modulus belongs
+to $\mathcal D$ and occurs only once as an extra. Thus
+\begin{align*}
+ \sum_{\substack{m=du\ {\rm extra}\\m<X}} h_d C_u
+ &\le \left(\sum_{m\in\mathcal D}m^{-1}\right)^{3/4}
+       \left(\sum_{d\mid30} d^3 h_d^4
+           \sum_{u\in\mathcal U}u^3 C_u^4\right)^{1/4}\\
+ &\le\left(10^{-15}P\sum_{d\mid30}d^3h_d^4\right)^{1/4}.
+\end{align*}
+The last step uses the assumed failure of the theorem.
+The remaining extras contribute at most $\sum_{d\mid30}h_d B_d$.
+Thus for \emph{every} choice of weights the quantity
+\begin{equation}\label{eq:total}
+     \EE f(Z)+\left(10^{-15}P\sum_{d\mid30}d^3h_d^4\right)^{1/4}
+                        +\sum_{d\mid30}h_d B_d
+\end{equation}
+must be at least one.
+
+\section{An explicit bound on the remaining primes}\label{sec:tail}
+
+We remove the prime axes in descending order. The following
+estimates are uniform in the finite cutoff used to define the two
+boxes. In this section $d$ in a diagonal update denotes $d_q$.
+
+\subsection{Large primes}
+Put $M=2^{22}$. For $q>M$ take $d=q/3$ in \eqref{eq:basic}.
+Since
+\[
+       \frac{(z-q/3)_+}{2q/3}\le\frac{2z^3}{q^3},
+\]
+a bound $f(z)\le Cz^3$ is preserved with new coefficient
+$(1+21/(2q))C+2/q^3$. We claim that immediately before processing
+the primes $q\le M$ we have
+\begin{equation}\label{eq:cubic}
+                      f(z)\le z^3/M^2 .
+\end{equation}
+Indeed, inclusion-exclusion against the primes up to $31$ bounds
+the number of primes in $(M,t]$ by
+$0.153(t-M)+2048$. There are eleven such small primes and
+$\prod_{r\le31}(1-1/r)<0.153$, with $r$ prime in the product.
+Summation by parts gives
+\[
+ \sum_{M<q\le t}\frac1q\le0.153\log(t/M)+2048/M.
+\]
+Hence the product of $1+21/(2q)$ over these primes is at most
+$1.01(t/M)^{1.61}$. A second summation by parts gives
+\[
+ \sum_{q>M}\frac{2.02}{q^3}\left(\frac qM\right)^{1.61}
+ \le \frac{2.02}{M^2}\left(\frac{0.153}{0.39}+\frac{2048}{M}\right)
+ <\frac1{M^2}.
+\]
+Starting at coefficient zero proves \eqref{eq:cubic}.
+
+\subsection{Finite recursion}
+
+For $q\le M$ we keep upper bounds at the points
+\[
+       \mathcal G=\{i2^j\le M:1\le i\le8,\ 0\le j\le22\}.
+\]
+For integers $z>M$ keep the bound $\alpha z^3+\beta z+\gamma$.
+Initialize these bounds using \eqref{eq:cubic}, with
+$\alpha=M^{-2}$ and $\beta=\gamma=0$. For $q>10000$ use
+\eqref{eq:basic}, and otherwise use \eqref{eq:sharp}. At a grid point
+$z$, the value $2z$ either belongs to the grid or exceeds $M$.
+Each update is increasing in the two old values, since the
+denominator is at least one. Before using \eqref{eq:sharp} check
+$f(2d-2)\le q-d+1$ by interpolating the upper bounds at adjacent
+grid points. Convexity of the true diagonal justifies this check,
+which implies the hypothesis on $a(d-1)$. For integers $z>M$ the two rules
+give the same updates to the coefficients, namely
+\[
+ \alpha\leftarrow\alpha+\frac{7\alpha}{q-d},\qquad
+ \beta\leftarrow\beta+\frac{\beta+1}{q-d},\qquad
+ \gamma\leftarrow\gamma-\frac{d}{q-d}.
+\]
+All entries and coefficients, including the negative constant term,
+are rounded upward to multiples of $2^{-128}$ at each update.
+
+For $q\le10000$, set $d=2^j$ where $j$ counts the
+entries at most $q$ in the list
+\[
+          7,11,23,41,71,137,263,499,967,1861,3607,6991.
+\]
+For $10000<q\le M$, take the nearest integer to $2q/5$.
+In passing from the separate boxes to the union after all primes
+above $K$ have been processed, double the entire state including
+the three coefficients.
+
+\begin{lemma}\label{lem:comp}
+After removal of all primes above five we have $f(0)=0$ and
+\[
+\begin{array}{c|rrrr}
+ z & 1&2&3&4\\ \hline
+ 10^6 f(z)\ \text{at most} &11078&187534&1046423&2025561\\[3pt]
+ z & 5&6&7&8\\ \hline
+ 10^6 f(z)\ \text{at most} &3804449&5625668&7501565&9451193
+\end{array}
+\]
+Also $P<16000$, and in the order $d=1,2,3,6,5,10,15,30$ we have
+the following componentwise bounds
+\[
+10^9(B_d)_d\le
+(118482,141119,156668,186362,178462,212158,233249,276938).
+\]
+\end{lemma}
+
+\begin{proof}
+The finite calculation is implemented in \texttt{certificate.py}.
+A sieve gives $295944$ primes from $7$ through $M$. The preceding
+diagonal recursion passes every interpolation check and gives the
+listed entries after rounding up to millionths. For $P$, multiplying
+the factors in increasing order with upward rounding at $2^{-120}$
+gives an upper bound with ceiling $15526$.
+
+For $B_d$, form the polynomial
+\[
+  \prod_{7\le q\le K}
+    \left(1+\frac{t^{s(q)}}{q-d_q}\right),
+    \qquad s(q)=\left\lceil 20\log_2 q\right\rceil.
+\]
+If $du\ge X$, the monomial for $u$ has exponent at least
+$\lceil20\log_2(X/d)\rceil$. Hence the sum of all coefficients
+at or above this threshold bounds $B_d$. Multiply in increasing
+prime order, rounding each coefficient up to a multiple of
+$2^{-120}$ after each step. Pool exponents at least $2400$ into
+one final entry, since every threshold is smaller and exponents
+only increase.
+For positive integers $a>b$, the ceiling of $\log_2(a/b)$ is
+the bit length of $\lfloor(a-1)/b\rfloor$. This computes all
+shifts and thresholds exactly, using $q^{20}$ and $X^{20}/d^{20}$.
+The suffix sums rounded up to billionths give the stated vector.
+\end{proof}
+
+\section{All assignments on the first three axes}
+
+\begin{lemma}\label{lem:pairs}
+For every choice of forbidden cylinders on the two boxes
+\eqref{eq:pair} there are weights on the survivors for which
+\eqref{eq:total} is at most $0.999726$. It suffices to try the six
+pairs of weights
+\[
+   (72,100),\ (80,100),\ (100,100),\ (125,100),\
+   (14,9+2r),\ (35,24+6r).
+\]
+The entries apply to the first and second boxes, respectively.
+For a point of the second box, $r$ counts the axes on which its
+symbol agrees with a symbol specified by a forbidden line
+($AB,AC$ or $BC$) assigned to this box. Count each axis at most
+once and ignore the forbidden point.
+\end{lemma}
+
+\begin{proof}
+We give the exhaustive calculation, implemented in \texttt{prefix.cpp}.
+For each of the four choices of $b,c$ there are $16$ allocations of
+the four supports. In each box process the assigned supports in the
+order $AB,AC,BC,ABC$. On any axis with $k$ symbols already used
+in earlier assignments, take the next specified symbol from the
+$k$ used symbols and, if available, one fresh symbol. Independent
+permutations on each axis of each box justify the reduction.
+There are $950$ pairs of assignments after this enumeration, allowing
+duplicates. Both boxes have surviving points in every case.
+
+Let $\mathcal S$ be the set of eight subsets of $\{A,B,C\}$. For
+each box compute a table $B(J,t)$, with $J\subseteq\mathcal S$ and
+$0\le t\le7$. An entry is the largest weighted sum of $(T-t)_+$ on
+its survivors when the box receives exactly the test supports in $J$.
+We can compute each entry as follows.
+
+\begin{enumerate}
+\item For each assigned singleton or pair, enumerate all cylinders
+meeting the survivors. A cylinder missing every survivor can be
+replaced by one meeting a survivor without decreasing the sum.
+\item Let $u_x$ count the indicators matched at survivor $x$, adding
+one if the empty support belongs to $J$.
+\item For that choice take
+\[
+    \sum_x w(x)(u_x-t)_+
+       +\one_{\{ABC\in J\}}\max\big(\{w(x):u_x\ge t\}\cup\{0\}\big).
+\]
+The second term is the best possible increment from a point
+indicator, since $u_x,t$ are integers. Maximize over the choices in
+the first step.
+\end{enumerate}
+The two boxes receive complementary test supports. Thus the exact
+values needed in \eqref{eq:weights} are
+\[
+           H_t=\max_{J\subseteq\mathcal S}
+             \{B_1(J,t)+B_2(\mathcal S\setminus J,t)\}.
+\]
+For constant weights the program computes unweighted tables and
+multiplies each by its box weight. For each $d\mid30$, the score
+$s_d=Nh_d$ is the larger of the two entries at $t=0$ with $J$
+consisting of just the support corresponding to $d$. There are
+at most $15+30$ points, each weight is at most $125$ and a test
+is at most $8$. All weighted sums in \texttt{prefix.cpp} are thus
+at most $45000$, well within signed 32-bit arithmetic.
+
+For each of the $5700$ resulting rows the Python program uses
+arbitrary-precision integers. It substitutes the bounds of
+Lemma~\ref{lem:comp} into \eqref{eq:total} and rounds each of its
+three terms up separately to millionths.
+In particular, for the middle term it takes the least integer
+number $t$ of millionths with $t\ge0$ and
+\[
+             (tN)^4\ge16000\cdot10^9\sum_{d\mid30}d^3s_d^4.
+\]
+In $942$ pairs of assignments one of the four constant choices
+already yields a sum below one. Taking the minimum over all six
+choices for each pair and then the maximum over assignments gives
+$999726$ millionths. The file \texttt{check.txt} records the
+counts and maxima for each of the $64$ allocations, including the
+choice of $b,c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Under the assumed failure of the theorem, Lemmas~\ref{lem:cost}
+and~\ref{lem:hinges} gave the lower bound one for
+\eqref{eq:total}. Lemma~\ref{lem:pairs} contradicts it for every
+possible prefix.
+\end{proof}
+
+\section*{AI assistance and verification}
+
+At Zachary J. Lewis's direction, OpenAI Codex selected the problem,
+developed the mathematical arguments, searched the literature,
+wrote and ran the verification programs and drafted this manuscript.
+Separate AI passes checked the arguments and finite arithmetic, and
+contributed to the weight choices in Lemma~\ref{lem:pairs}.
+The integer calculations are part of the proof. Run
+\texttt{sh verify.sh} with Python 3.9 or later and a C++17 compiler
+to reproduce them. This is an unrefereed manuscript. Independent
+human review of the proofs and priority is outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 17:59:27 UTC.\\
+Published 30 December 2026, 18:00:38 UTC (30 December, 10:00:38 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/common-modulus}{Source and verification files at \texttt{problems/common-modulus}.}
+\normalsize
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{3pt}
+\bibitem{bw}
+P. Balister and T. Walker Mackay,
+\href{https://arxiv.org/abs/2611.36338}
+{Multiple coverings of the integers by arithmetic progressions},
+arXiv:2611.36338 (2026).
+\bibitem{dlly}
+X. Dai, H. Li, J. Li and S. Yi,
+\href{https://arxiv.org/abs/2611.15110}
+{On the moduli of distinct covering systems},
+arXiv:2611.15110 (2026).
+\bibitem{erik}
+L. Eriksson,
+\href{https://airr.science/papers/ARR-2026-5F92SJSF3Z9A3VFK/versions/v1/}
+{Sharp upper bounds for pairwise disjoint covering systems: $N\le6$,
+$m_1$-stratified thresholds, odd and squarefree obstructions, and
+mod-30 convex-hat classification},
+AIRR preprint ARR-2026-5F92SJSF3Z9A3VFK, version 1, 10 December 2026.
+\bibitem{fkk}
+M. Filaseta, A. Kalogirou and J. Klein,
+\href{https://arxiv.org/abs/2610.34541v2}
+{Results for distinct covering systems with a prime minimum
+modulus $q\ge11$}, arXiv:2610.34541v2 (2026).
+\bibitem{stroud}
+M. Stroud,
+\href{https://github.com/Stroudmj00/squarefree-odd-coverings/blob/1d6c9ddbc178ff1227cd3673176cd90be6201fad/paper.tex}
+{Lower bounds for exceptional prime multiplicity in squarefree odd
+coverings}, preprint, version~1, 13 December 2026.
+\end{thebibliography}
+\end{document}
