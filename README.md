@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T00:06:43Z` (`30 December 2026, 00:06:43 UTC` / `29 December 2026, 16:06:43 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 212 public preprints (1774 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T00:07:24Z` (`30 December 2026, 00:07:24 UTC` / `29 December 2026, 16:07:24 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 213 public preprints (1785 pages total), 61 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -29,7 +29,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Convex Geometry:** 13 papers
 - **Diophantine Equations:** 21 papers
 - **Extremal and Additive Number Theory:** 20 papers
-- **Automorphic Forms and L-functions:** 21 papers
+- **Automorphic Forms and L-functions:** 22 papers
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
 
@@ -101,7 +101,7 @@ All 61 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Three primes at a divisor gap](problems/erdos470-i/ternary/ternary.pdf) | [`problems/erdos470-i/ternary/lean`](problems/erdos470-i/ternary/lean/) | The exact three-prime certificate, including weirdness and deficiency of every proper divisor. |
 | [One odd prime in the divisor sum](problems/erdos470-i/single/single.pdf) | [`problems/erdos470-i/single/lean`](problems/erdos470-i/single/lean/) | The weighted cyclic height estimate in Lemma 3, given the intermediate inequality from the proof of Beal’s conjecture. |
 
-## Published Papers (212 Preprints)
+## Published Papers (213 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -319,6 +319,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 210 | [Random waves high in the modular cusp](problems/cusp-random-waves/cusp-random-waves.pdf) | A Gaussian field limit and a sharp horizontal sampling criterion at typical moving heights for a density-one family of Hecke–Maass forms. Rare heights change the fourth and higher moments. The fixed-region conjecture remains open. | [Code & checks](problems/cusp-random-waves/) | 21 | `2026-12-30 00:03:29Z` | `2026-12-29 23:44:02Z` |
 | 211 | [Simultaneous gaps at the symmetry point](problems/joint-gaps/joint-gaps.pdf) | Conditional joint gaps for four real characters twisted by a common prime. Exact symplectic marginals and all fixed-bandwidth factorial statistics allow changes to the joint first-point law. | [Code & checks](problems/joint-gaps/) | 15 | `2026-12-30 00:04:26Z` | `2026-12-29 23:54:17Z` |
 | 212 | [Characteristic polynomial disagreement in degree fifteen](problems/degree-fifteen/degree-fifteen.pdf) | For compact irreducible pairs in degree 15, polynomial disagreement is at least 1/225, improving 1/270. In degrees with two distinct odd prime divisors, disagreement below 1/n² forces a quotient of order less than 8n⁴ modulo common scalars. | [Code & checks](problems/degree-fifteen/) | 14 | `2026-12-30 00:04:42Z` | `2026-12-30 00:01:25Z` |
+| 213 | [Exact local traces and prime zeros in the weight-twelve Hecke recurrence](problems/exact-traces/exact-traces.pdf) | Under Dirichlet GRH, integral sequences attain the character bound for prime zeros with exact local traces and determinants. The matrices need not come from a Galois representation. Lehmer’s conjecture remains open. | [Code & checks](problems/exact-traces/) | 11 | `2026-12-30 00:07:24Z` | `2026-12-30 00:05:20Z` |
 
 ## Lean Proof Status
 
@@ -538,6 +539,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 210 | [Random waves high in the modular cusp](problems/cusp-random-waves/cusp-random-waves.pdf) | Not yet verified |  |
 | 211 | [Simultaneous gaps at the symmetry point](problems/joint-gaps/joint-gaps.pdf) | Not yet verified |  |
 | 212 | [Characteristic polynomial disagreement in degree fifteen](problems/degree-fifteen/degree-fifteen.pdf) | Not yet verified |  |
+| 213 | [Exact local traces and prime zeros in the weight-twelve Hecke recurrence](problems/exact-traces/exact-traces.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 
