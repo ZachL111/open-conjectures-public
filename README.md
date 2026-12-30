@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T21:59:18Z` (`30 December 2026, 21:59:18 UTC` / `30 December 2026, 13:59:18 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 231 public preprints (2051 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T23:08:57Z` (`30 December 2026, 23:08:57 UTC` / `30 December 2026, 15:08:57 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 232 public preprints (2082 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -33,7 +33,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
 - **Combinatorics on Words:** 3 papers
-- **Harmonic Analysis:** 2 papers
+- **Harmonic Analysis:** 3 papers
 - **Extremal Set Theory:** 2 papers
 - **Discrete Geometry:** 3 papers
 - **Approximation Theory:** 1 paper
@@ -111,7 +111,7 @@ All 66 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | [`problems/interpolation/lean`](problems/interpolation/lean/) | Lean 4.33.1 (Mathlib) · Uniqueness, symmetry, all minimizing permutations, strict positivity of the critical Hessian and the exact value rule via rational equations at every order. |
 
-## Published Papers (231 Preprints)
+## Published Papers (232 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -348,6 +348,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 229 | [Uniqueness of maximum two-distance sets in dimensions 22 and 24](problems/two-distance-equality/two-distance-equality.pdf) | Every maximum two-distance set is similar to the McLaughlin configuration in dimension 22 and to the edge midpoints of a regular simplex in dimension 24. Adding the center gives the unique maximum isosceles set in dimension 24. | [Code & checks](problems/two-distance-equality/) | 21 | `2026-12-30 21:01:13Z` | `2026-12-30 21:00:10Z` |
 | 230 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | For Erdős problem 1131 every order of at least two has a unique ordered minimizer and just one fixed-endpoint stationary point. The proof yields an exact value rule and a smaller algebraic degree bound. | [Code & checks](problems/interpolation/) · [Lean](problems/interpolation/lean/) | 20 | `2026-12-30 21:33:28Z` | `2026-12-30 21:32:11Z` |
 | 231 | [Covering subsets by consecutive letters of a cyclic word](problems/covering-cycles/covering-cycles.pdf) | The minimum cyclic covering length is asymptotic to the number of k-subsets uniformly for 1 ≤ k < n. This answers Dębski and Lonc’s Problem 2 and the covering question in Problem 3. With distinct letters in every window and k = n − 2, the cyclic and linear minima are asymptotic to 3n²/4 and 2n²/3 respectively. | [Code & checks](problems/covering-cycles/) | 19 | `2026-12-30 21:59:18Z` | `2026-12-30 21:44:39Z` |
+| 232 | [The measurable Steinhaus problem for periodic configurations](problems/steinhaus-periodic/steinhaus-periodic.pdf) | For every full-rank lattice in dimension at least two and every nonempty finite union of its cosets, no measurable set meets almost every rigid copy in a fixed positive finite number of points. The proof covers irrational planar shapes, positive weights and any nonempty open set of rotations. | [Code & checks](problems/steinhaus-periodic/) | 31 | `2026-12-30 23:08:57Z` | `2026-12-30 22:35:54Z` |
 
 ## Lean Proof Status
 
@@ -586,6 +587,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 229 | [Uniqueness of maximum two-distance sets in dimensions 22 and 24](problems/two-distance-equality/two-distance-equality.pdf) | Not yet verified |  |
 | 230 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | All-order structural and rational-equation value theorems proved in Lean. The degree bound, signature formula, minimal polynomials and certified decimals are outside Lean. | [`Erdos1131`](problems/interpolation/lean/Erdos1131.lean) |
 | 231 | [Covering subsets by consecutive letters of a cyclic word](problems/covering-cycles/covering-cycles.pdf) | Not yet verified |  |
+| 232 | [The measurable Steinhaus problem for periodic configurations](problems/steinhaus-periodic/steinhaus-periodic.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

@@ -1,0 +1,2469 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The measurable Steinhaus problem for periodic configurations},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{The measurable Steinhaus problem}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Int}{\operatorname{int}}
+
+\newcommand{\release}{Published 30 December 2026, 23:08:57 UTC (30 December, 15:08:57 PST)}
+\newcommand{\dv}{\mathop{}\!d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\ang}{\operatorname{arg}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\wt}{\widetilde}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The measurable Steinhaus problem\\[.18em]for periodic configurations\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+Let $\Lambda$ be any full-rank lattice in $\R^d$, $d\ge2$.
+We prove that no Lebesgue measurable set meets almost every
+translated and rotated copy of $\Lambda$ in the same positive
+finite number of points. The result extends to finite unions
+of cosets and to a class of weighted tilings. It suffices
+to require tiling on any nonempty open set of rotations. We compare the
+mass of a putative set outside a ball with the Fourier energy
+of a compact part of the set. Many large spherical averages
+of a band of frequencies give configurations of three nearby
+lattice points. A projection estimate bounds the size of
+the corresponding set of motions. In the plane this step uses
+a trilinear Fourier estimate and a theorem of Raz and Zahl.
+In higher dimensions the extra angular variables give a direct
+change of variables. We sum the estimates across frequency
+scales by counting disjoint chains of spherical averages.
+\end{abstract}
+
+\section{Introduction}
+
+Steinhaus asked whether a planar set can meet every isometric
+copy of $\Z^2$ in exactly one point. Jackson and Mauldin
+\cite{JM} constructed such a set. The measurable version permits
+an exceptional set of motions of measure zero. We use Lebesgue
+measure on translations and normalized Haar measure on rotations.
+
+\begin{theorem}\label{main}
+Let $d\ge2$ and let $\Lambda\subset\R^d$ be a full-rank lattice. Let
+$\Gamma$ be a nonempty finite union of cosets of $\Lambda$.
+For any integer $m\ge1$ there exists no Lebesgue measurable
+$S\subset\R^d$ such that
+\[
+ \#\big(S\cap(x+A\Gamma)\big)=m
+\]
+for almost every $(x,A)\in\R^d\times SO(d)$.
+\end{theorem}
+
+Taking $\Gamma=\Lambda$ and $m=1$ gives the measurable
+Steinhaus conjecture for every full-rank lattice in every
+dimension at least two. Thus a measurable common fundamental
+domain for almost all rotations of a fixed lattice does not
+exist. In particular, any set meeting \emph{every} isometric
+copy in exactly one point must be nonmeasurable. This leaves
+the existence question without a measurability assumption
+separate. In dimension one a half-open interval is a
+measurable fundamental domain for a lattice.
+
+Kolountzakis and Wolff \cite{KW} proved nonexistence for the
+integer lattice in dimensions at least three and obtained an
+infinite second moment obstruction in dimension two. Chan and
+Mauldin \cite{CM} treated lattices equivalent to integral lattices
+in dimensions at least three. Two earlier preprints of the author
+give proofs for the planar case of Gram matrices rational up to
+scale \cite{planar} and for arbitrary lattices in dimensions at
+least three \cite{higher}, both at multiplicity one. The first uses arithmetic properties of an integral quadratic
+form and the second uses an estimate for lattice heights.
+We give an independent argument here. It treats irrational
+planar lattices as well as rational ones, and the proof
+for $d\ge3$ uses only the elementary spherical Fourier
+bound and the geometric estimates common to all dimensions.
+
+We prove a weighted version of Theorem~\ref{main}. Write the
+cosets as $\Lambda+b_i$, $1\le i\le M$, with distinct classes
+modulo $\Lambda$. Translating $x$ by $A b_1$ at each $A$, we may suppose
+$b_1=0$.
+
+\begin{theorem}\label{weighted}
+Let $w_1,\ldots,w_M,L_0,\delta_0$ be strictly positive constants.
+There is no nonnegative measurable $f$ on $\R^d$, with
+$f\ge\delta_0$ almost everywhere on $S=\{f>0\}$, satisfying
+\begin{equation}\label{tile}
+ \sum_{i=1}^M w_i\sum_{k\in\Lambda+b_i} f(x+A k)=L_0
+\end{equation}
+for almost every $(x,A)\in\R^d\times SO(d)$.
+\end{theorem}
+
+Taking $f=\one_S$ and $w_i=1$ gives Theorem~\ref{main}. Some
+restriction on small positive values is essential. For example,
+take a nonzero Schwartz function with smooth Fourier transform
+supported in a ball about zero of radius less than half the
+shortest nonzero dual lattice length. The squared modulus of
+this function satisfies \eqref{tile} with a positive constant
+by Poisson summation.
+
+In Section~\ref{sec:local} we strengthen both theorems.
+For a fixed candidate the set of rotations giving the required
+identity for almost every translation is closed and nowhere dense.
+These theorems alone do not assert that this set has Haar measure zero.
+
+\subsection*{Plan of the proof}
+
+Suppose \eqref{tile} holds with the hypotheses of Theorem~\ref{weighted}.
+Let $g=\varphi f$ with a smooth compact cutoff $\varphi$ chosen
+to capture nearly all the mass. We compare two tails
+\[
+ m(R)=\int_{|x|\ge R}f(x)\dv x,\qquad
+ V(N)=\int_{|\xi|\ge N}|\widehat g(\xi)|^2\dv\xi.
+\]
+A first step is to obtain some power bound for $m$. Three
+exponents are central to this step.
+\begin{enumerate}
+\item Section~\ref{sec:sample} bounds $V(N)$ by a constant times
+$m(N^{.599})+N^{-c}$ with $c>0$. In the plane we sample the Fourier transform
+on dual lattice circles with a weight near a normal to
+lattice rows. For $d\ge3$ the unweighted angular average
+suffices.
+\item Section~\ref{sec:low} proves a mean-square approximation
+on every distant annulus of bounded width. At distance $R$ we
+can resolve the radial variable at scale $R^{-.565}$. Smoothed
+at this scale, the weighted sum in \eqref{tile} for the source $g$
+approaches its spatial mean after averaging over rotations.
+On $S$ the true average for this source is smaller by a fixed
+amount far from the origin, due to the term of \eqref{tile} at
+$k=0$. Many lattice points must therefore see large spherical
+averages of the high frequencies of $g$.
+\item We use three nearby lattice points together. The packing
+bound from \eqref{tile} reduces the problem to the simultaneous
+occurrence of three large values of a one-dimensional function.
+For frequencies below $R^{.86}$ this leads to a cubic power of
+the Fourier tail, up to terms saving a power of $R$.
+\end{enumerate}
+The product $3\cdot .565\cdot .599$ exceeds one. At higher
+frequencies we obtain the power $2.28$ in place of three, and
+$2.28\cdot .86\cdot .599$ again exceeds one.
+
+To preserve these strict gains in the absence of any initial
+rate for the tails, Section~\ref{sec:chains} groups consecutive
+frequency bands using a tree of directions and inverse radii.
+Section~\ref{sec:triple} estimates the simultaneous large-value
+sets. It uses oscillation for the larger sets and the
+discretized nonlinear projection estimate of Raz and Zahl
+\cite[Proposition 3.4]{RZ} for the smaller ones in the plane.
+In dimensions at least three an elementary projection of a
+sphere gives both estimates.
+Section~\ref{sec:packing} proves the geometric reduction and
+Section~\ref{sec:iteration} combines these estimates. After the
+first power bound, the same method on single bands increases
+the exponent until $V(N)$ decays faster than $N^{-1}$ by a
+fixed power. This contradicts the gap in the positive values of $f$.
+
+\subsection*{Conventions and consequences of periodization}
+
+Write $c_\Lambda=\covol(\Lambda)$, $W=\sum_i w_i$,
+$D_w=\sum_i w_i^2$, $e(t)=\exp(2\pi it)$, and use
+$\widehat h(\xi)=\int h(x)e(-x\cdot\xi)\dv x$. The dual lattice
+is denoted by $\Lambda^*$. Write $\sigma_r$ for probability surface
+measure on the sphere of radius $r$, with $\sigma_0$ a point
+mass at zero. A subscript $T$ on a fixed kernel on $\R^d$ means
+$\psi_T(x)=T^d\psi(Tx)$. All bands are dyadic unless specified.
+Constants can depend on the lattice, offsets and weights,
+$L_0,\delta_0$ and fixed cutoffs.
+We use $\ll$ and $\lesssim$ for bounds up to such constants.
+A rapidly small error in a scale $N$ means $O_A(N^{-A})$ for
+every fixed $A>0$.
+
+For almost every fixed rotation integrate \eqref{tile} on a
+fundamental parallelepiped of $A\Lambda$. Positivity gives
+\begin{equation}\label{mass}
+ \int f=c_\Lambda L_0/W,\qquad
+ f\le L_0/w_1 \ \text{a.e.},\qquad 0<|S|<\infty .
+\end{equation}
+Choose a smooth compactly supported $\varphi$ with
+$0\le\varphi\le1$ such that
+\begin{equation}\label{massg}
+ W c_\Lambda^{-1}\int g>L_0-w_1\delta_0/4,\qquad g=\varphi f.
+\end{equation}
+Take $\varphi=1$ on a ball containing positive measures of both
+$S$ and its complement, possible by \eqref{mass}.
+
+Averaging \eqref{tile} in $A$ and omitting the origin gives
+\begin{equation}\label{upper}
+ \sum_i w_i\!\!\sum_{\substack{k\in\Lambda+b_i\\ k\ne0}}
+ (\sigma_{|k|}*g)(y)\le L_0-w_1\delta_0
+ \quad\text{for almost every }y\in S .
+\end{equation}
+Also, for each $Y\subset S$ measurable,
+\begin{equation}\label{pack}
+ \sum_{k\in\Lambda+b_i}\one_Y(x+A k)
+       \le L_0/(w_i\delta_0)\qquad\text{a.e.}
+\end{equation}
+Taking Fourier coefficients on the same torus gives
+\begin{equation}\label{weight}
+ b(k)\widehat f(Ak)=0,\qquad
+ b(k)=D_w^{-1}\left|\sum_i w_i e(k\cdot b_i)\right|^2,
+ \qquad 0\ne k\in\Lambda^* .
+\end{equation}
+Unfolding the coefficient gives the sum inside the
+absolute value times $\widehat f(Ak)$, up to normalization.
+Continuity gives \eqref{weight} for every rotation. The weight
+$b(k)$ is bounded, nonnegative, and equal to one plus a finite
+linear combination of nontrivial characters of $\Lambda^*$.
+The last property uses the distinctness of the cosets.
+
+\section{Fourier sampling on dual lattice spheres}
+\label{sec:sample}
+
+\begin{proposition}\label{sample}
+For some $a>0$,
+\begin{equation}\label{sample1}
+ V(N)\ll m(N^{.599})+N^{-a}.
+\end{equation}
+If $m(R)\ll R^{-\alpha}$, $0<\alpha\le2.1$, then
+\begin{equation}\label{sample2}
+ V(N)\ll_\alpha N^{-\gamma},\qquad
+ \gamma=
+ \begin{cases}
+ .599\alpha& (0<\alpha\le1),\\
+ .599+.399(\alpha-1)& (1\le\alpha\le 2.1).
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+Let $K\ge N$ be dyadic. In all dimensions the basic measure
+for this section is
+\[
+ \nu=c_\Lambda^{-1}\sum_{k\in\Lambda^*\setminus\{0\}}
+                   b(k)\omega(k/|k|)\sigma_{|k|}.
+\]
+We use $\omega=1$ except in dimension two. In that dimension
+we use a narrow angular weight when $N\le K\le N^{1.199}$.
+Set $H=N^{.4}$. Choose planar orthonormal coordinates in which
+$\Lambda^*$ has basis $(a,0),(b,c)$ with $a,c>0$.
+Measure signed angles from the upward vertical towards the right.
+Let $\omega$ be a smooth nonnegative angular weight of mean
+one, supported in $[H^{-1},2H^{-1}]$, with derivatives of order
+$j$ bounded by $C_j H^{j+1}$. In these coordinates we write $\omega(\ang k)$ for the
+angular weight. Let $h_K$ be supported on a fixed ball,
+and let $P_K^+$ be a smooth radial frequency multiplier
+$p_K^+(\xi)$ supported where $|\xi|\asymp K$, with bounded
+rescaled derivatives. Put
+\begin{equation}\label{sampleU}
+ U_K(y)=\int e(y\cdot\xi)p_K^+(\xi)\widehat h_K(\xi)\dv\nu(\xi).
+\end{equation}
+
+\subsection{Distant pairing}
+
+For $T\ge N^{.5}$ and any finite sublist of these $K$ we have
+\begin{equation}\label{far}
+ \left|\int_{|y|\ge T} f(y)\overline{\sum_K U_K(y)}\,\dv y\right|
+ \ll\left(\sqrt{m(T)}+O_A(N^{-A})\right)
+             \left(\sum_K\|h_K\|_2^2\right)^{1/2}.
+\end{equation}
+For $\omega=1$ the same assertion holds for any finite list of
+dyadic $K\ge N$.
+
+For $\omega=1$ write the spheres as averages of rotations
+of $k$. By Cauchy in the discrete indices and rotations, it
+suffices to bound two squared sample norms at almost every
+rotation. With $Y=\{|y|\ge T\}$ the first is
+\[
+ \sum_{k\in\Lambda^*}|\widehat{f\one_Y}(Ak)|^2
+       \ll \int_Y f
+\]
+by Parseval on $\R^d/A\Lambda$ and the upper bound $L_0/w_1$
+for the periodization in \eqref{tile}. The second is
+$\sum_K\sum_{|k|\asymp K}|\widehat h_K(Ak)|^2
+\ll\sum_K\|h_K\|_2^2$ by the same Parseval identity, since
+only boundedly many translates of the fixed support ball
+meet a given fundamental domain. We also used boundedness
+of $b(k)$ and finite overlap of the bands.
+
+For the narrow weight in the plane, partition the angle of $\xi$ smoothly into arcs
+$I$ of length comparable to $1/H$, with bounded rescaled
+derivatives and bounded overlap even after fixed enlargements.
+Write $Y_I$ for the part of $|y|\ge T$ with angle in a fixed
+enlargement of $I$ or its antipode. The contribution of the
+complement to the term on $I$ is rapidly small. Indeed write
+out $\widehat h_K$ by integration over the disk. The phase
+$(y-x)\cdot\xi$ in scaled angular coordinates has first derivative
+of magnitude $\gtrsim |y|K/H^2$ and all higher derivatives
+$O_j(|y|K/H^2)$ on this complement. We used $|y|\gg H$.
+Repeated integration by parts saves arbitrary powers even after
+the polynomial number of arcs and lattice terms. Integrate this
+bound against $f$ using \eqref{mass}.
+
+On $Y_I$ express the circles in \eqref{sampleU} as averages
+over rotations with $\xi=A k$. The restrictions on $\ang k$
+and $\ang(Ak)$ place $A$ in an interval of length $O(1/H)$.
+Since $b(k)\omega(\ang k)=O(H)$, Cauchy's inequality in $A$
+and $k$, and bounded overlap in $K$, reduce the estimate to
+two squared sample bounds at each such rotation. First,
+\[
+ \sum_{k\in\Lambda^*}|\widehat{f\one_{Y_I}}(Ak)|^2
+       \ll \int_{Y_I} f .
+\]
+For almost every $A$ this follows by Parseval on the rotated
+torus. Indeed the periodization of $f\one_{Y_I}$ is bounded
+by $L_0/w_1$ by \eqref{tile}. Second,
+\begin{align*}
+ &\sum_K\sum_{\substack{k\in\Lambda^*,\ |k|\asymp K\\
+                        \ang(Ak)\in I}}
+                |\widehat h_K(Ak)|^2\\
+ &\hspace{1cm}\ll\sum_K\left(
+       \int_{\ang\xi\in I^+}|\widehat h_K(\xi)|^2\dv\xi
+                         +O_B(K^{-B})\|h_K\|_2^2\right)
+\end{align*}
+for a fixed enlargement $I^+$. To see this, convolve
+$\widehat h_K$ with a reproducing Schwartz kernel whose inverse
+transform equals one on the fixed disk. Cauchy bounds the
+squared value by the convolution of $|\widehat h_K|^2$ with
+a rapidly decaying kernel. The lattice samples are separated,
+and their distance to the complement of the enlarged sector
+is $\gtrsim K/H$. This gives the assertion. Summing over $I$
+by Cauchy and using bounded overlap proves \eqref{far}.
+
+\subsection{Variance in a radial interval in dimension two}
+
+Let $j\asymp K$ and let $\chi$ be smooth and supported in a
+fixed compact interval. Define a signed measure on the line by
+\[
+ \dv\zeta_j(u)=\frac{\chi(u-j)}{c_\Lambda j}
+   \left(\sum_{k\in\Lambda^*\setminus\{0\}}
+       b(k)\omega(\ang k)\dv\delta_{|k|}(u)
+                      -2\pi c_\Lambda u\dv u\right).
+\]
+The continuous term corresponds to planar Lebesgue measure.
+With the narrow angular weight we claim
+\begin{equation}\label{row}
+ \int_{|t|\le T}|\widehat\zeta_j(t)|^2\dv t\ll
+ \begin{cases}
+ O_A(N^{-A})& (T\le c_0H),\\
+ T/N^{.6}&(c_0H\le T\le N^{.6}),\\
+ (T/N^{.6})^2&(T\ge N^{.6}),
+ \end{cases}
+\end{equation}
+where $c_0>0$ is fixed sufficiently small. The constants are
+uniform for bounded families of test functions, with only
+finitely many derivatives needed for any fixed error exponent.
+
+Write $k=(am+bn,cn)$. Expand $b(k)$ into the characters
+$e(\alpha m+\beta n)$ from \eqref{weight}, choosing
+$0\le\alpha,\beta<1$. We estimate each character separately,
+assigning the continuous term to the constant character.
+For $u=j+O(1)$ the active rows have $j-cn\asymp L=K/H^2$.
+Set
+\[
+ x_n(u)=\frac{\sqrt{u^2-c^2n^2}-bn}{a},\qquad
+ A_n(u)=\frac{\chi(u-j)x'_n(u)}{c_\Lambda j}
+       \omega\big(\ang(\sqrt{u^2-c^2n^2},cn)\big).
+\]
+Here $x'_n\asymp H$. The function $A_n$ is $O(L^{-1})$,
+also after any fixed number of derivatives in $u$ and the
+rescaled row variable $(j-cn)/L$. For example,
+$u^2-c^2 n^2\asymp KL$, so the angular argument of the fixed
+rescaled bump is smooth with bounded derivatives in these
+variables. We have
+\[
+ N^{.2}\le L\le N^{.399},\qquad H/L\ge N^{.001}.
+\]
+
+Poisson summation in $m$, or the Fourier series of the twisted
+Dirac comb evaluated at $x_n(u)$, gives the discrete part as
+\[
+ \sum_n e(\beta n)A_n(u)
+              \sum_{\ell\in\Z} e((\ell+\alpha)x_n(u))\dv u.
+\]
+The identity is distributional and we test against $e(-tu)$
+on the indicated compact supports. If $\alpha=0$, the harmonic
+$\ell=0$ summed in $n$ gives a rapidly small error plus, only
+when $\beta=0$, the continuous term in $\zeta_j$. Indeed
+Poisson summation in $n$ leaves the integral of $A_n$ for
+$\beta=0$, with all nonzero frequencies rapidly small by
+the row scale $L$. This integral is the area integral in the
+dual basis, using $ac=1/c_\Lambda$ and the angular mean one.
+Every nonzero $k'=\ell+\alpha$ is bounded away from zero by
+a constant depending only on the finite character list.
+Integration by parts in $u$ proves the first case of
+\eqref{row}, and for $T\ge c_0 H$ allows restriction to
+$0<|k'|\le J=C_0 T/H$, with rapid error, since the phase
+derivative on the discarded range has size $\gtrsim H|k'|$.
+We need this argument only up to $T\le N^2$. For larger $T$
+bounded total variation suffices. That bound follows also from
+counting $O(H)$ points per active row with weight $O(H/j)$.
+
+Apply Plancherel on the whole line to the retained sum as a
+function of $u$. The resulting bound for the integral is
+\begin{equation}\label{row-sum}
+ \ll \frac J L\left(1+\frac J L\right)
+                  +\frac{J^{3/2}}{\sqrt{HL}}+O_A(N^{-A}).
+\end{equation}
+To verify it, expand the square. Terms with opposite signs or
+noncomparable harmonics are rapidly small by integration by
+parts. For two comparable positive harmonics $k',l'$ and a
+first row $n$, mark rows $m$ for which
+\[
+ |k'x'_n(j)-l'x'_m(j)|\le C_1 Hk'/L .
+\]
+There are $O(1)$ marked rows, since $x'_m(j)/x'_n(j)$ has
+derivative comparable to $1/L$ in $m$. For $C_1$ large the
+other rows have phase derivative $\gtrsim Hk'/L$ in absolute
+value throughout the fixed interval. The derivatives of the
+phase of orders $i\ge2$ are $O_i(Hk'/L^{i-1})$.
+Since $H/L\ge N^{.001}$ the unmarked terms are negligible.
+
+On a marked row with $|k'-l'|>C_2(1+J/L)$, we have
+\begin{align*}
+ |m-n|&\asymp L|k'-l'|/k',\\
+ |k'x''_n(u)-l'x''_m(u)|&\asymp H|k'-l'|/L .
+\end{align*}
+The first assertion follows from the derivative ratio just
+used. For the second, the logarithmic derivative
+$x''_m/x'_m=1/u-u/(u^2-c^2m^2)$ varies monotonically with
+derivative of magnitude $\asymp L^{-2}$ in $m$. Replacing
+$l'x'_m$ by $k'x'_n$ in the corresponding difference incurs an
+error $O(Hk'/L^2)$, absorbed by taking $C_2$ large.
+The second derivative estimate for oscillatory integrals gives
+$O(L^{-2}\sqrt{L/(H|k'-l'|)})$ per such pair. This estimate
+follows by removing the interval where the first derivative is
+smaller in magnitude than the square root of the second
+derivative lower bound, and integrating by parts on either
+side. For the remaining marked rows use $O(L^{-2})$.
+The same estimates hold for two negative harmonics. Sum over
+$O(L)$ first rows, $O(J)$ first harmonics, and the integer
+differences $k'-l'$ to get \eqref{row-sum}.
+Since $J\ll T/N^{.4}$ and $L\ge N^{.2}$, this proves
+\eqref{row} in all cases.
+
+\subsection{The near operator in dimension two}
+
+For $1\le T\le N^{.6}$ we claim
+\begin{equation}\label{near}
+ \|U_K-P_K^+ h_K\|_{L^2(B(0,T))}^2
+ \ll \frac{T}{N^{.6}}\|h_K\|_2^2.
+\end{equation}
+When $T\le N^{.399}$ the factor on the right can be replaced
+by $O_A(N^{-A})$.
+
+Use a nonnegative Schwartz majorant of $\one_{B(0,T)}$ with
+Fourier support in a ball of radius $O(1/T)$, obtained by
+dilating the squared modulus of a band-limited Schwartz function
+nonzero near the origin. Partition the frequency radius into
+bins of width comparable to one using smooth translates of a
+fixed cutoff $\chi$, and the direction into arcs $I$ of length
+comparable to $(TK)^{-1}$. The resulting pieces have bounded
+overlap even after enlargement by $O(1/T)$, and each meets a
+bounded number of others. In the weighted squared norm, cross
+terms vanish between non-neighbors by the Fourier support of
+the weight. Thus it suffices to sum the individual weighted
+squared norms up to a fixed factor.
+
+With normalized angular measure a piece is
+\[
+ j\int_{\theta\in I}\int e(u y\cdot\theta)
+       p_K^+(u\theta)\widehat h_K(u\theta)\dv\zeta_j(u)\dv\theta.
+\]
+Cauchy in $\theta$ costs a factor $O(1/(TK))$ in the square.
+At fixed $\theta$, integration in $y$ perpendicular to $\theta$
+gives at most $C_D T(1+|t|/T)^{-D}$, $t=y\cdot\theta$, from
+the majorant. We can include the smooth multiplier
+$p_K^+(u\theta)\widehat h_K(u\theta)$ in the test function of
+\eqref{row}, at the cost of a factor
+\[
+ D_j(\theta)=\max_{0\le i\le C_2}\sup_{|u-j|\le C_2}
+                         |\partial_u^i\widehat h_K(u\theta)|,
+\]
+where $C_2$ is a sufficiently large fixed integer. Apply
+\eqref{row} on $|t|\le T$ and its dyadic enlargements, summing
+with the decay of the majorant. This costs $O(T/N^{.6})$ in
+the radial squared norm, besides $D_j(\theta)^2$.
+For $T\le N^{.399}$, use the rapid estimate through $c_0 H$
+and arbitrary decay of the majorant thereafter.
+The remaining factor $j^2(TK)^{-1}T$ is comparable to $j$,
+and
+\[
+ \sum_{j\asymp K} j\int D_j(\theta)^2\dv\theta\ll\|h_K\|_2^2
+\]
+by the one-dimensional Sobolev inequality, Plancherel and
+compact support of $h_K$. This proves \eqref{near}.
+
+\subsection{Spherical decay and the unweighted near operator}
+
+We recall a uniform expansion, with $u=r|\xi|\ge1$,
+\begin{equation}\label{sphere}
+ \widehat{\sigma_r}(\xi)=\sum_{\pm}e(\pm u)b_\pm(u),\qquad
+ |b_\pm^{(j)}(u)|\ll_j u^{-(d-1)/2-j} .
+\end{equation}
+In particular
+\begin{equation}\label{bessel}
+ |\widehat{\sigma_r}(\xi)|\ll(1+r|\xi|)^{-(d-1)/2}.
+\end{equation}
+To see this, write the transform as the integral on the unit
+sphere with phase $-u\theta_1$ and separate small neighborhoods
+of the two poles. On the complement integrate by parts
+in the angular variables, also after any fixed number of
+$u$-derivatives. Near the north pole use tangent coordinates
+$v$ in which $\theta_1=1-|v|^2$. Such coordinates are given
+by dividing the transverse components by $\sqrt{1+\theta_1}$.
+Use the opposite chart at the south pole. The resulting
+integrals after removing $e(\pm u)$ have the form
+\begin{equation}\label{quadratic}
+ \int_{\R^j} e(\pm u |v|^2)a(v)\dv v
+ =c_{j,\pm}u^{-j/2}\int_{\R^j}
+       e(\mp|\eta|^2/(4u))\widehat a(\eta)\dv\eta,
+\end{equation}
+where $j=d-1$ and $a$ is smooth and compactly supported.
+This formula follows by Fourier inversion and the Gaussian
+integral with a damping factor tending to one. Differentiating
+on the right proves \eqref{sphere}, absorbing the rapidly
+small remainder in one amplitude.
+
+When $\omega=1$, for $1\le T\le N$ and $K\ge N$ we have
+\begin{equation}\label{unweighted}
+ \|U_K-P_K^+h_K\|_{L^2(B(0,T))}^2
+              \ll (T^d/K^{d-1})\|h_K\|_2^2.
+\end{equation}
+To see this, apply Poisson summation and average in angle.
+Since the band excludes zero, $U_K$ is the convolution of
+$P_K^+ h_K$ with
+\[
+ \frac1{D_w}\sum_{i,j} w_iw_j
+                \sum_{k\in\Lambda+b_i-b_j}\sigma_{|k|}.
+\]
+The atom at zero has mass exactly one. The remaining radii have
+a positive lower bound, and there are $O((r+1)^{d-1})$ of them with
+multiplicity in any interval $[r,r+1]$ by lattice separation.
+By rapid decay of the multiplier kernel away from the source
+ball, only $||k|-|y||\le C$ matter up to a rapidly small error
+times $\|h_K\|_2$. For each $y$ this leaves $O(T^{d-1})$ terms.
+Cauchy in these terms, followed by Plancherel
+and \eqref{bessel}, bounds the squared norm by
+\[
+ C T^{d-1}\|h_K\|_2^2
+ \sum_{i,j}\sum_{\substack{k\in\Lambda+b_i-b_j\\0<|k|\le T+C}}
+                               (K|k|)^{-(d-1)}
+ \ll (T^d/K^{d-1})\|h_K\|_2^2.
+\]
+
+\begin{proof}[Proof of Proposition~\ref{sample}]
+Take smooth radial dyadic band passes $P_K$ whose squared
+symbols sum to at least one on $|\xi|\ge N$ for $K\ge N$,
+with bounded overlap. Set
+\[
+ h_K=\varphi P_K^*P_Kg,\qquad
+ \langle f,h_K\rangle=\|P_Kg\|_2^2,\qquad
+ \|h_K\|_2\ll\|P_Kg\|_2 .
+\]
+Choose $P_K^+$ equal to one on a fixed enlargement of the
+passband. Then $P_K^+h_K-h_K$ is rapidly small in $K$ in
+Schwartz seminorms since $\widehat\varphi$ is Schwartz.
+By \eqref{weight}, $\langle f,U_K\rangle=0$. Thus we may
+write the band energy as $\langle f,P_K^+h_K-U_K\rangle$
+up to a rapidly small error.
+
+For \eqref{sample1} take $T=N^{.599}$ and sum first over any
+finite initial list of bands. On $|y|\ge T$ the ordinary terms
+are negligible by localization. For $d=2$ use \eqref{far} separately for
+the two choices of angular weight below and above $N^{1.199}$.
+On $|y|<T$ apply \eqref{near} and \eqref{unweighted}, using
+Cauchy against $f$, then Cauchy over the bands. The sum of
+the squared operator bounds is $O(N^{-.001}\log N)$ since
+$T^2/N^{1.199}=N^{-.001}$. For $d\ge3$ use $\omega=1$
+throughout and apply \eqref{far} and \eqref{unweighted}
+alone. The squared operator bounds sum to
+$O(T^d/N^{d-1})=O(N^{-.2})$. Absorbing half the band energy
+and passing to the full list gives \eqref{sample1}.
+
+When $m(R)\ll R^{-\alpha}$ take one band at a time with
+$K=N$ and $T=N^{.5995}$. The squared far cost after removing
+the band norm is $O(N^{-.5995\alpha})$. If $d\ge3$,
+\eqref{unweighted} and Cauchy against $f$, using $f^2\ll f$,
+give a squared cost at most $C N^{-(d-1)}s^{d-\alpha}$
+on dyadic annuli of radii $1\le s\le T$, including the central
+ball at $s=1$. Here $d-\alpha>0$ and this estimate saves
+a fixed power beyond $N^{-.5995\alpha}$.
+In the plane, the inner disk of
+radius $N^{.399}$ costs a rapidly small error by \eqref{near}.
+On intervening dyadic physical annuli of radius $s$, Cauchy
+against $f$, with $f^2\ll f$, gives a squared cost at most
+$C N^{-.6}s^{1-\alpha}$ by \eqref{near}.
+For $\alpha\le1$ use $s\le T$, and for $\alpha\ge1$ use
+$s\gtrsim N^{.399}$. These bounds have strict margins over
+$N^{-\gamma}$ in \eqref{sample2}, so the logarithmic losses
+are harmless. Absorb as before and sum the bands geometrically
+to obtain \eqref{sample2}.
+\end{proof}
+
+\section{A radial mean-square approximation on distant annuli}
+\label{sec:low}
+
+\begin{proposition}\label{low}
+Let $\mu_z=\sum_{k\in\Lambda+z}\sigma_{|k|}$ for a fixed offset
+$z$. Suppose $\psi$ is a radial Schwartz function of integral
+one with compactly supported Fourier transform.
+For $1\le T\le C s^{.565}$ and every fixed $D>0$ we have
+\begin{equation}\label{annular}
+ \int_{s-D}^{s+D}
+     |(\mu_z*\psi_T)(r e_1)-c_\Lambda^{-1}|^2\dv r
+            \ll_D s^{-\tau}
+\end{equation}
+for some $\tau>0$, where $e_1$ is any fixed unit vector.
+The same estimate holds with the integral over the ball
+$B(y,D)$ in $d$-dimensional Lebesgue measure when $|y|=s$.
+\end{proposition}
+
+The ball assertion follows by radial integration since each
+sphere meets the ball in a set of bounded surface measure.
+
+\begin{proof}[Proof for $d\ge3$]
+Poisson summation averaged in angle gives
+\[
+ (\mu_z*\psi_T)(r e_1)-c_\Lambda^{-1}
+  =c_\Lambda^{-1}\sum_{\lambda\in\Lambda^*\setminus\{0\}}
+ e(z\cdot\lambda)\widehat\psi(\lambda/T)\widehat{\sigma_r}(\lambda).
+\]
+Group the nonzero dual vectors into $j\le|\lambda|<j+1$,
+$j$ a nonnegative integer, so there are $O((1+j)^{d-1})$
+in each group. Use \eqref{sphere} and take out the two
+phases $e(\pm jr)$. Each remaining amplitude in the group
+and its first two derivatives in $r$ are bounded by
+$C((1+j)/s)^{(d-1)/2}$, since the shortest nonzero dual
+length is positive. Squaring against a smooth majorant
+of the interval and integrating by parts twice gives decay
+$O((1+|i-j|)^{-2})$ in the group separation for each sign,
+besides the two amplitude bounds. The total squared norm is
+\[
+ \ll\sum_{0\le j\le CT}\left(\frac{1+j}s\right)^{d-1}
+       \ll T^d s^{-(d-1)}.
+\]
+This proves \eqref{annular}, as $.565d<d-1$ here.
+\end{proof}
+
+\subsection{Short radial sums in dimension two}
+
+For the remainder of this section assume $d=2$.
+For fixed smooth compactly supported $\chi$ and real $j$, put
+\[
+ A_j(v)=N^{-1}\sum_{\lambda\in\Lambda^*}
+       \chi(|\lambda|-j)e(v|\lambda|+z\cdot\lambda).
+\]
+
+\begin{lemma}\label{short}
+If $N^{1.76}\le v\le N^{2.05}$ and $\omega=\log_N v$, then
+for fixed $0<a<b$,
+\begin{equation}\label{shortest}
+ \frac1N\int_{aN}^{bN}|A_j(v)|^2\dv j
+ \ll_\eps N^\eps\left(N^{-.24}+N^{-.25}
+                +N^{(\omega-2.27)/2}+N^{(1.23-\omega)/2}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $M_1=\lfloor N^{.24}\rfloor$, $L=N/M_1^2$ and
+$B=\lfloor N^{.25}\rfloor$. Cover the unit circle by directions
+$\theta$ with
+\[
+ |h\cdot\theta|\le C/M_1,\qquad
+ h\in\Lambda^*\ \text{primitive},\quad |h|\le CM_1 .
+\]
+Indeed a rectangle of side lengths $2C'/M_1,2C'M_1$ in the
+directions $\theta,\theta^\perp$ contains a nonzero lattice
+vector for $C'$ sufficiently large, by comparing the area
+of its half-dilate with a fundamental domain and taking a
+difference. Divide out the content. In a dyadic range
+$|h|\asymp H$, distinct nonparallel directions of $h$ have
+angular separation modulo $\pi$ at least $c/H^2$ by the
+determinant lower bound. Hence the strips in this range have
+bounded overlap, including fixed enlargements. Their total
+angular length is $O(H/M_1)$ by counting $O(H^2)$ vectors.
+Normalize smooth bumps to obtain a partition of unity $w_h$,
+with derivatives of order $i$ bounded by
+$C_i(M_1^2\log N)^i$.
+
+Insert this partition in $A_j$, and in the $h$ term substitute
+$\lambda=k+t h$, averaging over $1\le t\le M_1$. On the
+resulting support
+\[
+ |k|-j=O(1),\qquad |h\cdot k/|k||\le C'/M_1 .
+\]
+Indeed the direction changes by $O(M_1^2/N)$ and the radius
+by $O(1+M_1^4/N)$ on these nearly tangential shifts.
+Cauchy over $(k,h)$ at each $j$ therefore costs $O(N\log N)$
+terms by lattice separation in the annulus and bounded overlap
+at each dyadic $H$. Majorize the $j$-integral by a smooth
+nonnegative cutoff $W_0(j/N)$ supported in a fixed enlargement
+in $(0,\infty)$ and expand the square of the shift average.
+Up to a factor $O(\log N)$ it suffices to bound
+\begin{equation}\label{double}
+ \frac1{N^2 M_1^2}\sum_{h,t,t'}\sum_k
+  a_{t,t',h}(k)e\big(v(|k+t h|-|k+t' h|)\big).
+\end{equation}
+Here the amplitude includes the two angular weights, the
+constant $e((t-t')z\cdot h)$ and the integral of
+$W_0(j/N)\chi(|k+t h|-j)\overline{\chi(|k+t' h|-j)}$ in $j$.
+Its $k$-derivatives of order $i$ are $O_i((\log N/L)^i)$.
+For the integral shift $j$ by $|k+t h|$ and use the derivative
+bounds $O_i(M_1^2/N^i)$ for the difference of radii, $i\ge1$.
+The part with $t=t'$ contributes $O(M_1^{-1}\log N)$.
+
+In a dyadic range $|h|\asymp H$, partition $k$ smoothly into
+squares of side $L$. The number of active squares, counted
+over $h$ for each pair $t,t'$, is $O((N/L)^2 H/M_1)$. Here
+the angular width $(M_1H)^{-1}$ is at least a constant times
+$L/N$, so enlarging by a square costs only a constant factor.
+On one square let $m=|t-t'|\ge1$ and write
+$F(k)=v(|k+t h|-|k+t'h|)$. Average shifts of the sum by
+lattice vectors in a square of side $B$, apply Cauchy in
+the shifted index and expand. The squared modulus of the
+single square sum divided by $L^4$ is bounded by
+\begin{equation}\label{differ}
+ O(B^{-2})+\frac C{B^2}\sum_{\substack{u\in\Lambda^*\\
+                                  0<|u|\le CB}}
+ \left|L^{-2}\sum_k a_u(k)e(F(k+u)-F(k))\right|.
+\end{equation}
+Indeed there are $O(L^2)$ possible shifted indices, the
+averaging set has size comparable to $B^2$, and each
+difference occurs $O(B^2)$ times. The amplitude $a_u$ is
+supported in an enlarged square with the same derivative
+bounds as before.
+
+Put $G(k)=F(k+u)-F(k)$ and $\lambda=v m H|u|/N^3$.
+Both singular values of $\nabla^2 G$ are comparable to
+$\lambda$, and derivatives of order $i\ge2$ are
+$O_i(\lambda N^{2-i})$. To check this, choose the first
+coordinate radial at the square center. Integrate the two
+differences along their segments. At the center, with $h$
+replaced by a tangential vector of its own length and sign,
+the leading matrix up to a signed factor of size
+$\asymp v m H/N^3$ is
+\[
+ \begin{pmatrix} 2u_2&2u_1\\2u_1&-3u_2\end{pmatrix}.
+\]
+It comes from the third derivatives of $y/\sqrt{x^2+y^2}$ at
+$(x,0)$. The determinant is $-6u_2^2-4u_1^2$.
+The angular error and variation over the enlarged square
+and the segments cost
+$O(((M_1 H)^{-1}+(M_1^2+B+L)/N)\lambda)$.
+The higher derivative bounds follow by homogeneity.
+
+We claim
+\begin{equation}\label{squareosc}
+ \left|L^{-2}\sum_k a_u(k)e(G(k))\right|
+            \ll_\eps N^\eps(\lambda+(\lambda L^2)^{-1}).
+\end{equation}
+For $\lambda L^2\le1$ the trivial bound suffices. Otherwise
+use Poisson summation and scale to a unit square. After
+subtracting the tangent plane at the center and dividing by
+$D=\lambda L^2$, the phase has bounded derivatives and Hessian
+uniformly close to a fixed invertible matrix on this enlarged
+square. Each Fourier integral after normalization is
+$O_\eps(N^\eps/D)$ uniformly in the subtracted linear term.
+Indeed square the integral and write the second point as the
+first plus $w$. The gradient difference has size $\gtrsim|w|$
+by integrating the Hessian on the segment, and all higher
+derivatives of the difference are $O_i(|w|)$. Three
+integrations by parts bound the inner integral by
+$O_\eps(N^\eps(1+D|w|)^{-3})$. Integrating over $w$ and taking
+a square root proves the bound.
+
+There are $O((1+\lambda L)^2)$ dual vectors within distance
+$C\lambda L$ of the center gradient in the original variables.
+For greater distances $D_1$, integration by parts gives
+$O_{\eps,A}(N^\eps(L D_1)^{-A})$. Summing the latter in dyadic
+annuli of $D_1$ and using $D\ge1$ proves \eqref{squareosc}.
+
+In \eqref{differ} average the bounds over $m$ before taking
+square roots by Cauchy, since the number of pairs with
+difference $m$ is at most $2M_1$. After averaging over $u,m$,
+the two terms in \eqref{squareosc} cost
+\[
+ O(v M_1 H B/N^3),\qquad
+ O(N^3\log N/(v M_1 H B L^2))
+\]
+apart from $N^\eps$, by lattice separation and
+$\sum_{0<|u|\le CB}|u|^{-1}\ll B$. The square count restores
+a factor $H/M_1$ in \eqref{double}. Thus the off-diagonal
+is bounded, up to $N^\eps$, by
+\[
+ \sum_{H\lesssim M_1}\frac H{M_1}
+ \left(B^{-1}+\sqrt{\frac{vM_1HB}{N^3}}
+                  +\sqrt{\frac{N^3}{vM_1HBL^2}}\right).
+\]
+The sum over dyadic $H$ costs at most a constant times the
+value at $H=M_1$. With the diagonal term this gives
+\eqref{shortest}, absorbing logarithms into $N^\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{low} for $d=2$]
+Poisson summation averaged in angle gives
+\[
+ (\mu_z*\psi_T)(r e_1)-c_\Lambda^{-1}
+  =c_\Lambda^{-1}\sum_{\lambda\in\Lambda^*\setminus\{0\}}
+     e(z\cdot\lambda)\widehat\psi(\lambda/T)J_0(2\pi r|\lambda|).
+\]
+Here $J_0(2\pi r|\lambda|)=\widehat{\sigma_r}(\lambda)$.
+The leading terms are constant multiples of
+$(r|\lambda|)^{-1/2}e(\pm r|\lambda|)$, with remainder
+$O((r|\lambda|)^{-3/2})$. Indeed apply \eqref{quadratic} with $j=1$ to
+the two stationary neighborhoods and use
+$|e(\mp\eta^2/(4u))-1|\ll \eta^2/u$ on its right side.
+The total Bessel remainder is $O(s^{-3/2}(1+T^{1/2}))$.
+
+Use smooth dyadic radial cutoffs at $|\lambda|\asymp N$
+and a smooth partition by translates $\chi(|\lambda|-j)$
+with integer $j\asymp N$. Finitely many bounded radii cost
+$O(s^{-1/2})$. For the positive sign a band takes the form
+\[
+ (N/r)^{1/2}\sum_{j\asymp N} e(rj)\,B_j(r),\qquad
+ B_j(r)=\frac1N\sum_{\lambda}
+ \chi(|\lambda|-j)b_N(|\lambda|)
+             e(r(|\lambda|-j)+z\cdot\lambda)
+\]
+with $b_N$ smooth on the band and all rescaled derivatives
+bounded. Conjugation handles the other sign with $-z$.
+Expand the squared norm against a smooth majorant of the
+interval in \eqref{annular}. Integrate by parts twice in $r$
+on each off-diagonal term and use $2ab\le a^2+b^2$. Summing
+$(1+|i-j|)^{-2}$ bounds the squared norm by
+\[
+ C\frac Ns\sum_{j\asymp N}\sum_{a=0}^2
+               \int_{s-C}^{s+C}|\partial_r^a B_j(r)|^2\dv r.
+\]
+The trivial estimate $O(N^2/s)$ suffices for $N\le s^{.49}$.
+
+Otherwise each differentiated term has, up to a scalar, the
+form $e(-rj)A_j(r)$ for the profile $\chi(t)t^a$, with
+$b_N(|\lambda|)$ inside the sum. By Fourier inversion of
+$b_N$ in the variable $|\lambda|/N$ this is a rapidly weighted
+integral of terms with $v=r+u/N$ in place of $r$ in $A_j$.
+Minkowski allows $|u|\le N$, with negligible remainder.
+After dropping the unit factor $e(-rj)$ use one-dimensional
+Sobolev in $j$ to pass from the sum over integers to the
+integral in \eqref{shortest}, also applied to the derivative
+of the profile. With $\omega=\log_N s$ the band squared
+norm is therefore at most
+\[
+ C_\eps N^{\eps+2-\omega}
+ \left(N^{-.24}+N^{-.25}
+       +N^{(\omega-2.27)/2}+N^{(1.23-\omega)/2}\right).
+\]
+Since $1/.565-o(1)\le\omega\le1/.49$, all four terms save a
+power. The smallest limiting margin is $1/.565-1.76>0$.
+Summing over the dyadic bands proves \eqref{annular}.
+\end{proof}
+
+\section{Chains of spherical averages}
+\label{sec:chains}
+
+\subsection{Profiles and frequency bands}
+
+We return to all $d\ge2$. Let $R$ be large. Fix a real radial Schwartz function $\chi$ whose
+Fourier transform is smooth, equals one near zero and has
+compact support. For every dyadic $n\ge R^{.564}$ put
+\[
+ g_n=(\chi_{2n}-\chi_n)*g .
+\]
+Write $p=(\theta,q)$, where $\theta$ is a unit vector and
+$0\le q\le R^{-1}$. Define
+\begin{equation}\label{coords}
+ F_p(x)=\theta\cdot x-q|x|^2/2,\qquad
+ \cR_p h(t)=\int_{F_p(x)=t}
+      \frac{\zeta(x)h(x)}{|\nabla F_p(x)|^{d-1}}\dv\mathcal H^{d-1}(x).
+\end{equation}
+Here $\zeta$ is smooth, supported on a fixed ball and equal
+to one on a fixed enlargement of $\supp g$.
+Inside this ball the level sets are graphs over the
+hyperplane perpendicular to $\theta$, with bounded derivatives,
+and $|\nabla F_p|\asymp1$. Write
+$\zeta_p(x)=\zeta(x)|\nabla F_p(x)|^{2-d}$ there, extended
+by zero. This factor is smooth with bounded derivatives.
+In particular the coarea formula gives
+\begin{equation}\label{profiletransform}
+ \widehat{\cR_p h}(\xi)=\int e(-\xi F_p(x))\zeta_p(x)h(x)\dv x .
+\end{equation}
+The coarea formula, or this change
+of variables, and Cauchy give uniform $L^2\to L^2$ and
+$L^\infty\to L^\infty$ bounds for $\cR_p$.
+For any consecutive list $J$ of bands ending at $n$, telescoping
+the cutoffs and differentiating along these graphs give
+\begin{equation}\label{regular}
+ \left\|\cR_p\left(\sum_{k\in J}g_k\right)\right\|_\infty\ll1,
+ \qquad
+ \left\|\nabla_{p,t}\cR_p\left(\sum_{k\in J}g_k\right)
+      \right\|_\infty\ll n .
+\end{equation}
+The relevant spatial derivative of the telescoped sum costs
+$O(n)$ by the $L^1$ norm of the differentiated kernels.
+
+Choose a smooth symbol $P_n(\xi)$ on the line, supported
+at $|\xi|\asymp n$ and with bounded rescaled derivatives,
+such that
+\[
+ (1-P_n(D_t))\cR_p g_n=O_A(n^{-A})
+\]
+in $L^\infty$ and $L^2$. Indeed, writing the input by Fourier
+inversion gives phase $x\cdot\nu-\xi F_p(x)$ with
+$|\nu|\asymp n$. Outside an enlarged band on which $P_n=1$
+the gradient in $x$ has size $\gtrsim n+|\xi|$. Integrating
+by parts in $x$ and using $\|\widehat g_n\|_1\ll n^{d/2}$ proves
+the claim. Here $P_n(D_t)$ denotes the Fourier multiplier.
+By bounded frequency overlap,
+\begin{equation}\label{profileL2}
+ \left\|\cR_p\left(\sum_{n\in J}g_n\right)\right\|_2^2
+ \ll\sum_{n\in J}\|P_n(D_t)\cR_p g_n\|_2^2+O_A(R^{-A}).
+\end{equation}
+
+Take a finite consecutive list $\mathcal I$ of these bands.
+Partition parameter space into nested cells of side $1/n$
+in angular coordinates and in $q$ at scale $n$. More precisely
+cover the sphere by finitely many patches admitting graph
+coordinates with bounded derivatives and inverse derivatives,
+assign points of overlap to the first such patch, and intersect
+each parameter domain with half-open dyadic cubes. Discard
+empty cells. Relative to any smooth graph chart of uniformly
+bounded distortion, a box of side $1/n$ meets $O(1)$ cells.
+With an extra root these cells form a tree. A nonroot vertex
+$v$ at scale $n$ is assigned length
+\[
+ \ell(v)=\sup_{p\in v}\|P_n(D_t)\cR_p g_n\|_2^2 .
+\]
+A chain consists of consecutive vertices on a path away from
+the root. Its length is the sum of the vertex lengths,
+excluding the root. Chains are disjoint if they share no
+nonroot vertex. Set
+\begin{equation}\label{bandV}
+ V_\mathcal I=R^{-1}+
+ \int_{c_1\min\mathcal I\le|\nu|\le C_1\max\mathcal I}
+                      |\widehat g(\nu)|^2\dv\nu ,
+\end{equation}
+taking $c_1$ small and $C_1$ large enough to include all
+passbands. Every path has length $\le C_0 V_\mathcal I$ by
+the $L^2$ bounds and Plancherel. In this section abbreviate
+$V_\mathcal I$ as $E$.
+
+\begin{proposition}\label{chaincount}
+If $R^{-.001}\le a\le C_0 E$, any collection of disjoint
+chains of length at least $a$ has cardinality at most
+$C E^2 a^{-2.72}$. If all $n\in\mathcal I$ are $\le R^{.9}$,
+the bound $C E/a$ holds for every $a>0$.
+\end{proposition}
+
+\subsection{An operator estimate for pairs of profiles}
+
+Fix an integer $B_*=2d+20$. Take parameters in a cone
+of angular width $c h_*$ about $\theta_0$, where
+$R^{-.01}\le h_*\le1$ and $c$ is small. Use coordinates
+$x=(v,z)$ with $z=\theta_0\cdot x$, $v\in\R^{d-1}$, and
+write $\theta=(\beta,s_\beta)$,
+$s_\beta=(1-|\beta|^2)^{1/2}$. Let $I,J$ be bounded
+cubes in $v$ of side lengths $O(\Delta)$ separated by
+at least $c'\Delta$, with $h_*\le\Delta\le C$. Take $c$
+sufficiently small depending on $c'$ and the fixed ball.
+Let $w_I,w_J$ be supported in these cubes with derivatives
+of order $i\le B_*$ bounded by $C_i\Delta^{-i}$. Define
+\[
+ T_{p,I}^n h(\xi)
+  =P_n(\xi)\int e(-\xi F_p(x))\zeta_p(x)w_I(v)h(x)\dv x .
+\]
+Each has norm $O(\Delta^{(d-1)/2})$ from $L^2(\R^d)$
+into $L^2(\R)$ by Cauchy on the level sets.
+
+\begin{lemma}\label{tensor}
+Fix two bands $n\le m$. Suppose that $(p_i,p_i')$ lie in this
+cone, with $|p_i-p_i'|\le C/n$, and at most a bounded number
+of $p_i$ per cell of side $1/n$. Then
+\begin{equation}\label{tensorbound}
+ \sum_i\|(T_{p_i,I}^n\otimes T_{p_i',J}^m)H\|_2^2
+       \ll \Delta^{d-3}\|H\|_2^2,\qquad H\in L^2(\R^d\times\R^d).
+\end{equation}
+If $n\le R^{.9}$, the single factors obey
+\begin{equation}\label{linearbound}
+ \sum_i\|P_n(D_t)\cR_{p_i}h\|_2^2\ll\|h\|_2^2
+\end{equation}
+for a family with bounded occupancy of $n$-cells on the whole
+parameter space.
+\end{lemma}
+
+\begin{proof}
+Take two parameters $p=p_i$, $\wt p=p_j$, and set
+$u=\wt\beta-\beta$, $b=\wt q-q$.
+On the level set $F_p(x)=t$ the gradient in $v$ satisfies
+\[
+ \nabla_v F_{\wt p}(x(t,v))=
+ u-bv-\frac{s_{\wt\beta}-s_\beta-bz}{s_\beta-qz}(\beta-qv).
+\]
+In particular it differs from $u-bv$ by
+$O((ch_*+R^{-1})(|u|+|b|))$ on the fixed ball.
+Each fixed higher derivative in $v$ is $O_i(|b|+|u|)$
+by smooth dependence on the parameters. With $v_I,v_J$
+the centers, put
+\[
+ D_*=\max\{|u-b v_I|,|u-b v_J|\}.
+\]
+By taking a difference and using the bounded centers we have
+\begin{equation}\label{shear}
+ D_*\gtrsim |u-b v_I|+\Delta|b|
+       \gtrsim \Delta(|u|+|b|).
+\end{equation}
+On at least one cube the gradient has magnitude
+$\gtrsim D_*$ throughout the support. Indeed the affine map
+$u-bv$ has this property. If its larger center value in
+norm dominates $\Delta|b|$ by a sufficiently large factor,
+use that cube. Otherwise choose a cube at distance
+$\gtrsim\Delta$ from the zero of the affine map.
+The errors above are small by \eqref{shear} and the choice of
+$c$, since $h_*\le\Delta$. Replacing the two
+parameters by $p_i',p_j'$ on $J$ costs $O(1/n)$, negligible
+when $n\Delta D_*$ exceeds a large fixed constant.
+
+On the good cube, say $I$, consider
+$T_{p,I}^n(T_{\wt p,I}^n)^*$. Before applying the first
+frequency projection and Fourier transform its kernel in
+variables $(t,\eta)$ is
+\[
+ \overline{P_n(\eta)}
+       \int e(\eta F_{\wt p}(x(t,v)))\,W_0(t,v)\dv v,\qquad
+ F_p(x(t,v))=t.
+\]
+The amplitude $W_0$ contains the cutoffs and a bounded
+Jacobian, with bounded derivatives after rescaling $v$
+to unit length. In that coordinate the phase gradient
+without the factor $\eta$ has size $\gtrsim \Delta D_*$,
+while higher derivatives of orders $k\ge2$ are
+$O_k(\Delta^k(|b|+|u|))=O_k(\Delta D_*)$.
+Integrate by parts $B_*$ times in $v$, using the
+vector field given by the phase gradient divided by its
+squared magnitude. Each resulting factor
+$n/\eta$ acts as a bounded multiplier on the right, and
+the remaining amplitude is bounded by $C(n\Delta D_*)^{-B_*}$
+in the original integration variable. For each $v$ the map
+$t\mapsto F_{\wt p}(x(t,v))$ has derivative comparable to
+one. Plancherel and Minkowski therefore give the operator
+norm bound
+\[
+ C\Delta^{d-1}(1+n\Delta D_*)^{-B_*},
+\]
+where we have also included the trivial estimate for small
+$n\Delta D_*$. On $J$ use the same argument with $m\ge n$
+if $J$ is the good cube. The other factor always costs
+$O(\Delta^{d-1})$.
+
+For a fixed $i$ and $U\ge1$, the number of $j$ with
+$n\Delta D_*\le U$ is at most
+\[
+ C\frac U{\Delta^2}\left(\frac U\Delta\right)^{d-1}.
+\]
+Indeed \eqref{shear} gives a $b$ range of size $O(U/(n\Delta^2))$.
+In each $b$-cell of width $1/n$ the condition on $|u-b v_I|$
+leaves a $u$ range of diameter $O(U/(n\Delta))$.
+Multiplying the count by $\Delta^{2(d-1)}$ and summing the
+decay over dyadic $U$ bounds the block row sums of operator
+norms in the product of the map of \eqref{tensorbound} with its
+adjoint by $O(\Delta^{d-3})$. The same holds for column sums.
+Schur's inequality proves \eqref{tensorbound}.
+For \eqref{linearbound} divide the sphere into a fixed number
+of narrow cones. Since $|b|\le R^{-1}\ll n^{-1}$,
+the same integration by parts is valid on the whole ball
+with $\Delta\asymp1$ and $D_*=|u|$ whenever $n|u|$ is large.
+Only boundedly many $q$-cells occur, so the decay of order
+$B_*$ gives bounded single-factor row and column sums.
+\end{proof}
+
+The second assertion of Proposition~\ref{chaincount} follows
+at once by selecting near maximizers of the vertex lengths
+at each band, applying \eqref{linearbound} and summing in
+$n$ by Plancherel. In fact the sum of all the vertex lengths
+is $O(E)$ in this case.
+
+\subsection{Selecting separated transverse cubes}
+
+\begin{proof}[Proof of Proposition~\ref{chaincount}, first assertion]
+Set $h_*=c_1' a^{.6}$ with $c_1'>0$ sufficiently small.
+Then $R^{-.01}\le h_*\le1$ for $R$ sufficiently large, since
+$a\ge R^{-.001}$ and $E$ is bounded. Group the chains
+$\mathcal C$ by cones of width $c h_*$, enlarged by a constant
+factor as necessary, so that all parameters along each chain
+are in one such cone. This is possible since each chain lies
+in a cell of diameter $O(R^{-.564})$. We take cones with
+bounded overlap after fixed enlargements. Choose parameters
+$p_{\mathcal C,n}$ in the cells of each chain such that
+\[
+ \sum_{n\in\mathcal C}
+    \|P_n(D_t)\cR_{p_{\mathcal C,n}}g_n\|_2^2\ge a/2.
+\]
+
+In the transverse coordinate $v$ of each cone take product
+partitions at scales $\Delta=K^{-j}$ starting at $1$ and
+ending with $h_*\le\Delta<K h_*$ for a fixed large integer
+$K$. On each axis use the translates $B(v_i/\Delta-j')$,
+$j'\in\Z$, where $B$ is the convolution of $B_*+2$ copies of
+$\one_{[0,1]}$. The products are nonnegative $C^{B_*}$ functions
+$w_I$ on support cubes $I$ of side $(B_*+2)\Delta$ and
+sum to one. Each is a sum of $O(K^{d-1})$ children at the
+next scale with coefficients in $[0,1]$. Indeed subdivide
+each univariate $\one_{[0,1]}$ into $K$ intervals and
+convolve. Each index is represented as a sum of $B_*+2$
+indices from $\{0,\ldots,K-1\}$ in at most $K^{B_*+1}$
+ways, canceling the factor $K^{-B_*-1}$ from scaling the
+convolutions. Take products of these identities.
+
+Write
+\[
+ U_{\mathcal C}(I)^2
+    =\sum_{n\in\mathcal C}\|T_{p_{\mathcal C,n},I}^n g_n\|_2^2.
+\]
+Then $U_{\mathcal C}(I)\ll\Delta^{d-1}$. Indeed each squared
+operator norm is $O(\Delta^{d-1})$ on inputs restricted to this
+transverse region in the fixed ball. The sum of the input energies
+there over all $n$ is $O(\Delta^{d-1})$. To see this, replace
+$g$ before taking the bands by its restriction to the transverse region
+enlarged by $\Delta$. Its squared norm is $O(\Delta^{d-1})$ by
+boundedness and compact support. Use Plancherel on the bands.
+The restriction incurs rapidly small errors by decay of their
+kernels, since $n\Delta\ge n R^{-.01}$.
+
+For each chain choose a cube maximizing
+$\Delta^{-.05}U_{\mathcal C}(I)$. This quantity is at
+least $c_2'\sqrt a$ by the triangle inequality on the coarse
+level. The maximum cannot be at the last level since
+$(K h_*)^{.95}=(Kc_1')^{.95}a^{.57}$ and $c_1'$ is sufficiently
+small. Every child contributes at most $K^{-.05}U_{\mathcal C}(I)$
+to the triangle inequality for the parent. Take $K$ so large
+that all children within two support lengths of any one
+child together contribute at most $U_{\mathcal C}(I)/4$.
+Choose a largest child, then a largest child outside this
+neighborhood. Each has norm at least $c_K U_{\mathcal C}(I)$
+by the bound on the number of children. These separated
+children $I',J'$ at common scale $\Delta'$ satisfy
+\begin{equation}\label{selected}
+ U_{\mathcal C}(I')^2 U_{\mathcal C}(J')^2
+            \gtrsim_K a^2(\Delta')^{.2}.
+\end{equation}
+
+For a fixed cone we may replace $g_n$ in the selected norms
+by $g_{n,0}$ obtained by restricting its Fourier transform to
+the two cones of width $C h_*$ in directions $\pm\theta_0$.
+Outside this enlargement the phase $x\cdot\nu-\xi F_p(x)$
+has $x$-gradient of magnitude $\gtrsim nh_*$ on the support,
+since $q\le R^{-1}$. Integrating by parts $B_*$ times in
+$x$ gives $O((nh_*\Delta')^{-B_*})$ for the inner integral.
+The Hessian of the phase is $O(n/R)$, and both cutoffs
+satisfy the requisite rescaled derivative bounds.
+Including $\|\widehat g_n\|_1\ll n^{d/2}$ and the cost
+$O(n^{1/2})$ in the $\xi$ norm gives an error
+$O(n^{(d+1)/2}(nh_*\Delta')^{-B_*})$, summing to
+$o(R^{-4})$ over the bands. Thus \eqref{selected} holds
+up to a fixed factor after replacement.
+
+Fix a scale and a pair of selected cubes. Expand the
+product of the two sums of squared norms and sum first over
+chains selecting this pair for given $n\le m$. Their parameters
+at level $n$ have bounded cell occupancy by disjointness
+and are within $O(1/n)$ of the level $m$ parameters on the
+same chain. Apply \eqref{tensorbound}, using $(\Delta')^{d-3}\ll(\Delta')^{-1}$, to
+$g_{n,0}\otimes g_{m,0}$ restricted to the respective transverse regions
+in the ball. Interchange factors when $m<n$.
+Summing in $n,m$ and over possible pairs at this level costs
+at most
+\[
+ C(\Delta')^{-1}\left(\sum_n\|g_{n,0}\|_2^2\right)^2
+\]
+by bounded overlap of the transverse regions at each scale. By bounded
+overlap of the enlarged cones and Plancherel, summing this
+over the cones costs $O((\Delta')^{-1}E^2)$.
+Divide by \eqref{selected} and sum geometrically over the
+scales. The number of chains is at most
+$C E^2 a^{-2}h_*^{-1.2}=O(E^2 a^{-2.72})$.
+\end{proof}
+
+\subsection{Decomposition of the paths}
+
+\begin{corollary}\label{decomp}
+Put $\delta=.0001$, $a_j=2^{-j}C_0E$, and let $J$ be the
+least $j\ge0$ with $a_j\le R^{-\delta}$. Every root-to-leaf
+path is a concatenation of at most one chain from each list
+$\mathcal L_j$, $1\le j\le J$, and a residual chain with
+every vertex length at most $R^{-\delta}$. A listed chain
+has length $\le 2a_j$ and is determined within its list by
+its last vertex. The lists satisfy
+\begin{equation}\label{listbound}
+ \#\mathcal L_j\ll E^2a_j^{-2.72},\qquad
+ \#\mathcal L_j\ll E/a_j\quad\text{if }\max\mathcal I\le R^{.9}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At each $j\ge1$ through $J$, mark vertices from the leaves
+upwards at threshold $a_j$, starting afresh for each $j$.
+Let $D(v)$ be the maximum of zero and $\ell(u)+D(u)$
+over unmarked children $u$ of $v$. Mark a nonroot $v$ if
+$\ell(v)+D(v)\ge a_j$. Then $D(v)<a_j$ for every vertex,
+and each mark is charged to a chain of length at least $a_j$
+by taking the path attaining the maximum, including the
+marked vertex. These chains are disjoint because one stops
+before the next marked vertex. Since $a_j>R^{-\delta}/2$,
+Proposition~\ref{chaincount} bounds their number as in
+\eqref{listbound}.
+
+Now include the root and take the cumulative union of the
+marked sets through level $j$. The same count for nonroot
+marks holds up to constant factors by geometric summation.
+On a given path the deepest mark in the union has residual
+length $<a_j$ below it, by the definition of $D$. With only
+the root at level zero use the bound $a_0$. The segment
+after the previous deepest mark through the new one has
+length $\le a_{j-1}$. It is determined by its endpoint
+since the chain of ancestors is unique. These nonempty
+segments give the required lists.
+\end{proof}
+
+\subsection{Large values at one band}
+
+\begin{lemma}\label{single}
+At one dyadic band $n\ge R^{.564}$ let $p_i$ be selected
+parameters, with at most $O(\lambda^{-C})$ per $n$-cell,
+where $0<\lambda<1$ is bounded below by an inverse power of
+$\log R$. Let $B_i$ be any measurable set on which
+$|\cR_{p_i}g_n|\ge\lambda$. If $v_i$ is the cell containing
+$p_i$, then
+\begin{align}
+ |B_i|&\ll \lambda^{-2}(\ell(v_i)+R^{-10}),\label{p1}\\
+ \sum_i |B_i|^2&\ll \lambda^{-C} V(c_1 n)^2,\label{p2}\\
+ \sum_i |B_i|&\ll \lambda^{-C}\big(V(c_1 n)+R^{-8}\big)
+                         \qquad(n\le R^{.9}).\label{p3}
+\end{align}
+The exponent denoted by $C$ may increase from line to line.
+\end{lemma}
+
+\begin{proof}
+The first bound follows from \eqref{profileL2} and the
+definition of $\ell$. For \eqref{p3} use \eqref{linearbound}
+and sum the $O(R^{-10-d})$ projection errors over $O(\lambda^{-C}n^{d-1})$
+representatives.
+
+For \eqref{p2} work in cones of angular width $c\Delta$,
+using the transverse partition at a single scale
+$\Delta=c'\lambda$ with small fixed $c',c$.
+The contribution of each cube to the profile is bounded
+by $C\Delta^{d-1}$ in supremum norm by the uniform bound
+on $g_n$. Thus wherever the full profile has magnitude
+$\ge\lambda$, two separated cubes have contributions of
+magnitude $\gtrsim\lambda\Delta^{d-1}\gtrsim\lambda^d$.
+Indeed there are $O(\Delta^{1-d})$ active cubes. Choose
+a largest term, discard it and its boundedly many neighbors,
+which together cost at most $\lambda/2$ by the choice of
+$c'$, and choose a largest remaining term.
+
+The contributions retain this lower bound up to a constant
+after projection by $P_n(D_t)$. As in \eqref{profileL2}, the
+unprojected remainder in supremum norm is bounded by
+$C n^{d/2+1}(n\Delta)^{-B_*}=o(R^{-6})$. This follows by
+$B_*$ integrations by parts on the fixed ball, with a
+factor $n^{d/2}$ from the input Fourier $L^1$ norm and a
+factor $n$ from integrating the frequency decay.
+For each separated pair the squared measure of its simultaneous
+large-value set is bounded by a constant times
+\[
+ \lambda^{-4d}\|T_{p_i,I}^n g_n\|_2^2\|T_{p_i,J}^n g_n\|_2^2 .
+\]
+Sum in $i$ by \eqref{tensorbound} with $m=n$ and $p_i'=p_i$,
+splitting repeated cells into bounded-occupancy subfamilies.
+The number of cones, pairs and subfamilies, and all losses
+from squaring sums and from $\Delta^{-1}$, are polynomial
+in $1/\lambda$. Now $\|g_n\|_2^2\ll V(c_1 n)$, proving
+\eqref{p2}.
+\end{proof}
+
+\section{Three shifted radii}
+\label{sec:triple}
+
+Throughout this section
+\[
+ \rho=R^{-.565},\qquad \eps_0=.0001,\qquad
+ 2\le L\le C(\log R)^{C}.
+\]
+All factors written $L^C$ mean fixed polynomial losses.
+In particular these losses stay bounded when $L$ stays
+bounded. Write $e_\phi$ for a unit direction, $\dv\phi$ for surface
+measure on the unit sphere. In the plane we use an angle
+$\phi$, so $e_\phi=(\cos\phi,\sin\phi)$. Take
+independent $h_1,h_2\in\Lambda$ with $|h_i|\le C L$.
+Put
+\begin{align*}
+ a(\phi)&=e_\phi\cdot h_1,\qquad b(\phi)=e_\phi\cdot h_2,\\
+ U(t,\phi)&=t-\sqrt{1-2qt}\,a(\phi)-q|h_1|^2/2,\\
+ Z(t,\phi)&=t-\sqrt{1-2qt}\,b(\phi)-q|h_2|^2/2 ,
+\end{align*}
+where $0\le q\le R^{-1}$. We restrict $t$ to a fixed compact
+interval. For a set $B$ in this interval and an angular region
+$\Omega_L$ to be specified, write
+\[
+ \cT_q(B)=\int_{\Omega_L}\int
+      \one_B(t)\one_B(U(t,\phi))\one_B(Z(t,\phi))
+                           \dv t\dv\phi .
+\]
+
+\begin{proposition}\label{triple}
+There is an exceptional set of directions $\mathcal D_L$
+such that its $cL^{-C}$ neighborhood has surface measure
+at most $L^{-10}$. The set works simultaneously for all the
+indicated pairs. We take $\Omega_L$ to be the complement
+of $\mathcal D_L$ together with a sufficiently small
+$c'L^{-C'}$ neighborhood of that complement. For every
+measurable $B$ as above,
+\begin{equation}\label{pair}
+ \cT_q(B)\ll L^C |B|^2 .
+\end{equation}
+If $d\ge3$ we have the stronger bound
+\begin{equation}\label{higherprojection}
+ \cT_q(B)\ll L^C |B|^3 .
+\end{equation}
+Suppose $B$ is a union of grid intervals of length
+$R^{-2-2\eps_0}\le \delta_*\le\rho$, and
+\begin{equation}\label{pruned}
+ |B|\le p\le1,\qquad
+ |B\cap I|\ll L^C p(|I|+\rho)
+          \quad\text{for every interval } I.
+\end{equation}
+Then
+\begin{equation}\label{large}
+ \cT_q(B)\ll L^C(p^3+R^{-.04}).
+\end{equation}
+If $\delta_*\ge R^{-.95}$ we have the more precise estimate
+\begin{equation}\label{sharp}
+ \cT_q(B)\ll L^C\left(p^3+\rho^{1/6}p^{11/6}
+       +(\log R)\rho^{1/4}p^{7/4}+\rho p^{3/2}\right).
+\end{equation}
+Finally, for every fixed $\tau>0$ there is $\eta(\tau)>0$
+such that
+\begin{equation}\label{tiny}
+ \cT_q(B)\ll_\tau R^{-\eta(\tau)}p^2
+                    \qquad\text{if }p\le R^{-\tau}.
+\end{equation}
+\end{proposition}
+
+\subsection{Projection in dimensions at least three}
+
+Suppose $d\ge3$. For each pair of independent vectors
+$h_1,h_2$ discard the directions at Euclidean distance at
+most $cL^{-C}$ from the plane they span. A neighborhood of
+width $\eta$ of any such plane has surface measure
+$O_d(\eta^{d-2})$, as follows by parametrizing by the
+orthogonal component and a circle. Since there are
+$O(L^{2d})$ pairs, taking $C$ large and $c$ small gives
+the required exceptional set, including the stated margin.
+
+The projection of surface measure onto a two-dimensional
+plane has density
+\[
+ C_d(1-|v|^2)^{(d-4)/2}\one_{\{|v|<1\}}
+\]
+in orthonormal coordinates $v\in\R^2$. Indeed write the
+other $d-2$ coordinates as $\sqrt{1-|v|^2}\,\vartheta$ for
+$\vartheta\in S^{d-3}$. The surface element has one factor
+$(1-|v|^2)^{-1/2}$ from the graph and $(1-|v|^2)^{(d-3)/2}$
+from the sphere of remaining coordinates, also valid for
+the two signs when $d=3$. On the allowed directions this
+density is bounded by $CL^C$. The map from the projected
+coordinates onto $(a,b)$ has absolute determinant equal to
+the area of the parallelogram spanned by $h_1,h_2$. This
+area is bounded below by a positive lattice constant. Indeed
+in lattice coordinates at least one two-row minor is a
+nonzero integer and a fixed invertible linear map distorts
+areas by bounded factors. For each fixed $t$, the map from
+$(a,b)$ to $(U,Z)$ has determinant $1-2qt$ comparable to one.
+Integrating first in angle and then in $t$ proves
+\eqref{higherprojection}. This implies all the assertions of
+Proposition~\ref{triple} for $d\ge3$, since $B$ is bounded
+and polynomial factors in $L$ are absorbed by any fixed
+power of $R$ in \eqref{tiny}.
+
+For the rest of this section let $d=2$.
+
+\subsection{The angular conditions}
+
+First require $|a'|,|b'|,|a'-b'|\gtrsim L^{-C}$. This
+already gives \eqref{pair} by dropping the third factor
+and using $u=U(t,\phi)$ on each monotonicity arc. Two more
+conditions will give the curvature estimates used below.
+
+On such an arc let $P(t,u)=Z(t,\phi)$ where $U(t,\phi)=u$.
+At $q=0$ this is $P(t,u)=t-H(t-u)$ with $H(a)=b$.
+Consequently
+\[
+ P_t=1-H',\quad P_u=H',\quad P_{tu}=H'',\qquad
+ \frac{P_t P_u}{P_{tu}}
+   =\frac{(a'-b')b'a'}{a'b''-a''b'} .
+\]
+The denominator has constant magnitude $|\det(h_1,h_2)|$,
+at least $c_\Lambda$. Require
+\[
+ \left|\frac{\dv}{\dv\phi}\big((a'-b')b'a'\big)\right|
+                              \gtrsim L^{-C}.
+\]
+This ensures
+\begin{equation}\label{web}
+ |P_t|,\,|P_u|,\,|P_{tu}|,\,|K_P|\gtrsim L^{-C},
+ \qquad K_P=\nabla P\wedge\nabla(P_tP_u/P_{tu}),
+\end{equation}
+since the last wedge is minus the $a$ derivative of the
+ratio. On slightly enlarged coordinate patches all these
+bounds persist for $q\le R^{-1}$, by the implicit function
+theorem with $C^3$ change $O(L^C/R)$. All derivatives of
+fixed order are bounded by powers of $L$.
+
+The second condition concerns
+$\Phi_0(\xi,\eta)=|\xi h_1+\eta h_2|$. Require
+\begin{equation}\label{angular}
+ |\partial_\xi\partial_\eta(\partial_\xi-\partial_\eta)\Phi_0|
+       \gtrsim L^{-C}
+ \quad\text{at unit vectors perpendicular to }(a',b').
+\end{equation}
+Indeed $\partial_\xi\partial_\eta\Phi_0=
+-\xi\eta\det(h_1,h_2)^2/\Phi_0^3$. Clearing the denominator
+gives the test at $(\xi,\eta)=(-b',a')$ for the polynomial
+\[
+ (\eta-\xi)|w|^2-3\xi\eta\,w\cdot(h_1-h_2),\qquad
+            w=\xi h_1+\eta h_2.
+\]
+
+Each test uses a trigonometric polynomial of degree at most
+three with supremum at least $cL^{-C}$. For the derivative
+of the product this follows since the product vanishes
+somewhere and is bounded away from zero at an angle away
+from the zeros of the three single factors. For the last
+polynomial use an angle where $b'=0$. There
+$|a'|=|\det(h_1,h_2)|/|h_2|\gtrsim L^{-1}$. For any of
+these polynomials the sublevel set below a sufficiently
+small inverse power of $L$ has arbitrarily small polynomial
+length and a bounded number of components. For instance,
+if the length is $s$, interpolate the corresponding degree-six
+polynomial in $e^{i\phi}$ at seven points of the sublevel
+set separated by $\gtrsim s$ on the circle. The supremum is
+then at most $C s^{-6}$ times the sublevel threshold.
+Since there are $O(L^4)$ pairs, we obtain $\mathcal D_L$ as asserted, including its
+slightly enlarged neighborhood. The derivative bounds allow a slight relaxation
+of the inequalities in a neighborhood of size $cL^{-C}$
+of the complement. All regular regions admit covers by
+$O(L^C)$ smaller patches with smooth cutoffs, whose fixed
+derivatives cost at most powers of $L$.
+
+\subsection{The estimate for small sets}
+
+We use the following form of Raz and Zahl
+\cite[Proposition 3.4]{RZ}. Let $\mathcal E_{\delta_*}$ denote covering
+number by balls of radius $\delta_*$. For $0<\kappa\le\alpha<1$
+there is $\epsilon>0$ such that the following holds for
+sufficiently small $\delta_*$. Let $P$ be smooth from a rectangle
+in $[0,1]^2$ into $[0,1]$, with the four lower bounds in
+\eqref{web} at least $\delta_*^\epsilon$ and $C^3$ norm at most
+$\delta_*^{-\epsilon}$. Suppose $A\times A'$ lies in the rectangle,
+and
+\[
+ \mathcal E_{\delta_*}(A\cap I),\,\mathcal E_{\delta_*}(A'\cap I)
+              \le |I|^\kappa \delta_*^{-\alpha-\epsilon}
+        \quad (|I|\ge \delta_*).
+\]
+Then
+\begin{equation}\label{raz}
+ \mathcal E_{\delta_*}\big\{(x,y,x',y')\in (A\times A')^2:
+         P(x,y)=P(x',y')\big\}\le \delta_*^{-3\alpha+\epsilon}.
+\end{equation}
+
+To prove \eqref{tiny} suppose $B$ is nonempty. A grid interval
+in $B$ and \eqref{pruned} give $p\gtrsim L^{-C} \delta_*/\rho$.
+Consequently $p=\delta_*^{1-\alpha}$ defines $\alpha$ in a compact
+subinterval of $(.23,1)$ depending on $\tau$, since
+$\delta_*\ge R^{-2-2\eps_0}$ and $p\le R^{-\tau}$. Use $\kappa=.2$.
+For $\delta_*\le |I|\le1$ we have $|I|+\rho\ll |I|^{.2}$.
+The grid property and \eqref{pruned} show that
+\[
+ \mathcal E_{\delta_*}(B\cap I)\ll L^C |I|^{.2} \delta_*^{-\alpha}
+                    \quad(|I|\ge \delta_*)
+\]
+by counting intervals of the grid in an enlargement of $I$.
+
+In coordinates $(t,u)$, cover the relevant part of the
+domain by $O(L^C)$ rectangles contained in enlarged regular
+patches. This is possible by the derivative bounds on the
+coordinate change and the angular margins. Shrink rectangles
+as needed by a polynomial factor to keep all three coordinates
+in fixed compact intervals, since they lie there at each
+active point. Thus fixed affine changes in the variables and
+output place them in $[0,1]$. The lower bounds of
+\eqref{web} change by at most fixed factors. Covering numbers
+at comparable scales also change by at most fixed factors.
+Take $A,A'$ to be the restrictions of the transformed $B$
+to the two coordinate intervals. Estimate \eqref{raz} applies
+with a uniform positive saving, allowing all polynomial
+factors in $L$. To justify uniformity, cover the compact
+interval of possible $\alpha$ by finitely many neighborhoods
+of exponents $\alpha_0$ of radii at most
+$\epsilon(\alpha_0,.2)/10$. Apply \eqref{raz} at the center
+of a neighborhood containing $\alpha$, and reduce the
+saving by a fixed factor.
+
+Let $D(z)$ be the density of the pushforward by $P$ of
+Lebesgue measure on $A\times A'$. In the coordinates $(x,z)$,
+$D(z)$ is the integral in $x$ of the indicator of the
+transformed set times the inverse Jacobian. By
+$|P_y|\gtrsim L^{-C}$ and monotonicity,
+\[
+ \int D(z)^2\dv z\ll L^C \delta_*^3 \delta_*^{-3\alpha+\epsilon}.
+\]
+Indeed the integral is bounded by $L^C$ times the volume of
+the image of the equality set in \eqref{raz} under
+$(x,y,x',y')\mapsto (x,x',P(x,y))$. Each covering ball maps
+inside a ball of radius $O(L^C \delta_*)$. Cauchy against the
+indicator of the transformed target $B$ and $|B|\le p$
+now give \eqref{tiny}, since $\delta_*^{3-3\alpha}=p^3$ and
+$\delta_*\le R^{-.565}$. The Jacobian from $(t,\phi)$ to $(t,u)$
+and all patch counts cost only powers of $L$.
+
+\subsection{The trilinear Fourier estimate}
+
+We now prove \eqref{large} and \eqref{sharp}. Make the
+simultaneous change of output variables
+\[
+ D_q(t)=\frac{1-\sqrt{1-2qt}}q,\qquad D_0(t)=t ,
+\]
+and rename the transformed first coordinate $t$. All
+Jacobians are bounded above and below by positive constants
+on the relevant sets. With this convention we have
+\begin{align}
+ D_q(U)&=t-a_q(\phi)+q^2 E_1(t,\phi),&
+       a_q&=a+\tfrac q2(|h_1|^2-a^2),\label{shift1}\\
+ D_q(Z)&=t-b_q(\phi)+q^2 E_2(t,\phi),&
+       b_q&=b+\tfrac q2(|h_2|^2-b^2).\label{shift2}
+\end{align}
+Indeed the original square root becomes $1-qt$, and the
+one in $D_q(U)$ is $|(1-qt)e_\phi+q h_1|$. Taylor's formula
+gives the assertions, with all fixed derivatives of $E_i$
+bounded by powers of $L$ for bounded $t$. The change makes
+the first $t$-dependent correction to the shifts of order
+$q^2$.
+
+Majorize the indicator of $D_q(B)$ by a constant times
+a nonnegative smooth function $b_0$ supported in frequency
+$|\xi|\le C/\delta_*$, satisfying
+\begin{equation}\label{smoothdensity}
+ \|b_0\|_\infty\ll1,\qquad \|b_0\|_1\ll p,\qquad
+ \int_I b_0\ll L^C p (|I|+\rho).
+\end{equation}
+Use the indicator of the set enlarged by $\delta_*$, convolved
+with a band-limited Schwartz probability density at length
+scale $\delta_*$ positive near zero. The enlargement costs a fixed
+factor by the grid assumption and the derivative bounds
+on $D_q$. Integration of translates preserves the last
+bound.
+
+After this majorization in all three places, insert smooth
+nonnegative compact majorants for the first coordinate and
+the regular angular patches. We can dominate the Jacobian
+by a constant. Fourier expand the second and third factors.
+A smooth product cutoff to both frequencies of size at most
+$C/\rho$ gives a contribution $O(L^C p^3)$. Indeed the
+corresponding two low-frequency functions are $O(L^C p)$
+pointwise by \eqref{smoothdensity} applied to dyadic
+enlargements of intervals of length $\rho$.
+
+For the remaining terms use smooth dyadic annuli in
+$(\xi,\eta)$ of size $\lambda$, with
+$c/\rho\le\lambda\le C/\delta_*$. We claim that the cost per
+annulus is at most
+\begin{equation}\label{dyadictri}
+ C L^C(1+\lambda/R^2)^{100}
+   \left(\lambda^{-1/6}p^{11/6}+\rho^{1/4}p^{7/4}
+                           +\lambda^{-1}p^{3/2}\right).
+\end{equation}
+
+First expand
+$e(q^2(\xi E_1+\eta E_2))$ into a Fourier series in the
+three variables $(t,\xi/\lambda,\eta/\lambda)$ on a fixed
+box, after inserting smooth cutoffs equal to one on the
+integration region. The absolute sum of the $C^{10}$ norms
+in $\phi$ of the coefficients is
+$O(L^C(1+\lambda/R^2)^{16})$. This follows by at most
+ten angular derivatives and six integrations by parts in
+the variable of largest Fourier index. Four derivatives of
+the coefficients in the angular variable would already give
+the leading stationary phase term with bounded derivatives.
+The separated factors are modulations or phases of modulus
+one. Thus after allowing the prefactor in \eqref{dyadictri}
+we need to estimate
+\begin{equation}\label{annulus-int}
+ \iint F(-\xi-\eta)G(\xi)H(\eta)m_\lambda(\xi,\eta)
+   \left[\int e(-\xi a_q-\eta b_q)\omega(\phi)\dv\phi\right]
+                           \dv\xi\dv\eta,
+\end{equation}
+where $m_\lambda$ is a smooth annular cutoff and $\omega$
+has bounded derivatives through order ten up to factors
+$L^C$. The functions $F,G,H$ are Fourier transforms of
+copies of $b_0$ with the corresponding translations,
+modulations and smooth cutoff in the first physical factor.
+In particular all three have squared $L^2$ norm $O(p)$.
+Moreover
+\begin{equation}\label{localenergy}
+ \int_I |G(\xi)|^2\dv\xi\ll L^C p^2(1+|I|\rho),
+\end{equation}
+and likewise for $H$. To prove this, majorize $\one_I$ by
+a rescaled smooth bump. Its inverse transform is bounded
+by $C_A |I|(1+|I||x|)^{-A}$. Integrate in the two physical
+variables by absolute values and use \eqref{smoothdensity}
+on intervals of lengths $2^j/|I|$, $j\ge0$. The estimates
+are uniform in the Fourier series indices.
+
+At $q=0$ the angular phase has two simple stationary points
+with critical values $\pm\Phi_0$. Their magnitudes and
+the magnitudes of the second derivatives there are
+$\gtrsim L^{-1}\lambda$ by the determinant bound. Since
+$q\le R^{-1}$ and $L$ grows at most as a power of $\log R$,
+the same holds for $q>0$ small. The critical values
+$\Phi_q$ are homogeneous of degree one in the frequencies,
+each $O(L^C/R)$ close to its corresponding sign of $\Phi_0$
+in fixed derivative norms on the unit annulus. This follows
+by the implicit function theorem near the two simple
+critical points and the explicit sinusoidal derivative away
+from them.
+
+Partition the angular and normalized frequency variables into
+$O(L^C)$ patches isolating these stationary points, with
+all required derivatives costing polynomial factors in $L$.
+The angular integral including $m_\lambda$ has leading terms
+\[
+ \lambda^{-1/2}e(\Phi_q(\xi,\eta))A(\xi/\lambda,\eta/\lambda)
+\]
+with $A$ bounded in $C^2$ up to powers of $L$, and a remainder
+$O(L^C\lambda^{-3/2})$. Indeed, near each stationary point
+take the signed square root of the absolute phase difference
+divided by $\lambda$ as coordinate and use the quadratic
+integral formula in the proof of Proposition~\ref{low}.
+The derivatives of the change of variables and its inverse
+cost only polynomial factors by Taylor's formula and the
+curvature bound. Four integrable derivatives of the resulting
+compact amplitude suffice for the error in that formula.
+Off these patches integrate by parts twice. On the support
+of the annulus,
+\[
+ \iint |F(-\xi-\eta)G(\xi)H(\eta)|\dv\xi\dv\eta
+                              \ll \lambda^{1/2}p^{3/2}
+\]
+by Cauchy on lines of fixed $\xi+\eta$ and then in the sum.
+This gives the last term of \eqref{dyadictri} for the remainder.
+
+For each leading term further localize the support to a
+rectangle on which
+\begin{equation}\label{mixed}
+ |\partial_\xi\partial_\eta(\partial_\xi-\partial_\eta)
+       \Phi_q|\gtrsim L^{-C}\lambda^{-2}
+\end{equation}
+with constant sign. This follows from \eqref{angular},
+since at a regular stationary point for $q=0$ the frequency
+direction is perpendicular to $(a',b')$, and by the
+derivative closeness for $q>0$. The angular margins permit
+rectangles of side lengths $\gtrsim L^{-C}\lambda$,
+with smooth cutoffs and at most polynomial losses.
+
+For the next estimates suppress factors $L^C$. Apply
+Cauchy in $\xi+\eta$, using $\|F\|_2^2\ll p$, and expand
+the resulting square. The squared magnitude of a leading
+term of \eqref{annulus-int} is at most
+\[
+ \frac{Cp}{\lambda}\int
+    \left|\iint G_u(\xi)H_u(\eta)
+          e(\Phi_q(\xi,\eta)-\Phi_q(\xi+u,\eta-u))
+                 A_u(\xi,\eta)\dv\xi\dv\eta\right|\dv u ,
+\]
+with $G_u(\xi)=G(\xi)\overline{G(\xi+u)}$,
+$H_u(\eta)=H(\eta)\overline{H(\eta-u)}$, and $A_u$ the
+product of the corresponding amplitude factors. For
+$|u|\le Q=(\lambda p)^{2/3}$ use
+$\|G_u\|_1,\|H_u\|_1\ll p$. This costs
+$O(Qp^3/\lambda)=O(\lambda^{-1/3}p^{11/3})$.
+
+For $U_0\le |u|\le 2U_0$ above $Q$, the inner integral is
+bounded by
+\[
+ C\lambda U_0^{-1/2}\|G_u\|_2\|H_u\|_2 .
+\]
+In fact the mixed derivative of the phase difference has
+magnitude $\gtrsim U_0\lambda^{-2}$ and constant sign by
+integrating \eqref{mixed} along a segment in the rectangle.
+In normalized coordinates all needed higher derivatives of
+the difference are $O(U_0)$, by smoothness after rescaling.
+The overlap of the rectangle and its translate is a rectangle.
+The kernel of the normalized oscillatory operator composed
+with its adjoint is bounded by $C\min(1,(U_0|x-x'|)^{-2})$
+in the first coordinate. Indeed the gradient difference in
+the second coordinate has magnitude $\gtrsim U_0|x-x'|$
+by the mixed derivative and the next two derivatives are
+$O(U_0|x-x'|)$. Integrate by parts twice. Schur's inequality
+and rescaling prove the asserted bound.
+
+By \eqref{localenergy} and the full squared norm bound,
+\[
+ \int_{|u|\le 2U_0}\|G_u\|_2^2\dv u
+     \ll p^2\min(1,p(1+U_0\rho)),
+\]
+and likewise for $H_u$. Hence Cauchy in $u$ bounds the
+remaining squared cost by
+\[
+ Cp^3\sum_{U_0\ge Q}U_0^{-1/2}\min(1,p(1+U_0\rho))
+   \ll p^4 Q^{-1/2}+p^3(p\rho)^{1/2}.
+\]
+Here $U_0$ doubles at each step. One can split the second
+term in the minimum using
+$\min(1,p+pU_0\rho)\le p+\min(1,pU_0\rho)$
+and sum on each side of $1/(p\rho)$.
+Taking square roots gives \eqref{dyadictri}.
+
+When $\delta_*\ge R^{-.95}$, sum \eqref{dyadictri} geometrically,
+counting the middle term $O(\log R)$ times. This proves
+\eqref{sharp}. For the full range
+$\delta_*\ge R^{-2-2\eps_0}$, the prefactor $(1+\lambda/R^2)^{100}$
+is $O(R^{.02})$. Since $\rho^{1/6}=R^{-.565/6}$, the terms
+besides the low-frequency term sum to $O(L^C R^{-.04})$.
+This proves \eqref{large} and Proposition~\ref{triple}.
+
+\section{Packing configurations from three nearby lattice points}
+\label{sec:packing}
+
+We return to the function $g$ of \eqref{massg}. Keep
+$\rho=R^{-.565}$ and let $T$ be the smallest dyadic number
+at least $\rho^{-1}$. Write $\omega_{d-1}$ for the surface area of the unit
+sphere in $\R^d$. For $y=s\theta$, $s=|y|\ge R$, put
+\[
+ p(y)=(\theta,1/s),\qquad t_k(y)=\frac{s^2-|k|^2}{2s},
+ \qquad k\in\Gamma .
+\]
+Since $F_{p(y)}(x)=(s^2-|y-x|^2)/(2s)$, we have
+\begin{equation}\label{circleid}
+ \cR_{p(y)}h(t_k(y))
+       =\omega_{d-1}s^{d-1}\,(\sigma_{|k|}*(\zeta h))(y)
+                         \qquad (k\ne0).
+\end{equation}
+In fact the radius is $|k|$ and the gradient magnitude
+$|k|/s$ on the level set. The power of this gradient in
+\eqref{coords} cancels the radius factor in the surface
+measure. The identity for measurable inputs
+is understood almost everywhere in $y$, which suffices by
+Fubini. Write $t_k=t_k(y)$ and $p=p(y)$ when unambiguous.
+Choose $D$ fixed so all the profiles from \eqref{coords}
+are supported in $[-D,D]$. Only indices $k$ with
+$|t_k|\le D$ need be considered. There are $O(s^{d-1})$ such
+indices in each coset by lattice separation in the annulus
+$|k|=s+O(1)$.
+
+\subsection{Many large profiles}
+
+\begin{lemma}\label{many}
+Take $2R\le S_0\le R^2$, and let $H\ge2T$ be dyadic. In
+$R\le s<S_0$, outside an exceptional subset of $S$ of measure
+$O(S_0^d/H^{d-1}+R^{-10})$, almost every $y\in S$ has at least
+$c s^{d-1}$ indices from one coset satisfying
+\begin{equation}\label{manyvalue}
+ \left|\cR_p\left(\sum_{T\le n<H}g_n\right)(t_k)\right|\ge c ,
+\end{equation}
+where $c>0$ is fixed.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{low} applied to the radial cutoff
+$\chi$, and Cauchy against $g$,
+\[
+ (\mu_{b_i}*\chi_T*g)(y)=c_\Lambda^{-1}\int g+o(1)
+\]
+uniformly in this range. Inserting $\zeta$ on the smoothed
+source costs a rapidly small error in $R$ by Schwartz decay
+off a fixed enlargement of $\supp g$ and the polynomial
+annulus counts. Consequently the weighted sum over all
+$k$ of the low profiles in \eqref{circleid} is at least
+$\omega_{d-1}s^{d-1}(L_0-w_1\delta_0/3)$ for large $R$, by
+\eqref{massg}. Here the origin makes no contribution since
+the smoothed source has been cut off. The corresponding
+sum of the total profiles for $g$ is at most
+$\omega_{d-1}s^{d-1}(L_0-w_1\delta_0)$ on $S$ by \eqref{upper}.
+
+Let $h=g-\chi_H*g$. The integral over $R\le s<S_0$ of
+\[
+ s^{1-d}\sum_{|t_k|\le D}|\cR_p h(t_k)|^2
+\]
+is $O(S_0^d/H^{d-1}+R^{-10})$. Indeed remove $\zeta$ on the right
+of \eqref{circleid} at negligible cost. For each $k$ use
+$s\asymp |k|$ on its active set and apply Plancherel with
+\eqref{bessel} and $\supp\widehat h\subset\{|\xi|\gtrsim H\}$.
+The integral per index is $O(H^{1-d})$, and there are $O(S_0^d)$
+possible indices. Chebyshev and Cauchy in the $O(s^{d-1})$ active
+indices show that off the stated exceptional set the weighted
+sum of these profiles has absolute value at most
+$\omega_{d-1}s^{d-1} w_1\delta_0/3$.
+
+Subtracting the total and low sums and removing this tail,
+we conclude that the weighted sum for the middle bands in
+\eqref{manyvalue} has magnitude $\gtrsim s^{d-1}$. Each such
+profile is uniformly bounded by \eqref{regular}.
+Pigeonholing first the coset and then the individual sizes
+proves the lemma.
+\end{proof}
+
+We will repeatedly use an upper bound on the number of
+indices in a union of coarse intervals. For any union $E_0$
+of grid intervals of length $\rho$ inside a fixed enlargement
+of $[-D,D]$, uniformly in $y$ and the coset, we have
+\begin{equation}\label{coarse}
+ s^{1-d}\#\{k\in\Lambda+b_i:t_k\in E_0\}\ll |E_0|^{1/2}.
+\end{equation}
+Indeed apply Proposition~\ref{low} with a nonnegative radial
+band-limited Schwartz probability density at scale $1/\rho$,
+for example a normalized squared modulus. The change
+$r\mapsto(s^2-r^2)/(2s)$ has derivative comparable to one
+in absolute value on the relevant radial interval. Each
+counted sphere therefore puts a fixed fraction of its
+smoothed mass in a radial $O(\rho)$ enlargement of the
+corresponding radial set. This enlargement has length
+$O(|E_0|)$. Integrating in polar coordinates and using
+the radial $L^2$ bound in \eqref{annular} gives \eqref{coarse}
+since the polar Jacobian is $O(s^{d-1})$.
+\subsection{Packing large values}
+
+Take a consecutive band list $J$ beginning at or above $T$
+and ending at $n$, and set $g_J=\sum_{k\in J}g_k$. Let
+$0<\lambda<1$ be bounded below by an inverse power of
+$\log R$. Fix a coset $\Lambda+b_i$ and a parameter $p_0$.
+Consider any measurable $Y\subset S$ in the block for which
+\begin{equation}\label{manyJ}
+ |p(y)-p_0|\le c_2\lambda^{C_2}/n,\qquad
+ \#\{k\in\Lambda+b_i:|\cR_{p(y)}g_J(t_k(y))|\ge\lambda\}
+                                    \ge\lambda s^{d-1}
+\end{equation}
+at every $y\in Y$. The constants $c_2,C_2$ will be taken
+sufficiently small and sufficiently large respectively.
+Let $B_0$ be the union of intervals of a grid of width
+$\delta_*=c_3\lambda/n$ meeting the set where
+$|\cR_{p_0}g_J|>\lambda/2$. Write $P=|B_0|$. By
+\eqref{regular}, for sufficiently small $c_3$ we have
+$|\cR_{p_0}g_J|>\lambda/4$ throughout $B_0$. Also every
+index counted in \eqref{manyJ} has a full neighborhood of
+radius $\delta_*$ about $t_k$ in $B_0$, by choosing $c_2$ small.
+All these sets lie in a fixed compact interval.
+
+\begin{lemma}\label{packlemma}
+If $Y$ is nonempty, then
+\begin{equation}\label{minp}
+ P\gtrsim\lambda^C/(n\rho).
+\end{equation}
+There is a union $B\subset B_0$ of intervals of the same
+grid with
+\begin{equation}\label{B}
+ |B\cap I|\ll\lambda^{-C}P(|I|+\rho)
+                        \qquad\text{for all intervals }I,
+\end{equation}
+such that, for $L=C_4\lambda^{-C_4}$ with a fixed large
+constant $C_4$, one has
+\begin{equation}\label{Y}
+ |Y|\ll\lambda^{-C}\max_{h_1,h_2}\cT_{q_0}(B),
+                 \qquad p_0=(\theta_0,q_0),
+\end{equation}
+where the pairs are as in Proposition~\ref{triple}.
+In particular $|Y|\ll\lambda^{-C}P^2$ for every $n$.
+\end{lemma}
+
+\begin{proof}
+Remove from $B_0$ all its grid intervals meeting a coarse
+cell of width $\rho$ in which the density of $B_0$ exceeds
+$C_5\lambda^{-C_5}P$. The union of such cells has length at
+most $C_5^{-1}\lambda^{C_5}$. Discard from the hits in
+\eqref{manyJ} those $t_k$ lying in these cells or within
+three coarse cells of them. By \eqref{coarse} this costs at
+most $\lambda s^{d-1}/10$ hits for $C_5$ sufficiently large.
+Every remaining $t_k$ has its full $\delta_*$-neighborhood in the
+resulting set $B$ since $\delta_*\le\rho$. By covering an interval
+with coarse cells we get \eqref{B}. A single retained grid
+interval gives \eqref{minp}.
+
+We next find $\gtrsim\lambda s^{d-1}$ base indices $k$
+among the remaining hits for which two other hits are
+$k+h_1,k+h_2$ with independent $h_i\in\Lambda$,
+$|h_i|\le C L$, and $k/|k|\notin\mathcal D_L$.
+Partition the directions into $O((s/L)^{d-1})$ cells
+of diameter $O(L/s)$, using a maximal separated net on
+the sphere. Each cell contains $O(L^{d-1})$ active points
+by separation in the annulus $|k|=s+O(1)$. Indeed a
+neighborhood of fixed width of that part of the annulus
+has volume $O(L^{d-1})$, and disjoint balls of a small fixed
+radius about the points fit inside. Cells with fewer than
+$c_6\lambda L^{d-1}$ remaining hits account for at most
+$\lambda s^{d-1}/10$ hits by choosing $c_6$ small.
+
+For $d\ge3$, a collinear subset within one cell has only
+$O(L)$ points by separation, so the other cells contain
+noncollinear triples by the choice of $L$. For $d=2$, if
+all hits on one of the other cells are collinear, the
+extreme points are separated by $\gtrsim\lambda L$.
+The primitive lattice direction along their line has length
+$O(1/\lambda)$ since the diameter is $O(L)$. The angle of
+any hit in this cell is within $O(1/(\lambda L)+L/s)$
+of a perpendicular to that primitive vector. Indeed projection
+of the extreme difference on the radial direction is
+$O(1+L^2/s)$ by the width of the annulus.
+There are $O(\lambda^{-2})$ possible primitive vectors.
+An arc of length $u$ contains $O(su+1)$ active points by
+the same volume argument, so the exceptional neighborhoods
+cost at most $\lambda s/10$ hits by taking $C_4$ large.
+
+In all dimensions discard possible base indices whose
+directions lie in $\mathcal D_L$. The same disjoint-ball
+argument bounds their number by $O(s^{d-1}L^{-10})$, since
+thickening by $O(1/s)$ in direction lies in the neighborhood
+in Proposition~\ref{triple}. Here $L$ is bounded above by a
+fixed power of $\log R$ up to a constant. Thus this discard
+costs at most $\lambda s^{d-1}/10$ hits. In a noncollinear
+cell every base point admits two independent differences
+to other hits in the cell. The latter need not be outside
+the exceptional directions.
+
+For each such base point take a set of rotations $A$ of
+measure $\gtrsim s^{1-d}$ on which $x=y-Ak$ stays in a fixed
+ball. Indeed $A k/|k|$ is uniform on the sphere and one may
+restrict it to a cap of radius $1/s$ about $\theta$.
+The three exact identities
+\begin{equation}\label{identity}
+ t_{k+h}(y)=F_{p(y)}(x-Ah),
+                 \qquad h=0,h_1,h_2,
+\end{equation}
+follow by squaring distances. Replacing $p(y)$ by $p_0$ on
+the right costs at most $C L^2|p(y)-p_0|<\delta_*$ by the choice
+of $c_2,C_2$. Thus all three values with $p_0$ belong to
+$B$. Since $A^{-1}(\theta-qx)=k/s$ for $p(y)=(\theta,q)$,
+the unit direction
+\[
+ e_\phi=\frac{A^{-1}(\theta_0-q_0 x)}{|\theta_0-q_0 x|}
+\]
+lies within $O(|p(y)-p_0|)$ of $k/|k|$. Hence
+$\phi\in\Omega_L$ by the margins in Proposition~\ref{triple}.
+For each $y\in Y$, counting configurations and integrating
+in $A$ thus gives a lower bound $c\lambda$. To see the upper
+bound explicitly, for each pair set
+\[
+ G_{h_1,h_2}(x,A)=\one_{\{|x|\le C\}}\one_{\Omega_L}(\phi)
+      \prod_{h\in\{0,h_1,h_2\}}\one_B(F_{p_0}(x-Ah)).
+\]
+Sum over the pairs and base points, integrate in $y,A$,
+and substitute $y=x+A k$. Then
+\[
+ \lambda |Y|\ll\sum_{h_1,h_2}
+ \iint G_{h_1,h_2}(x,A)
+             \sum_{k\in\Lambda+b_i}\one_Y(x+A k)\dv x\dv A .
+\]
+By \eqref{pack} the inner sum is bounded by a constant.
+Change $x$ to $t=F_{p_0}(x)$ and the transverse coordinates,
+with bounded Jacobian, and use that $e_\phi$ is uniformly distributed on the sphere
+at fixed $x$.
+Since $|\theta_0-q_0x|=\sqrt{1-2q_0t}$,
+the other two profile arguments in the product are exactly
+$U(t,\phi)$ and $Z(t,\phi)$ from Section~\ref{sec:triple}.
+Integrating the bounded transverse variables and absorbing
+the $O(L^{2d})$ pairs proves \eqref{Y}. The pair estimate follows
+from \eqref{pair} without a restriction on $\delta_*$.
+\end{proof}
+
+\section{The tail recurrence and its improvement}
+\label{sec:iteration}
+
+\subsection{Obtaining an initial power}
+
+Let $\sigma=1+\eps_0/4$. Use Lemma~\ref{many} with
+$S_0=R^\sigma$ and $H$ dyadic comparable to $R^{2+\eps_0}$.
+Let $N_*$ be the smallest dyadic number at least $R^{.86}$.
+Divide the bands into the two lists
+\[
+ \mathcal I_1=[T,N_*),\qquad \mathcal I_2=[N_*,H)
+\]
+with only dyadic numbers in the indicated intervals. The
+highest tail exceptional measure is $O(R^{-\eps_0/2})$ since $S_0^d/H^{d-1}\ll S_0^2/H$ for $d\ge2$.
+By the triangle inequality and pigeonholing, for one of
+the two lists $\mathcal I$ at least $c s^{d-1}$ indices of one coset
+satisfy $|\cR_p g_\mathcal I(t_k)|\ge c$, decreasing the
+constant of Lemma~\ref{many} if necessary.
+
+Use Corollary~\ref{decomp} on each list separately, with
+$E=V_\mathcal I$ as in \eqref{bandV}. Assign threshold
+$\lambda_j=c_7(1+j)^{-2}$ to each chain in the $j$th list
+and threshold $\lambda_*=c_8/\log R$ to each individual
+band of the residual chain. Choose the constants small
+enough that
+\[
+ \sum_{j\ge1}\lambda_j+C(\log R)\lambda_*<c/2 ,
+\]
+where $C\log R$ bounds the number of bands. Along the path
+of $p(y)$, some listed chain or some single residual band
+must give the large-value count in \eqref{manyJ} at its
+assigned threshold. Otherwise the union of exceptional
+indices for the separate tests would have size $<cs^{d-1}/2$.
+Outside that union the absolute value of the whole sum
+would be $<c/2$, also by the threshold choice.
+
+For a chain in the $j$th list, refine its last cell into
+$O(\lambda_j^{-C})$ subcells so the first condition in
+\eqref{manyJ} holds with a representative $p_0$ in the same
+cell. The representative is also in all ancestor cells of
+the chain. Thus by \eqref{profileL2} and its length bound,
+the corresponding $P$ of Lemma~\ref{packlemma} satisfies
+\[
+ P\ll \lambda_j^{-2} a_j .
+\]
+Here the rapidly small error is absorbed by
+$a_j\ge R^{-\delta}/2$. The grid size
+$\delta_*=c_3\lambda_j/n$ satisfies $R^{-2-2\eps_0}\le \delta_*\le\rho$
+since $j=O(\log R)$, and \eqref{B} gives \eqref{pruned} with
+$p=P$ up to polynomial losses in $L$. If $P>1$ the
+trivial bound for $\cT_{q_0}$ by a constant suffices.
+By \eqref{large} and \eqref{Y}, after summing over subcells
+and the finitely many cosets, the measure accounted for by this
+chain is
+\[
+ \ll \lambda_j^{-C}(a_j^3+R^{-.04}).
+\]
+By \eqref{listbound} the terms involving $R^{-.04}$ together
+save a fixed power of $R$, since the number of levels is
+$O(\log R)$ and $a_j\gtrsim R^{-.0001}$. The remaining costs
+are
+\begin{align*}
+ \mathcal I_1:\quad&
+ \sum_{j\ge1} (1+j)^C E a_j^2\ll E^3 ,\\
+ \mathcal I_2:\quad&
+ \sum_{j\ge1} (1+j)^C E^2 a_j^{.28}\ll E^{2.28}.
+\end{align*}
+These two bounds have no loss growing with $R$.
+
+For the single bands in the residual chain use representatives
+refining each cell by a factor polynomial in $\log R$.
+Only cells with $\ell(v)\le R^{-\delta}$ occur.
+For these, \eqref{p1} gives $P\le R^{-\delta/2}$, and
+\eqref{p2} bounds the sum of $P^2$ over representatives
+in one band by $O((\log R)^C)$. We used that
+$|\cR_{p_0}g_n|>\lambda_*/4$ throughout $B_0$.
+Apply \eqref{tiny} with $\tau=\delta/2$ and then \eqref{Y}.
+The power saving absorbs all logarithmic factors including
+the number of bands. This step controls small individual
+profile contributions irrespective of the rate of decay of $V$.
+
+Since $f$ is bounded on $S$, we have proved for some $a>0$
+\[
+ m(R)-m(R^\sigma)
+   \ll V_{\mathcal I_1}^3+V_{\mathcal I_2}^{2.28}+R^{-a}.
+\]
+Sum over blocks with initial radii $R^{\sigma^j}$, $j\ge0$.
+The enlarged frequency ranges in \eqref{bandV} have bounded
+overlap independent of $R$. Indeed their endpoints lie
+between fixed powers of the initial radius up to fixed
+factors, and the logarithms of these radii form a geometric
+progression with ratio $\sigma>1$. The additive $R^{-1}$
+terms in \eqref{bandV} sum geometrically or faster.
+Using $\sum x_i^b\le(\sum x_i)^b$ for $x_i\ge0$, $b\ge1$,
+and decreasing $a>0$ if necessary, we conclude that
+\begin{equation}\label{physical}
+ m(R)\ll V(c'R^{.565})^3+
+                     V(c'R^{.86})^{2.28}+R^{-a}
+\end{equation}
+for fixed $c'>0$.
+
+Proposition~\ref{sample} and monotonicity now imply, for
+some $C>0$ and a possibly smaller $a>0$,
+\begin{equation}\label{rec}
+ m(R)\le C\big(m(R^{.338})^3+
+                      m(R^{.514})^{2.28}+R^{-a}\big).
+\end{equation}
+Here $.599\cdot.565>.338$ and $.599\cdot.86>.514$.
+As $.338\cdot3>1$ and $.514\cdot2.28>1$, we obtain
+$m(R)\ll R^{-\alpha}$ for some $\alpha>0$.
+For detail, choose $D>0$ so small that
+$C(D^3+D^{2.28})<D/2$. Take $R_0$ large enough for
+\eqref{rec}, $m(R_0)\le D/2$ and $CR_0^{-a/2}\le D/2$.
+Choose $0<\alpha<a/2$ with $R_0^{\alpha/.338}\le2$.
+Then $m(R)\le D R^{-\alpha}$ for
+$R_0\le R\le R_0^{1/.338}$. If this bound holds up to
+$X$ in place of $R_0^{1/.338}$, \eqref{rec} extends it
+to $X^{1/.514}$, proving the claim.
+
+\subsection{Increasing the exponent to one}
+
+Suppose $m(R)\ll R^{-\alpha}$ with $0<\alpha\le1$. We
+claim that the same bound holds with exponent $1.005\alpha$.
+Take $S_0=2R$ and $H$ dyadic comparable to $R^6$ in
+Lemma~\ref{many}, so the highest tail exception costs
+$O(R^{-4})$. Use just single bands with threshold
+$c_8/\log R$ for each. The same pigeonholing as before gives
+\eqref{manyJ} for such a band, refining cells by factors
+polynomial in $\log R$.
+
+For a fixed band write $n=R^u$. Retain only representatives
+whose set $Y$ in Lemma~\ref{packlemma} is nonempty and let
+$P_i$ be their corresponding values of $P$. In the next
+estimates $\lesssim_{\log}$ permits factors bounded by a
+fixed power of $\log R$. With $\gamma=.599\alpha$,
+Proposition~\ref{sample} and Lemma~\ref{single} give
+\begin{equation}\label{powbounds}
+ \max_i P_i\lesssim_{\log} R^{-\gamma u},\qquad
+ \sum_i P_i^2\lesssim_{\log} R^{-2\gamma u},\qquad
+ \sum_i P_i\lesssim_{\log} R^{-\gamma u}
+                        \quad(u\le.86).
+\end{equation}
+The first two bounds apply throughout the range up to
+$H$ and the third applies for $u\le.86$. By \eqref{minp},
+\begin{equation}\label{ubound}
+ \gamma u\le u-.565+o(1)
+\end{equation}
+whenever there is an active representative. If $u\ge.86$,
+the pair bound of Lemma~\ref{packlemma} gives a measure saving
+with exponent $2\gamma u>1.03\alpha$ up to logarithms.
+
+For $.565\le u\le.86$ we can apply \eqref{sharp}, since
+$\delta_*\ge R^{-.95}$ for large $R$. Each $P_i\le1$ for large $R$.
+The leading term $P_i^3$ after summation by
+\eqref{powbounds} gives exponent
+$3\gamma u\ge1.015\alpha$. Each other term
+$\rho^\kappa P_i^b$ gives exponent $.565\kappa+b\gamma u$,
+apart from logarithms. By \eqref{ubound},
+\[
+ \alpha-b\gamma u\le
+      \max\big(0,(\tfrac{1}{.599u}-b)(u-.565)\big)+o(1).
+\]
+For each of
+\[
+ (b,\kappa)=(11/6,1/6),\qquad(7/4,1/4),\qquad(3/2,1),
+\]
+the maximum over $u>0$ of the product on the right is
+$(\sqrt{1/.599}-\sqrt{.565b})^2$, less than
+$.565\kappa-.018$. This follows by the arithmetic-geometric
+mean inequality after expanding the product. The three differences between $.565\kappa$ and the respective
+maxima exceed $.0189,.0526,.427$.
+Thus the losses from logarithms and the number of bands
+are absorbed. Summation over the dyadic physical annuli
+gives the claimed power $1.005\alpha$. Finitely many
+iterations reach $\alpha=1$.
+
+\subsection{The contradiction}
+
+At $\alpha=1$ we have $\gamma=.599$, so \eqref{ubound}
+forces $u\ge .565/.401-o(1)$. The pair bound in
+\eqref{powbounds} alone now gives an exponent at least
+$2(.599)(.565)/.401-o(1)>1.68$. Summing gives
+$m(R)\ll R^{-1.5}$.
+
+By the second case of \eqref{sample2} we may now take
+$\gamma=.79$ in the first two bounds of \eqref{powbounds}.
+The same argument gives \eqref{ubound}, forcing
+$u\ge .565/.21-o(1)$. The pair bound yields an exponent
+at least $2(.79)(.565)/.21-o(1)>4.2$ before the
+$O(R^{-4})$ exception. This proves $m(R)\ll R^{-2.1}$
+after summation. A last application of \eqref{sample2}
+gives $V(N)\ll N^{-\gamma}$ for some $\gamma>1$.
+
+Choose $1<\gamma'<\min(\gamma,2)$. Dyadic summation gives
+$\int |\xi|^{\gamma'}|\widehat g(\xi)|^2\dv\xi<\infty$, so
+Plancherel gives
+\[
+ \|g(\cdot+h)-g\|_2^2\ll |h|^{\gamma'}.
+\]
+On the ball where $\varphi=1$, the pointwise inequality
+\[
+ |f(x)-f(y)|^2\ge\delta_0^2|\one_S(x)-\one_S(y)|
+\]
+holds almost everywhere, and also at $y=x+h$ for almost
+every $x$ for each fixed $h$. Hence on any relatively compact
+subball the $L^1$ translation difference of $\one_S$ is
+$O(|h|^{\gamma'})$ for small $h$. Dividing by $|h|$ and
+passing to the limit against compactly supported tests
+shows that all distributional first derivatives vanish
+in the ball. A locally integrable function with this property
+is almost everywhere constant there, as follows by mollifying
+on successively larger interior balls. This contradicts our
+choice of $\varphi$. The proof of Theorem~\ref{weighted},
+and hence of Theorem~\ref{main}, is complete.
+\hfill$\square$
+
+\section{Tiling on an open set of rotations}
+\label{sec:local}
+
+The preceding proof allows a local version in the rotation
+variable.
+
+\begin{theorem}\label{local}
+For every nonempty open subset $U\subset SO(d)$,
+Theorems~\ref{main} and~\ref{weighted} still hold with the
+almost-everywhere condition imposed only on $\R^d\times U$.
+For fixed data as in Theorem~\ref{weighted}, the rotations
+$A$ for which \eqref{tile} holds for almost every $x$ form
+a closed nowhere dense set.
+\end{theorem}
+
+\begin{proof}
+Suppose the identity holds on $\R^d\times U$ up to a null
+set. We detail the changes needed in Sections~\ref{sec:sample},
+\ref{sec:low} and~\ref{sec:packing}. Now \eqref{pack} and the
+Parseval estimate for tails are available for almost every
+rotation in $U$, and \eqref{weight} holds throughout $U$.
+Fix a smooth nonnegative probability density $w(A)$ supported
+compactly in $U$, positive at $A_0\in U$, and put
+\[
+ a(\beta,\theta)=\int_{A\beta=\theta} w(A)\dv A_{\beta,\theta}
+       \qquad(\beta,\theta\in\mathbb S^{d-1}).
+\]
+Here $\dv A_{\beta,\theta}$ is the translate of Haar probability
+on the stabilizer of $\beta$. The function $a$ is smooth,
+as is seen by choosing rotations in local smooth coordinates,
+and $a(\beta,A_0\beta)>0$.
+
+\paragraph{Fourier sampling.}
+Choose finitely many pairs of open spherical caps $(B_j,C_j)$ so
+that $a$ is bounded below by a positive constant on each
+$B_j\times C_j$ and smaller output caps inside $C_j$ cover the
+sphere. This is possible by the positivity just noted and
+compactness. In the plane take the centers of the $B_j$
+perpendicular to primitive dual lattice rows. These directions
+are dense since primitive directions of $\Z^2$ are dense and
+an invertible linear map induces a homeomorphism on directions.
+
+Use a smooth partition of each passband $P_K$ into finitely
+many pieces supported in the smaller output caps, with the
+sum of squared moduli of their symbols equal to $|p_K|^2$,
+where $p_K$ denotes the original symbol. For each piece repeat
+the proof of Proposition~\ref{sample}, choosing $P_K^+$ supported
+in $C_j$ in direction and still one on a fixed enlargement
+of the piece. All multiplier derivatives have the same
+bounds after rescaling. For $\nu$ in \eqref{sampleU} choose
+a smooth angular weight $\omega$ of mean one supported in $B_j$.
+For the narrow weights in the plane use exactly the construction
+in Section~\ref{sec:sample}, in the coordinates of the chosen
+row, which places the support in $B_j$ for large $N$.
+Elsewhere take a fixed smooth angular weight supported in $B_j$.
+
+In \eqref{far} and in $\langle f,U_K\rangle=0$ we may represent
+the spherical integration at $|k|$ by $\xi=Ak$ with the density
+\[
+ \frac{w(A)}{a(k/|k|,Ak/|k|)}.
+\]
+Indeed disintegration gives the desired equality on the support
+of the angular cutoffs, where the denominator is bounded away
+from zero. Thus Cauchy and Parseval use only the rotations
+allowed by the hypothesis. In the narrow case the integration
+by parts off $Y_I$ concerns the original spherical integral
+before this substitution. The proofs of \eqref{row} and
+\eqref{near} need no further changes, as the angular
+localizations leave the radial derivative bounds intact.
+
+For \eqref{unweighted} with fixed smooth $\omega$, perform
+Poisson summation before averaging over rotations, including
+the multiplier $\omega(A^{-1}\xi/|\xi|)$ on the band.
+For $v\in\Lambda+b_i-b_j$ the multiplier on $P_K^+h_K$ after
+averaging is, up to the original scalar weight,
+\[
+ \int_{SO(d)} e(-\xi\cdot Av)\omega(A^{-1}\xi/|\xi|)\dv A
+ =\int_{\mathbb S^{d-1}}e(-|\xi|\tau\cdot v)\omega(\tau)
+    \dv\sigma_1(\tau).
+\]
+This calculation uses full angular integration in the original
+definition of $U_K$. For $v=0$ the multiplier is one. Otherwise
+it is $O((K|v|)^{-(d-1)/2})$ by the two-pole proof of
+\eqref{sphere}. For localization use the left side, since before
+averaging the smooth band kernel is translated by $Av$
+and has uniform Schwartz bounds after rescaling and recentering.
+The same count, Cauchy and Plancherel give
+\eqref{unweighted}. Summing over the finitely many pieces
+proves Proposition~\ref{sample}.
+
+\paragraph{Averages on distant annuli.}
+In the physical averages and profiles below, we use the reflected
+coset $\Lambda-b_i$ for the index $k$ in place of $\Lambda+b_i$.
+This gives $y-Ak$ in the convolutions by reindexing \eqref{tile}
+and does not require the rotation law to be symmetric. The bound
+\eqref{pack} with $x+Ak$ for this reflected coset follows from
+the original bound at $x-2Ab_i$, a translation preserving
+null sets for each $A$. The estimates for a fixed offset
+apply with either sign.
+
+In addition to Proposition~\ref{low} use its version for
+\[
+ \mu_z^w=\sum_{k\in\Lambda+z}\int w(A)\delta_{Ak}\dv A .
+\]
+Estimate \eqref{annular} holds at $r\theta$ uniformly in the
+unit direction $\theta$, also after any fixed number of
+directional derivatives on the sphere applied to the discrepancy.
+Indeed, on the Poisson side replace the spherical Fourier
+transform for a nonzero dual vector $\lambda$ by
+\[
+ \int_{\mathbb S^{d-1}}e(r|\lambda|\theta\cdot\tau)
+                         a(\lambda/|\lambda|,\tau)\dv\sigma_1(\tau).
+\]
+With this positive phase the character multiplying the integral
+in Poisson summation is $e(-z\cdot\lambda)$.
+Locally rotate $\theta$ to a pole, so the derivatives in
+$\theta$ fall on the amplitude. The proof of \eqref{sphere}
+gives the same bounds with smooth angular parameters. For
+$d\ge3$ the absolute grouping proof is unchanged. For $d=2$
+the two leading terms now have smooth factors depending on
+$\lambda/|\lambda|$ and $\theta$. Multiplying the initial angular
+partition $w_h$ in Lemma~\ref{short} by such a factor preserves
+all support and derivative bounds used after the insertion of
+that partition, and the remainder estimate is uniform as well.
+
+By Sobolev on the sphere, the radial integral of the squared
+supremum of the discrepancy in direction tends to zero.
+In particular
+$(\mu_z^w*\chi_T*g)(y)=c_\Lambda^{-1}\int g+o(1)$ uniformly
+as in Section~\ref{sec:packing}, by Cauchy and polar integration
+over the fixed source ball centered at the origin. The area
+cut out of any sphere about $y$ by this ball is uniformly bounded.
+For \eqref{coarse} retain the original unweighted version of
+Proposition~\ref{low}.
+
+\paragraph{Selecting and packing profiles.}
+For $y=s\theta$, each active $k\ne0$ and bounded $h$, we have
+\begin{align*}
+ &\omega_{d-1}s^{d-1}\int w(A)(\zeta h)(y-Ak)\dv A\\
+ &\qquad =a(k/|k|,\theta)\cR_{p(y)}h(t_k(y))
+                         +O(s^{-1}\|h\|_\infty).
+\end{align*}
+In fact \eqref{circleid} now inserts
+$a(k/|k|,(y-x)/|k|)$ on the level surface, differing from
+the displayed coefficient by $O(1/s)$ on the fixed support.
+Apply this to $g$, its low frequencies, the middle sum and
+the high remainder. Their supremum norms stay bounded by the
+uniform $L^1$ norms of the kernels. Use \eqref{upper} in its
+version averaged against $w$, the weighted low-frequency
+estimate just proved, and the original high-remainder square
+bound of Lemma~\ref{many}, with bounded coefficients on the
+individual terms. The new errors sum to $O(s^{d-2})$.
+Thus Lemma~\ref{many} holds for the ordinary profiles, with
+the additional restriction
+\[
+ a(k/|k|,\theta)\ge c'
+\]
+for a fixed $c'>0$, since the profiles are bounded and there are
+only $O(s^{d-1})$ active indices. Retain this restriction
+when passing to subchains or single bands and in \eqref{manyJ}.
+
+In Lemma~\ref{packlemma}, integrate against $w(A)\dv A$.
+The lower bound $\gtrsim s^{1-d}$ for each selected base
+index holds because the conditional density for $k/|k|$ stays
+bounded below on the cap of radius $1/s$ around $\theta$.
+Now use \eqref{pack} on $U$ and bound $w$ by its supremum
+after applying \eqref{pack}. The same unrestricted integral
+for the triple gives \eqref{Y}. Sections~\ref{sec:chains}
+and~\ref{sec:triple} concern the ordinary profiles, so all
+their estimates apply. The iteration of
+Section~\ref{sec:iteration} gives the contradiction.
+
+Finally, if even one rotation is a tiling rotation then $f$
+is integrable with the mass in \eqref{mass}. A rotation is then
+a tiling rotation exactly when \eqref{weight} holds for
+every nonzero $k$ in the dual lattice, by uniqueness of Fourier
+coefficients for the integrable periodization on the torus.
+This is a closed family of conditions by continuity.
+Empty interior follows from the assertion just proved.
+\end{proof}
+
+
+\section*{AI assistance and verification}
+
+OpenAI Codex generated the mathematical argument and proofs,
+tested identities and parameter inequalities, screened the
+literature and assisted with manuscript preparation.
+The companion script \texttt{verify.py} checks exact arithmetic
+and finite examples of identities used in the proof.
+The analytic proof does not depend on those checks.
+This is an unrefereed preprint. Independent human review of
+the proofs and of priority remains outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 22:35:54 UTC.\\
+Published 30 December 2026, 23:08:57 UTC (30 December, 15:08:57 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/steinhaus-periodic}{Source and verification files at \texttt{problems/steinhaus-periodic}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\small
+\bibitem{CM}
+W.~K.~Chan and R.~D.~Mauldin,
+\href{https://sites.math.unt.edu/~mauldin/papers/no140.pdf}{Steinhaus
+tiling problem and integral quadratic forms}, Proc. Amer. Math. Soc.
+\textbf{135} (2007), 337--342.
+\bibitem{JM}
+S.~Jackson and R.~D.~Mauldin,
+\href{https://doi.org/10.1090/S0894-0347-02-00400-9}{On a lattice
+problem of H.~Steinhaus}, J. Amer. Math. Soc. \textbf{15}
+(2002), 817--856.
+\bibitem{KW}
+M.~N.~Kolountzakis and T.~Wolff,
+\href{https://doi.org/10.1112/S0025579300007750}{On the Steinhaus
+tiling problem}, Mathematika \textbf{46} (1999), 253--280.
+\bibitem{planar}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/steinhaus/steinhaus.pdf}{The measurable planar Steinhaus problem},
+preprint (2026).
+\bibitem{higher}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/steinhaus-lattices/steinhaus-lattices.pdf}{The measurable Steinhaus problem for arbitrary lattices in dimension at least three},
+preprint (2026).
+\bibitem{RZ}
+O.~E.~Raz and J.~Zahl,
+\href{https://doi.org/10.1007/s00039-024-00664-z}{On the dimension
+of exceptional parameters for nonlinear projections, and the
+discretized Elekes--R\'onyai theorem}, Geom. Funct. Anal.
+\textbf{34} (2024), 209--262.
+See also \href{https://arxiv.org/abs/2108.07311v3}{arXiv:2108.07311v3},
+Proposition 3.4.
+\end{thebibliography}
+\end{document}
