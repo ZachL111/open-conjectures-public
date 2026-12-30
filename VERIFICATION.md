@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-30T00:00:30Z` (`2026-12-29T16:00:30-08:00`)
+Last updated: `2026-12-30T00:03:29Z` (`2026-12-29T16:03:29-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 209 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 210 PDFs from LaTeX source, re-verify all 61 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -830,6 +830,14 @@ Run `sh verify.sh` in each paper directory with Python 3.10 or newer. Both use t
 | [208. Unbiased prime number races and rigidity of limiting laws](problems/prime-race-rigidity/) | Enumerates normalized triples, checks congruence fibers and selected prime-power factorizations, and compares Gaussian angles with quadrant probabilities. |
 | [209. Leaders and sharp thresholds in prime number races](problems/prime-race-leaders/) | Tests the conductor formula, congruence classes, entropy bounds, extremal constructions and Gaussian ordering calculations. The optional source audit locates the pinned challenge statements. |
 
+### Preprint 210
+
+Run `sh verify.sh` in the paper directory with Python 3, NumPy and SciPy. Add `--build` to check a temporary Tectonic rebuild. See [the audit](problems/cusp-random-waves/AUDIT.md) for the scope of each calculation.
+
+| Paper | Checks |
+|---|---|
+| [210. Random waves high in the modular cusp](problems/cusp-random-waves/) | Checks 11,134 arithmetic identities, phase determinants, two-center sampling, the logarithmic fourth-moment coefficient and bounded Airy windows at orders 6, 8 and 10. These tests do not verify spectral limits. |
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -847,4 +855,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 209 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 210 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

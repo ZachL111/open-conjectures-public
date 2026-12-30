@@ -1,0 +1,1558 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.00in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Random waves high in the modular cusp},pdfauthor={Zachary J. Lewis (prepared with OpenAI Codex)}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Random waves in the cusp}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\st}{\mathrm{ST}}
+\newcommand{\pl}{\mathrm{pl}}
+\newcommand{\sg}{\epsilon_f}
+\newcommand{\repo}[2]{\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/#1}{#2}}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Random waves high in the modular cusp\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 30 December 2026, 00:03:29 UTC (29 December, 16:03:29 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+Choose a point at height $ts/(2\pi N)$ on the modular surface, with $1<s<2$
+and $N\to\infty$ more slowly than any power of $t$. For a density-one
+family of Hecke--Maass forms of spectral parameter $t$, we obtain Berry's
+Gaussian plane wave as the local limit at wavelength scale. At a
+typical height we characterize the horizontal sampling measures giving
+this law. An interval works exactly when it contains a growing number
+of wavelengths. Every fixed absolute moment then converges in probability
+over heights. We give a uniform version on vertical lines, with a reflected covariance determined
+by the Hecke eigenvalues. For a uniform horizontal coordinate the fourth
+moment has an additional term concentrated near Bessel turning points.
+It changes size at $N\asymp\log t\log\log t$. At that scale its limiting
+distribution over forms is given by a random Euler product. For higher
+even moments we obtain a joint law involving Airy integrals and Catalan
+numbers. A zero-density
+argument reduces the exceptional set in a shorter range of heights.
+We state separately the extensions to every form under hypotheses on
+automorphic $L$-functions. The fixed-region random wave conjecture remains open.
+\end{abstract}
+
+\section{The question and the results}
+Let $X=\mathrm{PSL}_2(\Z)\backslash\mathbb H$ and
+$\dd\mu=(3/\pi)y^{-2}\dd x\dd y$. Take real Hecke--Maass cusp forms $f$
+of level one with $\int_X f^2\dd\mu=1$ and eigenvalue $1/4+t^2$.
+Write $\F_T$ for a Hecke basis in $T<t\le 2T$, counting each form once.
+Signs of the basis vectors will play no role. Write $e(z)=e^{2\pi iz}$.
+
+Let $W$ be the centered real Gaussian field on $\R^2$ with covariance
+\[
+ \E W(P)W(Q)=J_0(|P-Q|)=
+ \frac1{2\pi}\int_0^{2\pi}\cos\big((P-Q)\cdot(\cos a,\sin a)\big)\dd a .
+\]
+For $P=(u,v)$ use the coordinates
+\begin{equation}\label{chart}
+ F_{f,x,y}(P)=f\big(x+yu/t+i y(1+v/t)\big).
+\end{equation}
+Each fixed disk lies in the chart for large $t$. Convergence of fields
+means weak convergence in $C^\infty_{\loc}(\R^2)$.
+One may cut off smoothly below $v=-t/2$ to define the field everywhere.
+
+\begin{conjecture}[Berry, modular surface formulation]\label{berry}
+For a point sampled with normalized area in a fixed regular region of
+positive area, the fields \eqref{chart} converge in law to $W$ along
+a density-one family of eigenfunctions.
+\end{conjecture}
+
+This is a local version of the random wave prediction
+\cite{berry,hr,ing}. We use the upper half-plane frame in a fundamental
+domain. The limiting law is invariant under rotations. The assertion
+with every Hecke form is a stronger question. Here we change the region
+of observation. Throughout the paper
+\begin{equation}\label{scale}
+ N\longrightarrow\infty,\qquad \log N=o(\log T),\qquad
+ y=\frac{ts}{2\pi N},\qquad s\sim w(s)\dd s ,
+\end{equation}
+where $w\ge0$ is smooth of integral one and compactly supported in $(1,2)$.
+Write $F=F_{f,x,y}$ and take $x$ uniform modulo one, independent of $s$,
+unless specified otherwise. The area of this band is $O(N/t)$.
+The sampling law renormalizes it to probability one.
+
+\begin{theorem}[Local limit]\label{local}
+For each prescribed $N=N(T)$ as in \eqref{scale}, one can discard
+$o(T^2)$ members of $\F_T$ so that, along every remaining sequence,
+\[
+ (s,F)\ \Longrightarrow\ (s,W),
+\]
+where $W$ is independent of $s$. For $0<p<4$,
+$\E_{x,s}|F(0)|^p\to\E|W(0)|^p$. For every $p>4$ these moments tend
+to infinity, with order $t^{(p-4)/6+o(1)}$.
+\end{theorem}
+
+The expectation here is over the point for a single form.
+The distribution statements in Theorems~\ref{four}
+and~\ref{highlaw} also average over forms. Set
+\begin{equation}\label{notation}
+ D_f=\frac{L(1,\Sym^2 f)}{\zeta(2)},\qquad
+ b_n=\frac{\lambda_f(n)}{\sqrt{N D_f}},\qquad
+ s_n=\frac Nn,\qquad
+ M_4(f,N)=\E_{x,s}|F(0)|^4 ,
+\end{equation}
+where $\lambda_f(1)=1$ in the unitary normalization. Extend $w$ by zero.
+
+\begin{theorem}[Fourth moment]\label{four}
+Under the same conditions and on the same family,
+\begin{equation}\label{fourth}
+ M_4(f,N)=3+\frac{3\log t}{\pi^2}
+       \sum_{n\ge1}s_n^3 w(s_n)b_n^4+o(1).
+\end{equation}
+The error is additive even when the sum times $\log t$ is unbounded.
+Give $\F_T$ uniform counting measure and put $a_T=(\log T)(\log N)/N$.
+There are nonnegative random variables $R_T$ on this family such that
+\begin{equation}\label{transition}
+ M_4(f,N)=3+\frac{3}{\pi^2}\left(\int s w(s)\dd s\right)a_T R_T
+              +o_{\Prob}(1),
+ \qquad R_T\Longrightarrow R .
+\end{equation}
+Here $R$ is the random Euler product in \eqref{prod}. Its logarithm has
+a smooth density with support $\R$. In particular, the fourth moment
+tends to $3$ in probability if $a_T\to0$ and tends to infinity in
+probability if $a_T\to\infty$. For $N\sim c\log T\log\log T$ with $c>0$,
+the limiting law is that of $3+3R\int sw(s)\dd s/(\pi^2c)$.
+\end{theorem}
+
+For instance, $N=(\log T)^{1/2}$ gives a Gaussian field limit and a
+diverging fourth moment. This follows even from \eqref{fourth} by
+Cauchy's inequality on a subinterval where $w>0$ and the coefficient
+estimate below. The exceptional heights are too infrequent to affect
+convergence in law.
+
+\subsection{Vertical lines}
+Let $\sg=1$ for even forms and $-1$ for odd forms under $x\mapsto-x$.
+For each $x$ choose a reduced approximation
+\begin{equation}\label{approx}
+ 2x=a/q+\beta,\qquad 1\le q\le\sqrt N,\qquad
+ |\beta|\le 2/(q\sqrt N),\qquad \xi=N\beta .
+\end{equation}
+Dirichlet approximation supplies one. Define $B_1=1$ and extend
+multiplicatively from
+\begin{equation}\label{B}
+ B_{p^j}=p^{-j}\frac{\lambda_f(p^{2j})-p^{-1}\lambda_f(p^{2j-2})}
+                             {1+p^{-1}}\qquad(j\ge1).
+\end{equation}
+This is Young's factor $B_q(1,f)$ from \cite[(8.1)]{young}.
+Let $P=(u,v)$, $Q=(u',v')$, and put
+\[
+ Q_s^*=(-u'-2\pi\xi/s,v'),\qquad
+ K_s(P,Q)=J_0(|P-Q|)+\sg B_q J_0(|P-Q_s^*|).
+\]
+Write $G_s$ for the centered Gaussian field with this conditional
+covariance given $s$. Indeed $|B_q|\le1$ by Lemma~\ref{euler}.
+For the reflection $I_s Q=Q_s^*$, take independent copies of the
+even and odd projections $(W\pm W\circ I_s)/\sqrt2$ with multipliers
+$\sqrt{(1\pm\sg B_q)/2}$, respectively, and add.
+
+\begin{theorem}[Uniform vertical law]\label{vertical}
+On the family in Theorem~\ref{local}, fix $x$ and randomize only $s$.
+The bounded Lipschitz distance between the laws of $(s,F)$ and
+$(s,G_s)$ tends to zero uniformly in $x$ and the choice in
+\eqref{approx}. This holds on every fixed disk with any fixed
+$C^k$ norm. Uniformly with $c_n=\cos(2\pi nx)$ for even forms
+and $c_n=\sin(2\pi nx)$ for odd forms, one has
+\begin{align}
+ \E_s |F(0)|^2 &=\int w(s)K_s(0,0)\dd s+o(1),\label{vert2}\\
+ \E_s |F(0)|^4 &=3\int w(s)K_s(0,0)^2\dd s
+  +\frac{8\log t}{\pi^2}\sum_n s_n^3w(s_n)b_n^4 c_n^4+o(1).
+ \label{vert4}
+\end{align}
+\end{theorem}
+
+On a fixed irrational line $q\to\infty$, so the ordinary plane wave
+returns. On the imaginary axis an odd form vanishes at the center and
+an even form has limiting variance two. For $2x=a/p$ in lowest terms
+the variance is $1+\sg(\lambda_f(p)^2/(p+1)-1/p)+o(1)$ when $p$ is prime.
+It can depend on the form. The covariance compares with Young's
+prediction \cite[Conjecture 1.3]{young} since $t\beta/y=2\pi\xi/s$.
+His segment stays fixed. Our segment moves up the cusp.
+
+\subsection{Sampling along a single horocycle}
+Choose a probability measure $\mu_T$ on $\R/\Z$ before sampling $s$.
+It may depend on the form. Let $\mathcal L_s$ be the law of $F$ under
+$x\sim\mu_T$ at that height. The following result concerns the law
+one sees on one horizontal curve. The randomness of $s$ tells us how
+often this law is close to the Gaussian law.
+
+\begin{theorem}[Horizontal sampling]\label{horizontal}
+On the family of Theorem~\ref{local}, the following are equivalent
+along any sequence of forms.
+\begin{enumerate}
+\item $\displaystyle\sup_{a\in\R/\Z}\mu_T([a,a+1/N])\longrightarrow0$.
+\item $\mathcal L_s$ converges weakly to the law of $W$ in probability
+over $s$, in the smooth local topology.
+\item The conditional law of $F(0)$ converges weakly to the standard
+normal law in probability over $s$.
+\end{enumerate}
+Under these conditions all fixed joint moments of field values converge
+in probability to the corresponding moments of $W$. In particular,
+for each fixed $p>0$,
+\[
+ \int |F(0)|^p\dd\mu_T(x)
+   \ \xrightarrow{\Prob_s}\ \E|W(0)|^p .
+\]
+\end{theorem}
+
+For uniform measure on any prescribed interval of length $\ell_T$,
+the condition is precisely $N\ell_T\to\infty$. No uniform assertion
+over intervals selected after seeing $s$ is intended. For the whole
+circle, even the sixth moment tends to 15 in probability over $s$,
+although its average over $s$ tends to infinity.
+This is a moving-height version of the prediction of Sarnak
+\cite[point 4]{sarnak}, also discussed by Young
+\cite[after Conjecture 1.4]{thinyoung}.
+
+\subsection{Exceptional forms and hypotheses}
+Put $U_T=\exp(\log T/\sqrt{\log\log T})$. Use two classical hypotheses.
+\begin{itemize}
+\item[(H)] GRH for $L(z,\Sym^2 f\otimes\chi)$ and $L(z,\chi)$
+for all primitive Dirichlet characters $\chi$, including the trivial one.
+\item[(P)] The two unramified parameters of $f$ at each prime have
+modulus one.
+\end{itemize}
+\begin{theorem}[Smaller exceptional sets]\label{all}
+Suppose \eqref{scale} holds.
+\begin{enumerate}
+\item If $N\ge U_T$, Theorem~\ref{local} and \eqref{fourth} hold after
+discarding $O_\varepsilon(T^\varepsilon)$ forms for each fixed
+$\varepsilon>0$. On the same family \eqref{vert2}, \eqref{vert4}
+and the vertical law hold for $x=0$ with $q=1$.
+\item Under (H), for $N\ge U_T$ the same conclusions hold for every
+form, including Theorem~\ref{vertical} for every $x$ and
+Theorem~\ref{horizontal} for every prescribed sampling sequence.
+\item Under (P) and GRH for the untwisted $L(z,\Sym^2 f)$,
+the conclusions of part 1 hold for every form if
+$\log N/(\log\log T\log\log\log T)\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+Theorems~\ref{local}--\ref{horizontal},
+Theorem~\ref{all}(1) and Theorem~\ref{highlaw} use established inputs.
+Our use of the proposed Langlands results is confined to the
+interpretation of the hypotheses in parts 2 and 3, discussed in
+Section~\ref{scope}. The exceptional set in part 1 is an upper bound.
+We cannot conclude from it that the set is empty.
+
+\subsection{Prior work}
+Humphries and Khan \cite{hk} treat dihedral forms. Zhu
+\cite{zhu} announces the fourth moment for level one against fixed
+bounded continuous weights and estimates the cusp contribution in
+Sections 9.5--9.6. Our sampling law relative to $\dd\mu$ has density $ts^2w(s)/(6N)$
+in the cusp. Thus a fixed-weight error need not survive normalization.
+Ghosh, Reznikov and Sarnak \cite{grs} use the same Bessel transition
+in their study of zeros. Young gives the rational correction to the
+second moment and explains the principal-character calculation.
+Sun and Zhang \cite{sz} consider the fixed imaginary axis under
+generalized Lindel\"of. These statements do not supply the law of
+the rescaled field in \eqref{scale}. We use the local weak limit
+viewpoint of Ingremeau \cite{ing}. Our argument averages the vertical
+phases for a single form and then computes what survives at the turning
+points.
+
+For shrinking sets at infinity in the holomorphic case see
+Nordentoft, Petridis and Risager \cite{npr}. Earlier work of Hejhal
+and of Hejhal and Str\"ombergsson relates high global moments to the
+Bessel transition, as explained in \cite[Section 1.1.2]{hum}.
+The present threshold of four concerns a renormalized moving band.
+For power sums of Hecke eigenvalues see Wu and Xu \cite{wuxu},
+and in the regular algebraic setting Yang and Yang \cite{yang}.
+We study the distribution of short sums over a varying spectrum.
+The companion preprint \cite{horo} studies quadratic mass on a
+horizontal curve and moments of that mass for $t/(2\pi y)$ growing
+at least as a positive power of $t$. Here $t/(2\pi y)=N/s$ is
+subpolynomial. We take powers of the field before averaging along
+the curve. None of the proofs uses the companion preprint.
+
+\section{Short sums of squared Hecke eigenvalues}
+The analytic argument uses the following estimates for $0\le r\le3$.
+Write $\lambda=\lambda_f$ and let $\Delta$ be the supremum of the
+absolute error in the first estimate.
+\begin{align}
+ \sum_{n\le rN} b_n^2 &= r+o(1/\log N),\label{plain}\\
+ \sum_{n\le rN} b_n^2 e(2nx)&=B_q\int_0^r e(\xi z)\dd z+o(1).
+ \label{twisted}
+\end{align}
+Errors are uniform in $r$. We prove both on the density-one family,
+the second uniformly in \eqref{approx}. Only \eqref{plain} is needed
+for horizontal averaging or the axis.
+Taking jumps gives $\max_{n\le3N} b_n^2\le 2\Delta$, so $1/D_f\ll N$.
+
+\begin{lemma}\label{euler}
+For $\Re z>1$ one has
+\begin{align}
+ \sum_{n\ge1}\lambda(n)^2 n^{-z}&=\zeta(z)A(z),
+ &A(z)&=L(z,\Sym^2 f)/\zeta(2z),\label{rs}\\
+ \sum_{q\mid d}\lambda(d^2)d^{-z}&=A(z)B_q[z],
+ &B_{p^j}[z]&=p^{-jz}\frac{\lambda(p^{2j})-p^{-z}\lambda(p^{2j-2})}{1+p^{-z}} .
+ \label{mult}
+\end{align}
+Here $B_q[z]$ is multiplicative in $q$ and $B_q[1]=B_q$.
+For $\sigma=\Re z\ge 1/2$,
+$|B_q[z]|\ll_\varepsilon q^{-\sigma+7/32+\varepsilon}$ and $|B_q|\le1$.
+\end{lemma}
+\begin{proof}
+The Hecke relations give $\lambda(n)^2=\sum_{d\mid n}\lambda(d^2)$.
+The generating series for $\lambda(p^{2i})$ is
+$(1+u)/(1-(\lambda(p)^2-2)u+u^2)$ with $u=p^{-z}$.
+The tail beginning at $i=j$, divided by the full series, gives
+\eqref{mult}. The bound follows from Kim--Sarnak \cite{ks},
+$|\lambda(p^j)|\le(j+1)p^{7j/64}$, by the divisor bound.
+For $V_i=\lambda(p^i)^2p^{-i}$, telescoping at $z=1$ gives
+\[
+ B_{p^j}=\frac{\sum_{i\ge j} V_i-V_{j-1}/(p-1)}{\sum_{i\ge0}V_i}.
+\]
+This is an average of numbers in $[-1,1]$ and agrees with the
+normalized Ramanujan sum in \cite[(8.1)]{young}. The identification
+with that formula is used only at $z=1$.
+\end{proof}
+
+\subsection{A short approximation at one}
+The symmetric square lift is cuspidal by Gelbart--Jacquet \cite{gj}.
+Indeed a dihedral form would have a nontrivial quadratic self-twist,
+which would ramify at some finite prime. The level-one lift has
+archimedean parameters $0,\pm2it$ and analytic conductor $\ll T^2$.
+
+\begin{lemma}\label{zero}
+For each fixed $\varepsilon>0$ there is $\delta\in(0,1/8)$ such that,
+apart from $O_\varepsilon(T^\varepsilon)$ forms in $\F_T$,
+$L(z,\Sym^2 f)$ is zero-free in
+$\Re z\ge1-\delta$, $|\Im z|\le T$.
+On $1-\delta/4\le\Re z\le 2$, $|\Im z|\le T/2$, both this function
+and its reciprocal are $\le U_T^{o(1)}$ in modulus.
+If $V$ is smooth on $[0,\infty)$, equals one on $[0,1]$ and vanishes
+on $[2,\infty)$, then, for $U_T\le X_0=T^{o(1)}$,
+\begin{equation}\label{smooth}
+ \sum_{q\mid d}\frac{\lambda(d^2)}d V(d/X_0)
+       =D_f B_q+O_\varepsilon(X_0^{-\delta/8})
+\end{equation}
+uniformly in $q$ for these forms, with $V$ fixed.
+\end{lemma}
+\begin{proof}
+Use Brumley--Thorner--Zaman \cite[Theorem 1.3 and Remarks 1.2, 1.4]{btz}
+with $m=3$, $m_0=1$, trivial fixed factor, $Q\ll T^2$ and height $T$.
+Their average Ramanujan hypothesis is known in degree three. Distinct
+forms have distinct lifts by the twist criterion, as in \cite[p.~1509]{btz}.
+The number with a zero is $\ll(T^3)^{C\delta}$ for an absolute $C$.
+Take $3C\delta<\varepsilon$.
+
+Center a disk at $2+i\tau$, $|\tau|\le T/2$. Choose the branch of the
+logarithm given there by the Euler product. It is bounded on radius
+$1/2$ by the Satake parameter bound $p^{7/64}$ for $f$. On radius
+$1+3\delta/4$ its real part is $O(\log T)$ from above by convexity
+\cite[Chapter 5]{ik}. Borel--Carath\'eodory bounds the modulus
+of the logarithm by $O_\delta(\log T)$ on radius $1+\delta/2$.
+The three circles theorem on radii $1/2,1+\delta/4,1+\delta/2$
+bounds it on the middle circle by $O_\delta((\log T)^\rho)$ with
+$\rho=\log(2+\delta/2)/\log(2+\delta)<1$. Exponentiate with either sign.
+
+For \eqref{smooth} integrate $A(1+z)B_q[1+z]X_0^z\widehat V(z)$
+on $\Re z=1$ with measure $\dd z/(2\pi i)$, where
+$\widehat V(z)=\int_0^\infty V(u)u^{z-1}\dd u$.
+Shift to $-\delta/4$. The pole of $\widehat V$ at zero has residue
+one. Its rapid decay on vertical lines follows by integrating $V'$
+by parts. Beyond height $T/2$ use polynomial growth from convexity.
+On the remaining portion the error is $\ll X_0^{-\delta/4} U_T^{o(1)}$
+by Lemma~\ref{euler}.
+\end{proof}
+
+
+\subsection{Unweighted spectral averages}
+Use polynomials $P_0=1$, $P_1(X)=X$,
+$P_{j+1}=XP_j-P_{j-1}$. They are orthonormal under
+$\dd\nu(X)=\sqrt{4-X^2}\dd X/(2\pi)$ on $[-2,2]$, by
+$P_j(2\cos a)=\sin((j+1)a)/\sin a$. Put
+\begin{equation}\label{planch}
+ D_p(X)=\sum_{j\ge0}\frac{P_{2j}(X)}{p^j}
+       =\frac{1+p^{-1}}{(1+p^{-1})^2-X^2/p}.
+\end{equation}
+Let $X_p$ be independent with measures $D_p\dd\nu$ and set
+$\lambda_*(n)=\prod_{p^a\parallel n}P_a(X_p)$.
+Write $\E_\pl$ for expectation in this model and $\E_\st$ for the
+model using $\nu$ at every prime. In particular
+$\E_\pl\lambda_*(n)={\bf1}_{n=\square}/\sqrt n$.
+On every finite set of primes the joint density relative to the
+second model has $L^2$ norm at most
+$\prod_p(1-p^{-2})^{-1/2}=\sqrt{\zeta(2)}$.
+
+Let $\E_T$ denote counting average on $\F_T$. Lau and Wang
+\cite[Lemma 3.3]{lw}, with one index equal to one and differencing
+at $T$ and $2T$, give the following estimate. Before differencing,
+their error for the sum up to $T$ is
+$O_\varepsilon(T^{2-11/155+\varepsilon}n^{43/620+\varepsilon})$
+and the main term is $(T^2/12){\bf1}_{n=\square}/\sqrt n$. Hence
+\begin{equation}\label{lw}
+ \E_T\lambda(n)=\E_\pl\lambda_*(n)+O(T^{-11/155+o(1)})
+ \qquad(n\le T^{o(1)}).
+\end{equation}
+Here $\#\F_T\sim T^2/4$. Finite collections of
+$\lambda(p)$ converge jointly to the $X_p$, by polynomial approximation
+on the compact bounds for each fixed prime. We can also transfer
+expectations of polynomials $\sum a_n\lambda(n)$ with support and
+$\sum|a_n|$ both $T^{o(1)}$. Fixed products of such polynomials
+remain admissible by the Hecke relations and the divisor bound.
+
+\begin{lemma}\label{tail}
+Suppose $1\le R_0<L=T^{o(1)}$, $k\ge1$ is a fixed integer and
+$|a_d|\le C/d$. Then, for any $\eta>0$,
+\[
+ \E_T\left|\sum_{R_0<d\le L} a_d\lambda(d^2)\right|^{2k}
+ \ll_{k,C,\eta} R_0^{-k+\eta}+T^{-11/155+o(1)}.
+\]
+The first term bounds the corresponding expectation under $\E_\pl$
+without a restriction on the finite length $L$.
+\end{lemma}
+\begin{proof}
+By \eqref{lw} transfer the expanded power to the model.
+First use a block $H<d\le2H$ under $\E_\st$ with moment $4k$.
+Any prime dividing just one of the $4k$ indices forces expectation
+zero. The product of the indices must therefore be squarefull.
+There are $O_k(H^{2k})$ possible products since every squarefull
+number is $a^2b^3$ with $b$ squarefree. For each product there
+are $O_{k,\eta}(H^\eta)$ ordered factorizations, and
+$|P_{2a}(X)|\le2a+1$ costs another divisor bound. The moment is
+$\ll H^{-2k+O(\eta)}$. Cauchy's inequality with the density above
+bounds the $2k$-th moment for $\E_\pl$. Sum the $L^{2k}$ norms on
+dyadic blocks and shrink $\eta$.
+\end{proof}
+
+For earlier work on the distribution of symmetric square values at
+one see Luo \cite{luo}. We give the argument in the normalization
+needed for our joint limit. As $T\to\infty$,
+\begin{equation}\label{Dlimit}
+ D_f\Longrightarrow D_*=\prod_p D_p(X_p)>0 .
+\end{equation}
+Indeed take $X_0=U_T$ in \eqref{smooth} with $q=1$, $\varepsilon=1$,
+and use Lemma~\ref{tail} to truncate at any fixed large $R_0$. The finite sum
+has the asserted model limit. Under $\E_\pl$ the series
+$\sum_d\lambda_*(d^2)/d$ converges in $L^2$ by the same tail
+bound, also for arbitrary subsets. Restricting to finitely many
+primes and then increasing that set identifies it with the product.
+Its logarithm converges almost surely since
+$\log D_p=P_2(X_p)/p+O(p^{-2})$, $\E_\pl P_2(X_p)=1/p$,
+and the variances are summable. This proves strict positivity.
+Consequently $D_f\ge N^{-1/500}$ after deleting $o(T^2)$ forms.
+
+\subsection{Uniformity in the horizontal coordinate}
+\begin{proposition}\label{short}
+In \eqref{scale}, outside $o(T^2)$ forms, the errors in
+\eqref{plain} and \eqref{twisted} are $O(N^{-1/200})$ uniformly in
+$r,x$ and the approximant.
+\end{proposition}
+\begin{proof}
+Put $R_0=N^{1/10}$, $\alpha=2x$, and $H=\lfloor rN\rfloor$.
+The unnormalized expression is
+\[
+ \frac1N\sum_{n\le H}\lambda(n)^2 e(n\alpha)
+ =\sum_{d\le H}\lambda(d^2)\frac1N
+                   \sum_{k\le H/d} e(kd\alpha).
+\]
+Outside $o(T^2)$ forms the portion $d>R_0$ is $O(N^{-1/100})$
+simultaneously for all $H\le3N$ and $\alpha$. To see this, apply
+Lemma~\ref{tail} with $k=100$, $\eta=1$ and Markov's inequality
+at this threshold on a grid of mesh at most $N^{-3}$ and size $O(N^3)$.
+The proportion lost is
+\[
+ \ll N^{4+2}\big(N^{-99/10}+T^{-11/155+o(1)}\big)=o(1).
+\]
+The derivative in $\alpha$ of the tail is
+$\ll N^{1+7/32+o(1)}$ by summing absolute values, so the grid suffices.
+
+For the small terms extend the outer sum up to $\max(H,R_0)$,
+interpreting empty inner sums as zero. For $d\le R_0$ with $q\nmid d$,
+$\|d\alpha\|_{\R/\Z}\ge1/(2q)$, and the inner sum is $O(q)$.
+For $q\mid d$ its normalized value is
+\[
+ \frac1d\int_0^r e(\xi z)\dd z+
+ O\big((1+|\xi|)/N\big)
+\]
+by the rectangle rule. Since $q+|\xi|\ll\sqrt N$, the total
+error from these replacements is
+$\ll N^{-1/2}R_0^{1+7/32+o(1)}$.
+
+Choose $\varepsilon=1$ and $X_0=\max(U_T,(4N)^{1/\delta})$ in
+\eqref{smooth}, still $T^{o(1)}$. Use Lemma~\ref{tail}
+once more with $k=100$, $\eta=1$, coefficients $\mathbf{1}_{q\mid d}V(d/X_0)/d$ and the
+same threshold, taking a union over $q\le R_0$. It follows that
+\[
+ \sum_{\substack{d\le R_0\\ q\mid d}}\frac{\lambda(d^2)}{d}
+ =D_f B_q+O(N^{-1/100}+X_0^{-\delta/8}).
+\]
+For $q>R_0$ the sum is empty and $|B_q|\ll q^{-3/4}$. Dividing by $D_f$
+and using \eqref{Dlimit} proves the stated estimate. Take
+$\alpha=0,q=1$ for \eqref{plain}.
+\end{proof}
+
+
+\section{Averaging the vertical phases}
+We give the analytic argument for any sequence satisfying
+\eqref{scale} and \eqref{plain}. When $x$ is prescribed we also
+use \eqref{twisted}. Write $C_+=\cos$, $C_-=\sin$ and
+$C=C_{\sg}$. Set
+\[
+ H(r)=\operatorname{arcosh}(1/r)-\sqrt{1-r^2}\quad(0<r<1),
+ \qquad L_t(r)=\sqrt{t/(2\pi)}\,e^{\pi t/2}K_{it}(tr).
+\]
+In the Fourier expansion with basis functions $\sqrt y K_{it}(2\pi |n|y)e(nx)$ the squared modulus
+of the first coefficient is $2\pi\cosh(\pi t)/(3L(1,\Sym^2 f))$.
+Indeed, unfolding $f^2$ against the standard Eisenstein series
+with respect to $\dd x\dd y/y^2$ gives residue $1$ at $z=1$.
+The two signs, \eqref{rs}, and the identity
+\[
+ \int_0^\infty K_{it}(v)^2\dd v=\frac{\pi^2}{4\cosh(\pi t)}
+\]
+give the stated value, also recorded in \cite[Section 2.2]{zhu}.
+Thus, up to an overall sign, with $r_n=ns/N$,
+\begin{equation}\label{expansion}
+ F(P)=\sqrt{\frac{8s}{\pi}(1+v/t)(1+e^{-2\pi t})}
+ \sum_{n\ge1} b_n C(2\pi nx+r_nu)L_t(r_n(1+v/t)).
+\end{equation}
+
+\begin{lemma}[Turning point estimates]\label{bessel}
+For $0<r\le1-t^{-2/3}$ and $d=1-r$,
+\[
+ L_t(r)=(1-r^2)^{-1/4}
+ \left(\sin(tH(r)+\pi/4)+O((td^{3/2})^{-1/2})\right).
+\]
+For $|1-r|\le t^{-2/3}$ one has $L_t(r)\ll t^{1/6}$.
+Above this interval $L_t(r)\ll t^{-1/2}/(r-1)$, and for $r\ge2$
+one has exponential decay $\ll e^{-ctr}$ for some $c>0$.
+\end{lemma}
+\begin{proof}
+Compare \cite[Lemma 3.1]{grs} and \cite[(2.4)]{zhu}.
+Here is a direct argument with additive error. Shift the contour
+in the integral for $K_{it}$ by $i\pi/2$ to obtain
+\[
+ L_t(r)=\tfrac12\sqrt{t/(2\pi)}
+ \int_{\R}\exp(it(h-r\sinh h))\dd h .
+\]
+The end segments at $\pm A$ are $O((tr\cosh A)^{-1})$ before
+the prefactor, using $\cos v\gg\pi/2-v$ on $[0,\pi/2]$.
+For $r\le1/2$ the two critical points
+$\pm\operatorname{arcosh}(1/r)$ have uniformly nonzero second
+derivatives and bounded higher derivatives on small fixed
+neighborhoods. Outside these neighborhoods split at zero and use
+the monotone first derivative estimate. Stationary phase gives the
+formula since the critical values are $\pm H(r)$ and the absolute
+curvatures are $\sqrt{1-r^2}$.
+
+For $1/2<r<1$ put $h=\sqrt d\,z$ and divide the phase by $d^{3/2}$.
+On bounded $z$ intervals it extends smoothly at $d=0$ to $z-z^3/6$.
+The two stationary points remain separated and nondegenerate in
+a common compact interval. With parameter $td^{3/2}\ge1$, stationary
+phase there and the monotone derivative estimate on the two tails
+give error $O((td^{3/2})^{-1})$ in the $z$ integral. This yields
+the stated error after scaling. Within the transition use the
+third derivative bound $r\cosh h\ge1/2$ in absolute value, and
+above it the first derivative bound $r-1$ on each half-line.
+Finally shift only by $i\pi/4$ for $r\ge2$ and use
+$\cosh h\ge1+h^2/2$. These applications use the standard one-dimensional
+oscillatory integral estimates \cite[Chapter VIII]{stein}.
+\end{proof}
+
+Let $\gamma=N^{-20}$ and remove the set
+$\B=\{s\in[1,2]: |1-r_n|\le\gamma\text{ for some }n\}$.
+It has length $O(N\gamma)$ and its component bands are disjoint for
+large $N$. On the complement define
+\begin{equation}\label{bulk}
+ Z(P)=\sqrt{8s/\pi}\sum_{r_n<1-\gamma}
+ \frac{b_n C(2\pi nx+r_nu)}{(1-r_n^2)^{1/4}}
+ \sin\big(tH(r_n)+\pi/4-v\sqrt{1-r_n^2}\big).
+\end{equation}
+Uniformly on any fixed disk, $F=\pm Z+O(t^{-1/2}N^{O(1)})$
+there. Indeed $rH'(r)=-\sqrt{1-r^2}$, and Taylor expansion costs
+only powers of $N$ away from the deleted bands. Lemma~\ref{bessel}
+handles the other side and the tail $n>3N$ using $D_f^{-1}\ll N$
+and the divisor bound with exponent $7/64$.
+All fixed powers of the displayed error multiplied by any fixed
+power of $N$ still tend to zero.
+
+\begin{lemma}[Replacement by independent phases]\label{phase}
+In integrals over $[1,2]\setminus\B$ with a fixed smooth weight,
+any fixed product of the fields \eqref{bulk}, possibly restricted
+to $r_n\le 1-h$ for fixed $h>0$, changes by $o(1)$ if
+$tH(r_n)+\pi/4$ is replaced by $\Theta_n$ and the product is
+averaged over independent uniform angles $\Theta_n$.
+The same holds for differences of these truncations and for any
+subsum of the expanded products chosen by the index tuple.
+\end{lemma}
+\begin{proof}
+Expand into exponentials. A surviving term under independent averaging
+has zero signed multiplicity at every index, so is unchanged.
+Otherwise the phase divided by $t$ is
+$\Phi=\sum_{j=1}^\ell m_j H(n_j s/N)$ for distinct active $n_j$
+and nonzero integers $m_j$ of bounded size. Put $z=s^2$,
+$a_j=(n_j/N)^2$. Then
+\[
+ -2z\partial_z\Phi=\sum_j m_j(1-a_jz)^{1/2}.
+\]
+In the derivative matrix of the right side, orders $0,\ldots,\ell-1$,
+remove the nonzero row constants and the column factors
+$(1-a_jz)^{1/2}$. What remains is the Vandermonde matrix on
+$a_j/(1-a_jz)$. The distances are at least $N^{-2}$, since the
+map $a\mapsto a/(1-az)$ has derivative at least one here.
+All column factors are $\gg\sqrt\gamma$. Entries of the matrix,
+its inverse and one further derivative are bounded by powers of $N$
+depending only on the product degree. As $\max|m_j|\ge1$,
+\[
+ \max_{1\le j\le\ell}|\partial_z^j\Phi|\gg N^{-C_\ell}.
+\]
+The change from the derivatives of $-2z\partial_z\Phi$ is triangular
+with bounded coefficients on $1\le z\le4$.
+
+Split at all cutoffs, then into intervals of a sufficiently small
+inverse power of $N$. On each one a single derivative retains half
+its bound by the next derivative estimate. Amplitudes and their first
+derivatives cost only powers of $N$. Integration by parts for order
+one, and van der Corput for higher orders, give a bound
+$N^{O_k(1)}t^{-1/k}$ including all intervals and tuples for a product
+of degree $k$. This tends to zero by \eqref{scale}.
+\end{proof}
+
+\subsection{From the phase calculation to a field}
+For fixed $0<h<1/2$ keep only $r_n\le1-h$. Put the truncated
+field equal to zero on $\B$. Its actual and independent-angle
+versions have the same limiting joint moments with $s$ by
+Lemma~\ref{phase}. For the independent version condition on $s,x$.
+Each mode is centered and bounded by $O_h(|b_n|)$, with total
+squared bounds $O_h(1)$. For points $P,Q$ on a fixed disk the
+covariance off $\B$ is
+\begin{align}
+ \frac{2s}{\pi}\sum_{r_n\le1-h}
+ b_n^2\frac{\cos((v-v')\sqrt{1-r_n^2})}{\sqrt{1-r_n^2}}
+ \big\{\cos(r_n(u-u'))+\sg\cos(4\pi nx+r_n(u+u'))\big\}.
+ \label{cov}
+\end{align}
+Under \eqref{plain}, \eqref{twisted}, partial summation changes
+this by $o_h(1)$ into
+\begin{equation}\label{angle}
+ \frac2\pi\int_0^{1-h}
+ \frac{\cos((v-v')\sqrt{1-r^2})}{\sqrt{1-r^2}}
+ \big\{\cos(r(u-u'))+\sg B_q\cos(r(u+u'+2\pi\xi/s))\big\}\dd r .
+\end{equation}
+The large frequency $\xi$ is already in the measure on the right of
+\eqref{twisted}, so no derivative of it is used. With random $x$
+one can omit \eqref{twisted} and drop the second term of \eqref{angle}.
+Indeed its discrete counterpart has $L^2(\dd x)$ norm squared
+$O_h(\sum b_n^4)=o_h(1)$, with sums here limited to $n\le3N$.
+The limit as $h\downarrow0$ is $K_s(P,Q)$, or $J_0(|P-Q|)$ in the
+averaged case, with uniform error $O(\sqrt h)$ by angular integration.
+
+For clarity, take any sequence of lines. Pass to a subsequence where
+$\sg B_q$ converges and $\xi$ converges in the extended real line.
+If $|\xi|\to\infty$ the reflected integral vanishes by
+Riemann--Lebesgue. For each fixed $s$ outside the discarded sets
+the independent sum satisfies the small-summand central limit estimate
+uniformly. For any fixed linear combination, expanding characteristic
+functions gives error $O_h(\sum |b_n|^3)=o_h(1)$ at a fixed frequency.
+The omitted heights have measure $o(1)$, so this also gives integrated
+convergence with $s$. For random $x$ use the $L^2$ estimate above
+and bounded covariance. The independent sums have uniformly
+subgaussian tails by Hoeffding's inequality. Their moments therefore
+converge to those of the limiting Gaussian mixture. It has bounded
+variances for fixed $h$, hence is moment determinate, also jointly
+with the bounded variable $s$. Lemma~\ref{phase} and the method of
+moments transfer the finite-dimensional limit to the truncated field.
+
+Here are details justifying removal of the cutoff. Off $\B$, the
+mean square of the discarded oscillatory sum is $O(\sqrt h)+o(1)$
+uniformly in $x,P$ on each disk. Apply Lemma~\ref{phase} at degree
+two and integrate each diagonal term using
+$\int_{1-h<r_n<1}(1-r_n^2)^{-1/2}\dd s\ll\sqrt h$
+for the relevant $n\asymp N$. On any one removed band the sum of
+all other modes is $O(N^{3/4})$ by Cauchy's inequality,
+$\sum_{n\le3N}b_n^2\ll1$, and distance $\gg1/N$ to their transitions.
+For the single exceptional mode, uniformly for bounded $v$,
+\begin{equation}\label{band}
+ \int_{\substack{1\le s\le2\\ |1-r_n|\le\gamma}}|L_t(r_n(1+v/t))|^p\dd s
+       \ll_p\gamma^{1-p/4}\qquad(0<p<4)
+\end{equation}
+by Lemma~\ref{bessel}, since $1/t=o(\gamma)$.
+Consequently the bands have total second moment $o(1)$.
+This proves the finite-dimensional assertion by letting $h\downarrow0$,
+and proves \eqref{vert2} by the same mean square comparison.
+
+Finally the expected local $L^2$ norm squared is bounded on every disk
+by the preceding estimates. The exact field solves
+\[
+ \Delta_{\R^2}F+(1+1/(4t^2))(1+v/t)^{-2} F=0 .
+\]
+Interior elliptic estimates followed by Sobolev embedding bound every
+$C^{k+1}$ norm on a smaller disk by the $L^2$ norm on the larger one,
+uniformly in $t$. Markov's inequality and compact embedding give
+tightness, also on an exhaustion. The comparison Gaussian fields are
+tight by the same argument with constant potential and variance at
+most two. Subsequence uniqueness proves the claimed uniform distance
+and the local limit.
+
+
+\subsection{A sharp criterion for horizontal measures}
+We prove Theorem~\ref{horizontal} assuming \eqref{plain} and
+\eqref{twisted}. Write $Z_x$ for \eqref{bulk} and set
+\[
+ a_n(s)=\frac{2s}{\pi}
+       \frac{b_n^2\mathbf1_{r_n<1-\gamma}}{\sqrt{|1-r_n^2|}},
+ \qquad A(s)=\sum_n a_n(s),\qquad D(s)=\sqrt{(1+A(s))/2}
+\]
+off $\B$. Put $Z_x$, $a_n$ and $A$ equal to zero on $\B$ and retain
+the formula for $D$. For the moment assume condition 1. We have
+\[
+ A\to1,\qquad \max_n a_n\to0\qquad\text{in probability over }s .
+\]
+Indeed, at the fixed cutoff $r_n\le1-h$, partial summation gives
+$(2/\pi)\arcsin(1-h)+o_h(1)$ off $\B$ for the sum and
+$O_h(\Delta)$ for its largest term. The discarded positive sum has
+integral $O(\sqrt h)$ by the estimate before \eqref{band}.
+This proves both assertions.
+
+Take independent $x_1,x_2$ with law $\mu_T$, using the same height
+and the \emph{same} independent angles $\Theta_n$ for both copies
+of the model in Lemma~\ref{phase}. We first show that in the
+independent-angle model the two fields $Z_{x_i}/D$ converge jointly
+in moments at any finite list of points to independent copies of $W$.
+Conditional on $s,x_1,x_2$ the summands indexed by $n$ are independent
+and centered. Each is bounded at each point by $2\sqrt{a_n}/D$,
+so their squared bounds have sum at most eight. The largest bound
+goes to zero in probability.
+
+For the conditional covariances repeat \eqref{cov}. For two different
+centers the two cosines now have phases
+\[
+ 2\pi n(x_1-x_2)+r_n(u-u'),\qquad
+ 2\pi n(x_1+x_2)+r_n(u+u').
+\]
+At one center the reflected frequency is $2x_i$. We show that each
+of the terms with frequency $\alpha=2x_i$ or $x_1\pm x_2$ vanishes
+in probability. At fixed $h$, apply \eqref{twisted} with $2x=\alpha$.
+Up to $o_h(1)$ the result before division by $D^2$ is bounded by
+\[
+ C_h |B_q|/(1+|\xi|),\qquad \xi=N(\alpha-a/q),
+\]
+where $C_h$ may depend on the points. This follows by one integration
+by parts in the smooth truncated integral. By Lemma~\ref{euler},
+for any fixed tolerance the bound exceeds it only in a fixed finite
+union of arcs of length $O(1/N)$ about rationals of bounded
+denominator. For $2x_i$ take the two inverse images. For $x_1\pm x_2$
+condition on $x_2$ and translate. Condition 1 makes the probability
+of these events tend to zero. Removing the cutoff costs
+$O(\sqrt h)$ in mean uniformly in the centers. The direct term at
+one center tends to $J_0(|P-Q|)$ as above, and $D\to1$ in probability.
+
+The conditional characteristic functions now converge in probability
+to the claimed deterministic ones by the small-summand argument
+following \eqref{angle}. Taking expectations gives weak convergence.
+Uniform subgaussian bounds from the squared bounds give convergence
+of every fixed joint moment. This step explains the division by $D$.
+
+The moment comparison of Lemma~\ref{phase} holds also for these two
+centers. In a product of degree $j$ the additional weight $D^{-j}$
+and its first derivative are bounded by fixed powers of $N$ on
+each retained component, since $D\ge1/\sqrt2$. The horizontal factors
+have constant center phases, so the proof is uniform in both
+centers. Replace $Z_x$ by the exact field off $\B$, with the overall
+sign accounted for, and by zero on $\B$. Denote this last field
+divided by $D$ by $H_x$. The approximation error contributes $o(1)$
+to every fixed moment since all other factors cost only powers of
+$N$. For every fixed polynomial $P_0$ in finitely many field values,
+the two-copy calculation gives
+\[
+ \E_s\left|\int P_0(H_x)\dd\mu_T(x)-\E P_0(W)\right|^2\to0 .
+\]
+Indeed the square uses two independent centers and the same height.
+We use real polynomials. All these estimates of moments are bounded
+uniformly for the evaluation points in a fixed disk.
+
+In particular the conditional expected squared $L^2$ norm of $H_x$
+on a disk converges in probability to its area, by integrating the
+preceding mean square estimate for the square at one point.
+Restore $F$ using $D\to1$ and $\Prob_s(\B)\to0$. From any subsequence
+extract one with almost sure convergence of the conditional disk
+bounds on integer disks and of all conditional monomials on rational
+point arrays. On this subsequence the interior estimates above give
+conditional tightness in the smooth local topology. Gaussian moment
+determinacy and continuity identify every limit, giving condition 2
+by the subsequence criterion. The same argument at the origin with
+an even moment of order greater than $p$ gives convergence of the
+absolute moments. Condition 2 implies condition 3 by evaluation.
+
+Conversely suppose that along a subsequence there is an arc of length
+$1/N$ with mass at least $\eta>0$ and midpoint $x_0$. The values
+sampled on this arc are among $F_{f,x_0,y}(u,0)$ for $|u|\le\pi$,
+by \eqref{chart}. For each fixed $\epsilon>0$ there is a uniform
+positive lower bound, for all large $T$, on
+\[
+ \Prob_s\left(\sup_{|u|\le\pi}|F_{f,x_0,y}(u,0)|<\epsilon\right).
+\]
+To see this, the laws of the comparison fields $G_s$ on this
+segment are uniformly tight by the elliptic bound. Cover a common
+compact set of probability at least $1/2$ by $K$ balls of radius
+$\epsilon/4$ in the supremum norm and partition it into disjoint
+pieces subordinate to this cover. Given $s$, draw two independent
+copies of $G_s$. By Cauchy's inequality and Jensen's inequality,
+the unconditional probability of falling in the same piece is at
+least $1/(4K)$. Their difference divided by $\sqrt2$ again has the
+law of $G_s$ given $s$. Thus the comparison field has norm less
+than $\epsilon/2$ with uniformly positive probability. Apply
+Theorem~\ref{vertical} with a Lipschitz cutoff to obtain the bound.
+
+Choose $\epsilon$ so that a standard normal assigns less than
+$\eta/2$ to $[-2\epsilon,2\epsilon]$. A continuous test between zero
+and one, equal to one on $[-\epsilon,\epsilon]$ and supported in
+$[-2\epsilon,2\epsilon]$, has conditional integral at least $\eta$
+on the event just obtained. This contradicts condition 3 and proves
+necessity.
+
+\section{The exceptional heights}
+We now compute the fourth moment. It is essential to keep the fourth
+power of each individual Fourier mode separate. Put
+\[
+ Y_n(s)=\sqrt{8s/\pi}\,b_n c_n L_t(r_n),\qquad
+ V_n(s)=\frac{4s}{\pi}\frac{b_n^2 c_n^2\mathbf1_{r_n<1}}{\sqrt{|1-r_n^2|}},
+\]
+with values at equality immaterial. The exponentially small common
+factor in \eqref{expansion} can be dropped even in fourth moments by
+the polynomial pointwise bounds of Lemma~\ref{bessel}.
+
+\begin{lemma}\label{single}
+Uniformly for $n\le3N$,
+\[
+ \int w(s)Y_n(s)^4\dd s
+ =\frac{8}{\pi^2} b_n^4 c_n^4 s_n^3 w(s_n)\log t+O(b_n^4).
+\]
+\end{lemma}
+\begin{proof}
+Only $n\asymp N$ can give a transition on the support.
+Use $r=s/s_n$ and $d=1-r$. The portion $|d|\le t^{-2/3}$
+costs $O(b_n^4)$ since $t^{2/3}$ times its width is bounded.
+The portion $r>1+t^{-2/3}$ has the same bound by integrating
+$t^{-2}(r-1)^{-4}$. On the oscillatory side the fourth-power
+error in Lemma~\ref{bessel} costs $O(b_n^4)$ because
+\[
+ \int_{t^{-2/3}}^1 (td^{3/2})^{-1/2}\frac{\dd d}{d}\ll1 .
+\]
+Near $d=0$ the density $s^2w(s)|\dd s|/(1-r^2)$ is
+$(s_n^3w(s_n)/(2d)+O(1))\dd d$. Smooth extension of $w$ by
+zero makes this uniform through the endpoints. In the integral
+with weight $1/d$ replace $\sin^4(tH+\pi/4)$ by $3/8$ at cost
+$O(1)$. Indeed on each dyadic interval $d\asymp h\le1/4$ the
+nonconstant harmonics cost $O(1/(th^{3/2}))$ by the first derivative
+test, summable down to $t^{-2/3}$. Away from this range the integral
+is bounded. The coefficient is therefore
+$(64/\pi^2)(1/2)(3/8)(2/3)=8/\pi^2$.
+\end{proof}
+
+\begin{lemma}\label{cross}
+Uniformly in $x$, assuming \eqref{plain},
+\[
+ \int w(s)\left(\Big(\sum_n Y_n\Big)^4-\sum_n Y_n^4\right)\dd s
+ =3\sum_{m\ne n}\int w(s)V_m(s)V_n(s)\dd s +o(1).
+\]
+The right side tends to $3$ after averaging in $x$. Under
+\eqref{twisted} it equals $3\int w(s)K_s(0,0)^2\dd s+o(1)$
+at the specified $x$.
+\end{lemma}
+\begin{proof}
+Off $\B$ apply Lemma~\ref{phase} after the replacement \eqref{bulk}.
+Only two distinct pairs survive in this difference. The variance of
+each active term is $V_n$, so the coefficient is six for unordered
+pairs. On a band, subtracting the exceptional mode's fourth power
+leaves terms with at most three copies of that mode. By \eqref{band}
+and the $O(N^{3/4})$ bound for the other modes, the total cost is
+\[
+ \ll N\sum_{j=0}^3 N^{3(4-j)/4}\gamma^{1-j/4}=o(1).
+\]
+Here the sum of absolute values of the other modes satisfies the same
+bound. The paired integrals can also be restored on the bands.
+On each one the remaining variances sum to $O(N^{1/2})$ and
+the integral of the exceptional variance is $O(\sqrt\gamma)$.
+
+To pass to the limit, the kernel for distinct $a=m/N$, $b=n/N$
+satisfies
+\[
+ \int_{\substack{as<1\\bs<1}}
+ \frac{s^2w(s)\dd s}{\sqrt{1-a^2s^2}\sqrt{1-b^2s^2}}
+ \ll 1+\log^+\!\frac1{|a-b|}.
+\]
+Indeed near the nearer turning point the integral is bounded by a
+constant times $\int_0^1 [u(u+|a-b|)]^{-1/2}\dd u$, and the remaining
+part is bounded. The estimate is uniform also when a turning point
+is outside the support. For $0<\rho<1/2$, sum this over
+$0<|a-b|\le\rho$ with weights $b_m^2b_n^2$.
+For fixed $a$ the mass at distance at most $v$ is
+$O(v+\Delta)$ and distinct points have distance at least $1/N$.
+Integration in $v$ with measure $\dd v/v$ thus bounds the sum by
+\[
+ O\big(\rho\log(2/\rho)+\Delta\log(2N)\big).
+\]
+The second term tends to zero precisely under the error condition
+used in \eqref{plain}. For $|a-b|\ge\rho$, omitting the portions
+$1-h<as<1$ or $1-h<bs<1$ costs $O_\rho(\sqrt h)$ for $h$ small.
+Thus one can first truncate at $1-h$, with a loss tending to zero
+as $h\downarrow0$ after the spectral limit. At fixed $h$ the omitted
+diagonal in the square of the truncated variance costs
+$O_h(\sum_{n\le3N} b_n^4)=o_h(1)$.
+Use \eqref{cov}--\eqref{angle} at $P=Q=0$, then let $h\downarrow0$.
+For uniform $x$ the reflected sum goes to zero in $L^2(\dd x)$.
+This gives both conclusions.
+\end{proof}
+
+Lemmas~\ref{single} and \ref{cross}, exponential decay for $n>3N$,
+and $\int_0^1 c_n^4\dd x=3/8$ prove \eqref{vert4} and
+\eqref{fourth}. The sum of all errors $O(b_n^4)$ up to $3N$ is
+$O(\Delta)$. Together with Proposition~\ref{short} this proves
+Theorem~\ref{vertical}.
+
+For $0<p<4$, the bands contribute $o(1)$ to the $p$-th absolute moment.
+Indeed the other modes cost $O(N\gamma N^{3p/4})$, and the exceptional
+terms cost $O_p(\gamma^{1-p/4}\sum_{n\le3N}|b_n|^p)$, where the sum
+is $O_p(1+N^{1-p/2})$. On the complement the fourth moment is
+bounded. Each single term costs $O(b_n^4\log(2N))$ since the
+singularity is cut off at $\gamma$, and the cross terms were just
+estimated. Uniform integrability there proves the asserted lower
+moments.
+
+For $p>4$ choose a closed interval of positive length strictly inside
+the positive set of $w$. For $n$ with $s_n$ in this interval use
+$C t^{-2/3}\le1-r_n\le2C t^{-2/3}$ with a large fixed $C$.
+The phase variation is $\asymp C^{3/2}$ with derivative of comparable
+size throughout after rescaling the interval to unit length.
+The error inside the parentheses of Lemma~\ref{bessel} is
+$O(C^{-3/4})$, so on a positive proportion
+$|L_t(r_n)|\gg_C t^{1/6}$. At each height Parseval and monotonicity
+of probability norms give $\int_0^1|F(0)|^p\dd x\gg_p
+\sum_{n\le3N}|b_nL_t(r_n)|^p$. Hence
+\[
+ \E_{x,s}|F(0)|^p\gg_p t^{(p-4)/6}N^{1-p/2}
+\]
+by \eqref{plain} and the power mean inequality on these indices.
+In the opposite direction, Lemma~\ref{bessel} gives
+$\int_1^2 |L_t(r_n)|^p\dd s\ll_p t^{(p-4)/6}$ for $n\le3N$
+by integration on either side of the transition, with the remaining
+tail exponentially small. The triangle inequality in $L^p$ costs
+only a power of $N=t^{o(1)}$.
+This completes Theorem~\ref{local}.
+
+\section{The distribution of the fourth moment}
+Use the independent variables of \eqref{planch}. Define
+\begin{equation}\label{prod}
+ C_p(X)=(1-p^{-1})^2\sum_{j\ge0}P_j(X)^4p^{-j},\qquad
+ C_*=\prod_p C_p(X_p),\qquad R=\frac{C_*}{D_*^2}.
+\end{equation}
+All factors are positive. Since $|P_j(X)|\le j+1$ on $[-2,2]$,
+\[
+ C_p(X)=1+\frac{X^4-2}{p}+O(p^{-2}),\qquad
+ \E_\pl X_p^4=2+3/p+1/p^2 ,
+\]
+the second identity following from $X^4=2+3P_2(X)+P_4(X)$.
+The logarithm series converges almost surely by independence and
+summable means and variances. The products $C_*$ also converge
+in $L^2$ since $\E C_p$ and $\E C_p^2$ are $1+O(p^{-2})$.
+
+\begin{proposition}\label{law}
+For smooth real $g$ compactly supported in $(0,\infty)$, let
+$I_g=\int_0^\infty g(r)\dd r$. In natural counting measure,
+\[
+ \left(D_f,\ S_N(f)\right):=
+ \left(D_f,\ \frac{1}{N\log N}\sum_n\lambda_f(n)^4 g(n/N)\right)
+ \ \Longrightarrow\ (D_*, I_g C_*).
+\]
+\end{proposition}
+\begin{proof}
+First work in the independent model. Let $S_N(*)$ be the same
+sum with $\lambda_*$ in place of $\lambda_f$.
+The two-variable Dirichlet series of
+$\E_\pl(\lambda_*(m)^4\lambda_*(n)^4)$ factors as
+$\zeta(z)^2\zeta(z')^2\mathcal H(z,z')$. The local factor of
+$\mathcal H$ at $p$, with $u=p^{-z}, v=p^{-z'}$, is
+\[
+ (1-u)^2(1-v)^2\sum_{i,j\ge0}
+     \E_\pl[P_i(X_p)^4 P_j(X_p)^4]u^i v^j.
+\]
+The coefficients of $u$ and $v$ are $3/p+1/p^2$, and higher
+coefficients have polynomial growth in $i,j$ uniformly in $p$.
+Thus the coefficients $h(a,b)$ of $\mathcal H$ satisfy
+$\sum |h(a,b)|/(ab)<\infty$. In particular, for the divisor
+function $\tau$,
+\[
+ \E_\pl S_N(*)S_M(*)=\sum_{a,b}h(a,b)L_N(a)L_M(b),
+ \qquad L_N(a)=\frac1{N\log N}\sum_j\tau(j)g(aj/N).
+\]
+The elementary divisor summatory estimate and partial summation give
+$|L_N(a)|\ll_g 1/a$ for $N\ge2$ and $L_N(a)\to I_g/a$ for fixed $a$.
+Dominated convergence gives the joint limit
+$I_g^2\mathcal H(1,1)$ as $M,N\to\infty$, so $S_N(*)$ is Cauchy
+in $L^2$.
+
+To identify its limit, condition on the primes $p\le P$. In the
+one-variable series remove $\zeta(z)^2$ exactly as above, using
+$P_j(X_p)^4$ at the fixed primes and its expectation elsewhere.
+The same absolutely convergent convolution gives conditional limit
+\[
+ I_g\prod_{p\le P} C_p(X_p)\prod_{p>P}\E_\pl C_p(X_p).
+\]
+As $P\to\infty$ this converges to $I_g C_*$ in $L^2$.
+Conditional expectations on the increasing finite prime sets recover
+the full limit.
+
+For fixed $M\ge2$, \eqref{lw} transfers the second moment of
+$S_N-S_M$ with $o(1)$ error. Indeed the Hecke expansion of
+$\lambda(n)^4$ is supported on indices at most $n^4$ with
+nonnegative coefficients of sum at most $\tau(n)^4$ by evaluating
+the local polynomials at $2$. Thus the length and total coefficient
+mass have the required subpower bounds. Let $M$ tend to infinity
+after $T$. Simultaneously approximate $D_f$ as in \eqref{Dlimit}.
+The fixed truncations converge jointly under \eqref{lw}, and their
+errors tend to zero in probability. This proves the proposition.
+\end{proof}
+
+Take $g(r)=r^{-3}w(1/r)$, so $I_g=\int s w(s)\dd s>0$.
+Setting $R_T=(\log t/\log T)S_N(f)/(D_f^2 I_g)$ gives
+\eqref{transition} exactly up to the additive $o_{\Prob}(1)$
+in \eqref{fourth}. In particular no weak limit error has been
+multiplied by a possibly unbounded $a_T$.
+
+Finally the local logarithm of $R$ is
+$(X_p^4-2X_p^2)/p+O(p^{-2})$. For real $u$ with $|u|$ large,
+each prime in $[|u|,2|u|]$ contributes a characteristic function
+of modulus at most some $\rho<1$. Indeed $D_p\to1$ uniformly, and
+the characteristic function of the nonconstant polynomial
+$X^4-2X^2$ under $\nu$ has modulus strictly below one on
+$1/2\le |u|/p\le1$, uniformly by compactness. By the prime number
+theorem the full characteristic function is
+$O(\exp(-c|u|/\log|u|))$. Fourier inversion yields a smooth density.
+Each large prime has local support containing $[-c/p,c/p]$ since
+the polynomial takes both signs. Finite sums of these intervals
+cover arbitrarily large compact sets, and the independent remaining
+tail tends to zero in probability. Fixing any support point of the
+initial finite sum proves full support, completing Theorem~\ref{four}.
+
+
+\subsection{The joint law of higher even moments}\label{higher}
+For integers $k\ge2$ put
+\[
+ d_k=\frac1{k+1}\binom{2k}{k},\qquad
+ C_{k,p}(X)=(1-p^{-1})^{d_k}\sum_{j\ge0}P_j(X)^{2k}p^{-j},
+ \qquad R_k=\prod_p\frac{C_{k,p}(X_p)}{D_p(X_p)^k}.
+\]
+Thus $R_2=R$. Use the same $X_p$ for every order. For $k\ge3$ set
+\[
+ A_k=2^{(2k-1)/3}\binom{2k}{k}
+          \int_{\R}\mathrm{Ai}(z)^{2k}\dd z,\qquad
+ I_k=\int_1^2s^{k-1}w(s)\dd s.
+\]
+Let $M_{2k}=\E_{x,s}|F(0)|^{2k}$ with uniform $x$ as in
+Theorem~\ref{four}.
+
+\begin{theorem}\label{highlaw}
+For every finite list of distinct integers $k\ge3$, in natural
+counting measure under \eqref{scale},
+\[
+ \frac{N^{k-1}M_{2k}}
+ {t^{(k-2)/3}(\log N)^{d_k-1}}
+ \quad\Longrightarrow\quad
+ \frac{A_k I_k}{(d_k-1)!}\, R_k
+\]
+jointly for that list and jointly with $R_T\Rightarrow R_2$ from
+\eqref{transition}. The logarithms of the limiting products, including
+$\log R_2$, have a smooth joint density with full support.
+\end{theorem}
+
+In particular the sixth moment has scale
+$t^{1/3}N^{-2}(\log N)^4$. Its limiting constant multiplying $R_3$
+is $A_3 I_3/24$. The extra logarithm from integrating an individual
+mode in the fourth moment disappears at every higher order.
+
+\begin{proof}
+We give the transition estimate explicitly to track its normalization.
+For $n\asymp N$, change variables $r=s/s_n$,
+$z=2^{1/3}t^{2/3}(r-1)$. In the integral in Lemma~\ref{bessel}
+take $h=2^{1/3}t^{-1/3}u$. Then
+\begin{equation}\label{airy}
+ t^{-1/6}L_t(r)=2^{-1/6}\sqrt\pi\,\mathrm{Ai}(z)+O(t^{-1/25})
+ \qquad (|z|\le Z=t^{1/100}).
+\end{equation}
+In fact put $U=t^{1/50}$. On $|u|\le U$ the phase is
+$-zu-u^3/3+O(t^{-2/3}(ZU^3+U^5))$. On each tail the derivative
+of either phase is monotone of magnitude $\gg U^2$.
+The total integral error is
+$O(U^{-2}+t^{-2/3}(ZU^4+U^6))$. Use the cosine integral for
+$\mathrm{Ai}$ \cite[9.5.1]{dlmf}. Compare also
+\cite[Lemma 3.1]{grs}. For all $z$ corresponding to the support,
+the left side is $O((1+|z|)^{-1/4})$ by Lemma~\ref{bessel}.
+The same bound for $\mathrm{Ai}$ follows by taking $t$ to infinity
+at each fixed $z$ in \eqref{airy} and applying Lemma~\ref{bessel}.
+
+Consequently, uniformly in $n\asymp N$,
+\[
+ \int w(s)Y_n(s)^{2k}\dd s
+ =t^{(k-2)/3} b_n^{2k}c_n^{2k}
+ \left(2^{(8k-1)/3}s_n^{k+1}w(s_n)
+        \int_{\R}\mathrm{Ai}(z)^{2k}\dd z+O_k(t^{-1/200})\right).
+\]
+Indeed the tail $|z|>Z$ in scaled coordinates costs
+$O_k(Z^{1-k/2})$. On the central interval the integrated errors
+are $O_k(Zt^{-1/25}+t^{-2/3}Z^2)$ by smoothness of the extended
+weight. The coefficient includes $2^{-1/3}$ from the differential.
+Only $N/3\le n\le2N$ need this calculation. The other indices
+contribute at most a power of $N$ in total.
+
+Outside $\B$ every term and its sum are bounded by powers of $N$.
+On each band the sum of the absolute values of all other modes is
+$O(N^{3/4})$ as above. For the exceptional mode, the integral of
+$|L_t(r_n)|^j$ over the band is
+$O_j((1+\log t)t^{\max(0,(j-4)/6)})$ by Lemma~\ref{bessel}.
+Thus all mixed terms, with at most $2k-1$ exceptional factors,
+cost $O_k(N^{O_k(1)}(1+\log t)t^{(2k-5)/6})$ in total.
+Averaging $c_n^{2k}$ in $x$ gives $2^{-2k}\binom{2k}{k}$.
+For $g_k(r)=r^{-k-1}w(1/r)$ we have proved on the family of
+Theorem~\ref{local} that
+\begin{equation}\label{higherexp}
+ t^{-(k-2)/3} M_{2k}=
+ \frac{A_k}{N^kD_f^k}\sum_{n\ge1}\lambda_f(n)^{2k}g_k(n/N)
+ +O_k(t^{-1/300}),
+\end{equation}
+absorbing powers of $N$ by \eqref{scale}.
+
+Here is the arithmetic step. The semicircle moment
+$\int X^{2k}\dd\nu=d_k$ follows from the beta integral. Thus
+$\E_\pl X_p^{2k}=d_k+O_k(1/p)$ by \eqref{planch}. In particular
+the products of $C_{k,p}$ converge almost surely and in $L^2$
+as for \eqref{prod}. For smooth compactly supported $g$ on
+$(0,\infty)$, Proposition~\ref{law} extends to
+\[
+ \frac{\sum_n\lambda_f(n)^{2k}g(n/N)}{N(\log N)^{d_k-1}}
+ \quad\Longrightarrow\quad
+ \frac{I_g}{(d_k-1)!}\prod_p C_{k,p}(X_p).
+\]
+Indeed remove $\zeta(z)^{d_k}\zeta(z')^{d_k}$ from the two-variable
+series for the second moment. The remaining local linear coefficients
+are $O_k(1/p)$ and all higher coefficients are polynomially bounded
+in the indices. Thus the same absolute summability at $(1,1)$
+holds. Replace $\tau$ by the coefficients $\tau_d$ of $\zeta^d$,
+$d=d_k$. The needed estimate for $x\ge1$ is
+\[
+ \sum_{j\le x}\tau_d(j)
+ =\frac{x(\log x)^{d-1}}{(d-1)!}
+       + O_d(x(1+\log x)^{d-2}), \qquad d\ge2.
+\]
+It follows by summing the estimate for $d-1$ at $x/m$ over
+$m\le x$, starting with $\sum_{m\le x}\lfloor x/m\rfloor$
+and comparing the decreasing logarithmic harmonic sum to its integral.
+Partial summation gives the bound $O_g(1/a)$ and the limit
+$I_g/(a(d-1)!)$ for the corresponding normalized $L_N(a)$.
+Conditioning on finitely many primes therefore gives precisely the
+displayed product limit. The Hecke expansion is now supported up to
+$n^{2k}$ with coefficient sum at most $\tau(n)^{2k}$.
+The truncations in Proposition~\ref{law} work jointly by taking a
+finite union of their exceptional events and using the same primes.
+As $I_{g_k}=I_k$, \eqref{higherexp} proves the claimed convergence.
+
+Finally let $m$ be the number of coordinates including order four.
+The log vector at a prime equals $V(X_p)/p+O(p^{-2})$, where
+\[
+ V_k(X)=X^{2k}-d_k-k(X^2-1).
+\]
+Every unit projection of $V$ is a nonconstant polynomial of
+$\nu$-mean zero, by the distinct leading degrees. The characteristic
+function argument after Proposition~\ref{law} is therefore uniform
+in direction by compactness of the unit sphere. It gives a smooth
+density in $\R^m$. Also the convex hull of $V([-2,2])$ contains
+a ball about zero by separation, since every unit projection takes
+both signs. Fix a target and a tolerance. Choose $P$ large and a
+support point of the sum up to $P$. For $Q$ sufficiently large the
+desired displacement divided by $\sum_{P<p\le Q}1/p$ lies in the
+ball. Write it as a convex combination of at most $m+1$ points
+of the image. Assign consecutive blocks of primes to those points,
+rounding the cumulative harmonic weights with errors at most $1/P$.
+The rounding and all the local remainders cost $O(1/P)$ in the
+unscaled sum. Each such assignment can be approximated with positive
+probability by independence and full local support. The tail past
+$Q$ is small with positive probability for sufficiently large $Q$.
+This proves full support.
+\end{proof}
+
+\section{The exceptional set and the Langlands hypotheses}\label{scope}
+This section proves Theorem~\ref{all}. As before, all estimates for
+an individual form are normalized by its own $D_f$.
+
+\subsection{Removing almost all exceptions}
+For $N\ge U_T$ apply Lemma~\ref{zero}. For a smooth function $J$
+on $[0,\infty)$, supported on $[0,4]$ and constant near zero, use
+\eqref{rs} and shift the Mellin line to $1-\delta/4$. The residue
+is $ND_f\int J$. If $0\le J\le1$ and
+$\|J^{(j)}\|_\infty\ll_j h^{-j}$, $0<h<1/4$, we obtain
+\begin{equation}\label{smoothplain}
+ \sum_n b_n^2 J(n/N)=\int J(r)\dd r+
+ O_\delta(N^{-\delta/4+o(1)}h^{-C})
+\end{equation}
+for some fixed $C$ when $h^{-1}\le N$. Indeed repeated integration
+by parts on the positive line bounds the Mellin transform by
+$O_j(h^{-j}(1+|\Im z|)^{-j})$ on this strip. Use the polynomial
+bound for $\zeta$ on the shifted line, absolute convergence for
+$1/\zeta(2z)$, and rapid decay beyond $T/2$ with a fixed sufficiently
+large $j$. Smooth majorants and minorants for $[0,r]$ of transition
+width $h=(\log N)^{-3}$ cost $O(h)$ in the integral, uniformly in
+$r\in[0,3]$ (take the minorant zero if $r\le h$).
+This proves \eqref{plain}. The axis has \eqref{twisted} identically
+in the sense of the same error. The preceding analytic argument proves
+part 1.
+
+\subsection{All horizontal positions under (H)}
+We use the Kim--Sarnak bound at finite primes.
+Under (H), for primitive $\chi$ of conductor dividing $q\le\sqrt N$,
+on $\Re z=3/5$ we have
+\begin{equation}\label{uniformL}
+ |L(z,\chi)|+|L(z,\Sym^2 f\otimes\chi)|
+ \ll_\eta N^{o(1)}(1+|\Im z|)^\eta
+ \qquad (\eta>0).
+\end{equation}
+Also $D_f^{\pm1}\ll N^{o(1)}$. In the proof of Lemma~\ref{zero}
+center at $2+i\tau$ for arbitrary $\tau$, now using radii
+$1/2,1.40,1.46,1.49$ in increasing order. The largest disk is
+zero-free by (H), after replacing $\zeta(z)$ by
+$(z-1)\zeta(z)/(z+1)$ if necessary. The regularizing factor has a
+bounded logarithm on the smallest disk and bounded inverse on
+the target line. Convexity applies since the twisted analytic
+conductors are polynomial in $Tq(2+|\tau|)$ by the standard
+degree-one and degree-three factors. Thus the logarithm bound is
+$O((\log(Tq(2+|\tau|)))^\rho)$ for a fixed $\rho<1$.
+Now use $N\ge U_T$. This proves \eqref{uniformL} and also gives
+the untwisted estimate \eqref{plain} as above.
+
+Let $J$ be fixed smooth with compact support in $(0,\infty)$,
+$J_\xi(r)=e(\xi r)J(r)$. We claim
+\begin{equation}\label{additive}
+ \sum_n b_n^2 e(2nx)J(n/N)
+   =B_q\int J_\xi(r)\dd r+O_{J,\eta}(N^{-3/20+\eta}).
+\end{equation}
+Write $n=b m$ with $b$ supported on primes dividing $q$ and
+$(m,q)=1$. Expand $e(abm/q)$ in characters of the units modulo $q$.
+The sum of the absolute coefficients is at most $\sqrt{\varphi(q)}$
+by Parseval. For each character the Dirichlet series in $m$ is
+\[
+ \frac{L^{(q)}(z,\chi)L^{(q)}(z,\Sym^2 f\otimes\chi)}
+      {L^{(q)}(2z,\chi^2)} ,
+\]
+where one uses the primitive factors and removes primes dividing $q$.
+On $\Re z=3/5$ the reciprocal denominator is bounded. Removing
+Euler factors costs $N^{o(1)}$, as does
+$\sum_{b\mid q^\infty}\lambda(b)^2 b^{-3/5}$, by Kim--Sarnak.
+The logarithmic cost is $\ll\sum_{p\mid q}p^{-3/5+7/32}=o(\log N)$
+uniformly. Shift the Mellin integral for $J_\xi(bm/N)$ to this line.
+Twisting preserves cuspidality of the symmetric square. The only pole
+crossed is at one for the principal character. Its
+coefficient in the expansion is the normalized Ramanujan sum
+$c_q(b)/\varphi(q)$, where $c_q(b)=\sum_{a\bmod q}^*e(ab/q)$.
+After summing over $b$ the local factors of the residue are precisely
+the ratios in Lemma~\ref{euler}. In this calculation $b$ ranges over
+all $q$-smooth factors supported on the specified primes, without
+a cutoff. The shifted integrals and residues are absolutely summable.
+
+For $A=1+|\xi|$ the $L^1$ norm of $\widehat J_\xi(3/5+iu)$ with
+weight $(1+|u|)^\eta$ is $\ll_{J,\eta} A^{1/2+\eta}$.
+Use Mellin Plancherel and Cauchy's inequality for $|u|\le C_J A$,
+then repeated integration by parts in the full phase
+$2\pi\xi r+u\log r$ outside. Thus before division by $ND_f$
+the error is at most
+\[
+ N^{3/5+o(1)} q^{1/2}(1+|\xi|)^{1/2+O(\eta)}
+ \ll N^{17/20+O(\eta)+o(1)}
+\]
+since $q(1+|\xi|)\ll\sqrt N$. Shrinking $\eta$ proves
+\eqref{additive}. To obtain \eqref{twisted}, approximate indicators
+at a fixed finite mesh in $[0,3]$ by smooth functions supported
+away from zero. By \eqref{plain} and $|B_q|\le1$ the errors at
+the endpoints and between mesh points are bounded by a constant
+times the mesh plus $o(1)$. Let the mesh tend to zero. This proves
+part 2 by the same analytic arguments, including the horizontal
+criterion which uses both estimates.
+
+\subsection{A shorter range of sums under (P)}
+Assume (P) and untwisted symmetric square GRH. Write $L(z)=L(z,\Sym^2 f)$,
+$h_0=1/\log\log T$, $X_1=(\log T)^8$. For $\sigma\ge1-h_0$,
+$|\tau|\le T$, we have for all large $T$
+\begin{equation}\label{little}
+ |\log L(\sigma+i\tau)|\le3\log\log X_1+O(1).
+\end{equation}
+Indeed use the Euler branch of $\log L$, analytic on $\Re z>1/2$.
+On $\Re z\ge2/3$ it is $O(\log(T(2+|\Im z|)))$ by the disk argument
+before applying three circles. For $z=\sigma+i\tau$ shift
+$\log L(z+u)\Gamma(u)X_1^u$ from $\Re u=1$ to $-1/4$.
+For large $T$, $h_0<1/12$, so the new line lies in the indicated region. Its integral costs $O(X_1^{-1/4}\log T)$.
+The residue $\log L(z)$ therefore differs by $O(1)$ from
+the logarithmic Euler series with multiplier $\exp(-p^j/X_1)$
+at $p^j$. By (P) the coefficients are bounded by $3/j$.
+Prime powers $j\ge2$ cost $O(1)$. For $p\le X_1$ use
+$p^{h_0}-1\ll h_0\log p$ and $\sum_{p\le X_1}(\log p)/p\ll\log X_1$.
+For $p>X_1$ even the sum over integers is $O(X_1^{h_0})=O(1)$.
+Mertens' estimate gives \eqref{little}.
+
+Repeat \eqref{smoothplain} on $\Re z=1-h_0$. On this line
+$\zeta(z)\ll h_0^{-1}(1+|\Im z|)^2$ by elementary summation.
+Use \eqref{little} for both $L$ and $D_f^{-1}$, and convexity
+beyond height $T$. For smoothing width $(\log N)^{-3}$ the
+resulting error is
+\[
+ \ll e^{-\log N/\log\log T}
+      (\log\log T)^{O(1)}(\log N)^{O(1)}+O(T^{-1}).
+\]
+Writing $b=\log N/\log\log T$, the condition in part 3 gives
+$\log\log N=\log b+\log\log\log T=o(b)$. Thus the error is
+$o((\log N)^{-3})$, proving \eqref{plain} and part 3.
+
+\subsection{What the repository would provide}
+We inspected two theorems in the proposed library \cite{gln},
+\repo{Results/Main.lean\#L127-L138}{\texttt{Results/Main.lean}, lines 127--138}.
+Their names are \texttt{ramanujan\_selberg} and
+\texttt{riemann\_hypothesis\_\allowbreak standard\_and\_pairs}.
+In \repo{Challenge.lean}{\texttt{Challenge.lean}}, lines 23629--23639
+formulate the zero condition for entire completed products after pole
+removal, temperedness, and the isobaric statements. Lines 31107--31132
+give part of the comparison with classical Maass forms. The intended
+classical application uses the degree-two representation of $f$ for
+(P), its known degree-three adjoint lift and character twists, and
+degree-one characters for (H). The quantitative estimates
+\eqref{uniformL} and \eqref{little} were derived above.
+
+We have not verified the full formal-to-classical comparison, rebuilt
+the Lean library, or formalized this paper. The independent checks
+described in \cite{suth} concern the stated formal challenge. We
+therefore retain (H) and (P) where used. Neither one is needed for
+Theorems~\ref{local}--\ref{horizontal} or the higher moment law.
+
+
+\section{The remaining problem and verification}
+A fixed height corresponds to $N$ of order $t$. The decisive loss
+in Lemma~\ref{phase} is the sum over tuples after bounding each
+oscillatory integral separately. The proof gives $N^{C_k}t^{-1/k}$
+for products of degree $k$. The next example shows an obstruction
+even if one estimates each integral optimally.
+
+\begin{proposition}\label{obstruction}
+Set $t=2\pi N$ and take $w$ supported in $(1,11/10)$. In the
+oscillatory sum \eqref{bulk} at $P=0$, use $C=\cos$, keep only
+$n/N\in[1/12,1/4]$ and put $b_n=N^{-1/2}$. In its fourth power,
+expand the trigonometric functions into exponentials and integrate
+each term against $\dd x\, w(s)\dd s$ off $\B$. The sum of the absolute values of the resulting
+integrals over tuples with four distinct indices is $\gg1$.
+\end{proposition}
+\begin{proof}
+Take $m/N\in[1/10,1/8]$ and $n/N\in[1/6,1/5]$. Use the indices
+$m,n,m+1,n-1$ and signs $+,+,-,-$ for both the horizontal and
+vertical exponentials. The horizontal frequency vanishes. Writing
+$H_j=H(js/N)$, the remaining phase is
+$t(H_m+H_n-H_{m+1}-H_{n-1})$. Since
+\[
+ \partial_a\partial_s H(as)=as/\sqrt{1-a^2s^2},
+\]
+its derivative has absolute value at most
+$4\pi\sup_{0<a\le1/4,\,1\le s\le 11/10} as/\sqrt{1-a^2s^2}<4$.
+Its variation on the
+support is less than $2/5$. Rotate by a constant phase and take
+real parts. The remaining amplitude is comparable to $N^{-2}w(s)$,
+so the integral has modulus $\gg N^{-2}$. There are $\gg N^2$
+such choices.
+\end{proof}
+
+This example concerns a model with flat coefficients. It makes no
+assertion about a signed sum for a Maass form. At fixed height the
+argument would need more information about the coefficients,
+cancellation across tuples, or an approach to bounded tests that
+avoids expanding every moment.
+
+\paragraph{Verification and priority.}
+The accompanying programs check finite Hecke identities, the local
+factor in \eqref{B}, phase determinants, angular covariances and the
+logarithmic coefficient for an individual oscillatory mode.
+For the last check we also integrated the Bessel equation through
+the turning point, initializing it by a damped contour integral.
+For $n/N=2/3$, $1<s<2$, the two values $t=2000,8000$ gave a slope
+of $0.81076$ against $\log t$ after dividing out $s_n^3$ with
+$b_n=c_n=1$ and constant weight. The coefficient of $\log t$ in
+Lemma~\ref{single} is $8/\pi^2\simeq0.81057$. The sharp endpoints here are
+away from the transition and give bounded contributions.
+The higher moment check compares
+a direct damped Bessel integral with Airy quadrature on a bounded
+window for orders six, eight and ten. The tests do not verify spectral limits or compute a basis of Maass forms.
+The proposed contributions are the moving-region field law, the
+uniform reflected version, the criterion for horizontal sampling
+and the joint distribution of the moment corrections. No claim of priority is made for the individual analytic
+or arithmetic inputs. A search record and the scope of the checks
+accompany the source. Independent mathematical review and a complete
+priority check remain open.
+
+\paragraph{AI assistance and verification.}
+OpenAI Codex assisted with the literature search, derivations,
+adversarial checks, numerical tests and preparation of the manuscript.
+This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{berry}
+M. V. Berry, \href{https://doi.org/10.1088/0305-4470/10/12/016}
+{Regular and irregular semiclassical wavefunctions},
+J. Phys. A \textbf{10} (1977), 2083--2091.
+\bibitem{btz}
+F. Brumley, J. Thorner and A. Zaman,
+\href{https://doi.org/10.4171/JEMS/1134}
+{Zeros of Rankin--Selberg $L$-functions at the edge of the critical strip},
+J. Eur. Math. Soc. \textbf{24} (2022), 1471--1541.
+\bibitem{gj}
+S. Gelbart and H. Jacquet,
+\href{https://www.numdam.org/item/ASENS_1978_4_11_4_471_0/}
+{A relation between automorphic representations of $\mathrm{GL}(2)$
+and $\mathrm{GL}(3)$},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542.
+\bibitem{grs}
+A. Ghosh, A. Reznikov and P. Sarnak,
+\href{https://arxiv.org/abs/1207.6625}{Nodal domains of Maass forms I},
+arXiv:1207.6625, Section 3.
+\bibitem{hr}
+D. A. Hejhal and B. N. Rackner,
+\href{https://doi.org/10.1080/10586458.1992.10504562}
+{On the topography of Maass waveforms for $\mathrm{PSL}(2,\Z)$},
+Experiment. Math. \textbf{1} (1992), 275--305.
+\bibitem{hk}
+P. Humphries and R. Khan,
+\href{https://arxiv.org/abs/1904.05235}
+{On the random wave conjecture for dihedral Maass forms}, arXiv:1904.05235.
+\bibitem{ing}
+M. Ingremeau,
+\href{https://arxiv.org/abs/1712.03431}
+{Local weak limits of Laplace eigenfunctions}, arXiv:1712.03431.
+\bibitem{ik}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ. \textbf{53} (2004).
+\bibitem{ks}
+H. H. Kim and P. Sarnak, Refined estimates towards the Ramanujan
+and Selberg conjectures, Appendix 2 to H. H. Kim,
+\emph{Functoriality for the exterior square of $\mathrm{GL}_4$
+and the symmetric fourth of $\mathrm{GL}_2$},
+J. Amer. Math. Soc. \textbf{16} (2003), 139--183.
+\bibitem{lw}
+Y.-K. Lau and Y. Wang,
+\href{https://hkumath.hku.hk/~yklau/p/43.pdf}
+{Quantitative version of the joint distribution of eigenvalues of
+the Hecke operators}, J. Number Theory \textbf{131} (2011), 2262--2281.
+\bibitem{stein}
+E. M. Stein, \emph{Harmonic Analysis}, Princeton University Press, 1993.
+\bibitem{sz}
+Q. Sun and Q. Zhang,
+\href{https://arxiv.org/abs/2611.10676}{Restricted quantum unique ergodicity
+under generalized Lindel\"of conjecture}, arXiv:2611.10676.
+\bibitem{young}
+M. P. Young,
+\href{https://arxiv.org/abs/1711.03944}
+{Equidistribution of Eisenstein series on geodesic segments},
+Adv. Math. \textbf{340} (2018), 1166--1218.
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.5.E1}{Eq.~9.5.1, Airy integral}.
+\bibitem{hum}
+P. Humphries, \href{https://arxiv.org/abs/1705.05488}
+{Equidistribution in shrinking sets and $L^4$-norm bounds
+for automorphic forms}, arXiv:1705.05488.
+\bibitem{horo}
+Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/5ecd80c6c849eb2dc0c4608eecedb52b0ded5a9a/problems/horocycle-que}
+{Quantum unique ergodicity on moving horocycles},
+Open Conjectures, preprint 199, 29 December 2026.
+\bibitem{luo}
+W. Luo, \href{https://doi.org/10.1515/crll.1999.007}
+{Values of symmetric square $L$-functions at 1},
+J. Reine Angew. Math. \textbf{506} (1999), 215--235.
+\bibitem{npr}
+A. C. Nordentoft, Y. N. Petridis and M. S. Risager,
+\href{https://arxiv.org/abs/2011.05810}{Small scale equidistribution
+of Hecke eigenforms at infinity}, arXiv:2011.05810.
+\bibitem{sarnak}
+P. Sarnak,
+\href{https://publications.ias.edu/sites/default/files/SarnakJun08LtrNEW.pdf}
+{Restriction theorems and Appendix 1 \& 2},
+letter to A. Reznikov, June 2008.
+\bibitem{thinyoung}
+M. P. Young, \href{https://arxiv.org/abs/1306.1554}
+{The quantum unique ergodicity conjecture for thin sets},
+Adv. Math. \textbf{286} (2016), 958--1016.
+\bibitem{wuxu}
+J. Wu and Z. Xu, \href{https://doi.org/10.1007/s11139-013-9520-0}
+{Power sums of Hecke eigenvalues of Maass cusp forms},
+Ramanujan J. \textbf{36} (2015).
+\bibitem{yang}
+J. Yang and Z. Yang, \href{https://arxiv.org/abs/2602.01571v2}
+{Higher moments of Dirichlet coefficients of symmetric power
+$L$-functions}, arXiv:2602.01571v2.
+\bibitem{zhu}
+T. Zhu, \href{https://arxiv.org/abs/2612.39693v1}
+{The random wave conjecture for the fourth moment of Hecke--Maass forms},
+arXiv:2612.39693v1, 23 December 2026.
+\bibitem{gln}
+Anonymous, \repo{Challenge.lean}{\texttt{constantterm/gln}},
+Lean library, revision \texttt{2e2c0bfdd88e}, inspected 29 December 2026.
+\bibitem{suth}
+A. V. Sutherland,
+\href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs
+of Langlands reciprocity for $\mathrm{GL}_n$ and related results},
+MIT, report of 29 December 2026.
+\end{thebibliography}
+\end{document}
+
+
