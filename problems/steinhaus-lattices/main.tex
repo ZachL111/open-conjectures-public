@@ -1,0 +1,1023 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The measurable Steinhaus problem for arbitrary lattices in dimension at least three},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{The measurable Steinhaus problem for arbitrary lattices}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Int}{\operatorname{int}}
+
+\newcommand{\av}{\mathcal A}
+\newcommand{\release}{Published 30 December 2026, 15:39:58 UTC (30 December, 07:39:58 PST)}
+\newcommand{\dv}{\mathop{}\!d}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\id}{\mathrm{Id}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The measurable Steinhaus problem for\\[.18em]arbitrary lattices in dimension at least three\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+Let $\Lambda$ be any full-rank lattice in $\R^d$, with $d\ge3$.
+We prove that no Lebesgue measurable set meets almost every
+translated and rotated copy of $\Lambda$ in exactly one point.
+This removes the integrality hypothesis in a theorem of Chan and
+Mauldin. We use a rank-three sublattice to define a positive sum
+of spherical measures. A local second-moment estimate for this sum
+uses averages of symplectic lattice heights and oscillation in the
+distance between two sphere centers. Combined with Fourier sampling
+on the dual lattice, the estimate forces a recurrence for the Fourier
+tail that contradicts a lower bound for indicators.
+\end{abstract}
+
+\section{Introduction}
+
+The measurable Steinhaus problem asks whether a set can be a
+common measurable fundamental domain for almost all rotations of
+a given lattice. We consider full-rank lattices and use probability
+Haar measure on the rotation group.
+
+\begin{theorem}\label{main}
+For every full-rank lattice $\Lambda\subset\R^d$, $d\ge3$, there
+is no Lebesgue measurable set $S$ satisfying
+\begin{equation}\label{tiling}
+ \sum_{k\in\Lambda}\one_S(x+A k)=1
+\end{equation}
+for almost every $(x,A)\in\R^d\times SO(d)$.
+\end{theorem}
+
+For $\Lambda=\Z^d$, $d\ge3$, this is a theorem of Kolountzakis
+and Wolff \cite{KW}. Chan and Mauldin \cite[Theorem 1.3]{CM}
+proved the generalization to lattices for which some scalar
+multiple has integral Gram matrix. Their proof uses the existence
+of a second lattice whose squared lengths occur in the dual
+lattice of $\Lambda$ and whose covolume has a prescribed arithmetic
+property. Theorem~\ref{main} permits completely irrational Gram
+matrices. It concerns measurable sets and makes no claim about
+pointwise transversals without measurability.
+
+\subsection*{Why a different argument is needed}
+
+Here is an elementary limitation of the length comparison in
+\cite[Theorem 1.2]{CM}. Suppose the upper triangular entries of
+the Gram matrix $B$ of $\Lambda^*$ are linearly independent over
+$\mathbb Q$. This holds for almost every positive definite $B$.
+If every squared length of a lattice with Gram matrix $C$ occurs
+in $\Lambda^*$, then
+\[
+ C=P^\top B P
+\]
+for an integral matrix $P$. The ratio of covolumes is therefore
+the integer $|\det P|$.
+
+Indeed, use the values of $C$ on the coordinate vectors and their
+pairwise sums to express $v^\top Cv$ as
+$\sum_{i\le j}B_{ij}q_{ij}(v)$ with rational quadratic forms
+$q_{ij}$. For every integral $v$ there is an integral $w$ with
+$q_{ii}(v)=w_i^2$ and $q_{ij}(v)=2w_iw_j$ for $i<j$, by linear
+independence. Each $q_{ii}$ is the square of an integral linear
+form. To see this for a nonzero $q=q_{ii}$, take $v_0$ with
+$q(v_0)=a^2>0$, $a$ a positive integer. For integral $v$,
+\[
+ \sqrt{q(nv_0+v)}-na
+ \ \longrightarrow\ \frac{q(v_0+v)-q(v_0)-q(v)}{2a}.
+\]
+The left side is integral, so is eventually its limit. Squaring
+gives the assertion. Now $q_{ij}^2=4q_{ii}q_{jj}$ identically,
+since this holds on the integer grid. Choose signs for the linear
+forms by matching $w$ at a single $v$ avoiding all the nontrivial
+zero hyperplanes. These signs give the correct products everywhere,
+as required.
+
+\subsection*{Plan of the proof}
+
+Let $\Gamma$ be a rank-three sublattice of $\Lambda$, and let
+$\sigma_t$ be probability measure on the sphere of radius $t$ in
+$\R^d$. Define
+\begin{equation}\label{mu}
+ \mu=\sum_{k\in\Gamma\setminus\{0\}} |k|^{d-3}\sigma_{|k|}.
+\end{equation}
+For $Y\subset S$ the function $\mu*\one_Y$ vanishes almost
+everywhere on $S$, by disjointness in \eqref{tiling}. Let
+$M=|Y|\le1$ and suppose $Y$ lies far from a fixed ball $D$.
+Our main analytic estimate is
+\begin{equation}\label{intro-local}
+ \|\mu*\one_Y\|_{L^2(D)}^2\ll_D M^{2-1/p},
+ \qquad p=5/2 .
+\end{equation}
+To prove it, we estimate exponential sums over shells of a
+real ternary quadratic form in Sections~\ref{heights}--\ref{shell}.
+Section~\ref{second} treats the kernel of the square in
+\eqref{intro-local}. When the centers nearly align with the origin,
+keeping an oscillatory factor depending on the separation of the
+centers saves one power of a frequency parameter. This saving
+allows $p>2$ in dimension three.
+
+Take $Y=S\setminus B(0,R)$. A smoothed version of $\mu$ detects
+any bounded part of $S$ of positive measure, uniformly at all
+points of $Y$, by Section~\ref{detect}. Section~\ref{finish}
+uses \eqref{intro-local} to bound $M$ by a power of the squared
+$L^2$ change of a local indicator under smoothing at scale $1/R$.
+A phase doubling inequality controls this change directly by
+the high-frequency Fourier energy. Sampling on the dual lattice
+then yields a recurrence for that energy. The inequality $.42p>1$
+makes it incompatible with the lower bound from phase doubling. This use of Fourier and spatial tails is related
+to the planar argument in \cite{planar}. We give all details
+needed here.
+
+We use $e(t)=\exp(2\pi i t)$ and
+$\widehat f(\xi)=\int f(x)e(-x\cdot\xi)\dv x$.
+Constants in $\ll$ and $\asymp$ may depend on the fixed lattices,
+forms, dimension and test regions. All decimal exponents in the
+proof are exact rational numbers.
+
+\section{A mean estimate for a ternary form}\label{heights}
+
+Fix a positive definite symmetric real $3\times3$ matrix $B$.
+Set $Q(k)=k^\top Bk$. For $L\ge1$ define
+\[
+ U_L(t)=L^{-1}\#\{k\in\Z^3: |k|\le L,\
+    \dist(2tBk,\Z^3)\le1/L\}^{1/3}.
+\]
+The following estimates will be used for a shell of bounded
+radial width and for pairs of shells.
+
+\begin{lemma}\label{mean}
+Uniformly in real $t,t'$ and $L\ge1$, one has
+\begin{align}
+ 1/L\le U_L(t)&\ll1,\qquad
+ U_L(t) U_L(t')\ll U_L(t-t'),\label{diff}\\
+ U_L(t)&\ll |t|+(L^2|t|)^{-1}
+ \quad(0<|t|\le C),\label{small}\\
+ \int_I U_L(t)^{2.1}\dv t&\ll L^{-2}
+ \quad (|I|=1),\label{super}\\
+ \int_{-1}^{1} U_{L^2}(t+v/L^2)^{1.5}\dv v
+ &\ll L^{-2}\big(L^{-1}+U_L(t)^{1.2}\big).\label{sub}
+\end{align}
+The constant in \eqref{small} may depend on the fixed $C$.
+\end{lemma}
+
+Fixed changes of scale in the two defining bounds for $U_L$ cost
+bounded factors. In fact, write the conditions as membership of
+$(k,2tBk-m)$, $k,m\in\Z^3$, in a product of balls. The multiplicity
+in $m$ is bounded for the original box. Partition any fixed dilate
+into a bounded number of smaller boxes and subtract a fixed point
+within each occupied box. The same argument gives a polynomial
+cost for a variable dilate.
+
+For the product estimate in \eqref{diff}, take admissible $k,k'$
+at $t,t'$. There are $O(L^3)$ possible differences $k-k'$.
+In a largest fiber subtract one fixed pair. The two components of
+each resulting pair agree, giving distinct admissible vectors at
+$t-t'$ in a fixed dilate. For \eqref{small}, there are
+$O((1+L|t|)^3)$ possible approximating integer vectors $m$.
+For each of them the admissible $k$ lie in a ball of radius
+$O(1/(L|t|))$. Multiply the two counting bounds.
+
+The estimate \eqref{super} is a case of the averaging theorem of
+Buterus, Götze, Hille and Margulis \cite[Theorem 5.12]{BGHM}.
+We include a proof of both \eqref{super} and \eqref{sub} using
+the method of lattice heights in \cite[Sections 4--5]{BGHM}.
+For \eqref{sub} it is important to obtain the decay at an
+exponent below two with explicit dependence on the initial
+lattice.
+
+\subsection{Symplectic lattices and one averaging step}
+
+On $\R^3\oplus\R^3$ consider the action of $SL_2(\R)$ with
+the same coefficients on all three pairs of coordinates. Write
+\[
+ a_L(x,y)=(x/L,Ly),\quad n_v(x,y)=(x,y+vx),\quad
+ k_\theta(x,y)=(x\cos\theta-y\sin\theta,x\sin\theta+y\cos\theta).
+\]
+The action preserves the standard symplectic form
+$x\cdot y'-x'\cdot y$. Denote its rotation subgroup by $K$.
+
+A symplectic lattice $\Delta$ is an image of $\Z^6$ by a real
+symplectic matrix. Write $\alpha_j(\Delta)$ for the maximum
+inverse covolume of a primitive rank-$j$ sublattice, and
+$\alpha_0=1$. Here primitive means the intersection of its real
+span with $\Delta$. We use
+\begin{equation}\label{duality}
+ \alpha_j=\alpha_{6-j},\qquad
+ \alpha_j\ll\alpha_{j+1}\quad (j<3).
+\end{equation}
+Indeed the dual lattice is a rotation of $\Delta$. Primitive
+sublattices in $\Delta$ correspond to complementary primitive
+sublattices in the dual, of the same covolume, by taking the
+annihilator. This follows by completing a basis and taking the
+dual basis. By Minkowski's second theorem $\alpha_j$ is comparable
+to the inverse product of the first $j$ successive minima of
+$\Delta$. For one direction apply the theorem inside each
+sublattice, and for the other take successive minimizing vectors
+and saturate. The equality $\alpha_2=\alpha_4$ shows that the
+product of the third and fourth minima is comparable to one.
+Hence the third minimum is bounded, proving \eqref{duality}.
+
+In particular $\alpha_3$ is comparable to the count of points
+of $\Delta$ in a fixed ball about zero. For clarity, if
+$\lambda_i$ are the successive minima and $a>0$ is fixed, that
+count is comparable to $\prod_i\max(1,a/\lambda_i)$.
+Independent minimizing vectors give the lower bound by integer
+combinations. For the upper bound let $j$ be the rank of the
+points in the ball. In their span, the corresponding lattice has
+covering radius $O(a)$ by the first $j$ minimizing vectors.
+Disjoint nearest-point cells of the counted points fit in a ball
+of radius $O(a)$ in that span. Minkowski's theorem there gives
+the upper bound. Now use the bounds on the third and fourth minima.
+
+Fix $a=a_\rho$ with $\rho>1$ and write
+\[
+ \av_a F(\Delta)=\int_K F(ak\Delta)\dv k,\qquad
+ \tau_b(g)=\int_K |gk e_1|^{-b}\dv k
+\]
+with probability Haar measure, taking $e_1$ in the standard
+two-dimensional representation and $g\in SL_2(\R)$.
+The function $\tau_b$ depends only on the operator norm of $g$.
+The change of variables $v\mapsto gv/|gv|$ on the unit circle
+has Jacobian $|gv|^{-2}$. It gives $\tau_b(g)=\tau_{2-b}(g)$
+since $g^{-1}$ has the same operator norm as $g$. In particular
+$\tau_0=\tau_2=1$. Strict log convexity in $b$ gives $\tau_b(a)<1$
+for $0<b<2$ and $\tau_b(a)>1$ for $b>2$. Also
+\begin{equation}\label{growth}
+ \tau_b(a_L)\asymp_b L^{b-2}\qquad (b>1)
+\end{equation}
+by integrating $(L^{-2}\cos^2\theta+L^2\sin^2\theta)^{-b/2}$
+near the contracted direction.
+
+\begin{lemma}\label{step}
+For $1\le j\le3$ and $\beta>0$ one has
+\begin{equation}\label{one}
+ \av_a\alpha_j^\beta
+ \le \tau_{j\beta}(a)\alpha_j^\beta
+   + C_{a,\beta}\sum_{i=1}^j
+       (\alpha_{j-i}\alpha_{j+i})^{\beta/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a maximizing primitive sublattice $P$. If a different
+primitive $P'$ is a maximizer after some $ak$, its initial
+covolume is at most a constant times $\covol(P)$ by bounded
+distortion. Intersect the two sublattices and saturate their sum.
+If the resulting ranks are $j-i,j+i$, then $1\le i\le j$ and
+\[
+ \covol(P\cap P')\,\covol((P+P')_{\rm sat})
+ \le \covol(P)\,\covol(P').
+\]
+To see this, extend a basis of the intersection to both bases and
+project the added vectors orthogonally to its span's complement.
+The joint volume is at most the product of the two volumes, and
+saturation can only decrease covolume. Hence
+$\alpha_j^2\ll_a\alpha_{j-i}\alpha_{j+i}$, proving \eqref{one}
+in this case by bounded distortion.
+
+If the span of $P$ is not isotropic, the last successive minimum
+of $P$ is bounded below. Indeed a spanning set of vectors of
+length less than one would pair to zero, by integrality of their
+symplectic pairings. Minkowski's theorem on $P$ now gives
+$\alpha_j\ll\alpha_{j-1}$. The term $i=1$ suffices by
+\eqref{duality}, including at $j=3$.
+
+It remains to bound the average volume distortion on a fixed
+isotropic $j$-plane. Extend it to a Lagrangian plane and identify
+$\R^6$ with $\C^3$ via $x+iy$. An orthonormal real basis of the
+Lagrangian plane is unitary since its symplectic pairings vanish.
+Thus the plane has the form $U\R^3$ for some unitary $U$.
+Factor
+\[
+ U=O_1\operatorname{diag}(e^{i\phi_i})O_2
+\]
+with real orthogonal factors. Indeed $U^\top U$ is symmetric
+unitary, so its real and imaginary parts commute and can be
+simultaneously diagonalized over $\R$. After extracting square
+roots of the phases the remaining factor is both unitary and
+complex orthogonal, hence real.
+
+The squared $j$-volume distortion of $a k_\theta$ on the given
+plane is, by Cauchy--Binet, a convex combination of
+\[
+ \prod_{i\in I} |a k_{\theta+\phi_i} e_1|^2,\qquad |I|=j.
+\]
+The coefficients are the squared minors of an orthonormal frame
+in the phased axes. They are independent of $\theta$ since $O_1$
+commutes with $a,k_\theta$ and the three axes remain orthogonal.
+Apply convexity of $x^{-\beta/2}$, then Hölder with exponent $j$
+to each product. The average inverse $\beta$th power of the volume
+distortion is at most $\tau_{j\beta}(a)$, with no extra factor.
+This gives \eqref{one}.
+\end{proof}
+
+\subsection{Averages at large scales}
+
+For $b=1.5,2.1$ respectively take
+\[
+ (\beta_1,\beta_2,\beta_3)=
+ \begin{cases}
+ (.65,.51,.46),& b=1.5,\\
+ (1,.71,.66),& b=2.1.
+ \end{cases}
+ \qquad F_b=1+\sum_{j=1}^3\alpha_j^{\beta_j}.
+\]
+The reciprocals $1/\beta_j$, extended by reflection about $3$
+and by zero at $0,6$, form a strictly concave sequence. Each
+error term in \eqref{one} at these exponents is therefore
+$O_a(F_b^{1-\epsilon})$ for a fixed $\epsilon>0$, since
+\[
+ \frac{\beta_j}2(1/\beta_{j-i}+1/\beta_{j+i})<1
+\]
+with the stated conventions. Since $2-b<j\beta_j<b$,
+symmetry and strict log convexity imply
+$\tau_{j\beta_j}(a)<\tau_b(a)$. We obtain
+\[
+ \av_a F_b\le c_b F_b + C,\qquad c_b<\tau_b(a).
+\]
+Now put $G_b=\alpha_3^{b/3}+C_b F_b$ with $C_b$ sufficiently
+large. The error in \eqref{one} at $j=3,\beta=b/3$ is $O(F_b)$
+by duality and $\min_{j\le2}\beta_j>b/3$. Thus
+\begin{equation}\label{onestop}
+ \av_a G_b\le\tau_b(a)G_b+C.
+\end{equation}
+
+\begin{lemma}\label{stop}
+Uniformly in $L\ge2$ and the symplectic lattice $\Delta$,
+\begin{equation}\label{bigstop}
+ \av_{a_L} G_b(\Delta)\ll L^{b-2} G_b(\Delta)+1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the random products $X_0=\id$, $X_{m+1}=a k_{m+1}X_m$
+with independent uniform rotations $k_i$. Stop at the first
+$m=N$ when $\|X_m\|\ge L$. The expected increase of
+$\log\|X_m\|$ per step, conditionally on the past, is at least
+\[
+ \int_K\log|ak e_1|\dv k>0,
+\]
+by taking a maximizing unit vector for $X_m$ and applying strict
+Jensen with $\tau_2=1$. Since the overshoot is at most $\log\rho$,
+stopping at $N\wedge m$ gives $\mathbb E N\ll\log L$.
+
+Write $\gamma=\tau_b(a)$. Then $\tau_b(X_m)/\gamma^m$ is a
+martingale, since the next independent rotation averages the
+inverse $b$th moment of the image of any vector by the factor
+$\gamma$. If $\gamma<1$, then
+$\tau_b(X_{N\wedge m})\gtrsim L^{b-2}$ by \eqref{growth}, so
+$\mathbb E\gamma^{-N}<\infty$ by Fatou. For $\gamma>1$ this
+is immediate. Thus the stopped martingale converges in mean by
+dominated convergence for fixed $L$, using a constant times
+$1+\gamma^{-N}$ for domination. Since $L\le\|X_N\|\le\rho L$,
+\[
+ \mathbb E\,\gamma^{-N}\asymp L^{2-b}.
+\]
+By \eqref{onestop}, stopping at $N\wedge m$ and using Fatou gives
+\[
+ \mathbb E\big[\gamma^{-N}G_b(X_N\Delta)\big]
+ \le G_b(\Delta)+C\mathbb E\sum_{i=1}^N\gamma^{-i}
+ \ll G_b(\Delta)+1+\mathbb E\gamma^{-N}.
+\]
+Conditional on $N$ and the exit norm, the law of $X_N$ is right
+rotation invariant because the rightmost $k_1$ has no effect on
+the norms. The functions $G_b$ are left rotation invariant.
+By singular value decomposition and bounded distortion over
+$[L,\rho L]$, the conditional mean of $G_b(X_N\Delta)$ is
+comparable to $\av_{a_L}G_b(\Delta)$. Divide by
+$\mathbb E\gamma^{-N}$ to obtain \eqref{bigstop}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{mean}]
+On the left of \eqref{bigstop} we can replace the rotation
+average by integration over $n_v$ for $|v|\le1$, up to a
+constant. Indeed for $k$ of angle $\arctan v$, the matrix
+$n_v k^{-1}$ is bounded upper triangular. Its conjugate by
+$a_L$ remains bounded and $\dv v$ is comparable to angular
+measure.
+
+Set $C=(2B)^{1/2}$ and
+\[
+ \Delta_{L,t}=a_L n_t\{(Ck,C^{-1}m):k,m\in\Z^3\}.
+\]
+It is symplectic, and by the fixed-ball count
+\[
+ \alpha_3(\Delta_{L,t})\asymp L^3 U_L(t)^3 .
+\]
+Also $\alpha_j(\Delta_{L,t})\ll L^j$ since the shortest
+vector has length $\gtrsim1/L$. In particular
+$G_{2.1}(\Delta_{1,t})\ll1$ uniformly. Apply \eqref{bigstop}
+to $\Delta_{1,t}$ with $b=2.1$ and divide by $L^{2.1}$ to
+obtain \eqref{super}.
+
+For \eqref{sub} note
+$a_Ln_v\Delta_{L,t}=\Delta_{L^2,t+v/L^2}$. We have
+\[
+ G_{1.5}(\Delta_{L,t})\ll L^{1.5} U_L(t)^{1.2}.
+\]
+Indeed use $\alpha_j\ll\min(L^j,\alpha_3)$ together with
+$j(\beta_j-1.2/3)\le1.5-1.2$ for every $j$ at $b=1.5$.
+The leading term $\alpha_3^{1/2}$ satisfies the same bound
+since $U_L\ll1$. Apply \eqref{bigstop} and divide by $L^3$.
+The range $1\le L\le2$ is immediate.
+\end{proof}
+
+\section{Shell estimates}\label{shell}
+
+We use the same form $Q$ as in Section~\ref{heights}. Throughout,
+$\chi$ can be any member of a bounded family of smooth cutoffs
+of common compact support. For $s\asymp r\ge2$ put
+\[
+ A_{r,s}(t)=r^{-2}\sum_{k\in\Z^3}
+       \chi((Q(k)-s^2)/r)e(tQ(k)),\qquad
+ H_r(t)=r^{-1/2}+U_{\sqrt r}(t)^{1.2}.
+\]
+
+\begin{lemma}\label{shellfourier}
+Uniformly in $r,s,t$ as above,
+\begin{equation}\label{bound}
+ |A_{r,s}(t)|\ll H_r(t),\qquad
+ \int_I H_r(t)^2\dv t\ll 1/r\qquad (|I|=1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the Gaussian sum
+$\Theta_r(t)=\sum_k\exp(-Q(k)/r^2)e(tQ(k))$, we have
+\begin{equation}\label{gaussian}
+ |\Theta_r(t)|^2
+ \ll r^3\sum_{h,j\in\Z^3}
+  \exp\big(-c(|h|^2/r^2+r^2|j-2tBh|^2)\big)
+ \ll r^6 U_r(t)^3.
+\end{equation}
+Indeed, group the square by $h$ equal to the difference of the
+two lattice points. The quadratic phase difference is linear
+in the remaining variable with coefficient $2tBh$. Completing
+the square in the Gaussian and applying Poisson summation gives
+the first inequality. Summing dilates of the defining box of
+$U_r$ with Gaussian decay gives the second.
+
+Insert this Gaussian into the definition of $A_{r,s}$ and
+Fourier-invert the smooth factor $\chi(v)\exp(v/r+s^2/r^2)$.
+The bound from \eqref{gaussian} is
+\[
+ C_J r\int_{\R}(1+|v|)^{-J}U_r(t+v/r)^{1.5}\dv v.
+\]
+Apply \eqref{sub} on successive unit intervals. By enlarging
+the second coordinate box,
+$U_{\sqrt r}(t+j/r)\ll (1+|j|)^2 U_{\sqrt r}(t)$ for integer
+$j$. Taking $J$ large proves the pointwise bound. The integral
+estimate follows from \eqref{super}, since $2.4>2.1$.
+\end{proof}
+
+We also record the elementary discrepancy estimate needed for
+ordinary shell counts. The translates in this lemma arise when a
+higher-rank lattice is counted along its three-dimensional fibers.
+
+\begin{lemma}\label{ordinary}
+For a fixed rank-three lattice $\Gamma$ in its span, the number
+of points in a translated ball of radius $r\ge2$ is its volume
+divided by $\covol(\Gamma)$, up to $O_\Gamma(r^{3/2})$ uniformly
+under translation. For any fixed $\epsilon>0$ and
+$\epsilon r^{-.45}\le h\le1$, a translated shell between radii
+$r$ and $r+h$ contains $\asymp r^2h$ points for all sufficiently
+large $r$.
+\end{lemma}
+
+\begin{proof}
+Sandwich the ball indicator by convolutions of the indicators
+of concentric balls of radii $r\pm r^{-1/2}$ with a smooth
+probability bump of radius $r^{-1/2}$. Poisson summation gives
+the main term with $O(r^{3/2})$ error from the change of radii.
+By direct polar integration the three-dimensional ball transform
+at $\xi\ne0$ has magnitude $\ll r|\xi|^{-2}$. The nonzero
+frequencies in $\Gamma^*$ thus contribute
+\[
+ \ll\sum_{\xi\ne0} r|\xi|^{-2}(1+|\xi|/\sqrt r)^{-5}
+ \ll r^{3/2}.
+\]
+Translation introduces only phases. Subtract the ball counts to
+obtain the statement for shells, since $r^2h\gg r^{1.55}$.
+\end{proof}
+
+\section{A local second moment for sphere averages}\label{second}
+
+Let $d\ge3$ and take $\mu$ from \eqref{mu}. In a fixed basis
+of $\Gamma$, the squared lengths are given by a positive definite
+ternary form $Q$, so we can use \eqref{bound}.
+
+\begin{proposition}\label{local}
+Fix a bounded ball $D$ in $\R^d$. For any measurable set $Y$
+of measure $M\le1$ outside a sufficiently large ball centered
+at zero, one has
+\begin{equation}\label{L2}
+ \|\mu*\one_Y\|_{L^2(D)}^2\ll M^{2-1/p},\qquad p=5/2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By monotone convergence we can start with bounded $Y$. We
+study the nonnegative kernel $K(y,z)$ whose integral over
+$Y\times Y$ equals the square in \eqref{L2}. We may order the
+centers so that $r=|y|\ge s=|z|$. For $y\ne z$ write
+\[
+ w=|y-z|,\quad u=\frac{y\cdot(y-z)}w,\quad
+ b=\sqrt{r^2-u^2},\quad \lambda=\frac{y\cdot z}{r^2}
+     =1-\frac{uw}{r^2},\quad T=\frac{w(1+b)}r.
+\]
+The quantity $b$ is the distance from the origin to the line
+through the centers. For $x\in D$, the numbers $n=|x-y|^2$
+and $m=|x-z|^2$ satisfy
+\begin{equation}\label{strip}
+ \begin{aligned}
+  |n-r^2|&\le C r,\qquad |m-s^2|\le C s,\\
+  |m-s^2-\lambda(n-r^2)|&\le C T.
+ \end{aligned}
+\end{equation}
+Indeed $|z-\lambda y|=wb/r$ and $|1-\lambda|\le w/r$.
+
+\subsection*{The intersection of two spheres}
+
+The coarea Jacobian of $x\mapsto(n,m)$ is $4wv$, where
+$v$ is the distance of $x$ to the line of centers. Each regular
+fiber is a $(d-2)$-sphere of radius $v$. Its area inside $D$
+is $\ll\min(1,v^{d-2})$ by the spherical cap estimate.
+Also $|v-b|\ll1$ there. Thus area divided by $v$ is
+$\ll1/(1+b)$, using $d\ge3$. In distributional notation
+\[
+ \sigma_{\sqrt n}
+ =\frac{2}{|\sph^{d-1}|}\, n^{1-d/2}\delta(|x|^2-n).
+\]
+Multiplying by $n^{(d-3)/2}$ in \eqref{mu} leaves the power
+$n^{-1/2}$. We obtain
+\begin{equation}\label{coarea}
+ K(y,z)\ll\frac{\#\{k,l\in\Z^3:n=Q(k),\ m=Q(l)
+               \text{ satisfy \eqref{strip}}\}}{rsw(1+b)}.
+\end{equation}
+For a direct justification, pair the kernel first with test
+functions in $y,z$. At fixed $x$ the two directions of $x-y$
+and $x-z$ are independent with uniform spherical measures.
+Parallel configurations have measure zero. Away from them the
+coarea formula in $x$ gives the kernel density just estimated.
+Positivity then permits use of the estimate on measurable sets.
+
+Fix a sufficiently small $c>0$. When $b\ge cs$ and $w\ge cr$,
+separate counts $O(r^2)$ and $O(s^2)$ from
+Lemma~\ref{ordinary} give $K\ll1$. In all other cases
+$|\lambda|\asymp s/r$. In fact $|z-\lambda y|=wb/r$ is small
+compared with $s$ if $b<cs$, since $w\le2r$, or if $w<cr$,
+since $b\le s$.
+
+Choose a nonnegative Schwartz majorant $\psi$ for a sufficiently
+large fixed interval with transform supported in $[-c_0,c_0]$.
+One may take a dilate of a constant times the squared modulus of
+the inverse transform of a smooth bump of positive integral. Majorize
+the last condition in \eqref{strip} using $\psi$ at scale $T$,
+and use nonnegative cutoffs $\chi$ equal to one on a sufficiently
+large interval for the first two conditions. Fourier inversion
+and \eqref{bound} give
+\begin{equation}\label{prelim}
+ K(y,z)\ll s\int_{|t|\le c_0/T} H_r(\lambda t)H_s(t)\dv t ,
+\end{equation}
+since $Tr^2s^2/(rsw(1+b))=s$. By \eqref{bound} and
+Cauchy--Schwarz, each unit interval contributes $O(1)$, even
+for $s\ll r$, since $s/(r|\lambda|)\asymp1$. Thus
+$K\ll1+1/T$. This suffices if $T$ is bounded below or if
+$b\ge cr$, in which case $K\ll 1+1/w$.
+
+\subsection*{Oscillation in the separation of centers}
+
+It remains to treat $T$ smaller than a sufficiently small
+constant and $b<cr$. Then $w/r$ is small, $s\asymp r$,
+$u\asymp r$, $\lambda\asymp1$ and $1-\lambda\asymp w/r$.
+Here $u>0$ follows from $s\le r$.
+Use dyadic $W\le w<2W$ and $H\le1+b<2H$ and put
+$T_0=WH/r\asymp T$. Fix $y$ and the direction of $y-z$ while
+varying $w$, keeping $u,b$ fixed. Use the same majorization as
+in \eqref{prelim}, now with scale $T_0$ and both shell cutoffs
+at scale $r$. Before taking absolute values we obtain an upper
+bound for $K(y,z)$ by a constant times the nonnegative expression
+\begin{equation}\label{osc}
+ r\int_{\R}\widehat\psi(T_0t)e(-s^2 t) A_{r,s}(t)
+             B_r(t,w)\dv t ,
+\end{equation}
+where
+\[
+ B_r(t,w)=e(\lambda r^2t)A_{r,r}(-\lambda t),
+ \qquad s^2=r^2-2uw+w^2.
+\]
+The part with $|t|\le\max(1,1/W)$ is $O(1+1/W)$ by the same
+unit interval estimate. Write $B_L(w)$ for the signed contribution
+in \eqref{osc} on
+\[
+ E_L=\{t:L\le|t|<2L\},\qquad
+ \max(1,1/W)\le L\le c_0/T_0
+\]
+with $L$ dyadic. Then $|B_L|\ll L$ uniformly. We improve this
+bound on average using the oscillation of $e(-s^2t)$.
+
+On $J_W=[W/2,4W]$ we have $s\asymp r$, $\lambda\asymp1$
+and $|(s^2)'|\asymp r$. For $0\le j\le2$,
+\[
+ |\partial_w^j A_{r,s}(t)|\ll H_r(t),\qquad
+ |\partial_w^j B_r(t,w)|\ll L^jH_r(\lambda t)
+ \quad (t\in E_L).
+\]
+The first assertion is \eqref{bound} with differentiated cutoffs.
+For the second, the centered phase of $B_r$ is
+$-\lambda t(Q(k)-r^2)$, so differentiation inserts a bounded
+multiple of $t(Q(k)-r^2)/r$, allowing the use of \eqref{bound}
+again. We claim that
+\begin{equation}\label{oscL2}
+ \int_W^{2W}|B_L(w)|^2\dv w
+ \ll rL\int_{J_W}\int_{E_L} H_r(t)^2 H_r(\lambda t)^2
+              \dv t\dv w .
+\end{equation}
+
+Indeed, insert a smooth majorant of the $w$-interval supported
+in $J_W$, with derivatives $O_j(W^{-j})=O_j(L^j)$. Expand the
+square and integrate in $w$ first. The direct estimate and two
+integrations by parts against $e(-s^2(t-t'))$ bound the resulting
+integrand in $t,t'$ by
+\[
+ C r^2\left(1+\frac{r|t-t'|}L\right)^{-2}
+ \int_{J_W} h_w(t) h_w(t')\dv w,\qquad
+ h_w(t)=H_r(t)H_r(\lambda t).
+\]
+Here $|(s^2)'|\asymp r$ and $(s^2)''=2$. Derivatives apply only
+to the smooth amplitudes and phase coefficients, so there is
+no derivative of $H_r$. Use
+$2h_w(t)h_w(t')\le h_w(t)^2+h_w(t')^2$ and integrate the
+decaying kernel in one variable to obtain \eqref{oscL2}.
+
+Abbreviate $U=U_{\sqrt r}$ and put $P=WL/r+1/(WL)\ll1$.
+On $J_W\times E_L$, by \eqref{diff} and \eqref{small},
+\[
+ U(t)U(\lambda t)\ll U((1-\lambda)t)\ll P,
+\]
+since $(1-\lambda)|t|\asymp WL/r$ and $WL/r\ll1$. Thus
+\begin{align*}
+ H_r(t)^2H_r(\lambda t)^2
+ &\ll r^{-1}\big(H_r(t)^2+H_r(\lambda t)^2\big)
+          +P^{.3}U(t)^{2.1}U(\lambda t)^{2.1}.
+\end{align*}
+The first two terms contribute $O(WL/r^2)$ to the double
+integral of \eqref{oscL2} by \eqref{bound}. At fixed $t\in E_L$
+the variable $\lambda t$ traverses an interval of bounded length
+with speed comparable to $L/r$ as $w$ varies in $J_W$.
+Equation~\eqref{super} therefore gives
+\[
+ \int_{J_W} U(\lambda t)^{2.1}\dv w\ll L^{-1},
+ \qquad \int_{E_L} U(t)^{2.1}\dv t\ll L/r.
+\]
+It follows that \eqref{oscL2} is
+$O(L(WL/r+P^{.3}))=O(LP^{.3})$. Interpolating with
+$|B_L|\ll L$ yields
+\begin{equation}\label{Lpower}
+ \int_W^{2W}|B_L(w)|^p\dv w\ll L^{p-1}P^{.3},
+ \qquad p=5/2.
+\end{equation}
+
+\subsection*{Summing the bounds}
+
+In polar coordinates on $z-y$ the volume element, after
+integrating the remaining directions, is
+$\ll W^{d-1} b^{d-2} r^{1-d}\dv w\dv b$ since $b<cr$.
+Indeed, if $\theta$ is the angle of $y-z$ to $y$, then
+$\sin\theta=b/r$ and $\cos\theta=u/r\asymp1$.
+By \eqref{Lpower}, integration over the cell indexed by $W,H$
+gives
+\[
+ \int_{(W,H)} |B_L|^p\dv z\ll T_0^{d-1} L^{p-1}P^{.3}.
+\]
+For fixed $T_0,L$ there is at most one $H$ per $W$, and
+$1/L\le W\le rT_0$. Consequently $P^{.3}$ sums to $O(1)$
+over those dyadic $W$ by geometric summation from each end.
+Within a cell use
+\[
+ \Big(\sum_L |B_L|\Big)^p
+ \le \big(C\log(2/T_0)\big)^{p-1}\sum_L |B_L|^p.
+\]
+Summing over $W$, then $L\ll1/T_0$, then $T_0$, gives a
+constant times
+\[
+ \sum_{T_0\lesssim1} \log(2/T_0)^{p-1} T_0^{d-p}<\infty,
+\]
+since $d>5/2$ and $T_0$ varies on a geometric grid with ratio two.
+
+The previous bound $O(1+1/w)$ is also a constant plus a
+function of bounded $L^p(\dv z)$ norm, since $p<d$.
+We have proved that the same is true of the kernel restricted
+to $s\le r$, uniformly for each fixed $y$. Hölder and integration
+in $y$ give $O(M^2+M^{2-1/p})$ on the ordered pairs.
+Symmetry and $M\le1$ yield \eqref{L2}.
+\end{proof}
+
+\section{A positive test at the inverse radius scale}\label{detect}
+
+For $h>0$ let $\rho_h(x)=h^{-d}\rho(x/h)$, where $\rho$ is an
+even nonnegative smooth probability bump supported in the unit
+ball. As in Section~\ref{second}, $\mu$ is formed from the
+rank-three lattice $\Gamma$ by \eqref{mu}.
+
+\begin{lemma}\label{positive}
+For every bounded measurable $E\subset\R^d$ one has
+\begin{equation}\label{limit}
+ \int_E (\mu*\rho_{1/R})(y-x)\dv x
+ \longrightarrow c_{\Gamma,d}|E|,
+ \qquad
+ c_{\Gamma,d}=\frac{4\pi}{\covol(\Gamma)\,|\sph^{d-1}|},
+\end{equation}
+as $R\to\infty$, uniformly for $|y|\ge R$.
+\end{lemma}
+
+\begin{proof}
+First take a smooth compactly supported test $\phi$ in place
+of $\one_E$. Put $r=|y|$ and $f=\rho_{1/R}*\phi$. Both $f$ and
+its first derivatives are uniformly bounded and the supports lie
+in a common compact set. The function
+\[
+ \Phi_y(t)=t^{d-3}\int f(y-t\theta)\dv\sigma_1(\theta)
+\]
+is supported in $|t-r|\le C$ and satisfies
+$|\Phi_y|+|\Phi_y'|\ll r^{-2}$ by the angular cap bound
+$O(r^{1-d})$. By Lemma~\ref{ordinary} and integration by parts,
+\[
+ \sum_{k\in\Gamma\setminus\{0\}}\Phi_y(|k|)
+ = \frac{4\pi}{\covol(\Gamma)}
+     \int_0^\infty t^2\Phi_y(t)\dv t +O(r^{-1/2}).
+\]
+Polar coordinates and $\int f=\int\phi$ give the asserted limit.
+
+We now prove, for every bounded ball $D$ and $h=1/R$,
+\begin{equation}\label{domination}
+ \|(\mu*\rho_h)(y-\cdot)\|_{L^2(D)}\ll1,\qquad r\ge R .
+\end{equation}
+A single weighted sphere at radius comparable to $r$ contributes
+at most $C/(r^2 h)$ by its cap bound. With $v=|y-x|^2$ and
+suitable smooth compactly supported nonnegative cutoffs $\chi,\eta$,
+we have for $x\in D$
+\[
+ (\mu*\rho_h)(y-x)\ll (r^2h)^{-1}
+ \sum_k \chi((Q(k)-r^2)/r)\,\eta((v-Q(k))/(rh)).
+\]
+To integrate the squared majorant, replace $\dv x$ by
+$Cr^{-1}\dv v$ using the bounded level-surface area in $D$
+and $|\nabla v|\asymp r$. Extend the integral to $\R$.
+By Plancherel the result is
+\[
+ \ll \frac{(rh)^2 r^4}{r^5 h^2}
+ \int_{\R}|\widehat\eta(rh t)|^2 |A_{r,r}(t)|^2\dv t\ll1
+\]
+by \eqref{bound} and $rh\ge1$. This proves \eqref{domination}.
+Approximation of $\one_E$ by smooth functions in $L^2$ in a
+fixed ball now gives \eqref{limit}.
+\end{proof}
+
+\section{The Steinhaus contradiction}\label{finish}
+
+Assume \eqref{tiling} for some measurable $S$. Take a Borel
+representative, permissible by Fubini in the translation variable. Let
+$c=\covol(\Lambda)$. Integrating over a fundamental cell gives
+$|S|=c$. For measurable $G\subset S$ and almost all rotations
+$A$, periodization over $A\Lambda$ gives an indicator. Its
+Fourier coefficients are $c^{-1}\widehat{\one_G}(A k)$ for
+$k\in\Lambda^*$. Parseval on the rotated torus, followed by
+averaging over rotations, gives
+\begin{equation}\label{parseval}
+ \sum_{k\in\Lambda^*\setminus\{0\}}
+ \int|\widehat{\one_G}|^2\dv\sigma_{|k|}
+ = |G|(c-|G|).
+\end{equation}
+Moreover,
+\begin{equation}\label{disjoint}
+ \mu*\one_G=0\qquad\text{almost everywhere on } S,
+\end{equation}
+since each translate $G+A k$ with $k\in\Gamma\setminus\{0\}$
+is disjoint from $S$ up to null sets for almost all rotations.
+
+\subsection{Sampling and Fourier tails}
+
+Put
+\[
+ m(R)=|S\setminus B(0,R)|,\qquad
+ V(N)=\int_{|\xi|>N}|\widehat{\one_S}(\xi)|^2\dv\xi .
+\]
+
+\begin{lemma}\label{sampling}
+For $N$ sufficiently large,
+\begin{equation}\label{sample}
+ V(N)\ll m(N^{.45})+N^{-10}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $L=N^{.45}$, $h=\epsilon/L$ and $G=S\cap B(0,L)$.
+Each interval of length $h$ at radius $s\ge N/2$ contains
+$\gtrsim s^{d-1}h$ dual lattice radii with multiplicities.
+Indeed, project onto the orthogonal complement of the span
+of a primitive rank-three sublattice of $\Lambda^*$.
+The image is a lattice by completion of a basis, with
+$\gtrsim s^{d-3}$ points of length at most $s/2$, including
+just zero when $d=3$. In each such fiber, Lemma~\ref{ordinary}
+applies at a radius comparable to $s$ and width comparable to
+$h$, giving $\gtrsim s^2 h$ points. The lower bound constant
+can be chosen independently of fixed small $\epsilon$, once
+$N$ is sufficiently large.
+
+For $t\in[N/2,N]$ split each ray above $t$ into intervals of
+length $h$. Apply
+\[
+ |F(a)|^2\le 2|F(a')|^2+2h\int_I |F'|^2,\qquad a,a'\in I,
+\]
+to $\widehat{\one_G}$ restricted to that ray. Average $a'$ over
+the samples, integrate $a$ with its polar weight and integrate
+in angle. The lower bound for the count absorbs the radial
+volume of each interval. By \eqref{parseval},
+\[
+ W(t):=\int_{|\xi|>t}|\widehat{\one_G}|^2
+ \ll m(L)+h^2\int_{|\xi|>t}|\nabla\widehat{\one_G}|^2 .
+\]
+Choose a smooth compactly supported $\chi_0$ equal to one on
+the unit ball. Each derivative is a convolution of
+$\widehat{\one_G}$ with the transform of
+$-2\pi i x_j\chi_0(x/L)$. The latter has $L^1$ norm $O(L)$
+and rapidly decreasing $L^1$ tail beyond $N^{1/2}$.
+Young's inequality and Plancherel give
+\[
+ W(t)\le C m(L)+C\epsilon^2 W(t-N^{1/2})+O(N^{-10}).
+\]
+Fix $\epsilon$ small so that $C\epsilon^2\le1/2$. Starting at
+$t=N$, iterate for $\lfloor N^{1/2}/2\rfloor$ steps and use
+$W\le c$. Finally $\|\one_S-\one_G\|_2^2=m(L)$, proving
+\eqref{sample}.
+\end{proof}
+
+\subsection{Translation losses and high frequencies}
+
+We record an elementary inequality for any measurable $S$ of
+positive finite volume in $\R^d$, without assuming \eqref{tiling}.
+Write
+\[
+ \Delta(v)=\|\one_S(\cdot+v)-\one_S\|_2^2
+          =\|\one_S(\cdot+v)-\one_S\|_1.
+\]
+The second equality makes $\Delta$ subadditive.
+
+\begin{lemma}\label{translation}
+If $N>0$ and $N|v|\le1/64$, then
+$\Delta(v)\le12V(N)$. Also $V(N)\gtrsim_S 1/N$ for every $N\ge1$.
+\end{lemma}
+
+\begin{proof}
+Set $z=e(v\cdot\xi)$. When $|\xi|\le N$, $|z-1|\le2\pi/64<1/4$.
+Thus $|z+1|^2\ge(7/4)^2>3$, and
+$3|z-1|^2\le |z^2-1|^2$. Outside this ball use $3|z-1|^2\le12$.
+Integrate against $|\widehat{\one_S}(\xi)|^2$ and apply Plancherel
+to get
+\[
+ 3\Delta(v)\le\Delta(2v)+12V(N)\le 2\Delta(v)+12V(N).
+\]
+
+Choose $w$ with $\Delta(w)>0$. Otherwise, by Fubini, for almost
+every $x$ we would have $\one_S(x+w)=\one_S(x)$ for almost every
+$w$, contradicting the volumes of $S$ and its complement.
+For $n=\lceil64N|w|\rceil+1$ the first part gives
+\[
+ 0<\Delta(w)\le n\Delta(w/n)\le12(64|w|+2)NV(N).
+\]
+\end{proof}
+
+\subsection{The physical-space estimate}
+
+Fix a ball $D_0$ with $E=S\cap D_0$ of positive measure.
+Take $Y=S\setminus B(0,R)$ and
+\[
+ h=1/R,\qquad g=\rho_h*\one_E-\one_E.
+\]
+By \eqref{limit}, \eqref{disjoint}, Fubini and \eqref{L2},
+\[
+ m(R)\ll\langle g,\mu*\one_Y\rangle
+ \ll\|g\|_2 m(R)^{1-1/(2p)}.
+\]
+Here we take $D$ large enough to contain the support of $g$.
+Consequently
+\begin{equation}\label{iterate}
+ m(R)\ll\|g\|_2^{2p}.
+\end{equation}
+
+The symmetric difference of $D_0$ and any translate by $|v|\le h$
+has volume $O(h)$. By Jensen and the indicator identity,
+\[
+ \|g\|_2^2\le\int \rho_h(v)
+       \|\one_E(\cdot-v)-\one_E\|_2^2\dv v
+ \le C h +\sup_{|v|\le h}\Delta(v).
+\]
+We have thus proved the physical-space estimate
+\begin{equation}\label{pairing}
+ m(R)\ll\big(R^{-1}+\sup_{|v|\le 1/R}\Delta(v)\big)^p .
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+In \eqref{pairing} set $R=N^{.45}$. For large $N$ we have
+$N^{.42}/R\le1/64$, so Lemma~\ref{translation} bounds both
+terms inside the parentheses by $O(V(N^{.42}))$. The same
+lemma gives $N^{-10}\ll V(N^{.42})^p$. By \eqref{sample},
+\begin{equation}\label{iteration}
+ V(N)\le C V(N^q)^p,\qquad q=.42,\quad pq=1.05.
+\end{equation}
+
+For a sufficiently large constant $B$, write $F(x)=B V(e^x)$.
+By the lower bound and \eqref{iteration} we have
+\[
+ e^{-x}\le F(x)\le F(qx)^p
+\]
+for all sufficiently large $x$. Take $x_0>0$ in this range
+such that $F(x_0)\le e^{-1}$, possible by Plancherel.
+For $x_j=x_0 q^{-j}$ iteration gives $e^{-x_j}\le e^{-p^j}$,
+or $x_0\ge(pq)^j$ for every $j$. This contradicts $pq>1$.
+\end{proof}
+
+\section*{AI assistance and verification}
+
+OpenAI Codex generated the mathematical argument and proofs,
+tested the identities and parameter inequalities, screened the
+literature and assisted with manuscript preparation. The companion
+script \texttt{verify.py} checks finite examples and the exponent
+arithmetic. The analytic proof is independent of these checks.
+The companion Lean project verifies Lemma~\ref{translation} and
+the contradiction from \eqref{sample} and \eqref{pairing}.
+The two estimates are hypotheses of the formalization.
+This is an unrefereed preprint. Independent review of the proofs
+and of priority remains outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 15:38:12 UTC.\\
+Published 30 December 2026, 15:39:58 UTC (30 December, 07:39:58 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/steinhaus-lattices}{Source and verification files at \texttt{problems/steinhaus-lattices}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BGHM}
+P.~Buterus, F.~Götze, T.~Hille and G.~Margulis,
+\href{https://arxiv.org/abs/1004.5123v4}{Distribution of values of
+quadratic forms at integral points}, arXiv:1004.5123v4 (2021).
+\bibitem{CM}
+W.~K.~Chan and R.~D.~Mauldin,
+\href{https://sites.math.unt.edu/~mauldin/papers/no140.pdf}{Steinhaus
+tiling problem and integral quadratic forms}, Proc. Amer. Math. Soc.
+\textbf{135} (2007), 337--342.
+\bibitem{KW}
+M.~N.~Kolountzakis and T.~Wolff,
+\href{https://doi.org/10.1112/S0025579300007750}{On the Steinhaus
+tiling problem}, Mathematika \textbf{46} (1999), 253--280.
+\bibitem{planar}
+Z.~J.~Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/blob/main/problems/steinhaus/steinhaus.pdf}{The measurable planar Steinhaus problem},
+preprint (2026).
+\end{thebibliography}
+\end{document}

@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T15:19:52Z` (`30 December 2026, 15:19:52 UTC` / `30 December 2026, 07:19:52 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 222 public preprints (1874 pages total), 64 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T15:39:58Z` (`30 December 2026, 15:39:58 UTC` / `30 December 2026, 07:39:58 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 223 public preprints (1888 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -33,12 +33,12 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
 - **Combinatorics on Words:** 1 paper
-- **Harmonic Analysis:** 1 paper
+- **Harmonic Analysis:** 2 papers
 - **Extremal Set Theory:** 1 paper
 
 ## Lean 4.33.1 Formalizations
 
-All 64 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 65 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -106,8 +106,9 @@ All 64 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Abelian saturation on two and three letters](problems/abelian-saturation/abelian-saturation.pdf) | [`problems/abelian-saturation/lean`](problems/abelian-saturation/lean/) | Lean 4.33.1 (Mathlib) · Theorems 1 and 2, the binary counting identity and the impossibility of binary quadratic saturation. |
 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | [`problems/steinhaus/lean`](problems/steinhaus/lean/) | Lean 4.33.1 (Mathlib) · The two squared pairing estimates imply a finite second moment. The analytic estimates and the final contradiction are outside Lean. |
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
+| [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 
-## Published Papers (222 Preprints)
+## Published Papers (223 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -335,6 +336,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 220 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | No Lebesgue measurable set meets almost every rotated and translated copy of the square lattice exactly once. The theorem extends to all planar lattices with Gram matrix rational up to scale. | [Code & checks](problems/steinhaus/) · [Lean](problems/steinhaus/lean/) | 19 | `2026-12-30 14:48:10Z` | `2026-12-30 14:43:20Z` |
 | 221 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | The exact minimum number of odd intersections among even subsets at every family size. The sharp lower bound proves O’Neill’s conjecture, and a symplectic spread attains it. | [Code & checks](problems/eventown/) · [Lean](problems/eventown/lean/) | 6 | `2026-12-30 15:16:05Z` | `2026-12-30 14:40:36Z` |
 | 222 | [Superpolynomial chromatic numbers for congruent ball packings](problems/chen/chen.pdf) | No polynomial in the dimension bounds the fractional chromatic number of contact graphs of congruent balls, even when the balls all touch an additional congruent ball. This rules out Chen’s polynomial alternative. | [Code & checks](problems/chen/) | 5 | `2026-12-30 15:19:52Z` | `2026-12-30 15:13:31Z` |
+| 223 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | No Lebesgue measurable set meets almost every rotated and translated copy of a full-rank lattice exactly once in dimension at least three, for every real positive definite Gram matrix. | [Code & checks](problems/steinhaus-lattices/) · [Lean](problems/steinhaus-lattices/lean/) | 14 | `2026-12-30 15:39:58Z` | `2026-12-30 15:38:12Z` |
 
 ## Lean Proof Status
 
@@ -564,6 +566,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 220 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | Partial formalization. The proof of integrability takes the two pairing inequalities as explicit hypotheses. | [`FiniteMoment`](problems/steinhaus/lean/FiniteMoment.lean) |
 | 221 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | Full proof of the exact minimum and O’Neill’s conjecture. Proposition 4 for arbitrary real weights is outside Lean. | [`Minimum`](problems/eventown/lean/Minimum.lean) |
 | 222 | [Superpolynomial chromatic numbers for congruent ball packings](problems/chen/chen.pdf) | Not yet verified |  |
+| 223 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | Partial formalization. The lattice estimates are proved on paper. | [`Obstruction`](problems/steinhaus-lattices/lean/Obstruction.lean) |
 
 ## Supporting Shared Verification Directories
 
