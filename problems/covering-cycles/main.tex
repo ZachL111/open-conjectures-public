@@ -1,0 +1,1386 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Covering subsets by consecutive letters of a cyclic word},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Covering subsets by cyclic words}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Covering subsets by consecutive letters\\[.13em] of a cyclic word\par}
+\vspace{.8em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\par}
+\vspace{.35em}
+{\small Published 30 December 2026, 21:59:18 UTC (30 December, 13:59:18 PST)\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+How short can a cyclic word on $n$ letters be if every $k$-set must
+occur in $k$ consecutive positions? We prove that the minimum is
+$(1+O(n^{-1/4}\sqrt{\log n}))\binom nk$ uniformly for $1\le k<n$.
+For fixed $s=n-k\ge2$ the error is $O_s(n^{s-1/2})$.
+This answers Problem~2 and the covering part of Problem~3 of
+D\k{e}bski and Lonc. Requiring \emph{every} window to consist of
+distinct letters preserves the uniform bound except when $k=n-2$.
+In this exceptional case the minimum rises from $(1/2+o(1))n^2$
+to $(3/4+o(1))n^2$. For a linear word with the same distinctness
+requirement it is $(2/3+o(1))n^2$. The lower bounds encode the
+order of last occurrences by plane curves and use a crossing
+theorem of Pach, Rubin and Tardos.
+\end{abstract}
+
+\section{Two covering problems}
+
+Write $[n]=\{1,\ldots,n\}$. Each position of a cyclic word on $[n]$
+starts a \emph{window} of $k$ successive letters, with indices read
+modulo the word length. A window represents a $k$-subset if its
+letters are precisely the elements of that subset, in any order. A
+covering contains a representative of every $k$-subset.
+
+We distinguish two minima. Write $c_{n,k}$ for the minimum length of
+a covering, allowing extra windows of any kind. Write $c^*_{n,k}$ for
+the minimum when every window must have $k$ distinct letters. We call
+the latter coverings \emph{strict}. Both permit repeated representations
+of a subset. Counting starting positions gives
+\[
+  \binom nk\le c_{n,k}\le c^*_{n,k}.
+\]
+The distinction matters at joins. To bound $c_{n,k}$ we can concatenate
+linear words and use only windows internal to those words. D\k{e}bski
+and Lonc~\cite[\S2, inequality (3)]{DL} use precisely this convention,
+appending arbitrary orders of omitted sets. The additional condition
+for $c^*_{n,k}$ is explicit in the covering arguments of Stevens
+et al.~\cite[\S3.3, Lemmas 13--15]{Stevens}.
+
+\begin{theorem}\label{thm:uniform}
+Uniformly in $1\le k<n$, as $n\to\infty$,
+\[
+  c_{n,k}=\left(1+O\left(n^{-1/4}\sqrt{\log n}\right)\right)\binom nk.
+\]
+The same estimate holds for $c^*_{n,k}$ uniformly over
+$1\le k<n$ with $k\ne n-2$.
+
+For each fixed integer $s\ge2$ the relative error in the estimate
+for $c_{n,n-s}$ is $O_s(n^{-1/2})$. For $c^*_{n,n-s}$ it is
+$O_s(n^{-1/3})$ when $s=3,4$ and $O_s(n^{-1/2})$ when $s\ge5$.
+\end{theorem}
+
+\begin{theorem}\label{thm:strict}
+For two omitted letters the ratio $c^*_{n,n-2}/c_{n,n-2}$ tends to $3/2$, with
+\[
+   \frac34 n^2-O\left(n^2\sqrt{\frac{\log\log n}{\log n}}\right)
+   \le c^*_{n,n-2}\le \frac34 n^2+n^{1+o(1)}.
+\]
+\end{theorem}
+
+
+\begin{theorem}\label{thm:linear}
+Let $\ell^*_{n,k}$ denote the shortest length of a linear covering
+in which every $k$-letter window has distinct letters. Then
+\[
+  \frac23 n^2-O\left(n^2\sqrt{\frac{\log\log n}{\log n}}\right)
+     \le\ell^*_{n,n-2}\le\frac23 n^2+O(n).
+\]
+\end{theorem}
+
+\begin{proposition}\label{prop:even}
+For even $n\ge8$, $c^*_{n,n-2}\ge n^2/2+n-3$.
+\end{proposition}
+
+The case $k=n$ has minimum $n$ under either convention and is
+excluded from Theorem~\ref{thm:uniform}. At $k=1$ or $k=n-1$ the
+alphabet in cyclic order attains the counting bound.
+
+\paragraph{Background.}
+Equality in the counting bound gives a universal cycle in the sense
+of Chung, Diaconis and Graham~\cite{CDG}. Glock, Joos, K\"uhn and
+Osthus~\cite{GJKO} proved that for each fixed $k$ and all sufficiently
+large $n$, the necessary divisibility condition $k\mid\binom{n-1}{k-1}$
+suffices for equality. These results concern the original subset
+representation by $k$ letters. Other representations have different
+existence conditions, as illustrated by Campbell, Janik-Jones and
+Sawada~\cite{CJS}.
+
+Curtis, Hines, Hurlbert and Moyer~\cite{CHHM} used circular
+differences to construct large packings for fixed $k$.
+D\k{e}bski and Lonc~\cite{DL} obtained asymptotically optimal
+packings for $k=o(n)$ and asymptotically optimal coverings for
+$k\le n^\alpha$ with any fixed $0<\alpha\le1/3$. Their Problem~2 asks
+for the covering analogue throughout $k=o(n)$. Their Problem~3
+asks for asymptotics for both packings and coverings at $k=n-s$
+with fixed $s>2$. Theorem~\ref{thm:uniform} settles these covering
+questions, including the intermediate range of positive limiting
+density. The packing part of Problem~3 remains outside our results.
+
+For $s=2$, D\k{e}bski and Lonc asked whether their upper bound
+$n(n-2)$ was sharp~\cite[\S5]{DL}. Theorems~\ref{thm:uniform}
+and~\ref{thm:strict} improve that
+bound for all sufficiently large $n$. Stevens et al.~\cite{Stevens}
+proved nonexistence of exact universal cycles for $k=n-2$, $n\ge4$,
+and considered whether a strict cyclic covering of length $n^2/2$
+could exist for even $n$. Proposition~\ref{prop:even} rules this out
+for every even $n\ge8$ by an elementary argument. Their reported
+values are $8$ at $n=4$ and $21$ at $n=6$.
+
+There is also a linear version, recently studied by Weissenfels,
+Iurlano and Raidl~\cite{WIR} as a superstring problem. Its unrestricted
+minimum lies between $c_{n,k}$ and $c_{n,k}+k-1$ by reading a linear
+word cyclically or by appending the first $k-1$ letters of a cyclic
+word. Thus the uniform estimate in Theorem~\ref{thm:uniform} also
+holds for linear words when $1\le k\le n-2$. Indeed, for
+$2\le k\le n-2$ we have $\binom nk\ge\binom n2$.
+
+Under the strict convention the price of closing a word can be
+much larger. For $k=n-2$, Theorems~\ref{thm:strict} and~\ref{thm:linear}
+give
+\[
+             c^*_{n,n-2}-\ell^*_{n,n-2}
+                  =\left(\frac1{12}+o(1)\right)n^2 .
+\]
+In particular, the first inequality of~\cite[Lemma 13]{Stevens},
+$c^*_{n,k}-k+1\le\ell^*_{n,k}$ in our notation, fails for large
+$n$ under the distinctness requirement used in its proof.
+Inserting $k-1$ letters at the join need not maintain distinctness.
+For example, if the initial and final $(k-1)$-words coincide, every
+letter in them is forbidden at every position of such a bridge by
+one end or the other. For $k=n-2\ge5$ this leaves only three
+available letters for the whole bridge. The asymptotic gap above
+rules out the claimed inequality for the minima themselves.
+
+\paragraph{Method.}
+For short windows a single Euler tour suffices. We mark every choice
+of a longest circular gap, and a bijection bounds the total cost of
+ties. For long windows we work with the $s=n-k$ missing letters.
+An array with $s-1$ centres and $k+1$ slots keeps every window
+valid. Several centres move through disjoint lists of letters while
+the others stay fixed. We arrange slots so that an entire orbit of
+this motion serves different sets on every sweep. For small $s$ we
+allocate sets to orbits by the ranks of their letters. For larger
+$s$ we group the target sets by randomly chosen subsets of them.
+The strict lower bounds use the order of last occurrences.
+Cyclicity gives an exact parity relation. For linear words a
+bound on signed crossings replaces this relation.
+
+
+\section{An Euler tour marking every longest gap}\label{sec:gaps}
+
+A composition of $N$ into $k$ parts is an ordered list of $k$
+positive integers summing to $N$. Let $U(N,k)$ count those with
+a unique largest part. Strict and weak maxima in a distinguished
+position of a composition were studied by Knopfmacher and
+Robbins~\cite{KR}.
+
+\begin{proposition}\label{prop:gaps}
+For $2\le k\le n$,
+\[
+  c^*_{n,k}\le\frac nk U(n+1,k)
+     \le \frac{n}{n-k+1}\binom nk .
+\]
+\end{proposition}
+
+\begin{proof}
+Arrange the letters on $\Z/n\Z$ in clockwise order. The gaps of a
+$k$-set are the clockwise distances between successive members,
+including the closing distance. The circular difference method and
+the use of Euler tours go back to the universal cycle literature,
+in particular~\cite{CHHM,DL}. For the covering, mark a gap attaining
+the maximum. In a tie we take \emph{every} such mark, separately.
+
+Read each marked set clockwise starting immediately after the
+mark, obtaining a word $x_1\cdots x_k$. Its internal gaps are
+$a_1,\ldots,a_{k-1}$ and its closing gap $d$ satisfies
+\[
+       a_1+\cdots+a_{k-1}+d=n,\qquad d\ge\max_i a_i.
+\]
+Use the word as a directed arc from its length-$(k-1)$ prefix
+to its length-$(k-1)$ suffix, retaining just incident vertices.
+The operation
+\[
+ (x_1;a_1,\ldots,a_{k-1};d)
+ \longmapsto (x_1+a_1;a_2,\ldots,a_{k-1},a_1;d)
+\]
+permutes these arcs. Its inverse rotates the internal gaps to the
+right and subtracts the last internal gap from the starting point.
+The new arc starts where the old one ends, so the indegree and
+outdegree agree at every vertex.
+
+To prove weak connectivity, rotate any internal gap greater than one
+to the last internal position. Reducing it by one and increasing
+$d$ by one gives another allowed arc sharing the same tail.
+Repeating this step connects every arc to the arcs with all internal
+gaps one. Those form a single cycle, since the operation above then
+advances the starting letter by one. An Euler tour therefore exists.
+Writing the first letter of each successive arc gives a cyclic word
+whose windows are exactly the arcs, by the prefix-suffix overlaps.
+This is a strict covering.
+
+Let $B(N,k)$ count the compositions whose last part attains the
+maximum, ties included. We used $nB(n,k)$ arcs. Increasing the
+last part by one gives exactly the compositions of $n+1$ with a
+unique maximum in the last position. In the reverse direction that
+maximum is at least two, so decreasing it leaves positive parts.
+Thus $kB(n,k)=U(n+1,k)$ and
+\[
+ nB(n,k)=\frac nk U(n+1,k)
+ \le\frac nk\binom n{k-1}=\frac{n}{n-k+1}\binom nk .
+\]
+\end{proof}
+
+Requiring $d$ to be strictly largest instead gives a packing for
+$2\le k<n$. Indeed, the connectivity proof still ends with
+$d=n-k+1>1$. Each set with a unique largest gap occurs once.
+The length is
+\[
+ \frac nk U(n,k)=nB(n-1,k)
+ \ \ge\ \frac nk\binom{n-2}{k-1}
+ \ =\ \frac{n-k}{n-1}\binom nk ,
+\]
+since every composition has a maximum. This also gives a short
+proof of the sublinear packing asymptotic of~\cite{DL}.
+
+For the rest of the proof of Theorem~\ref{thm:uniform} fix
+\[
+  s=n-k,\qquad \eps=n^{-1/4}\sqrt{\log n}.
+\]
+All logarithms are natural. We take $n$ sufficiently large. The
+proposition proves both uniform estimates for $k\le n\eps$.
+
+
+
+\section{Centres and cyclic slots}\label{sec:slots}
+
+Say we \emph{realize} an $s$-set $S$ if a window represents its
+complement. Suppose $s\ge2$. Arrange the $n$ letters bijectively
+in $s-1$ centres and $k+1$ cyclically ordered slots. Visit the slots
+in order. At each visit output the letter in the slot and then
+either leave it alone or exchange it with any one centre. A
+\emph{sweep} consists of $k+1$ successive visits.
+
+The $k+1$ outputs starting at any visit list exactly the slot
+contents at the beginning of that visit. Each slot is visited once
+and its letter is output before any change to that slot. Thus the
+$k$ outputs \emph{immediately following} a visit realize the set of
+the $s-1$ centres and the visited letter, all taken before the
+exchange.
+
+A walk of whole sweeps returning to the initial slot contents gives
+a strict cyclic word, because it can be repeated indefinitely. The
+centres form an unordered set, so their internal order is irrelevant.
+For an unrestricted covering we may also use a finite walk, append
+$k$ further outputs to realize the last requests, and concatenate
+such words arbitrarily.
+
+\begin{lemma}\label{lem:rearrange}
+Between sweeps, any arrangement can be changed to any other by
+$O(n/s)$ sweeps. If the two arrangements agree outside $p$ slots
+and the centres, $O(1+p/s)$ sweeps suffice.
+\end{lemma}
+
+\begin{proof}
+First attain the desired centre set in one sweep. On visiting a
+slot whose letter belongs in the new centre set, exchange it with
+a surplus centre. All slots previously correct stay correct.
+
+It remains to permute at most $p$ slots. Every permutation is
+a product of two involutions. On a cycle indexed by $i$ modulo
+its length take the two reflections $i\mapsto-i$ and
+$i\mapsto1-i$. Split the disjoint transpositions in each
+involution into batches of at most $s-1$, giving each transposition
+in a batch its own centre. To transpose slots $u,v$, exchange
+that centre with $u$, with $v$, and with $u$ again, on successive
+sweeps. This restores the centre. All transpositions in a batch
+can thus be performed in three sweeps. The bound follows since
+$s-1\ge s/2$.
+\end{proof}
+
+We will use this simple consequence repeatedly. Given a sequence
+of $(s-1)$-sets, we may realize all their one-letter extensions
+in at most two sweeps per set. Take one sweep to make the set the
+centre set, then one sweep with no exchanges. We only need to
+restore the initial slot contents once, at the very end.
+
+\subsection{Several moving centres}
+
+Fix $1\le r\le s-1$ and choose disjoint lists $A_1,\ldots,A_r$
+of sizes $q_1,\ldots,q_r$. Each list has its own centre and
+$q_i-1$ slots. A fixed set $F$ outside the lists occupies the
+remaining $s-1-r$ centres. The other letters form a set $H$ and
+occupy slots permanently during this family of walks. Index
+the letters of $A_i$ by $\Z/q_i\Z$.
+
+\begin{lemma}\label{lem:orbit}
+Let $Q$ divide each $q_i$. Suppose
+\[
+ \chi:\prod_{i=1}^r\Z/q_i\Z\longrightarrow\Z/Q\Z
+\]
+is a homomorphism with $\chi(e_1)=1$ and $\chi(\mathbf1)=0$,
+where $e_1=(1,0,\ldots,0)$ and $\mathbf1=(1,\ldots,1)$.
+Each $x\in H$ may request a colour $\gamma(x)\in\Z/Q\Z$.
+Write
+\[
+            P=\prod_{i=1}^r q_i,\qquad
+            L=\operatorname{lcm}(q_1,\ldots,q_r).
+\]
+A family of $P/(QL)$ walks of $L$ sweeps each jointly realizes all sets
+\begin{equation}\label{eq:targets}
+  F\cup\{A_1[w_1],\ldots,A_r[w_r],x\},
+           \qquad \chi(w)=\gamma(x).
+\end{equation}
+Each walk returns to its own initial arrangement. Those arrangements
+differ only on the list slots and the centres.
+\end{lemma}
+
+
+\begin{proof}
+For the letters in $H$ arrange runs of fixed slots for colours
+$0,\ldots,Q-1$ in that order, allowing empty runs. Separate
+successive runs by one slot of $A_1$, using $Q-1\le q_1-1$
+slots. Append the other list slots and the letters with no request.
+This order of slot types is the same for all the walks.
+
+Given $z\in\ker\chi$, put $A_i[z_i]$ in the centre of list $i$
+and arrange its other letters in its slots in order
+$z_i+1,\ldots,z_i+q_i-1$ modulo $q_i$. Exchange at every visit
+to a list slot, always with the centre of that list. The next
+such exchange advances the centre index by one. More precisely,
+the centre followed by its slot letters in the order in which
+they will next be visited is a cyclic queue. Each exchange moves
+its first letter to the back.
+
+In one sweep the centre index of list $i$ advances by $q_i-1$,
+or $-1$ modulo $q_i$. During the run for colour $\gamma$ on
+sweep $u$ (starting at zero) the vector of centre indices is
+\begin{equation}\label{eq:orbit}
+                   z-u\mathbf1+\gamma e_1 .
+\end{equation}
+As $u$ runs from $0$ to $L-1$, $z-u\mathbf1$ traverses one coset
+of the diagonal subgroup generated by $\mathbf1$ inside $\ker\chi$.
+After $L$ sweeps the queues have returned to their initial states.
+Choose $z$ once from each such coset. Since $\chi$ is surjective,
+there are $P/(QL)$ choices, and~\eqref{eq:orbit} then gives
+every vector of colour $\gamma$ once during its run. The observation
+at the start of the section proves~\eqref{eq:targets}.
+\end{proof}
+
+The basic cost of a family in Lemma~\ref{lem:orbit} is $P/Q$
+sweeps. For a strict word, Lemma~\ref{lem:rearrange} allows
+the walks to follow one another in either of two ways.
+With a full rearrangement before each walk the relative extra cost is
+\begin{equation}\label{eq:full}
+                         O\left(\frac{n}{sL}\right).
+\end{equation}
+With one full rearrangement per family, followed by changes
+confined to its list slots and centres, the relative extra cost is
+\begin{equation}\label{eq:local}
+           O\left(\frac{nQ}{sP}
+                  +\frac{1+\sum_i q_i/s}{L}\right).
+\end{equation}
+For an unrestricted covering simply append $k$ outputs per walk
+at relative cost $O(1/L)$.
+
+\section{Two missing letters with unrestricted joins}\label{sec:two}
+
+One moving centre alone does not provide the two independent
+coordinates used below. Here is a direct construction for $s=2$.
+
+Take $D=\lceil\sqrt n\rceil$, $q=2D$ and
+$g=\lfloor(n-1)/q\rfloor$. Use $g$ full groups of $q$ letters,
+in order, and a reserve of $1$ to $q$ letters. In every group
+give $D$ letters each of colours zero and one. For a missing pair
+from different full groups, designate the earlier group member
+if the sum of their colours is even, the later if it is odd.
+Fixing one group $A$ and a letter $x$ in another full group,
+there is exactly one colour of $z\in A$ for which $x$ is designated.
+
+For each $A$ use its letters as pivots $p_0,\ldots,p_{q-1}$ in
+cyclic order, with the colour classes consecutive intervals ending
+at $0$ and $D$. Begin with $p_0$ at the centre and the slots
+arranged as
+\[
+            B_0,\ p_1,\ B_1,\ p_2,\ \ldots,\ B_{q-2},\ p_{q-1}.
+\]
+Place each $x$ in the list $B_i$ for $i$ the end index of the
+colour it needs. Both end indices are available since $D\ge2$.
+Put reserve letters anywhere among the $B_i$. Exchange at the
+pivot slots only. On sweep $j$ from zero the centre passing
+$B_i$ is $p_{i+j(q-1)\bmod q}=p_{i-j\bmod q}$. Thus in $D$
+sweeps every $x$ meets all the required pivots. Appending $k$
+outputs to each walk, the total cost is
+\[
+       g\big(D(k+1)+k\big)\le \binom n2+O(n^{3/2}).
+\]
+
+
+All pairs meeting the reserve can be realized at cost $O(nq)$
+by taking each reserve letter as centre for a sweep. For pairs
+within one full group, number the groups from $0$ to $g-1$ and
+the letters within each from $1$ to $q$. Fix a position $h$
+in the groups. Use the same slot arrangement with $p_0,\ldots,p_{g-1}$
+the letters at position $h$ in successive groups and $p_g$ a
+reserve letter. Put the rest of group $i$ in $B_i$, adding any
+unused reserve letters arbitrarily. In the first sweep, $B_i$
+meets $p_i$. Repeating for each $h$ realizes the remaining pairs
+with $O(nq)$ letters, including $k$ appended outputs per walk.
+Concatenating all words proves $c_{n,n-2}=\binom n2+O(n^{3/2})$.
+
+\section{Few missing letters}\label{sec:small}
+
+Suppose $3\le s\le1/\eps$. Take
+\[
+       r=\begin{cases}2&s=3,4,\\4&s\ge5,\end{cases}
+       \qquad Q=s,\qquad q=sD,\qquad q_i=s(D-i+1).
+\]
+Here $D$ is an integer tending to infinity, with $q<n$. Our
+choices will have $q$ of order $\sqrt n$ or $n^{2/3}$.
+Partition the alphabet in order into consecutive groups of $q$
+letters and a terminal reserve of fewer than $q$ letters. Call
+the full groups ordinary and give each a labelling $0,\ldots,q-1$.
+The colour of a letter in an ordinary group is its label modulo
+$s$. The last $(r-1)s$ labels in each group will be called
+exceptional.
+
+Call a missing $s$-set regular if it avoids the reserve and its
+$r+1$ least elements have nonexceptional labels and are each alone
+in their respective groups. There is no restriction on the
+multiplicities in later groups. Number the elements in increasing
+order by ranks $0,\ldots,s-1$. Designate the element $x$ whose rank
+is the sum modulo $s$ of the colours of the $r+1$ least elements.
+
+\subsection{The main walks}
+
+Choose $r$ ordinary groups, called home groups, in increasing
+order, and a fixed missing set $F$ of $s-r-1$ letters in strictly
+later ordinary groups. From home group $i$ take the first $q_i$
+labels for the list $A_i$. Use the homomorphism
+\[
+            \chi(w)=\sum_{i=1}^r(-1)^{i-1}w_i\pmod s .
+\]
+The alternating signs give $\chi(\mathbf1)=0$. Order each
+odd-indexed list by increasing label and each even-indexed list
+by decreasing label cyclically, starting at label zero in both
+cases. Then $\chi(w)$ is exactly the sum of the colours of the
+selected list letters.
+
+For each ordinary $x$ outside $F$ and the home groups, consider
+\[
+                F\cup\{A_1[w_1],\ldots,A_r[w_r],x\}.
+\]
+The rank of $x$ does not depend on $w$. All $r$ list letters are
+among the $r+1$ least, and the remaining one of those $r+1$ is
+fixed independently of $w$. Hence the rank rule designating $x$
+prescribes a single value of $\chi(w)$, namely the rank of $x$
+minus the colour of that fixed letter. Give $x$ this request in
+Lemma~\ref{lem:orbit}. Extra realizations of irregular sets do no
+harm.
+
+To see that every regular set occurs, remove its designated $x$.
+The $r$ least remaining letters were among the $r+1$ least of the
+original set. Each lies alone in a group and has a nonexceptional
+label. These groups can serve as the home groups, since their
+selected letters are then present even in the shortest lists.
+The remaining letters form an eligible $F$.
+
+Each choice of home groups and $F$ accounts for $q^r$ distinct
+$(s-1)$-sets by choosing one letter from each full home group.
+Different choices give disjoint families, since the $r$ least
+letters of such a set recover the home groups. The total number
+of letters before rearrangements is therefore at most
+\begin{equation}\label{eq:regular}
+         \frac{\binom n{s-1}}{q^r}\frac{P}{s}(k+1)
+             \le\binom ns .
+\end{equation}
+
+
+The integers $D,D-1,\ldots,D-r+1$ have pairwise greatest common
+divisors at most $r-1$. Their least common multiple is at least
+their product divided by the product of the pairwise greatest
+common divisors, as is seen prime by prime. Since $r\le4$,
+\begin{equation}\label{eq:lcm}
+            L\gg q^r/s^{r-1}.
+\end{equation}
+Thus the relative cost of full rearrangements in~\eqref{eq:full}
+is $O(ns^{r-2}/q^r)$. We will use this bound for strict words.
+
+\subsection{Realizing the remaining sets}
+
+A parent of an $s$-set is a subset obtained by deleting one letter.
+Mark an $(s-1)$-set if it meets at least one of the following
+conditions.
+\begin{itemize}
+\item It meets the reserve.
+\item Among its first $r+2$ letters in increasing order there are
+two successive letters at distance less than $q$.
+\item One of its first $r+1$ letters is alone in its ordinary group
+and has an exceptional label.
+\end{itemize}
+If fewer letters are available, use all of them. Every irregular $s$-set
+has at least $s-2$ marked parents. We may retain a reserve letter,
+or retain a close pair of successive letters among the first $r+2$.
+Such a pair exists if one of the first $r+1$ letters shares its
+group with any other member, because groups are consecutive.
+In the remaining case retain the offending singleton letter.
+
+The proportion of marked parents is
+\begin{equation}\label{eq:marked}
+              O\left(\frac{sq}n+\frac{s}{q}\right).
+\end{equation}
+The reserve contributes at most $q\binom{n-1}{s-2}$ choices.
+For the second condition write the sorted letters $y_1<\cdots<y_{s-1}$
+as the composition of $n+1$ given by
+\[
+   y_1,\ y_2-y_1,\ldots,y_{s-1}-y_{s-2},\ n+1-y_{s-1}.
+\]
+Fixing any one gap to a specified positive value leaves at most
+$\binom{n-1}{s-2}$ choices. There are at most $r+1$ gaps to test
+and fewer than $q$ values per gap. For the last condition,
+condition on the occupation counts of every group for a uniform
+parent. A singleton of an ordinary group has a uniform label, so
+the probability in question is at most $(r+1)(r-1)s/q$. This
+proves~\eqref{eq:marked}.
+
+Choose each marked parent independently with probability
+$\min(1,10\log n/(s-2))$. Each irregular set fails to have a
+chosen parent with probability at most $n^{-10}$. Add any parent
+of each such failure. Realize all extensions in at most two
+sweeps per chosen or added parent as in Section~\ref{sec:slots}.
+Since $(k+1)\binom n{s-1}/\binom ns=s$, some choice has relative
+cost at most
+\begin{equation}\label{eq:patch}
+       O\left(\left(\frac{sq}n+\frac{s}{q}\right)\log n
+                                  +kn^{-10}\right).
+\end{equation}
+For fixed $s$, choosing every marked parent gives relative cost
+$O_s(q/n+1/q)$.
+
+\subsection{Choice of sizes}
+
+For $s=3,4$ take $D=\lceil n^{2/3}/s\rceil$. Full rearrangements
+and exceptional sets each cost a relative $O_s(n^{-1/3})$.
+For $5\le s\le1/\eps$ take $D=\lceil\sqrt n/s\rceil$. Then
+$q\sim\sqrt n$ uniformly. Full rearrangements cost a relative
+$O(s^2/n)$, and~\eqref{eq:patch} costs
+$O(s\log n/\sqrt n)=O(\eps)$. For fixed $s\ge5$ the estimate
+with every marked parent improves this last term to $O_s(n^{-1/2})$.
+A final return to the initial arrangement costs $O((k+1)n/s)$
+letters, of relative order $O(1/n)$ throughout this range, since
+$\binom ns\ge\binom n3$.
+
+For unrestricted coverings at $s=3,4$ take $D=\lceil\sqrt n/s\rceil$
+instead. Concatenate the walks with $k$ further outputs per walk.
+This costs a relative $O(1/L)=O_s(1/n)$ in the main construction,
+and every marked parent can now be included at relative cost
+$O_s(n^{-1/2})$. Thus all fixed-$s$ assertions follow.
+
+
+\section{Many missing letters and long windows}\label{sec:large}
+
+It remains to treat
+\[
+       s>1/\eps,\qquad k>n\eps,\qquad \rho=k/n.
+\]
+We will use three moving lists. A target missing set will consist
+of one letter on each of them, one outside letter, and a fixed
+part $F$ made of four smaller sets.
+
+\subsection{Tail estimates}
+
+We use two elementary concentration estimates. If $Z$ is a sum of
+independent indicators or the number of marked items in a uniform
+sample without replacement, and $\mu=\ex Z>0$, then
+\begin{equation}\label{eq:tails}
+ \pr(Z\ge\mu+t)\le e^{-t^2/(4(\mu+t))},\qquad
+ \pr(Z\le\mu-t)\le e^{-t^2/(4\mu)}
+       \quad(0<t\le\mu\text{ in the second bound}).
+\end{equation}
+For clarity, in both models
+$\ex e^{\lambda Z}\le\exp(\mu(e^\lambda-1))$ for real $\lambda$.
+Independence gives this by multiplication. For sampling without
+replacement from $m$ items, let $w_i$ be $e^\lambda$ for marked
+items and $1$ otherwise. The average product of $h$ different
+weights is at most their arithmetic mean raised to $h$. Indeed,
+among nonnegative weights with a fixed sum, maximize that average
+and then minimize the sum of squares of the weights. Averaging
+any two unequal weights does not decrease the average product,
+since only the terms containing both can change in total, and
+it decreases the sum of squares. Thus a maximizer has equal
+weights. The moment bound follows by $1+z\le e^z$.
+Now use $e^\lambda-1-\lambda\le\lambda^2$ for $|\lambda|\le1$
+and apply Markov's inequality with $\lambda=t/(2(\mu+t))$
+or $\lambda=-t/(2\mu)$.
+
+
+
+\subsection{Choosing three reserves}
+
+Choose $J=\lceil20\log n\rceil$ disjoint consecutive blocks of
+$b=\lceil n\eps\rceil$ letters each, starting at the beginning
+of the alphabet. We have $Jb=o(n)$. Use the first three blocks
+meeting the target missing set as its reserves. A \emph{layer}
+is specified by the three indices $j_1<j_2<j_3=j$ and the three
+positive counts $u_1,u_2,u_3$ of missing letters in those blocks.
+The other blocks up to index $j$ contain no missing letters.
+The outside alphabet $O$ consists of the $m=n-jb$ letters after
+block $j$. Put
+\[
+ u=u_1+u_2+u_3,\quad d=s-u,\quad B_i=b-u_i,\quad
+ V=m-d+1=k+1-jb+u .
+\]
+The layer consists of all $\binom md\prod_i\binom b{u_i}$ choices
+of the missing subsets in $O$ and the three reserves.
+
+We use layers satisfying
+\begin{equation}\label{eq:typical}
+         d\ge s/2,\qquad B_i\ge b\rho/2\quad(1\le i\le3),
+                  \qquad jb-u\le2jb\rho .
+\end{equation}
+The fraction of all missing sets outside these layers is $O(n^{-10})$.
+To see this, take a uniform $s$-set. For $2\le h\le J$, the
+probability that fewer than three of the first $h$ blocks meet it
+is at most
+\begin{equation}\label{eq:avoid}
+   \binom h2\frac{\binom{n-(h-2)b}{s}}{\binom ns}
+     \le \binom h2 e^{-(h-2)bs/n}
+     \le \binom h2 e^{-(h-2)} .
+\end{equation}
+Indeed all but two specified blocks must be avoided, and we
+sum over choices of the two. At $h=J$ the bound is $O(n^{-12})$.
+
+For any specified $j\le J$, the unconditioned number of missing
+letters after block $j$ has mean $ms/n\ge3s/4$. The present counts
+in block $j$ and in the prefix of $j$ blocks have means $b\rho$
+and $jb\rho$. All three counts are hypergeometric. Since
+$s>1/\eps$ and $b\rho\ge n\eps^2$, their relevant tails
+in~\eqref{eq:typical} are smaller than $n^{-12}$ for large $n$
+by~\eqref{eq:tails}. A union bound over $j$ proves the claim.
+All exceptional targets can therefore be handled at relative cost
+$O(kn^{-10})$ by two sweeps per target using any parent of it.
+
+Within a layer satisfying~\eqref{eq:typical},
+\begin{equation}\label{eq:layerfactor}
+             \frac{k+1}{V}=1+O(j\eps),
+\end{equation}
+since $jb-u\le2jbk/n$ and $Jb/n=o(1)$. Also, summing~\eqref{eq:avoid}
+over $h$ shows that the mean of $j$, taking $j=J+1$ on failure to
+find three reserves, is bounded by an absolute constant.
+
+\subsection{Assigning outside parents}\label{sec:outside}
+
+Fix one such layer and put
+\[
+        Q_0=\left\lceil 1000\rho\eps^{-2}\log n\right\rceil,
+        \qquad Q=\min(d,Q_0).
+\]
+We choose a random family of active $(d-1)$-subsets of $O$.
+Every such parent will have the same activation probability $\pi$.
+The two properties needed are
+\begin{align}
+   \pi d/Q&\le 1+2\eps,\label{eq:rate}\\
+   \pr(X\text{ has fewer than }Q\text{ active parents})
+       &\le n^{-10}\qquad (X\subseteq O,\ |X|=d).\label{eq:deficient}
+\end{align}
+If $d\le(1+\eps)Q$, activate all parents. Otherwise $Q=Q_0$.
+Identify $O$ with $\Z/m\Z$. Choose a uniform set of
+\[
+              h=\left\lceil (1+\eps)Qm/d\right\rceil
+\]
+residues, with $h\le m$, and activate a parent when the sum
+of its letters belongs to this set. We have $\pi=h/m$ and
+$\pi d\le(1+\eps)Q+1$, proving~\eqref{eq:rate} since
+$1/Q_0\le\eps$.
+
+For a fixed $X$, deleting its different letters produces $d$
+distinct sums. Thus the number $T$ of active parents has a
+hypergeometric distribution with mean $\mu=hd/m$ between
+$(1+\eps)Q$ and $(1+\eps)Q+1\le2Q$. If $\rho\ge1/4$, the
+lower-tail bound in~\eqref{eq:tails} gives
+$\pr(T<Q)\le\exp(-\eps^2Q/8)\le n^{-10}$.
+If $\rho<1/4$, we use the complementary count. Indeed $m-d\le k$
+and $m\ge3n/4$ give $d\ge n/2$. Thus
+\[
+          \ex(h-T)=\mu(m-d)/d\le4\rho Q.
+\]
+For $T<Q$ this count must exceed its mean by at least $\eps Q$.
+The upper-tail bound in~\eqref{eq:tails} gives
+\[
+  \pr(T<Q)\le
+    \exp\left(-\frac{\eps^2 Q}{4(4\rho+\eps)}\right)
+    \le n^{-10},
+\]
+using $\rho>\eps$. This proves~\eqref{eq:deficient}.
+The saving by the factor $\rho$ in $Q_0$ comes from using the
+smaller mean of the complementary count when $k$ is small.
+
+
+Call $X$ deficient if it has fewer than $Q$ active parents.
+For each other $X$, assign the $Q$ residues of $\Z/Q\Z$ injectively
+to active parents of $X$. At an active parent $Y$, an outside
+letter $x\notin Y$ then has at most one desired colour, namely
+the one assigned to $Y$ by $X=Y\cup\{x\}$, if any.
+
+
+\subsection{Reserve parents and moving lists}
+
+Put
+\[
+             q=Q\lceil Q_0/Q\rceil,\qquad Q_0\le q<2Q_0.
+\]
+In each reserve independently activate every $(u_i-1)$-subset
+with probability $\min(1,10\log n/u_i)$. Make the choices for
+different reserves and for $O$ independent. Fix tie-breaking orders
+in advance, so that all assignments and batches in a given reserve
+depend only on the activations in that reserve. Assign each $u_i$-set
+in that reserve to one active parent if possible. For a given set
+the failure probability is at most $n^{-10}$.
+
+At each active parent $W_i$, represent the assigned sets by their
+additional letters $z$, so the set is $W_i\cup\{z\}$. Divide these
+letters into batches of $q$. Complete a short final batch with
+other letters from the same reserve outside $W_i$, keeping the
+letters in each batch distinct. This is possible since $B_i+1\ge q$
+for large $n$. Indeed
+\begin{equation}\label{eq:smallcost}
+    \frac{q\log n}{B_i+1}
+      =O\left(\frac{\rho\eps^{-2}\log^2 n}{n\eps\rho}\right)
+      =O(\eps)
+\end{equation}
+by $n\eps^4=\log^2 n$. Each assigned set keeps its original batch
+even if its letter is also used as padding. There is at most one
+extra batch per active parent beyond the assigned count divided by
+$q$. Hence the number $N_i$ of batches satisfies
+\begin{equation}\label{eq:reserve}
+ \ex N_i\le \frac1q\binom b{u_i}
+       +\frac{10\log n}{u_i}\binom b{u_i-1}
+       \le \frac{1+O(\eps)}q\binom b{u_i}.
+\end{equation}
+
+Take one batch from each of the three reserves and an active outside
+parent $Y$. These determine a family in Lemma~\ref{lem:orbit}.
+The three batches are the lists $A_i$ with $q_i=q$, in any fixed
+orders. The unused letters of a reserve outside its parent and list
+are fixed slot letters. The fixed missing part and the colour map are
+\[
+       F=W_1\cup W_2\cup W_3\cup Y,\qquad
+       \chi(w)=w_1-w_2\pmod Q .
+\]
+Here $|F|=s-4$. Each outside letter $x\notin Y$ gets the request
+specified in Section~\ref{sec:outside}. No other letters need
+requests. The third list increases the number of sweeps available
+per full rearrangement while leaving the colour unchanged.
+
+Consider a target whose three reserve parts have assignments and
+whose outside part $X$ is nondeficient. Choose the assigned batches
+and let $w_i$ be the index of the additional letter of the $i$th
+reserve part in its batch. The set $X$ assigned the colour $\chi(w)$
+to some active $Y\subset X$. For $x$ the unique letter of
+$X\setminus Y$, the family for these batches and $Y$ realizes
+the target by~\eqref{eq:targets}.
+
+\subsection{Cost of the walks}
+
+The cost per family before rearrangements is $q^3/Q$ sweeps.
+Here $L=q$, so~\eqref{eq:local} bounds the relative extra cost by
+\begin{equation}\label{eq:setup}
+   O\left(\frac{nQ}{s q^3}+\frac1q+\frac1s\right)=O(\eps).
+\end{equation}
+Indeed $q\ge Q_0\ge1000\rho\sqrt n$ and $Q\le q$ give
+$nQ/(s q^3)=O(1/(s\rho^2))$. When $\rho\ge1/2$, use $1/s<\eps$.
+When $\rho<1/2$, use $s>n/2$ and $\rho>\eps$. Also
+$1/q=O(1/(\eps\sqrt n))=O(\eps)$.
+
+The expected number of active outside parents is
+$\pi\binom m{d-1}$. By independence of the four choices the
+expected number of families is this quantity times
+$\prod_i\ex N_i$. A target with any missing assignment or a
+deficient $X$ can be covered separately in two sweeps. The
+probability it needs this treatment is at most $4n^{-10}$.
+Using~\eqref{eq:reserve} and~\eqref{eq:setup}, the expected
+length divided by $\binom md\prod_i\binom b{u_i}$ is at most
+\[
+ (1+O(\eps))\,\frac{k+1}{V}\frac{\pi d}{Q}
+       +8(k+1)n^{-10}\le 1+O((1+j)\eps),
+\]
+by~\eqref{eq:rate} and~\eqref{eq:layerfactor}. We used
+$\binom m{d-1}/\binom md=d/V$.
+
+Sum over the disjoint layers. The mean bound from~\eqref{eq:avoid}
+gives total expected length at most $(1+O(\eps))\binom ns$,
+including exceptional sets. Some choice attains this bound.
+Return once to the initial arrangement at cost $O((k+1)n/s)$
+letters, negligible since $\binom ns\ge\binom n3$ here. The resulting
+cyclic word is strict. This completes Theorem~\ref{thm:uniform}.
+
+\section{A strict cyclic covering with two missing letters}\label{sec:strict-upper}
+
+Here $k=n-2$. We construct one word by successive translations
+of a shorter block, checking the windows across every join.
+
+\begin{proposition}\label{prop:strictupper}
+For each integer $q$ with $2\le q\le n/4$ and $\gcd(q,n)=1$,
+\[
+                c^*_{n,n-2}\le n(n-q-1).
+\]
+\end{proposition}
+
+\begin{proof}
+Use letters in $\Z/n\Z$, put $p=n-q-1$, and start with the
+length-$p$ word
+\[
+ W=(0,1,\ldots,q-1,\ 2q,\ q+1,\ldots,2q-1,\ 2q+1,\ldots,p).
+\]
+Form the cyclic concatenation
+\[
+             Y=W\,(W-q)\,(W-2q)\cdots(W-(n-1)q).
+\]
+A shift by $p$ positions translates every letter by $-q$.
+Consequently it is enough to verify that the windows starting in
+the first block have distinct letters and that their omitted
+pairs represent each circular distance from $1$ to $\lfloor n/2\rfloor$.
+
+Index from zero. The omitted pair $M_i$ at start $i$ is
+\[
+\begin{array}{c|c}
+  i & M_i\\ \hline
+  0&\{q,-1\}\\
+  1&\{0,q\}\\
+  2\le i\le q&\{0,i-1\}\\
+  q+1\le i\le 2q&\{0,2q\}\\
+  2q+1\le i<p&\{0,i\}.
+\end{array}
+\]
+Indeed, $n-2=p+q-1$ so the first window consists of $W$ followed
+by $-q,\ldots,-2$. To advance from start $i$, remove $W_i$ and
+insert the letter
+\[
+  Y_{i+n-2}=
+  \begin{cases}
+    -1&i=0,\\
+    q&i=1,\\
+    i-1&2\le i\le q,\\
+    i&q+1\le i<p.
+  \end{cases}
+\]
+This follows by reading $W_{i+q-1}-q$ when $i+q-1<p$.
+After crossing the next block boundary the new letter is
+$W_{i+q-1-p}-2q=i-n$ modulo $n$. The updates prove the table
+by induction, including distinctness of every window.
+
+The first three rows supply distances $1,\ldots,q+1$. The last
+two include all pairs $\{0,j\}$ with $2q\le j\le n-q-2$.
+For $q+2\le d\le\lfloor n/2\rfloor$ take $j=n-d$. Translations
+by $-q$ now supply every missing pair.
+\end{proof}
+
+One may choose $q=n/4+O(n^{o(1)})$ with the required restrictions.
+If $\omega=\omega(n)$ denotes the number of distinct prime divisors
+of $n$, inclusion-exclusion gives at least
+\[
+       H\prod_{\ell\mid n,\ \ell\ {\rm prime}}(1-1/\ell)-2^\omega
+             \ \ge\ H2^{-\omega}-2^\omega
+\]
+integers coprime to $n$ in any $H$ successive integers. The
+elementary inequality $n\ge(\omega+1)!$ gives
+$4^\omega=n^{o(1)}$. Taking $H=4^\omega+1$ and ending
+the interval at $\lfloor n/4\rfloor$ proves the upper bound in
+Theorem~\ref{thm:strict}.
+
+
+\section{Why distinctness costs a factor of three halves}
+\label{sec:strict-lower}
+
+Fix a strict cyclic covering $Y$ of length $L$ for $k=n-2$.
+Write $f_i$ for the number of occurrences of letter $i$ and
+$M_t$ for the pair missing from the window starting at $t$.
+Each letter $i$ lies in exactly $kf_i$ windows, since all letters
+within a window are distinct. It is absent from $L-kf_i$ windows.
+At least $n-1$ absences are necessary to encounter all its partners
+in missing pairs.
+
+\subsection{The order of last occurrences}
+
+Extend $Y$ periodically in both directions. Order the letters
+of $M_t$ as $a_t,b_t$, older last occurrence first. The full list
+\[
+        P_t=(a_t,b_t,Y_t,Y_{t+1},\ldots,Y_{t+k-1})
+\]
+orders all letters by their most recent occurrences through time
+$t+k-1$. Every letter occurs in the word. Since the next window
+also has distinct letters, its entering letter $Y_{t+k}$ is one
+of the first three entries. To update the list, move this letter
+to the front by adjacent transpositions and then rotate left by
+one position. This puts the new most recent letter last.
+
+There are three possible operations before rotation.
+\[
+\begin{array}{c|l}
+ \text{entering letter}&\text{transpositions}\\ \hline
+ a_t&\text{none}\\
+ b_t & b_t\text{ with }a_t\\
+ Y_t & Y_t\text{ with }b_t,\text{ then with }a_t
+\end{array}
+\]
+Call the last type of step idle. It occurs exactly when
+$M_{t+1}=M_t$.
+
+\begin{lemma}\label{lem:parity}
+The number of transpositions of a pair of letters $i,j$ over the
+whole period is congruent to $f_i+f_j$ modulo two.
+\end{lemma}
+
+\begin{proof}
+Read each $P_t$ as a linear list. The relative order of $i$ and $j$
+changes when they are transposed and when either one is the letter
+rotated from front to back. There are $f_i+f_j$ rotations of the
+latter kind. The final list is the initial list.
+\end{proof}
+
+\subsection{A finite obstruction for even alphabets}
+
+\begin{proof}[Proof of Proposition~\ref{prop:even}]
+Each letter must belong to at least $\binom{n-1}{2}$ windows.
+For even $n$ this forces $f_i\ge\lceil(n-1)/2\rceil=n/2$.
+Suppose $L=n^2/2$. Then every $f_i=n/2$ and each letter is
+absent from exactly $n$ windows. Thus the excess missing pairs form
+a perfect matching. Each of its pairs occurs twice and all others
+occur once, as observed by Stevens et al.~\cite[Lemma 15]{Stevens}.
+
+Join two letters by an edge if they are ever transposed. An
+independent set in this graph has a fixed cyclic order throughout
+the updates. Every two of its members must be consecutive in this
+order at some time, since they occur together as a missing pair.
+Hence any independent set has size at most three.
+
+Each idle step uses one of the doubled pairs, and different idle
+steps use different doubled pairs. Delete the moving letter $Y_t$
+of each idle step and one endpoint of each doubled pair unused by
+idle steps. This deletes at most $n/2$ letters. No idle step
+transposes two survivors. A pair of survivors can receive at most
+one nonidle transposition. Indeed this transposition requires an
+occurrence of that missing pair, and for any surviving doubled
+pair one of the two occurrences is idle. By
+Lemma~\ref{lem:parity} the surviving letters are independent.
+Thus $n/2\le3$, contradicting $n\ge8$. Consequently some
+$f_i\ge n/2+1$. This letter is also absent from at least $n-1$
+windows, giving $L\ge(n-2)(n/2+1)+n-1=n^2/2+n-3$.
+\end{proof}
+
+
+\subsection{Most pairs have to be transposed}
+
+We use the following consequence of Pach, Rubin and Tardos
+\cite[Corollary 1.5]{PRT}. A touching pair of curves has exactly
+one intersection, at which the curves do not cross. As in the
+cited paper, all other intersection points count as crossings.
+
+\begin{lemma}\label{lem:touch}
+Suppose $N$ plane arcs are graphs of continuous functions on
+intervals. Assume that no three pass through a point, each pair
+has only finitely many intersections, and there are $O(N^2)$
+crossing points in total. Then the number of touching pairs is
+\[
+              O\left(N^2\sqrt{\frac{\log\log N}{\log N}}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\alpha N^2$ for the number of touching pairs. The cited
+corollary applies to $x$-monotone curves in general position.
+For $\alpha>C\sqrt{\log\log N/\log N}$ it gives
+$\Omega(\alpha N^2\sqrt{\log N/\log\log N})$ crossing points.
+Comparison with the given bound proves the result. For smaller
+$\alpha$ the conclusion already holds.
+\end{proof}
+
+View the $n$ positions of the list as fixed circular slots, each
+separated from the next by one unit. A pointer indicates the first
+position of the current list. A left rotation advances the pointer
+one slot without moving any letters. Each transposition moves two
+letters through one slot in opposite directions. This description
+also applies to a linear word, starting with an arbitrary order of
+its first missing pair and using the same updates until the final
+window.
+
+\begin{lemma}\label{lem:transpose}
+Consider a strict cyclic or linear covering for $k=n-2$ and a
+subset of $m$ letters with $O(m^2)$ transpositions internal to the
+subset. The number of unordered pairs of those letters never
+transposed is
+\[
+                 O\left(m^2\sqrt{\frac{\log\log m}{\log m}}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Parametrize the motion by time, performing one transposition
+at a time and interpolating linearly between adjacent slots.
+For each pair of the chosen letters never transposed, choose one
+window at which it is the missing pair. At this time its letters
+are adjacent. Insert a short pause before the next step, or just
+after arriving at the terminal window. In this pause move the
+two letters to their common midpoint and then back, so that they
+touch without crossing. These excursions meet no other letters.
+
+Lift the trajectories to real heights, starting in $[0,n)$,
+and include a second copy of each translated upwards by $n$.
+This gives $2m$ graphs of continuous functions on the same time
+interval, with no triple points and finitely many intersections.
+Each internal transposition contributes at most two crossing
+points. For a pair never transposed, take its difference of heights
+positive at the start. It stays strictly between $0$ and $n$
+except at its single inserted contact, where it is $0$ or $n$.
+In either case at least one pair of graphs among the two copies
+of each trajectory has a touching. Thus
+Lemma~\ref{lem:touch} gives the bound.
+\end{proof}
+
+\subsection{Counting excess incidences}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:strict}]
+We may assume $L\le n^2$. Put $f=\max_i f_i$ and
+$A=\{i:f_i=f\}$, with $a=|A|$. Every letter of $A$ has the same
+number $e=L-kf-(n-1)\ge0$ of excess appearances in missing pairs.
+Every letter outside $A$ has at least $e+k$ such appearances.
+Summing over the alphabet gives
+\begin{equation}\label{eq:excess}
+          2L-n(n-1)\ \ge\ ne+(n-a)(n-2).
+\end{equation}
+For $a\le n/2$ this already proves the lower bound. Suppose
+$a>n/2$.
+
+Let $H$ be the number of unordered pairs in $A$ ever transposed
+and $X$ the total number of transpositions internal to $A$.
+Parity gives $X\ge 2H$. We claim that
+\begin{equation}\label{eq:charge}
+                      X\le H+ae .
+\end{equation}
+For every missing pair choose a primary occurrence at a nonidle
+step. Such an occurrence exists because the cyclic sequence of
+missing pairs is nonconstant, so every run of the pair ends.
+At a primary occurrence there is at most one transposition,
+of the missing pair itself. Thus these occurrences account for
+at most $H$ internal transpositions. At any other occurrence
+charge each internal transposition to a member of $A$ in the
+missing pair. At a nonidle step there is at most one to charge.
+At an idle step the two possible charges go to the two different
+missing letters passed by $Y_t$. These charges use distinct
+incidences at nonprimary occurrences, of which there are exactly
+$ae$ for letters of $A$. This proves~\eqref{eq:charge}.
+
+Write $\eta=\sqrt{\log\log n/\log n}$. Since $a>n/2$ and
+$X\le2L\le2n^2$, Lemma~\ref{lem:transpose} applies to $A$.
+Together with the two bounds for $X$ this gives
+\[
+            ae\ge H\ge\binom a2-O(n^2\eta),
+       \qquad e\ge\frac{a-1}{2}-O(n\eta).
+\]
+Consequently~\eqref{eq:excess} gives
+\[
+ 2L-n(n-1)
+  \ \ge\ \frac{n(a-1)}2+(n-a)(n-2)-O(n^2\eta)
+  \ \ge\ \frac{n^2}{2}-O(n^2\eta),
+\]
+which is the required lower bound.
+\end{proof}
+
+\clearpage
+\section{Linear words with two omitted letters}\label{sec:linear}
+
+\subsection{The lower bound}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:linear}]
+Use the circular slots of Section~\ref{sec:strict-lower}.
+We call the first two positions in the list the \emph{buffer}.
+Initially order the missing pair arbitrarily and subsequently use
+the same updates as before. Write $L$ for the length,
+which we can take at most $n^2$, and $T=L-k$ for the number of
+steps. Write $B_i$ for the number of buffers at the start of a step
+containing $i$, $F_i$ for the number of steps with first window
+letter $i$, and $d_i$ for the signed displacement of letter $i$,
+positive in the direction of the pointer.
+
+Give the two positions of the buffer potentials $1$ and $2$ respectively, and every other position
+potential zero. A letter's displacement at a step equals its
+contribution to $B_i-2F_i$ plus its change in potential. Indeed
+for the first three letters $a_t,b_t,Y_t$ the first term is
+$(1,1,-2)$. The changes in potential are $(-1,-1,2)$,
+$(0,-2,2)$ or $(0,0,0)$ according as the entering letter is
+$a_t,b_t$ or $Y_t$. Hence
+\[
+ d_i=B_i-2F_i+O(1).
+\]
+More precisely the absolute error is at most two. We have
+$B_i\ge n-2$, since only the final buffer is excluded, and
+$F_i\le T/(n-2)+1$ by the spacing of occurrences. Set
+$D=\lceil2L/n\rceil-n+12$. Counting all excess appearances of
+letter $i$ in the buffers, including the final one, beyond the
+$n-1$ required pairs, we obtain a number $e_i$ satisfying
+\begin{equation}\label{eq:displace}
+      0\le e_i\le B_i+2-n\le d_i+\frac{2L}{n-2}+4-n\le D+d_i.
+\end{equation}
+The last step uses $L\le n^2$ and $n\ge4$.
+
+\paragraph{Net crossings.}
+Choose new real lifts, now ending at final slots
+$p_i\in[0,n)$ and write $a_i=p_i-d_i$ for the corresponding initial slot.
+Order the letters by increasing $a_i$. For $a_i<a_j$ the signed
+number of times $i$ advances past $j$ is
+\[
+ z_{ij}=\left\lfloor\frac{a_j-a_i}{n}\right\rfloor+
+             {\bf1}_{p_i>p_j}.
+\]
+Indeed one counts changes of order between the lift of $j$ and
+all the translates of the lift of $i$. Each forward crossing adds
+one and each backward crossing subtracts one. A translate starting
+above $a_j$ ends above $p_j$, since it must have positive translation
+index. The positive indices of translates starting below $a_j$
+are $1,\ldots,\lfloor(a_j-a_i)/n\rfloor$, and the translate of
+index zero contributes exactly when $p_i>p_j$. In particular these
+numbers are nonnegative. Write $\alpha_j$ for the sum of incoming
+multiplicities at $j$, and $\beta_j$ for the sum of outgoing ones.
+Thus $d_j=\beta_j-\alpha_j$.
+
+We claim $\alpha_j\le D$ for every $j$. Index all translates by
+final integer slots $h$, writing $a(h)$ for the corresponding
+initial slot. This gives a permutation of the integers with
+$a(h+n)=a(h)+n$ and $a(h)\le h+D$ by \eqref{eq:displace}. The sum of $a(h)-h$
+over a period is zero, since all motion is by swaps. In
+particular $D\ge0$. For any
+integer cut $c$, the number of $h<c$ with $a(h)\ge c$ equals
+the number of $h\ge c$ with $a(h)<c$. Indeed the signed difference
+is constant across cuts by bijectivity, and its sum over a period
+of cuts is the total displacement over a period, zero. Taking the
+cut at $p_j$, all the slots $h<p_j$ have initial positions below
+$p_j+D$, so precisely $D$ indices $h\ge p_j$ have initial
+positions below $p_j+D$. In detail, the number of $h\ge p_j$ with $a(h)<p_j$
+is cancelled by the number of $h<p_j$ with
+$p_j\le a(h)<p_j+D$. Of the $D$ initial slots in
+$[p_j,p_j+D)$ these are exactly the ones ending below $p_j$.
+The $D$ indices obtained include every translate counted by
+$\alpha_j$, since that translate starts below $a_j\le p_j+D$
+and ends above $p_j$.
+
+If $z_{ij}>0$ then $z_{hj}\ge z_{hi}$ whenever $a_h<a_i$.
+If $a_j-a_i\ge n$, the floor increases by at least one, which
+offsets any loss in the indicator. Otherwise $p_i>p_j$, so neither
+term decreases. Hence $\alpha_j>\alpha_i$.
+For $0\le a\le D$ let $S_a=\{i:\alpha_i\ge a\}$ and
+$s_a=|S_a|$. There are no outgoing positive multiplicities from
+$S_a$ to its complement. Each $j\in S_a$ receives at least $a$
+from the complement. In fact, if it receives anything internally,
+take the earliest $i\in S_a$ with $z_{ij}>0$. All incoming
+neighbors of $i$ also send to $j$ with at least the same
+multiplicity and lie outside $S_a$ by minimality. Thus if $Z_a$
+denotes the total internal multiplicity, we have
+\begin{equation}\label{eq:levels}
+ Z_a\le\sum_{j\in S_a}(\alpha_j-a)=\sum_{b>a}s_b,\qquad
+ \sum_{j\in S_a}e_j\le (D-a)s_a.
+\end{equation}
+For the second bound, sum~\eqref{eq:displace} over $S_a$.
+Internal contributions to $\sum d_j$ cancel and the net
+contribution from the complement is at most $-a s_a$.
+
+\paragraph{Counting pairs with zero net crossings.}
+Set $\delta=\sqrt{\log\log n/\log n}$. For $S=S_a$ of size
+$s=s_a\ge\sqrt n$ with $t=D-a\le s$, designate a primary
+occurrence of each missing pair, taking its last occurrence.
+This is either a nonidle step or the final window. By the same
+charging argument as in~\eqref{eq:charge} the number of
+transpositions internal to $S$ is at most
+\[
+           \binom{s}{2}+\sum_{i\in S}e_i\le\binom{s}{2}+ts=O(s^2).
+\]
+By Lemma~\ref{lem:transpose} at most $O(\delta s^2)$ pairs
+in $S$ are never transposed, since $\sqrt n\le s\le n$.
+Each remaining pair with zero net crossings is transposed
+at least twice. Every pair with nonzero net crossings is
+transposed at least once and there are at most $Z_a$ such pairs.
+The number of transpositions is consequently at least
+$2\binom{s}{2}-O(\delta s^2)-Z_a$. Comparing with the upper
+bound and using~\eqref{eq:levels} gives
+\begin{equation}\label{eq:level-count}
+  (1-O(\delta))s_a^2/2
+       \le (D-a)s_a+\sum_{b>a}s_b.
+\end{equation}
+
+Put $K=\max_{0\le a\le D}s_a/(D-a+\sqrt n)$.
+If $K\ge1$, an attaining $a$ satisfies the hypotheses for~\eqref{eq:level-count}.
+At that index the sum on its right is bounded by
+\[
+ K\big(t(t-1)/2+t\sqrt n\big)\le (t+\sqrt n)s_a/2.
+\]
+It follows that $K\le3+O(\delta)$, also true if $K<1$.
+Taking $a=0$ gives $n\le (3+O(\delta))(D+\sqrt n)$.
+Since $D=2L/n-n+O(1)$, this proves the lower bound.
+\end{proof}
+
+\clearpage
+\subsection{The construction}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:linear}]
+For this construction order the missing letters as convenient,
+independently of the last-occurrence convention. Use lists
+$(a,b,y,R)$ of all $n$ letters, with buffer
+$(a,b)$ and current window $(y,R)$. We use three operations
+\[
+\begin{array}{rcl}
+ N:(a,b,y,R)&\mapsto&(y,b,R,a),\\
+ I:(a,b,y,R)&\mapsto&(a,b,R,y),\\
+ H:(a,b,y,R)&\mapsto&(b,y,R,a).
+\end{array}
+\]
+Each shifts the current window by one place and appends one
+letter, preserving injectivity. An $N$-step records the omitted
+pair $\{y,b\}$. A run of $I$-steps advances the window while both
+buffer positions remain fixed.
+
+Let $M=n-2$, with $n\ge5$, and label the alphabet by
+$-2,-1,0,\ldots,M-1$. At the start of stage $r$, for
+$0\le r<M$, the list is
+\[
+        (r-1,\ r,\ A,\ B,\ r-2,\ C,\ D',\ E,\ F),
+\]
+where we stop each progression at the alphabet boundary, taking it
+empty if its first term is outside the alphabet. The six lists are
+\[
+\begin{array}{lll}
+ A=(r+3,r+6,\ldots),&C=(r+2,r+5,\ldots),&E=(r+1,r+4,\ldots),\\
+ B=(r-4,r-7,\ldots),&D'=(r-5,r-8,\ldots),&F=(r-3,r-6,\ldots).
+\end{array}
+\]
+Start with this list for $r=0$. Apply $N$ through $A,B,r-2$,
+then $I$ through $C$. The result is
+\[
+ (r-2,\ r,\ D',\ E,\ F,\ r-1,\ A,\ B,\ C).
+\]
+Apply $N$ through $D'$. If another stage remains, perform one
+$H$-step to obtain
+\[
+ (r,\ E,\ F,\ r-1,\ A,\ B,\ C,\ r-2,\ D'),
+\]
+exactly the required list for $r+1$.
+
+For nonnegative $i<j$ with $3\mid(j-i)$ the pair is recorded
+by the run through $A$ at stage $i$. If $j-i$ equals 1 or 2 the
+pair occurs at stage $j$ in the opening buffer or the $N$-step
+through $j-2$, respectively. All remaining pairs with nonnegative
+entries occur at stage $j$ in the run through $B$ or $D'$.
+Since $H$ rotates the full list, for either negative letter at
+most $n-1$ steps of $H$ bring it
+into the second buffer position, and $n-2$ steps of $N$ now pair
+it with all other letters, counting also the starting buffer.
+
+The total length of $A,C$ at stage $r$ is $2(M-r)/3+O(1)$,
+and that of $B,D'$ is $2r/3+O(1)$. Including the initial window
+and the final two runs gives length $2n^2/3+O(n)$, as required.
+\end{proof}
+
+\paragraph{Scope and review.}
+The arguments above require no numerical search.
+Zachary J. Lewis directed the investigation. OpenAI Codex and its
+parallel agents developed the constructions and proofs, performed
+internal checks and prepared the text. Independent human verification
+of the proof and priority is outstanding.
+
+\clearpage
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 21:44:39 UTC.\\
+Published 30 December 2026, 21:59:18 UTC (30 December, 13:59:18 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/covering-cycles}{Source and verification files at \texttt{problems/covering-cycles}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{CJS}
+C. Campbell, L. Janik-Jones and J. Sawada,
+\emph{Universal cycle constructions for $k$-subsets and $k$-multisets},
+2026, \href{https://arxiv.org/abs/2603.11954}{arXiv:2603.11954}.
+
+\bibitem{CDG}
+F. Chung, P. Diaconis and R. Graham,
+\emph{Universal cycles for combinatorial structures},
+\href{https://doi.org/10.1016/0012-365X(92)90699-G}{Discrete Math.
+\textbf{110} (1992), 43--59}.
+
+\bibitem{CHHM}
+D. Curtis, T. Hines, G. Hurlbert and T. Moyer,
+\emph{Near-universal cycles for subsets exist},
+\href{https://doi.org/10.1137/080735795}{SIAM J. Discrete Math.
+\textbf{23} (2009), 1441--1449}.
+
+\bibitem{DL}
+M. D\k{e}bski and Z. Lonc,
+\emph{Universal cycle packings and coverings for $k$-subsets of an $n$-set},
+\href{https://doi.org/10.1007/s00373-016-1727-6}{Graphs Combin.
+\textbf{32} (2016), 2323--2337}.
+
+\bibitem{GJKO}
+S. Glock, F. Joos, D. K\"uhn and D. Osthus,
+\emph{Euler tours in hypergraphs},
+\href{https://doi.org/10.1007/s00493-020-4046-8}{Combinatorica
+\textbf{40} (2020), 679--690}.
+
+\bibitem{KR}
+A. Knopfmacher and N. Robbins,
+\emph{Compositions with parts constrained by the leading summand},
+\href{https://combinatorialpress.com/article/ars/Volume\%20076/volume-76-paper-25.pdf}
+{Ars Combin. \textbf{76} (2005), 287--295}.
+
+\bibitem{PRT}
+J. Pach, N. Rubin and G. Tardos,
+\emph{On the Richter--Thomassen conjecture about pairwise intersecting
+closed curves},
+\href{https://doi.org/10.1017/S0963548316000043}{Combin. Probab. Comput.
+\textbf{25} (2016), 941--958}.
+See Corollary 1.5, also Corollary 5 of
+\href{https://arxiv.org/abs/1412.6676}{arXiv:1412.6676}.
+
+\bibitem{Stevens}
+B. Stevens, P. Buskell, P. Ecimovic, C. Ivanescu, A. M. Malik,
+A. Savu, T. S. Vassilev, H. Verrall, B. Yang and Z. Zhao,
+\emph{Solution of an outstanding conjecture: the non-existence
+of universal cycles with $k=n-2$},
+\href{https://doi.org/10.1016/S0012-365X(02)00298-4}{Discrete Math.
+\textbf{258} (2002), 193--204}.
+
+\bibitem{WIR}
+A. Weissenfels, E. Iurlano and G. R. Raidl,
+\emph{Superstrings of uniform-cardinality set systems via the
+generalized traveling salesperson problem},
+\href{https://ac.tuwien.ac.at/files/pub/weissenfels_iurlano_raidl_26.pdf}
+{EUROCAST 2026, authors' manuscript}.
+\end{thebibliography}
+\end{document}
