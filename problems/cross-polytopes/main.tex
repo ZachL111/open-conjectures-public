@@ -1,0 +1,816 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Turán equality for the cross-polytopes in dimensions three and four},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Turán equality for cross-polytopes}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Int}{\operatorname{int}}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\Sinc}{\operatorname{sinc}}
+\newcommand{\release}{Published 30 December 2026, 13:30:23 UTC (30 December, 05:30:23 PST)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Turán equality for the cross-polytopes\\[3pt]in dimensions three and four\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+We prove the Turán volume formula for the unit balls of $\ell_1^3$
+and $\ell_1^4$. The maximal integral of a continuous positive definite
+function supported in the unit ball and normalized to one at the origin
+is $1/6$ in dimension three and $1/24$ in dimension four. Neither ball
+tiles by translations. Our proof constructs positive quadrature
+formulas by replacing repeated coordinates in Poisson summation.
+In dimension four the intersection of two lattice diagonals produces
+a negative term. A second quadrature on the square absorbs this term
+and gives the sharp constant.
+\end{abstract}
+
+\section{The volume question}
+
+For an origin-symmetric convex body $D\subset\R^d$ write
+\[
+ T(D)=\sup\left\{\int_{\R^d} f(x)\,dx :
+  f\in C(\R^d),\ f\text{ positive definite},\
+  f(0)=1,\ \supp f\subseteq D\right\}.
+\]
+Positive definiteness means that $(f(x_j-x_k))_{j,k=1}^m$ is positive
+semidefinite for every finite choice of points. The normalized
+autocorrelation of $\one_K$ gives $T(2K)\ge |K|$. When is this sharp?
+
+\begin{theorem}\label{thm}
+Write $O_d=\{x\in\R^d:\sum_{j=1}^d |x_j|\le 1\}$. For $d=3,4$,
+\[
+ T(2O_d)=|O_d|=\frac{2^d}{d!},\qquad T(O_d)=\frac1{d!}.
+\]
+An extremizer for $2O_d$ is $|O_d|^{-1}\one_{O_d}*\one_{O_d}$.
+\end{theorem}
+
+Kolountzakis and Révész \cite{kr} proved equality for spectral convex
+bodies, including translational tiles, and gave a proof for Euclidean
+balls. Gorbachev \cite{gor} reports strict inequality for the planar
+regular octagon, and Okechukwu \cite[\S10, Question 1]{oke} asks for
+further equality cases.
+
+For $d\ge3$, $O_d$ has triangular two-faces and simplex facets.
+It is neither a zonotope nor a translational tile \cite{mcm}, so it
+also fails to be spectral \cite{lm}. Wang's results on power balls and
+zonotopes \cite{wp,wz} leave this family open, as noted explicitly
+in \cite[p.~3]{wp}. Eriksson \cite{eri} reports upper bounds
+$T(O_3)\le0.168026$ and $T(O_4)\le0.045004$.
+
+Our main step is to give positive sampling formulas for the two
+bodies. The grid points with repeated absolute coordinates require
+special treatment. We replace them by residues of kernels obtained
+from the Fourier transforms of the bodies.
+
+\section{Fourier conventions and a contour estimate}\label{analytic}
+
+Use angular frequencies, with $\widehat f(\xi)=
+\int_{\R^d}f(x)e^{ix\cdot\xi}\,dx$, and write $t_k=\pi k$.
+We first work with $f\in C_c^\infty(\Int(2O_d))$ invariant under
+signed coordinate permutations. Set $\Phi=\widehat f$. We seek
+a positive formula for $f(0)$ in terms of samples of $\Phi$, with
+weight $d!/2^d$ at the origin. The autocorrelation suggests placing
+the other samples at zeros of $A_d=\widehat{\one_{O_d}}$.
+See \cite{klm} for the general duality theory. We construct the
+formulas directly.
+
+Write $[s_1,\ldots,s_d]g$ for the divided difference
+$\sum_jg(s_j)/\prod_{i\ne j}(s_j-s_i)$ at distinct arguments,
+extended continuously to coincidences. With $s_j=\xi_j^2$ we have
+\begin{equation}\label{transform}
+\begin{aligned}
+ A_3(\xi)&=-8[s_1,s_2,s_3]g_3,&g_3(s)&=\sqrt{s}\sin\sqrt{s},\\
+ A_4(\xi)&=16[s_1,s_2,s_3,s_4]g_4,&g_4(s)&=s\cos\sqrt{s}.
+\end{aligned}
+\end{equation}
+Indeed the Laplace transform in the radius $r$ is, for $u>0$,
+\[
+ \int_0^\infty e^{-ur}\widehat{\one_{rO_d}}(\xi)\,dr
+ =\frac1u\prod_{j=1}^d\int_{\R}e^{-u|x|+ix\xi_j}\,dx
+ =\frac{2^d u^{d-1}}{\prod_j(u^2+s_j)} .
+\]
+For $d=3$ the coefficient of $(u^2+s_j)^{-1}$ in partial fractions
+is $-8s_j/\prod_{i\ne j}(s_j-s_i)$. For $d=4$ first remove the
+factor $u$, leaving coefficient $16s_j/\prod_{i\ne j}(s_j-s_i)$.
+Inverting at $r=1$ gives \eqref{transform}.
+
+We will set several frequencies equal. For example
+$\Phi(t,t,z_1,\ldots,z_{d-2})$ is the Fourier transform of
+$(a,y)\mapsto\int_{\R}f(b,a-b,y)\,db$, a smooth function supported
+compactly in $|a|+\|y\|_1<2$ by the triangle inequality.
+The same support property holds if other coordinates are identified
+up to sign, by projecting onto the corresponding signed sums.
+
+For a function $V$ on the two lines at heights $\pm Y$ put
+\[
+ I_Y(V)=\frac1{2\pi i}\int_\R\big(V(x-iY)-V(x+iY)\big)\,dx.
+\]
+The next estimate permits a kernel with decay only $e^{-Y}$ in an
+alternating sum. We use $\mathbf t_n=(\pi n_1,\ldots,\pi n_r)$.
+\begin{lemma}\label{shift}
+Let $h(t,z)$, $z\in\C^r$, be the Fourier transform of a smooth
+function supported compactly in $|a|+\|y\|_1<2$.
+Suppose that for $|\operatorname{Im}t|=Y$ and all sufficiently large
+$Y$, $E(t,z)$ and $B(t,z)$ are holomorphic in $z$ on
+$|\operatorname{Im}z_j|\le Y-C$ for a fixed $C>0$, with
+\[
+ |E(t,z)|\ll e^{-2Y},\qquad |B(t,z)|\ll e^{-Y}.
+\]
+For bounded coefficients $a_n$ and any $1\le j\le r$ we have
+\[
+ \lim_{Y\to\infty}\sum_{n\in\Z^r}I_Y
+ \left(\big(a_n E(\cdot,\mathbf t_n)+(-1)^{n_j}B(\cdot,\mathbf t_n)\big)
+             h(\cdot,\mathbf t_n)\right)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For some $\eps>0$ and every positive integer $N$,
+\begin{equation}\label{pw}
+ |h(t,z)|\ll_N (1+|t|+\|z\|_1)^{-N}
+ e^{(2-\eps)\max\{|\operatorname{Im}t|,\|\operatorname{Im}z\|_\infty\}} .
+\end{equation}
+The spatial function is supported in $|a|+\|y\|_1\le2-\eps$.
+This gives the exponential factor. When the largest complex
+frequency modulus exceeds one, integrate by parts $N$ times in the
+corresponding spatial coordinate. At each fixed $Y$ the integrals
+are absolutely summable. Taking $N>r+1$ gives a total
+$O(e^{-\eps Y})$ from $E$.
+
+For fixed $t$ on either line and all other $z$ coordinates fixed at
+real grid points, let $V(w)=B(t,z)h(t,z)$ as a function of $w=z_j$.
+It is Schwartz on the real line by \eqref{pw} and Cauchy's
+derivative estimates. Poisson summation gives
+\[
+ \sum_{k\in\Z}(-1)^k V(\pi k)
+ =\frac1\pi\sum_{\ell\in\Z}\int_{\R} V(w)e^{i(2\ell+1)w}\,dw .
+\]
+Shift the $\ell$th contour to imaginary part
+$\operatorname{sgn}(2\ell+1)(Y-C)$. The shift meets no poles, and
+\eqref{pw} controls the vertical ends. The exponential bound on $h$
+is still $e^{(2-\eps)Y}$ since $|\operatorname{Im}t|=Y$.
+The modulation gains a factor $e^{-|2\ell+1|(Y-C)}$ with sum
+$2e^{-(Y-C)}/(1-e^{-2(Y-C)})=O(e^{-Y})$.
+Together with the bound on $B$ this gives $O(e^{-\eps Y})$
+after integrating over the two real parts and summing the other
+$r-1$ indices, using $N>r+1$.
+\end{proof}
+
+\section{The octahedron}\label{oct}
+
+For three distinct absolute indices, $A_3(t_k,t_\ell,t_n)=0$ by
+\eqref{transform}. For two equal coordinates $t$ and a third
+coordinate $z=t_n$, the divided difference in \eqref{transform} is
+\[
+ \frac{g_3(z^2)-g_3(t^2)-g_3'(t^2)(z^2-t^2)}{(z^2-t^2)^2}.
+\]
+Since $g_3(z^2)=0$ and $2g_3'(t^2)=\sin(t)/t+\cos t$, we get
+\[
+ A_3(t,t,t_n)=-\frac{4\sin t}{t^2-t_n^2}Q_n(t),\qquad
+ Q_n(t)=\cot t+\frac1t-\frac1{t-t_n}-\frac1{t+t_n}
+\]
+for $t\notin\pi\Z$. This suggests using the zeros of $Q_n$
+to replace the repeated-coordinate samples.
+
+Let $Z_n$ be the zeros of $Q_n$ in $\C\setminus\pi\Z$. Put
+\[
+ W_n(t)=1-(-1)^n\cos t,\qquad
+ b_n(t)=-\frac{W_n(t)}{\sin^2t\,Q_n'(t)}\quad(t\in Z_n).
+\]
+
+\begin{lemma}\label{quad}
+Each $t\in Z_n$ is real and simple, with $0<b_n(t)\le\pi^2/2$.
+For $h$ the Fourier transform of a smooth function supported compactly
+in $|a|+|b|<2$, we have the absolutely convergent identity
+\begin{equation}\label{two}
+\begin{aligned}
+ \sum_{n,k\in\Z} W_n(t_k) h(t_k,t_n)
+ &=\frac12\sum_{n\in\Z} W_n(0) h(0,t_n)+\frac32 h(0,0)\\
+ &\quad+\sum_{n\in\Z}\sum_{t\in Z_n} b_n(t)h(t,t_n).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+The partial fraction expansion of $\cot t$ gives
+\[
+ Q_n(t)=\lim_{L\to\infty}
+ \sum_{\substack{k\in J_n\\|k|\le L}}\frac{c_{k,n}}{t-t_k},
+ \qquad J_n=\Z\setminus\{n,-n\},
+\]
+where $c_{k,n}=1$ except for $c_{0,n}=2$ if $n\ne0$. In particular
+$Q_0(t)=\cot t-1/t$. Pairing $k$ with $-k$ gives local uniform
+convergence away from the poles. The imaginary part off the real axis
+is $-\operatorname{Im}(t)\sum_{k\in J_n} c_{k,n}/|t-t_k|^2$, which is
+nonzero. On the real axis between poles the derivative is
+$-\sum_{k\in J_n}c_{k,n}/(t-t_k)^2<0$. There is exactly one zero
+between consecutive poles, and it is simple.
+
+For $t\in Z_n$ choose a nearest $t_k$ with $k$ of parity opposite to $n$.
+Then $k\in J_n$ and $0<s=|t-t_k|\le\pi$. We have $-Q_n'(t)\ge s^{-2}$
+and
+\[
+ \frac{\sin^2t}{W_n(t)}=1+(-1)^n\cos t=1-\cos s
+ \ \ge\ 2s^2/\pi^2 .
+\]
+This proves the weight bound. Interlacing bounds the number of zeros
+in any interval of unit length uniformly in $n$, so the rapid decay of
+$h$ on $\R^2$ gives absolute convergence in \eqref{two}.
+
+\smallskip
+\noindent\textit{Residues.}
+Introduce a complex parameter $z$ and put
+\[
+ D(t,z)=
+ \frac{1}{\sin^2t\,\big(\cot t+1/t-1/(t-z)-1/(t+z)\big)}.
+\]
+We evaluate the residues of $W_n(t)D(t,t_n)h(t,t_n)$ in $t$.
+At a pole $t_k$ of $Q_n$ the residue is $W_n(t_k)h(t_k,t_n)/c_{k,n}$.
+For $n\ne0$ the removable values $Q_n(\pm t_n)=\pm1/(2t_n)$ are
+nonzero, and $W_n$ has a double zero there, canceling $\sin^2t$.
+For $n=0$ the expansions $Q_0(t)=-t/3+O(t^3)$ and
+$W_0(t)=t^2/2+O(t^4)$ give residue $-3h(0,0)/2$ at zero.
+Finally the residue at $t\in Z_n$ is $-b_n(t)h(t,t_n)$.
+The sum of these residues over all $n$ is the left side of
+\eqref{two} minus the right side. It remains to show that this sum is zero.
+
+\smallskip
+Fix $n$ and $Y>12$. Integrate in $t$ around the rectangle with horizontal
+sides at heights $\pm Y$ and vertical sides at real parts
+$\pm\pi(L+1/4)$ for a large integer $L$. On the vertical sides
+$|\cot t|=1$, $|\sin t|\ge 1/\sqrt2$, and the rational terms added to
+$\cot t$ tend uniformly to zero as $L\to\infty$. By \eqref{pw} the
+vertical integrals vanish in that limit. The residue theorem gives the
+residue sum for this $n$ as the lower horizontal integral minus the upper
+one, both oriented from left to right, divided by $2\pi i$.
+
+For $|\operatorname{Im}t|=Y$ the function $D(t,z)$ is holomorphic
+in $z$ throughout the strip $|\operatorname{Im}z|\le Y-8$ and there
+\begin{equation}\label{strip}
+ |D(t,z)|\le C e^{-2Y}.
+\end{equation}
+Indeed $|\sin t|\ge\sinh Y$, $|\cot t|\ge\tanh Y$, and the three
+rational terms have sum of absolute values at most $1/Y+2/8$.
+
+Apply Lemma~\ref{shift} with $E=D$ and $B(t,z)=-D(t,z)\cos t$.
+It gives the required vanishing after summing over $n$ and letting
+$Y\to\infty$, proving \eqref{two}.
+\end{proof}
+
+\subsection*{Assembly in dimension three}
+
+Let $f\in C_c^\infty(\Int(2O_3))$ be invariant under coordinate
+permutations and independent sign changes. Write $\Phi=\widehat f$ and
+\[
+ w(k,\ell,n)=1-\frac13\big((-1)^{k+\ell}
+               +(-1)^{k+n}+(-1)^{\ell+n}\big).
+\]
+This weight vanishes when all three indices have the same parity and
+equals $4/3$ otherwise. Poisson summation gives
+\begin{equation}\label{grid}
+ 8 f(0)=\sum_{k,\ell,n\in\Z} w(k,\ell,n)\Phi(t_k,t_\ell,t_n).
+\end{equation}
+Indeed the unweighted sum is $8\sum_{a\in\Z^3}f(2a)$.
+Each of the other three sums shifts $2\Z^3$ by one in two coordinates.
+Every point of each shifted lattice has $\ell^1$ norm at least two,
+so those sums vanish.
+
+Let $S_{\dist}$ denote the part of the sum in \eqref{grid} on which
+$|k|,|\ell|,|n|$ are pairwise distinct. The remaining triples of
+nonzero weight have exactly one pair of equal absolute coordinates.
+Set $h(t,z)=\Phi(t,t,z)$. This is the Fourier transform of
+\[
+ (a,b)\longmapsto\int_\R f(s,a-s,b)\,ds .
+\]
+This function is supported compactly in $|a|+|b|<2$ by the triangle
+inequality. It is smooth by differentiation under the integral,
+so Lemma~\ref{quad} applies.
+
+There are three choices for the pair of positions. For each choice,
+write $k$ for the first index in the pair and $n$ for the remaining
+index. Summing over $k\in\Z$ already counts the sign of the first
+index. The second index can be either $k$ or $-k$, with one choice for
+$k=0$. By symmetry each term is $h(t_k,t_n)$ with weight
+$\frac23 W_n(t_k)$. Thus
+\[
+ \begin{aligned}
+ 8f(0)
+ &= S_{\dist}+3\sum_{k,n\in\Z}
+      (2-\one_{\{k=0\}})\tfrac23 W_n(t_k)h(t_k,t_n)\\
+ &= S_{\dist}+4\sum_{k,n\in\Z} W_n(t_k)h(t_k,t_n)
+    -2\sum_{n\in\Z}W_n(0)h(0,t_n).
+ \end{aligned}
+\]
+Substitution of \eqref{two} cancels the last sum exactly. We obtain
+\begin{equation}\label{three}
+ \boxed{\displaystyle
+ 8f(0)=S_{\dist}+6\Phi(0)+4\sum_{n\in\Z}
+                    \sum_{t\in Z_n} b_n(t)\Phi(t,t,t_n).}
+\end{equation}
+All weights are nonnegative. In particular $\Phi\ge0$ implies
+$\Phi(0)\le \frac43 f(0)$.
+
+
+\section{Four dimensions and a quadrature on the square}\label{square}
+
+From now through Section~\ref{fourassemble}, take $d=4$.
+Poisson summation gives
+\begin{equation}\label{fourgrid}
+ 2 f(0)=
+ \sum_{\substack{k_1,k_2,k_3,k_4\in\Z\\ k_1\equiv k_2\equiv k_3\equiv k_4\ (2)}}
+ \Phi(t_{k_1},t_{k_2},t_{k_3},t_{k_4}).
+\end{equation}
+The even grid and its translate by $(\pi,\pi,\pi,\pi)$ together
+sample $f$ on $\Z^4$ with multiplier $1+(-1)^{x_1+\cdots+x_4}$.
+This cancels every point of $\ell^1$ norm one. All points of
+norm at least two lie outside the support.
+
+Write $S_{1111},S_{211},S_{22},S_{31},S_4$ for the five parts of
+\eqref{fourgrid} classified by the multiplicities of the absolute
+indices. Where the multiplicities are at most two, the nodes are
+already zeros of $A_4$. Indeed, for $p=(-1)^{k_1}$ the function
+$g_4(s)-ps$ vanishes to order at least two at each $s=t_{k_j}^2$,
+including zero if it occurs. Subtracting a linear function preserves
+the divided difference in \eqref{transform}.
+
+To replace the remaining nodes, we first study
+\[
+ G(u,v)=\Phi(u+v,u+v,u-v,u-v),\qquad
+ H(u)=G(u,0),\qquad K(u)=G(u,u).
+\]
+The function $G$ is even in each variable and symmetric under
+interchange of $u,v$. The two spatial coordinates of the projection
+are $x_1+x_2+x_3+x_4$ and $x_1+x_2-x_3-x_4$. Each has absolute
+value at most $\|x\|_1$, so $G$ is the Fourier transform of a smooth
+function supported compactly in $(-2,2)^2$.
+
+Put $J(t)=(\cot t-1/t)/t$, extended by $J(0)=-1/3$, and
+$\Sinc(t)=\sin(t)/t$ with $\Sinc(0)=1$. The relevant zeros of $A_4$
+are suggested by
+\begin{equation}\label{Jzeros}
+ A_4(u+v,u+v,u-v,u-v)
+ =-\Sinc(u)\Sinc(v)\big(J(u)+J(v)\big).
+\end{equation}
+To see this, let $s=(u+v)^2$, $a=(u-v)^2$. The divided difference
+$[s,s,a,a]g_4$ equals
+\[
+ \frac{g_4'(s)+g_4'(a)}{(s-a)^2}
+ -2\frac{g_4(s)-g_4(a)}{(s-a)^3} .
+\]
+Substitute $g_4$ and $s-a=4uv$ in \eqref{transform}. The numerator
+over $u^2v^2$ becomes
+$-u\sin u\cos v-v\cos u\sin v+(u/v+v/u)\sin u\sin v$,
+giving \eqref{Jzeros} by continuity at removable singularities.
+
+\subsection{One-dimensional measures}
+
+Write $X=\sum_{k\ne0}\delta_{t_k}$. For $c\in\{0,1/3,2/3,-2/3\}$
+let $\mu_c$ place weight
+\[
+ w_c(t)=-\frac1{t\sin^2t\,J'(t)}
+\]
+at each solution of $J(t)=c$. We write $\mu_c g$ for the integral
+of $g$ against this measure.
+
+\begin{lemma}\label{oned}
+All nodes of $\mu_c$ are real and nonzero, with positive bounded
+weights. For $g$ the Fourier transform of a smooth function supported
+compactly in $(-2,2)$ we have
+\begin{equation}\label{mu}
+ \mu_c g=Xg+e_cg(0)+d_c g''(0),\quad
+ d_c=-\frac1{2(c+1/3)},\quad
+ e_c=-\frac1{3(c+1/3)}+\frac1{45(c+1/3)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The partial fraction expansion
+$J(t)=\sum_{k\ge1}2/(t^2-\pi^2 k^2)$ has strictly negative
+derivative as a function of $t^2$ between poles. Its imaginary
+part has sign opposite to that of $t^2$ off the real axis in that
+variable. For $t^2<0$ its value lies strictly between $-1/3$ and
+zero. Thus the selected roots are real, nonzero and simple. For
+$c=-2/3$ there is also a positive root below $\pi$.
+The weights are positive by monotonicity and bounded since at a root
+\[
+ -t\sin^2t\,J'(t)=1-\sin^2(t)/t^2+c\sin^2t .
+\]
+In particular $w_0(t)=1+1/t^2$ since $\cot t=1/t$ at those nodes.
+
+Use the residue theorem on $g(t)/(t\sin^2t(J(t)-c))$.
+The kernel has residue one at every nonzero grid point.
+At zero its principal part is $2d_c/t^3+e_c/t$, by
+$J(t)=-1/3-t^2/45+O(t^4)$. At each remaining pole its residue
+is $-w_c(t)$. On horizontal lines at heights $\pm Y$ the kernel
+is $O(e^{-2Y})$ as $Y\to\infty$, since
+$t(J(t)-c)=\cot t-1/t-ct$ stays bounded away from zero.
+On vertical edges at real parts $\pm\pi(L+1/4)$ with $Y$ fixed
+it is bounded for large integers $L$. Using the one-variable version
+of \eqref{pw}, let $L\to\infty$ and then $Y\to\infty$ to obtain
+\eqref{mu}.
+\end{proof}
+
+\subsection{Cancellation of the derivative terms}
+
+\begin{lemma}\label{tensor}
+For the functions $G,H,K$ defined above,
+\begin{equation}\label{qproduct}
+ (\mu_0\otimes\mu_0+3\mu_{2/3}\otimes\mu_{-2/3})G
+ =4(X\otimes X)G +\frac{16}{15}\mu_{1/3}H .
+\end{equation}
+If $\Phi\ge0$, then
+\begin{equation}\label{axis}
+ (\mu_0\otimes\mu_0)G\ \ge\ 2\mu_0 K .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $c=0,1/3,2/3,-2/3$ respectively, the pairs $(e_c,d_c)$ are
+\[
+ (-4/5,-3/2),\quad(-9/20,-3/4),\quad(-14/45,-1/2),\quad(6/5,3/2).
+\]
+Apply \eqref{mu} to $G$ in both variables. The coefficients of
+$X(\partial_v^2G(\cdot,0))$ and $\partial_u^2\partial_v^2G(0,0)$
+vanish in the stated combination. Those of $XH,H(0),H''(0)$ are
+$16/15,-12/25,-4/5$, proving \eqref{qproduct}.
+All sums converge absolutely by rapid decay and interlacing. In
+particular the first use of \eqref{mu} in either variable can be
+followed by the second, since the remaining functions and their
+derivatives have the required spatial support.
+
+If $G\ge0$, the terms with $v=\pm u$ alone contribute
+$2\sum_{J(u)=0}w_0(u)^2 K(u)$, which is at least $2\mu_0 K$
+since $w_0(u)>1$. This proves \eqref{axis}.
+Here $K$ can have twice the exponential type allowed in
+Lemma~\ref{oned}. We use only its discrete samples.
+\end{proof}
+
+\section{A repeated pair in dimension four}\label{fourpair}
+
+Set $h(t,z,w)=\Phi(t,t,z,w)$. Use the index set
+\[
+ \Pset=\{(n,m)\in\Z^2:n\equiv m\bmod2,\ |n|\ne |m|\}.
+\]
+For $(n,m)\in\Pset$ put $p=(-1)^n$, $a=t_n^2$, $b=t_m^2$, and
+\[
+ W_p(t)=1-p\cos t,\qquad
+ F(s)=\frac{s(1-p\cos\sqrt s)}{(s-a)(s-b)},\qquad L(s)=\frac{F'(s)}{F(s)} .
+\]
+Here $F$ is entire, with removable values understood.
+Subtracting $ps$ from $g_4(s)$ in \eqref{transform} gives
+$A_4(t,t,t_n,t_m)=-16p F'(t^2)$, since the subtracted function
+$g_4(s)-ps$ vanishes at $a,b$ and
+$[s,s,a,b]g_4$ is the derivative in $s$ of $[s,a,b]g_4$.
+
+Write $Z_{nm}=\{t:L(t^2)=0\}$ and set
+\[
+ b_{nm}(t)=-\frac1{4t^2W_p(t)L'(t^2)}\quad(t\in Z_{nm}).
+\]
+For $k\equiv n\bmod2$ write $s_k=2-\one_{\{k=0\}}$ and
+\[
+ \alpha(k;n,m)=
+ \begin{cases}
+ s_k,& |k|\in\{|n|,|m|\},\\
+ s_k/2,&\text{otherwise}.
+ \end{cases}
+\]
+Define the difference of two sampling sums by
+\[
+ A_{nm}=\sum_{k\equiv n\ (2)}\alpha(k;n,m)h(t_k,t_n,t_m)
+ -\sum_{t\in Z_{nm}} b_{nm}(t)h(t,t_n,t_m).
+\]
+
+\begin{lemma}\label{pair}
+The nodes in $Z_{nm}$ are real and simple, with positive uniformly
+bounded weights. The following sums converge absolutely and satisfy
+\begin{equation}\label{diamondfour}
+ \sum_{(n,m)\in\Pset} A_{nm}
+ =XK-\frac45 H(0)-3H''(0)-\mu_0 K .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The product expansions of sine and cosine give
+$L(s)=\sum_{\lambda}c_\lambda/(s-\lambda)$, where $\lambda$
+runs over the zeros of $F$ with multiplicities $c_\lambda$.
+Indeed the numerator $s(1-p\cos\sqrt{s})$ has double zeros
+at the positive $t_k^2$ for $k\equiv n\bmod2$. At zero it has
+multiplicity two for even $n$ and one for odd $n$.
+Division subtracts one at each of $a,b$. Thus every coefficient
+is positive and zero remains a zero of $F$. The series converges
+locally uniformly away from its poles. The imaginary part has sign
+opposite to $\operatorname{Im}s$ off the real axis, and $L$ is
+negative on the negative ray. Hence all zeros of $L$ are positive
+and simple, one between successive poles.
+
+For $t>0$ in $Z_{nm}$ choose a nearest nonnegative $t_k$ with
+$k\equiv n\bmod 2$, at distance $\ell\le\pi$. Then
+$W_p(t)\ge2\ell^2/\pi^2$ and $-L'(t^2)\ge1/(t^2-t_k^2)^2$.
+This bounds $b_{nm}(t)$ uniformly for $t\ge1$. For $0<t<1$ use the
+pole at zero to get $b_{nm}(t)\le t^2/(4W_p(t))$, bounded for both
+signs. Reflection handles $t<0$. Interlacing and rapid decay now give
+the required convergence.
+
+\smallskip
+\noindent\textit{The residues.}
+The kernel is
+\[
+ R_{nm}(t)=\frac1{2tW_p(t)L(t^2)}
+ =\frac1{p\sin t+2W_p(t)\big(1/t-t/(t^2-a)-t/(t^2-b)\big)} .
+\]
+At a nonzero $t_k$ with $k\equiv n\bmod 2$ the double zero of
+$W_p$ and the pole of $L$ give residue $2/c_{t_k^2}$. At zero
+for even $n$ the residue is $1/c_0$. For odd $n$ the kernel is
+regular at zero. These grid residues are exactly $\alpha(k;n,m)$.
+The other poles are $t\in Z_{nm}$, with residues $-b_{nm}(t)$.
+Thus $A_{nm}$ is the sum of the residues of $R_{nm}(t)h(t,t_n,t_m)$.
+
+The origin will occur once with negative coefficient in the
+subtraction of the two excluded diagonals. At $(n,m)=(0,0)$
+use the second kernel expression, giving
+\[
+ R_{00}(t)=\frac1{\sin t-2(1-\cos t)/t} .
+\]
+Its poles are the nonzero even grid points with residue one,
+$t=2u$ for $J(u)=0$ with residue $-(1+1/u^2)=-w_0(u)$,
+and zero with principal part $-12/t^3-4/(5t)$.
+This follows by factoring the denominator as
+$2\sin(t/2)(\cos(t/2)-\Sinc(t/2))$ and expanding at zero.
+Since $h(t,0,0)=K(t/2)$ and
+$\partial_t^2 h(0,0,0)=H''(0)/2$ by signed permutation symmetry,
+the residue sum of $R_{00}(t)h(t,0,0)$ is precisely the right side
+of \eqref{diamondfour}.
+
+\smallskip
+\noindent\textit{The two excluded diagonals.}
+Fix $Y>20$. For $(n,m)\in\Pset$ or $(n,m)=(0,0)$, the residue
+sum just computed equals $I_Y(R_{nm}h(\cdot,t_n,t_m))$.
+Indeed on vertical sides at real parts $\pm\pi(L_0+1/4)$,
+the rational expression in the denominator is $O(1/L_0)$ for
+fixed $n,m,Y$ and $|\sin t|\ge1/\sqrt2$, so \eqref{pw} makes
+the vertical integrals vanish as the integer $L_0\to\infty$.
+
+For the horizontal integrals, use $z,w$ in place of $t_n,t_m$ and put
+\[
+ U=\frac1t-\frac{t}{t^2-z^2}-\frac{t}{t^2-w^2},
+ \qquad D=\sin t-2U\cos t .
+\]
+When $|\operatorname{Im}t|=Y$ and
+$|\operatorname{Im}z|,|\operatorname{Im}w|\le Y-12$,
+partial fractions give $|U|\le1/Y+2/12$, whence $|D|\gg e^Y$.
+The decomposition
+\[
+ \frac1{2U+pD}=E+pB,\qquad
+ E=\frac{2U}{4U^2-D^2},\qquad B=\frac{-D}{4U^2-D^2}
+\]
+has holomorphic coefficients in this strip, with
+$|E|\ll e^{-2Y}$ and $|B|\ll e^{-Y}$.
+
+Sum the horizontal integrals over $\Pset$ and subtract the integral
+at $(0,0)$. Equivalently, sum over all pairs of equal parity and
+subtract both diagonals $(n,n)$ and $(n,-n)$, each of which counts
+the origin. This is an identity of absolutely convergent sums at
+fixed $Y$. It needs no information on the real poles for the
+other diagonal pairs. For the first sum use
+\[
+ \one_{\{n\equiv m\ (2)\}}(-1)^n
+ =\tfrac12\big((-1)^n+(-1)^m\big).
+\]
+Lemma~\ref{shift} applies in either coordinate and shows that this
+sum tends to zero. For each subtracted diagonal the same lemma
+applies with $w=\pm z$, by the projection property in
+Section~\ref{analytic}. Thus the difference tends to zero, proving
+\eqref{diamondfour}.
+\end{proof}
+
+\section{Assembly in dimension four}\label{fourassemble}
+
+Recall the five parts of \eqref{fourgrid} in Section~\ref{square}.
+We assume $\Phi\ge0$ and claim
+\begin{equation}\label{countfour}
+ S_{31}+\tfrac16 S_{211}
+ =2\sum_{(n,m)\in\Pset}\sum_{k\equiv n\ (2)}
+          \alpha(k;n,m)h(t_k,t_n,t_m).
+\end{equation}
+For multiplicities $211$ the repeated pair has six possible positions
+and $s_k$ relative signs, with the sign of the first member already
+included by summing over signed $k$. Its full coefficient is $6s_k$,
+six times $2\alpha$. For multiplicities $31$, fix the signed repeated
+index $k$ and signed singleton $j$. Four choices of singleton position
+and $s_k^2$ relative signs yield $4s_k^2$. On the right side there
+are two choices of which of $n,m$ equals $j$, and $s_k$ choices of
+the sign of the other. Multiplying by $2\alpha=2s_k$ gives the same
+coefficient, including at $k=0$.
+
+For multiplicities $22$ the signed pair indices $k,n$ range over
+equal parities with $|k|\ne |n|$ and have coefficient $3s_ks_n$,
+from the three partitions into two pairs. In the variables
+$i=(k+n)/2$, $j=(k-n)/2$, these are exactly the nonzero integer
+$i,j$. Every coefficient is at least six since $k,n$ cannot both
+be zero. Therefore
+\[
+ S_{22}\ge6(X\otimes X)G,\qquad S_4=8XH+H(0).
+\]
+The latter counts the eight relative signs for each nonzero signed
+common index.
+
+Set $P=\sum_{(n,m)\in\Pset}\sum_{t\in Z_{nm}}
+ b_{nm}(t) h(t,t_n,t_m)\ge0$. Combining \eqref{diamondfour} and
+\eqref{countfour} with the $S_4$ term gives
+\[
+ S_{31}+\tfrac16 S_{211}+S_4=
+ 2P+2XK+8XH-\tfrac35 H(0)-6H''(0)-2\mu_0 K.
+\]
+Now $\mu_{1/3}H=XH-9H(0)/20-3H''(0)/4$ by \eqref{mu}.
+Substitution yields
+\begin{equation}\label{four}
+ \begin{aligned}
+ 2 f(0)={}& S_{1111}+\tfrac56 S_{211}+S_{22}+2P+2XK\\
+ &\quad+8\mu_{1/3}H +3H(0)-2\mu_0 K .
+ \end{aligned}
+\end{equation}
+The last negative term is absorbed because \eqref{qproduct} and
+\eqref{axis} give
+\[
+ 2\mu_0 K\le4(X\otimes X)G +\tfrac{16}{15}\mu_{1/3}H
+ \le S_{22}+8\mu_{1/3}H .
+\]
+All remaining terms are nonnegative, so $2 f(0)\ge3\Phi(0)$.
+
+\section{The full Turán class and consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Average a competitor $f$ for $2O_d$ over signed coordinate
+permutations. This preserves positive definiteness, the support
+condition, $f(0)$ and the integral. Keep the name $f$ for the average.
+Its Fourier transform is nonnegative by Bochner's theorem since
+$f$ is continuous, integrable and positive definite.
+
+Set $f_r(x)=f(x/r)$ for $0<r<1$. For fixed $r$ convolve $f_r$
+with $\rho_\delta*\widetilde\rho_\delta$, where $\rho_\delta(x)=
+\delta^{-d}\rho(x/\delta)$, $\rho$ is a smooth radial nonnegative
+bump of integral one supported in the Euclidean unit ball,
+and $\widetilde\rho_\delta(x)=\rho_\delta(-x)$.
+When $2r+2\sqrt d\,\delta<2$ the result has compact support in
+$\Int(2O_d)$ and its transform is
+$r^d\widehat f(r\xi)|\widehat\rho_\delta(\xi)|^2\ge0$.
+Apply the scalar inequalities from \eqref{three} and \eqref{four}
+in dimensions three and four respectively, then let $\delta\downarrow0$.
+Continuity at zero gives $r^d\int f\le(2^d/d!)f(0)$.
+Letting $r\uparrow1$ proves the upper bound.
+
+The function $|O_d|^{-1}\one_{O_d}*\one_{O_d}$ is continuous
+and positive definite by the autocorrelation identity. It is
+supported in $2O_d$, takes value one at zero and integrates to
+$|O_d|=2^d/d!$. The scaling law $T(aD)=a^d T(D)$ for $a>0$
+finishes the proof.
+\end{proof}
+
+In the formulation of Kelly and Vaaler recorded in \cite[\S4]{bk},
+use $\mathcal F F(\xi)=\int F(x)e^{-2\pi i x\cdot\xi}\,dx$.
+If $F$ is continuous, integrable and nonnegative, $\supp\mathcal F F
+\subseteq O_d$ and $F(0)\ge1$, then $\int F\ge d!$ for $d=3,4$.
+Indeed $\mathcal F F$ is positive definite and has integral $F(0)$ by
+inversion, so Theorem~\ref{thm} gives $F(0)\le(\int F)/d!$.
+Equality holds for $F=|\mathcal F\one_{O_d/2}|^2/|O_d/2|^2$.
+
+\begin{corollary}\label{prod}
+For integers $m,n,r\ge0$ with $m+n\ge1$, put
+$P=O_3^m\times O_4^n\times[-1,1]^r$.
+Then $T(2P)=|P|=(4/3)^m(2/3)^n2^r$ and $P$ cannot tile by translations.
+Both conclusions hold for every invertible linear image of $P$,
+with the corresponding change of volume.
+\end{corollary}
+\begin{proof}
+The product law $T(D\times E)=T(D)T(E)$ follows by slicing
+\cite[\S9]{oke}. Indeed, if $f$ is a competitor, $G(x)=\int f(x,y)\,dy$
+is positive definite since $\widehat G(\xi)=\widehat f(\xi,0)\ge0$.
+It is supported in $D$, while $f(0,\cdot)$ is positive definite and
+supported in $E$. Thus $\int f\le T(D)G(0)\le T(D)T(E)f(0)$,
+also valid if $G(0)=0$ since then $G=0$. Products of competitors give
+the reverse inequality. Apply Theorem~\ref{thm} and the interval
+case \cite{kr}. A facet projecting onto a simplex facet of a
+cross-polytope factor cannot be centrally symmetric, ruling out
+translational tiling by \cite{mcm}. An invertible linear change of
+variables preserves tilings and multiplies $T$ and volume by the
+absolute determinant.
+\end{proof}
+
+The product construction gives examples in every dimension $d\ge3$.
+The argument leaves the individual $\ell_1^d$ balls for $d\ge5$ open.
+
+\section*{AI assistance and verification}
+
+OpenAI Codex generated the quadrature constructions and proofs,
+tested the identities, screened the literature and assisted in
+preparing this manuscript. Run \texttt{sh verify.sh} with Python~3.9
+or later for finite checks of the multiplicities, roots, weights and
+sampling formulas. The three-dimensional checks include interval
+arithmetic and analytic bounds on omitted terms for two test functions.
+The proofs use no numerical estimates from those checks. This is an
+unrefereed preprint. Independent review of the proofs and priority
+is outstanding.\par
+\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 13:14:49 UTC.\\
+Published 30 December 2026, 13:30:23 UTC (30 December, 05:30:23 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/cross-polytopes}{Source and verification files at \texttt{problems/cross-polytopes}.}
+\normalsize
+
+\begin{thebibliography}{10}
+\small
+\bibitem{bk}
+G.~Bianchi and M.~Kelly,
+\href{https://arxiv.org/abs/1312.0244}{A Fourier analytic proof of the
+Blaschke--Santaló inequality}, Proc. Amer. Math. Soc. \textbf{143}
+(2015), 4901--4912.
+\bibitem{eri}
+L.~Eriksson,
+\href{https://doi.org/10.5281/zenodo.25605894}{Anisotropic Delsarte
+separation for the regular octagon, all-dimensions discrete Turan
+equality for radius-2 Lee balls, and certified sublattice Turan bounds},
+preprint, Zenodo 25605894 (2026).
+\bibitem{gor}
+D.~V.~Gorbachev,
+\href{https://doi.org/10.5281/zenodo.25132558}{The regular octagon
+is not a Turán body}, preprint, Zenodo 25132558 (2026).
+\bibitem{klm}
+M.~N.~Kolountzakis, N.~Lev and M.~Matolcsi,
+\href{https://arxiv.org/abs/2510.10172}{The Turán and Delsarte problems
+and their duals}, arXiv:2510.10172 (2025).
+\bibitem{kr}
+M.~N.~Kolountzakis and Sz.~Gy.~Révész,
+\href{https://arxiv.org/abs/math/0204086}{On a problem of Turán about
+positive definite functions}, Proc. Amer. Math. Soc. \textbf{131}
+(2003), 3423--3430.
+\bibitem{lm}
+N.~Lev and M.~Matolcsi,
+\href{https://arxiv.org/abs/1904.12262}{The Fuglede conjecture for convex
+domains is true in all dimensions}, Acta Math. \textbf{228} (2022), 385--420.
+\bibitem{mcm}
+P.~McMullen,
+\href{https://doi.org/10.1112/S0025579300010007}{Convex bodies which
+tile space by translation}, Mathematika \textbf{27} (1980), 113--121.
+\bibitem{oke}
+O.~Okechukwu,
+\href{https://hexagonmath.org/2612.05361v1}{Most convex bodies are
+not Turán domains}, preprint, Hexagon 2612.05361v1 (2026).
+\bibitem{wp}
+Z.~Wang,
+\href{https://doi.org/10.5281/zenodo.25515619}{The Turán volume identity
+for power balls and the regularity of equality bodies}, preprint,
+Zenodo 25515619 (2026).
+\bibitem{wz}
+Z.~Wang,
+\href{https://doi.org/10.5281/zenodo.25515928}{Turán equality for
+zonotopes}, preprint, Zenodo 25515928 (2026).
+\end{thebibliography}
+\end{document}
