@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-30T18:07:14Z` (`2026-12-30T10:07:14-08:00`)
+Last updated: `2026-12-30T18:37:14Z` (`2026-12-30T10:37:14-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 226 PDFs from LaTeX source, re-verify all 65 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 227 PDFs from LaTeX source, re-verify all 65 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -951,6 +951,12 @@ Run `sh verify.sh` in [the paper directory](problems/common-modulus/) with Pytho
 
 Run `sh verify.sh` in [the paper directory](problems/five-letter-walk/) with Clang supporting signed 128-bit integers and Python 3.9 or later. The exact calculation is part of the proof. It covers the slopes and all triple boxes, including the 503 requiring arbitrary precision, and checks the word and eight Fourier projection intervals against the manuscript.
 
+### Preprint 227
+
+[Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf)
+
+Run `sh verify.sh` in [the paper directory](problems/two-distance-23/) with Python 3.9+ and a C++17 compiler with GCC or Clang bit-counting builtins. The exact computations are part of the proof. They include the two-sphere and coordinate searches, a binary completion test and 9,280 rational inequalities.
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -968,4 +974,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 226 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 227 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

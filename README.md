@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T18:07:14Z` (`30 December 2026, 18:07:14 UTC` / `30 December 2026, 10:07:14 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 226 public preprints (1940 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T18:37:14Z` (`30 December 2026, 18:37:14 UTC` / `30 December 2026, 10:37:14 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 227 public preprints (1966 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -35,6 +35,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Combinatorics on Words:** 2 papers
 - **Harmonic Analysis:** 2 papers
 - **Extremal Set Theory:** 2 papers
+- **Discrete Geometry:** 1 paper
 
 ## Lean 4.33.1 Formalizations
 
@@ -108,7 +109,7 @@ All 65 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 
-## Published Papers (226 Preprints)
+## Published Papers (227 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -340,6 +341,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 224 | [Supersaturation for Oddtown at and below the square-root scale](problems/oddtown/oddtown.pdf) | Classifies all extremizers of the first linear segment and proves its sharp endpoint for n ≥ 5. Gives exact odd-intersection minima throughout the subcritical range and finite attainment of both limiting profiles. | [Code & checks](problems/oddtown/) | 35 | `2026-12-30 16:46:22Z` | `2026-12-30 16:46:02Z` |
 | 225 | [A common modulus in squarefree covering systems](problems/common-modulus/common-modulus.pdf) | Any two covering systems with distinct squarefree moduli greater than one share a modulus. This gives the exact maximum of one for the squarefree pair problem, with a positive reciprocal mass bound for common moduli below 10³⁰. | [Code & checks](problems/common-modulus/) | 10 | `2026-12-30 18:00:38Z` | `2026-12-30 17:59:27Z` |
 | 226 | [A five-letter word without weak abelian squares](problems/five-letter-walk/five-letter-walk.pdf) | An explicit infinite positive standard-basis walk in dimension five has no three collinear vertices. This answers the dimension-five question of Cambie, Kalviainen and Shallit. The minimum frequency separation in the first N letters of the new word has a sharp power law. | [Code & checks](problems/five-letter-walk/) | 7 | `2026-12-30 18:07:14Z` | `2026-12-30 18:05:45Z` |
+| 227 | [Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf) | Every 277-point two-distance set in Euclidean dimension 23 is similar to the example of Ge, Koolen and Munemasa. This resolves their uniqueness question. Lee and Yu established the maximum size. | [Code & checks](problems/two-distance-23/) | 26 | `2026-12-30 18:37:14Z` | `2026-12-30 18:32:32Z` |
 
 ## Lean Proof Status
 
@@ -573,6 +575,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 224 | [Supersaturation for Oddtown at and below the square-root scale](problems/oddtown/oddtown.pdf) | Not yet verified |  |
 | 225 | [A common modulus in squarefree covering systems](problems/common-modulus/common-modulus.pdf) | Not yet verified |  |
 | 226 | [A five-letter word without weak abelian squares](problems/five-letter-walk/five-letter-walk.pdf) | Not yet verified |  |
+| 227 | [Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

@@ -1,0 +1,1993 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Uniqueness of the maximum two-distance set in dimension 23},
+ pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Two-distance sets in dimension 23}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+\providecommand{\PublicationDate}{Published 30 December 2026, 18:37:14 UTC (30 December, 10:37:14 PST)}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ind}{\mathbf1}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ones}{\mathbf J}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Uniqueness of the maximum two-distance set\\[2pt]
+in dimension 23\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.35em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \PublicationDate\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+\begin{abstract}
+We prove that every two-distance set of 277 points in
+$\RR^{23}$ is similar to the example of Ge, Koolen and Munemasa.
+The proof embeds the difference lattice in the orthogonal complement
+of a vector of squared norm six in an even unimodular lattice of
+rank 24. Binary moment identities and covariance inequalities
+exclude all lattices with roots. In the Leech lattice, the 276
+equiangular lines give a system of integral coordinates. We bound
+the possible level sizes in each coordinate and combine these
+bounds by a fourth-moment identity. The proof includes finite
+computations over integers and the field of two elements.
+\end{abstract}
+
+\section{Introduction}
+
+A two-distance set is a set of points with exactly two distances
+between distinct members. Ge, Koolen and Munemasa \cite{GKM}
+constructed such a set of size $277=\binom{24}{2}+1$ in $\RR^{23}$
+and asked, after their Proposition~3, whether it is unique up to
+similarity. Lee and Yu \cite{LY} proved that 277 is the maximum.
+They left the classification question open in their Section~6.
+We give an affirmative answer.
+
+\begin{theorem}\label{main}
+Every two-distance set of 277 points in $\RR^{23}$ is obtained
+from the set of Ge, Koolen and Munemasa by scaling and isometry.
+\end{theorem}
+
+By \cite[Corollary~5.3]{LY}, using the ratio-$1:\sqrt2$ result of
+Bu et al.\ \cite{Bu}, we may normalize the squared distances to
+4 and 6. Call the two kinds of pairs \emph{short} and \emph{long},
+respectively. We refer to the normalized example as GKM.
+Our aim is to find 276 of the points on a sphere of squared radius
+$5/2$. Those points must form a signed choice of the 276
+equiangular lines, and the last point will determine the signs.
+
+The first part of the proof is arithmetic.
+Sections~\ref{binary}--\ref{embedding} derive the lattice
+embedding and quantitative restrictions on binary coordinates.
+Sections~\ref{roots} and~\ref{axes} treat lattices with roots.
+Sections~\ref{frame}--\ref{finish} treat the Leech lattice.
+The latter part includes exact finite searches, described with
+their reductions and supplied as executable source.
+Throughout, $\ind$ is an all-ones column, $\ones=\ind\ind\trans$,
+and products of words are entrywise. A lattice norm in this paper
+is a squared Euclidean norm.
+
+\section{Binary moments}\label{binary}
+
+Let $X=\{x_1,\ldots,x_N\}$ be the normalized set, $N=277$.
+Translate a point to zero. The difference lattice
+$\Gamma=\sum_{i,j}\ZZ(x_i-x_j)$ is even and integral by
+polarization. It is discrete since it lies in the dual lattice
+of a maximal independent subfamily in its span.
+Use the same letters for lattice coordinates when a Gram matrix
+$G$ is specified. Let $r=\rank\Gamma\le23$. The columns
+$(1,x_i)$ generate $\ZZ^{r+1}$, a property preserved by
+translations in $\Gamma$. Set
+\[
+ q_i=\tfrac12 x_i\trans Gx_i,\qquad
+ d_{ij}=q_i+q_j-x_i\trans Gx_j.
+\]
+We repeatedly use the distance polynomial
+\begin{equation}\label{poly}
+ (d_{ij}-2)(d_{ij}-3)=6\delta_{ij}.
+\end{equation}
+
+\subsection{The quadratic form on alternating matrices}
+
+We include the initial rank argument of \cite[Proposition~5.1]{LY}
+in a form that keeps track of quadratic refinements. Related binary
+arguments appear in \cite{Russell,Lopez,Davis}.
+By an integral basis change lifting a binary one, take
+$G\bmod2=J\oplus0$, with $J$ a sum of $t/2$ exchange blocks,
+$t\le22$. Write $y_i$ for the first $t$ binary coordinates of $x_i$,
+called the \emph{active} coordinates. Arrange by a lattice translation
+that the sum of all binary columns is zero, using $N$ odd.
+Let $U$ be the binary space of affine words on all coordinates,
+of dimension $r+1$. Write
+\[
+ T(w)=\sum_i w_i y_i y_i\trans,\qquad
+ B(x,y)=x\trans Jy,\qquad F_x=(B(x,y_i))_i.
+\]
+For $w\in U^\perp$, $T(w)$ is alternating, meaning symmetric with
+zero diagonal. On alternating $t\times t$ matrices put
+\[
+ \ell(A)=\sum_{i<j}J_{ij}A_{ij},\quad
+ P_0(A,D)=\sum_{i<j}(JAJ)_{ij}D_{ij},\quad
+ P=P_0+\ell\otimes\ell.
+\]
+Identify $x\wedge y=xy\trans+yx\trans$. There is a quadratic form
+$Q$ with polar $P$ and $Q(e_i\wedge e_j)=J_{ij}$ such that
+\begin{equation}\label{pull}
+ \wt(w)/2=Q(T(w))\pmod2 \qquad(w\in U^\perp).
+\end{equation}
+
+Indeed lift $w$ to integers $c_i$ with $\sum c_i=0$ and
+$\sum c_ix_i=0$, correcting even discrepancies by twice an
+integral combination of augmented columns. With $A=\sum c_ix_i x_i\trans$,
+sum \eqref{poly} against $c_ic_j$ and divide by four to obtain
+\[
+ 3\frac{\sum c_i^2}2
+ =\frac{\tr(AGAG)}4+\frac{\tr(AG)^2}8 .
+\]
+The diagonal of $A$ is even. On the generators $2e_ie_i\trans$
+the right side is even and so are their mixed coefficients.
+On $e_i e_j\trans+e_je_i\trans$ it is $G_{ij}^2+G_{ii}G_{jj}/2$.
+The mixed coefficient on distinct pairs $ij,kl$ equals
+$G_{ik}G_{jl}+G_{il}G_{jk}+G_{ij}G_{kl}$. This proves integrality
+and \eqref{pull}, since $\sum c_i^2\equiv\wt(w)\pmod4$.
+Substitution of integral lifts of $x,y$ into the same expression
+gives $Q(x\wedge y)=B(x,y)$.
+
+Polarization shows that the dot product on $U^\perp$ is the
+pullback of $P$. Its rank is at least $N-2(r+1)+1\ge230$,
+since its radical lies in $U$ and $\ind$ has odd weight.
+This forces $t=22$ by the bound $\binom t2$.
+Now $P_0$ is nonsingular, $\ell(A)=P_0(J,A)$ and
+$\ell(J)=11=1$ in $\FF_2$. Hence $P$ has radical $\langle J\rangle$
+and rank 230. Equality forces $r=23$, and the space $U_0$ of
+linear words lies in $U^\perp$, since it is exactly
+$U\cap\ind^\perp$. Thus all first and second binary moments vanish.
+Also $T(U^\perp)$ surjects onto the alternating matrices modulo
+$\langle J\rangle$, with $T(U_0)\subseteq\langle J\rangle$.
+
+Write $z$ for the last binary coordinate word, and
+$V=\{F_x:x\in\FF_2^{22}\}$. For $x\ne0$, $T(F_x)$ kills $Jx$
+by the second moments. Thus $T(F_x)=0$, giving the third active
+moments. The fourth moments are
+\begin{equation}\label{four}
+ T(F_x F_y)=x\wedge y+B(x,y)J .
+\end{equation}
+To see this first take $B(x,y)=0$. Then $F_x F_y\in U^\perp$
+by the moments already proved and $T(z)\in\langle J\rangle$.
+Its pairing with $w\in U^\perp$ equals
+$x\trans JT(w)Jy=P(x\wedge y,T(w))$. Surjectivity and
+\eqref{pull} give the formula up to a multiple of $J$.
+Both matrices kill $Jx$, so this multiple vanishes for $x\ne0$.
+For fixed nonzero $x$, the difference between the left side and
+$x\wedge y$ is therefore $B(x,y)K_x$. By symmetry $K_x=K_y$
+if $B(x,y)=1$. Two distinct nonzero $x,x'$ admit a common such
+$y$, so $K_x$ is constant. Contracting with $Jx$ in the case
+$B(x,y)=1$ gives $K_x Jx=x$, proving \eqref{four}.
+
+On the support of $F_x$, $x\ne0$, the restriction of $V$ has
+rank 22. Indeed if $F_y$ vanishes there, \eqref{four} gives
+$x\wedge y=B(x,y)J$, hence $y\in\langle x\rangle$ by rank,
+and $y=x$ is impossible. On the complement the rank is 21 by
+the same argument and $T(\ind)=0$. Both restrictions are
+self-orthogonal by the third moments, giving sizes at least 44
+and 43, respectively. Each side spans its affine hyperplane.
+For the second side use also its odd size, so its constant word
+is independent of the restricted self-orthogonal space.
+
+\subsection{The radical coordinate}
+
+Write $G_{23,23}=2a$ and $\cW=\langle\ind,V\rangle^\perp$.
+For $w\in\cW$ put $b=z\cdot w$. We claim
+\begin{equation}\label{refine}
+ \wt(w)/2=Q(T(w))+\frac{a(3a+5)}{2}b+a b\,\ell(T(w))
+ \pmod2.
+\end{equation}
+Use integral lifts as before but take $\sum c_ix_i=u=b e_{23}$,
+with $b$ lifted to zero or one. Write
+$R=\sum c_iq_ix_i$ and $h=\tr(AG)/2$. The same summation gives
+\[
+ 6\sum c_i^2=\tr(AGAG)+2h^2-4u\trans GR+5u\trans Gu .
+\]
+The matrix $A_0=A-b e_{23}e_{23}\trans$ has even diagonal.
+Using it in the first two terms, dividing by four and reducing
+gives $Q(T(w))$. The term with $R$ disappears, as does the
+mixed term from $\tr(AGAG)$, by evenness of the last Gram column.
+Since $\tr(A_0G)/2\equiv\ell(T(w))\pmod2$, the mixed term of
+$2h^2$ gives $ab\,\ell(T(w))$. The remaining coefficient on
+$b$ is $(4a^2+2a^2+10a)/4$, as asserted.
+
+The radical of the dot product on $\cW$ is $V$, so its rank is
+$277-23-22=232$. Polarization of \eqref{refine} forces $a$ odd
+and $w\mapsto(T(w),b)$ onto the space of dimension $231+1$,
+with kernel $V$. Since $z\notin V$, we get $T(z)=J$.
+Put $\phi(y)=\sum_{j=1}^{11} y_{2j-1}y_{2j}$ and use $\phi$
+also for its evaluation word. By \eqref{four} and $T(z)=J$,
+\[
+ \phi\in\cW,\qquad T(\phi)=J+11J=0,\qquad z\cdot\phi=1 .
+\]
+In particular $\cA=\langle U,\phi\rangle$ has dimension 25.
+The binary norm $q_i\bmod2$ equals $\phi(y_i)+z_i$ plus a
+linear active word.
+
+By \eqref{refine}, $W(x)=\wt(F_x)/4$ is integral. Its reduction
+$\psi(x)$ is quadratic with polar $pB$, where
+\[
+ p=1+a(3a+5)/2\pmod2 .
+\]
+Indeed the polar is $\wt(F_x F_y)/2\bmod2$.
+By \eqref{four}, $T(F_x F_y)$ has $\ell=0$ and $Q=B(x,y)$,
+since $Q(J)=11+\binom{11}{2}=0$ in $\FF_2$ and $J$ is in the
+polar radical. Also $z\cdot(F_x F_y)=B(x,y)$.
+
+\begin{lemma}\label{second}
+We have $p=1$. Every lift of the nonzero binary radical vector
+has norm $2\bmod8$. The active labels $y_i$ are distinct.
+\end{lemma}
+\begin{proof}
+Write $M_{ij}=5-\|x_i-x_j\|^2$. The real column space of $M$
+is generated by affine words and the word $(q_i)$. Indeed
+these 25 integral columns are independent by their binary
+reductions, and the coefficient matrix in
+$M_{ij}=5-2q_i-2q_j+2x_i\trans Gx_j$ is nonsingular.
+Conjugating $M$ by the diagonal of $(-1)^{q_i}$ gives
+$D=H+4I$, $H_{ij}=(-1)^{B(y_i,y_j)}$.
+The reduction of $\im_{\RR}D\cap\ZZ^N$ is exactly $\cA$.
+The switched integral generators reduce to a basis of $\cA$
+and a rank-25 lattice has reduction of dimension at most 25.
+
+Put $\mathsf W_{ij}=W(y_i+y_j)$. Since the row products of
+$H$ have sums $277-8\mathsf W_{ij}$, we have
+\[
+ \mathsf W+2I=(277\ones-D^2+8D)/8,\qquad
+ D\ind=281\ind-8(W(y_i))_i.
+\]
+Thus every difference of columns of $\mathsf W+2I$ is in
+$\im_{\RR}D\cap\ZZ^N$.
+
+Suppose $p=0$, so $\psi$ is linear. Write
+$R(x)=(W(x)-\psi(x))/2\bmod2$, lifting $\psi$ to zero or one.
+The squarefree expansion of the integer weight $\wt(F_x)$
+has coefficient $(-2)^{s-1}$ times the intersection size of
+the corresponding $s$ coordinate supports at a monomial of
+degree $s\ge1$. This follows by expanding parity as
+$(1-\prod_j(1-2t_j))/2$ for bits $t_j$. Hence $R$ has degree
+at most four, and its coefficient at four distinct indices
+$i,j,k,l$ is
+\[
+ J_{ij}J_{kl}+J_{ik}J_{jl}+J_{il}J_{jk}
+\]
+by \eqref{four}. The lift of the linear $\psi$ contributes
+nothing at degree four after division by two. Here the
+squarefree expansion of an integer-valued function on bits
+has integer coefficients by finite differences.
+
+Take columns $i,j$ of $\mathsf W+2I$, subtract one from the
+other and then subtract $(\psi(y_i)-\psi(y_j))D\ind$.
+The result is even by linearity. After division by two it is
+still integral and in the real column space of $D$. Its
+reduction is
+\[
+ e_i+e_j+\big(R(y_\ell+y_i)+R(y_\ell+y_j)\big)_\ell
+       +\text{an active affine word}\in\cA.
+\]
+Indeed $\psi(y_\ell+y_i)=\psi(y_\ell)+\psi(y_i)
+-2\psi(y_\ell)\psi(y_i)$ on zero-one lifts. By the displayed
+quartic coefficients the cubic part in the sum of translates
+is that of $\phi F_{y_i+y_j}$. This word is orthogonal to $V$
+by $T(\phi)=0$, as are all active words of degree at most two
+by the first three moments. Since $\cA\subseteq V^\perp$,
+we obtain $e_i+e_j\in V^\perp$ for every pair, a contradiction.
+
+Thus $p=1$, so $a\equiv1\pmod4$ since $a$ is odd.
+The norm congruence holds for every $e_{23}+2w$ by the even
+last Gram row and even norms. Two points with the same active
+label would have squared distance congruent to 0 or 2 modulo
+eight, which excludes both allowed values.
+\end{proof}
+
+\section{Lower bounds for parity classes}\label{active}
+
+We need a size bound stronger than the initial rank argument.
+The next lemma is stated for a set of distinct augmented binary
+columns $p=(1,x)$, where the leading one encodes affine forms.
+
+\begin{lemma}\label{triple}
+Suppose a nonempty set $P$ of such columns has
+$\sum_{p\in P}p^{\otimes3}=0$. With $r$ the column rank,
+$|P|\ge3r+1$.
+\end{lemma}
+\begin{proof}
+We first record a rank fact for a set with $\sum pp\trans=0$.
+Partition the columns into connected components of the matroid
+represented by their squares $pp\trans$, so that all minimal
+dependencies lie in individual components. The square spans
+are in direct sum, and each component separately has zero
+second moment. If a component has ordinary rank $a$ and size
+$m$, then $2a\le m\le2^{a-1}$ by self-orthogonality of the
+row space and the leading one. Thus $a\ge4$.
+
+The square rank on a component is at least $2a-1$.
+Start with a minimal dependency. Its ordinary rank is at most
+half its size by self-orthogonality, giving the claim there.
+While the component is only partly covered, add a minimal
+dependency meeting both the old and new portions with the
+fewest possible new members, say $t$. The square rank increases
+by $t-1$. A relation modulo the old span on a proper subset of
+these $t$ would give a smaller crossing dependency, since the
+new members are independent after squaring. If the ordinary
+rank increases by $b$, the evaluations on the $t$ new members
+of forms killing the old span have dimension $b$. They are
+orthogonal to all linear evaluations on these members, by
+the square dependency. Thus $t\ge2b$. Equality would make
+the whole row space self-orthogonal, giving a square dependency
+among the new members alone. Hence $t-1\ge2b$, proving the
+rank fact.
+
+For the lemma it suffices to treat $P$ minimal with zero third
+moment. General sets split into disjoint minimal subsets and
+the sum of their ranks dominates $r$. We have $r\ge5$, since
+all functions on affine dimension at most three have degree
+at most three. Suppose $n=|P|\le3r$. Choose a minimal nonempty
+support $D$ of an affine word, and put $A=P\setminus D$.
+Then $A$ has rank $r-1$ by minimality, and both $D$ and $A$
+have zero second moment by contraction. Write $b=\rank D\ge4$.
+Let the square components of $A$ have ordinary spans $V_i$ of
+dimensions $a_i$, $1\le i\le c$, and put
+$e=\sum_i a_i-(r-1)$.
+
+The square rank on $P$ is at most $n-r$ by third moment
+vanishing. It is at least $\sum_i(2a_i-1)+b$, since multiplying
+the indicator of $D$ by affine words gives a $b$-dimensional
+space of quadratic words vanishing on $A$. Thus
+\[
+ 4\le b\le2+c-2e.
+\]
+On each component of $A$ the third moment $T_i$ is nonzero
+by minimality of $P$. It is alternating by zero second moment,
+so its contraction on $V_i^*$ has rank at least three.
+The contraction rank of $T_A=\sum_i T_i$ is at most $b-1$,
+since $T_A=T_D$ and contraction by the constant-one form
+vanishes.
+
+To bound this same rank from below, work over an infinite
+extension and let $q:\bigoplus_i V_i\to\operatorname{span}A$
+be summation, of kernel dimension $e$. For $f$ in the kernel
+of contraction of $T_A$, the block diagonal matrix of
+contractions of the $T_i$ by $f|_{V_i}$ vanishes after
+multiplication by $q$ and $q\trans$ on the two sides, so has
+rank at most $2e$. Each nonzero block has rank at least two.
+A generic $f$ in this kernel makes every block which can be
+nonzero simultaneously nonzero. At least $c-e$ blocks
+therefore vanish identically there. They impose at least
+$3(c-e)$ independent conditions on $\bigoplus_i V_i^*$.
+Restricting to $\im q\trans$ loses at most $e$. Hence
+$b-1\ge3(c-e)-e$. Together the inequalities give
+$2+2e\le c\le e+1/2$, impossible.
+\end{proof}
+
+\begin{lemma}\label{parity}
+For $\alpha\ne0$, each side of the cut $F_\alpha$ has size
+at least 64.
+\end{lemma}
+\begin{proof}
+Fix either side $S$. Pair indices in $S$ whose active labels
+sum to $\alpha$. They are disjoint by Lemma~\ref{second}.
+We first show that there is at most one long pair and at most
+two short pairs.
+
+No nonzero integral-valued affine function of the real samples
+can have support of size at most four. After dividing by the
+maximal power of two common to its values, it has a nonzero
+reduction in $U$ by augmented generation. An active affine
+word has size at least 43 if nonzero. A word involving $z$
+has active second moment of rank 22.
+
+Consider two pairs $i,i'$ and $j,j'$ of the same type.
+Write $e$ for the indicator of their union and
+$\beta=y_i+y_j$, so $B(\alpha,\beta)=0$. The two displacements
+have the same full lattice reduction, since their active
+reductions agree and the quadratic norm divided by two
+is one on the nonzero radical. Thus $e\in U^\perp$, and
+$T(e)=\alpha\wedge\beta$. For $C$ the indicator of $S$,
+$e+CF_\beta$ belongs to $\langle\ind,V\rangle$.
+Indeed $CF_\beta$ lies in $U^\perp$ and has that same
+second moment by \eqref{four}. The difference is therefore
+in $U$ by \eqref{pull}, and its zero second moment
+eliminates $z$. This active affine word vanishes on the
+complementary side, which spans its hyperplane.
+Thus on $S$ the word $e$ agrees with $F_\beta$ up to a constant.
+
+For $x\in S$ outside these four indices it follows that the
+triangle $x,i,j$ has an odd number of long edges. In fact
+$B(y_x+y_i,y_i+y_j)=1$, and expanding by the lattice
+quadratic norm divided by two gives the claimed parity.
+This holds with either endpoint from each pair. By the same
+expansion with $B(y_x+y_i,\alpha)$, a long pair has unequal
+distances to every other point of $S$ and equal distances
+to every point outside $S$. A short pair has the reverse
+property.
+
+Put $D_i(x)=\|x-x_i\|^2$. For two long pairs orient the
+endpoints so $i,j$ are long to each other. Then
+$(D_i-D_{i'})-(D_j-D_{j'})$ vanishes outside these four
+indices by the parity facts, and equals $-8$ at $i$.
+For two short pairs with a long cross distance, all four
+cross distances are long. Now
+$(D_i+D_{i'})-(D_j+D_{j'})$ has the same forbidden properties.
+These expressions are affine. Three short pairs would therefore
+have only short cross distances, contradicting the odd triangle
+parity. This proves the bounds on pairs.
+
+In symplectic coordinates with $\alpha$ the first vector
+write $y=(\lambda,F_\alpha,p)$, with $p$ in the remaining
+20-space. On $S$ the projected labels $p$ have multiplicity
+at most two, with $m\le3$ double occurrences just proved.
+The cells $\lambda=0,1$ in $S$ both affinely span this 20-space.
+Indeed in each of the four choices of $\lambda,F_\alpha$,
+$\sum p=0$ and $\sum pp\trans=J_{20}$ by the third moments
+and \eqref{four}. This gives full linear rank and independence
+of the constant row. In the cell $\lambda=1$ the size is even
+as well, so its augmented columns sum to zero.
+
+The third moment of $(1,p)$ on $S$ vanishes if $S$ is the
+support of $F_\alpha$. On the complementary side only the
+all-constant entry is one. This follows from the first three
+active moments and \eqref{four} since the remaining coordinate
+forms are orthogonal to $\alpha$. Delete all double occurrences
+and on the complementary side toggle $p=0$, obtaining a set
+of distinct augmented columns with vanishing third moment.
+
+Let $r$ be its rank. If no singleton was removed in the toggle,
+$r\ge21$ for $m=0$ and $r\ge22-m$ otherwise. In the latter
+case use the $\lambda=1$ cell, where the $m$ omitted columns
+sum to zero modulo the retained span. If the toggle removed a
+singleton the other cell gives $r\ge21-m$. In every case $r\ge18$.
+By Lemma~\ref{triple} the support side has size at least
+$3r+1+2m\ge64$. The complementary side has size at least
+$3r+2m\ge63$ if adding a point, and at least
+$3r+2+2m\ge62$ if removing one. Its size is $1\bmod4$ since
+$F_\alpha$ has weight divisible by four, proving the result.
+\end{proof}
+
+\section{The rank-24 embedding}\label{embedding}
+
+\subsection{Odd primes}
+
+We exclude primes $p\ge5$ from $\det\Gamma$.
+We will use the following elementary contraction inequality
+only for $p=5$.
+
+\begin{lemma}\label{contract}
+For a square array of linear maps $T_{ij}:U\to V$ over a field,
+with $T_{ij}=T_{ji}$, the rank of every linear combination of
+the blocks is at most the rank $h$ of the full block matrix.
+\end{lemma}
+\begin{proof}
+Induct on $h$, the zero case being clear. Factor $T_{ij}=A_iB_j$
+through a space $Y$ of dimension $h$ by a rank factorization
+of the whole matrix. Over the rational function field of a
+generic column $X$, put $A=\sum X_iA_i$, $B=\sum X_iB_i$,
+and let $r,s,t$ be the ranks of $A,B,AB$. Then $r,s>0$ and
+$r+s-t\le h$. Each $A_i$ sends $\ker A$ into $\im A$,
+since $A+zA_i$ has rank at most $r$ for an indeterminate $z$.
+In bases putting $A$ into identity-block form, compare linear
+terms in the bordering minors of size $r+1$.
+Also $A_iB=AB_i$, so $\im B$ is sent into $\im A$.
+After projecting the output to $V/\im A$, the block matrix
+thus factors through $Y/(\ker A+\im B)$ of dimension $r-t<h$.
+Induction bounds the projected contraction rank by $r-t$,
+so the original is at most $2r-t$. Transposing gives the bound
+$2s-t$, and the smaller bound is at most $r+s-t\le h$.
+\end{proof}
+
+\begin{lemma}\label{odd}
+No prime $p\ge5$ divides $\det\Gamma$.
+\end{lemma}
+\begin{proof}
+Suppose such a prime divides it. Reduce the lattice modulo $p$
+and pass to the nonsingular quotient of dimension $t\le22$.
+Work over an extension putting the form in identity coordinates.
+Call the resulting columns $u_i$, translating a sample to zero.
+They affinely span, by generation. Write $q_i=u_i\trans u_i/2$
+and $d_{ij}=q_i+q_j-u_i\trans u_j$ in this proof.
+The columns of \eqref{poly} are spanned by the evaluations
+of constants, linears, quadratics, $q$ times linears and $q^2$.
+Hence $277\le\binom{t+1}2+2t+2$, forcing $t=22$.
+
+Let $U'$ be the affine word space, $W'=(U')^\perp$, and
+$M(w)=\sum_i w_i u_i u_i\trans$ on $W'$. Summing
+\eqref{poly} against $w_iw'_j$ gives
+\[
+ 6w\cdot w'=\tr(M(w)M(w'))+
+  \tfrac12\tr(M(w))\tr(M(w')).
+\]
+In particular $K_0=\ker M\subset U'$. Put $k=\dim K_0$ and
+$D=M(W')^\perp$ for the trace pairing on symmetric matrices.
+Since $\dim W'=254$ and $\binom{23}2=253$,
+$\dim D=k-1$. For each $P\in D$ there is a unique
+$L(P)$ with $u_j\trans Pu_j=L(P)\trans u_j$ on the sample.
+Indeed its quadratic evaluation lies in $U'$ and vanishes at
+the origin.
+
+Write $f_i=\alpha+b\trans u_i$ for $f\in K_0$. Summing
+\eqref{poly} against $f_i$ and comparing affine coefficients gives
+\[
+ \sum f_iq_i^2=6\alpha,\qquad \sum f_iq_i u_i=-3b.
+\]
+For a column $l$ define
+\[
+ A_f(l)=\sum_i f_i(l\trans u_i)u_i u_i\trans,\qquad
+ E_f(l)=A_f(l)-3(bl\trans+lb\trans+(b\trans l)I).
+\]
+We have $\tr A_f(l)=-6b\trans l$. The word
+$(f_i(l\trans u_i))_i$ lies in $W'$ by $M(f)=0$.
+Testing it against $w\in W'$ in the trace identity gives
+$E_f(l)\in D$. Its three slots are symmetric.
+
+For $p=5$ use the array of maps $f\mapsto E_f(e_j)e_i$.
+The array is symmetric in $i,j$ and its block matrix factors
+through $D$ by summing $E_{f_j}(e_j)$ over the input blocks.
+By Lemma~\ref{contract}, the sum of the diagonal maps has rank
+at most $k-1$. But that sum is $f\mapsto-3(t+4)b$,
+of rank $k$ since $t+4=26$ is nonzero and $277\ne0$
+excludes a nonzero constant from $W'$.
+
+For $p\ge7$ put $B_f=\sum f_i q_i u_i u_i\trans$
+and $R_f l=L(E_f(l))$. As $q_i\in\{0,2,3\}$ and the origin
+is a sample,
+\[
+ \sum f_i q_i^3=30\alpha,\qquad \sum f_i q_i^2u_i=-15b.
+\]
+Sum $d_{ij}^3$ against $f_i$. The result is $30 f_j$ by
+$d_{ij}^3=19d_{ij}-30+30\delta_{ij}$ and
+$\sum f_i d_{ij}=0$. In the expansion the constant and
+linear terms are $30\alpha+45b\trans u_j$, and the quadratic
+terms are $3u_j\trans B_fu_j+18\alpha q_j$. The cubic terms are
+\[
+ 18q_j b\trans u_j-\sum_i f_i(u_i\trans u_j)^3
+ =-u_j\trans E_f(u_j)u_j=-u_j\trans R_f u_j.
+\]
+Consequently
+\[
+ P_f=3B_f+9\alpha I-\tfrac12(R_f+R_f\trans)\in D,\qquad
+ L(P_f)=-15b.
+\]
+The dimension $k-1$ forces a nonzero constant in $K_0$.
+Thus $p=277$ and $\sum_i d_{ij}=0$ in this field for every
+$j$. If $t_j$ is the long degree of point $j$, then
+$2\cdot276+t_j=0\bmod277$ and $0\le t_j\le276$, forcing
+$t_j=2$. The real long graph is a union of at most 92 cycles.
+For its adjacency matrix $A$, $4I-2A$ has nullity at most 92.
+This contradicts the rank 25 of $M=4I+\ones-2A$ over $\RR$.
+\end{proof}
+
+\subsection{Gluing a line}
+
+\begin{proposition}\label{glue}
+There is an even unimodular positive definite lattice $L$
+of rank 24 and a primitive vector $v\in L$ of norm six such
+that $\Gamma$ has odd index in $K=L\cap v^\perp$.
+\end{proposition}
+\begin{proof}
+The Gram matrix has even diagonal, binary rank 22 and radical
+lifts of norm $2\bmod8$. Over the 2-adic integers one can split
+off eleven unimodular planes by taking an odd off-diagonal entry
+and eliminating that block, successively. Each such block has
+determinant $-1\bmod4$, and the last line has norm $2\bmod8$.
+An odd determinant basis change preserves the determinant
+modulo eight. Thus $\det\Gamma\equiv-2\bmod8$, and by
+Lemma~\ref{odd} it is $2\cdot3^{2j+1}$ for some $j\ge0$.
+
+Take a maximal even overlattice $K$ in the span, of odd index.
+Its finite discriminant form on $K^\vee/K$ is
+$q(x)=\|x\|^2/2\bmod1$. It has no nonzero isotropic element,
+as such an element would give a further even extension.
+The 2-primary part has order two and value $1/4$ on the
+generator, by the radical norm congruence. The 3-primary part
+has exponent three, since a vector of order $3^h$, $h\ge2$,
+would yield a nonzero isotropic element upon multiplication
+by $3^{h-1}$. Thus it is a ternary quadratic space of odd
+dimension. This dimension is one, since after diagonalizing
+any three nonzero entries over $\FF_3$ one finds either a
+cancelling pair or three equal entries.
+By Milgram's Gauss sum formula \cite{Milgram}, the normalized
+sum of $\exp(2\pi i q)$ is $\exp(2\pi i\,23/8)$. The order-two
+factor contributes $\exp(2\pi i/8)$, so the ternary value is
+$-1/3$, giving the factor $-i$.
+
+A perpendicular line $\ZZ v$ of norm six has opposite values
+$-1/4,1/3$ on its order-two and order-three generators.
+In $K^\vee\oplus(\ZZ v)^\vee$ take the preimage of the graph
+of the corresponding anti-isometry of discriminant groups.
+The resulting $L$ is even, hence integral, and has determinant
+$6^2/6^2=1$. Neither factor alone is enlarged, proving
+primitivity and $K=L\cap v^\perp$.
+\end{proof}
+
+Henceforth $X\subseteq K$. Odd index identifies
+$\Gamma/2\Gamma$ with $K/2K$. We retain the labels $y_i,z_i$
+chosen using zero binary sum unless specified otherwise.
+The natural map $K/2K\to L/2L$ identifies it with the
+perpendicular hyperplane to $v$ by primitivity and
+unimodularity. Its radical is the image of $v$. In particular
+\begin{equation}\label{red}
+ u\in K\ \text{has zero active reduction}
+ \quad\Longleftrightarrow\quad u\in 2L+\ZZ v .
+\end{equation}
+Write $\cH$ for the unique coset of order two in $K^\vee/K$,
+understood as a subset of the real span of $K$.
+For $r\in\cH$, $r+v/2\in L$. For every $u\in K$ representing
+the nonzero binary radical, $u/2\in\cH$. Consequently the
+functional $x\mapsto r\cdot x$ on $K$ takes odd values on
+radical lifts, since $r\cdot u$ is odd by the discriminant
+pairing. The binary evaluation on $X$ therefore lies in
+$z+V$. By \eqref{refine}, its weight is divisible by four,
+using $T(z)=J$, $Q(J)=0$ and $z\cdot U_0=0$. After an arbitrary
+integer shift, both parity classes have sizes $0$ or $1\bmod4$,
+each at least 22 by its active second moment $J$.
+
+\subsection{A covariance estimate}
+
+For any $p$ samples let $Y$ be the matrix of their centered
+rows in Euclidean coordinates, $T=Y\trans Y/p$ their covariance,
+$s=\tr T$ their mean squared radius and $h$ the centered column
+of squared radii. Their matrix of five minus squared distances is
+\[
+ M_p=2YY\trans+(5-2s)\ones-h\ind\trans-\ind h\trans .
+\]
+The four summands are pairwise orthogonal in the Frobenius
+product. Since $\|M_p\|_F^2=p(p+24)$, we obtain
+\begin{equation}\label{cov}
+ s=2-\frac2p+\frac{2l}{p^2},\qquad
+ \tr(T^2)\le f_p(s)=\frac14+\frac6p-(s-5/2)^2,
+\end{equation}
+where $l$ is the number of long unordered pairs, and the first
+identity comes from averaging squared distances.
+
+\section{Lattices with roots}\label{roots}
+
+We now suppose $L$ has roots, namely vectors of norm two,
+and derive a contradiction. First we reduce to a set of
+24 orthogonal root lines.
+
+\subsection{Parallel levels}
+
+Suppose two parallel levels in $\RR^{23}$ are separated by
+squared distance at least two, with sizes $p\le q$, traces
+$s,t$ and covariances $U,V'$ as in \eqref{cov}. If $w$ is the
+proportion of short crossing pairs, then
+\[
+ 2w\le4-s-t,\qquad \tr(UV')\le w(1-w).
+\]
+The first follows by averaging distances, as the centroids
+are separated by at least the level distance. For the second,
+double-centering the short-pair indicator matrix gives the
+matrix of inner products of separately centered points, and
+does not increase the Frobenius norm of the indicator after
+subtracting its mean. Apply the trace bound to $U+3V'$ in
+the common 22-dimensional direction space, using
+$6w(1-w)\le3(4-s-t)$. This gives
+\begin{equation}\label{levels}
+ 0\le f_p(s)+9f_q(t)+3(4-s-t)-(s+3t)^2/22 .
+\end{equation}
+The maximum in $t$ occurs at $t=(154-s)/69$ and has derivative
+$-16(3s-2)/23$ with respect to $s$. For $p\ge2$ substitute
+$s=2-2/p$ for an upper bound, obtaining
+\[
+ 0\le-58/23+266/(23p)-96/(23p^2)+54/q.
+\]
+If $p+q\ge64$, this forces $p\le6$. Indeed for $7\le p\le32$
+use $q=64-p$. The resulting upper bound is convex there with
+endpoint values $-158/21413$ and $-351/736$.
+For $p\ge32$ both $p,q$ are at least 32 and the bound
+decreases with both.
+
+There is no root $\beta$ with $v\cdot\beta=3$. Otherwise its
+projection off $v$ is in $\cH$ and has norm $1/2$.
+The integral coordinate $\beta\cdot x$ would have width at
+most one by Cauchy, with both parity classes of size at least
+22 by Section~\ref{embedding}. The two levels are separated
+by squared distance two, a contradiction. In particular
+\begin{equation}\label{minimum}
+ \|r\|^2\ge5/2\quad(r\in\cH)
+\end{equation}
+since $r+v/2\in L$ has even norm and pairs to three with $v$.
+
+Now take any root $\alpha$ perpendicular to $v$. Its active
+reduction is nonzero, since $\alpha/2\notin K$ by norm and
+$\alpha/2\notin\cH$ by \eqref{minimum}. The coordinate
+$\alpha\cdot x$ has both parity classes of size at least 64
+by Lemma~\ref{parity}. Its width (maximum minus minimum)
+is at most three. In width two the extreme classes constitute
+one parity side, so the smaller has at most six points by the
+level bound. In width three the extreme levels are separated
+by squared distance $9/2$, so $s+t\le3/2$. By \eqref{cov}
+one class is a singleton and the other has at most four points.
+Thus each coordinate is in two consecutive integer levels
+outside at most six exceptions.
+
+If two such roots $\alpha,\beta$ on distinct lines are
+nonorthogonal, sign them so $\alpha+\beta$ is also a root.
+Outside at most 18 exceptions the three coordinates are each
+in two consecutive levels. One of the four parity choices of
+the first two is then missing, since all four would give
+three sum levels. Yet the active directions $a,b$ satisfy
+$B(a,b)=1$, so by \eqref{four} the active second moment on
+each parity cell is $J+a\wedge b$ of rank at least 20.
+This contradiction proves orthogonality.
+
+By Venkov's identities \cite[Lemmas~2.3--2.5]{Borcherds}
+the roots span dimension 24, all components have the same
+Coxeter number $h$, the number of root lines is $12h$, and
+$\sum_\alpha (v\cdot\alpha)^2=6h$ with one sign per line.
+Thus at least $6h$ root lines are perpendicular to $v$.
+There are at most 23 by orthogonality, so $h\le3$.
+For $h=3$ the system is $A_2^{12}$ with at most one
+perpendicular line per component, too few. Therefore the
+root system is $A_1^{24}$.
+
+Write its roots as $\pm e_i$, $\|e_i\|^2=2$, and
+$v=\tfrac12\sum_i k_i e_i$ with $k_i\ge0$ integral.
+Then $\sum k_i^2=12$. Each vector of $L$ has analogous
+integral coefficients. Its set of odd coefficients, if
+nonempty, has size at least eight. Indeed subtract axial
+roots to leave only coefficients zero and one. The norm
+is now half the size of this set. Evenness forces divisibility
+of the size by four, and size four would give a new root.
+After reordering, the possibilities are
+\begin{equation}\label{types}
+ v=e_1+e_2+e_3,\quad
+ v=\tfrac12\sum_{i=1}^{12}e_i,\quad
+ v=e_9+\tfrac12\sum_{i=1}^8 e_i .
+\end{equation}
+
+\subsection{Excluding the sum of three roots}
+
+Suppose $v=e_1+e_2+e_3$, and write $t_i=e_i\cdot x$.
+For $i\le3$ the projection of $e_i$ off $v$ has norm $4/3$.
+Its parity direction is active, represented by $3e_i-v\in K$
+giving the same parity functional. These three directions
+$a_i$ are nonzero and distinct, sum to zero and are pairwise
+orthogonal for $B$. Indeed the sum of the representatives
+is zero, and \eqref{red} and the odd-coefficient bound exclude
+a zero direction, since no sum of one to four distinct axial
+roots belongs to $2L$.
+
+Each of these three coordinates has width at most two.
+In width two the extreme classes have squared level separation
+three, so $s+t\le3$ and together they have at least 64 points.
+If neither were a singleton, the smaller would contribute at
+least one. The larger has $q\ge32$. If $q=32$ then $p=q=32$,
+giving $s+t\ge31/8$. For $q\ge33$ we have $t\ge2$ by
+$t^2/22\le f_q(t)$, as substitution at $t=2$ gives equality
+only for $q=33$ and the difference $f_q(t)-t^2/22$ increases
+up to 2. Equality in both bounds would require $p=2$ and
+$q=33$, contrary to their combined size. Therefore outside at
+most one exception each coordinate is in two consecutive levels.
+
+Call a point ordinary if all three coordinates take their
+ordinary levels. By $t_1+t_2+t_3=0$ there are four parity
+patterns. Each cell has second moment $a_1\wedge a_2$, of rank
+two by \eqref{four}. Its active labels sum to zero by the first
+three moments, so distinctness requires at least three points
+per cell. Subtracting integer constants from the coordinates,
+the ordinary triples have entries zero or one with constant
+sum. Hence at most three ordinary patterns occur, and there
+must be exactly three exceptional points, all in the missing
+cell. Negating and recentering the three coordinates if
+necessary makes the ordinary patterns the three unit vectors.
+The exceptional triples are the three permutations of
+$(-1,1,1)$, since their sum of coordinates is one, they have
+odd entries and each coordinate can be exceptional only once.
+
+The three exceptional points have identical projections on the
+remaining 21 axes. Indeed their labels sum to zero and have
+second moment of rank two, so lie in $\langle a_1,a_2\rangle$.
+Every axial parity direction beyond the first three is
+orthogonal to this plane. Differences of exceptional points
+therefore have even integral coordinates on those axes.
+The first three axes already account for squared distance
+four, so at most one other axis can contribute, and then
+only by a single additional root. The first three components
+of the displacement are a signed difference of two axial roots,
+with active label in the plane. The additional root cannot
+have label in the plane by \eqref{red} and the exclusion of
+relations of at most four axes modulo $2L$.
+
+Measure horizontal projections from the common exceptional
+projection. Each ordinary point has squared horizontal radius
+three. Indeed its squared vertical distances to the three
+exceptional points are three, one and one, so a common
+horizontal term must be three. Split the 274 ordinary points
+into the three classes according to their unit vectors.
+Each class has size $n\ge61$ since its union with the three
+exceptional points is a parity class. The latter is the
+complement of a linear active support, because the exceptional
+labels lie in the totally isotropic plane just found.
+Thus $n\equiv2\bmod4$, giving $62\le n\le150$.
+
+Let $G'$ be the Gram matrix of the horizontal projections and
+$G_0$ its block diagonal part by class. Let $\ones_0$ be the
+block diagonal part of $\ones$. Within a class off-diagonal
+products are zero or one. Across classes the squared vertical
+separation is one, so the products are $1/2$ or $3/2$. The
+diagonal is three. Entrywise squaring gives
+\[
+ G'\circ G'=6I+2G'-G_0-3\ones/4+3\ones_0/4 .
+\]
+The left side is positive semidefinite. Compressing by the
+orthogonal projection $P$ off the three block constants gives
+$P G_0 P\preceq6P+2P G'P$. The last summand has rank at most
+21. Hence the three within-class covariances, now using sums
+instead of means, have at most 21 eigenvalues above six in
+total, since they have the same nonzero spectra as the blocks
+of $P G_0 P$.
+
+For a class of size $n$ write $b$ for the trace of this
+unnormalized covariance. We have $b>126$. Indeed
+$b\ge2n-2$ handles $n\ge66$. For $n=62$ the necessary
+inequality $n^2 f_n(b/n)-b^2/21\ge0$ fails for $b\le126$,
+as the left side is concave with value $-264$ and derivative
+46 at 126. If $k$ eigenvalues exceed six, Cauchy gives
+\[
+ (b-126)^2\le k\big(n^2 f_n(b/n)-12b+756\big)
+\]
+by summing the positive deviations from six and bounding
+the sum of all squared deviations by \eqref{cov}.
+Thus $k\ge1$ and the discriminant condition gives
+\[
+ (252+k(5n-12))^2\ge4(k+1)(15876+k(6n^2-6n-756)).
+\]
+For $n=62,66,\ldots,150$ the least positive integers
+satisfying this test are, in order,
+\[
+ 1,3,5,7,8,10,11,13,14,15,16,16,17,17,18,18,19,19,19,20,20,20,20.
+\]
+Each is at least $1+19(n-62)/88$. Summing over the three
+classes gives at least 22 eigenvalues above six, a contradiction.
+
+\section{Excluding the remaining root systems}\label{axes}
+
+For either remaining vector in \eqref{types} put
+$I_0=\{i:k_i=0\}$, of size 12 or 15. Let $a_i$ be the
+active reduction of $e_i$ for $i\in I_0$. We use two facts.
+Every nonempty relation among these $a_i$ has at least eight
+terms. Indeed a sum of the corresponding roots belongs to
+$2L+\ZZ v$ by \eqref{red}, and cannot belong to $2L+v$
+since all its axial products are even and some $k_i$ is odd.
+Belonging to $2L$ requires at least eight terms by the
+odd-coefficient bound.
+
+Second, no sample difference has active reduction $a_i$.
+Suppose $z'=x-x'$ did. If $z'-e_i\in v+2L$, then
+$(z'\pm e_i)/2\in\cH$ for both signs by the gluing, so
+$\|z'\pm e_i\|^2\ge10$ by \eqref{minimum}, impossible
+since the mean is at most eight. Otherwise $z'=e_i+2w$
+for $w\in K$. Its norm is two modulo four and therefore six.
+Then $e_i\cdot w$ is odd, so $e_i\cdot z'$ is a multiple
+of four with magnitude less than four, hence zero. Thus $w$
+has norm two and pairs to $-1$ with $e_i$, impossible.
+
+\subsection{Minority levels}
+
+For $i\in I_0$ the coordinate $t_i=e_i\cdot x$ has width at
+most two. Width three would give a long difference $z'$
+pairing to three with $e_i$, making $z'-e_i$ a root pairing
+to one with $e_i$. Suppose the width is two. Sign $e_i$ so
+the lower extreme $A$ is no larger than the upper extreme $C$.
+Put $p=|A|$, $q=|C|$ and $E=A\cup C$. We have $p+q\ge64$,
+$p\le6$. If $l$ counts long pairs in $A$, use
+$s=2-2/p+2l/p^2$ in \eqref{levels}, maximizing in $t$ as
+above and setting $q=64-p$. This gives
+\[
+\begin{array}{c|ccccc}
+ p&2&3&4&5&6\\ \hline
+ l\text{ at most}&1&3&3&3&1
+\end{array}
+\]
+by substitution. For $p=4,5,6$ the upper bounds at the first
+excluded $l$ are respectively $-14/115$, $-161614/848125$
+and $-430/18009$, and decrease thereafter.
+
+For $x\in A$ write $Y_x$ for its short neighbors in $C$,
+and $C_x$ for $x$ and its short neighbors in $E$.
+Take distinct $x,x'\in A$ and set $a=a_i$, $b=y_x+y_{x'}$,
+indexing active labels by the points. The binary indicator
+of $C_x\triangle C_{x'}$ has the form
+\[
+ (F_a+\delta)(F_b+\epsilon)
+\]
+by polarizing the lattice norm divided by two. The first factor
+indicates $E$ and the second is the sum of the long-neighbor
+indicators. We have $B(a,b)=0$ by equality of the $t_i$ levels.
+The vectors are independent by distinctness and the second
+fact above. By the active moments the indicated labels sum to
+zero and have second moment $a\wedge b\ne0$. Projecting
+modulo $\langle a\rangle$ keeps them distinct and kills the
+second moment. Hence
+\begin{equation}\label{seven}
+ |C_x\triangle C_{x'}|\ge7 .
+\end{equation}
+Indeed toggle the zero label if the size is odd. The resulting
+even set is nonempty, since before projection a singleton
+could not have zero first moment and nonzero second moment.
+Its augmented columns have self-orthogonal rows, so its
+size $n$ and rank $r$ satisfy $2r\le n\le2^{r-1}$, giving
+$n\ge8$. If the original size is 7 or 8 the projected labels
+lie in an affine space of dimension at most three.
+
+\subsection{Crossing short pairs}
+
+For $y\in Y_x$, $y-x-e_i$ has norm two and is perpendicular
+to both $v$ and $e_i$. Thus
+\[
+ y=x+e_i+\sigma e_j,\qquad
+ j\in I_0\setminus\{i\},\quad \sigma\in\{1,-1\}.
+\]
+Each $j$ occurs at most once for a fixed $x$, since using both
+signs gives squared separation eight. Let $T_x$ be this set of
+indices. For another $x'\in A$ write $\Delta=x'-x$ and
+$d=\|\Delta\|^2$. Then
+\begin{equation}\label{cross}
+ \|y-x'\|^2=d+4-2\sigma(e_j\cdot\Delta).
+\end{equation}
+
+If $x,x'$ are long, \eqref{cross} and width at most two
+force $\sigma(e_j\cdot\Delta)=2$ for each $j\in T_x$.
+Thus $|Y_x|\le3$ by orthogonality and $\|\Delta\|^2=6$,
+and likewise at $x'$. If both sets are nonempty they must
+each use just one and the same label. Indeed choosing edges
+from $x$ and $x'$ with different labels would give endpoints
+in $C$ whose displacement is obtained from $\Delta$ by
+removing its two orthogonal components on those labels,
+so has norm two. Consequently $|Y_x\triangle Y_{x'}|\le3$.
+Inside $A$, the symmetric difference of the two short
+neighborhoods with self included has size at most
+$2+\min(p-2,l-1)$ by counting the endpoints and additional
+long edges. The table makes this at most three except
+possibly $p=4,5$ with $l=3$.
+
+In either exception \eqref{seven} requires equality in both
+bounds. Two further points of $A$ are long to exactly one
+endpoint, and one endpoint, say $x$, has three crossing short
+neighbors. Then $\Delta$ is the sum of the three signed axial
+roots fixed by $T_x$ and the signs in \eqref{cross}. Any
+long neighbor of $x$ in $A$ must therefore be $x'$. Take
+one of the two further points $z'$, long to $x'$ and short
+to $x$. Applying \eqref{cross} at $x$ to $z'-x$ gives
+$\Delta\cdot(z'-x)\ge3$, while the squared distances give
+$(6+4-6)/2=2$. This excludes all long pairs in $A$.
+
+For any distinct $x,x'\in A$ we now have $d=4$.
+Equation~\eqref{cross} gives $\sigma(e_j\cdot\Delta)=1$ or
+2 for each $j\in T_x$, with the latter exactly at common
+neighbors. A common neighbor would make $\Delta$ a difference
+of signed axial roots on different labels. Every axial pairing
+with $\Delta$ would then be even, forcing all crossing
+neighbors at either endpoint to be common. This gives
+$C_x=C_{x'}$, contrary to \eqref{seven}.
+
+Thus $Y_x$ and $Y_{x'}$ are disjoint, as are $T_x$ and
+$T_{x'}$. In fact the same sign on a shared label would put
+both starting points at the same extreme of that coordinate,
+while opposite signs would give a gap of two. Both contradict
+the required gap of one. Put $m=|T_x|+|T_{x'}|$. Since $A$
+is all short, \eqref{seven} gives $m\ge7$. The unit pairings
+give $m\le2\|\Delta\|^2=8$.
+
+Consequently the labels of $Y_x\cup Y_{x'}$ projected modulo
+$\langle a_i\rangle$ lie in an affine space of dimension at
+most three. Yet the within-group differences span dimension
+at least $m-3\ge4$. Indeed the even subsets separately within
+$T_x,T_{x'}$ have dimension at least $m-2$, and their images
+under $j\mapsto a_j\bmod\langle a_i\rangle$ span those
+differences. This map on the $m$ labels loses at most one
+dimension, since each nonempty relation in the quotient has
+at least seven terms and two distinct such subsets of at most
+eight indices have nonempty symmetric difference of size at
+most two. We conclude $p\le1$.
+
+\subsection{Singletons and a final relation}
+
+The binary sum of the active labels of $C_x$ equals $a_i$.
+Indeed its indicator is of the form
+\[
+ (F_{a_i}+\delta)(\phi+z+F_b+\epsilon)
+\]
+for some $b,\delta,\epsilon$, using the lattice norm divided
+by two. All terms have zero first active moment except
+$z F_{a_i}$, whose first moment is $a_i$ by $T(z)=J$.
+Here $T(\phi)=0$ and the first moments of $\phi,z$ vanish.
+
+Take $p=1$. If $|Y_x|=1$ this sum is the active reduction
+$a_i+a_j$ of the displacement, impossible. Suppose
+$|Y_x|\ge2$. Write $y_j=x+e_i+\sigma_j e_j$ for a crossing
+neighbor. In coordinate $j$, $y_j$ is at one extreme while
+$x$ and all other $y_k$ are at the opposite extreme.
+By the preceding subsection applied to coordinate $j$, the
+minority side there is the singleton $y_j$. Its short
+neighborhood with self included on the two extreme levels
+is exactly $\{x\}\cup Y_x$. Indeed each $y_k$ with $k\ne j$
+is short to $y_j$, and any further short neighbor across
+coordinate $j$ has the form
+\[
+ y_j-\sigma_j e_j\pm e_l=x+e_i\pm e_l .
+\]
+For $l=i$ only $x$ is possible by the width in coordinate
+$i$, and otherwise this belongs to $Y_x$. The same active
+sum would have to be both $a_i$ and $a_j$, a contradiction.
+Thus $Y_x$ is empty and $y_x=a_i$, where $y_x$ denotes
+the active label of $x$.
+
+There is at most one coordinate $i\in I_0$ of width two.
+Otherwise two exceptional points have distinct labels
+$a_i,a_j$. They have the same parity on both axes by
+orthogonality, so are at opposite extremes in both coordinates.
+They must be long by absence of crossing short pairs.
+Removing the two signed axial components from their difference
+leaves a root perpendicular to $v$ with zero active reduction,
+impossible.
+
+Finally the $a_i$ form a totally isotropic family, so span
+at most eleven dimensions. Choose a minimal nonempty relation
+on $I\subset I_0$. We have $|I|\ge8$ and
+$\tfrac12\sum_{i\in I}e_i\in K$. For each $i\in I$ shift
+$t_i$ by an integer to give $u_i$ with values 0 or 1 outside
+the possible single exceptional sample. Reduce modulo two in
+\[
+ \sum_{i\in I}\binom{u_i}{2}
+ =\binom{\sum_{i\in I}u_i}{2}-\sum_{\substack{i<j\\i,j\in I}} u_i u_j .
+\]
+The left side has support at most one. The first term on the
+right is active affine, since its upper argument is twice a
+lattice pairing plus a constant. Its active second moment
+vanishes. The remaining terms have second moment
+\[
+ \sum_{\substack{i<j\\i,j\in I}}a_i\wedge a_j=\sum_{i\in I}a_i a_i\trans
+\]
+by \eqref{four} and the relation. The matrix of columns
+$a_i$ has rank $|I|-1$ by minimality, so its product with
+its transpose has rank at least $|I|-2\ge6$. A word supported
+on at most one sample has second moment of rank at most one.
+This excludes all lattices with roots.
+
+\section{The 276 integral coordinates}\label{frame}
+
+The only remaining possibility is the Leech lattice, by the
+uniqueness of the rootless even unimodular lattice in rank
+24 \cite{Borcherds}. We keep $K$, $v$ and $\cH$ from
+Section~\ref{embedding}.
+
+\subsection{The equiangular frame}
+
+The 196560 minimal vectors of the Leech lattice have norm four
+and form a spherical 11-design \cite{CK}. Their inner products
+with $v$ are integers of magnitude at most three, by the
+minimum norm applied to their sums and differences with $v$.
+The respective counts at absolute inner products $0,1,2,3$ are
+\[
+ 75900,\quad97200,\quad22356,\quad1104 .
+\]
+Indeed their moments of degrees $0,2,4,6$ are 196560 times
+$1,1,3\cdot24/26,15\cdot24^2/(26\cdot28)$, the spherical
+averages for a vector $v$ of norm six in dimension 24.
+
+Project the 552 vectors with product three onto $v^\perp$.
+The images are exactly the vectors of norm $5/2$ in $\cH$ by
+the gluing, in 276 opposite pairs $\pm r_i$. We call the
+indices \emph{labels} and use \emph{representative} for either
+sign unless the sign is specified. Products of distinct lines
+are $\pm1/2$ by the minimum norm applied to sums and differences
+and the discriminant pairing. There is no nonzero dependence on
+at most five labels by strict diagonal dominance.
+
+Let $M_{ij}=2r_i\cdot r_j$ for a choice of representatives,
+and $U_i=r_i r_i\trans$. From $\tr M=5\cdot276$ and
+$\tr(M^2)=300\cdot276$, equality holds in the rank bound by
+Cauchy. Thus $M^2=60M$ and $\sum_i U_i=30I$. The $U_i$
+have Gram matrix $6I+\ones/4$ under the trace pairing, so
+form a basis of symmetric matrices in dimension 23.
+Testing on this basis gives, for all symmetric $A$,
+\begin{equation}\label{frameeq}
+ \sum_i(r_i\trans A r_i)U_i=6A+3\tr(A)I .
+\end{equation}
+In particular for any vector $u$,
+\[
+ \sum_i(r_i\cdot u)^2=30\|u\|^2,\qquad
+ \sum_i(r_i\cdot u)^4=9\|u\|^4 .
+\]
+
+The line system is unique up to orthogonal maps and its
+symmetry group is transitive on ordered triples with either
+fixed product of signs. Indeed fix one representative and
+sign the others to have positive product with it. The
+remaining principal submatrix of $M$ is $4I+\ones-2A$,
+where $A$ records the negative pairs. From $M^2=60M$,
+$A$ is regular of degree 112 with
+$A^2=56I-26A+56\ones$. This is the unique McLaughlin graph,
+whose automorphism group acts with rank three
+\cite{McL}, that is, transitively on ordered edges and on
+ordered distinct nonedges. Matching Gram matrices induces
+orthogonal maps and the fixed line was arbitrary. Call a
+triple \emph{positive} or \emph{negative} according to its
+sign product.
+
+For reproducibility our calculations use the following explicit
+frame, equivalent to the graph description in \cite{GKM}.
+In eleven orthogonal real planes use copies of a centered triangle
+$T_0,T_1,T_2$ with Gram matrix $3I-\ones$, with a final real
+coordinate. Form 243 ternary words $a$ using all linear
+combinations of the five shifts by zero through four places of
+$(1,0,1,2,2,2,1,0,0,0,0)$. Take
+\[
+ \begin{aligned}
+ r_a&=(-T_{a_1}/3,\ldots,-T_{a_{11}}/3,\sqrt2/6),\\
+ r_{j,t}&=(T_t\text{ in plane }j,\ 1/\sqrt2).
+ \end{aligned}
+\]
+The script \texttt{ShellCheck.py} verifies the 243 distinct
+words have nonzero weights 6 or 9. Direct inner products give
+the stated frame. Number its labels $0,\ldots,275$ in
+lexicographic order of coefficients of the words, followed by
+the pairs $(j,t)$ in lexicographic order.
+
+\subsection{The two types of long pairs}
+
+Every norm-four vector of $K$ is uniquely a sum of two signed
+representatives pairing to $-1/2$. Such sums yield precisely
+$2\binom{276}2=75900$ distinct vectors by absence of short
+dependencies, which is the count above. Call a norm-six vector
+\emph{special} if it is a sum of two representatives pairing to
+$1/2$, and \emph{ordinary} otherwise. Apply the same adjectives
+to long pairs according to their difference.
+
+For a sample difference $u$, the $r_i\cdot u$ are integral with
+magnitude at most three. An entry of magnitude three occurs
+only in the special case. In fact for positive sign,
+$u-r_i\in\cH$ would have norm $1/2$ for a short difference,
+impossible, and has norm $5/2$ for a long one. In the special
+case exactly the two participating labels have magnitude three
+and all others have magnitude at most one. The second and
+fourth moments therefore give the following gap counts.
+\begin{equation}\label{gapcounts}
+\begin{array}{c|rrr}
+ & |r_i\cdot u|=1& |r_i\cdot u|=2& |r_i\cdot u|=3\\\hline
+\text{short}&112&2&0\\
+\text{special long}&162&0&2\\
+\text{ordinary long}&132&12&0
+\end{array}
+\end{equation}
+
+We will need an aggregate bound for the 276 coordinates.
+Let $P$ be the real orthogonal projection off the affine
+words on $X$, of rank $277-24=253$. Choose arbitrary integer
+shifts $c_i$ and let $C_{xi}=\binom{r_i\cdot x+c_i}2$.
+Then
+\begin{equation}\label{projection}
+ PC C\trans P=9P.
+\end{equation}
+Indeed set $W(A)=A+\tr(A)I/2$ and
+$Z(A)=P(x\trans A x)_{x\in X}$ on symmetric matrices.
+The two-distance identity \eqref{poly} gives $ZWZ^*=6P$
+by summing against two words orthogonal to affine words,
+as in Lemma~\ref{odd}. The columns of $PC$ are $ZU_i/2$.
+Now \eqref{frameeq} says $\sum_i U_i\otimes U_i=6W$ as
+operators, proving \eqref{projection}. In particular the
+squared column norms of $PC$ are each at most nine and sum
+to $9\cdot253$.
+
+\subsection{Binary coordinates of the labels}\label{labels}
+
+The next construction puts the active reductions in a common
+coordinate system suitable for finite calculations. For a
+label $i$ in the explicit frame set $\lambda_i=\ind_{i\ge243}$
+and form the alternating binary matrix
+\[
+ D_{ij}=\ind_{M_{ij}<0}+\lambda_i+\lambda_j .
+\]
+The calculation in \texttt{ShellCheck.py} gives rank 22 with
+$\ind$ outside the row span. Take $Y_i$ to be row $i$ restricted
+to the 22 pivot columns in increasing order.
+There is a nonsingular alternating form on the 22-space with
+Gram matrix $D$ on these vectors, by factoring out the
+radical of $D$. The $Y_i$ affinely span it. Their differences
+model the active labels of actual differences of representatives
+because
+\[
+ (r_i-r_j)\cdot(r_k-r_l)
+ \equiv D_{ik}+D_{il}+D_{jk}+D_{jl}\pmod2 .
+\]
+Indeed $r_i\cdot r_j$ is congruent modulo two to
+$1/2-\ind_{M_{ij}<0}$ even on the diagonal, and the switching
+terms cancel. The two spanning difference systems have the
+same Gram matrix of rank 22, so are related by a linear
+isometry. Changing signs has no effect on active differences,
+as $2r_i$ is radical modulo two.
+
+For a center $c\in\cH$ write
+\[
+ E_c=\{x\in X:(\|x-c\|^2-5/2)/2\text{ is even}\}.
+\]
+The quantity tested is integral since vectors in $\cH$ have
+norm $5/2\bmod2$. By polarization its reduction is in
+$\langle\ind,\phi,V\rangle$, since the two radical terms
+from $q_i$ and $c\cdot x_i$ cancel. The words in
+$\langle\phi,V\rangle$ have zero first and second active
+moments and weight divisible by four. For the latter use
+\eqref{refine}, $T(\phi)=0$ and the even coefficient
+$a(3a+5)/2$ of Lemma~\ref{second}. Thus $|E_c|$ is 0 or 1
+modulo four and the active first and second moments on $E_c$
+vanish.
+
+Represent any point $x-c$ that is a sum of an odd number
+of signed representatives by the sum $Y(x-c)$ of the
+corresponding $Y_i$. Pair differences of summands to see that
+this convention is consistent and differs from the labels
+$y_x$ by an affine isometry. In particular, if every point
+of $E_c$ has such a representation, putting
+$\Phi(y)=(1,y)(1,y)\trans$ with $(1,y)$ a column gives
+\begin{equation}\label{target}
+ |E_c|\equiv0,1\pmod4,\qquad
+ \sum_{x\in E_c}\Phi(Y(x-c))=
+ \begin{cases}
+ 0& |E_c|\text{ even},\\
+ \Phi(b)& |E_c|\text{ odd}
+ \end{cases}
+\end{equation}
+for some binary 22-vector $b$ accounting for the translation.
+
+\section{Rigidity for two concentric spheres}\label{twoshell}
+
+\begin{proposition}\label{twoshellprop}
+Suppose all points of $X$ have squared radius $5/2$ or $9/2$
+about $c\in\cH$, with at least two at $5/2$. Then $X$ is GKM.
+\end{proposition}
+
+Translate $c$ to zero, writing $A,B'$ for the two sets of
+points in increasing radius order, $n=|A|\ge2$ and
+$k=|B'|=277-n$. Points of $A$ are signed frame representatives,
+at most one per line because opposite points are too far apart.
+Let $D_A$ be their labels. Hence $k\ge1$.
+
+\subsection{High blocks and the one-point case}
+
+For $b\in B'$, the numbers $|b\cdot r_i|$ are $1/2$ or
+$3/2$ by the minimum norm in $K$ applied to $b\pm r_i$.
+Exactly 33 have magnitude $3/2$ by the second moment.
+Call that label set $H_b$ a high block. Orient its representatives
+toward $b$, then project them off $b$. The Gram matrix becomes
+$2I-A_0$ with $A_0$ a simple graph, and has rank at most 22.
+Each singular component uses at least three vertices and
+contributes one to the nullity by simplicity of the largest
+eigenvalue of a connected graph. Hence there are eleven
+triangle components. Before projection each triangle consists
+of three mutually negative representatives summing to $b$,
+since their sum projects to zero and pairs to $9/2$ with $b$.
+Thus all possibilities for $b$ can be generated from negative
+triples by orienting them mutually negatively and summing.
+
+The blocks $H_b$ for different $b\in B'$ are distinct.
+In fact any second orientation with negative degree two
+differs by switching a cut. A nontrivial cut would change
+at least 17 signs incident to a vertex in the smaller part,
+contradicting degree two in both orientations. The orientation
+and therefore the sum of a triangle are unique up to global
+sign. Opposite points cannot coexist.
+
+If $k=1$, all 276 lines occur in $A$. For the extra point $b$
+each representative used has positive product $1/2$ or $3/2$
+with $b$, so the signs are determined. By transitivity on
+negative triples, the possibilities are isometric, with global
+sign reversal allowed. This is exactly GKM. Indeed in
+\cite[Section~2]{GKM}, subtracting half the switching root
+$\mathbf r$ from all 277 points makes the first 276 such
+representatives. The last point
+$\mathbf x_1+\mathbf x_2+\mathbf x_3-\mathbf r$ becomes the
+sum of the three translated, mutually negative representatives,
+since $\mathbf x_1,\mathbf x_2,\mathbf x_3$ are orthogonal
+and each pairs to one with $\mathbf r$ of norm two.
+
+\subsection{The range of $n$ when $k\ge2$}
+
+For the rest of the proof suppose $k\ge2$.
+Put $S=\sum_{a\in A}aa\trans$. For distinct $b,b'\in B'$
+the vector $y=b-b'$ has norm at least four, and
+$y\trans S y\le66$ since each product with $A$ is $1/2$
+or $3/2$ with at most 33 of the latter for each point.
+Hence $30I-S$ has largest eigenvalue at least $30-66/4$.
+For $k\le16$ its squared Frobenius norm is
+$6(k-1)+(k-1)^2/4$ by the Gram matrix of the $U_i$ for the
+missing labels, a contradiction. Thus $k\ge17$.
+
+For all 276 labels let $p_i$ be the fraction of the $k$
+blocks containing label $i$, and put
+$p=n^{-1}\sum_{i\in D_A}p_i$. If $v'$ and $T$ are the mean
+and covariance of $B'$ with divisor $k$, put
+$r=\|v'\|^2$ and $s=\tr T=9/2-r$.
+Products in $B'$ are $3/2,5/2$ off the diagonal and $9/2$
+on it. Averaging the polynomial $(u-3/2)(u-5/2)$ over the
+ordered products gives
+\[
+ \tr((T+v'(v')\trans)^2)-4r+15/4=6/k,
+\qquad
+ \|T\|_F^2+2(v')\trans T v'=6/k+1/4-(r-2)^2.
+\]
+In particular
+\begin{equation}\label{traceless}
+ \|T-sI/23\|_F^2
+ \le 6/k-1/96-(24/23)(r-101/48)^2.
+\end{equation}
+By the variance of the products with $A$,
+$\tr(ST)=\sum_{i\in D_A}p_i(1-p_i)$.
+Using $\|S-(5n/46)I\|_F^2=n(276-n)/46$ and Cauchy on
+the traceless parts now yields
+\begin{align}
+ p(1-p)&\ge\frac{\tr(ST)}n \notag\\
+ &\ge \frac5{46}(9/2-r)
+ -\sqrt{\frac{276-n}{46n}
+ \left(\frac6k-\frac1{96}-\frac{24}{23}(r-101/48)^2\right)}
+ \label{pstrong}\\
+ &\ge \frac{25}{96}
+ -\sqrt{(6/k-1/96)(6/n-1/96)} .\label{pweak}
+\end{align}
+The last step uses Cauchy in two coordinates after centering
+$r$ at $101/48$.
+
+Applying \eqref{frameeq} to two outer products gives
+$\sum_i (r_i\cdot b)^2(r_i\cdot b')^2
+=6(b\cdot b')^2+3\|b\|^2\|b'\|^2$.
+As $(r_i\cdot b)^2=1/4+2\ind_{i\in H_b}$,
+two distinct blocks intersect in 12 labels for a short pair
+and six for a long pair. The proportion of short pairs among
+all $k^2$ ordered pairs is $r-3/2-3/k$ by averaging products.
+Thus
+\begin{equation}\label{psum}
+ n p^2\le\sum_{i=0}^{275}p_i^2=6r-3+9/k .
+\end{equation}
+
+Here are details of the numerical cutoffs. The product under
+the radical in \eqref{pweak} is
+$(1+299\cdot576/(nk))/96^2$. If $185\le n\le260$ then
+$nk\ge260\cdot17$ and \eqref{pweak} gives $p(1-p)>19/100$,
+impossible as $p\le33/n$. If $93\le n\le184$ then
+$nk\ge93\cdot184$ and \eqref{pweak} gives
+$p(1-p)>(17/50)(33/50)$, so $p>17/50$.
+For $n\ge100$ in this interval use $k\ge93$ and
+$r<7/3$ from \eqref{traceless} to contradict \eqref{psum},
+since $100(17/50)^2>11+9/93$. For $93\le n\le99$ use
+$k\ge178$ and $r<113/50$ instead, giving
+$93(17/50)^2>6(113/50)-3+9/178$.
+
+We conclude $n\le92$. For $73\le n\le92$,
+\eqref{pweak} gives $p(1-p)>2/9$, hence $p>1/3$.
+We also exclude $n=89$. In that case $k=188$ and
+\eqref{traceless} gives $r<9/4$. Equation~\eqref{pweak}
+gives $p>343/1000$, whence \eqref{psum} gives
+$r>223/100$ and $p<345/1000$. Using $r<9/4$ in the first
+term of \eqref{pstrong} and $r>223/100$ in its second term
+gives $p(1-p)>229/1000$, a contradiction.
+
+\subsection{The remaining label sets}
+
+We give the finite argument in detail. The calculations here
+use \texttt{ShellCheck.py}. Since $E_c=A$ in the translated
+description, $D_A$ satisfies \eqref{target}, with sum taken
+over the columns $\Phi(Y_i)$ of the labels in $D_A$.
+Let $U$ be the binary row span of the matrix $D$ of
+Section~\ref{labels}, and $U^+=\langle U,\ind\rangle$.
+It is the space of affine evaluations on the labels $Y_i$.
+The following checks use binary elimination and enumeration.
+\begin{enumerate}
+\item The kernel with columns $\Phi(Y_i)$ equals $U^+$.
+Indeed all products of three affine words have even weight,
+tested on a basis with repetitions, and the column rank is
+253, leaving dimension 23. Enumerating the $2^{22}$ words
+of $U$ gives weights divisible by four, each in
+$\{0,100,176\}\cup[112,164]$. Thus $U^+$ has minimum
+weight 100 and no positive weight below 112 other than 100.
+\item For $y$ in the binary 22-space let $w(y)\in U$ be the
+unique word with pivot restriction $y$.
+The function $q(y)=\wt(w(y))/4\bmod2$ is quadratic.
+Expand integer weights of sums by inclusion-exclusion as
+in Lemma~\ref{second}, using the even triple intersections.
+All rows of $D$ have weight $4\bmod8$, so $q(Y_i)=1$.
+\item The script runs through all triples of labels.
+For a positive triple mark its binary sum. These are
+2,049,300 distinct sums, disjoint from the labels.
+For a negative triple orient mutually negatively and form
+the high block of its sum. Outside the three labels, membership
+requires that all three pairing signs agree. The three
+participating labels themselves belong to the block.
+This gives 128,800 distinct high blocks including the last
+33 labels as one block.
+\end{enumerate}
+
+By the first check $n$ cannot be even. Thus $n\equiv1\bmod4$
+and the sum in \eqref{target} is $\Phi(b)$.
+We have $q(b)=1$ by the second check, since a quadratic is a
+linear functional on the augmented moment matrix.
+The target $b$ cannot equal a label $Y_i$, since then
+$D_A\triangle\{i\}$ belongs to $U^+$, impossible for
+$2\le n\le92$.
+
+If $b$ is the sum of a positive triple, transitivity and the
+affine action on the $Y_i$ allow labels $0,1,2$. Solve
+\eqref{target} by elimination for one support and add all
+words of $U^+$, keeping sizes below 93 congruent to one
+modulo four. There are 42 supports, all of size 73.
+For each the sum of the largest 204 intersection sizes with
+the distinct high blocks is 4528. Since the $k=204$ blocks
+in use are distinct, $np\le4528/204<73/3$, contradicting
+$p>1/3$.
+
+For each of the remaining 48,600 possible $b$ with $q(b)=1$,
+take the labels $i$ where $w(b)+w(Y_i)$ has weight 100 or
+176. The script verifies that this set $C_b$ has size 23
+and that its moment sum is $\Phi(b)$. Then
+$D_A\triangle C_b$ belongs to $U^+$ and is nonempty by the
+size modulo four. Thus $n\ge77$. Moreover $n\le85$ since
+$n\le92$, $n\equiv1\bmod4$ and $n\ne89$.
+Consequently the symmetric difference has size at most
+108, hence exactly 100. The script tests the 11,178 weight-100
+words of $U^+$ against the last 33 labels and finds every
+intersection size at most 22. This applies to every high
+block by transitivity on negative triples and affine invariance
+of $U^+$. The number of labels in $D_A$ outside the weight-100
+word equals $(n-77)/2$. We get
+\[
+ np\le22+(n-77)/2<n/3,
+\]
+again a contradiction. This proves Proposition~\ref{twoshellprop}.
+
+\section{Spheres and coordinate levels}\label{levelssection}
+
+From now on suppose $X$ is not GKM. We continue to use
+$\cH$ for the possible centers. A \emph{minimum sphere} means
+a sphere about such a center of squared radius $5/2$.
+
+\subsection{Bounds about any center}
+
+Translate a center $c\in\cH$ to zero and let $A$ be the
+points on the minimum sphere. If $w$ is any further point
+of norm $R$ then $w\cdot a\ge(R-7/2)/2$ for every $a\in A$.
+Writing $\alpha_i=w\cdot r_i$, the frame moments give
+\begin{equation}\label{outer}
+ \sum_i(\alpha_i^2-1/4)(\alpha_i^2-9/4)=9R^2-75R+621/4 .
+\end{equation}
+All $\alpha_i$ are half-integral with odd numerator, so the
+summands are nonnegative. If $R\ge17/2$, then $|A|\le7$.
+Indeed at $17/2$ each relevant summand is at least 24 and
+the total is 168. For $R=21/2+t$, $t\ge0$, the total is at
+most three times the individual lower bound obtained by using
+$\alpha_i=(R-7/2)/2$. Three times the bound minus the total is
+$3t^4/16+21t^3/4+177t^2/4+117t$.
+
+Now suppose $|A|\ge8$. The possible other squared radii
+are $9/2,13/2$. Write $B',D'$ for the two corresponding sets.
+By Proposition~\ref{twoshellprop}, $D'$ is nonempty.
+For $w\in D'$, absolute frame pairings are $1/2,3/2$ or
+$5/2$ by the minimum norm in $K$. Exactly two take the
+largest value by \eqref{outer}. Orient those two representatives
+$r_i,r_j$ toward $w$, and call them the \emph{peaks} of $w$.
+Then
+\[
+ \|w-r_i-r_j\|^2=3/2+2r_i\cdot r_j\ge5/2
+\]
+by \eqref{minimum}. Thus $r_i\cdot r_j=1/2$ and
+$w-r_i-r_j$ is another signed representative, pairing to
+$-1/2$ with both. So $w$ is a sum on a positive triple with
+exactly one positive pair. Let $H_w$ be the signed
+representatives with product $3/2$ or $5/2$ with $w$.
+It has size 59 by the second moment and contains $A$.
+
+By transitivity take $w=r_0+r_1-r_2$ in the explicit frame,
+with $r_0,r_1,r_2$ pairwise positive. The following are small
+finite calculations in \texttt{LayerCheck.py}.
+\begin{enumerate}
+\item The long graph on $H_w$ is a path of three vertices
+on $0,1,2$, with center 2, disjoint from a graph on the
+remaining 56 vertices of degree ten. This is checked from
+the Gram matrix after orientation toward $w$. Also
+\[
+ \sum_{i\in H_w}\Phi(Y_i)=\Phi(Y_0+Y_1+Y_2),
+\]
+where indices on a signed set refer to the underlying labels.
+\item For a different $w'\in D'$ we have
+$|H_w\cap H_{w'}|\le38$, counting sign agreements.
+For each positive triple and each choice of its distinguished
+negative term, use the overall sign giving $w'\cdot w\in
+\{7/2,9/2\}$, if possible. There are 119,049 such candidates.
+The maximum signed intersection size is 38.
+\item At most 112 points of $B'$ can be compatible with all
+of $H_w$. For every negative triple take the overall sign
+giving product $5/2$ or $7/2$ with $w$, if possible, and
+test for positive pairings with all of $H_w$. The number
+of distinct high blocks passing is 112, which suffices by
+their injectivity proved in Section~\ref{twoshell}.
+\end{enumerate}
+For the sign computations in the last two steps the sign of
+a sum of three pairings off the triple is the majority sign.
+On the triple the diagonal term decides. This reverses the
+majority on the distinguished label for a positive triple and
+on all three for a mutually negative triple.
+
+We claim that
+\begin{equation}\label{38}
+ |A|\le38 .
+\end{equation}
+Otherwise $D'=\{w\}$ by the second calculation. The even
+deviation set $E_c=A\cup D'$ has size $|A|+1$ congruent to
+0 or 1 modulo four, and $Y(w)=Y_0+Y_1+Y_2$.
+By the first calculation and \eqref{target}, the moment sum
+on $H_w\setminus A$ is zero or a single $\Phi(b)$.
+This complement has at most 20 labels. If the sum is zero
+it is empty by the minimum kernel weight 100. In the second
+case its size is odd and $q(b)=1$ by the same quadratic
+test as in Section~\ref{twoshell}. For $b$ a label there is
+a singleton solution. For $b$ a positive-triple sum the first
+calculation and transitivity give a 59-label solution.
+In every remaining case there is a 23-label solution by
+\texttt{ShellCheck.py}. Two distinct solutions differ by a
+kernel word, so only the singleton is possible. But that would
+give $|A|+1=59$, excluded modulo four. Thus $A=H_w$ and
+$|B'|=217>112$, a contradiction. We have also proved that on
+any minimum sphere with at least eight points the long graph
+has maximum degree at most ten.
+
+\subsection{Special pairs}
+
+Two special neighbors of the same point are short to each
+other. To see this translate the point to zero and suppose
+its two special neighbors are long to each other. Their
+product is three. Each is a sum of two signed representatives
+pairing positively, so their label pairs meet, since four
+disjoint terms would give product at most two. A shared label
+must have consistent sign, since otherwise the product is too
+small. Hence the three points lie on one minimum sphere about
+the shared representative. Call their translates about its
+center $a_1,a_2,a_3$ and put $u=a_1+a_2+a_3$, of norm $9/2$.
+Any other sample $x$ of norm $R\ge13/2$ has
+$x\cdot a_i\ge(R-7/2)/2$, so
+$\|x-u\|^2\le15-2R\le2$. But $x-u$ is a nonzero vector of
+$K$. This proves that the two-sphere hypothesis of
+Proposition~\ref{twoshellprop} holds, contradicting our assumption.
+
+Consequently all the special displacements from a fixed point
+have pairwise product four. Their two-element label sets are
+distinct and meet pairwise with consistent signs by the same
+argument. Such pairs either have a common label or are three
+pairs on three labels. In the first case the point and all
+its special neighbors lie on one minimum sphere, centered by
+adding the signed common representative to that point.
+By the degree bound just proved, in either case each point
+has at most ten special neighbors.
+
+For a fixed representative $r$ consider the integral coordinate
+$r\cdot x$, of width at most three by \eqref{gapcounts}.
+In width three one extreme level is a singleton.
+Indeed each difference across the extremes has form $r+r_j$
+with $r\cdot r_j=1/2$. A rectangle of two points on each level
+would give an alternating sum of four second terms equal to
+zero. No dependence on up to four labels is possible.
+The signs are fixed by positivity with $r$, so cancellation
+requires equal terms sharing a row or column, contradicting
+distinctness of the points.
+
+\subsection{Two levels differing by two}
+
+Let $U,V'$ be two classes of the coordinate $r\cdot x$ differing
+by two levels, lower and upper respectively. Join short crossing
+pairs. Each edge $xy$ from $U$ to $V'$ satisfies
+\[
+ y-x=r-r_{xy},\qquad r\cdot r_{xy}=1/2
+\]
+for a unique signed representative by the short decomposition.
+Different edges use different labels. Otherwise two disjoint
+equal displacements form a parallelogram with sum of squared
+diagonals at least 16, impossible. For disjoint edges $xy,x'y'$
+the displacement product is one or two by the frame products,
+and equals
+\[
+ \frac{\|y-x'\|^2+\|y'-x\|^2-\|x-x'\|^2-\|y-y'\|^2}2 .
+\]
+Thus no four-cycle occurs. The points $x$ and its neighbors
+lie on the minimum sphere centered at $x+r$. Using also $y-r$
+on the opposite side, every crossing degree is at most 37 by
+\eqref{38}.
+
+\section{A stronger degree bound}\label{degree}
+
+\begin{lemma}\label{nine}
+Suppose the occupied levels of $r\cdot x$ are contained in
+three consecutive integer levels called $0,1,2$ after a shift.
+Let $U,V'$ be the classes at levels $0,2$ respectively.
+If $|U|\ge10$, every vertex of $U$ has at most nine short
+neighbors in $V'$.
+\end{lemma}
+
+We use a finite search with binary moment constraints.
+The programs \texttt{LeechVerify.py} and \texttt{LayerOrbit.cc}
+implement the steps below.
+
+\subsection{A witness and nine labels}
+
+Suppose $x\in U$ has at least ten crossing neighbors.
+Set the origin at $x+r$. For a sample $z'$ originally at
+level $j$ its squared radius is
+$5/2+\|z'-x\|^2-2j$. As in Section~\ref{levelssection},
+write $A,B',D'$ for the classes at squared radii
+$5/2,9/2,13/2$. Since $A$ contains $x$ and its crossing
+neighbors there is no larger radius. In fact $A$ is exactly
+$x$ and these neighbors, and $U\setminus\{x\}\subset D'$.
+Now $x=-r$. For $w\in D'$ a member $a\in A$ is short to
+$w$ precisely when it is one of the peaks. The members
+of $D'$ with peak $x$ are exactly $U\setminus\{x\}$, at
+least nine of them, by the level formula or the product with
+$-r$.
+
+If one of these $w$ has its second peak in $A$, choose such
+a $w$ and call the case marked. Otherwise choose any such
+$w$ and call it unmarked. By ordered triple transitivity we
+may take $w=r_0+r_1-r_2$ and $x=r_0$ in the explicit model.
+Put $H=H_w$ and let $W$ be its 56 labels other than $0,1,2$.
+All of $A$ lies in $H$. Label 2 is excluded, since $-r_2$
+is long to $x$ whereas every other point of $A$ is short
+to $x$. Label 1 occurs exactly in the marked case. Thus
+there is a nine-element set $T\subset W$ of further labels
+of $A$.
+
+\subsection{Enumerating the nine-element sets}
+
+Take the 119,049 candidates $w'$ of Section~\ref{levelssection}
+and put $H'=H_w\cap H_{w'}$, requiring agreement of the
+oriented representatives. Each actual $w'$ has $A\subset H'$.
+At least eight have peak $x$. In the marked case those eight
+require labels $0,1$ in $H'$. In the unmarked case they require
+label 0 in $H'$ and their other peak must be outside $T$.
+Thus each supplies an eligibility set for $T$, equal to
+$H'\cap W$ in the marked case and to $H'\cap W$ with both
+peaks removed in the unmarked case. There are 6657 and 12194
+eligibility sets respectively, counted with multiplicities.
+We need only consider $T$ contained in at least eight sets.
+
+The verification uses a subgroup of order 40320 fixing each
+oriented member of the witness triple. Its two generators
+on $W$ are given in \texttt{LeechVerify.py}. For each, the
+program finds the permutation of all 276 representatives
+oriented toward $w$ by matching the products on $H$. It
+checks the full signed Gram matrix and the group order by
+closure on $W$. This suffices for the symmetry reduction,
+including the binary tests below, since the action on active
+labels is affine by Section~\ref{labels}.
+
+The helper \texttt{LayerOrbit.cc} starts with the empty set
+and adds one element at a time, retaining only subsets
+contained in at least eight eligibility sets. Removing elements
+cannot decrease this count. After each addition the helper
+replaces each set by a subgroup image and removes duplicates.
+By induction on the size, every required orbit remains
+represented. For a set of size at least two, if it contains
+an adjacent pair in the long graph on $W$, use images taking
+such a pair to the first two local indices $0,1$. Otherwise
+use images taking two indices to $0,2$. Here the local
+ordering of $W$ puts a neighbor and a nonneighbor of its
+first point in positions 1 and 2. Pair coverage is checked,
+which also justifies retaining one singleton. Among the
+resulting images take the lexicographically first.
+The sizes retained at each step are
+\[
+\begin{array}{c|rrrrrrrrr}
+ \text{size}&1&2&3&4&5&6&7&8&9\\ \hline
+ \text{marked}&1&2&5&25&113&610&2088&3439&1517\\
+ \text{unmarked}&1&2&5&25&117&666&2440&4918&2077
+\end{array}
+\]
+
+\subsection{Completing the even-deviation class}
+
+For a retained $T$ let $S$ consist of $T$ and the required
+labels from $\{0,1\}$. The forced points of $A\cup D'$ are
+the signed representatives in $S$ and $w$. The remaining
+possibilities for $A$ are in $W\setminus T$. For $D'$ take
+all other outer candidates with $S\subset H'$.
+Split off as a reserve those with peak $x$, applying also
+the unmarked restriction above when relevant. At least eight
+must be chosen from this reserve.
+
+Repeatedly remove reserve options compatible with fewer than
+seven other remaining members, where compatibility means
+squared distance four or six. Remove any other option compatible
+with fewer than eight reserve members. In this preliminary
+step for a further minimum label the unmarked condition
+excludes its being the reserve member's other peak.
+The subsequent search relaxes this last exclusion and uses
+only the distance conditions on optional pairs. Thus all
+actual completions are retained.
+
+Apply \eqref{target} to $E_c=A\cup D'$, with the active label
+of each outer candidate given by its three-label sum. Pack
+the upper triangles of $\Phi$ into binary columns.
+Compute a pivot basis of the optional columns and a basis
+of their relations by elimination. Reduce the sum of the
+forced columns modulo their span. The zero target is tested
+directly. For $\Phi(b)$, test all $2^{22}$ possible $b$ by
+truth tables. Indeed each coordinate of the reduced target
+is a polynomial of degree at most two. On fixing the upper
+eleven bits, its dependence on those fixed bits changes the
+polynomial in the lower bits only by an affine function.
+Precompute the truth tables of the affine functions in eleven
+variables and intersect the allowed sets. Only 18 of the
+3594 representatives survive this binary test.
+
+For each possible target take the full affine solution space
+of optional choices by binary elimination. A forced one
+sets every incompatible variable to zero. If two variables
+that can be one are incompatible, branch on one of them,
+again forcing its incompatible variables to zero when setting
+it to one. Each fixing step is a binary linear equation.
+When no conflicts remain, enumerate the whole remaining affine
+space. Impose the reserve count and size modulo four, and
+recheck the binary identity.
+
+This leaves 85 choices from one representative, all of size
+97 for $A\cup D'$. Each requires 180 points of $B'$, but no
+first one is possible. The script tests all signed negative
+triple sums with the required products $5/2$ or $7/2$ with $w$
+and $1/2$ or $3/2$ with $S$, and checks their distances to the
+selected points. None survives for any of the 85 choices.
+This proves Lemma~\ref{nine}.
+
+\section{Summing the coordinate bounds}\label{finish}
+
+For one of the 276 coordinates use levels $0,1,2,3$ after
+an integer shift, with sizes $a,b,c,d$ respectively.
+For width at most two take $d=0$ and orient so $a\le c$.
+For width three orient so $a=1$, possible by the singleton
+property in Section~\ref{levelssection}. Then $1\le d\le10$
+by the special degree bound. By Section~\ref{embedding},
+\[
+ 22\le a+c\le255,\qquad a+c\equiv0,1\pmod4 .
+\]
+Write $e$ for the number of short unordered pairs two levels
+apart.
+
+\subsection{Upper bounds for $e$}
+
+For $d=0$, by Lemma~\ref{nine} and \eqref{38},
+\[
+ e\le\begin{cases}9a&a\ge10,\\37a&a<10.\end{cases}
+\]
+Also, for each integer $i\ge1$,
+\[
+ e\le\left\lfloor\frac{a(a-1)+i(i+1)c}{2i}\right\rfloor.
+\]
+Indeed the sum over the upper vertices of the numbers of
+pairs of neighbors is at most $\binom a2$ by absence of
+four-cycles. Use $2\binom k2\ge 2ik-i(i+1)$ at each upper
+degree $k$.
+
+For $d>0$ write $e=e_{02}+e_{13}$ by the pairs of levels.
+Translate the singleton at level zero to the origin.
+With $r$ the coordinate vector, write the level-three points
+as $r+r_j$, called leaves. The $r_j$ pair positively with
+one another and with $r$, since the leaves are mutually short.
+The sphere centered at $r$ contains the singleton, the leaves
+and the level-two short neighbors of the singleton, all at
+minimum radius. For each leaf, the minimum sphere centered
+at that leaf minus $r$ contains the singleton, the leaf and
+its level-one short neighbors. Hence
+\[
+ e_{02}\le\min(c,37-d),\qquad e_{13}\le36d.
+\]
+A level-one point $x$ short to two leaves must be
+$r_j+r_k$ for their two labels, by the decompositions
+$x=r_j+q_j=r_k+q_k$ with signed representatives $q_j,q_k$
+positive to $r$ and absence of dependencies on four labels.
+Such an $x$ is a special neighbor of zero. Its two labels
+must meet the label pair of every leaf at zero, so $d\le2$,
+and there is at most one such $x$. Thus
+$e_{13}\le b+\ind_{d=2}$.
+
+For $d\ge3$ a level-one point short to $r+r_j$ has form
+$r_j+q$ with $q$ a signed representative positive to $r$.
+It must be short to zero. Otherwise its special pair of
+labels would have to meet those of all leaves, which is
+impossible since it does not use $r$. Thus $q$ pairs
+negatively with $r_j$, and positively with every other $r_k$
+by taking the product with $r+r_k$ and using the distance
+bound. In fact that product equals $3/2+q\cdot r_k$ and
+must be at least two. The labels here are distinct, since
+$q$ pairs negatively with $r_j$.
+For $d=3,4$ fix $r,r_j,r_k$ as the first three positive
+representatives by transitivity. In \texttt{LeechVerify.py}
+the function \texttt{check\_width\_three} tests all choices
+of one or two further mutually positive leaves. It finds
+32 or 20 possible $q$ respectively. We obtain
+\begin{equation}\label{upper}
+ e\le\min(c,37-d)+\min(b+\ind_{d=2},U_d)
+ \quad(d>0),
+\end{equation}
+where $U_1=36$, $U_2=72$, $U_3=96$, $U_4=80$ and
+$U_d=b$ for $d\ge5$.
+
+\subsection{An inequality on the level sizes}
+
+For $N=277$ set
+\[
+ u=b+2c+3d,\quad V=b+4c+9d-u^2/N,\quad G=ac+bd+6ad,
+\]
+\[
+ R=\min\left(9,a+d-\frac{(a+d)^2}{N}
+                 -\frac{(3d-(a+d)u/N)^2}{V}\right).
+\]
+Here $V>0$ since both parity classes occur. The following
+inequality holds in each coordinate.
+\begin{equation}\label{ineq}
+ 100e\le868600-22160V+143V^2+31G-3350R .
+\end{equation}
+This is a short rational check. Enumerate nonnegative
+$a,b,c,d$ summing to 277 with $d=0$, $a\le c$, or with
+$a=1$ and $1\le d\le10$. Keep the parity and size restrictions
+on $a+c$. This gives 9280 tuples. In each take the smallest
+upper bound for $e$ just obtained, using $1\le i\le19$ for
+the four-cycle bounds. The smallest slack in \eqref{ineq} is
+22, verified by \texttt{check\_global} in \texttt{LeechVerify.py}.
+The coefficients were found by numerical linear programming.
+Only the displayed integers and exact arithmetic enter the proof.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Let $s_0,l$ count short and long unordered pairs.
+By \eqref{gapcounts}, summing over the 276 coordinates gives
+\[
+ \sum e=2s_0,\qquad \sum G=2s_0+12l .
+\]
+Indeed $G$ counts gaps of two with weight one and gaps of
+three with weight six. Also $\sum R\ge9\cdot253$.
+To see this, the indicator of levels zero and three equals
+$\binom{j-1}{2}$ at level $j$. Its squared residual off
+the constant and the one coordinate is the second term of
+the minimum defining $R$. Its squared residual off all affine
+words is at most that value and at most nine, with sum
+$9\cdot253$ by \eqref{projection}.
+
+For the centered matrix of all sample rows put $S=Y\trans Y$,
+$s=\tr S/N$ and $t=5-2s$. The sum of the entries of $M_N$
+and its Frobenius bound in Section~\ref{embedding} give
+\[
+ 4l=N^2(1-t)+4N,\qquad
+ 4\tr(S^2)\le N(N+24)-N^2t^2 .
+\]
+Since $V=r_i\trans S r_i$ for the $i$th coordinate, the
+frame identities give
+\[
+ \sum V=30Ns,\qquad \sum V^2=6\tr(S^2)+3N^2s^2 .
+\]
+Summing \eqref{ineq} and using $s_0+l=\binom N2$ yields
+\begin{align*}
+ 0&\le868600\cdot276-22160\cdot30Ns-3350\cdot9\cdot253
+       +31(2s_0+12l)-200s_0\\
+ &\qquad+143\left(\tfrac32(N(N+24)-N^2t^2)+3N^2s^2\right)\\
+ &=-\frac{21291+32916741t^2}{4}.
+\end{align*}
+The contradiction excludes every remaining non-GKM case.
+\end{proof}
+
+\section*{Verification and AI assistance}
+
+The accompanying source files are part of the proof. Run
+\texttt{sh verify.sh} with Python 3.9 or newer and a
+C++17 compiler. The script repeats the three Leech lattice searches and
+checks rational bounds in \texttt{ArithmeticCheck.py}. It compares
+the exact outputs with the supplied transcripts.
+The checks require no downloaded data, numerical optimizer or
+nonstandard Python packages.
+
+OpenAI Codex developed the arguments, searched for prior work,
+conducted internal proof reviews and prepared the manuscript
+and accompanying software in response to a research request
+from Zachary J. Lewis. Independent human review of correctness
+and priority is outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 18:32:32 UTC.\\
+Published 30 December 2026, 18:37:14 UTC (30 December, 10:37:14 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/two-distance-23}{Source and verification files at \texttt{problems/two-distance-23}.}
+\normalsize
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
+\bibitem{Borcherds}
+R. E. Borcherds,
+\href{https://math.berkeley.edu/~reb/papers/leech/leech.pdf}
+{The Leech lattice}, Proc. Roy. Soc. London Ser. A
+\textbf{398} (1985), 365--376.
+
+\bibitem{McL}
+A. E. Brouwer,
+\href{https://aeb.win.tue.nl/graphs/McL.html}
+{The McLaughlin graph}, online graph tables, accessed
+30 December 2026.
+
+\bibitem{Bu}
+B. Bu, C.-Y. Lee, Y.-H. Sheng, M.-T. Tsai, H. Yi and W.-H. Yu,
+\href{https://arxiv.org/abs/2610.40367v1}
+{Johnson optimality and uniqueness for distance ratio $1:\sqrt2$},
+arXiv:2610.40367v1 (2026).
+
+\bibitem{CK}
+H. Cohn and A. Kumar,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v170-n3-p01-p.pdf}
+{Optimality and uniqueness of the Leech lattice among lattices},
+Ann. of Math. (2) \textbf{170} (2009), 1003--1050.
+
+\bibitem{Davis}
+C. Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-503-isosceles}
+{Isosceles sets in dimensions 26, 34 and 42}, research note (2026).
+
+\bibitem{GKM}
+H.-J. Ge, J. H. Koolen and A. Munemasa,
+\href{https://doi.org/10.1007/s00454-026-00843-9}
+{A 2-distance set with 277 points in the Euclidean space of dimension 23},
+Discrete Comput. Geom. \textbf{76} (2026), 1679--1686.
+See also \href{https://arxiv.org/abs/2504.18110v4}{arXiv:2504.18110v4}.
+
+\bibitem{LY}
+C.-Y. Lee and W.-H. Yu,
+\href{https://arxiv.org/abs/2612.35306v1}
+{The maximum size of a two-distance set in dimension 23},
+preprint arXiv:2612.35306v1 (2026).
+
+\bibitem{Lopez}
+J. Lopez,
+\href{https://github.com/Javilop/erdos-503-isosceles}
+{Six exact values for isosceles sets}, research note, 22 December 2026.
+
+\bibitem{Russell}
+K. Russell,
+\href{https://github.com/techno-optimist/erdos-frontier-atlas/tree/362293db4abfcb2fae1de5ec56234acab7062928/experiments/codex-502-equality-20261214/parity}
+{277 is the maximum size of a two-distance set in dimension 23},
+research draft, December 2026.
+
+\bibitem{Milgram}
+L. R. Taylor,
+\href{https://arxiv.org/abs/2208.06319v1}
+{Gauss sums in algebra and topology}, arXiv:2208.06319v1 (2022).
+\end{thebibliography}
+\end{document}
