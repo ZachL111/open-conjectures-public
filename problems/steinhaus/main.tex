@@ -1,0 +1,1413 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The measurable planar Steinhaus problem},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{The measurable planar Steinhaus problem}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Int}{\operatorname{int}}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\release}{Published 30 December 2026, 14:48:10 UTC (30 December, 06:48:10 PST)}
+\newcommand{\dv}{\mathop{}\!d}
+\newcommand{\pp}{{p_0}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wt}{\omega}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The measurable planar Steinhaus problem\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+We prove that no Lebesgue measurable set in the plane meets almost
+every rigid image of the square lattice in exactly one point. The
+same holds for every planar lattice whose Gram matrix is proportional
+to a rational matrix. The argument bounds the area of the set
+outside a large disk in terms of its area outside a smaller disk.
+We average over circles whose squared radii are sums of two squares
+with no small prime factor. An estimate for the local second moment
+of this average reduces to counting lattice points close to a
+parabola. The estimate gives an initial power bound for the area
+at infinity. Applying it at successively finer scales forces a
+finite second moment, contradicting the obstruction of
+Kolountzakis and Wolff.
+\end{abstract}
+
+\section{Introduction}
+
+Steinhaus asked whether a set in the plane can meet every isometric
+copy of $\Z^2$ in exactly one point. Jackson and Mauldin
+\cite{JM} constructed such a set. We consider the version in which
+the set must be Lebesgue measurable and the incidence condition
+may hold almost everywhere. Write $R_\theta$ for rotation by $\theta$.
+
+\begin{theorem}\label{main}
+There is no Lebesgue measurable $S\subset\R^2$ such that
+\begin{equation}\label{tiling}
+\sum_{k\in\Z^2}\one_S(x+R_\theta k)=1
+\end{equation}
+for almost every $(x,\theta)\in\R^2\times[0,2\pi)$.
+\end{theorem}
+
+Thus there is no measurable common fundamental domain for almost
+every rotation of the square lattice. In particular, every set
+satisfying the pointwise condition of Steinhaus is nonmeasurable.
+Kolountzakis and Wolff \cite{KW} ruled out the higher-dimensional
+measurable analogues. In the plane they proved that a putative
+set would have to have large tails. In particular its second
+moment would be infinite \cite[Corollary 2.3]{KW}. We will obtain
+a contradiction by forcing this moment to be finite.
+
+\begin{corollary}\label{rational}
+Theorem~\ref{main} holds with $\Z^2$ replaced by any full-rank
+planar lattice whose Gram matrix in a lattice basis is a scalar
+multiple of a rational matrix.
+\end{corollary}
+
+\subsection*{Plan of the proof}
+Suppose \eqref{tiling} holds, and write $f=\one_S$. Our two tail
+functions are
+\[
+ m(R)=|S\setminus B(0,R)|,\qquad
+ V(N)=\int_{|\xi|>N}|\widehat f(\xi)|^2\dv\xi .
+\]
+Periodizing the part of $S$ inside a disk gives an indicator.
+Interpolation between its Fourier samples yields
+\mbox{$V(N)\ll m(N^{.369})+O(N^{-10})$}. In the opposite direction we
+will bound $m(R)$ by testing the tail against a compactly supported
+part of $f$ and a smoothed version of that part.
+
+More precisely, let $\sigma_s$ denote uniform probability measure
+on the circle of radius $s$. We take a positive linear combination
+$\mu$ of the $\sigma_{\sqrt n}$ for positive sums of two squares $n$.
+Its convolution with any part of $S$ vanishes almost everywhere
+on $S$. Nevertheless its convolution with a slightly smoothed
+indicator of a fixed dense part of $S$ is bounded below at every
+point outside radius $R$. Thus the integral of the tail against
+the \emph{difference} detects its full mass. A local $L^2$ estimate
+for $\mu*\one_Y$, where $Y$ is the tail of $S$, makes this useful.
+A main term of order $|Y|^{2-1/\pp}$ for the squared norm, with
+$\pp=2.95$, gives the superlinear term in the recurrence
+\[
+ m(R)\ll m(R^{.36})^\pp+R^{-\delta},\qquad \delta>0.
+\]
+Since $.36\pp>1$, the recurrence forces power decay. To raise
+the exponent above two we separate several smoothing scales in
+the pairing. This allows a saving in the error of the local
+$L^2$ estimate to be combined with the high-frequency decay of the
+test function.
+
+The main estimate concerns circles with two prescribed centers.
+Writing $n,m$ for their squared radii, their intersection has a
+distance from the line of centers whose square is $n-G(n-m)$
+for an explicit quadratic $G$. Near tangency one must sum an
+inverse square root of this difference. We group the integer pairs
+on rational lines, count by a sieve on long progressions, and
+use the area bound for lattice triangles on the thinnest strips.
+The sieve weights in $\mu$ are chosen to permit these bounds while
+retaining positive mass in every fixed-width annulus.
+
+Sections~\ref{sec:sample}--\ref{sec:weighted} give the sampling
+and sieve estimates. Section~\ref{sec:local} states the local
+estimate and proves its high-frequency counterpart.
+Sections~\ref{sec:geometry}--\ref{sec:assemble} prove the local
+estimate. Section~\ref{sec:iteration} uses both estimates to
+finish the proof of Theorem~\ref{main}, and Section~\ref{sec:rational}
+gives the lattice extension.
+
+\section{Sampling and translation differences}\label{sec:sample}
+
+Our Fourier convention is
+$\widehat h(\xi)=\int h(x)e^{-2\pi i x\cdot\xi}\dv x$.
+We write $r_2(n)=\#\{k\in\Z^2:|k|^2=n\}$. For estimates with
+various large scales the implicit constants are independent of
+those scales. All decimal exponents in the proof are exact.
+
+We can take a Borel representative of $S$, since changing it on
+a null set preserves \eqref{tiling} by Fubini.
+Integrating \eqref{tiling} over a rotated fundamental square gives
+$|S|=1$. If $G\subset S$ is measurable, its periodization for
+almost every angle is an indicator with integral $|G|$ on the
+rotated torus. Parseval's identity there, followed by integration
+in the angle, gives
+\begin{equation}\label{parseval}
+ \sum_{n\ge1}r_2(n)\int|\widehat{\one_G}|^2\dv\sigma_{\sqrt n}
+ =|G|(1-|G|).
+\end{equation}
+Also, for each $n>0$ with $r_2(n)>0$,
+\begin{equation}\label{vanish}
+ \sigma_{\sqrt n}*\one_G=0\quad\text{a.e.\ on }S .
+\end{equation}
+Indeed, choose $k$ representing $n$. The two summands indexed
+by $0$ and $k$ in \eqref{tiling} cannot both be one, so
+\eqref{vanish} follows by integration in $\theta$.
+
+\begin{lemma}\label{sampling}
+For $\lambda=.369$ and every fixed $D_1>0$,
+\begin{equation}\label{sample}
+ V(N)\ll_{D_1}m(N^\lambda)+N^{-D_1},\qquad N\ge1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $L=N^\lambda$, $h=\epsilon/L$ with $\epsilon>0$ small
+and fixed, and $g=\one_{S\cap B(0,L)}$. For $s\ge N/2$ the sum
+of $r_2(n)$ over $\sqrt n\in[s,s+h)$ is comparable to $s h$
+for sufficiently large $N$. In fact the disk estimate of Huxley
+\cite{Huxley} gives an error $O(s^{.63})$ since $131/208<.63$,
+whereas $s h\gg_\epsilon s^{.631}$.
+
+Set $W(t)=\int_{|\xi|>t}|\widehat g(\xi)|^2\dv\xi$. Partition
+$[t,\infty)$ into intervals $I$ of length $h$, with $N/2\le t\le N$.
+On each ray, for $F(s)=\widehat g(s\theta)$ and $s,s'\in I$,
+\[
+ |F(s)|^2\le 2|F(s')|^2+2h\int_I|F'(v)|^2\dv v .
+\]
+Average $s'$ over the samples with weights $r_2(n)$, integrate
+$s$ with weight $s$, then integrate over directions. By
+\eqref{parseval},
+\[
+ W(t)\le C m(L)+C h^2\int_{|\xi|>t}|\nabla\widehat g|^2\dv\xi .
+\]
+The constants are absolute once $N$ is large enough. Choose a
+smooth compactly supported cutoff $\chi$ equal to one on the unit
+disk. Each derivative is the convolution of $\widehat g$ with
+the transform of $-2\pi i x_j\chi(x/L)$. The latter has $L^1$
+norm $O(L)$ and its $L^1$ tail beyond $N^{1/2}$ decays faster
+than any power of $N$. Young's inequality, with $\epsilon$ chosen
+small, gives
+\[
+ W(t)\le C m(L)+\tfrac12 W(t-N^{1/2})+O_{D_1}(N^{-D_1}).
+\]
+Iterate from $t=N$ down to $N/2$, using $W\le1$, and apply
+Plancherel to $f-g$. This proves \eqref{sample}.
+\end{proof}
+
+Fix a nonnegative radial $C^\infty$ function $\rho$ of integral
+one, supported in the unit disk and positive on the half disk.
+Write $\rho_t(x)=t^{-2}\rho(x/t)$. For a vector $u$ write
+$\Delta_u h(x)=h(x-u)-h(x)$. Plancherel and dyadic summation give
+\begin{equation}\label{translation}
+ \sup_{|u|\le t}\|\Delta_u f\|_2^2
+ \ll\sum_{k\ge0}4^{-k}V(2^{-k-1}/t).
+\end{equation}
+We use here $|e^{-2\pi i u\cdot\xi}-1|\ll\min(1,t|\xi|)$.
+For $t=R^{-.99}$, \eqref{sample} implies
+\begin{equation}\label{initialtrans}
+ \sup_{|u|\le t}\|\Delta_u f\|_2^2
+ \ll m(R^{.36})+R^{-\delta}
+\end{equation}
+for some $\delta>0$. For example, retain $2^{k+1}\le R^{.01}$
+in the sum and use $V\le1$ thereafter.
+If $m(R)\ll R^{-\alpha}$ for $0<\alpha\le2.01$, then
+$\gamma=\lambda\alpha<1$, and the same proof gives
+\begin{equation}\label{bettertrans}
+ \|\Delta_u f\|_2^2\ll |u|^\gamma \qquad (|u|\le1).
+\end{equation}
+The same two estimates hold for the indicator of the intersection
+of $S$ with a fixed disk because the disk has symmetric difference
+$O(|u|)$ with its translate.
+
+\section{A positive measure on selected circles}\label{sec:weighted}
+
+Choose a sufficiently small absolute $\eta>0$. Define
+\begin{equation}\label{measure}
+ \wt(n)=(\log n)\one_{\{r_2(n)>0,\ p\mid n\ \Rightarrow\ p>n^\eta\}},
+ \qquad
+ \mu=\sum_{n\ge2}\wt(n)\sigma_{\sqrt n}.
+\end{equation}
+Here and below $p$ in a divisibility condition is prime, and we
+set $\wt(n)=0$ for $n<2$. This is a locally finite positive
+measure. Each term satisfies \eqref{vanish}.
+
+\subsection{An elementary sieve bound}
+
+We include the elementary form of Brun's sieve needed here. Suppose
+that a finite set of $X$ objects has forbidden conditions indexed by
+the primes $p\le z$. For squarefree products $d$ of these primes,
+let the number satisfying all the conditions indexed by $p\mid d$ be
+\[
+ X\prod_{p\mid d}g(p)+E_d,\qquad
+ 0\le g(p)\le\min(2/p,2/3).
+\]
+There exists an absolute $C_1$ such that the count avoiding all
+conditions lies between
+\begin{equation}\label{sieve}
+ \tfrac12 X\prod_{p\le z}(1-g(p))-\sum_{d\le z^{C_1}}|E_d|
+ \quad\text{and}\quad
+ 2 X\prod_{p\le z}(1-g(p))+\sum_{d\le z^{C_1}}|E_d|.
+\end{equation}
+The error sums are over the indicated squarefree products.
+The same assertion holds if $X$ is a main term and the actual
+size is $X+E_1$.
+
+To see this, group the primes into blocks
+$z^{2^{-j-1}}<p\le z^{2^{-j}}$, $j\ge0$.
+The sum of the $g(p)$ in a block is bounded by an absolute
+constant, by Mertens' theorem. In each block truncate
+inclusion-exclusion at degrees $2(B+j)$ and $2(B+j)+1$,
+giving upper and lower functions $U_j,L_j$ for the indicator
+$S_j$ of avoiding the block. Then
+\[
+ \prod_j U_j-\sum_j(U_j-L_j)\prod_{i\ne j}U_i
+ \le\prod_j S_j\le\prod_j U_j ,
+\]
+by telescoping and $0\le S_j\le U_j$. In the independent model
+with probabilities $g(p)$, the mean of $S_j$ is bounded below
+by an absolute positive constant. The mean of $U_j-L_j$ is
+at most $C^{k_j}/k_j!$, where $k_j=2(B+j)+1$. Taking $B$ large
+makes the sum of these errors relative to the respective block
+means smaller than $1/4$. This proves the claimed constant
+factors for the main terms. Every modulus in the expansion is
+at most $z^{\sum_j k_j 2^{-j}}$, and each occurs at most once
+on either side, proving \eqref{sieve}.
+
+\begin{lemma}\label{mass}
+For $u$ large, the weights have the following bounds.
+\begin{enumerate}
+\item On an interval of length $P\ge u^\beta$ among integers
+$n\asymp u^2$, for each fixed $\beta>0$,
+$\sum\wt(n)\ll_\beta P$.
+\item For each fixed $0<c\le1$,
+$\sum_{u<\sqrt n<u+c}\wt(n)\gg cu$ for all sufficiently
+large $u$. The lower bound constant is independent of $c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first bound sieve by primes up to $u^\kappa$ with
+$\kappa<\eta$ sufficiently small in terms of $\beta$. Here
+$g(p)=1/p$, $E_d=O(1)$, and $u^{\kappa C_1}\le P^{1/2}$
+can be arranged. Apply Mertens' theorem and multiply by $O(\log u)$.
+
+For the second, sieve the lattice points $k$ in
+$u<|k|<u+c$ by the conditions $p\mid |k|^2$ for
+$p\le(2u)^{2\eta}$. The densities mod $p$ are
+\[
+ g(2)=1/2,\qquad
+ g(p)=
+ \begin{cases}
+ (2p-1)/p^2,&p\equiv1\pmod4,\\
+ 1/p^2,&p\equiv3\pmod4 .
+ \end{cases}
+\]
+Indeed there are two lines of solutions in the split case, and
+only the origin in the inert case. The product of $1-g(p)$ is
+comparable to $1/\log u$ by Mertens' theorem for arithmetic
+progressions \cite{Williams}. For $d\le u^{.01}$, the error term
+with $X$ the area of the annulus is $O(d^2(u/d)^{2/3})$, by
+using a translated disk estimate in each residue class. For
+completeness, the error for a translated disk of radius $v$
+is $O(v^{2/3})$ uniformly in the shift. Bound the indicator
+above and below by smoothing disks of radii $v\pm v^{-1/3}$
+at scale $v^{-1/3}$. The change of area is $O(v^{2/3})$.
+The nonzero terms in Poisson summation are bounded in sum by
+\[
+ C v^{1/2}\sum_{k\in\Z^2\setminus\{0\}}
+ |k|^{-3/2}(1+v^{-1/3}|k|)^{-4}\ll v^{2/3}
+\]
+using the usual Bessel bound for the disk transform.
+
+Take $\eta$ so small that $(2u)^{2\eta C_1}\le u^{.01}$.
+The sum of the errors is $o(u/\log u)$, and \eqref{sieve}
+gives $\gg cu/\log u$ survivors. Their squared norms have
+$O_\eta(1)$ representations by two squares, since the number
+of prime factors counted with multiplicity is bounded and
+$r_2(n)\le4\sum_{a\mid n}1$. Each surviving squared norm carries
+weight comparable to $\log u$.
+\end{proof}
+
+\subsection{Two affine forms}
+
+Fix a sufficiently small $\kappa>0$ with $\kappa<\eta/8$.
+For positive integers $A$ and $h\ne0$ let
+\begin{equation}\label{arith}
+ F(h)=\prod_{p\mid h}(1+2/p),\qquad
+ D_A(h)=\frac{A}{\varphi(A)}
+ \one_{\{(h,A_{\rm sm})=1\}} F(h),
+\end{equation}
+where $A_{\rm sm}$ is the product of the primes dividing $A$
+that are at most $r^\kappa$. The parameter $r$ will always
+be clear from the surrounding estimates.
+
+\begin{lemma}\label{forms}
+Suppose $r^{1/8}\le s\le r$ and $n\asymp r^2$, $m\asymp s^2$.
+On the primitive line
+\[
+ qn-a(n-m)=h,\qquad q\ge1,\quad (a,q)=1,\quad a(a-q)h\ne0 ,
+\]
+the sum of $\wt(n)\wt(m)$ over any interval of
+$P\ge r^{.0001}$ consecutive integer parameter values is
+$O(PD_A(h))$, with $A=|a(a-q)|$. For $n-m=l\ne0$ the
+analogous bound is $O(PF(l))$.
+\end{lemma}
+\begin{proof}
+The increments of $n,m$ are $a,a-q$. Sieve their product by
+primes up to $r^\kappa$. For $p\nmid Ah$ there are two
+forbidden classes, since the determinant of the two forms is
+$\pm h$. For $p\mid Ah$ there is at least one. If $p\mid(h,A)$
+all classes are forbidden and the sum vanishes. The same is
+true if there are two forbidden classes at 2. In all other
+cases the hypotheses of \eqref{sieve} hold. Compared to
+$(1-1/p)^2$ the loss at a prime with one forbidden class is
+$p/(p-1)$. This gives the factors in \eqref{arith}.
+The errors are $O(2^{\#\{p:p\mid d\}})$ per modulus, so for
+$\kappa$ sufficiently small their sum is $o(P/\log^2 r)$.
+Mertens' theorem gives the main bound after multiplication by
+$O(\log^2 r)$. For the translates $n,n-l$ the exceptional
+primes divide $l$, giving the second assertion. Upper bounds
+may always be applied to an enclosing parameter interval by
+counting the survivors of the same fixed sieve there.
+\end{proof}
+
+\subsection{Detection of the tail}
+
+Choose a disk $D_0$ of fixed radius $c_0\le1$ on which $S$
+has relative density sufficiently close to one. Translate $S$
+so that its center is 0, and put $A_0=S\cap D_0$. All estimates
+above apply to the translated set. For $|y|=r>R$ large and
+$t=R^{-.99}$,
+\begin{equation}\label{lower}
+ \int_{A_0}(\mu*\rho_t)(y-x)\dv x\gg1 .
+\end{equation}
+Indeed $\mu*\rho_t$ is uniformly bounded in $y-D_0$.
+Each shell contributes $O(\wt(n)/(rt))$ by arc length and
+the squared radii belong to an interval of length comparable
+to $rt\ge r^{.01}$. Apply Lemma~\ref{mass}(1). On the other
+hand the integral on all of $D_0$ is $\gg c_0^2$ by
+Lemma~\ref{mass}(2) and the arcs inside the concentric half disk
+for radii within $c_0/4$ of $r$. Both constants are independent
+of $c_0$ for sufficiently large $R$. Lebesgue differentiation
+therefore permits the required choice of $D_0$.
+
+\section{Local estimates for the circular average}\label{sec:local}
+
+Write $D$ for any fixed disk centered at the origin. Implicit
+constants may depend on $D$. For measurable $Y$ outside radius
+$R$ of area $M\le1$, put
+\[
+ Q_Y=\mu*\one_Y,\qquad Q_{Y,T}=Q_Y*\rho_{1/T},\qquad
+ Y_j=\{y\in Y:2^j\le |y|<2^{j+1}\}.
+\]
+Define the positive function
+\[
+ \cP_\tau(Y)=\sum_j Q_{Y_j,2^{j(2+\tau)}}.
+\]
+The parameter $\tau$ determines the smoothing relative to each
+annulus. We use four values of $\tau$.
+
+\begin{proposition}\label{local}
+Put $\pp=2.95$. For each column of the table
+\begin{equation}\label{table}
+\begin{array}{c|cccc}
+ i&0&1&2&3\\ \hline
+ \tau_i&.15&.236&.278&.311\\
+ e_i&1.8&.425&.385&.328
+\end{array}
+\end{equation}
+one has
+\begin{equation}\label{localestimate}
+ \|\cP_{\tau_i}(Y)\|_{L^2(D)}^2
+ \ll M^{2-1/\pp}+R^{-e_i} M .
+\end{equation}
+\end{proposition}
+
+We first prove a separate estimate for the part removed by
+smoothing. It also allows passage between the columns in
+\eqref{table}.
+
+\begin{lemma}\label{hf}
+Let $Y$ lie in an annulus of radii comparable to $r$,
+of radial width $W$, $1\le W\le Cr$. For $T\ge r^2$,
+\begin{equation}\label{high}
+ \|Q_Y-Q_{Y,T}\|_{L^2(D)}\ll (rW/T)^{1/2}|Y|^{1/2}.
+\end{equation}
+More generally, suppose $g$ is supported on $D$ with
+$\|g\|_2\ll1$ and
+\begin{equation}\label{testcondition}
+ \int_{|\xi|>N}(|\widehat g|^2+|\nabla\widehat g|^2)\dv\xi
+ \ll N^{-\gamma},\qquad N\ge1,\quad 0\le\gamma<1 .
+\end{equation}
+Then
+\begin{equation}\label{highpair}
+ |\langle g,Q_Y-Q_{Y,T}\rangle|
+ \ll (rW/T)^{1/2} T^{-\gamma/2}|Y|^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Truncate $\mu$ to the shell radii in the given annulus enlarged
+on both sides by the radius of $D$ plus two. This has no effect
+on the pairings. Its radial Fourier multiplier $M_0(u)$ satisfies
+\begin{equation}\label{unitbin}
+ \int_k^{k+1}|M_0(u)|^2\dv u\ll rW/k,\qquad k\ge1 .
+\end{equation}
+Indeed, the transform of $\sigma_{\sqrt n}$ is
+$J_0(2\pi u\sqrt n)$, a sum of the two leading exponentials
+$e^{\pm2\pi i u\sqrt n}$ with constant multiples of
+$u^{-1/2}n^{-1/4}$ as coefficients, up to $O((ru)^{-3/2})$.
+Use a fixed smooth compactly supported majorant translated
+to $[k,k+1]$ for the mean squares of the exponential sums,
+taking $u^{-1/2}$ outside. By Lemma~\ref{mass}(1) the sum of
+$\wt(n)n^{-1/4}$ in each unit interval of radii is $O(r^{1/2})$.
+A pair of such intervals separated by $b$ contributes at most
+$Cr(1+b)^{-2}$, by decay of the majorant's Fourier transform.
+There are $O(W)$ intervals. Including the factor $1/k$ gives
+\eqref{unitbin}, and the summed asymptotic error satisfies the
+same bound in mean square.
+
+On each ray bound the supremum of $|\widehat g|^2$ on a unit
+interval by a constant times the integral there of
+$|\widehat g|^2+|\nabla\widehat g|^2$. Apply \eqref{unitbin}
+and integrate over directions. On a dyadic frequency annulus
+$N\le|\xi|<2N$, $N\ge1$, this gives
+\[
+ \int |M_0(|\xi|)(1-\widehat\rho(\xi/T))\widehat g(\xi)|^2\dv\xi
+ \ll rW N^{-1-\gamma}\min(1,(N/T)^4),
+\]
+using the evenness of $\rho$. The sum is $O(rW T^{-1-\gamma})$.
+Below frequency one, $|M_0|\ll rW$ gives the same conclusion
+since $T\ge r^2$. Cauchy--Schwarz and Plancherel now give
+\eqref{highpair}. For $\gamma=0$ condition \eqref{testcondition}
+holds uniformly for $g$ in the unit ball of $L^2(D)$, giving
+\eqref{high} by duality.
+\end{proof}
+
+\section{Geometry of two circles}\label{sec:geometry}
+
+We turn to the proof of Proposition~\ref{local}. By positivity it
+suffices to work with finitely many annuli. The squared norm in
+\eqref{localestimate} is a double integral over $Y\times Y$.
+For the moment omit the smoothing. For centers $y,z$ ordered by
+$r=|y|\ge s=|z|$, introduce
+\[
+ w=|y-z|,\quad e=(y-z)/w,\quad
+ u=e\cdot y,\quad d=|y-u e|,\quad l_0=r^2-s^2 .
+\]
+The diagonal $w=0$ may be omitted. Thus $d$ is the distance of
+the origin to the line of centers, $l_0=2uw-w^2$, and
+$(u-w)^2=s^2-d^2$. Suppose that $x\in D$ has
+\[
+ n=|y-x|^2,\qquad m=|z-x|^2,\qquad l=n-m.
+\]
+The squared distance of $x$ to the line of centers is
+\begin{equation}\label{quad}
+ v^2=n-G(l),\qquad G(l)=\frac{(l+w^2)^2}{4w^2}.
+\end{equation}
+Indeed, $e\cdot(y-x)=(l+w^2)/(2w)$. In particular
+\begin{equation}\label{strip}
+ |l-l_0|\le Cw,\quad |v-d|\le C,\quad
+ |n-r^2|\le Cr,\quad |m-s^2|\le Cs
+\end{equation}
+for a constant depending only on $D$.
+
+The absolute Jacobian of $x\mapsto(n,m)$ is $4wv$. Also
+$\sigma_{\sqrt n}$ has distributional density
+$\pi^{-1}\delta(|x|^2-n)$. Consequently the unsmoothed kernel
+is bounded by
+\begin{equation}\label{kernel}
+ K(y,z)=\frac Cw\sum_{\substack{n,m\ {\rm integers}\\
+                         \eqref{strip},\ v>0}}
+                 \frac{\wt(n)\wt(m)}{v},
+\end{equation}
+where $v$ is from \eqref{quad} and only real $v$ contribute.
+To justify this calculation, integrate first against test functions
+of $y,z$. The two squared-distance constraints in $(x,y,z)$
+are regular because their gradients in $y,z$ are independent.
+At each $x$ they give independent circular measures in $y-x,z-x$,
+so the parallel configurations $v=0$ have measure zero. On
+the complement one may change variables in $x$, with at most
+two preimages. This proves the bound for the measure on the
+two centers, and then for arbitrary nonnegative inputs.
+
+\subsection{Effect of smoothing}
+
+The actual kernel in \eqref{localestimate} is an average in
+the two centers independently, at scales comparable to
+$r^{-2-\tau},s^{-2-\tau}$, where $\tau$ is the chosen entry
+of \eqref{table}. Use primes for the shifted centers and the
+parameters calculated from them. We split the kernel
+\emph{before averaging} by whether $d'>C_0$ or $d'\le C_0$,
+with $C_0$ a sufficiently large fixed constant compared to the
+radius of $D$.
+
+For $d'>C_0$ use \eqref{kernel} at the shifted centers directly,
+ordering them by their shifted radii. Here $v'\asymp d'$.
+In integrated bounds the two copies of $\one_Y$ are replaced
+by sums of their individually smoothed annular pieces. Each sum
+has integral $M$ and is bounded by a constant, since the enlarged
+annuli have bounded overlap. Thus it suffices in this part to treat
+the unsmoothed kernel with $d>C_0$.
+
+For $d'\le C_0$ we estimate the average in terms of the original
+centers. First suppose $w\ge1$. The change in $d$ is
+$O((r/w)s^{-2-\tau}+r^{-2-\tau})=o(1)$ since either
+$w\asymp r$ or $s\asymp r$. Hence $d\le C_0+1$.
+The conditions involving $l,n,m$ in \eqref{strip} hold with
+enlarged constants. The change in $w$ has density
+$O(s^{2+\tau})$ on an interval of length $O(s^{-2-\tau})$,
+as follows by fixing the displacement of $y$ and using a coordinate
+along the line of centers for the displacement of $z$. At fixed $l$,
+\[
+ \left|\partial_w G(l)\right|
+   =\frac{|w^2+l|\,|w^2-l|}{2w^3}\asymp\frac{rs}{w}
+\]
+on this interval, since $|u|\asymp r$ and $|u-w|\asymp s$.
+Set
+\begin{equation}\label{bstar}
+ b_*^2=\frac{r}{w s^{1+\tau}},\qquad t=n-G(l).
+\end{equation}
+The variation of $G(l)$ has density $O(b_*^{-2})$ and
+support within $O(b_*^2)$ of its original value.
+Averaging the inverse square root on the positive side gives
+the majorant
+\begin{equation}\label{smoothkernel}
+ K_\tau(y,z)=\frac Cw
+ \sum_{\substack{|l-l_0|\le Cw,\ -Cb_*^2\le t\le C\\
+                 |n-r^2|\le Cr,\ |m-s^2|\le Cs}}
+ \frac{\wt(n)\wt(m)}{\max(b_*,\sqrt{t_+})}.
+\end{equation}
+Here $t_+=\max(t,0)$, and $b_*$ is bounded for $w\ge1$.
+For $t\gg b_*^2$ with a sufficiently large implied constant the
+inverse square root is comparable to $t^{-1/2}$. In the remaining
+range integrate the singularity over an interval of length
+$O(b_*^2)$. We handle $w<1$ separately below.
+
+\subsection{Bounds required of the kernels}
+
+In the next sections we seek bounds for ordered kernels of the form
+\begin{equation}\label{target}
+ K_{\rm part}(y,z)\le C+E_y(z)+B_y(z),\qquad
+ \|E_y\|_{L^\pp(\dv z)}\ll1,\quad
+ \|B_y\|_{L^1(\dv z)}\ll r^{-1.8}.
+\end{equation}
+The terms may be taken nonnegative. The bounds are uniform in
+$y$, on $R/2\le s\le r$, with $R$ sufficiently large.
+We prove \eqref{target} for the following parts.
+\begin{enumerate}
+\item The unsmoothed part $d>C_0$, for all $w$.
+\item The average of the part $d'\le C_0$ for $\tau=.15$,
+for all $w$.
+\item The average of the part $d'\le C_0$ for each of the other
+three $\tau$ in \eqref{table}, restricted to
+$w\ge r^{\tau/.328}$.
+\end{enumerate}
+Indeed the integral of \eqref{target} against densities bounded
+by a constant and of mass $M$ is
+$O(M^{2-1/\pp}+R^{-1.8}M)$ by H\"older's inequality, since
+$M\le1$. For the unsmoothed part we may always discard the
+restriction on $w$ before integrating.
+
+\subsection{Centers at different radial scales}
+
+Suppose $s<r^{1/8}$, so $w\asymp r$. If $d>cs$ for a fixed
+small $c>0$, the denominator $wd\gg rs$ in \eqref{kernel}
+suffices by summing separately over the $O(r)$ and $O(s)$
+intervals in \eqref{strip} using Lemma~\ref{mass}(1).
+Otherwise fix $m$ and consider
+\[
+ T(n)=n-G(n-m).
+\]
+At $l_0$ the derivative is $1-u/w$, of absolute value
+comparable to $s/r$ because $|u-w|=\sqrt{s^2-d^2}$.
+It varies by $O(1/r)$ throughout $|l-l_0|\le Cw$.
+For $d>C_0$ the admissible $n$ thus lie in an interval of
+length $O(rd/s)$. For \eqref{smoothkernel} on a dyadic layer
+$\max(b_*,\sqrt{t_+})\asymp b$ they lie in an interval of
+length $O(rb^2/s)$, where the bottom layer includes the negative
+$t$. These upper lengths are large powers of $r$ even for
+$b=b_*$, since $r b_*^2/s\asymp r/s^{2+\tau}$.
+Apply Lemma~\ref{mass}(1) in $n$, then in $m$ over its $O(s)$
+interval. This gives $O(1)$ for the first case and $O(b)$
+per layer in the second. Summing over $b$ proves
+\eqref{target} here.
+
+\section{Divisor factors and nearby centers}\label{sec:divisor}
+
+We now assume $s\ge r^{1/8}$. The following elementary bound
+will be used twice to control the large prime factors in
+\eqref{arith}.
+
+\begin{lemma}\label{taildiv}
+Fix $0<\delta_0<1$, $c>0$, and $B,N>0$. Let $H\ge1$,
+$L=c\log(2+H)$, and put
+\[
+ T(h)=\sum_{\substack{p\mid h\\p>L}}\frac1p
+ \qquad (0<|h|\le r^5).
+\]
+There exists a constant $C_2$ depending only on the fixed
+parameters such that on every interval $I$ of length
+$J\ge r^{\delta_0}$,
+\begin{equation}\label{taildivineq}
+ \sum_{\substack{h\in I,\ 0<|h|\le r^5\\T(h)>C_2}}
+ e^{B T(h)}\ll J(2+H)^{-N}.
+\end{equation}
+In particular, for $F$ in \eqref{arith} the average of $F(h)^B$
+over the nonzero integers of such an interval in $[-r^5,r^5]$
+is bounded.
+\end{lemma}
+\begin{proof}
+Prime factors exceeding $r^{\delta_0/8}$ contribute at most a
+bounded amount to $T(h)$ since their number is at most
+$40/\delta_0$. Group the remaining distinct prime factors
+larger than $L$ into $O_{\delta_0}(1)$ groups with products
+at most $r^{\delta_0/2}$. This follows by greedy partition of
+their logarithms, whose sum is at most $5\log r$. If $T(h)$
+is above a sufficiently large constant, one group captures
+at least $c_{\delta_0}T(h)$ of this sum of reciprocals, for
+some $c_{\delta_0}>0$.
+For $Z\ge1$, the exponential of $Z$ times the reciprocal sum
+on any such group is at most
+\[
+ \sum_{\substack{d\mid h,\ d\le r^{\delta_0/2}\\
+          d\ {\rm squarefree},\ p\mid d\Rightarrow p>L}}
+ \prod_{p\mid d}(e^{Z/p}-1).
+\]
+The mean of this expression on $I$ is at most
+$2\prod_{p>L}(1+(e^{Z/p}-1)/p)$, since $d\le J$.
+Take $Z=\max(L,Z_0)$ for a sufficiently large fixed $Z_0$.
+The product is bounded by convergence for bounded $Z$ and by
+$L\sum_{p>L}p^{-2}\ll1$ when $Z=L$ is large.
+Choose $Z_0$ such that $c_{\delta_0}Z_0\ge2B$ and then take
+$C_2$ large enough that
+$(c_{\delta_0}Z-B)C_2\ge N\log(2+H)$.
+This proves \eqref{taildivineq}. The last assertion follows by
+taking $H$ fixed, since $F(h)^B\ll_{B,H}\exp(2BT(h))$.
+\end{proof}
+
+\subsection{The case of large line distance}
+
+Assume $d\ge r^{.001}$. For fixed $l$ the interval for $n$
+in \eqref{kernel} has length $O(d)$, since $|v-d|\le C$.
+Lemma~\ref{forms} applied to $n,n-l$ bounds the kernel by
+\begin{equation}\label{lavg}
+ \frac Cw\sum_{|l-l_0|\le Cw}F(l),\qquad F(0):=\log^2 r .
+\end{equation}
+The value at zero uses the trivial individual bound on the weights.
+Use dyadic ranges $W\le w<2W$. When $W\ge r^{.01}$,
+Lemma~\ref{taildiv} bounds \eqref{lavg} uniformly, since the
+single term $l=0$ is harmless.
+
+For $W<r^{.01}$, the pushforward of area in the disk of radius
+$2W$ about $y$ by $l_0=r^2-|z|^2$ has density $O(W/r)$ on an
+interval of length $O(rW)$. This follows in coordinates parallel
+and perpendicular to $y$ by the derivative in the first coordinate.
+
+First consider $1\le W<r^{.01}$. The product in $F(l)$ over
+$p\le c\log(2+W)$ has bounded mean in every interval of length
+comparable to $W$. Indeed for small fixed $c$ its period is
+$O((2+W)^{1/2})$ by the elementary Chebyshev bound, and its
+complete mean is at most $\prod_p(1+2/p^2)$. Put $H=W$ in
+Lemma~\ref{taildiv}. Except on the set $T(l)>C_2$ of that lemma,
+the remaining factor is bounded. For the exceptional terms
+use Jensen's inequality in \eqref{lavg}. Each $l$ is active
+on a set of $z$ of area $O(W^2/r)$ by the pushforward bound.
+The $\pp$th power integral of the exceptional part is therefore
+at most
+\[
+ C\frac{W}{r}
+ \sum_{\substack{0<|l|\le C rW\\T(l)>C_2}} F(l)^\pp
+ \ll_N W^2(2+W)^{-N}
+\]
+for any fixed $N$, increasing $C_2$ as necessary. Here we used
+the crude pointwise bound $(2+W)^2$ up to a constant for the
+small-prime part and absorbed its power by taking a larger
+exponent in \eqref{taildivineq}. The term at zero contributes
+at most $C(W^2/r)(\log^2r/W)^\pp$. Both bounds sum over dyadic
+$W$.
+
+Next take $W<1$. At most a bounded number of $l$ contribute for
+each $z$. If $rW\ge r^{.01}$, the $\pp$th power integral
+from nonzero $l$ is at most
+\[
+ C W^{-\pp}\frac{W^2}{r}
+ \sum_{0<|l|\le CrW}F(l)^\pp\ll W^{3-\pp}.
+\]
+For $c_1/r\le W<r^{-.99}$ use $F(l)\ll_\epsilon r^\epsilon$
+instead, which follows by separating the finitely many primes
+with $1+2/p>p^\epsilon$. The sum remains bounded for sufficiently
+small $\epsilon$ since $\pp<3$. For $l=0$ and $W\ge c_1/r$ the
+bound $O(W^{2-\pp}\log^{2\pp}r/r)$ for the $\pp$th power
+integral is also summable. When $W<c_1/r$ for sufficiently small
+fixed $c_1$, only $l=0$ can occur. Its total $L^1(\dv z)$
+contribution is at most
+\[
+ C\log^2r\sum_{W<c_1/r}\frac W r
+ \ll r^{-2}\log^2 r .
+\]
+This is the term $B_y$ of \eqref{target}.
+
+\subsection{The case of very close centers}
+
+Suppose $w<1$ and $d<r^{.001}$. In polar coordinates for $y-z$
+the angular range has length $O(r^{-.999})$. At fixed direction
+$u$ is constant with $|u|\asymp r$. Because $l_0=2uw-w^2$, the
+condition $|l-l_0|\le Cw$ at a given $l$ restricts $w\asymp W$
+to length $O(W/r)$. The relevant $l$ are nonzero, whence
+$W\gtrsim1/r$, and there are $O(rW)$ of them. Multiplying by
+the polar Jacobian, the area at this dyadic scale is
+\begin{equation}\label{tinyarea}
+ O(W^3r^{-.999}).
+\end{equation}
+For the unsmoothed part $d>C_0$, the crude bound
+$O(\log^2r/W)$ follows by counting $O(d)$ values of $n$ per
+$l$. Its $\pp$th power integral is bounded on summing
+\eqref{tinyarea}.
+
+For the part with $d'\le C_0$ only $\tau=.15$ is needed here.
+The argument just given at the shifted centers shows that
+$w'\gtrsim1/r$ for any contribution in this range. Hence
+$w\asymp w'$, the change of $d$ is
+$O(r^{-1-\tau}/w)=o(1)$, and the change of $l_0$ is
+$O(r^{-1-\tau})=O(W)$. In particular \eqref{tinyarea} applies
+to the original centers with enlarged constants.
+The averaging leading to \eqref{smoothkernel} applies if
+$b_*\le1$. If $b_*>1$, only $O(b_*^2)$ values of $n$ can
+contribute per $l$, each with averaged singular factor
+$O(b_*^{-2})$ because $0<v'\le C$. In both cases the bound is
+\[
+ \frac{C\log^2r}{W}(1+r^{.075}\sqrt W).
+\]
+Its $\pp$th power is summable using \eqref{tinyarea}.
+This argument applies solely to $d'\le C_0$. In particular
+when $w$ is smaller than the smoothing scale, a large rotation
+of the line of centers under the shifts causes no difficulty,
+since all possible contributions then belong to $d'>C_0$.
+
+\section{Lattice points close to a quadratic curve}\label{sec:quad}
+
+We are left with $s\ge r^{1/8}$, $d<r^{.001}$, and
+$w\asymp W\ge1$. In the smoothed part $d$ is bounded by
+$C_0+1$. We first assume $W\gtrsim r^{.48}$. In the smoothed
+part use the cutoffs of Section~\ref{sec:geometry}, so that
+\begin{equation}\label{bmin}
+ b_*\gtrsim W^{-.664}.
+\end{equation}
+Indeed \eqref{bstar} gives $b_*^2\gtrsim W^{-1}r^{-\tau}$.
+For $\tau=.15$ use $.15/.48<.328$, and for the other values
+use $W\gtrsim r^{\tau/.328}$. Those three restrictions each
+imply $W\gtrsim r^{.48}$.
+
+\subsection{Lines of rational slope}
+
+Write $\alpha_0=G'(l_0)=u/w$. Choose integers $a,q$, $q>0$,
+minimizing
+\begin{equation}\label{dirichlet}
+ J=q+W|q\alpha_0-a|\ll\sqrt W.
+\end{equation}
+The bound follows by Dirichlet approximation, and a minimizing
+pair has $(a,q)=1$. Put
+\[
+ L=1+W|\alpha_0-a/q|,\qquad D_*=1+d,
+ \qquad q(L+D_*)\le H<2q(L+D_*),
+\]
+where $H$ is dyadic. Thus $J=qL$. Sort the integer points
+$(l,n)$ by the value $h=qn-a l$. All possible values satisfy
+\begin{equation}\label{hstrip}
+ |h-h_0|\le CH,\qquad h_0=qr^2-a l_0 .
+\end{equation}
+Indeed $G(l_0)=r^2-d^2$, the quadratic remainder of $G$ on
+$|l-l_0|\le Cw$ is bounded, and $n-G(l)=d^2+O(D_*)$.
+On each line the index $l$ runs in an arithmetic progression
+of step $q$ and
+\[
+ n-G(l)=t_h(l):=\frac{h+a l}q-G(l).
+\]
+
+For the unsmoothed part $d>C_0$, the restrictions
+$|l-l_0|\le Cw$ and $|\sqrt{t_h(l)}-d|\le C$ give at most
+two intervals of total length $O(WD_* /(L+D_*))$.
+In fact for $L$ larger than a fixed constant the derivative
+of $t_h$ has absolute value comparable to $L/W$, and we
+always have length $O(W)$. Thus dividing this length by $q$
+and including the factor $1/(wv)$ in \eqref{kernel} gives
+$O(1/H)$.
+
+For the smoothed part the corresponding integral estimate is
+\begin{equation}\label{lineint}
+ \frac1{Wq}\int_{\substack{|l-l_0|\le Cw\\
+               -Cb_*^2\le t_h(l)\le C}}
+ \frac{\dv l}{\max(b_*,\sqrt{t_h(l)_+})}
+ \ll \frac1{qL}\asymp\frac1H .
+\end{equation}
+For large $L$ change variables to $t_h(l)$. For bounded $L$
+complete the square to write
+$t_h(l)=\gamma_0-(l-l_c)^2/(4w^2)$. The integral of the
+positive inverse square root over its full positivity interval,
+when nonempty, is $2\pi w$. The negative strip has length
+$O(Wb_*)$ by the same quadratic formula. This is where the
+sign of the curvature relative to the singularity is important.
+
+\subsection{Applying the sieve to the lines}
+
+Since $|u|\asymp r$, we have $a\ne0$. If $a=q$ then $q=1$,
+$h=m$ is constant on each line, and
+$L\asymp s$ since $|u-w|\asymp s$. Here $H\asymp s$.
+We use Lemma~\ref{mass}(1) for $n$ on a long interval,
+keeping $\wt(h)$ as the other factor. The sum of $\wt(h)$
+over the outer interval of length $O(H)$ is $O(H)$ by
+the same lemma.
+
+If $a\ne q$ we claim that $h\ne0$ for every contributing pair.
+At $l=l_0$ we have
+\[
+ |r^2-\alpha_0 l_0|=|d^2+u(w-u)|\asymp rs .
+\]
+The change in $n-\alpha_0 l$ over the strip is $O(r)$.
+The equation $qn=a l$ would thus imply $s\ll\sqrt W$ by
+$|l|\ll rW$ and $|\alpha_0-a/q|\ll W^{-1/2}$. Then
+$w\asymp r$, $|a|\ll\sqrt W$, and $m/n\ll1/W$. This conflicts
+with $m/n=(a-q)/a\ge1/|a|$. Hence Lemma~\ref{forms} applies.
+
+On the intervals for the unsmoothed part use the sieve for
+progressions containing at least $r^{.0001}$ parameter values.
+For shorter progressions the cost of the crude bound, summed
+over all lines, is at most
+\[
+ C\,\frac{H\, r^{.0001}\log^2 r}{W D_*}\ll1 ,
+\]
+since $H/D_*\ll\sqrt W$. For the long intervals the point
+count is bounded by a constant times length divided by $q$,
+before applying the sieve factor. Their contribution is bounded
+by a constant in the $a=q$ case, and otherwise by
+\begin{equation}\label{hav}
+ \frac{C}{H}\sum_{\substack{0<|h|\le r^5\\|h-h_0|\le CH}}
+ D_A(h),\qquad A=|a(a-q)|\ll(qr/W)^2 .
+\end{equation}
+
+In \eqref{lineint} use dyadic layers on which $\max(b_*,\sqrt{t_h(l)_+})$ is
+comparable to $b$. Start at $b=b_*$, including the negative
+strip there. Each line meets each layer in
+at most two intervals before further restrictions. The long progressions
+give the same bound \eqref{hav} or $O(1)$ as before. Indeed
+the sum over layers of the interval lengths divided by $Wqb$
+is bounded by \eqref{lineint} up to a constant. On one layer
+the crude bound for all short progressions costs at most
+\[
+ C\,\frac{Jr^{.0001}\log^2 r}{Wb} .
+\]
+We use this bound if $J\le W^{-.001}Wb$, giving a power saving
+since $W\gtrsim r^{.48}$. Its sum over $O(\log W)$ layers
+is bounded.
+
+\subsection{The thinnest layers}
+
+Suppose now $J> W^{-.001} Wb$. Then $b\ll W^{-.499}$ by
+\eqref{dirichlet}. We bound the entire layer without the sieve.
+If two points have index difference $k$ then
+\[
+ \|k\alpha_0\|_{\R/\Z}\ll |k|/W+b^2,
+\]
+by the variation of $G'$ and the thickness of the layer.
+Distinct points have $k\ne0$ because $b$ is small. Taking
+$q=|k|$ in the minimization \eqref{dirichlet} gives
+$J\ll |k|+Wb^2$. Since $Wb^2/J\ll W^{.001}b=o(1)$, we have
+\begin{equation}\label{spacing}
+ |k|\gtrsim J .
+\end{equation}
+
+Split the index range into $O(W^{1/3})$ intervals of length
+at most $c W^{2/3}$ for sufficiently small fixed $c$.
+In each interval the layer is contained in a parallelogram
+bounded by two verticals and two lines parallel to a tangent
+of $G$. Its area is $O(c^3+cW^{2/3}b^2)$ by Taylor's formula.
+This is less than $1/2$, so all integer points in it are collinear
+because a nondegenerate lattice triangle has area at least $1/2$.
+For a nonvertical line, the portion satisfying
+$|n-G(l)|\le C b^2$ has horizontal projection in at most two
+intervals of total length $O(W b)$, by completing the square.
+A vertical line gives at most one point. Using \eqref{spacing},
+the total number of points in the layer is
+\[
+ O\big(W^{1/3}(1+W b/J)\big)=O(W^{1/3+.001}).
+\]
+Its contribution is thus
+\[
+ \ll\log^2 r\,\frac{W^{1/3+.001}}{Wb}.
+\]
+Since $1/3+.001<1-.664$, \eqref{bmin} gives a power saving
+even after summing the layers. This completes the reduction
+to a constant plus \eqref{hav}.
+
+\subsection{The arithmetic average over lines}
+
+We show that \eqref{hav} is bounded by a constant plus a function
+with uniformly bounded $L^\pp(\dv z)$ norm for fixed $y$.
+Put $b_0=c\log(2+H)$ for small fixed $c$. Then $b_0\le r^\kappa$
+for $r$ large, since $H\ll r^2$. The product in $D_A(h)$
+at primes up to $b_0$ has bounded mean in the interval
+\eqref{hstrip}. In fact its period is $O((2+H)^{1/2})$.
+In the complete mean each factor $p/(p-1)$ at $p\mid A$ is
+canceled by the exclusion of the residue $h=0\bmod p$.
+The other prime factors have complete means $1+2/p^2$.
+For this upper bound one may include $h=0$ in the small-prime
+product, evaluating it by its residues.
+
+If $H\ge(r/W)^{1/10}$, the remaining factor from $A/\varphi(A)$
+is bounded. Indeed $\log(2+A)\ll\log(2+H)$ by \eqref{hav},
+so $\sum_{p\mid A,\ p>b_0}1/p\ll1$. Otherwise we allow a loss
+\begin{equation}\label{totloss}
+ O\big((1+\log^+(r/W))^2\big)
+\end{equation}
+by the elementary bound $A/\varphi(A)\ll1+\log(2+A)$ and
+$q\le H$. Here $\log^+ t=\max(0,\log t)$.
+The remaining $h$ factor is bounded by $e^{2T(h)}$ in the
+notation of Lemma~\ref{taildiv}, with its $H$ equal to our
+dyadic $H$. The part where $T(h)\le C_2$ therefore has bounded
+average, up to \eqref{totloss} in the indicated range.
+For $H\ge r^{.01}$ there is no larger $T(h)$ for sufficiently
+large fixed $C_2$, since $\log |h|\le5\log r$.
+
+Here are the measure estimates justifying both the loss
+\eqref{totloss} and the removal of the exceptional $h$.
+Fix dyadic $W,H$, and set $U=W/r$. At fixed sign of $u$ use
+coordinates $(w,d)$ for $z$. The area element is at most
+$C U\dv w\dv d$, counting the two possible orientations,
+since in polar coordinates for $y-z$ it is $w\dv w\dv d/|u|$.
+For each $q\le H$ there are $O(q/U)$ possibilities for $a$
+since $|a|\asymp q/U$. For each fixed $d$ the condition
+\[
+ |a w/q-u|\ll H
+\]
+restricts $w$ to length $O(UH)$, and $0\le d\le H$.
+Thus even counting overlaps the total area is at most
+\begin{equation}\label{resarea}
+ C U H^4 .
+\end{equation}
+For $H<U^{-1/10}$ the sum of this bound times any fixed power
+of \eqref{totloss} over dyadic $H,W$ is bounded. This proves
+the needed integrability of the loss on the nonexceptional part.
+
+For the exceptional part take $H<r^{.01}$. Fixing
+$W,H,q,a,d$ and the sign of $u$, we have
+\[
+ h_0=qr^2-a(2uw-w^2),\qquad
+ \left|\frac{\dv h_0}{\dv w}\right|=2|a|\,|u-w|.
+\]
+On any nonempty relevant interval, $|u-w|\asymp s\ge r^{1/8}$
+up to an absolute factor, and this quantity changes by only
+$O(UH)$ if we enlarge the interval to length comparable to $UH$.
+Consequently $h_0$ is monotone there, its derivative is
+comparable throughout, and the image interval has length
+comparable to $q s H\gg r^{1/8}$, with $s$ taken at any
+admissible point of the interval.
+
+Apply Jensen's inequality to the average over $h$ in
+\eqref{hav}. Up to a constant and the $\pp$th powers of
+\eqref{totloss} and $(2+H)^2$ for the small-prime product,
+we need the integral in $w$ of
+\[
+ \frac1H\sum_{\substack{|h-h_0|\le CH,\ 0<|h|\le r^5\\T(h)>C_2}}
+ e^{2\pp T(h)} .
+\]
+After changing variables to $h_0$, each $h$ occurs on an interval
+of length at most $2CH$. Use Lemma~\ref{taildiv} with
+$\delta_0=.1$ on the image interval enlarged by $CH$ at both
+ends. Changing back proves that this integral is
+$O_N(UH(2+H)^{-N})$ with $N$ as large as desired by choosing
+the fixed $C_2$ accordingly. Summing as in \eqref{resarea}
+and absorbing the polynomial in $H$, the $\pp$th power integral
+of the exceptional part is bounded by
+\[
+ C_N U H^4 (1+\log^+(1/U))^{2\pp}(2+H)^{-N}.
+\]
+The sum over $W,H$ converges uniformly for sufficiently large $N$.
+This proves \eqref{target} in the indicated ranges.
+
+\subsection{The remaining narrow tube}
+
+It remains to handle $1\le W\le r^{.48}$ when $d<r^{.001}$.
+The area in $z$ is $O(W^2 r^{-.999})$ by polar coordinates.
+For $d>C_0$ in the unsmoothed part, count the $O(W)$ indices
+and $O(d)$ values of $n$ per index in \eqref{kernel}.
+This gives $O(\log^2 r)$ pointwise.
+
+For the smoothed part only $\tau=.15$ is required.
+Use the geometric bounds above without the sieve.
+The terms from the lengths in \eqref{lineint}, summed over
+$O(J)$ lines, are bounded by a constant before the weights.
+The error from counting points in progressions on one layer is
+$O(J/(Wb))$. When $J\le Wb$ this is enough. When $J>Wb$,
+the collinearity argument gives $O(W^{1/3})$ points, since
+now $W b/J<1$. This yields $O(W^{-2/3}/b)$ instead. For
+bounded $W$ the latter estimate follows directly by counting.
+Using $b_*\asymp W^{-1/2}r^{-.075}$, we obtain
+\[
+ K_\tau(y,z)\ll \log^3r\,(1+r^{.075}W^{-1/6}).
+\]
+The $\pp$th powers are uniformly integrable over the tube,
+including all dyadic $W$ in it, since
+\[
+ -.999+2(.48)<0,\qquad
+ -.999+.075\pp+.48(2-\pp/6)<0.
+\]
+This finishes the proof of all three kernel bounds
+\eqref{target}.
+
+\section{Assembly across smoothing scales}\label{sec:assemble}
+
+\begin{proof}[Proof of Proposition~\ref{local}]
+For the first column of \eqref{table}, integrate the two
+parts of \eqref{target} as in Section~\ref{sec:geometry}.
+For each later column the same calculation bounds the
+contribution of all pairs with $w\ge r^{\tau_i/.328}$.
+The remaining pairs have comparable radii, with radial
+difference at most $r^{\tau_i/.328}$.
+
+On each dyadic range $r\asymp r_0=2^j$ cover these remaining
+pairs of radii by squares $I\times I$ of side
+$O(r_0^{\tau_i/.328})$, with $I$ contained in a fixed enlargement
+of the dyadic range. For example take intervals of length
+four times an upper bound for the difference, with consecutive
+left endpoints separated by that bound. The family has bounded
+overlap as intervals, also after collecting the dyadic ranges.
+Write $Y_I=Y\cap\{y:|y|\in I\}$. Positivity bounds the remaining
+contribution by
+\[
+ \sum_I\|\cP_{\tau_i}(Y_I)\|_{L^2(D)}^2.
+\]
+Replace $\tau_i$ by $\tau_{i-1}$ on each piece. By
+\eqref{high} at both scales, applied to the boundedly many
+dyadic annuli meeting $I$, the cost is a factor of two on
+the new squared norm and an error
+\[
+ O\left(r_0^{-1+\tau_i/.328-\tau_{i-1}}|Y_I|\right).
+\]
+The powers $1-\tau_i/.328+\tau_{i-1}$ are respectively greater
+than $.430$, $.388$, and $.329$, so the total error is
+$O(R^{-e_i}M)$. Finally
+\[
+ \sum_I\|\cP_{\tau_{i-1}}(Y_I)\|_{L^2(D)}^2
+ \le \left\|\sum_I\cP_{\tau_{i-1}}(Y_I)\right\|_{L^2(D)}^2
+ \ll \|\cP_{\tau_{i-1}}(Y)\|_{L^2(D)}^2
+\]
+by positivity, linearity in the input indicator, and bounded
+overlap. Since $e_{i-1}>e_i$, induction gives
+\eqref{localestimate}.
+\end{proof}
+
+\section{Power decay and contradiction}\label{sec:iteration}
+
+Take any sufficiently large real $R$ and write
+\[
+ Y=S\setminus B(0,R),\qquad g=\one_{A_0}*\rho_t-\one_{A_0},
+ \qquad t=R^{-.99}.
+\]
+The support of $g$ is in $B(0,2)$, so a fixed disk of radius
+four suffices for all local estimates below. By \eqref{lower}
+and \eqref{vanish},
+\begin{equation}\label{pair}
+ m(R)\ll \langle g,Q_Y\rangle .
+\end{equation}
+Indeed, the term with $\one_{A_0}$ is zero and the term with
+$\one_{A_0}*\rho_t$ is at least a constant times $|Y|$ by
+Fubini. One may truncate at a finite outer radius throughout
+and pass to the limit, using positivity of the two terms
+separately. All dyadic sums below have $2^j\ge R/2$, allowing
+a partial first annulus.
+
+\subsection{An initial power bound}
+
+By \eqref{initialtrans} and Jensen's inequality,
+\[
+ \|g\|_2^2\ll m(R^{.36})+R^{-\delta}.
+\]
+The first column of Proposition~\ref{local} and
+Lemma~\ref{hf} give
+\[
+ \|Q_Y\|_{L^2(D)}^2\ll m(R)^{2-1/\pp}+R^{-.15}m(R).
+\]
+For the latter assertion, sum the norms of the differences
+in \eqref{high} with $r=W=2^j$ and $T=r^{2.15}$,
+using Cauchy--Schwarz and $\sum_j |Y_j|=m(R)$.
+From \eqref{pair}, after squaring and dividing by $m(R)$
+if positive, we obtain
+\[
+ m(R)\ll \big(m(R^{.36})+R^{-\delta}\big)
+ \big(m(R)^{1-1/\pp}+R^{-.15}\big).
+\]
+Young's inequality and monotonicity give, for some $\delta'>0$,
+\begin{equation}\label{firststep}
+ m(R)\ll m(R^{.35})^\pp+R^{-\delta'}.
+\end{equation}
+We have slightly weakened the scale exponent here.
+
+It follows that $m(R)\ll R^{-\alpha}$ for some $\alpha>0$.
+To see this, take $b>0$ small enough that the implicit constant
+times $b^\pp$ is at most $b/2$. Choose $R_0$ large so that
+$m(R_0)\le b/2$ and the power error in \eqref{firststep} is
+at most $b R^{-\delta'/2}/2$ for $R\ge R_0$. Then take
+$\alpha\le\delta'/2$ so small that $R_0^{\alpha/.35}\le2$.
+The bound $m(R)\le bR^{-\alpha}$ holds on
+$[R_0,R_0^{1/.35}]$ and extends inductively by
+\eqref{firststep}, since $.35\pp>1$.
+
+\subsection{Increasing the exponent}
+
+Assume now that $m(R)\ll R^{-\alpha}$ with
+$0<\alpha\le2.01$, and put $\gamma=.369\alpha<1$.
+By \eqref{bettertrans},
+\begin{equation}\label{testnorms}
+ \|g\|_2^2\ll R^{-.99\gamma},\qquad
+ \|g-g*\rho_{1/N}\|_2^2\ll N^{-\gamma}\quad(N\ge1).
+\end{equation}
+Also $g$ satisfies \eqref{testcondition} uniformly in $R$.
+Indeed, $\|\Delta_u h\|_2^2\ll |u|^\gamma$ for
+$h=\one_{A_0},g,x_1g,x_2g$ by \eqref{bettertrans},
+the disk difference bound and compact support. Average over
+$|u|\le1/N$ and use Plancherel. The average of
+$|e^{2\pi i u\cdot\xi}-1|^2$ is bounded away from zero for
+$|\xi|\ge N$ by scaling, continuity and the Riemann--Lebesgue
+lemma.
+
+On a dyadic annulus with $r_0=2^j$ and $m_j=|Y_j|$,
+write $T_i=r_0^{2+\tau_i}$. Expand $Q_{Y_j}$ as
+$Q_{Y_j,T_0}$, three successive differences of mollifications,
+and $Q_{Y_j}-Q_{Y_j,T_3}$. For the sum of the first terms
+in \eqref{pair}, use Cauchy--Schwarz, \eqref{testnorms}
+and the first column of Proposition~\ref{local}.
+For each successive difference use the identity
+\begin{align*}
+ Q_{Y_j,T_i}-Q_{Y_j,T_{i-1}}
+ ={}&(I-\rho_{1/T_{i-1}}*) Q_{Y_j,T_i}\\
+    &-(I-\rho_{1/T_i}*) Q_{Y_j,T_{i-1}} .
+\end{align*}
+Move the differences onto $g$. Equations \eqref{testnorms}
+and \eqref{localestimate} bound the absolute pairing on this
+annulus by
+\[
+ C r_0^{-(2+\tau_{i-1})\gamma/2}
+ \left(m_j^{1-1/(2\pp)}+r_0^{-e_i/2} m_j^{1/2}\right).
+\]
+Here the estimate for one annulus uses $R=r_0$ in
+Proposition~\ref{local}. Finally \eqref{highpair} bounds the
+last pairing by
+\[
+ C m_j^{1/2}r_0^{-(\tau_3+(2+\tau_3)\gamma)/2}.
+\]
+All powers of $r_0$ in these bounds save a fixed positive
+power for the given $\alpha$. Thus they sum geometrically
+with $m_j\le m(R)$.
+
+Divide \eqref{pair} by $m(R)^{1/2}$ if positive and square.
+Writing $m=m(R)$ temporarily, the result is
+\begin{align*}
+ m\ll{}& R^{-.99\gamma}m^{1-1/\pp}
+ +R^{-e_0-.99\gamma}
+ +\sum_{i=1}^3 R^{-e_i-(2+\tau_{i-1})\gamma}
+ +R^{-\tau_3-(2+\tau_3)\gamma}.
+\end{align*}
+Young's inequality absorbs the term involving $m$ on the
+right, giving $m(R)\ll R^{-\alpha'}$ with
+\begin{equation}\label{bootstrap}
+\begin{split}
+ \alpha'=\min\big\{&.99\gamma\pp,\ 1.8+.99\gamma,\ .425+2.15\gamma,\\
+                   &.385+2.236\gamma,\ .328+2.278\gamma,\
+                     .311+2.311\gamma\big\}.
+\end{split}
+\end{equation}
+All six expressions exceed $\alpha$ for $0<\alpha\le2.01$.
+For the first use $.99\cdot.369\cdot2.95>1$.
+The other five have slopes less than one in $\alpha$, so it
+suffices to check $\alpha=2.01$, where each exceeds $2.01$.
+On every compact interval in $(0,2.01]$ the increase is bounded
+below by a positive constant. Repetition thus yields $\alpha>2$,
+which by dyadic summation gives
+\begin{equation}\label{moment}
+ \int_{\R^2}|x|^2\one_S(x)\dv x<\infty .
+\end{equation}
+
+\subsection{The second-moment obstruction}
+
+We finish with the argument of \cite[Corollary 2.3]{KW},
+included to make the regularity required here explicit.
+Equation \eqref{moment} gives $\nabla\widehat f\in L^2$.
+By \eqref{parseval} with $G=S$ and continuity, $\widehat f$
+vanishes on every nonzero sum-of-two-squares circle. Each
+radius $s\ge1$ is within $O(s^{-1/2})$ of such a radius, as one sees
+by taking $a=\lfloor s\rfloor$ and rounding $\sqrt{s^2-a^2}$ to the
+nearest integer. Thus consecutive zero radii at scale $s$ have
+gaps $O(s^{-1/2})$. On almost every ray $\widehat f$ is locally
+absolutely continuous away from the origin by its $H^1$ bound
+in polar coordinate charts. The one-dimensional Poincar\'e
+inequality on each interval between these zeros gives
+\[
+ \int_{|\xi|\ge1}|\xi|\,|\widehat f(\xi)|^2\dv\xi<\infty.
+\]
+Indeed the factor $s$ is canceled by the squared gap and the
+polar Jacobian is comparable throughout each interval.
+Dominated convergence in Plancherel now gives
+$\|\Delta_u f\|_2^2=o(|u|)$. This squared norm equals
+$\|\Delta_u f\|_1$ because $f$ is an indicator. Subdivide
+any fixed translation into $k$ equal steps and let $k$ tend
+to infinity. The triangle inequality gives translation
+invariance in $L^1$, impossible for an integrable function
+of integral one. This proves Theorem~\ref{main}.
+
+\section{Lattices with rational Gram matrix up to scale}\label{sec:rational}
+
+Chan and Mauldin \cite{CM} proved the nonexistence of measurable
+Steinhaus sets for lattices equivalent to integral lattices in
+dimensions at least three. Corollary~\ref{rational} treats
+dimension two under the same arithmetic hypothesis.
+
+\begin{proof}[Proof of Corollary~\ref{rational}]
+Let $\Lambda$ be the lattice. It contains a rectangular
+sublattice with squared side lengths in rational ratio.
+Indeed, if $v_1,v_2$ are the given basis, then
+$(v_1\cdot v_2)/|v_1|^2$ is rational. Clear denominators in
+$v_2-(v_1\cdot v_2)v_1/|v_1|^2$ to obtain a nonzero lattice
+vector orthogonal to $v_1$. A common scaling of $S,\Lambda$
+therefore permits us to suppose that the squared norms in
+the rectangular sublattice are
+\[
+ ax^2+by^2,\qquad x,y\in\Z,\qquad a,b\in\Z_{>0},\quad (a,b)=1 .
+\]
+The dual lattice also satisfies the Gram hypothesis, by
+inverting the Gram matrix.
+
+Write $c$ for the covolume of $\Lambda$. Integration gives
+$|S|=c$, and normalized Parseval on the rotated torus gives
+\[
+ \sum_{k\in\Lambda^*\setminus\{0\}}
+       \int|\widehat{\one_G}|^2\dv\sigma_{|k|}
+       =|G|(c-|G|).
+\]
+The lattice-point error used in Lemma~\ref{sampling} holds
+for the dual lattice by \cite{Huxley} applied to a fixed
+ellipse after linear change of coordinates. Thus
+\eqref{sample} and the translation estimates still hold,
+with constants depending on the lattice.
+
+For \eqref{measure} replace $r_2(n)>0$ by representability
+as $ax^2+by^2$. Every radius so obtained is available for
+\eqref{vanish} because the rectangular sublattice is contained
+in $\Lambda$. Only the lower bound of Lemma~\ref{mass} used
+the specific quadratic form. For this bound count lattice
+points in the elliptical annulus
+$u<\sqrt{ax^2+by^2}<u+c'$ with fixed $0<c'\le1$.
+The translated discrepancy argument works under the fixed
+linear change of coordinates, with constants depending on
+$a,b$. For primes $p\nmid2ab$ the densities are
+$(2p-1)/p^2$ or $1/p^2$ according as $-ab$ is or is not
+a square modulo $p$. The split primes occupy half of the
+reduced classes modulo $4ab$ by the nonprincipal quadratic
+character of discriminant $-4ab$. At primes dividing $2ab$
+the densities are $1/p$, since $a,b$ are coprime, with
+the same value $1/2$ at 2. Thus the product is again
+comparable to $1/\log u$ by \cite{Williams}.
+
+For the multiplicity bound, the map
+$(x,y)\mapsto ax+y\sqrt{-ab}$ is injective into the ring
+of integers of $\mathbb Q(\sqrt{-ab})$ and sends representations
+of $n$ to elements of norm $an$. The number of ideals of
+norm $an$ is at most the divisor count of $an$ by prime ideal
+factorization, since each rational prime of exponent $j$
+gives at most $j+1$ choices. Each principal ideal has only
+boundedly many generators up to equality, since the unit group
+of an imaginary quadratic field is finite. The multiplicity is
+therefore $O_{a,b,\eta}(1)$ for surviving $n$. This proves
+the required annular lower bound.
+
+The kernel estimates use only the resulting weights and the
+sieve upper bounds, all of which are unchanged. The assumption
+$M\le1$ in Proposition~\ref{local} suffices since $m(R)\to0$.
+We deduce \eqref{moment} for this lattice. Finally, applying the orthogonalization argument to $\Lambda^*$
+gives a rectangular sublattice of $\Lambda^*$ supplying zero radii of the form
+$\sqrt{a'x^2+b'y^2}$ for fixed positive $a',b'$. Take
+$x=\lfloor s/\sqrt{a'}\rfloor$ and round
+$\sqrt{(s^2-a'x^2)/b'}$ to obtain the same $O(s^{-1/2})$
+gap bound. The preceding contradiction follows verbatim.
+\end{proof}
+
+\clearpage
+\section*{AI assistance and verification}
+
+OpenAI Codex generated the mathematical argument and proofs,
+tested the identities and parameter inequalities, screened the
+literature and assisted with manuscript preparation. The companion
+script \texttt{verify.py} checks finite examples and the exponent
+arithmetic. The proof is analytic and independent of those tests.
+The companion Lean project proves that the two squared pairing
+estimates imply a finite second moment. The estimates themselves
+and the final Fourier obstruction are proved in writing.
+This is an unrefereed preprint. Independent review of the proofs
+and of priority remains outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 14:43:20 UTC.\\
+Published 30 December 2026, 14:48:10 UTC (30 December, 06:48:10 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/steinhaus}{Source and verification files at \texttt{problems/steinhaus}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Huxley}
+M.~N.~Huxley,
+\href{https://doi.org/10.1112/S0024611503014485}{Exponential sums and
+lattice points III}, Proc. London Math. Soc. (3) \textbf{87}
+(2003), 591--609.
+\bibitem{JM}
+S.~Jackson and R.~D.~Mauldin,
+\href{https://doi.org/10.1090/S0894-0347-02-00400-9}{On a lattice
+problem of H.~Steinhaus}, J. Amer. Math. Soc. \textbf{15}
+(2002), 817--856.
+\bibitem{KW}
+M.~N.~Kolountzakis and T.~Wolff,
+\href{https://doi.org/10.1112/S0025579300007750}{On the Steinhaus
+tiling problem}, Mathematika \textbf{46} (1999), 253--280.
+\bibitem{Williams}
+K.~S.~Williams,
+\href{https://doi.org/10.1016/0022-314X(74)90032-8}{Mertens' theorem
+for arithmetic progressions}, J. Number Theory \textbf{6}
+(1974), 353--359.
+\bibitem{CM}
+W.~K.~Chan and R.~D.~Mauldin,
+\href{https://sites.math.unt.edu/~mauldin/papers/no140.pdf}{Steinhaus
+tiling problem and integral quadratic forms}, Proc. Amer. Math. Soc.
+\textbf{135} (2007), 337--342.
+\end{thebibliography}
+\end{document}
