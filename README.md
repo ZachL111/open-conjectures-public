@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T20:25:36Z` (`30 December 2026, 20:25:36 UTC` / `30 December 2026, 12:25:36 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 228 public preprints (1991 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T21:01:13Z` (`30 December 2026, 21:01:13 UTC` / `30 December 2026, 13:01:13 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 229 public preprints (2012 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -35,7 +35,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Combinatorics on Words:** 2 papers
 - **Harmonic Analysis:** 2 papers
 - **Extremal Set Theory:** 2 papers
-- **Discrete Geometry:** 2 papers
+- **Discrete Geometry:** 3 papers
 
 ## Lean 4.33.1 Formalizations
 
@@ -109,7 +109,7 @@ All 65 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 
-## Published Papers (228 Preprints)
+## Published Papers (229 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -343,6 +343,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 226 | [A five-letter word without weak abelian squares](problems/five-letter-walk/five-letter-walk.pdf) | An explicit infinite positive standard-basis walk in dimension five has no three collinear vertices. This answers the dimension-five question of Cambie, Kalviainen and Shallit. The minimum frequency separation in the first N letters of the new word has a sharp power law. | [Code & checks](problems/five-letter-walk/) | 7 | `2026-12-30 18:07:14Z` | `2026-12-30 18:05:45Z` |
 | 227 | [Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf) | Every 277-point two-distance set in Euclidean dimension 23 is similar to the example of Ge, Koolen and Munemasa. This resolves their uniqueness question. Lee and Yu established the maximum size. | [Code & checks](problems/two-distance-23/) | 26 | `2026-12-30 18:37:14Z` | `2026-12-30 18:32:32Z` |
 | 228 | [Two distances and isosceles triangles in dimension 24](problems/two-distance-24/two-distance-24.pdf) | The largest two-distance set in Euclidean dimension 24 has 300 points. The largest set with a repeated distance in every triple has 301. The main step rules out 301 points at squared distances four and six, including nonspherical configurations. | [Code & checks](problems/two-distance-24/) | 25 | `2026-12-30 20:25:36Z` | `2026-12-30 20:24:30Z` |
+| 229 | [Uniqueness of maximum two-distance sets in dimensions 22 and 24](problems/two-distance-equality/two-distance-equality.pdf) | Every maximum two-distance set is similar to the McLaughlin configuration in dimension 22 and to the edge midpoints of a regular simplex in dimension 24. Adding the center gives the unique maximum isosceles set in dimension 24. | [Code & checks](problems/two-distance-equality/) | 21 | `2026-12-30 21:01:13Z` | `2026-12-30 21:00:10Z` |
 
 ## Lean Proof Status
 
@@ -578,6 +579,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 226 | [A five-letter word without weak abelian squares](problems/five-letter-walk/five-letter-walk.pdf) | Not yet verified |  |
 | 227 | [Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf) | Not yet verified |  |
 | 228 | [Two distances and isosceles triangles in dimension 24](problems/two-distance-24/two-distance-24.pdf) | Not yet verified |  |
+| 229 | [Uniqueness of maximum two-distance sets in dimensions 22 and 24](problems/two-distance-equality/two-distance-equality.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 
