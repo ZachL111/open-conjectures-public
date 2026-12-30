@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-30T23:08:57Z` (`2026-12-30T15:08:57-08:00`)
+Last updated: `2026-12-30T23:43:40Z` (`2026-12-30T15:43:40-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 232 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 233 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -992,6 +992,12 @@ The proofs require no computation. For exact examples, run `sh verify.sh` in [th
 
 The analytic proof is on paper. Run `sh verify.sh` with Python 3.9 or later in [the paper directory](problems/steinhaus-periodic/) for the exact exponent checks and finite tests of the projection, profile, angular and band identities. A [transcript](problems/steinhaus-periodic/check.txt) is included.
 
+### Preprint 233
+
+[Two-distance and isosceles sets in fourteen dimensions](problems/two-distance-fourteen/two-distance-fourteen.pdf)
+
+The [manuscript](problems/two-distance-fourteen/main.tex) gives a proof without computational steps. Its two even-dimensional arguments use different sample sizes. The one for dimensions 4 modulo 8 bounds the two-distance maximum by d(d+1)/2 + 1, which suffices for the isosceles result. See the [sources and scope](problems/two-distance-fourteen/PRIOR-WORK.md).
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -1009,4 +1015,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 232 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 233 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
