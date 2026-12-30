@@ -1,0 +1,450 @@
+% Compile twice with pdfLaTeX, or run Tectonic once.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Recovering the local laws in vertical Sato-Tate},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Local laws in vertical Sato--Tate}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\allowdisplaybreaks[2]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Li}{\operatorname{Li}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Recovering the local laws\\[3pt] in vertical Sato--Tate\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:57:48 UTC (15:57:48 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+For each prime $p$ one may record the size of the isogeny class of each
+elliptic trace over $\F_p$. Ma describes the resulting two-dimensional
+distribution by an independent product and asks whether its law determines
+the local choices. We give a proposed proof of Conjecture~5.9 of
+arXiv:2310.08791v2 for every almost surely finite product. A zero of a
+two-point Mellin transform distinguishes the two signs at an odd prime.
+Two small disks separate the three limiting types at $2$. We also obtain a lower
+bound for the Wasserstein distance in terms of the first differing
+prime, and identify the space of subsequential limits.
+\end{abstract}
+
+\section{The question}
+Let $t$ be a uniformly sampled integer in $(-2\sqrt p,2\sqrt p)$ and let
+$N'_{t,p}$ count $\F_p$-isomorphism classes of elliptic curves of trace $t$.
+Write $\rho_p$ for the law of
+\[
+                 \left(t/\sqrt p,\ N'_{t,p}/(2\sqrt p)\right).
+\]
+This sampling gives each trace equal weight. Ma's Theorem~1.3
+\cite{ma} compares $\rho_p$ with the law of
+\begin{equation}\label{model}
+  (U,w(U)Z_p),\qquad
+  U\sim\operatorname{Unif}[-2,2],\qquad
+  w(u)=\frac{\sqrt{4-u^2}}{2\pi},
+\end{equation}
+where $U$ is independent of the arithmetic product $Z_p$.
+All numbering for Ma refers to the second arXiv version.
+
+The product for a limiting sequence of primes is indexed by
+\[
+ \mathcal S=\{b,c,d\}\times\prod_{\ell>2}\{-,+\},
+\]
+with the product topology, where $\ell$ runs over primes.
+The choice at $2$ records $p\equiv3\bmod4$, $5\bmod8$ or $1\bmod8$,
+respectively. The choices at odd primes record the signs of
+$\big(\frac p\ell\big)$. The primes $p=\ell$ will be treated separately.
+For $e\in\mathcal S$ let $Z_e=\prod_\ell Y_{\ell,e_\ell}$, independently,
+with the laws of \cite[Definition~5.6 and Lemma~7.1]{ma}.
+
+\begin{theorem}\label{inject}
+The law of $Z_e$ determines $e$. The assertion also holds if one
+allows the extra type $a$ at $2$ and type $0$ at odd primes, provided
+\begin{equation}\label{finite}
+                  \sum_{\ell>2\,:\,e_\ell=0}\frac1\ell<\infty .
+\end{equation}
+This condition is necessary and sufficient for an almost surely finite
+product. All choices arising as limits along increasing primes satisfy it.
+\end{theorem}
+
+\begin{corollary}\label{classification}
+Along a strictly increasing sequence of primes, $\rho_p$ converges weakly
+if and only if the type at $2$ and each individual odd sign are eventually
+constant. Over all primes the set of subsequential limits of $\rho_p$ is homeomorphic to
+$\mathcal S$, hence is a Cantor space.
+\end{corollary}
+
+Condition \eqref{finite} clarifies the domain of the question. If
+one allows extended-valued products, taking type zero at every odd
+prime and changing just the choice at $2$ gives two copies of the
+point mass at $+\infty$. Along increasing primes, each fixed $\ell$
+is encountered at most once as $p=\ell$.
+
+Ma proves sufficiency in Corollary~1.4, shows nonconvergence over
+all primes in Proposition~5.8 and gives the implication from
+Conjecture~5.9 to necessity in Proposition~5.10. Our contribution
+is the separation of the infinite product laws. Section~\ref{metric}
+also quantifies this separation.
+
+\section{Mellin transforms}
+Here are the data from Ma's table needed at odd primes. Put
+\[
+ a_\ell=\frac{\ell}{\ell+1},\qquad b_\ell=\frac{\ell}{\ell-1}.
+\]
+The minus law puts masses $(\ell+1)/(2\ell)$ and $(\ell-1)/(2\ell)$
+at $a_\ell,b_\ell$. The plus law puts mass $(\ell-1)/(2\ell)$
+at $a_\ell$ and $(\ell^2-2\ell-1)/(2\ell(\ell+1))$ at $b_\ell$.
+The rest is supported on $[1,b_\ell)$, with mass
+$2(\ell-1)/\ell^2$ at $1$. Both means are one, by
+\cite[Lemma~2.5]{ma} or the trace-density normalization. The zero law
+puts masses $1/\ell$ and $1-1/\ell$ at $1,b_\ell$.
+
+For a local type $v$ use the entire transform
+$M_{\ell,v}(s)=\E\exp(s\log Y_{\ell,v})$. For a positive random
+variable $Z$ we use the convention $M_Z(s)=\E Z^s$.
+
+\begin{lemma}\label{product}
+Under \eqref{finite}, $Z_e$ is finite and strictly positive almost surely,
+and
+\[
+            M_{Z_e}(s)=\prod_\ell M_{\ell,e_\ell}(s)
+\]
+is entire. Its zeros come exactly from the factors. If \eqref{finite}
+fails the partial products tend to $+\infty$ almost surely.
+\end{lemma}
+\begin{proof}
+At odd primes $\abs{Y-1}\ll 1/\ell$. The variances of the logarithms
+are summable. Their means are $O(\ell^{-2})$ at the sign types,
+and $(1-1/\ell)\log b_\ell=1/\ell+O(\ell^{-2})$ at type zero.
+The independent centered series converges almost surely by the
+variance criterion. This proves both convergence assertions.
+
+For $s$ on any compact set $K\subset\C$, Taylor expansion gives
+\[
+ M_{\ell,e_\ell}(s)=1+s\E(Y_{\ell,e_\ell}-1)+O_K(\ell^{-2}).
+\]
+The linear term vanishes at both sign types. Thus the sum of
+$\sup_K\abs{M_{\ell,e_\ell}-1}$ converges under \eqref{finite}.
+The tail beginning sufficiently far out admits a convergent sum of
+holomorphic logarithms on a neighborhood of $K$. It cannot contribute
+a zero on $K$. For a fixed $s$ the partial products raised to $s$
+are bounded in $L^2$ by the same estimate at $2\Re s$. Uniform
+integrability identifies the limit of their expectations.
+\end{proof}
+
+\begin{lemma}\label{angle}
+If $Y$ is supported in $[a,b]$, with $0<a<b$, then $M_Y(s)\ne0$
+for $\abs{\Im s}\log(b/a)<\pi$. The same holds at equality if
+there is positive mass in the interior.
+\end{lemma}
+\begin{proof}
+Multiply the transform by $\exp(-i(\Im s)\log(ab)/2)$.
+The resulting integrand has positive real part throughout the
+interval under strict inequality. At equality the real part is
+nonnegative and is positive in the interior.
+\end{proof}
+
+\section{The prime two}
+Every odd factor is zero-free in $\abs{\Im s}<\pi/\log 2$
+by Lemma~\ref{angle}. We exhibit two disks in this strip. In this
+section $A,B,C$ name the transforms at $2$ for types $b,c,d$.
+Write $[x]$ for the function $s\mapsto x^s$ and set
+$P=\tfrac12[2/3]+\tfrac14[1]$, $Q=P+\tfrac18[3/2]$.
+By \cite[Lemma~7.1]{ma},
+\begin{align*}
+ A&=P+\tfrac18[4/3]+\tfrac18[2],\\
+ B&=Q+\tfrac1{16}[5/3]+\tfrac1{16}[2],\\
+ C&=Q+\tfrac1{48}[2]
+  +\sum_{j\ge1}\bigg(2^{-2j-2}\left[2-2^{-j-1}\right]
+             +2^{-2j-4}\left[2-\frac1{3\cdot2^j}\right]\bigg).
+\end{align*}
+The extra type $a$ has transform $(1+2^s)/2$.
+
+\begin{lemma}\label{two}
+Each of $A$ and $B$ has one zero, counted with multiplicity, in
+its respective open disk of radius $r=1/1000$ centered at
+\[
+          z_A=1.3908+4.0238i,\qquad z_B=1.0934+4.1740i.
+\]
+On each closed disk all other local types at $2$ are zero-free.
+\end{lemma}
+\begin{proof}
+We include a rational certificate. In the following table $D$ is
+the designated transform. For a transform $F$, use a tilde for the
+finite computation specified below.
+\[
+\begin{array}{ccccc}
+\toprule
+z&D&|\widetilde D(z)|&|\widetilde {D'}(z)|
+     &\min_{F\in\{A,B,C\},\,F\ne D}|\widetilde F(z)|\\
+\midrule
+z_A&A&<0.00009&>0.25001&>0.01001\\
+z_B&B&<0.00009&>0.25001&>0.01001\\
+\bottomrule
+\end{array}
+\]
+To reproduce the comparisons, retain $j\le8$ in $C$. For each atom
+use $v=(x-1)/(x+1)$ and
+\[
+ h=2\sum_{k=0}^9\frac{v^{2k+1}}{2k+1},\qquad
+ R=\sum_{k=0}^{30}\frac{(zh)^k}{k!}.
+\]
+Sum $R$ for the value and $hR$ for the derivative with the given
+masses. Compare squares of moduli, as in the accompanying
+\texttt{check\_mellin.py}. This only uses arithmetic in $\Q(i)$.
+
+Indeed $\abs v\le1/3$ gives
+$\abs{h-\log x}\le 2\cdot3^{-21}/(21(1-1/9))<10^{-10}$.
+Here $\abs{zh}<4$ and the exponential remainder is at most
+$81\cdot 4^{31}/31!$. Since $\abs z<5$ and the exponential along
+the interpolation of the two real logarithms has modulus at most
+$4$, the error in either atom computation is below $10^{-8}$.
+The omitted mass is $5/(48\cdot4^8)$, giving total errors below $10^{-5}$.
+
+Throughout both disks, $0<\Re s<2$ and $\abs{\log x}<1$ for every
+atom. First and second derivatives have modulus at most $4$.
+On the circle about $z_D$, the error after subtracting
+$D'(z_D)(s-z_D)$ is at most $10^{-4}+2r^2<r/4$.
+Rouch\'e's theorem gives the zero count. Each other transform from
+$A,B,C$ has modulus at least $0.01-4r>0$. The type $a$ transform
+has no zero in the open strip by Lemma~\ref{angle}.
+\end{proof}
+
+Thus the two disks detect $b$ and $c$ separately. To distinguish
+$a$ from $d$ evaluate at $i\pi/\log 2$. Type $a$ vanishes.
+For type $d$ the atom $2/3$ has mass $1/2$ and the remaining mass
+has integral of modulus strictly smaller than $1/2$, since the
+phases at $1$ and $3/2$ differ. At this point the only odd prime
+at the boundary of Lemma~\ref{angle} is $3$ for its sign types.
+Type plus has interior mass and type minus has unequal endpoint
+masses at real part zero. Thus no odd factor interferes.
+
+\section{The first differing odd prime}
+\begin{proof}[Proof of Theorem~\ref{inject}]
+If two product laws coincide, so do their entire transforms by
+Lemma~\ref{product}. The preceding section shows that the choices
+at $2$ agree. Cancel that factor and all common factors before the
+first odd prime $\ell$ of disagreement. Cancellation is valid by
+the identity theorem since the canceled product takes value one at zero.
+
+If one choice is minus, evaluate the remaining products at
+\begin{equation}\label{test}
+ s_\ell=1+\frac{i\pi}{d_\ell},\qquad d_\ell=\log(b_\ell/a_\ell).
+\end{equation}
+The minus transform vanishes because the two masses tilted by the
+first power of $Y$ are equal. Type plus has interior mass and type
+zero has narrower support. Every later prime has narrower support
+in logarithmic coordinates. Lemmas~\ref{angle} and \ref{product}
+give a contradiction. This proves the assertion for $\mathcal S$.
+
+It remains to distinguish zero from plus. Put
+\[
+  \kappa=\frac{\log(\ell-1)}{\log b_\ell},\qquad
+  s=-\kappa+\frac{i\pi}{\log b_\ell}.
+\]
+The zero law at $\ell$ has vanishing transform here. At every later
+prime $q$ the zero law has narrower support than $[1,b_\ell]$.
+The minus transform at any odd prime can vanish only on $\Re s=1$.
+
+For $\ell\ge5$ one has $\kappa>6$. At every prime $q\ge\ell$ the
+smallest atom in the plus law has contribution of modulus greater
+than $(q-1)(1+6/q)/(2q)$. The other atoms are at least one, so
+their combined modulus is at most $(q+1)/(2q)$, strictly smaller.
+For $\ell=3$ and $q\ge5$ use $\log b_3=d_5$ and Lemma~\ref{angle},
+including its assertion at equality.
+
+If $q=\ell=3$, the plus law has masses $1/3$ at $3/4$ and $4/9$
+at $1$. Rotate to make the first term real. The second term has
+imaginary part of modulus $(4/9)\sin(\pi\log(4/3)/\log(3/2))>2/9$,
+since the ratio of logarithms lies between $1/2$ and $3/4$.
+All remaining atoms are at least one and have total mass $2/9$.
+This excludes the last possible cancellation. By Lemma~\ref{product}
+the transform on the plus side is nonzero, a contradiction.
+\end{proof}
+
+\section{The set of limits}
+\begin{proof}[Proof of Corollary~\ref{classification}]
+Map $e\in\mathcal S$ to the law in \eqref{model} with $Z_p$ replaced
+by $Z_e$. The map is continuous. The expected absolute value of the
+logarithmic tail tends uniformly to zero by the summable mean and
+variance bounds in Lemma~\ref{product}, and finite products involve
+only finitely many coordinates. The map is injective since
+$w(U)>0$ almost surely and dividing the second coordinate by
+$w$ of the first recovers the product. Theorem~\ref{inject} applies.
+
+At prime $p>2$ replace its exceptional entry at $\ell=p$ by a plus.
+The change in the logarithm is $O(1/p)$ under any coupling there.
+The other factors have uniformly tight products by the same tail
+bounds. Thus this modification changes the model by a quantity
+tending to zero in probability under a coupling. Ma's Theorem~1.3
+gives a distance tending to zero between the original model and
+$\rho_p$ in a metric for weak convergence. Hence we may work with
+the modified coordinates in $\mathcal S$.
+
+A continuous injection from the compact space $\mathcal S$ into
+the Hausdorff space of probability laws is a homeomorphism onto its
+closed image. Convergence of the laws is therefore equivalent to
+coordinatewise eventual constancy. Every finite prescription is
+attained by arbitrarily large primes, by the Chinese remainder
+theorem and Dirichlet's theorem. Successively prescribing more
+coordinates realizes every point as a limit. Finally $\mathcal S$
+is a nonempty compact metrizable totally disconnected space without
+isolated points, giving the claimed Cantor space.
+\end{proof}
+
+\section{Quantitative separation}\label{metric}
+One cannot simply divide an approximate Mellin identity by the common
+factors. They might be small at the test point. We give a way to
+control the loss. Let $W_1$ be the infimum of $\E|V-V'|$ over couplings
+of two real laws.
+
+\begin{theorem}\label{metricthm}
+Let $e,e'\in\mathcal S$ first differ at a prime $m$. There is an
+absolute constant $C>0$ such that
+\[
+ W_1(\mathcal L(Z_e),\mathcal L(Z_{e'}))
+ \ \ge\ \exp\{-Cm\log\log(3m)\}.
+\]
+The same lower bound, with possibly a different absolute constant,
+holds for the second coordinates $w(U)Z_e$ and $w(U)Z_{e'}$ alone.
+\end{theorem}
+\begin{proof}
+Write $G=M_{Z_e}-M_{Z_{e'}}=A_0B_0$, where $A_0$ is the common
+initial product and $B_0$ is the difference of the remaining products.
+All transforms for $\mathcal S$ take value one at $1$. For $R=4m$
+put $D=R\log\log(3R)$. Throughout $|\Re s-1|\le 2R$, every
+subproduct of one transform has modulus at most $\exp(O(D))$.
+Indeed use the absolute moment at $\Re s$. For $q\le 10R$ the
+cost in the logarithm is $O(R/q)$, summing by Mertens' estimate.
+For $q>10R$ it is $O(R^2/q^2)$ by Taylor expansion and the
+mean-one condition.
+
+First let $m$ be odd. At $s_m$ of \eqref{test}, the plus factor
+has modulus $\gg 1/m$. In the rotation in Lemma~\ref{angle}, its
+atom at $1$ contributes at least a constant times its mass to
+the real part. Indeed the phase there has absolute value
+$\pi\log(a_mb_m)/(2d_m)\le\pi/4$, by $(a_mb_m)^2\le b_m/a_m$.
+For $q>m$ the same rotation at $q$ bounds the modulus below by
+$\cos(\pi d_q/(2d_m))\ge\cos(\pi m/(2q))$, since
+$x\log((x+1)/(x-1))$ decreases for $x>1$ by its power series.
+For $m<q\le 2m$ each bound is at least $1/(2m)$, with
+$O(m/\log m)$ primes. The remaining logarithmic loss is at most
+$O(\sum_{q>2m}m^2/q^2)=O(m)$. The minus side vanishes, so
+\[
+                  \log|B_0(s_m)|\ge -O(m).
+\]
+
+Use normalized circular means on $|s-1|=R$. The test point has
+$|s_m-1|\le\pi m/2<R/2$. Its Poisson kernel on the circle
+is at least $1/3$. Apply the subharmonic mean inequality to
+$\log|B_0|-C_1D\le0$, with $C_1$ sufficiently large, to obtain
+$\av\log|B_0|\ge-O(D)$. Zeros on the circle cause only integrable
+logarithmic singularities, or one can regularize with
+$\log(|B_0|+\eta)$ and let $\eta\downarrow0$.
+Jensen's inequality for circular means gives
+$\av\log|A_0|\ge\log|A_0(1)|=0$. Thus
+\begin{equation}\label{circle}
+                  \max_{|s-1|=R}|G(s)|\ge e^{-O(D)} .
+\end{equation}
+
+Let $W$ be either distance in the statement. The function
+$x\mapsto x^{1+it}$, extended by zero, is $|1+it|$-Lipschitz on
+$[0,\infty)$. Consequently
+\[
+                  |G(1+it)|\ll (1+|t|)^{3/2}W .
+\]
+For the second distance we divided by the transform
+\[
+ \E w(U)^s=\pi^{-s}\frac{\sqrt\pi\,\Gamma(1+s/2)}
+                              {2\Gamma(3/2+s/2)},
+\]
+valid for $\Re s>-2$, whose modulus on this line is $\asymp(1+|t|)^{-1/2}$ by Stirling's
+formula and nonvanishing. Apply the three-lines theorem to the
+two bounded holomorphic functions $G(1\pm z)/(1+z)^2$ on
+$0\le\Re z\le2R$. Their bounds on the edges are $O(W)$ and
+$\exp(O(D))$. If $0<W\le1$, the bound on the left half of the strip
+is at most $\exp(O(D))\sqrt W$. Restoring the denominator on
+$|z|=R$ and using \eqref{circle} proves the estimate.
+The case $W>1$ is immediate. If $W=0$, the line bound gives $G=0$
+identically, contradicting Theorem~\ref{inject}.
+
+For $m=2$ the images of the three choices are disjoint also for
+the second coordinate by the same line bound. They are compact
+in $W_1$ since the weakly continuous maps have uniformly bounded
+second moments by Lemma~\ref{product} and its uniform estimates.
+Their mutual distances are positive. Enlarge $C$ to cover this case.
+\end{proof}
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human
+author. OpenAI Codex developed the proposed proof, prepared the text
+and carried out internal adversarial checks. The accompanying exact
+calculation certifies the finite comparisons in Lemma~\ref{two}.
+The analytic and probabilistic arguments are written proofs.
+Independent human review and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:57:48 UTC (15:57:48 PST).\\
+Original manuscript completed 29 December 2026, 23:51:06 UTC (15:51:06 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/ma-vertical}{\texttt{problems/ma-vertical}}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ma} Z. Y. Ma,
+\href{https://doi.org/10.4064/aa240121-29-5}{Refinements on vertical Sato--Tate},
+Acta Arith. \textbf{216} (2024), 63--97.
+References by number are to
+\href{https://arxiv.org/pdf/2310.08791v2}{arXiv:2310.08791v2},
+especially Theorem~1.3, Corollary~1.4, Definition~5.6,
+Conjecture~5.9, Proposition~5.10 and Lemma~7.1.
+\end{thebibliography}
+\end{document}

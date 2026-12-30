@@ -1,0 +1,931 @@
+% Compile twice with pdfLaTeX, or run Tectonic once.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Vertical Sato-Tate in short intervals of traces},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Short intervals of Frobenius traces}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\allowdisplaybreaks[2]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Li}{\operatorname{Li}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Vertical Sato--Tate in short intervals of traces\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+  \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Published 29 December 2026, 23:57:48 UTC (15:57:48 PST)\par}
+\end{center}
+
+
+\begin{abstract}
+For the distribution of elliptic traces over $\F_p$ we study the largest
+relative error in the semicircle prediction over intervals containing
+at least $H$ consecutive traces. We give a proposed proof that this
+error tends to zero in mean over $X<p\le 2X$ as soon as
+$\log H/\sqrt{\log\log X}\to\infty$. The interval may depend on $p$.
+For every prime we give a subpower range unconditionally and a
+logarithmic range under quadratic GRH. We also treat correlations of
+translated class numbers. The key estimate takes a maximum over all
+translations of an incomplete quadratic character sum. We compute
+its complete moments in two variables by separating split and nonsplit
+quadratics. As an application we fix one non-CM elliptic curve in a
+Lang--Trotter average and vary only the other.
+\end{abstract}
+
+\section{Short intervals and prescribed sums}
+Put $\rho(u)=\sqrt{(4-u^2)_+}/(2\pi)$,
+$\mathcal T_p=\Z\cap(-2\sqrt p,2\sqrt p)$, and let $P_p(t)$ be the
+probability of trace $t$ for a uniformly chosen nonsingular short
+equation $y^2=x^3+ax+b$ over $\F_p$, $p\ge5$. All intervals of
+traces are sets of consecutive integers. Write
+\[
+ D_p(H)=\max_{\substack{I\subset\mathcal T_p\ \mathrm{interval}\\|I|\ge H}}
+ \left|\frac{\sqrt p\sum_{t\in I} P_p(t)}
+                  {\sum_{t\in I}\rho(t/\sqrt p)}-1\right|.
+\]
+An empty maximum is zero. The notation $\E_X$ means uniform
+average over primes $X<p\le2X$.
+
+\begin{theorem}\label{vertical}
+The following conclusions hold, including for intervals at the
+ends of $\mathcal T_p$.
+\begin{enumerate}
+\item If $\log H/\sqrt{\log\log X}\to\infty$, then $\E_X D_p(H)=o(1)$.
+\item For every prime as $p\to\infty$, $D_p(H)=o(1)$ if
+$H\ge \exp(5\sqrt{\log p\log\log p})$.
+\item Assuming GRH for primitive quadratic Dirichlet $L$-functions,
+$D_p(H)=o(1)$ for every prime if $H\ge(\log p)^{2+\eps}$, for
+each fixed $\eps>0$.
+\end{enumerate}
+\end{theorem}
+
+For example, the first assertion permits
+$H=\lceil\exp((\log\log X)^{3/5})\rceil$. For every fixed
+$\eta>0$, the proportion of primes in the dyadic interval admitting
+even one interval with relative error above $\eta$ tends to zero.
+The other two assertions permit no exceptional primes.
+
+David, Koukoulopoulos and Smith \cite[Theorem~1.3]{dks} prove
+a relative asymptotic with arbitrary logarithmic savings for
+intervals on the scale $p^\eps$ in trace units. Ma
+\cite[Theorem~1.5]{ma} proves uniform histogram convergence at
+that scale, and under GRH for $\log H/(\log\log p)^2\to\infty$.
+Shparlinski and Zhao \cite[Theorem~1.1]{sz} bound average isogeny
+class size on $R<t\le2R$. Our estimates concern the length of the
+interval. We do not retain the logarithmic error of \cite{dks}.
+The all-prime bounds use classical zero density and completion.
+The part involving the maximum inside $\E_X$ uses a different
+estimate, Lemma~\ref{maximal}.
+
+Fix now a non-CM elliptic curve $E/\Q$. Sample a second equation
+$E'=E(a,b)$ uniformly in $|a|\le A$, $|b|\le B$ over the integers,
+excluding $4a^3+27b^2=0$ and retaining model multiplicities.
+For a trace interval $J$ of length $h$, write
+\[
+ N_J=\#\{X<p\le 2X:\ p\text{ good for both curves},\
+                    a_p(E)+a_p(E')\in J\},
+\]
+\[
+ L_X=\frac{2(\sqrt 2-1)\sqrt X}{\log X},\quad
+ g_0=\int_{\R}\rho^2=\frac8{3\pi^2}.
+\]
+
+\begin{theorem}\label{horizontal}
+Fix $\eps>0$ and suppose $\max_{T\in J}|T|=o(\sqrt X)$.
+If $\min(A,B)\ge X^{1/2+\eps}$ and $AB\ge X^{3/2+\eps}$, then
+\begin{equation}\label{order}
+    \E_{a,b}N_{\{T\}}\asymp_E L_X\qquad(T\in J)
+\end{equation}
+uniformly. If the length also satisfies $\log h/\sqrt{\log\log X}\to\infty$,
+then
+\begin{equation}\label{window}
+                     \E_{a,b}N_J\sim h g_0 L_X .
+\end{equation}
+Under $\min(A,B)\ge X^{1+\eps}$ and $AB\ge X^{3+\eps}$,
+$N_J/(\E_{a,b} N_J)\to1$ in probability for every deterministic
+nonempty $J$ in the stated central range, including a singleton.
+Thus $N_J/(h g_0 L_X)\to1$ in probability in the growing-window
+range of \eqref{window}.
+\end{theorem}
+
+The fixed $E$ may have exceptional torsion images. The exact
+single-target coefficient in Section~\ref{sec:fixed} retains them.
+There we obtain a conditional asymptotic using qualitative joint
+equidistribution and ordinary finite Chebotarev estimates. Theorem
+\ref{horizontal} itself is unconditional. For comparison,
+Akbary and Parks \cite{ap} prescribe two traces separately in a
+family, Chen, Jones and Serban \cite{cjs} formulate a fixed-product
+problem for nonzero sums, and \cite{both} varies both equations. Our results here include zero. Even a typical
+value with $E$ fixed can leave a given $E'$ exceptional.
+
+\section{The arithmetic part of a trace}
+Define on $\mathcal T_p$
+\[
+  R_p(t)=\frac{\sqrt p P_p(t)}{\rho(t/\sqrt p)},\qquad
+  F_z(t,p)=\prod_{\ell\le z} f_\ell(t,p).
+\]
+By Gekeler's formula \cite[Theorem~1.1]{dks},
+$R_p(t)=\prod_\ell f_\ell(t,p)$ in increasing prime order.
+Indeed the $p(p-1)$ nonsingular short equations assign mass
+$1/(p|\operatorname{Aut}_{\F_p}E'|)$ to each isomorphism class.
+For $q=\ell^k$ the approximating factor is the number of matrices
+over $\Z/q\Z$ of trace $t$ and determinant $p$, divided by
+$q^2(1-\ell^{-2})$. Denote its limit by $f_\ell(t,p)$.
+
+For clarity, let $N_j$ count roots of $a^2-ta+p$ modulo
+$\ell^j$, with $N_0=1$. Counting $bc=-(a^2-ta+p)$ by the
+valuation of $b$ gives matrix count
+\[
+ (q-q/\ell)\sum_{j<k}N_j q/\ell^j+q N_k.
+\]
+For $v_\ell(b)=j<k$, the right side of the congruence must vanish
+modulo $\ell^j$, and there are then $\ell^j$ choices of $c$.
+The last term comes from $b=0$. Completing the square gives
+$N_j\ll\ell^{j/2}$ uniformly. For odd primes this follows by
+removing the common even power from a square congruence, leaving
+at most two unit roots, or by counting the roots of zero. At $2$
+use $(2a-t)^2\equiv t^2-4p\bmod 2^{j+2}$ with at most four
+unit roots after division. Consequently
+\begin{equation}\label{fl}
+ f_\ell(t,p)=(1+1/\ell)^{-1}\sum_{j\ge0}N_j/\ell^j .
+\end{equation}
+This converges uniformly, including in both $\ell$-adic variables.
+For $\ell\ne p$ the Haar mean over $t\in\Z_\ell$ is one by the
+finite determinant count. Throughout, Haar measures have mass one.
+
+Put $\Delta=t^2-4p$. Since $N_1\le2$, each $f_\ell$ is
+$1+O(1/\ell)$ and is at least $(1+1/\ell)^{-1}$. At odd
+$\ell\nmid\Delta$ the root count at every positive depth is
+$1+(\frac\Delta\ell)$ by simple lifting. In particular
+\begin{equation}\label{expand}
+ \log f_\ell=\ell^{-1}\left(\frac\Delta\ell\right)
+ +O(\ell^{-2}+\ell^{-1}\ind_{\ell\mid\Delta})\qquad(\ell>2).
+\end{equation}
+If $\Delta=Dv^2<0$ with $D$ fundamental, the factors at odd
+$\ell\nmid\Delta$ equal $(1-\chi_D(\ell)/\ell)^{-1}$ exactly.
+The finitely many corrections give, for $X<p\le2X$ and
+$L=\log\log X$,
+\begin{equation}\label{crude}
+ R_p(t)\ll L^C\log(2|D|),\qquad
+ F_z(t,p)\ll(\log(2z))^C .
+\end{equation}
+Indeed $L(1,\chi_D)\ll\log(2|D|)$ by periodicity, and
+$\sum_{\ell\mid 2\Delta}1/\ell\le\log L+O(1)$ by splitting at
+$\log X$ and applying Mertens' theorem. Here and below $C$ can
+change. Also, for $z\ge2$,
+\begin{equation}\label{trunc}
+ \log\frac{R_p(t)}{F_z(t,p)}
+ =\log L(1,\chi_D)+\sum_{\ell\le z}\log(1-\chi_D(\ell)/\ell)
+ +O\left(\frac{\log X}{z\log z}\right).
+\end{equation}
+Only divisors of $\Delta$ exceeding $z$ can enter the error.
+
+\subsection{Removing the exceptional characters}
+We use Montgomery's density estimate in the form
+\cite[eq.~(1.5)]{mont}. Among primitive Dirichlet characters
+of conductor at most $Q$, the number having a zero in
+$\Re s>1-\eta$, $|\Im s|\le T_0$ is
+\begin{equation}\label{zd}
+ \ll (Q^2T_0)^{2\eta/(1-\eta)}(\log(2QT_0))^{C}
+ \ll Q^{6\eta}(\log Q)^C
+\end{equation}
+for $1\le T_0\le Q^{1/3}$ and $0<\eta\le1/10$.
+Here the number of characters is $O(Q^2)$. All our uses of
+\eqref{zd} have $T_0=2z+4$ within this smaller height range.
+
+Here is the approximation used with it. Suppose $\chi$ is primitive
+nonprincipal of conductor $d$ and the rectangle $\Re s>1-\eta$,
+$|\Im s|\le 2z+4$ is zero-free, $0<\eta\le1/2$ and
+$\eta\log z\ge 2$. The argument of \cite[Lemma~2.1]{gs} gives
+\begin{equation}\label{approx}
+ \log L(1,\chi)=
+ -\sum_{\ell\le z}\log(1-\chi(\ell)/\ell)
+ +O\left(\log(2dz)(\log z)^2 z^{-\eta}+z^{-1/2}\right).
+\end{equation}
+We give details so $z$ may exceed $d$. Round $z$ to the half-integer
+in the same unit interval. Truncated Perron inversion for
+$\log L(1+w,\chi)$ on $\Re w=1/\log z$ at height $z$ gives the
+sum of $\Lambda(n)\chi(n)/(n\log n)$ for $2\le n\le z$, with
+error $O((\log z)/z)$. In fact the coefficients before the factor
+$1/n$ are bounded by one. Outside $[z/2,2z]$ the Perron error is
+bounded by $O(\zeta(1+1/\log z)/z)$, and inside it the bound is
+$O(z^{-1}\sum_{n\asymp z}|n-z|^{-1})$.
+
+Shift to $\Re w=-\eta+1/\log z$ and take the residue at zero.
+On the intervening rectangle the logarithm continuing the Euler
+branch is $O(\log(2dz)\log z)$. Apply Borel--Carath\'eodory at
+$2+i\Im w$ in the $s=1+w$ plane with outer radius
+$1+\eta-1/(2\log z)$ and inner radius
+$1+\eta-1/\log z$. The real part is bounded above by $C\log(2dz)$ by partial
+summation and periodicity in $\Re s\ge1/2$, and the central
+logarithm is bounded. Integrating $z^w/w$ on the three new sides
+now gives the first error in \eqref{approx}. Higher prime powers
+missing from the finite sum contribute $O(z^{-1/2})$ by splitting
+the bases at $\sqrt z$. Rounding changes none of the cutoffs on
+integers and only changes the error bounds by a bounded factor.
+
+\begin{lemma}\label{exception}
+Put $z=(\log X)^{256}$. Fix $r\ge1$ and $B>1000(r+1)$, and
+put $Q_0=(\log X)^B$. There are exceptional sets of negative
+fundamental discriminants with the following properties.
+\begin{enumerate}
+\item For $|D|\le Q_0$ at most $\exp(O_B(L^{1/3}))$ are exceptional.
+For $N<|D|\le2N$ with $N=2^j Q_0$, $j\ge0$, at most $O(N^{1/6})$
+are exceptional.
+\item Outside the sets, $R_p(t)=(1+o(1))F_z(t,p)$ uniformly.
+\item For every $H$ with $\log H/\sqrt L\to\infty$,
+\[
+ \E_X\max_{\substack{I\subset\mathcal T_p\\ |I|\ge H}}
+ \frac1{|I|}\sum_{\substack{t\in I\\D\ {\rm exceptional}}}
+               \big(R_p(t)^r+F_z(t,p)^r\big)=o(1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first set take $\eta=L^{-2/3}$ and $Q=Q_0$ in
+\eqref{zd}. For each larger block take $\eta=1/48$ and $Q=2N$.
+Both choices have $2z+4\le Q^{1/3}$ as needed for \eqref{approx}. In the first
+range the approximation error is $O_B(L^3e^{-256L^{1/3}}+z^{-1/2})$.
+In the second use $|D|\le 8X$ in \eqref{approx} and
+$256/48>1$. Equations \eqref{approx} and \eqref{trunc} prove
+the second assertion.
+
+For a fixed $p,D$ there are at most twelve traces. Indeed
+$(t+v\sqrt D)/2$ is an algebraic integer of norm $p$, and the
+quadratic field has at most two ideals of that norm and at most
+six units. The small exceptional set therefore costs at most
+$H^{-1}L^{O_{r,B}(1)}\exp(O_B(L^{1/3}))$ by \eqref{crude}.
+For a fixed $D$ in the larger ranges, there are $O(X/\sqrt N)$
+pairs $(p,t)$ even without the prime restriction, by counting
+$t,v$ in $4p=t^2+|D|v^2$. Summing before division by the number
+of primes, these blocks cost at most
+\[
+       O_r\big(X(\log X)^r L^{Cr}\sum_{j\ge0}(2^jQ_0)^{-1/3}\big)
+             =o(X/\log X)
+\]
+even without dividing by the interval length.
+\end{proof}
+
+\section{A maximum over translations}
+For an odd prime $\ell$ write $\chi_\ell$ for its quadratic
+character, extended by zero. On $\F_{\ell^2}$ write
+$\chi_{\ell^2}^*$ for the quadratic character of the extension.
+For $q=\ell r$ with distinct odd primes use
+$\chi_q(n)=\chi_\ell(n)\chi_r(n)$.
+
+\begin{lemma}\label{double}
+For $i_1,\ldots,i_{2k}$ in $\F_\ell$ put $P(u)=\prod_j(u+i_j)$.
+Then
+\begin{align}
+ &\sum_{a,b\in\F_\ell}\prod_j\chi_\ell((a+i_j)^2-4b)\notag\\
+ &\quad=\frac12\left\{
+  \left(\sum_{u\in\F_\ell}\chi_\ell(P(u))\right)^2
+            +\sum_{u\in\F_{\ell^2}}\chi_{\ell^2}^*(P(u))\right\}.
+ \label{extension}
+\end{align}
+If some multiplicity is odd the sum is $O(k^2\ell)$.
+\end{lemma}
+\begin{proof}
+The polynomial $x^2+2ax+a^2-4b$ runs through all monic quadratics.
+Write it as $(x+u)(x+v)$. Distinct rational pairs are counted twice
+in the first sum inside braces, and distinct conjugate pairs twice
+in the second because $\chi_{\ell^2}^*(w)=\chi_\ell(\operatorname{Norm}w)$.
+A double root is counted once in each. If a multiplicity is odd
+then $P$ remains a nonsquare over the algebraic closure. The two
+character sums are $O(k\sqrt\ell)$ and $O(k\ell)$ by Weil's bound
+\cite{weil}, including the cost of removing repeated roots.
+\end{proof}
+
+\begin{lemma}\label{maximal}
+Suppose $K<\min(\ell,r)$, $\log K\gg\sqrt L$,
+$q=\ell r\le(\log X)^{512}$. With an absolute $c>0$,
+\[
+ \E_X\max_{a\bmod q}
+  \left|\frac1K\sum_{i=1}^K\chi_q((a+i)^2-4p)\right|
+ \ll \exp\left(-c\frac{(\log K)^2}{\log q}\right).
+\]
+\end{lemma}
+\begin{proof}
+Denote the normalized sum with $p$ replaced by $b$ by $S(a,b)$,
+and let $M(b)=\max_a|S(a,b)|$. Expand the complete $2k$-th moment.
+At most $(2k)^k K^k$ tuples have all multiplicities even, by
+choosing a pairing and assigning one value per pair. The nonpaired
+tuples remain nonpaired modulo each prime. By \eqref{extension}
+and the Chinese remainder theorem,
+\[
+ q^{-2}\sum_{a,b\bmod q}|S(a,b)|^{2k}
+ \le (2k/K)^k+Ck^4/q .
+\]
+A shift by one changes $S$ by at most $2/K$. At a maximum and the
+next $\lfloor KM(b)/4\rfloor$ positions, its modulus is at least
+$M(b)/2$. Thus
+\[
+ M(b)^{2k+1}\le\frac{2^{2k+2}}K\sum_a |S(a,b)|^{2k}.
+\]
+The Brun--Titchmarsh inequality gives each reduced class of $p$
+weight $O(1/\varphi(q))=O(1/q)$ in $\E_X$. Hence
+\[
+ \E_X M(p)^{2k+1}
+ \ll \frac{4^k}{K}\big(q(2k/K)^k+k^4\big).
+\]
+Take $k=\lceil 3\log q/\log K\rceil$. Then $\log(2k)=o(\log K)$
+uniformly, so the first term in parentheses is at most one.
+Taking the $(2k+1)$-st root proves the assertion. The extra factor
+$1/K$ from neighboring translations survives the complete moment
+estimate. Bounding a maximum by a sum alone would lose it.
+\end{proof}
+
+\section{From character sums to products}
+For $s\ge1$ write
+\[
+ \|B\|_{s,H}=\left(\E_X
+    \max_{\substack{I\subset\mathcal T_p\ \mathrm{interval}\\|I|\ge H}}
+            \av_{t\in I}|B(t,p)|^s\right)^{1/s}.
+\]
+For fixed $p$ omit $\E_X$ and use the same notation with superscript
+$(p)$. These quantities satisfy Minkowski and H\"older inequalities
+by applying them first on intervals, then on primes. In estimates
+for bounded functions defined on all integers the intervals can
+be unrestricted. They can also be translated before taking the
+maximum, as long as they stay in the relevant domain.
+
+\begin{proposition}\label{tail}
+For every fixed $s\ge1$,
+\begin{equation}\label{approxR}
+ \lim_{y\to\infty}\limsup_{X\to\infty}\|R_p-F_y\|_{s,H}=0
+\end{equation}
+in the range of Theorem~\ref{vertical}(1). The same limit holds in
+the fixed-prime norm as $p\to\infty$ in each of the ranges of
+parts (2) and (3), with the assumption of (3) in that case.
+\end{proposition}
+
+\subsection{Small primes}
+Consider an arbitrary subset $\mathcal B$ of a dyadic interval
+$V<\ell\le2V$ of odd primes below $p$. Put
+\[
+ S_{\mathcal B}=\sum_{\ell\in\mathcal B}
+       \frac{\chi_\ell(t^2-4p)}\ell,\qquad
+ B_{\mathcal B}=\prod_{\ell\in\mathcal B} f_\ell(t,p).
+\]
+The logarithm of $B_{\mathcal B}$ is bounded in absolute value by a
+constant. By \eqref{expand}, its difference from $S_{\mathcal B}$
+has interval mean absolute value $O(1/V+1/H)$, since a quadratic
+has at most two roots modulo $\ell$. If $2V\le 2H^{1/4}$, then
+uniformly in $p$,
+\begin{equation}\label{small}
+       \av_I |S_{\mathcal B}|^2 \ll V^{-1}+V^2/H \ll V^{-1}.
+\end{equation}
+The diagonal costs $O(V^{-1})$. For distinct primes the complete
+average modulo $\ell r$ is $1/(\ell r)$ since each local character
+sum is $-1$ by counting $(t-u)(t+u)=4p$. The incomplete remainder
+costs $O(\ell r/|I|)$ before the weights are inserted.
+
+It follows that $\|B_{\mathcal B}-1\|^{(p)}_{s,H}\ll_s
+V^{-1/\max(2,s)}$. Indeed the logarithms and their errors are
+bounded, and exponentiation is Lipschitz on this bounded interval.
+Telescope from smaller to larger primes, multiplying each
+$B_{\mathcal B}-1$ by the product of earlier factors, bounded by
+$O((\log(2V))^C)$ by Mertens. The resulting series over dyadic
+$V\ge y$ tends to zero with $y$. In particular $F_{H^{1/4}}$
+has bounded moments of every fixed order in this norm whenever
+$H^{1/4}<p$. The same estimates hold with any smaller upper cutoff.
+
+\subsection{The larger primes in the prime average}
+Set $z=(\log X)^{256}$. By decreasing $H$ if necessary we may take
+$H\le \exp(L^{3/4})$. Write $h_0=\log H$, $U=H^{1/4}$ and
+$K=\lfloor H^{1/8}\rfloor$. Decompose $U<\ell\le z$ in descending
+order into the nonempty blocks
+\[
+ \mathcal B_j=\{\ell>U:\ \exp(V_j/2)<\ell\le\exp(V_j)\},
+ \qquad V_j=256L/2^j,\quad j\ge0.
+\]
+Each block has $\sum1/\ell\ll1$. The corresponding logarithm is
+bounded, and the mean error in \eqref{expand} summed with its
+weights is $O(1/U+1/H)$.
+
+For distinct primes $\ell,r\in\mathcal B_j$, cut an arbitrary
+interval into lengths $K$ and a remainder. Lemma~\ref{maximal}
+bounds the prime mean of the largest absolute interval average of
+$\chi_{\ell r}(t^2-4p)$ by
+\[
+ O\left(\exp(-c_1 h_0^2/V_j)+K/H\right).
+\]
+This holds with the maximum inside the prime mean since each
+complete block of length $K$ is bounded by the same maximum at $p$.
+Summing with weights and treating the diagonal trivially gives
+\[
+ \|S_{\mathcal B_j}\|_{2,H}^2\ll
+             U^{-1}+\exp(-c_1 h_0^2/V_j)+K/H .
+\]
+Since $V_j\ge h_0/4$, after decreasing the positive constants,
+\[
+       \|B_{\mathcal B_j}-1\|_{s,H}
+               \ll_s \exp(-c_s 2^j h_0^2/L).
+\]
+This follows by the same boundedness argument as after
+\eqref{small}. Now telescope in \emph{descending} order. Each
+preceding block has product bounded by an absolute constant $C_0$.
+The norm of the difference between the large-prime product and
+one is at most a constant times
+\[
+              \sum_{j\ge0} C_0^j\exp(-c_s2^j h_0^2/L)=o(1).
+\]
+This order avoids a power of $L$ in front of the first error.
+H\"older with exponent $2s$ for each factor now allows multiplication
+by $F_U$. Thus $F_z$ is bounded in every fixed moment and can be
+replaced by $F_y$ in the iterated limit. Apply Lemma~\ref{exception}
+with $r=s$, using the bounded norm on the nonexceptional set.
+This proves \eqref{approxR}.
+
+\subsection{Every prime}
+In the fixed-prime norm the small-prime argument extends to any
+$z\le H^{1-\delta}$ below $p$, for fixed $\delta>0$. Indeed for
+$\ell\ne p$ odd and $e_\ell(x)=\exp(2\pi i x/\ell)$,
+\[
+ \sum_{t\bmod\ell}\chi_\ell(t^2-4p)e_\ell(bt)=
+ \sum_{v\in\F_\ell^\times} e_\ell\big(b(v+4p/v)/2\big)
+                  -\ell\ind_{b=0}.
+\]
+This follows by counting $u^2=t^2-4p$. The right side is $-1$
+at zero and is at most $2\sqrt\ell$ in modulus otherwise by
+Weil's Kloosterman bound. For $q=\ell r$ the complete Fourier
+coefficients are therefore $O(\sqrt q)$ by the Chinese remainder
+theorem. Separating the constant frequency gives
+\[
+ \left|\av_I\chi_q(t^2-4p)\right|
+      \ll q^{-1}+\sqrt q\log(2q)/H
+\]
+by the geometric progression estimate and $\sum_{j\le q}1/j\ll\log(2q)$.
+Thus \eqref{small} holds with right side
+$O(V^{-1}+V\log(2V)/H)=O_\delta(V^{-c_\delta})$
+for some $c_\delta>0$ up to the new cutoff. The dyadic series
+still converges.
+
+Write $M=\log p$ and $W=\sqrt{M\log M}$. Take
+$z=\exp(4W)$ and $\eta=3W/(5M)$. By \eqref{zd} with $Q=8p$ and $2z+4\le Q^{1/3}$ there
+are at most $\exp((18/5+o(1))W)$ exceptional conductors. Each
+accounts for at most twelve traces. By \eqref{crude} their total
+contribution to any fixed moment after division by $H\ge e^{5W}$
+is $o(1)$. For the others, \eqref{approx} has error
+$O(M^2\log M\cdot M^{-12/5}+z^{-1/2})=o(1)$.
+Use \eqref{trunc} and the fixed-prime norm bound just proved.
+
+Under the stated GRH use $\eta=1/2$ and
+$z=M^{2+\eps/2}$ in \eqref{approx}. There are no exceptions and
+the error is $O_\eps(M^{-\eps/4}(\log M)^2)$. The condition
+$H\ge M^{2+\eps}$ again allows some $\delta>0$.
+This completes the proof of Proposition~\ref{tail}.
+
+\section{Semicircle weights and correlations}
+\begin{proof}[Proof of Theorem~\ref{vertical}]
+For any allowed $I$, put $w_t=\rho(t/\sqrt p)$. This sequence is
+concave and nonnegative, so $\sum_I w_t\ge |I|\max_I w_t/2$ by
+the two chords from a maximum to the ends. Its variation is at
+most twice its maximum. Thus the cost of replacing $R_p$ by $F_y$
+in the relative estimate is at most twice the unweighted mean
+absolute error in Proposition~\ref{tail}.
+
+For fixed $y$ and large $p$, uniformly approximate the factors
+through $y$ by their finite matrix counts, using \eqref{fl}.
+Their product is periodic in $t$ of fixed period $m$, bounded
+independently of $p$, and has mean one over a period by the
+Chinese remainder theorem. Partial summation bounds the relative
+weighted error by $O_m(1/H)$. Let the depth of the approximation
+increase after taking the limit in the prime parameter, and
+finally let $y$ increase.
+\end{proof}
+
+Counting isomorphism classes with weight one gives the same
+relative conclusion with predicted number $2\sqrt p\sum_I w_t$.
+Indeed the discrepancy from $2p\sum_I P_p(t)$ is $O(1)$ from
+the bounded number of twists at $j=0,1728$. The prediction tends
+uniformly to infinity since even the central half of a long
+interval of length $n$ is at distance $\gg n$ from the ends of the
+Hasse range and contributes $\gg p^{1/4}n^{3/2}$ in total.
+
+\begin{theorem}\label{mixed}
+Fix $d\ge1$. For integer shifts $\mathbf b=(b_1,\ldots,b_d)$ put
+\[
+ C_p(\mathbf b)=\prod_{\ell\ne p}
+  \int_{\Z_\ell}\prod_{j=1}^d f_\ell(u+b_j,p)\dd u .
+\]
+In any range of Theorem~\ref{vertical}, the maximum of
+\[
+  \left|\av_{t\in I}\prod_{j=1}^d R_p(t+b_j)-C_p(\mathbf b)\right|
+\]
+over all shifts and intervals of length at least $H$ with
+$I+b_j\subset\mathcal T_p$ for all $j$ tends to zero in the
+corresponding sense. Thus one may take the maximum before the
+prime average in part (1). Repeated shifts are allowed.
+\end{theorem}
+\begin{proof}
+Each local integral is $1+O_d(\ell^{-2})$ by expansion around one,
+since every linear term integrates to zero. This gives uniform
+convergence of the product. Telescope the difference of the $d$
+factors after replacing $R_p$ by $F_y$ in each position. H\"older
+on the interval and then on primes bounds each error by one
+approximation error in exponent $d$ times $d-1$ bounded norms
+in that exponent. Each translated interval is itself admissible.
+The finite periodic calculation in the preceding proof, now with
+an unweighted average, gives exactly the truncated integrals in
+the limit of increasing depth. All bounds are independent of the
+shifts.
+\end{proof}
+
+\section{One fixed curve}\label{sec:fixed}
+For primes of good reduction put $a_p=a_p(E)$,
+$t_{p,T}=T-a_p$ and
+\[
+ V_T=\sum_{X<p\le 2X}P_p(t_{p,T}),\qquad
+ V_J=\sum_{T\in J}V_T ,
+\]
+where $P_p$ is extended by zero and $X$ is larger than the bad
+primes. We first evaluate the sum over a growing $J$ as in
+Theorem~\ref{horizontal}. The interval $J-a_p$ might meet an edge
+in fewer than $h$ points. For an intersection of length below
+$\sqrt h$, extend the intersection inside $\mathcal T_p$ to
+$\lceil\sqrt h\rceil$ and bound its nonnegative mass from above.
+For longer intersections use Theorem~\ref{vertical}(1) directly.
+It follows that
+\[
+ V_J=\sum_{X<p\le2X}p^{-1/2}\sum_{T\in J}
+           \rho((T-a_p)/\sqrt p)+o(hL_X)\sim h g_0 L_X .
+\]
+Indeed the short intersections cost $O(\sqrt h L_X)$ in total,
+using $\E_X(1+D_p(\sqrt h))=O(1)$. For the final comparison
+use uniform continuity, the Sato--Tate theorem for $E$ \cite{st}
+and partial summation, with $\sum_{X<p\le2X}p^{-1/2}\sim L_X$.
+
+For a single trace we need a different bound. Besides the
+unconditional estimate we formulate the precise hypotheses used for
+an exact coefficient. Let $G_E\subset\GL_2(\widehat\Z)$ be the
+torsion image with Haar probability $\mu$, and $G_E(m)$ its reduction.
+Write $g_p$ for a Frobenius conjugacy class at levels prime to $p$.
+\begin{itemize}
+\item[(C)] For each fixed $m$, the classes $g_p\bmod m$ and
+$a_p/\sqrt p$ are jointly equidistributed with the product of
+the pushforward to conjugacy classes of uniform group measure and
+$\rho(u)\dd u$. Equivalently, use all continuous functions of
+the second variable and class functions of the first.
+\item[(D)] The Dedekind zeta functions of $\Q(E[\ell r])$ for
+all distinct sufficiently large primes $\ell,r$ satisfy GRH.
+\end{itemize}
+Only an estimate for ordinary finite conjugacy classes will be
+used from (D). Assumption (C) is qualitative and asks for no rate
+as $m$ varies. Define
+\begin{equation}\label{const}
+ F_E(T)=\lim_{y\to\infty}\int_{G_E}
+         \prod_{\ell\le y} f_\ell(T-\tr g,\det g)\dd\mu(g).
+\end{equation}
+Here \eqref{fl} defines the factors at $\ell$-adic arguments.
+
+\begin{theorem}\label{single}
+Uniformly for $|T|=o(\sqrt X)$ one has $V_T\asymp_E L_X$
+unconditionally. The limit in \eqref{const} is uniform in $T$ and
+$F_E(T)\asymp_E1$. Under (C) and (D),
+\begin{equation}\label{exact}
+            V_T=g_0 F_E(T)L_X+o(L_X).
+\end{equation}
+Under (C) alone and for $J$ in the growing-window range of
+Theorem~\ref{horizontal},
+\[
+          \frac1h\sum_{T\in J}\left|V_T/L_X-g_0F_E(T)\right|=o(1).
+\]
+All three estimates for $V_T$ hold also with $\E_{a,b}N_{\{T\}}$
+in place of $V_T$ under the first box conditions of Theorem~\ref{horizontal}.
+\end{theorem}
+
+\subsection{Finite class estimates}
+By Serre's open image theorem \cite{serre}, there is a fixed
+integer $m_E$ such that $G_E$ is the full inverse image of $G_E(m_E)$.
+Outside its prime divisors the local matrices are independent and
+uniform, also independent of the exceptional components.
+
+For a uniform $g\in\GL_2(\F_\ell)$ put
+$d_T(g)=(T-\tr g)^2-4\det g$. Uniformly for odd $\ell$,
+\begin{equation}\label{local}
+ \left|\E\chi_\ell(d_T(g))\right|\ll 1/\ell,\qquad
+             \Prob(\ell\mid d_T(g))\ll 1/\ell .
+\end{equation}
+Indeed each trace-determinant pair $(a,v)$, $v\ne0$, occurs
+$\ell(\ell+\chi_\ell(a^2-4v))$ times by the matrix count above.
+This differs from a uniform joint law by relative $O(1/\ell)$.
+The sum of the character in $v$ over the full field vanishes for
+each $a$ and exactly one $v$ makes the argument zero. From
+\eqref{expand} the full local mean in \eqref{const} is therefore
+$1+O(\ell^{-2})$. The exceptional part is bounded above and below
+by positive constants. This proves the assertions about $F_E$.
+
+For use below, if $m$ is a prime or product of two distinct primes
+and $m\le(\log X)^{1/100}$, every class function of sup norm at
+most one on $G_E(m)$ has prime average equal to its group average
+up to $O_{E,A}((\log X)^{-A})$ for every fixed $A$. Here are details
+on uniformity. The field $K=\Q(E[m])$ is Galois of degree $n\le m^4$,
+unramified outside the primes dividing $mN_E$, where $N_E$ is the
+conductor. Its absolute discriminant satisfies
+$\log D_K\ll_E n\log(2m)$ by the local different bound
+$v_q(D_K)\le n(1+v_q(n))$ at ramified primes. Apply effective
+Chebotarev as in \cite[(1.2)]{tz}. The size condition holds with
+room to spare and the exponential error absorbs even a factor $n$
+for the number of classes. A possible real zero with
+$1-\beta\ge1/(4\log D_K)$ has negligible contribution. A closer
+zero descends to a quadratic subfield by Stark's theorem
+\cite{stark}. Its fundamental discriminant divides
+$8\operatorname{rad}(mN_E)$ up to sign since the quadratic field
+is unramified elsewhere. Siegel's bound for a real primitive
+character then gives $1-\beta\gg_E (2m)^{-1}$, which suffices.
+The trivial field needs only the prime number theorem.
+Under (D), for products of two distinct sufficiently large
+primes we may replace $1/100$ by any fixed exponent by
+\cite[(1.3)]{tz}. A function of just one large prime may be
+pulled back to such a product with an auxiliary prime.
+
+\subsection{A prescribed trace}
+Write $\Delta_p=(T-a_p)^2-4p$, even on primes for which the target
+is outside $\mathcal T_p$. It is never zero. In this subsection
+use the finite product $F_z(t_{p,T},p)$ on all primes, but set
+$R_p(t_{p,T})=0$ outside $\mathcal T_p$. Take $z=(\log X)^{256}$
+and $U=(\log X)^{1/300}$. For a dyadic block $V<\ell\le 2V$
+up to $U$ and beyond the fixed exceptional primes, \eqref{local}
+and the finite class estimates give
+\[
+ \E_X\left|\sum_{\ell\in\mathcal B}
+      \frac{\chi_\ell(\Delta_p)}{\ell}\right|^2\ll_E V^{-1},
+ \qquad
+ \E_X\sum_{\ell\in\mathcal B}\frac{\ind_{\ell\mid\Delta_p}}\ell
+                                      \ll_E V^{-1}.
+\]
+The diagonal is trivial and the off-diagonal means factor up to
+the stated Chebotarev error. As after \eqref{small} this proves
+bounded moments of every fixed order for $F_U$ and its reciprocal
+by telescoping, also for negative logarithms. Since the reciprocal
+prime sum between $U$ and $z$ is bounded, the same is true for
+$F_z$ and its reciprocal. Under (D) the dyadic estimates apply
+all the way to $z$, so $F_z-F_y$ tends to zero in prime mean
+absolute value in the iterated limit $X\to\infty$, $y\to\infty$.
+
+The large exceptional discriminants of Lemma~\ref{exception} cost
+$o(1)$ in prime mean even at one target, by its last counting
+bound. For a fixed small exceptional $D$, consider primes $\ell$
+between $U/2$ and $U$ not dividing $D$. There are $\gg U/\log U$
+of them since $\log |D|\le B L$ for fixed $B$. If $\Delta_p=Dv^2$,
+then $\chi_\ell(D)\chi_\ell(\Delta_p)=1$ unless $\ell\mid\Delta_p$.
+For this set of primes, of cardinality $n_0$, put
+\[
+ Z_p=n_0^{-1}\sum_\ell\big(\chi_\ell(D)\chi_\ell(\Delta_p)
+                                  +\ind_{\ell\mid\Delta_p}\big).
+\]
+On the specified square class $Z_p=1$. By \eqref{local} and the
+same pairwise finite estimates,
+$\E_X|Z_p|^2\ll_E 1/n_0+1/U^2$.
+Even after multiplication by $\exp(O_B(L^{1/3}))$ and any
+fixed power of $L$ this tends to zero. Thus \eqref{crude} handles
+the remaining exceptional set. Using the relative comparison on
+its complement and bounded first moments, we have unconditionally
+\begin{equation}\label{horizontalmodel}
+ V_T=\sum_{X<p\le2X}\frac{\rho(t_{p,T}/\sqrt p)}{\sqrt p}
+                  F_z(t_{p,T},p)+o(L_X).
+\end{equation}
+
+The upper bound follows by the moment estimate. By ordinary
+Sato--Tate a positive proportion of primes satisfy $|a_p|\le\sqrt p$,
+where the semicircle weight is bounded below for large $X$.
+Cauchy's inequality and the bounded mean of $1/F_z$ give a positive
+lower bound for the mean of $F_z$ restricted to this set, normalized
+by all primes. This proves the unconditional order.
+
+Under (D) replace $F_z$ by $F_y$ in \eqref{horizontalmodel} in
+the iterated limit. Under (C), for fixed $y$ the resulting sum
+divided by $L_X$ is $g_0$ times the truncated integral in
+\eqref{const} up to $o(1)$. To see the uniformity, first use finite
+matrix levels. There are only finitely many classes of $T$ at
+those levels, and $\rho(t_{p,T}/\sqrt p)=\rho(-a_p/\sqrt p)+o(1)$
+uniformly. Apply (C) and partial summation and then use the
+uniform local approximation. Taking $y\to\infty$ proves
+\eqref{exact}.
+
+Under (C) alone, average the absolute error from replacing $R_p$
+by $F_y$ over $T\in J$ first. At each prime this is an interval
+inside $\mathcal T_p$ after intersecting $J-a_p$ with the Hasse
+range. If the intersection has fewer than $h$ entries it can be
+extended to $h$ entries inside the range for large $X$. The
+absolute errors are nonnegative and the weights bounded. Hence
+Proposition~\ref{tail} gives the required replacement in mean.
+The same fixed-level argument finishes this case.
+
+\section{From one varying equation to the integer box}
+We give the details of the transfer to keep the dependence on
+the interval length explicit. This is the scaling argument used by
+Banks and Shparlinski \cite{bs}, with the event itself as test
+function. Compare the two-vector calculation in \cite{both}.
+
+Let $m$ be one prime or two distinct primes from $(X,2X]$.
+Write $j$ for the number of factors. Use the box conditions of
+Theorem~\ref{horizontal} for the mean if $j=1$ and the stronger
+ones if $j=2$. At each prime choose any set of at most $h$ traces,
+$1\le h\ll\sqrt X$. Let $P$ be the product of the corresponding
+vertical probabilities. We claim that in the box the probability
+of good reduction and membership in all the sets equals
+\begin{equation}\label{box}
+                  P+o\big((h/\sqrt X)^j\big)
+\end{equation}
+uniformly, with one qualification for $j=2$: the estimate here
+is for the event with both coefficients units at both primes.
+That qualification is sufficient for the second moment. For
+$j=1$ the formula holds with or without the unit restriction.
+
+Initially include globally singular models and require unit
+coefficients at every prime dividing $m$. On unit residues
+$R=(\Z/m\Z)^\times$ use the uniform probability measure.
+Condition on the coefficients being units and average over
+$(a,b)\mapsto (u^4a,u^6b)$, $u\in R$, preserving all tests.
+Let $f$ be the density on $R^2$ after this operation. Writing
+$A_\chi,B_\psi$ for the character averages over the corresponding
+unit integers of the two intervals, Parseval gives
+\[
+ \E_{R^2}|f-1|^2
+   =\sum_{\substack{\chi^4\psi^6=1\\(\chi,\psi)\ne(1,1)}}
+                              |A_\chi|^2|B_\psi|^2 .
+\]
+Both denominators are comparable to the side lengths. Cochrane
+and Shi's fourth moment \cite{cs} gives
+$\sum_{\chi\ne1}|A_\chi|^4\ll m^{1+o(1)}/A^2$ and similarly
+for $B$. Full periods of nonprincipal characters may be dropped.
+Each character has at most $6^j$ partners in either direction.
+The terms with neither principal therefore sum to
+$O(m^{1+o(1)}/(AB))$ by Cauchy's inequality. Terms with one
+principal are bounded in number. For each of them the remaining
+mean is $\ll m^{1/2+o(1)}/\min(A,B)$ by P\'olya--Vinogradov,
+using inclusion-exclusion at primes outside the conductor.
+Consequently for some $\gamma>0$ depending on $\eps$ the first
+part is $O(m^{-1/2-2\gamma})$, and each Fourier coefficient of
+the second part is $O(m^{-\gamma})$.
+
+Let $Q$ be the uniform mass of the event on $R^2$,
+requiring nonsingular reduction at all these primes. The
+corresponding conditional box mass differs from $Q$ by at most
+\[
+          O(m^{-1/4-\gamma}\sqrt Q + m^{-\gamma}Q).
+\]
+For the first part use Cauchy against the indicator, and for the
+second bound each integral of a character by $Q$. By
+\eqref{crude}, each local probability before restricting to units
+is at most $hX^{-1/2+o(1)}$ and the unit restriction changes the
+local mass by $O(1/X)$. Hence
+\[
+   Q\ll h^j m^{-1/2+o(1)},\qquad
+   |P-Q|\ll X^{-1}(h X^{-1/2+o(1)})^{j-1}.
+\]
+The latter uses independence modulo the distinct primes.
+The cost of restoring the box probability of the unit condition
+is a relative $O(1/X+1/A+1/B)$ on the conditional mass.
+With units, nonsingularity modulo $p$ is equivalent to good
+reduction, since the short model is minimal by $c_4=-48a$.
+For $j=1$ we can restore all omitted good reductions at absolute
+cost $O(1/X+1/A+1/B)=o(X^{-1/2})$. Finally globally singular
+models never pass the tests and have probability $O(1/B)$ by
+fixing $a$. Dividing by the nonsingular proportion completes
+\eqref{box}. All powers denoted $o(1)$ here can be absorbed
+by decreasing $\gamma$.
+
+\begin{proof}[Conclusion of Theorems~\ref{horizontal} and \ref{single}]
+For the first moment sum \eqref{box} over primes, using trace sets
+$(J-a_p)\cap\mathcal T_p$ or singletons. This gives
+$\E N_J=V_J+o(hL_X)$, including the one-target case. For the
+second moment let $Z$ count only primes with unit coefficients
+of $E'$. Then $\E Z\sim V_J\asymp_E h L_X$ by summing the unconditional order bound and
+$\E(N_J-Z)=o(hL_X)$. Writing $n_X$ for the number of primes, the
+two-prime case gives
+\[
+            \E Z^2\le \E Z+V_J^2+o(n_X^2 h^2/X).
+\]
+Thus $\Var Z=o(h^2 L_X^2)$. Apply Chebyshev's inequality to $Z$
+and Markov's inequality to the discarded nonnegative count.
+\end{proof}
+
+\section{Scope and checks}
+The first part of Theorem~\ref{vertical} allows the interval to be
+chosen after seeing $p$. The argument still needs growing length.
+At an individual target in Theorem~\ref{single} the large-prime
+character estimates instead use (D) for the exact coefficient.
+The independent large images are available because the first
+curve is non-CM. The uniform distribution of the second equation
+comes from the average over its coefficients. None of these
+conclusions gives the conjectured asymptotic for two fixed curves.
+
+The mixed equidistribution in (C) is of the kind discussed in
+\cite{amri}. In terms of Langlands reciprocity it suffices to
+control all fixed symmetric powers twisted by the finite-image
+representations. The relevant proposed declarations in \cite{gln}
+motivate the conditional formulation. We do not use a formal
+declaration as a proof of any of the analytic hypotheses here.
+
+The accompanying program checks \eqref{extension} by independent
+enumeration in the base field and the quadratic extension. It
+also computes complete composite moments both by expansion and
+by direct summation, tests the translation bound for each parameter
+and checks the matrix counts and shifted factorization.
+
+\section*{AI assistance and verification}
+This is an unrefereed preprint. Zachary J. Lewis is the sole human
+author. OpenAI Codex developed the proposed arguments, implemented
+finite checks and prepared the manuscript with internal adversarial
+review. The analytic arguments are written proofs. The computations
+certify only the reported finite identities. Independent human review
+and full priority checks remain outstanding.
+
+\medskip
+\noindent\textbf{Publication record.} Published 29 December 2026, 23:57:48 UTC (15:57:48 PST).\\
+Original manuscript completed 29 December 2026, 23:55:12 UTC (15:55:12 PST).\\
+Repository \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/short-vertical}{\texttt{problems/short-vertical}}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2.5pt}
+\bibitem{ap} A. Akbary and J. Parks,
+\href{https://arxiv.org/abs/1711.00176}{On the Lang--Trotter conjecture for two elliptic curves}.
+\bibitem{amri} M. A. Amri,
+\href{https://arxiv.org/abs/2610.36464}{Effective Chebotarev--Sato--Tate distribution for Abelian varieties with applications}.
+\bibitem{bs} W. D. Banks and I. E. Shparlinski,
+\href{https://arxiv.org/abs/math/0609144}{Sato--Tate, cyclicity, and divisibility statistics on average for elliptic curves of small height}.
+\bibitem{st} T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor,
+\href{https://doi.org/10.2977/PRIMS/31}{A family of Calabi--Yau varieties and potential automorphy II}.
+\bibitem{cjs} H. Chen, N. Jones and V. Serban,
+\href{https://doi.org/10.1007/s11139-021-00543-3}{The Lang--Trotter conjecture for products of non-CM elliptic curves}, Conjecture~1.0.5 and Section~2.4.
+\bibitem{cs} T. Cochrane and S. Shi,
+\href{https://www.math.ksu.edu/~cochrane/research/xyequvmodm.pdf}{The congruence $x_1x_2\equiv x_3x_4\pmod m$ and mean values of character sums}, Theorem~1.
+\bibitem{gln} constantterm,
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean}{Langlands reciprocity for $\GL_n$ and related results}, revision 2e2c0bfdd88e, lines 132--138 and 208--209.
+\bibitem{dks} C. David, D. Koukoulopoulos and E. Smith,
+\href{https://arxiv.org/pdf/1510.05935}{Sums of Euler products and statistics of elliptic curves}, Theorems~1.1, 1.3 and 3.2.
+\bibitem{gs} A. Granville and K. Soundararajan,
+\href{https://arxiv.org/pdf/math/0206031}{The distribution of values of $L(1,\chi_d)$},
+Lemma~2.1, p.~7 of the preprint.
+\bibitem{both} Z. J. Lewis,
+\href{https://github.com/ZachL111/open-conjectures-public/tree/bcfbfbcb074b96fcf7299d10fdbf994e244eb282/problems/lang-trotter-average}{The Lang--Trotter average for products of two elliptic curves}, preprint, 29 December 2026.
+\bibitem{ma} Z. Y. Ma,
+\href{https://arxiv.org/pdf/2310.08791v2}{Refinements on vertical Sato--Tate},
+Acta Arith. \textbf{216} (2024), 63--97. Numbering from the preprint.
+\bibitem{serre} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, Invent. Math. \textbf{15} (1972), 259--331.
+\bibitem{sz} I. E. Shparlinski and L. Zhao,
+\href{https://arxiv.org/abs/1611.05258}{Elliptic curves in isogeny classes}.
+\bibitem{stark} H. M. Stark, Some effective cases of the Brauer--Siegel theorem,
+Invent. Math. \textbf{23} (1974), 135--152.
+\bibitem{tz} J. Thorner and A. Zaman,
+\href{https://arxiv.org/pdf/1803.02823}{A unified and improved Chebotarev density theorem}, equations (1.2) and (1.3).
+\bibitem{mont} J. Thorner and A. Zaman,
+\href{https://arxiv.org/pdf/1906.07717}{An unconditional $\GL_n$ large sieve},
+equation (1.5), citing H. L. Montgomery, Zeros of $L$-functions,
+Invent. Math. \textbf{8} (1969), 346--354.
+\bibitem{weil} A. Weil, On some exponential sums, Proc. Natl. Acad. Sci. USA
+\textbf{34} (1948), 204--207.
+\end{thebibliography}
+\end{document}
