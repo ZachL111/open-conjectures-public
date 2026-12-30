@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T21:01:13Z` (`30 December 2026, 21:01:13 UTC` / `30 December 2026, 13:01:13 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 229 public preprints (2012 pages total), 65 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T21:33:28Z` (`30 December 2026, 21:33:28 UTC` / `30 December 2026, 13:33:28 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 230 public preprints (2032 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -36,10 +36,11 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Harmonic Analysis:** 2 papers
 - **Extremal Set Theory:** 2 papers
 - **Discrete Geometry:** 3 papers
+- **Approximation Theory:** 1 paper
 
 ## Lean 4.33.1 Formalizations
 
-All 65 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
+All 66 projects below include kernel-checked Lean 4.33.1 formalizations (zero `sorry`, zero `admit`, zero custom axioms; see [VERIFICATION.md](VERIFICATION.md) for reproduction commands):
 
 | Paper (PDF) | Lean Project | Verified Theorem / Scope |
 |---|---|---|
@@ -108,8 +109,9 @@ All 65 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | [`problems/steinhaus/lean`](problems/steinhaus/lean/) | Lean 4.33.1 (Mathlib) · The two squared pairing estimates imply a finite second moment. The analytic estimates and the final contradiction are outside Lean. |
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
+| [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | [`problems/interpolation/lean`](problems/interpolation/lean/) | Lean 4.33.1 (Mathlib) · Uniqueness, symmetry, all minimizing permutations, strict positivity of the critical Hessian and the exact value rule via rational equations at every order. |
 
-## Published Papers (229 Preprints)
+## Published Papers (230 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -344,6 +346,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 227 | [Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf) | Every 277-point two-distance set in Euclidean dimension 23 is similar to the example of Ge, Koolen and Munemasa. This resolves their uniqueness question. Lee and Yu established the maximum size. | [Code & checks](problems/two-distance-23/) | 26 | `2026-12-30 18:37:14Z` | `2026-12-30 18:32:32Z` |
 | 228 | [Two distances and isosceles triangles in dimension 24](problems/two-distance-24/two-distance-24.pdf) | The largest two-distance set in Euclidean dimension 24 has 300 points. The largest set with a repeated distance in every triple has 301. The main step rules out 301 points at squared distances four and six, including nonspherical configurations. | [Code & checks](problems/two-distance-24/) | 25 | `2026-12-30 20:25:36Z` | `2026-12-30 20:24:30Z` |
 | 229 | [Uniqueness of maximum two-distance sets in dimensions 22 and 24](problems/two-distance-equality/two-distance-equality.pdf) | Every maximum two-distance set is similar to the McLaughlin configuration in dimension 22 and to the edge midpoints of a regular simplex in dimension 24. Adding the center gives the unique maximum isosceles set in dimension 24. | [Code & checks](problems/two-distance-equality/) | 21 | `2026-12-30 21:01:13Z` | `2026-12-30 21:00:10Z` |
+| 230 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | For Erdős problem 1131 every order of at least two has a unique ordered minimizer and just one fixed-endpoint stationary point. The proof yields an exact value rule and a smaller algebraic degree bound. | [Code & checks](problems/interpolation/) · [Lean](problems/interpolation/lean/) | 20 | `2026-12-30 21:33:28Z` | `2026-12-30 21:32:11Z` |
 
 ## Lean Proof Status
 
@@ -580,6 +583,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 227 | [Uniqueness of the maximum two-distance set in dimension 23](problems/two-distance-23/two-distance-23.pdf) | Not yet verified |  |
 | 228 | [Two distances and isosceles triangles in dimension 24](problems/two-distance-24/two-distance-24.pdf) | Not yet verified |  |
 | 229 | [Uniqueness of maximum two-distance sets in dimensions 22 and 24](problems/two-distance-equality/two-distance-equality.pdf) | Not yet verified |  |
+| 230 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | All-order structural and rational-equation value theorems proved in Lean. The degree bound, signature formula, minimal polynomials and certified decimals are outside Lean. | [`Erdos1131`](problems/interpolation/lean/Erdos1131.lean) |
 
 ## Supporting Shared Verification Directories
 

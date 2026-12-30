@@ -1,0 +1,1447 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,booktabs}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Uniqueness of the optimal nodes in the interpolation problem of Erd\H{o}s},
+ pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Optimal nodes in the interpolation problem of Erd\H{o}s}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+\providecommand{\PublicationDate}{Published 30 December 2026, 21:33:28 UTC (30 December, 13:33:28 PST)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Uniqueness of the optimal nodes in the\\[2pt]
+interpolation problem of Erd\H{o}s\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.35em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \PublicationDate\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+For every $n\ge2$ there is a unique set of $n$ interpolation nodes in
+$[-1,1]$ minimizing the integral of the sum of squares of the Lagrange
+basis. With the endpoints fixed, there is just one stationary point,
+and its Hessian is positive definite. We prove this by turning the
+second variation into a graph Laplacian on the zeros of the derivative
+of the nodal polynomial. A second linear system controls the signs of
+the edge weights. The minimum is specified by a unique ordered solution
+of rational equations, and its algebraic degree is
+$O(2.970^n/\sqrt n)$. We give a signature formula and certify ninety
+decimal places through $n=100$. A Lean formalization proves the
+uniqueness theorem and the rational-equation value rule.
+\end{abstract}
+
+\section{The finite interpolation problem}
+
+Given $-1\le x_1<\cdots<x_n\le1$, write
+\[
+ P(t)=\prod_{i=1}^n(t-x_i),\qquad
+ L_i(t)=\frac{P(t)}{(t-x_i)P'(x_i)},\qquad
+ I(x)=\int_{-1}^1\sum_{i=1}^n L_i(t)^2\,dt .
+\]
+Here and below removable singularities in a polynomial are filled in.
+Erd\H{o}s asked for $M_n=\min I(x)$ \cite{ESVV,EP}.
+Equivalently, sample a polynomial of degree less than $n$ once at
+each node with independent mean-zero errors of unit variance. The
+expected integrated squared error of its interpolant is $I(x)$.
+Which nodes minimize that error?
+
+\begin{theorem}\label{thm:unique}
+For every $n\ge2$ there is a unique increasing minimizing tuple.
+It has $x_1=-1$, $x_n=1$ and $x_i=-x_{n+1-i}$.
+In the open chamber of the $n-2$ free coordinates with these
+endpoints fixed, it is the only stationary point. Its Hessian
+in those coordinates is positive definite.
+\end{theorem}
+
+Here is one exact value rule. Compute the polynomials in the nodes
+\[
+ b_i=\int_{-1}^1\frac{P(t)^2}{t-x_i}\,dt,\qquad
+ c_i=\int_{-1}^1\frac{P(t)^2}{(t-x_i)^2}\,dt
+\]
+by replacing $t^d$ by $(1-(-1)^{d+1})/(d+1)$ after expansion.
+Write $q_i=P'(x_i)^{-2}$. By Theorem~\ref{thm:unique} and
+\eqref{first} below, the system
+\begin{equation}\label{eq:balance}
+ x_1=-1,\quad x_n=1,\quad
+ \sum_{j\ne i}\frac{(q_i+q_j)(b_i-b_j)}{(x_i-x_j)^2}=0
+       \quad(1<i<n)
+\end{equation}
+has exactly one strictly increasing real solution. Evaluate
+$M_n=\sum_i q_i c_i$ there. Thus solving the equations requires
+no comparison of candidate values. For $n=1$ the value is 2 at
+every node. For $n=2,3$ the rule gives $4/3,8/5$, respectively.
+
+\begin{theorem}\label{thm:formula}
+For $n\ge4$ write $m=\lfloor(n-2)/2\rfloor$. The minimum $M_n$
+is a real algebraic number of degree at most
+\[
+ B_n=[s^m](1+s)^{n-2}(1+2s)^m=O(2.970^n/\sqrt n).
+\]
+For every real $t$, the normalized sum of signatures
+$\mathcal S_n(t)$ defined in \eqref{formula} equals
+$\operatorname{sign}(M_n-t)$. It uses $2^m$ rational symmetric
+matrix pencils of order at most $B_n$.
+\end{theorem}
+
+\subsection{Prior work and scope}
+Szabados \cite{Sz} disproved the original guess of the
+Legendre--Lobatto nodes for $n>3$. Erd\H{o}s, Szabados, Varma
+and V\'ertesi \cite{ESVV} obtained bounds on $M_n$. Brutman and
+Toledano \cite{BT} computed numerical candidates through $n=100$.
+The first-order asymptotic is a separate question. For the
+sharp limit of $n(2-M_n)$ see the October manuscripts
+\cite{Price,Jin}, the formalization \cite{Plasma} and
+Yi, Gill and Bu \cite{YGB}. We make no claim about that limit.
+
+Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} established
+attainment and endpoint inclusion and gave a general exact
+algebraic procedure with a matrix of order
+$(2n(n-1)+1)^{n-1}$. The existence of an exact algorithm
+also follows by real quantifier elimination. A description
+of the minimum alone leaves open whether two different
+sets of nodes can attain it.
+
+For small orders see White \cite{White} for four nodes,
+Schubr \cite{Schubr} for five through seven and the symmetric
+eight-node problem, Seijo \cite{Seijo} through ten, and Ivaj
+\cite{Ivaj} through seventeen. Ivaj also gives an all-order
+$O(16^n)$ degree bound \cite{ivajdegree}.
+Theorem~\ref{thm:unique} resolves uniqueness and symmetry in
+every order and excludes further stationary points with fixed
+endpoints. Theorem~\ref{thm:formula} uses this structure to
+reduce the degree bound and the matrix order in an exact
+value procedure.
+
+\subsection{Strategy}
+The obstacle to using convexity directly is visible in
+\eqref{triple}. Its squares can have coefficients of either
+sign. We pass from the nodes to the interlacing zeros of $P'$.
+The second variation becomes a Laplacian with edge weights
+built from two quantities. One is positive by the critical
+point equations. To control the other we derive a linear system
+for $1/P(z)^2$ on the new points $z$, using both stationarity and
+integration by parts. An energy estimate for this system bounds
+the cardinal squares and allows a comparison across every pair
+of points. A final inequality on four moments gives the desired
+signs. This suffices for local strict minimality at \emph{every}
+critical point. Compact sublevels turn this into global uniqueness.
+
+The proof of Theorem~\ref{thm:unique} in
+Sections~\ref{sec:second-variation}--\ref{sec:global}
+uses no numerical input. Sections~\ref{sec:degree}
+and~\ref{sec:value} derive the degree bound and the signature
+formula. Section~\ref{sec:examples} gives the numerical
+certificates.
+
+\section{The second variation}\label{sec:second-variation}
+
+We assume $n\ge3$ and from now on take the endpoints as nodes.
+In this section $i,j,k$ index the nodes $x_i$. Let $P_i(t)=P(t)/(t-x_i)$,
+so $L_i=P_i/P'(x_i)$. All integrals without limits are on $[-1,1]$.
+Define
+\[
+ q_i=\frac1{P'(x_i)^2},\qquad b_i=\int P P_i,\qquad
+ c_i=\int P_i^2,\qquad I=\sum_i q_i c_i .
+\]
+Let $L(w)$ denote the Laplacian for symmetric weights $w_{ij}$,
+so $(L(w)u)_i=\sum_{j\ne i} w_{ij}(u_i-u_j)$.
+Two Laplacians will enter the calculation. For $i\ne j$ put
+\[
+ m_{ij}=\frac{b_i-b_j}{x_j-x_i}=-\int P_i P_j,\qquad
+ a_{ij}=\frac{q_i+q_j}{(x_i-x_j)^2},\qquad
+ M=L(m),\quad A=L(a).
+\]
+The $m_{ij}$ can have either sign.
+For a variation $u$ put
+\[
+ \delta_{ij}=\frac{u_i-u_j}{x_i-x_j},\qquad
+ S_i=\sum_{j\ne i}\frac1{x_i-x_j}.
+\]
+
+\begin{lemma}\label{lem:triple}
+At any point of the open chamber with $u_1=u_n=0$,
+\begin{align}
+ \tfrac12 I'[u]&=\sum_i q_i\sum_{j\ne i}m_{ij}\delta_{ij}
+                 =-u^t A b, \label{first}\\
+ \tfrac14 I''[u,u]&=\sum_i q_i
+  \sum_{\substack{j<k\\ j,k\ne i}}m_{jk}
+                   (\delta_{ij}-\delta_{ik})^2. \label{triple}
+\end{align}
+\end{lemma}
+\begin{proof}
+Integrating the derivatives of $P P_i$ and, for interior $i$, of
+$P_i^2$ gives
+\begin{equation}\label{parts}
+ c_i=2\sum_{j\ne i}m_{ij},\qquad
+ \sum_{j\ne i}\frac{c_i+m_{ij}}{x_i-x_j}=0\quad(1<i<n).
+\end{equation}
+Indeed $(x_i-x_j)P_i^2/(t-x_j)=P_i^2-P_iP_j$.
+Along $x+\tau u$ write a dot for differentiation at $\tau=0$. Then
+\[
+ \dot b=-2Mu,\qquad
+ \dot q_i=-2q_i\sum_{j\ne i}\delta_{ij},\qquad
+ \dot c_i=-2\sum_{j\ne i}u_j\frac{c_i+m_{ij}}{x_i-x_j}.
+\]
+In particular $\dot b_i=-c_i u_i+2\sum_{j\ne i}m_{ij}u_j$.
+In $\dot c_i$ we can replace $u_j$ by $u_j-u_i$ by
+\eqref{parts} and the endpoint condition. This gives \eqref{first}
+after cancellation.
+
+For the Hessian, let
+$D_{ij}=((Mu)_i-(Mu)_j)/(x_i-x_j)$. We have
+$\dot m_{ij}=2D_{ij}-m_{ij}\delta_{ij}$
+and $\dot\delta_{ij}=-\delta_{ij}^2$. Thus the derivative in
+\eqref{first} gives
+\[
+ \tfrac14 I''[u,u]=\sum_i q_i\sum_{j\ne i}\delta_{ij}
+ \left[D_{ij}-m_{ij}\left(\delta_{ij}+\sum_{k\ne i}\delta_{ik}\right)\right].
+\]
+The bracket is $\sum_{k\ne i,j}m_{jk}(\delta_{ij}-\delta_{ik})$.
+To see this expand $D_{ij}$, using
+$(x_i-x_k)(m_{ik}-m_{jk})=(x_i-x_j)(m_{ij}-m_{jk})$.
+Pair the two orders of $j,k$ to obtain \eqref{triple}.
+\end{proof}
+
+\subsection{An orthogonal basis}
+Let $\mathcal Z$ be the $n-1$ distinct real zeros of $P'$,
+one in each gap. For $z\in\mathcal Z$ define
+\[
+ v_i(z)=\frac1{z-x_i},\quad h_z=\frac1{\sum_i v_i(z)^2},
+ \quad p_{zi}=h_z v_i(z)^2,\quad
+ \lambda_z=v(z)^t b .
+\]
+The $v(z)$ are perpendicular to $\mathbf1$ since $P'(z)=0$.
+They are pairwise orthogonal by partial fractions, so
+\begin{equation}\label{orth}
+ \sum_z h_z v(z)v(z)^t=I_n-\mathbf1\mathbf1^t/n,\qquad
+ \sum_z p_{zi}=1-1/n .
+\end{equation}
+Two useful identities follow from
+$(v_i(z)-v_j(z))/(x_i-x_j)=v_i(z)v_j(z)$. First,
+\[
+ Mv(z)=\lambda_z v(z)
+\]
+by the definition of $m_{ij}$. Second, writing
+$Q_{zw}=\sum_i q_i v_i(z)v_i(w)$ and $Q_z=Q_{zz}$, we have
+\[
+ v(z)^t A v(w)=\frac{\mathbf1_{z=w}}{h_z}Q_z
+                   -\sum_i q_i v_i(z)^2v_i(w)^2 .
+\]
+Indeed the contribution of $q_i$ to the left is
+$q_i v_i(z)v_i(w)\sum_{j\ne i}v_j(z)v_j(w)$.
+
+\begin{lemma}\label{lem:lambda}
+At a critical point with fixed endpoints, every $\lambda_z$ is positive.
+\end{lemma}
+\begin{proof}
+By \eqref{first} and the vanishing row sums of $A$,
+$A b=\kappa(e_1-e_n)$. Testing against $x$ gives
+$\kappa=I/(2(x_n-x_1))>0$, since
+$x^t A b=-\sum_i q_i\sum_{j\ne i}m_{ij}=-I/2$.
+Expand $b$ using \eqref{orth} and test against each $h_z v(z)$.
+This gives our first linear system
+\begin{equation}\label{eq:first-system}
+ \left(\operatorname{diag}(p q)-p\operatorname{diag}(q)p^t\right)
+     \lambda
+   = \big(\kappa h_z(v_1(z)-v_n(z))\big)_{z\in\mathcal Z}.
+\end{equation}
+Here $p$ denotes the rectangular matrix $(p_{zi})$. The right
+side has strictly positive entries, and the matrix on the left
+has negative off-diagonal entries and positive row sums $(pq)_z/n$
+by \eqref{orth}. The equation at a least component of $\lambda$
+forces that component to be positive.
+\end{proof}
+
+\subsection{A Laplacian on the zeros of the derivative}
+For a variation $u$ let $t_z=v(z)^t u$. Thus $u$ is a constant
+vector plus $\sum_z h_z t_z v(z)$. Write
+\[
+ H_{zw}=\frac{h_z h_w}{(z-w)^2}
+      \big[\lambda_z(Q_w-Q_{zw})+\lambda_w(Q_z-Q_{zw})\big]
+ \qquad(z\ne w).
+\]
+
+\begin{lemma}\label{lem:hess}
+For $u_1=u_n=0$ one has
+\begin{equation}\label{eq:hessian}
+ \tfrac14 I''[u,u]=\sum_{z<w} H_{zw}(t_z-t_w)^2 .
+\end{equation}
+If all $H_{zw}>0$, the Hessian on the open chamber is positive
+definite.
+\end{lemma}
+\begin{proof}
+Extend the quadratic expression on the right of \eqref{triple}
+to arbitrary $u$. It depends only on $t$. For $z\ne w$, write
+$f=v(z)$ and $g=v(w)$, with $fg$ their entrywise product.
+In the associated bilinear form on $f,g$, the summand indexed
+by $i$ is
+\[
+ q_i f_i g_i\sum_{\substack{j<k\\j,k\ne i}}
+ m_{jk}(f_j-f_k)(g_j-g_k).
+\]
+Without the exclusion of $i$ the sum is $f^t M g=0$.
+The deleted terms sum to
+\[
+ f_i(Mg)_i+g_i(Mf)_i-(M(fg))_i
+    =\frac{\lambda_w f_i-\lambda_z g_i}{w-z},
+\]
+using $fg=(f-g)/(w-z)$. Multiplying by $-q_i f_i g_i$ and
+summing over $i$ gives $-H_{zw}/(h_z h_w)$. Thus the off-diagonal
+entries in $t$ coordinates are $-H_{zw}$. For $u=x$ every
+$\delta_{ij}=1$ and $t_z=-n$ for every $z$. Hence the constant
+vector of $t$ coordinates is in the kernel, fixing the diagonal
+and proving \eqref{eq:hessian}.
+
+With strictly positive weights, the only kernel vectors in
+$t$ coordinates are constant. By \eqref{orth} these correspond
+to $u$ affine in $x$, hence zero under the two endpoint conditions.
+\end{proof}
+
+We will show that at every critical point with fixed endpoints
+$Q_z>Q_{zw}$ for every ordered pair of distinct elements of
+$\mathcal Z$. By Lemmas~\ref{lem:lambda} and~\ref{lem:hess}
+this will prove positive definiteness.
+
+\section{A second linear system}\label{sec:second-system}
+
+We now use the specific weights $q_l=P'(x_l)^{-2}$ and the integral
+defining $b_l$. Our goal is to prove
+\begin{equation}\label{eq:ordered-pair}
+   Q_i>Q_{ij}\qquad(i,j\in\mathcal Z,\ i\ne j),
+\end{equation}
+where $\mathcal Z$ is the set of zeros of $P'$.
+Indices $i,j,k,z,w$ through Section~\ref{sec:moments} denote \emph{points}
+of $\mathcal Z$. We index the roots $x_l$ of $P$ by $l,m$.
+The two orders of a pair in \eqref{eq:ordered-pair} will give both
+positive terms in the numerator of $H_{ij}$.
+
+For $z\in\mathcal Z$, put
+\[
+ r_z=\frac{1}{P(z)^2},\qquad
+ D(t)=\frac1{t-x_1}-\frac1{t-x_n},\qquad D_z=D(z).
+\]
+Set $K_{zw}=h_w/(z-w)^2$ for $z\ne w$ and $K_{zz}=0$.
+The first linear system, after division of the $z$th equation by
+$h_z$, reads
+\begin{equation}\label{eq:lambda-expanded}
+  \lambda_z Q_z=\sum_l q_l\mu_l v_l(z)^2+\kappa D_z,
+  \qquad \mu_l=M_{ll}=c_l/2 .
+\end{equation}
+Indeed $\mu_l=\sum_w p_{wl}\lambda_w$ by the spectral
+decomposition of $M$. This also proves Lemma~\ref{lem:lambda}
+directly, since $\mu_l=c_l/2>0$.
+The new system will have the $r_z$ as its unknowns. We obtain it by
+comparing two partial fraction expansions.
+
+\subsection{Expansions at the zeros of the derivative}
+
+Write $\bar x=n^{-1}\sum_l x_l$ and
+\[
+  R(t)=\frac{P(t)}{P'(t)}
+      =\frac{t-\bar x}{n}-\sum_{z\in\mathcal Z}\frac{h_z}{t-z}.
+\]
+Indeed $P''(z)/P(z)=-\sum_l v_l(z)^2=-1/h_z$.
+Define $\theta_z,\beta_z$ by the Laurent expansion
+\[
+ R(z+s)=-\frac{h_z}{s}+\theta_z+\beta_z s+O(s^2).
+\]
+With $S_z=\sum_{w\ne z}(z-w)^{-1}$ and
+$T_z=\sum_{w\ne z}(z-w)^{-2}$ we have
+\begin{equation}\label{eq:theta-beta}
+\begin{aligned}
+ \theta_z&=\frac{z-\bar x}{n}-\sum_{w\ne z}\frac{h_w}{z-w}
+          =h_z S_z,\\
+ \beta_z&=\frac1n+\sum_w K_{zw}
+          =\frac{1-h_z(S_z^2+T_z)}2 .
+\end{aligned}
+\end{equation}
+The rightmost expressions follow by expanding the product for $P'$,
+\[
+ P'(z+s)=P''(z)s\left(1+S_zs+\frac{S_z^2-T_z}{2}s^2+O(s^3)\right).
+\]
+By the residues of $1/(P P')$ at the zeros of $P$ and $P'$,
+\[
+ g(t):=\sum_l\frac{q_l}{t-x_l}
+      =\frac{R(t)}{P(t)^2}+\sum_z\frac{h_z r_z}{t-z}.
+\]
+Use $P(z+s)^{-2}=r_z(1+s^2/h_z+O(s^3))$ to obtain
+\begin{equation}\label{eq:g-Q}
+\begin{aligned}
+ g(z)&=\theta_z r_z+\sum_{w\ne z}\frac{h_w r_w}{z-w},\\
+ Q_z=-g'(z)&=(1-\beta_z)r_z+\sum_w K_{zw}r_w,\qquad
+ Q_{zw}=\frac{g(w)-g(z)}{z-w}\quad(z\ne w).
+\end{aligned}
+\end{equation}
+
+
+\subsection{An identity from the integral}
+
+Let
+\[
+  B(t)=-\sum_z\frac{h_z\lambda_z}{t-z},
+  \qquad \sigma_l=\sum_{m\ne l}\frac1{x_l-x_m}.
+\]
+The spectral decomposition
+$M_{lm}=\sum_z h_z\lambda_z v_l(z)v_m(z)$ gives
+$B'(x_l)=\mu_l$. To compute $B''(x_l)$, including the endpoints, note
+that
+\[
+ \sum_{m\ne l}\frac{M_{lm}}{x_l-x_m}
+ =\sum_z h_z\lambda_z v_l(z)^2(\sigma_l+v_l(z))
+ =\mu_l\sigma_l+\frac12 B''(x_l).
+\]
+In the first equality we used $\sum_m v_m(z)=0$.
+On the other hand, integrating the derivative of
+$P(t)^2/(t-x_l)^2$ yields
+\[
+ \frac{\mathbf 1_{\{l=n\}}-\mathbf 1_{\{l=1\}}}{q_l}
+  =2\sum_{m\ne l}\frac{c_l-M_{lm}}{x_l-x_m}.
+\]
+Consequently $B''(x_l)-2\mu_l\sigma_l
+=(\mathbf 1_{\{l=1\}}-\mathbf 1_{\{l=n\}})/q_l$. This determines
+the simple pole coefficients at the $x_l$ in
+\begin{equation}\label{eq:Bpartial}
+ \frac{B'(t)}{P(t)^2}=
+ \sum_l\frac{q_l\mu_l}{(t-x_l)^2}+D(t)
+       +\sum_z\frac{h_z\lambda_z r_z}{(t-z)^2}.
+\end{equation}
+At the $z$ there are no simple pole terms because $P'(z)=0$.
+The double pole coefficients follow directly, and both sides vanish
+at infinity.
+
+Compare constant terms at $z$ in \eqref{eq:Bpartial} and apply
+\eqref{eq:lambda-expanded}. We obtain
+\[
+ \lambda_z(r_z-Q_z)
+ +\sum_{w\ne z}K_{zw}\lambda_w(r_z-r_w)=(1-\kappa)D_z .
+\]
+Substituting \eqref{eq:g-Q} gives our second linear system
+\begin{equation}\label{eq:second-system}
+ \mathcal M r=\nu D,\qquad
+ (\mathcal M u)_z=\frac{\lambda_z}{n}u_z+
+ \sum_{w\ne z}K_{zw}(\lambda_z+\lambda_w)(u_z-u_w),
+\end{equation}
+where $\nu=1-\kappa$ and the vector $D$ has coordinates $D_z$.
+At a maximum of $r_z$ the left side is strictly positive. Hence
+$\nu>0$.
+
+
+\section{A local bound from the second system}\label{sec:local-bound}
+
+The next estimate bounds both $r_k/r_j$ and its reciprocal in a
+single weighted sum. Having both terms will let us use the arithmetic
+and geometric mean inequality in the comparison of two points.
+
+\begin{lemma}\label{lem:local-ratio}
+For every $j\in\mathcal Z$,
+\begin{equation}\label{eq:local-ratio}
+ \sum_{k\ne j} K_{jk}
+ \left(\frac{r_k}{r_j}+\frac{D_k}{D_j}\frac{r_j}{r_k}\right)
+ \le Y_j,\qquad
+ Y_j=\beta_j+\sum_{k\ne j}K_{jk}\frac{D_k}{D_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the inner product $\langle s,u\rangle_h=\sum_k h_k s_k u_k$,
+in which $\mathcal M$ is symmetric. For every $s$ we have
+\begin{equation}\label{eq:ground-state}
+ \langle s,\mathcal M s\rangle_h
+ \ge \sum_k h_k s_k^2\frac{(\mathcal M r)_k}{r_k}.
+\end{equation}
+Indeed, expanding the difference gives
+\[
+ \sum_{k<w}
+ \frac{h_k h_w(\lambda_k+\lambda_w)r_k r_w}{(k-w)^2}
+ \left(\frac{s_k}{r_k}-\frac{s_w}{r_w}\right)^2.
+\]
+
+Fix $j$ and put $c=r_j$. Set $s_j=u_j=0$ and
+\[
+ s_k=\frac{r_k-c}{k-j},\qquad
+ u_k=\frac{r_k-c}{(k-j)^2}\quad(k\ne j).
+\]
+Write
+\[
+ A=\sum_{k\ne j} K_{jk}(r_k-c),\qquad
+ A_\lambda=\sum_{k\ne j} K_{jk}\lambda_k(r_k-c).
+\]
+On an edge $kw$ with both endpoints different from $j$,
+\[
+ (s_k-s_w)^2-(u_k-u_w)(r_k-r_w)
+ =(r_k-c)(r_w-c)\left(\frac1{k-j}-\frac1{w-j}\right)^2.
+\]
+On an edge meeting $j$ the left side is zero. The diagonal terms
+from $\lambda_k/n$ also cancel, so
+\begin{align*}
+ \langle s,\mathcal M s\rangle_h
+   -\langle u,\mathcal M(r-c\mathbf 1)\rangle_h
+ &=A A_\lambda-\sum_{k\ne j}\lambda_k K_{jk}^2(r_k-c)^2\\
+ &\le A A_\lambda .
+\end{align*}
+Use \eqref{eq:ground-state}, \eqref{eq:second-system} and
+$\mathcal M\mathbf 1=\lambda/n$ to deduce
+\begin{align*}
+ \nu c\sum_{k\ne j} K_{jk}D_k(c/r_k-1)
+ &\le (A-c/n)A_\lambda\\
+ &=-\lambda_j(A-c/n)^2-\nu D_j(A-c/n).
+\end{align*}
+The last equality is the equation at $j$ in
+\eqref{eq:second-system}. Drop the nonpositive square term,
+divide by $\nu cD_j$, and use \eqref{eq:theta-beta} to obtain
+\eqref{eq:local-ratio}.
+\end{proof}
+
+A second consequence is a bound on the sum of squared cardinal
+polynomials at every critical point of $P$.
+Write $\alpha=1/(j-x_1)$ and $\gamma=1/(x_n-j)$. We have
+\[
+ D(t)R(t)=-\sum_z\frac{h_zD_z}{t-z},
+\]
+since the product has no endpoint poles and tends to zero at infinity.
+Comparing coefficients of $t-j$ gives
+\begin{equation}\label{eq:D-local}
+ \sum_{k\ne j} K_{jk}\frac{D_k}{D_j}
+ =\beta_j-\theta_j(\alpha-\gamma)
+    -h_j(\alpha^2-\alpha\gamma+\gamma^2)\le\frac12.
+\end{equation}
+By \eqref{eq:theta-beta} the difference from $1/2$ is
+$-h_j[(S_j+\alpha-\gamma)^2+T_j+\alpha^2+\gamma^2]/2$.
+In particular, by \eqref{eq:g-Q} and \eqref{eq:local-ratio},
+\begin{equation}\label{eq:cardinal-upper}
+ \sum_l L_l(j)^2=\frac{Q_j}{r_j}
+ \le 1-\beta_j+Y_j\le\frac32.
+\end{equation}
+
+
+\section{Comparison of two critical points}\label{sec:comparison}
+
+Fix distinct $i,j\in\mathcal Z$. By an affine change of variable
+normalize $i=-1$ and $j=0$, reversing the nodes when needed.
+Indeed, in a change of scale by a factor of absolute value $d$,
+$Q_i$ and $Q_{ij}$ both acquire the factor $d^{-2n}$, the
+$K_{jk}$ are unchanged, and all ratios in \eqref{eq:local-ratio}
+are invariant. The cardinal values in \eqref{eq:cardinal-upper}
+are unchanged as well.
+Now
+\[
+ x_1=-1/\alpha,\qquad x_n=1/\gamma,\qquad
+ 0<\alpha<1,\quad \gamma>0.
+\]
+Write $C=Q_i-Q_{ij}=\sum_k c_k^* r_k$. Directly from \eqref{eq:g-Q},
+\begin{equation}\label{eq:compare-coeff}
+\begin{aligned}
+ c_i^*&=1-\beta_i-\theta_i+h_i,\qquad c_j^*=\theta_j+2h_j,\\
+ c_k^*&=\frac{h_k}{t(1-t)^2}\qquad(k\ne i,j,\ t=j-k).
+\end{aligned}
+\end{equation}
+In particular $c_i^*\ge 1/2$ by \eqref{eq:theta-beta}.
+If $j$ is the largest element of $\mathcal Z$, then $\theta_j>0$
+and all the coefficients in \eqref{eq:compare-coeff} are positive.
+This proves \eqref{eq:ordered-pair} in that case. We henceforth
+assume that $P'$ has a zero to the right of $j$.
+
+\subsection{A rational lower bound}
+
+Set
+\[
+ \beta=\frac1{2-\alpha+\gamma},\qquad \delta_k=D_k/D_j .
+\]
+Adding $\beta$ times the left side of \eqref{eq:local-ratio}
+and subtracting $\beta Y_j$ gives
+\begin{equation}\label{eq:dual-bound}
+ \frac{C}{r_j}\ge c_j^*-\beta Y_j+
+ \sum_{k\ne j}
+ \left[(c_k^*+\beta K_{jk})\frac{r_k}{r_j}
+                +\beta K_{jk}\delta_k\frac{r_j}{r_k}\right].
+\end{equation}
+The choice of $\beta$ matches the linear terms in the two quadratic
+polynomials below. For $k\ne i,j$ and $t=j-k$ we have
+\[
+ \delta_k=\frac{1}{(1-\alpha t)(1+\gamma t)},\qquad
+ 1+\frac{c_k^*}{\beta K_{jk}}
+ =\frac{(1-\alpha t)(1+\gamma t)+(1+\alpha\gamma)t^2}{(1-t)^2}.
+\]
+Since both factors in the denominator of $\delta_k$ are positive,
+the bracket in \eqref{eq:dual-bound} is at least
+\[
+ 2\beta K_{jk}\sqrt{\delta_k\left(1+\frac{c_k^*}{\beta K_{jk}}\right)}
+ \ \ge\ \frac{2\beta h_k}{t^2|1-t|}\ \ge\ \frac{2\beta h_k}{t^2(1-t)} .
+\]
+For $k=i$ we retain the bound
+$2\sqrt{\beta h_i\delta_i(c_i^*+\beta h_i)}$.
+
+
+The rational lower bound sums explicitly. With $t=j-k$ in each
+summand, \eqref{eq:theta-beta} gives
+\begin{align*}
+ \sum_{k\ne i,j}\frac{h_k}{t^2(1-t)}
+ &=\sum_{k\ne i,j} h_k\left(\frac1{t^2}+\frac1t+\frac1{1-t}\right)\\
+ &=\beta_j-2h_i-\theta_j+\theta_i-h_j.
+\end{align*}
+Substitute this and \eqref{eq:D-local} into \eqref{eq:dual-bound}.
+The coefficient of $\theta_j$ vanishes since
+$1-2\beta+\beta(\alpha-\gamma)=0$. Thus
+\begin{equation}\label{eq:pair-estimate}
+\begin{aligned}
+ \frac{C}{2\beta r_j}\ \ge\
+   &h_j\left[1-\alpha+\gamma+\frac{\alpha^2-\alpha\gamma+\gamma^2}{2}\right]\\
+   &+\theta_i-2h_i+\sqrt{h_i\frac{\delta_i}{\beta}(c_i^*+\beta h_i)} .
+\end{aligned}
+\end{equation}
+The first line on the right is positive. To control the second line
+we use the size bound \eqref{eq:cardinal-upper} at $i$.
+
+\subsection{A sufficient inequality in the first four moments}
+
+Put $v_l=v_l(i)=1/(i-x_l)$ and
+\[
+ N=\sum_l v_l^2,\qquad p_*=\frac{\sum_l v_l^3}{N},\qquad
+ L_*=N-\frac{\sum_l v_l^4}{N}.
+\]
+Expanding $R$ at $i$ as the reciprocal of $P'/P$ gives
+\[
+ h_i=1/N,\qquad \theta_i=-h_i p_*,\qquad
+ \beta_i=\frac{\sum_l v_l^4}{N^2}-\frac{p_*^2}{N},\qquad
+ \frac{c_i^*}{h_i}=L_*+p_*^2+p_*+1.
+\]
+Write $\eta=|v_n|=\gamma/(1+\gamma)\in(0,1)$. Then
+\[
+ \frac{\delta_i}{\beta}=\frac1{1-\alpha}+\frac1{1+\gamma}\ge 2-\eta,
+ \qquad \beta\ge\frac{1-\eta}{2-\eta}.
+\]
+Dividing the radical in \eqref{eq:pair-estimate} by $h_i$, we see
+that its square after division exceeds $(p_*+2)^2$ provided
+\begin{equation}\label{eq:moment-target}
+ (2-\eta)L_*+(1-\eta)p_*^2-(2+\eta)p_*-1-2\eta>0.
+\end{equation}
+This condition suffices for \eqref{eq:ordered-pair} regardless of
+the sign of $p_*+2$.
+
+
+\section{An algebraic proof of the moment inequality}\label{sec:moments}
+
+Set $V=\max_l(-v_l)$, $a=1/V$ and $u_l=v_l/V$. There is a root
+of $P$ between $i=-1$ and $j=0$, so $V>1$. Write
+\[
+ M_*=\sum_l u_l^2,\qquad p=\frac{\sum_l u_l^3}{M_*},\qquad
+ L=M_*-\frac{\sum_l u_l^4}{M_*}.
+\]
+We have $\sum_l u_l=0$ since $P'(i)=0$.
+Hereafter $R$ denotes the largest positive $u_l$. We no longer
+need the rational function $R(t)$.
+At least three $u_l$ are negative because $P'$ has a zero to
+the right of $j$. Write $1,W,T$ for the largest, second largest
+and smallest of their magnitudes. Then $0<T<W<1$,
+$T=\eta a<a<1$, and we set $Y=(W+T)/2$.
+
+After division by $V^2$, \eqref{eq:moment-target} takes the form
+\begin{equation}\label{eq:target-scaled}
+ \mathcal C(a,T,L,p):=
+ (2-T/a)L+(1-T/a)p^2-(2a+T)p-a^2-2aT>0 .
+\end{equation}
+
+\subsection{Two cardinal values and an affine bound}
+
+For $s<1$ put $f(s)=-s-\log(1-s)$. This nonnegative convex
+function satisfies, at either of the entries $u_l=R,-1$,
+\[
+ \log |L_l(i)|=-1+\sum_{m\ne l} f(u_m/u_l).
+\]
+Indeed $L_l(i)=\prod_{m\ne l}(1-u_m/u_l)^{-1}$, all ratios
+are less than 1, and $\sum_{m\ne l} u_m/u_l=-1$.
+Each sum is less than $289/250$, since otherwise
+\eqref{eq:cardinal-upper} would be contradicted by
+$e^{39/125}+e^{-2}>3/2$.
+By keeping the three terms at the other distinguished entries
+and using convexity,
+\begin{equation}\label{eq:two-f}
+ f(-R)+2f(Y)<\frac{289}{250},\qquad
+ f(-1/R)+2f(-Y/R)<\frac{289}{250}.
+\end{equation}
+
+
+We use the consequences
+\begin{equation}\label{eq:R-Y}
+ \frac5{12}<R<\frac{12}5,\qquad
+ Y<\min(R,7/10),\qquad R+\frac73Y<\frac{299}{100}.
+\end{equation}
+For the first two inequalities take $c=87/125$ and note
+\[
+ f(-12/5)>\frac{289}{250},\qquad
+ \min\{f(-c)+2f(c),\, f(-1/c)+2f(-1)\}>\frac{289}{250}.
+\]
+Thus $R\ge c$ gives $Y<c$, while $R<c$ gives $Y<R$.
+For the last inequality use the tangent plane of $f(-R)+2f(Y)$
+at $(2,7/16)$, where its value exceeds $11769/10000$ and its
+gradient is $(2/3,14/9)$.
+All the scalar comparisons are elementary. For instance,
+$e^{-2}>135/1000$ by summing the series for $e^2$ through degree
+7 and bounding the tail by $(2^8/8!)\cdot9/7$, and the cubic
+Taylor polynomial suffices for $e^{39/125}$. For each logarithm
+one may use
+\[
+ \left|\log x-2\sum_{m=0}^6\frac{z^{2m+1}}{2m+1}\right|
+ \le\frac{2|z|^{15}}{15(1-z^2)},\qquad z=\frac{x-1}{x+1}.
+\]
+
+We also need
+\begin{equation}\label{eq:affine-gap}
+ a\le A(W),\qquad A(w)=\frac{9+13w}{20}.
+\end{equation}
+If $a\le W$ this holds immediately. Otherwise the roots
+corresponding to $-1$ and $-W$ bracket $j$ and have distances
+$1-a$ and $a/W-1$ from it. The argument using the two nearest
+cardinal values applies at every critical point, by
+\eqref{eq:cardinal-upper}. In particular the ratio of these
+distances in either order is less than $12/5$. This gives
+\[
+ a<\frac{17W}{5+12W}\le A(W),
+\]
+where the second inequality follows from
+$156W^2-167W+45>0$.
+
+
+\subsection{Removing all but four entries}
+
+For $x,y>0$ put
+\[
+ M(x,y)=1+x^2+2y^2,\qquad
+ P_0(x,y)=\frac{x^3-1-2y^3}{M(x,y)},\qquad
+ L_0(x,y)=\frac{2(x^2+2(1+x^2)y^2+y^4)}{M(x,y)} .
+\]
+The last two expressions are the values of $p,L$ for the four
+entries $x,-1,-y,-y$. We claim that to prove
+\eqref{eq:target-scaled} it suffices to show
+\begin{equation}\label{eq:four-entries}
+ \mathcal C(a,T,L_0(R,Y),s)>0\qquad
+ \bigl(0\le s\le\max(0,P_0(R,Y))\bigr).
+\end{equation}
+
+First take only the four entries $R,-1,-W,-T$ and denote the
+corresponding values by $M_4,p_4,L_4$. Let $B$ be the sum of
+the squares of all remaining entries and $\tau=B/(M_4+B)$.
+Their sums of cubes and fourth powers are at most $RB$ and
+$B^2$ respectively. Consequently
+\[
+ p\le (1-\tau)p_4+\tau R,\qquad
+ L\ge (1-\tau)L_4+2\tau M_4 .
+\]
+Moreover
+\[
+ 2M_4-L_4
+ \ge 1+R^2+\frac{1+R^4}{1+R^2}
+ \ge 3R.
+\]
+For the first step use that $x+(1+R^4)/x$ is increasing for
+$x\ge1+R^2$. The second follows by multiplying by $1+R^2$
+and factoring the difference as
+$(R-1)^2(2R^2+R+2)$.
+In particular $L-L_4\ge 3\tau R$.
+In \eqref{eq:target-scaled}, replacing negative $p$ by 0 only
+decreases $\mathcal C$. For $p\ge0$, lowering $p$ to
+$\min(p,\max(0,p_4))$ increases $\mathcal C$ by at most
+$(2a+T)\tau R\le3\tau R$, more than offset or matched by
+lowering $L$ to $L_4$.
+
+
+Next put $v=(W-T)^2/4$, so $W=Y+\sqrt v$ and $T=Y-\sqrt v$.
+As $v$ increases from zero, the numerator of $p_4$ decreases
+and its denominator increases. Thus the positive part of $p_4$
+is at most the positive part of $P_0(R,Y)$. Also $L_4\ge L_0(R,Y)$.
+Indeed
+\[
+ L_4=\frac{2[R^2+2(1+R^2)(Y^2+v)+(Y^2-v)^2]}{M(R,Y)+2v}.
+\]
+The derivative has the sign of
+\[
+ 1+R^2+R^4-(1+R^2)Y^2-3Y^4+M(R,Y)v+v^2.
+\]
+This is at least $1-3Y^4>0$ by \eqref{eq:R-Y}. This proves
+the reduction to \eqref{eq:four-entries}.
+
+\subsection{Reducing the gap bound to equal magnitudes}
+
+Write $L_0=L_0(R,Y)$ for short. We use
+\[
+ L_0\ge L_0(Y,Y)=\frac{6Y^2(1+Y^2)}{1+3Y^2}\ge3Y^2,\qquad
+ L_0\ge L_0(5/12,0)=\frac{50}{169}.
+\]
+These inequalities follow by monotonicity in the two arguments.
+For example increasing one squared entry $x$ in the expression
+$\sum x-(\sum x^2)/(\sum x)$ has derivative at least
+$(1-x/\sum x)^2$.
+
+For fixed $T,L_0,s$ the function $\mathcal C$ is concave in
+$a>0$, since its nonlinear terms in $a$ are
+$-T(L_0+s^2)/a-a^2$. By \eqref{eq:affine-gap} we need only
+the endpoints $a=T$ and $a=A(W)$. At $a=T$ the expression is
+$L_0-3Ts-3T^2$, bounded below by $L_0-3Ys-3Y^2$.
+At $a=A(W)$, keep $Y$ fixed and let $W$ increase from $Y$
+with $T=2Y-W$. Write $b=13/20$ and $a=A(W)$ momentarily.
+Then
+\begin{align*}
+ a\frac{d}{dW}\mathcal C(A(W),2Y-W,L_0,s)
+ &=(L_0+s^2)(1+bT/a)+(1-2b)as\\
+ &\qquad +2(1-b)a^2-2baT\\
+ &\ge L_0-\frac9{400}a^2-\frac{169}{280}T^2>0.
+\end{align*}
+The penultimate step completes two squares. The last uses
+$a\le11/10$, $T\le Y$ and both lower bounds on $L_0$.
+Thus it remains to prove, for $y=Y$, $x=R$ and $a=y,A(y)$,
+\begin{equation}\label{eq:last-form}
+ (1+d)L_0(x,y)+d s^2-(2a+y)s-a^2-2ay>0,
+ \qquad d=1-y/a,
+\end{equation}
+with $0\le s\le\max(0,P_0(x,y))$.
+
+
+\subsection{The last scalar comparisons}
+
+Set $H(y)=299/100-7y/3$, so
+$0<y<7/10$, $\max(5/12,y)\le x\le H(y)$ by \eqref{eq:R-Y}.
+If $x\le1$ we have $s=0$ and may replace $x$ in $L_0$ by
+$\max(5/12,y)$.
+If $x\ge1$, use $s^2\ge2s-1$ in \eqref{eq:last-form} and write
+\[
+ U(x,y)=(1+d)L_0(x,y)-a^2-2ay-d,\qquad k=2a+y-2d.
+\]
+It suffices to have $U(x,y)-ks>0$.
+The inequality $U(1,y)>0$ suffices if $k\le0$ or $s=0$.
+Otherwise it suffices to have $U(x,y)-kP_0(x,y)>0$.
+After multiplication by $M(x,y)$ this is a polynomial in $x$
+of the form $-kx^3+c_2x^2+c_0$. For $k>0$ its minimum on
+$[1,H(y)]$ occurs at an endpoint, as its derivative is
+$x(2c_2-3kx)$. The endpoint $1$ is covered by $U(1,y)>0$
+and $P_0(1,y)<0$.
+
+The remaining inequalities follow by direct polynomial expansion.
+Put $V_0=(1+d)L_0-a^2-2ay$. For an expression $F$ and a value of
+$x$ in the table below, form
+\[
+ P_F(y)=
+ \begin{cases}
+  M(x,y)F(x,y),& a=y,\\
+  A(y)M(x,y)F(x,y),& a=A(y).
+ \end{cases}
+\]
+In each case $P_F$ has degree at most five.
+For an interval $[\ell,u]$ write $m$ for the smallest of the six
+coefficients of
+\[
+ (1+z)^5 P_F\left(\frac{\ell+u z}{1+z}\right).
+\]
+The table gives $\lfloor1000m\rfloor$ in each case, with
+$H=H(y)$ and $q=3/7$ for $a=y$, $q=1/2$ for $a=A(y)$.
+\[
+\begin{array}{c|c|c|r|r}
+ F &x&[\ell,u]& a=y & a=A(y)\\ \hline
+ V_0 &5/12 &[0,5/12]   &347&24\\
+ V_0 & y   &[5/12,7/10]&430&24\\
+ U   & 1   &[0,7/10]   &2000&717\\
+ U-kP_0&H  &[0,q]      &52&185\\
+ U-kP_0&H  &[q,7/10]   &52&185
+\end{array}
+\]
+For example, the first row with $a=y$ has
+$P_F(y)=(50+169y^2-576y^4)/144$.
+All entries can be obtained by replacing the monomial $y^r$ in
+$P_F$ by $(\ell+u z)^r(1+z)^{5-r}$ and collecting coefficients.
+The coefficients are strictly positive, so each substitution
+proves positivity on $\ell\le y<u$.
+This proves \eqref{eq:last-form}, hence \eqref{eq:target-scaled}
+and \eqref{eq:moment-target}. In particular
+\eqref{eq:ordered-pair} holds for every ordered pair of distinct
+critical points and all $H_{ij}$ are strictly positive.
+
+\section{The unique minimizer}\label{sec:global}
+
+We give the global argument, including the known endpoint reduction
+\cite{HHKK}. For $n\ge2$, the integral of $P_i^2$ is continuous and
+strictly positive even if some nodes coincide, since $P_i$ stays
+monic. Thus $I\to\infty$ at a collision as some $q_i\to\infty$.
+A minimum exists.
+
+For any nodes put $S(t)=\sum_i L_i(t)^2$.
+The minimum of $I$ is less than 2. Indeed, choose a maximizer
+of $\prod_{i<j}(x_j-x_i)$ in the closed ordered region. It has
+distinct nodes and includes both endpoints. At its interior nodes
+$\sum_{j\ne i}(x_i-x_j)^{-1}=0$ by differentiation. Consequently
+$S-1$ vanishes at every node and has a double zero at each
+interior node, since $L_i'(x_i)$ is this sum. Its degree and
+leading coefficient give
+\[
+ S(t)-1=c(t^2-1)\prod_{1<i<n}(t-x_i)^2,\qquad c>0 .
+\]
+On the other hand, for any configuration $S(t)>1$ outside the
+hull of the nodes by the single cardinal polynomial at the nearer
+extreme node. If a minimizer omitted an endpoint, the average of
+$S$ on the hull would be strictly smaller than on $[-1,1]$.
+Stretching the hull to $[-1,1]$ transports the cardinal polynomials
+and would decrease $I$. This proves endpoint inclusion.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+For $n=2$ the fixed-endpoint chamber is a singleton.
+For $n\ge3$ a minimizer is critical in this chamber. At every
+critical point, Lemmas~\ref{lem:lambda}, \ref{lem:hess} and
+\eqref{eq:ordered-pair} imply positive definiteness of the Hessian.
+Thus critical points are isolated strict minima.
+
+To see why there can only be one, start the negative gradient
+flow in the $n-2$ free coordinates from any point of the chamber.
+It remains in a compact sublevel by the collision bound, so exists
+for all positive time. The set of accumulation points as time
+goes to infinity is nonempty, compact and connected, being the
+intersection of the nested closures of the tails. On this set
+$I$ is constant and the flow stays in the set by continuous
+dependence. Since the time derivative of $I$ is minus the squared
+gradient norm, every accumulation point is critical. Isolation
+now gives convergence to a single critical point.
+
+Each critical point attracts a neighborhood, since on a sufficiently
+small ball the Hessian is uniformly positive definite, forcing
+the squared distance to the critical point to decay exponentially
+along the flow. Thus each basin of attraction is open by continuous
+dependence. These disjoint open basins cover the chamber, which
+is convex. There is only one, proving uniqueness. Reflection and
+reversal preserve the criterion, so $x_i=-x_{n+1-i}$ at the
+minimizer.
+\end{proof}
+
+\section{A polynomial system and a bound for its simple roots}
+\label{sec:degree}
+
+We give a system over $\mathbb Q$ with a unique admissible real solution.
+Its entire set of simple complex solutions has a singly exponential
+cardinality bound. We use Ivaj's inverse-derivative construction and
+idea of auxiliary polynomials \cite{ivajdegree}. Symmetry reduces the number
+of variables, and nondegeneracy lets us count simple solutions directly.
+Dividing one factor out of each stationarity equation at the roots
+will lower its degree further.
+
+Suppose $n\ge 4$, and write
+\[
+  n=2m+\epsilon+2,\qquad \epsilon\in\{0,1\}.
+\]
+Let $Q$ be a monic polynomial of degree $m$, with $m$ unknown coefficients,
+and put
+\[
+ P(t)=t^\epsilon(t^2-1)Q(t^2).
+\]
+The roots of $Q$ are the squares of the positive interior nodes of a
+symmetric configuration. Introduce polynomials $T,U$ of degrees at most
+$n-1,n-2$ respectively, of parities $n-1,n$ modulo two. Impose
+\begin{equation}\label{eq:Bezout-inverse}
+   TP'+UP=1 .
+\end{equation}
+This is a system of $n$ scalar equations, one per even coefficient
+from degree $0$ to $2n-2$. There are $n$ coefficients in $(T,U)$.
+Equation \eqref{eq:Bezout-inverse} forces $P$ to be squarefree. Conversely,
+if $P$ is squarefree then $T$ is the inverse of $P'$ modulo $P$
+in degree less than $n$, and $U$ is determined by division. Their
+parities follow by uniqueness and reflection. The linear system in
+$(T,U)$ is invertible, since the homogeneous equation forces $P\mid T$.
+
+Use the polynomials
+\[
+ B(t,u)=\frac{P(t)T(u)-P(u)T(t)}{t-u},\qquad
+ H(t,u)=\frac{P(t)-P(u)}{t-u}.
+\]
+All integrals in this section are taken by rational moments on $[-1,1]$,
+with no complex conjugation. For every root $x_i$ of $P$,
+\[
+ B(x_i,u)=T(x_i)H(x_i,u)=L_i(u).
+\]
+Since $\deg_t B\le n-1$, interpolation gives
+$B(t,u)=\sum_iL_i(t)L_i(u)$. In particular our polynomial for
+the objective is
+\begin{equation}\label{eq:J-poly}
+  J=\int_{-1}^1 B(t,t)\,dt=I.
+\end{equation}
+Let $f(t)=\int_{-1}^1 B(t,u)^2\,du$.
+The derivative of $I$ in the unrestricted node coordinate $x_i$ is
+$-f'(x_i)$. Indeed, differentiating the interpolation conditions
+gives $\partial_{x_i}L_j(u)=-L_j'(x_i)L_i(u)$.
+Define the polynomial
+\[
+  d(t)=\int_{-1}^1 H(t,u)\,\partial_t B(t,u)\,du.
+\]
+Then $f'(x_i)=2T(x_i)d(x_i)$, and $T(x_i)\ne0$.
+This replaces one of the two factors involving $T$ by $H$.
+Under simultaneous sign reversal of $t,u$, the polynomials $H,B$
+have parities $n-1,0$ respectively. Thus $d$ has parity $\epsilon$.
+
+We now remove the high powers of $t$ in $d$ while keeping the
+degrees in the unknowns small. Write $B_1$ for the first partial
+derivative of $B$, and set
+\[
+ C(t,u)=\frac{B_1(t,u)-B_1(u,u)}{t-u},\qquad
+ E(t)=\int_{-1}^1 C(t,u)\,du .
+\]
+From $(t-u)H(t,u)=P(t)-P(u)$, we obtain
+\[
+ D(t):=d(t)-P(t)E(t)
+  =\int_{-1}^1\!\big[H(t,u)B_1(u,u)-P(u)C(t,u)\big]\,du.
+\]
+This has parity $\epsilon$. Since $\deg_t C\le n-3$ and
+$H(t,u)=t^{n-1}+ut^{n-2}+\cdots$, while $B_1(u,u)$ is odd, we have
+\[
+ \deg D\le n-2,\qquad c:=[t^{n-2}]D(t)=\int_{-1}^1uB_1(u,u)\,du.
+\]
+In particular $c$ has degree at most one in the coefficients of $Q$
+and is homogeneous linear in the coefficients of $(T,U)$. The
+remaining equations are
+\begin{equation}\label{eq:stationarity-polynomial}
+  D(t)-c\,t^\epsilon Q(t^2)=0.
+\end{equation}
+The leading coefficient cancels identically, leaving $m$ scalar
+equations. Their degrees in the two groups of unknowns $Q,(T,U)$ are
+at most $(2,1)$, and they are homogeneous of degree one in $(T,U)$.
+Together \eqref{eq:Bezout-inverse} and
+\eqref{eq:stationarity-polynomial} give a square system $F=0$
+of size $n+m$.
+
+\begin{lemma}\label{lem:admissible-simple}
+There is exactly one real solution for which $Q$ has $m$ distinct
+roots in $(0,1)$. This solution is simple.
+\end{lemma}
+
+\begin{proof}
+For such $Q$ let $y_i$ be the ordered positive interior nodes. At $y_i$
+the left side of \eqref{eq:stationarity-polynomial} equals $d(y_i)$.
+Its $m$ coefficients are determined by these evaluations, since, after
+dividing by $t^\epsilon$, it is a polynomial of degree less than $m$
+in $t^2$. Thus the system requires exactly stationarity at every
+positive interior node. Reflection supplies it at negative interior
+nodes and, when present, at zero. The previously proved uniqueness
+and symmetry therefore give precisely one admissible $Q$, and $T,U$
+are forced.
+
+Locally eliminate $T,U$ using the invertible linear system
+\eqref{eq:Bezout-inverse}. This elimination has an invertible diagonal
+Jacobian block. By the Vandermonde determinant and $y_i>0$ the $y_i$
+are local coordinates for $Q$. The partial derivatives of $I$ in
+these coordinates are $-4T(y_i)d(y_i)$, because varying $y_i$ moves
+$-y_i$ oppositely. They are obtained from the remaining $m$ equations by
+the invertible evaluation map just described and a nonsingular diagonal
+scaling. At a solution the Jacobians therefore differ by invertible
+factors, as the equations vanish. The Hessian restricted to the
+symmetric chamber is positive definite by the preceding result. This
+proves simplicity.
+\end{proof}
+
+\begin{lemma}\label{lem:simple-count}
+Let $N_n$ be the number of simple complex roots of $F=0$. Set
+\[
+ s_*=\frac{\sqrt{17}-1}{8},\qquad
+ C_*=(1+s_*)\sqrt{2+1/s_*}<2.970.
+\]
+Then
+\[
+ N_n\le B_n:=[s^m](1+s)^{n-2}(1+2s)^m
+       =\sum_{j=0}^m 2^j\binom{m}{j}\binom{n-2}{m-j}
+       =O(C_*^n/\sqrt n).
+\]
+In particular the degree of the minimum over $\mathbb Q$ is at most $B_n$.
+\end{lemma}
+
+\begin{proof}
+There are finitely many simple roots, since each is a zero-dimensional
+irreducible component. To count them choose a linear form
+$\ell(T)$ nonzero at all simple solutions. This is possible since $T$
+never vanishes identically there. Only for this count, replace
+\eqref{eq:Bezout-inverse} by the requirement that $TP'+UP$ be constant,
+and normalize $\ell(T)=1$. Each original simple solution gives a
+distinct simple solution of this new system. Indeed, on the chart
+$\ell(T)\ne0$ write $(T,U)=\rho(\widehat T,\widehat U)$ with
+$\ell(\widehat T)=1$. Divide the homogeneous equations by $\rho$
+and solve the constant term of \eqref{eq:Bezout-inverse} for $\rho$,
+whose coefficient is nonzero at the solution. Both operations preserve
+simplicity, and $\rho$ is uniquely recovered.
+
+The degree $2n-2$ term in $TP'+UP$ gives the linear equation
+$n[t^{n-1}]T+[t^{n-2}]U=0$. Eliminate the latter coefficient and use
+$\ell(T)=1$ to eliminate one coefficient of $T$. The $n-2$ remaining
+nonconstant coefficient equations have bidegrees at most $(1,1)$, and
+\eqref{eq:stationarity-polynomial} gives $m$ of bidegrees at most
+$(2,1)$. There are $m$ variables in the first group and $n-2$ in
+the second.
+
+The multihomogeneous B\'ezout bound gives the coefficient of
+$X^mY^{n-2}$ in $(X+Y)^{n-2}(2X+Y)^m$, which is $B_n$.
+For completeness this bound follows directly from Bernstein's
+theorem for isolated torus solutions \cite{bernshtein}. Translate the
+variables generically to put all the simple solutions being counted
+in the complex torus. The Newton polytopes lie in
+$\Delta_x+\Delta_y$ and $2\Delta_x+\Delta_y$, where
+$\Delta_x,\Delta_y$ are the unit simplices in the two disjoint
+coordinate groups. By monotonicity their mixed volume is at most
+\[
+ (n-2)!\,m!\,[a^{n-2}b^m]
+ \frac{(a+2b)^m(a+b)^{n-2}}{m!\,(n-2)!}=B_n,
+\]
+using ordinary Euclidean volume for the product of the scaled simplices.
+
+To see the rate, take $s=s_*$. The ratio of $B_n$ to
+$(1+s)^{n-2}(1+2s)^m/s^m$ is the probability that two independent
+binomial variables with parameters $(n-2,s/(1+s))$ and
+$(m,2s/(1+2s))$ sum to $m$. It is bounded by the largest point mass
+of the first variable, which is $O(n^{-1/2})$ by Stirling's formula.
+
+Finally, adjoining $z\det F'-1=0$ selects exactly the simple roots.
+The resulting zero-dimensional algebra over $\mathbb Q$ is reduced,
+because at each complex solution the extended Jacobian is invertible.
+Its dimension is $N_n$. Multiplication by the rational polynomial
+$J$ has a characteristic polynomial of degree $N_n$ vanishing at the
+minimum by Lemma~\ref{lem:admissible-simple}.
+\end{proof}
+
+\section{A signature formula for the minimum}\label{sec:value}
+
+Here is an exact value rule which avoids enumerating ordered
+configurations. Set $m=\lfloor(n-2)/2\rfloor$, and use $F,Q,J$
+as in Section~\ref{sec:degree}. In the polynomial ring over
+$\mathbb Q$ on the $n+m$ unknowns and one more variable $z$, take
+the quotient
+\[
+ \mathcal R=\mathbb Q[\text{unknowns},z]/(F,z\det F'-1)
+\]
+of dimension $N_n\le B_n$. Here $F'$ is the Jacobian matrix.
+Write $\sigma_\ell$ for the $\ell$th power sum of the roots
+of $Q$, starting with $\sigma_0=m$, computed by Newton's identities.
+For $1\le j\le m$ use the elements of $\mathcal R$
+\[
+ D_j=\det(\sigma_{a+b+1}-\sigma_{a+b+2})_{0\le a,b<j}.
+\]
+For an element $w$ of $\mathcal R$ write $\operatorname{Tr}(w)$
+for the trace of multiplication by $w$. Choose any rational basis
+$e_1,\ldots,e_{N_n}$ of $\mathcal R$. For
+$\alpha\in\{1,2\}^m$ form the rational symmetric matrix pencil
+\[
+ H_\alpha(t)=
+ \left(\operatorname{Tr}\Big((J-t)e_i e_j
+                    \prod_{a=1}^m D_a^{\alpha_a}\Big)\right)_{i,j}.
+\]
+We extend the trace by linearity in $t$. Finally set
+\begin{equation}\label{formula}
+ \mathcal S_n(t)=2^{-m}\sum_{\alpha\in\{1,2\}^m}
+                       \operatorname{sig} H_\alpha(t) ,
+\end{equation}
+where the signature counts positive eigenvalues minus negative ones.
+
+\begin{proof}[Proof of the value formula in Theorem~\ref{thm:formula}]
+At a real solution, $Q$ has distinct roots. The matrix defining
+$D_m$ is the matrix of the form
+\[
+ p\longmapsto\sum_{Q(y)=0}y(1-y)p(y)^2,\qquad \deg p<m ,
+\]
+on real polynomials. It is positive definite exactly when all
+roots are real and in $(0,1)$. Indeed interpolation allows arbitrary
+values with conjugate values at conjugate roots. A nonreal pair
+contributes an indefinite form on its two real coordinates. A real
+root outside $(0,1)$ contributes a nonpositive term. By the
+leading-minors criterion the desired condition is $D_j>0$ for
+all $j$.
+
+The trace form similarly splits over the real solutions of the
+enlarged system and conjugate pairs of nonreal solutions, since
+the algebra is finite and reduced. Each nonreal pair contributes
+zero signature, being a form $2\operatorname{Re}(c u^2)$ on
+$\mathbb C$ for some $c\in\mathbb C$. Each real solution contributes
+\[
+ \operatorname{sign}(J-t)\,
+   \prod_{a=1}^m
+    \frac{\operatorname{sign}(D_a)+\operatorname{sign}(D_a)^2}{2}
+\]
+to \eqref{formula}. This vanishes unless the root condition holds.
+By Lemma~\ref{lem:admissible-simple} precisely one real solution
+meets that condition, and there $J=M_n$. Thus
+$\mathcal S_n(t)=\operatorname{sign}(M_n-t)$.
+\end{proof}
+
+One can implement the rule with rational operations and univariate
+real root isolation. Compute standard monomials and multiplication
+matrices by a Gr\"obner basis. Isolate the distinct real roots of
+the characteristic polynomial for $J$. At rational separators,
+including exterior points, the signs in \eqref{formula} identify
+the interval containing $M_n$. This specifies a real algebraic
+number without a choice among several local minima. Replacing
+$J$ by any coefficient of $Q$ recovers that coefficient of the
+minimizing polynomial in the same way. The matrix order bound
+does not bound the cost of computing a Gr\"obner basis or the bit
+lengths of entries.
+
+\paragraph{Example.}
+For $n=4$ write $Q(v)=v-y$ with $0<y<1$. Direct integration gives
+\[
+ I=\frac{4(35y^3-28y^2+23y+2)}{105y(1-y)^2}.
+\]
+The value is obtained at the unique root in $(0,1)$ of the
+polynomial $21y^3+9y^2+3y-1$, as follows by differentiation.
+This is the known four-node answer \cite{White,HHKK}.
+
+\subsection{Small minimal polynomials}
+
+As a check on the size bound, the degrees of $M_4,M_5,M_6,M_7$
+are $3,4,20,27$ respectively. For comparison, the bounds $B_n$
+are $4,5,26,34$. We give reproducible details of the calculation,
+which is separate from the general proof. The file \texttt{small.txt}
+lists primitive integer minimal polynomials computed by
+\texttt{small.py}. For example, the polynomial for $M_4$ is
+\[
+ 165375t^3-519750t^2+491040t-146912.
+\]
+
+Eliminate $T$ by inversion modulo $P$ and use
+$B(t,t)=P'(t)T(t)-P(t)T'(t)$ to express $J$ as a rational
+function of the coefficients of $Q$. For $m=1$ set
+$Q(v)=v+z$. For $m=2$ set $Q(v)=v^2+zv+w$. In these coordinates
+vanishing of the first derivatives of $J$ suffices by the
+same argument as in Lemma~\ref{lem:admissible-simple}.
+
+For $m=1$ take the primitive numerator $f$ of $dJ/dz$.
+For $m=2$ form the subresultant sequence in $w$ of the reduced
+numerators of $J_w,J_z$ in that order. Take the irreducible factor
+$f$ of largest degree in the last polynomial and write the
+penultimate member as $a(z)w-b(z)$. The following data specify
+the checks. In each column $f$ changes sign between $l/10^7$
+and $(l+1)/10^7$.
+\[
+\begin{array}{c|rrrr}
+ n&4&5&6&7\\\hline
+ l&-1854721&-4049108&-6368269&-8747894\\
+ \deg f&3&4&20&27\\
+ p&13&11&103&29
+\end{array}
+\]
+For $m=2$ the three polynomials
+$ab$, $a(b+(1+z)a)$ and $a(az^2-4b)$ are positive on this interval.
+This follows by expanding at the left endpoint, retaining only
+the constant and the negative terms, and evaluating at the
+right endpoint. Since $-1<z<0$, the quadratic with $w=b/a$
+then has two distinct roots in $(0,1)$.
+
+Work in $\mathbb Q[z]/(f)$, taking $w=b/a$ when needed.
+Each first derivative vanishes and the denominators are nonzero,
+as checked by reduction modulo $f$. Form the characteristic
+polynomial of multiplication by $J$ in the power basis and
+let $g$ be its primitive integer representative. For both
+$f$ and $g$, reduction modulo the displayed prime $p$ preserves
+the degree and gives an irreducible polynomial. Thus the real
+point just located is admissible and stationary, and $g$ is
+irreducible and vanishes at its value, proving the degree claim.
+
+\section{Certified examples through one hundred nodes}\label{sec:examples}
+The uniqueness theorem also gives a way to certify values without
+elimination. We give examples at every $4\le n\le100$. The two
+accompanying files give enclosures of the positive interior nodes
+and of the minimum, respectively. Some minima, truncated here
+after twenty decimal places, are
+\[
+\begin{array}{r|l}
+ n&M_n\\\hline
+ 4   &1.71075810740114490362\\
+ 18  &1.93886985444366158997\\
+ 50  &1.97808186927063913589\\
+ 100 &1.98905011584401057641
+\end{array}
+\]
+All ninety places after the point in \texttt{minima.txt} are
+certified as truncations by the calculation below. These examples
+are independent of the proofs of Theorems~\ref{thm:unique}
+and~\ref{thm:formula}.
+
+\subsection{A local certificate}
+In each case let $x$ be the rational trial configuration specified
+by \texttt{nodes.txt}. Take the endpoints, the given positive
+numerators divided by $10^{84}$, their negatives and, for $n$
+odd, zero. In increasing order these have gaps at least $10^{-6}$.
+Writing $B=b_1-b_n>0$ at the trial configuration, the verifier checks
+\begin{equation}\label{eq:center}
+ b_i-b_{i+1}\ge10^{-20}B,\qquad
+ q_j m_{1n}\ge10^{-10},\qquad \|\nabla I(x)\|_1\le10^{-60}.
+\end{equation}
+The first test is for all adjacent pairs, the second for all
+interior indices $j$, and the gradient uses just the free coordinates.
+
+On the Euclidean ball of radius $\rho=10^{-36}$ about $x$
+in the fixed-endpoint chamber, all $m_{ik}$ remain positive.
+Indeed along a segment $x+t u$, $0\le t\le1$, $\|u\|\le\rho$,
+until any first change $|b_i(t)-b_i(0)|=10^{-21}B$ we have
+$|b_i(t)-b_k(t)|\le2B$ and gaps at least $10^{-6}/2$. Thus
+\[
+ \left|\frac{d b_i}{dt}\right|
+ \le 2\sum_{k\ne i}|m_{ik}|\,|u_i-u_k|
+ \le 16n\,10^6 \rho B<10^{-21} B
+\]
+by $\dot b=-2Mu$. Such a change is impossible, proving the claim.
+Also $m_{1n}$ stays at least half its starting value, as does
+each $q_i$ since $(1+2\cdot10^6\rho)^{2(n-1)}<2$.
+
+In \eqref{triple} keep just $j=1,k=n$ in each inner sum for
+interior $i$. On this ball we obtain for endpoint-preserving $v$
+\[
+ I''[v,v]\ge4\sum_{1<i<n}q_i m_{1n}
+                   \left(\frac{2v_i}{1-x_i(t)^2}\right)^2
+             \ge4\cdot10^{-10}\|v\|^2.
+\]
+At the boundary, $2\cdot10^{-10}\rho^2$ exceeds $10^{-60}\rho$.
+Taylor's formula and \eqref{eq:center} thus force the minimum
+over the ball to be interior. Theorem~\ref{thm:unique} identifies
+it as the global minimizer and convexity on the ball gives
+\[
+ I(x)-10^{-96}\le M_n\le I(x).
+\]
+
+\subsection{Integer calculation}
+The checks in \texttt{values.py} use $R=10^{84}$, $S=10^{115}$ and
+$D$ the least common multiple of the odd numbers up to $2n-1$.
+Set $X_i=Rx_i$, $Y(t)=\prod_i(Rt-X_i)$, $Y_i(t)=Y(t)/(Rt-X_i)$,
+$W_i=\prod_{j\ne i}(X_i-X_j)$ and $B_i=D\int Y Y_i$.
+These are integer data by the monomial moments. The $B_i$ are
+a common positive multiple of the $b_i$. Moreover
+\[
+ q_i m_{ij}=\frac{B_i-B_j}{(X_j-X_i)D W_i^2}.
+\]
+For $i<j$ let $f_{ij}$ be the sum of the integer parts of
+$2S q_i m_{ij}$ and $2S q_j m_{ij}$. By \eqref{parts},
+\[
+ \sum_{i<j} f_{ij}\le S I(x)\le\sum_{i<j} f_{ij}+n(n-1).
+\]
+In \eqref{first} the corresponding pair contributes to the
+scaled gradient at $j$ the quantity
+$2S(q_i+q_j)m_{ij}R/(X_j-X_i)$ and its negative at $i$.
+Rounding $f_{ij}R/(X_j-X_i)$ down to an integer therefore
+incurs absolute error at most $2\cdot10^6+1$ per term.
+These bounds suffice throughout.
+
+\section{Verification}\label{sec:verification}
+The accompanying Lean 4 project starts with the integral
+of the squares of \texttt{Lagrange.basis} and the infimum
+over embeddings of a finite index set into $[-1,1]$, as in
+\cite{FC}. It proves Theorem~\ref{thm:unique},
+the uniqueness of the ordered solution of \eqref{eq:balance},
+the value rule there and the classification of all minimizing
+permutations. The main file is \texttt{Erdos1131.lean}.
+The formal proof uses a compact-sublevel minimax argument
+in place of the gradient flow in Section~\ref{sec:global}.
+It checks the moment inequalities by exact algebra and analysis.
+The degree bound, signature formula and numerical examples are
+separate arguments outside Lean. The file \texttt{scalar.py}
+checks the rational estimates and table in
+Section~\ref{sec:moments}. A second integer calculation in
+\texttt{audit.py} checks the examples by differentiating the
+cardinal squares directly.
+
+\paragraph{AI disclosure.}
+Zachary J. Lewis initiated and directed this project.
+OpenAI Codex developed the mathematical arguments, searched
+the literature, wrote the paper and code, and performed the
+formalization and internal checks. The preprint awaits
+independent human review of the mathematics and priority.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 21:32:11 UTC.\\
+Published 30 December 2026, 21:33:28 UTC (30 December, 13:33:28 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/interpolation}{Source and verification files at \texttt{problems/interpolation}.}
+\normalsize
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bernshtein}
+D.~N. Bernshtein,
+\href{https://doi.org/10.1007/BF01075595}{The number of roots of a system of equations},
+\emph{Functional Analysis and Its Applications} \textbf{9} (1975), 183--185.
+
+\bibitem{BT}
+L.~Brutman and D.~Toledano,
+\href{https://doi.org/10.1016/S0898-1221(97)00232-0}{An extremal problem of
+Erd\H{o}s in interpolation theory}, \emph{Comput. Math. Appl.}
+\textbf{34} (1997), no.~12, 37--47.
+
+\bibitem{EP}
+T.~F. Bloom, \href{https://www.erdosproblems.com/1131}{Erd\H{o}s problem 1131}.
+See also the \href{https://erdosproblems.ai/wiki/problems/polynomials/E1131}{research notes and bibliography}.
+
+\bibitem{ESVV}
+P.~Erd\H{o}s, J.~Szabados, A.~K. Varma and P.~V\'ertesi,
+\href{https://real-j.mtak.hu/5471/1/StudScientMath_29.pdf\#page=57}{On an interpolation theoretical extremal problem},
+\emph{Studia Sci. Math. Hungar.} \textbf{29} (1994), 55--60.
+
+\bibitem{FC}
+The Formal Conjectures Authors, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1131.lean}{Erd\H{o}s problem 1131 in Lean},
+Formal Conjectures, 2026.
+
+\bibitem{HHKK}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00757v1}{An exact algebraic construction for Erd\H{o}s's interpolation minimum},
+Hexagon 2611.00757v1, 2026.
+\href{https://github.com/Ghuffy1/erdos-1131-exact-minimum}{Lean project}.
+
+\bibitem{Ivaj}
+Ivaj, \href{https://github.com/Ivaj1/erdos-1131-interpolation}{Optimal interpolation nodes through $n=17$},
+online note and certificates, 2026.
+
+\bibitem{ivajdegree}
+Ivaj, \href{https://github.com/Ivaj1/erdos-1131-interpolation/blob/main/DEGREE.md}{A bound on the algebraic degree of the minimum}, online note, 2026.
+
+\bibitem{Jin}
+K.~Jin, \href{https://github.com/yuiyuiui/awards/blob/f76795e4767c71cedad883129ba82ab788a2f154/papers/JSP-000938-sharp-asymptotics-v1.pdf}{Sharp first-order asymptotics for the squared Lagrange interpolation integral},
+manuscript, 2026.
+
+\bibitem{Plasma}
+Plasma AI, \href{https://github.com/plasma-ai/erdos-1131}{Erd\H{o}s problem 1131, the sum of squared $L^2$ norms of the Lagrange basis on $[-1,1]$}, Lean project and blueprint, 2026.
+
+\bibitem{Price}
+\href{https://github.com/Leeham06972452/1131-sharp-asymptotic/blob/36c0067b522ef5cc7b923d06b393509c7f3f8722/main.pdf}{Sharp asymptotics for quadratic Lagrange interpolation},
+unsigned manuscript attributed to L.~Price in \cite{Plasma}, 2026.
+
+\bibitem{Schubr}
+S.~Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0443}{Exact five-, six- and seven-node minimizers, and symmetric eight-node minimizers, in Erd\H{o}s's interpolation problem 1131},
+Luminary Research Archive LO-2026-0443, 2026.
+
+\bibitem{Seijo}
+D.~Seijo, \href{https://github.com/palmentropyc/erdos-1131/blob/main/PROOF.md}{The unique optimal interpolation nodes for $n=8,9,10$},
+online note and certificates, 2026.
+
+\bibitem{Sz}
+J.~Szabados, On a problem of P.~Erd\H{o}s, \emph{Acta Math. Acad. Sci. Hungar.}
+\textbf{17} (1966), 155--157.
+
+\bibitem{White}
+P.~White, \href{https://erdosproblemaday.com/day/1131-exact-four-node-minimum}{The four-node minimum, exactly},
+Erd\H{o}s Problem a Day, 2026.
+
+\bibitem{YGB}
+H.~Yi, K.~Gill and B.~Bu,
+\href{https://arxiv.org/abs/2612.04889v3}{Sharp asymptotics for an extremal problem of Erd\H{o}s on Lagrange interpolation}, arXiv:2612.04889v3, 2026.
+\end{thebibliography}
+\end{document}

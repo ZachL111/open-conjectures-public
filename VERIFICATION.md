@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-30T21:01:13Z` (`2026-12-30T13:01:13-08:00`)
+Last updated: `2026-12-30T21:33:28Z` (`2026-12-30T13:33:28-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 229 PDFs from LaTeX source, re-verify all 65 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 230 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -21,9 +21,9 @@ Each paper PDF also embeds:
 - Publication date and time on Page 1 (`Published 16 December 2026, 19:39 UTC (11:39 PST)`).
 - An end-of-paper `AI assistance and verification` section recording the publication timestamp, original manuscript completion timestamp, repository path, and exact scope of formal or computational checks.
 
-## 2. Lean 4.33.1 Formalizations (65 Papers)
+## 2. Lean 4.33.1 Formalizations (66 Papers)
 
-All 65 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
+All 66 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `sorry`, `admit`, or custom axioms. Each was checked with `-DwarningAsError=true` (or clean `lake build`) prior to publication.
 
 | Paper | Lean Directory | Dependencies | Verified Scope |
 |---|---|---|---|
@@ -92,6 +92,17 @@ All 65 Lean formalizations target `leanprover/lean4:v4.33.1` and contain zero `s
 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | [problems/steinhaus/lean](problems/steinhaus/lean/) | Mathlib `0df444a360ea` | The two squared pairing estimates imply a finite second moment. The analytic estimates and the final contradiction are outside Lean. |
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [problems/eventown/lean](problems/eventown/lean/) | Mathlib `0df444a360ea` | Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [problems/steinhaus-lattices/lean](problems/steinhaus-lattices/lean/) | Mathlib `0df444a360ea` | Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
+| [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | [problems/interpolation/lean](problems/interpolation/lean/) | Mathlib `0df444a360ea` | Uniqueness, symmetry, all minimizing permutations, strict positivity of the critical Hessian and the exact value rule via rational equations at every order. |
+
+### Checking Lean for preprint 230
+
+~~~sh
+(cd problems/interpolation/lean && lake exe cache get && lake build && lake env leanchecker --fresh --verbose Erdos1131)
+sh problems/interpolation/verify.sh
+(cd problems/interpolation && python3 -B small.py | diff -u small.txt -)
+~~~
+
+The [Lean guide](problems/interpolation/lean/) maps the theorem statements to the argument. The [numerical checks](problems/interpolation/) use the Python 3.9+ standard library. The separate small minimal-polynomial calculation uses SymPy 1.14.
 
 ### Checking Lean for preprint 223
 
@@ -986,4 +997,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 229 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 230 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

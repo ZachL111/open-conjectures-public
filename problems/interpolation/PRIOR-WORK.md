@@ -1,0 +1,20 @@
+# Scope and prior work
+
+Search through 30 December 2026. Priority remains provisional, especially in view of several recent preprints and public code releases.
+
+## Finite values and configurations
+
+* [Erdős, Szabados, Varma and Vértesi (1994)](https://real-j.mtak.hu/5471/1/StudScientMath_29.pdf#page=57) discuss the extremal problem. The [research notes for problem 1131](https://erdosproblems.ai/wiki/problems/polynomials/E1131) cover its history. The Legendre–Lobatto guess had already been disproved by Szabados. [Brutman and Toledano (1997)](https://doi.org/10.1016/S0898-1221(97)00232-0) report numerical optimization through 100 nodes.
+* [Howe, Huffman, Kohlmeyer and Kruer](https://hexagonmath.org/pdf/2611.00757v1) give an exact algebraic value procedure for every positive integer, prove endpoint inclusion and attainment, and use Hermite matrices of order $(2n(n-1)+1)^{n-1}$. See their [Lean proof](https://github.com/Ghuffy1/erdos-1131-exact-minimum). The exact value problem already has that solution under a finite-algorithm interpretation. A general effective procedure is also available from quantifier elimination. Neither fact implies that the minimizing node set is unique.
+* [Patrick White](https://erdosproblemaday.com/day/1131-exact-four-node-minimum) treats four nodes. [Scott Schubr](https://research.luminaryoddities.org/LO-2026-0443/v/4) treats five, six, seven and reflection-symmetric eight. [Daniel Seijo](https://github.com/palmentropyc/erdos-1131/tree/a75b96de90ce4303b5f1724d791c262aadc05b01) treats the unrestricted problem through ten.
+* [Ivaj](https://github.com/Ivaj1/erdos-1131-interpolation/tree/6620aebf1f6292ff264ae132e1059a109fad949b) gives uniqueness and quantitative stability through 17, explicitly leaving general uniqueness and symmetry open. The [degree note](https://github.com/Ivaj1/erdos-1131-interpolation/blob/6620aebf1f6292ff264ae132e1059a109fad949b/DEGREE.md) gives an $O(16^n)$ upper bound. Our algebraic section uses its inverse derivative modulo the nodal polynomial and auxiliary-polynomial idea. Symmetry, simplicity, a degree reduction at the roots, and counting in two groups of variables lead to our smaller bound.
+
+## Asymptotics
+
+The first-order constant $\Gamma(1/4)^4/(16\pi^2)$ is prior work. See the [October manuscript attributed to Liam Price](https://github.com/Leeham06972452/1131-sharp-asymptotic/blob/36c0067b522ef5cc7b923d06b393509c7f3f8722/main.pdf), [Kaiwen Jin](https://github.com/yuiyuiui/awards/blob/f76795e4767c71cedad883129ba82ab788a2f154/papers/JSP-000938-sharp-asymptotics-v1.pdf), [Plasma AI](https://github.com/plasma-ai/erdos-1131) and [Yi, Gill and Bu](https://arxiv.org/abs/2612.04889v3). See also the [formal disproof of the coefficient-one prediction](https://github.com/seanm27lol/erdos-1131-lean). The finite proof here uses no asymptotic input.
+
+## What is new here
+
+We prove that there is exactly one stationary point in the ordered chamber with fixed endpoints, with positive definite Hessian, and hence a unique minimizing set at every order at least two. Among the main steps are a Laplacian representation of the second variation on the zeros of the derivative, a linear system for reciprocal squared critical values and a strict comparison of Gram entries. These steps give an exact value rule via a unique ordered root. The symmetry and nonsingularity results also reduce the matrix size in a different algebraic algorithm.
+
+Searches combined “1131”, the author names, variants of Lagrange interpolation, squared norms, stationary nodes, symmetry, uniqueness, Hessian, integral minimization, integrated variance and saturated polynomial regression. We checked indexed literature, GitHub repositories, the [Formal Conjectures entry](https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/1131.lean), and the works above. We found no earlier proof of these all-order structural statements or of the degree bound in this form. Online status labels can lag behind manuscripts, as the earlier all-order value procedure illustrates.
