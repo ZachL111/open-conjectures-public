@@ -1,0 +1,25 @@
+# Scope and prior work
+
+Screened 30 December 2026. This records the closest matches found. Independent human review and verification of priority remain necessary.
+
+## The question
+
+[Hao Chen's 2014 MathOverflow question](https://mathoverflow.net/q/184908) asks for bounds on the chromatic number of the graph joining nearest pairs in a Euclidean point set of dimension $d$. It raises the possibility of a polynomial upper bound and asks about exponential or subexponential lower bounds. [Gil Kalai's response](https://mathoverflow.net/a/227763) distinguishes high degree from high chromatic number and suggests linear binary codes as candidates for superpolynomial growth. In [Kalai's survey, Problem 5.1](https://arxiv.org/pdf/1505.04952#page=10), this graph is called a kissing graph.
+
+The manuscript rules out every polynomial upper bound. Its rate is superpolynomial and subexponential. It leaves the exact maximum, any fixed stretched-exponential lower bound $\exp(d^\delta)$ with $\delta>0$, and the linear binary code restriction open. It gives a lower bound independent of the number of points for the maximum over all finite configurations in $\mathbb R^d$.
+
+## Earlier bounds located
+
+* [Chen, *Ball packings with high chromatic numbers from strongly regular graphs*](https://arxiv.org/abs/1502.02070), published in [Discrete Mathematics](https://doi.org/10.1016/j.disc.2017.03.006), gives $q^3+1$ in dimension $q^3-q^2+q$ for prime powers $q$. The [Left to Solve entry](https://lefttosolve.com/p/mo-184908) is associated with the same MathOverflow question. Its [formal statement](https://github.com/lefttosolve2/open-math-agents/blob/4ddae9a7d9f578bacbcf0740d5028b0dbf0acdda/statements/mo-184908.lean) combines this family with an upper bound in terms of the one-sided kissing number. Its own header leaves the polynomial growth question open.
+* [Ismailescu, Lee and Lee, Theorem 1.1](https://arxiv.org/pdf/2611.23767#page=2) give at least $2d$ colors for dimensions $d=q^2-q+1$, $q$ an odd prime power. This is another linear lower bound.
+* [Dumitrescu and Lángi, pp. 1–2](https://arxiv.org/pdf/2610.24803v2#page=1) discuss the higher-dimensional question of Erdős reported by Pollack about retaining $cN/d$ of $N$ points after increasing the minimum distance strictly. [The formal disproof credited to @cjchaffin and Codex](https://lefttosolve.com/p/Erdos1066.erdos_1066.variants.higher_dim) gives $N/\alpha$ of order at least $d^{3/2}$ along a sequence. See also [Leung's formalization](https://github.com/miraleung/formal-conjectures-proofs/tree/ef2479f8deb153a4cc46ddec9359ba0277806cdc/erdos-1066-higher-dim) and the [Cameron-Lyons repository](https://github.com/Cameron-Lyons/formal-math-lab/blob/main/erdos/1066-higher-dimensions/Erdos1066.lean). The [omar7550 repository](https://github.com/omar7550/math-open-problems/blob/main/ball-packing-superlinear-chromatic/README.md) also reports a $d^{3/2}/11$ chromatic lower bound for every dimension. The present result makes no claim to the original refutation or to solving the separate planar [Erdős problem 1066](https://www.erdosproblems.com/1066).
+
+## What changes in the proof
+
+Polynomial evaluation codes, the [Frankl–Wilson polynomial method](https://doi.org/10.1007/BF02579457), and the [Kleitman–Winston independent set algorithm](https://arxiv.org/pdf/1412.0940#page=2) are standard ingredients. For further context on forbidden distances in words see [Keevash and Long](https://arxiv.org/abs/1402.6294).
+
+A forbidden Hamming distance bound on a full product does not immediately apply to a minimum-distance graph. The product includes shorter pairs. Representing a huge alphabet by an equidistant simplex would also require a correspondingly large Euclidean dimension. Here the polynomial alphabet has $M^{n+1}$ symbols in dimension $M^2$. Its nearest pairs are partitioned by lines of size $M$, with each symbol lying on $\binom Mn$ lines. Products of these lines convert the local forbidden-distance bound into a lower bound on induced edge counts with multiplier $\binom Mn^p$. This factor lets the independent set estimate survive sampling at a density where all shorter pairs can be covered at low cost. The final point set uses more than two distances.
+
+## Search coverage
+
+Searches included web and full-text arXiv literature searches, public GitHub code searches, direct inspection of the MathOverflow and Left to Solve records, and targeted queries for Hexagon, aiXiv, Erdős problems and formal proof repositories. Terms included variants of “ball-packing”, “chromatic number”, “minimum-distance graph”, “kissing graph”, “congruent balls”, “contact graph”, “tangency graph”, “higher dimensions”, “superpolynomial”, “exponential”, “binary code”, “forbidden distance”, and combinations of the cited authors and question numbers. Searches also covered contact colorings in kissing configurations. No earlier superpolynomial bound for this question was found. Concurrent, unindexed or differently formulated results could have been missed.

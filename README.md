@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-30T15:16:05Z` (`30 December 2026, 15:16:05 UTC` / `30 December 2026, 07:16:05 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 221 public preprints (1869 pages total), 64 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2026-12-30T15:19:52Z` (`30 December 2026, 15:19:52 UTC` / `30 December 2026, 07:19:52 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 222 public preprints (1874 pages total), 64 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -24,7 +24,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
-- **Extremal Graph Theory and Graph Complexity:** 25 papers
+- **Extremal Graph Theory and Graph Complexity:** 26 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 15 papers
 - **Diophantine Equations:** 21 papers
@@ -107,7 +107,7 @@ All 64 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | [`problems/steinhaus/lean`](problems/steinhaus/lean/) | Lean 4.33.1 (Mathlib) · The two squared pairing estimates imply a finite second moment. The analytic estimates and the final contradiction are outside Lean. |
 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | [`problems/eventown/lean`](problems/eventown/lean/) | Lean 4.33.1 (Mathlib) · Theorem 1 in full, including the construction and O’Neill’s bound on unordered pairs. |
 
-## Published Papers (221 Preprints)
+## Published Papers (222 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -334,6 +334,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 219 | [Turán equality for operator norm balls](problems/operator-norm-balls/operator-norm-balls.pdf) | The exact Turán constant for twice the operator norm unit ball equals its undilated volume for complex rectangular, complex Hermitian, real skew-symmetric and quaternionic skew-Hermitian matrices in every rank. A sharp weighted inequality on the cube gives all four formulas. | [Code & checks](problems/operator-norm-balls/) | 8 | `2026-12-30 14:04:37Z` | `2026-12-30 13:49:00Z` |
 | 220 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | No Lebesgue measurable set meets almost every rotated and translated copy of the square lattice exactly once. The theorem extends to all planar lattices with Gram matrix rational up to scale. | [Code & checks](problems/steinhaus/) · [Lean](problems/steinhaus/lean/) | 19 | `2026-12-30 14:48:10Z` | `2026-12-30 14:43:20Z` |
 | 221 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | The exact minimum number of odd intersections among even subsets at every family size. The sharp lower bound proves O’Neill’s conjecture, and a symplectic spread attains it. | [Code & checks](problems/eventown/) · [Lean](problems/eventown/lean/) | 6 | `2026-12-30 15:16:05Z` | `2026-12-30 14:40:36Z` |
+| 222 | [Superpolynomial chromatic numbers for congruent ball packings](problems/chen/chen.pdf) | No polynomial in the dimension bounds the fractional chromatic number of contact graphs of congruent balls, even when the balls all touch an additional congruent ball. This rules out Chen’s polynomial alternative. | [Code & checks](problems/chen/) | 5 | `2026-12-30 15:19:52Z` | `2026-12-30 15:13:31Z` |
 
 ## Lean Proof Status
 
@@ -562,6 +563,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 219 | [Turán equality for operator norm balls](problems/operator-norm-balls/operator-norm-balls.pdf) | Not yet verified |  |
 | 220 | [The measurable planar Steinhaus problem](problems/steinhaus/steinhaus.pdf) | Partial formalization. The proof of integrability takes the two pairing inequalities as explicit hypotheses. | [`FiniteMoment`](problems/steinhaus/lean/FiniteMoment.lean) |
 | 221 | [Exact supersaturation for Eventown](problems/eventown/eventown.pdf) | Full proof of the exact minimum and O’Neill’s conjecture. Proposition 4 for arbitrary real weights is outside Lean. | [`Minimum`](problems/eventown/lean/Minimum.lean) |
+| 222 | [Superpolynomial chromatic numbers for congruent ball packings](problems/chen/chen.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

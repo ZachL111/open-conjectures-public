@@ -1,0 +1,401 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Superpolynomial chromatic numbers for congruent ball packings},
+ pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Superpolynomial chromatic numbers}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Open Conjectures}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+\providecommand{\PublicationDate}{Published 30 December 2026, 15:19:52 UTC (30 December, 07:19:52 PST)}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ham}{d_{\mathrm H}}
+\newcommand{\rate}{\frac{(\log d)^2}{\log\log d}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Superpolynomial chromatic numbers\\[2pt]
+for congruent ball packings\par}
+\vspace{.9em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \PublicationDate\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+For every sufficiently large dimension $d$ we construct a finite packing
+of congruent balls whose contact graph has fractional chromatic number
+at least $\exp((1/4-o(1))(\log d)^2/\log\log d)$. This rules out a
+polynomial upper bound in a question of Hao Chen. The centers can all
+lie at unit distance from the origin with minimum distance one.
+The construction starts with polynomial graphs over a finite field.
+Products of affine lines in the coefficient space transfer a forbidden
+Hamming distance bound to the whole set of words. We then sample
+the words sparsely enough to eliminate all shorter pairs.
+\end{abstract}
+
+\section{The minimum distance problem}
+
+For a finite set $P$ of at least two points in $\RR^d$, let $G(P)$
+join pairs at the smallest positive distance. After scaling this
+distance to one, $G(P)$ is the contact graph of the closed balls
+of radius $1/2$ centered at $P$. Their interiors are disjoint.
+Chen \cite{ChenMO} asked whether the chromatic number of such
+graphs admits a polynomial upper bound in $d$. Kalai
+\cite{Kalai} suggested studying linear binary codes with many pairs at
+minimum distance. Large degree alone can coexist with a small
+chromatic number. We will control the independence number directly.
+
+Write $\alpha(G)$ for the independence number of a graph $G$.
+The ordinary and fractional chromatic numbers satisfy
+\[
+ \chi(G)\ \ge\ \chi_f(G)\ \ge\ |V(G)|/\alpha(G).
+\]
+The second inequality follows by summing the fractional covering
+constraints over all vertices. All unmarked logarithms are natural.
+
+\begin{theorem}\label{main}
+For every sufficiently large $d$ there is a finite set $P\subset\RR^d$
+of unit vectors with minimum distance one such that
+\[
+ \log\frac{|P|}{\alpha(G(P))}
+ \ \ge\ \left(\frac14-o(1)\right)\rate .
+\]
+The same graph is the minimum Hamming distance graph of a
+constant-weight binary code of length at most $d$.
+\end{theorem}
+
+The balls can all touch a single additional ball of the same radius.
+The code need not be linear. The theorem leaves open a lower bound
+of the form $\exp(d^\varepsilon)$ for fixed $\varepsilon>0$.
+
+Chen \cite{Chen} obtained chromatic number $q^3+1$ in dimension
+$q^3-q^2+q$ for prime powers $q$. Ismailescu, Lee and Lee
+\cite{ILL} obtained at least $2d$ colors in dimensions $d=q^2-q+1$
+for odd prime powers $q$. The independence ratio also appears in a
+question of Erd\H{o}s reported by Pollack \cite{Pollack,DL}.
+He asked for an independent set of size at least $c|P|/d$ for an
+absolute $c>0$. A formal disproof credited to \texttt{@cjchaffin}
+and OpenAI Codex \cite{Chaffin} already gives examples with
+$|P|/\alpha(G(P))$ of order at least $d^{3/2}$ along a sequence.
+The planar Erd\H{o}s
+problem~\href{https://www.erdosproblems.com/1066}{1066}
+is separate.
+
+\paragraph{Outline.}
+A graph on words of a fixed Hamming distance can have a large
+chromatic number. Shorter pairs prevent a direct application to
+packings. We use an alphabet whose symbols have many nearest
+neighbors grouped into lines. This has two effects. On a product
+of lines we can use the Frankl--Wilson polynomial method
+\cite{FW}. Across the different products every edge belongs to
+a small fraction of the products containing either endpoint.
+Thus any large set of words must span many edges. This lets us
+apply the Kleitman--Winston method \cite{Samotij} to preserve a
+small independence ratio when passing to a sparse sample.
+The estimates allow us to delete every shorter pair from the
+sample at a cost of only a constant fraction of its vertices.
+
+\section{The alphabet and its lines}
+
+Take a large integer $n$ and put
+\[
+ M=2^n,\qquad
+ p=\text{the largest prime at most }n/(\log_2 n+5),\qquad
+ k=2p-1 .
+\]
+Let $\cA$ be the space of polynomials of degree at most $n$ over
+$\FF_M$, including zero. Its size is $Q=M^{n+1}$.
+Represent $f\in\cA$ by the binary vector $b_f$ indexed by
+$\FF_M^2$ that indicates its graph. This vector has weight $M$.
+For distinct $f,g\in\cA$,
+\[
+ \|b_f-b_g\|^2
+ =2\big(M-|\{u\in\FF_M:f(u)=g(u)\}|\big)
+ \ \ge\ 2(M-n).
+\]
+Call a pair attaining this bound a \emph{contact} in $\cA$.
+
+For each $n$-element subset $U\subseteq\FF_M$ put
+\[
+ P_U(X)=\prod_{u\in U}(X-u).
+\]
+The lines we use are all cosets in $\cA$ of the subspaces
+$\FF_M P_U$. Each is a clique of $M$ symbols in the contact
+graph. Each contact belongs to exactly one such line, since
+a nonzero polynomial of degree at most $n$ with $n$ distinct
+roots is a scalar multiple of a unique $P_U$.
+Every symbol lies on exactly
+\[
+ h=\binom Mn\ \ge\ (M/n)^n
+\]
+lines, where the inequality follows by comparing
+$(M-i)/(n-i)$ with $M/n$ for $0\le i<n$.
+
+\section{Many edges in large sets}
+
+Let $\Omega=\cA^k$, $N=Q^k$, and let $H$ be the graph on $\Omega$
+joining two words if they differ in exactly $p$ positions and
+the symbols in each of those positions form a contact.
+Write $e_H(A)$ for the number of edges of $H$ induced by $A$.
+Set
+\[
+ \tau=2^k M^{-p},\qquad D=h^p.
+\]
+
+\begin{lemma}\label{many}
+For all $A\subseteq\Omega$,
+\[
+ e_H(A)\ \ge\ D\big(|A|-\tau N\big).
+\]
+In particular, if $|A|\ge 2\tau N$, the induced graph has
+a vertex of degree at least $D$.
+\end{lemma}
+
+\begin{proof}
+Choose a line independently and uniformly in each coordinate and
+let $B$ be the Cartesian product of the $k$ lines. A fixed word
+belongs to $B$ with probability $(M/Q)^k$, by regularity.
+Given that a word belongs to $B$, each of the $h$ lines through
+its symbol in a given coordinate is equally likely and choices
+remain independent. For an edge incident to the word, the other
+endpoint belongs to $B$ precisely when the unique prescribed
+line is chosen in each of the $p$ changed positions. Hence each
+edge has both endpoints in $B$ with probability $(M/Q)^k/D$.
+
+On $B$ adjacency is exactly Hamming distance $p$. We claim
+that every independent set $J\subseteq B$ has size at most
+$\tau M^k$. For each $x\in J$ consider the function of $y\in B$
+with values in $\FF_p$ given by
+\[
+ F_x(y)=\prod_{j=1}^{p-1}(\ham(x,y)-j),
+\]
+where $\ham$ counts unequal coordinates. The only positive
+multiple of $p$ at most $k$ is $p$ itself. Consequently on $J$
+this function is nonzero at $x$ and zero elsewhere. The functions
+are linearly independent. Expanding $\ham(x,y)$ as a sum of
+coordinate mismatch indicators expresses each $F_x$ as a sum of
+functions depending on at most $p-1$ positions each. All functions
+of a fixed set of $i$ positions span a space of dimension $M^i$.
+It follows that
+\[
+ |J|\ \le\ \sum_{i=0}^{p-1}\binom ki M^i
+ \ \le\ 2^kM^{p-1}=\tau M^k .
+\]
+
+Deleting one endpoint of each edge induced by $A\cap B$ leaves an
+independent set. Taking expectations gives
+\[
+ \frac{(M/Q)^k}{D}\, e_H(A)
+ =\EE e_H(A\cap B)
+ \ \ge\ \EE|A\cap B|-\tau M^k
+ =(M/Q)^k(|A|-\tau N).
+\]
+This gives the first assertion. For the second, the average
+degree in $A$ is at least $D$ under the given size condition.
+\end{proof}
+
+\section{Selecting the words}
+
+\begin{lemma}\label{select}
+For all sufficiently large $n$, there is a set $Y\subseteq\Omega$
+of mutual Hamming distances at least $p$ with
+\[
+ \frac{|Y|}{\alpha(H[Y])}\ \ge\ \frac{1}{10\tau}.
+\]
+\end{lemma}
+
+\begin{proof}
+First we describe a small collection of sets covering all
+independent sets of $H$. Fix a tie-breaking order of the vertices.
+Given an independent set $I$, start with $A=\Omega$ and
+$T=\varnothing$. While $|A|\ge 2\tau N$, choose a vertex $v$ of
+maximum degree in $H[A]$. If $v\notin I$, remove $v$ from $A$.
+If $v\in I$, record $v$ in $T$ and remove $v$ and all its current
+neighbors from $A$.
+
+Each recording removes at least $D$ vertices by
+Lemma~\ref{many}. At the end,
+\[
+ |T|\le t:=N/D,\qquad |A|<2\tau N,\qquad I\subseteq T\cup A .
+\]
+The final $A$ is a function $C(T)$ of $T$ alone. Repeating the
+algorithm with $T$ in place of $I$ gives identical decisions,
+since each tested vertex belongs to $I$ exactly when recorded.
+There are at most $(N+1)^{\lfloor t\rfloor}$ possible $T$,
+by padding the sorted lists of recorded elements with a blank.
+
+Now include each word independently in $X$ with probability
+\[
+ \pi=2^{-k-4}Q^{1-p},\qquad L=\EE |X|=\pi N=2^{-k-4}Q^p .
+\]
+The key comparison between the length of a record and the
+independent set size we seek to exclude is
+\begin{align*}
+ \frac{t}{\tau L}
+ &= \frac{16M^p Q^{p-1}}{h^p}
+ \ \le\ 16 M^{2p-n-1}n^{np}\\
+ &=2^{4+n(2p-n-1)+np\log_2 n}
+ \ \le\ 2^{4-3np-n},
+\end{align*}
+using $p(\log_2 n+5)\le n$. Thus
+$t\log(N+1)=o(\tau L)$, since $\log_2 N=n(n+1)k$ grows at most
+polynomially in $n$. Also $\tau L=M^{np}/16\to\infty$.
+
+For each of the fixed sets $C=C(T)$ we have
+\[
+ \EE\,2^{|X\cap C|}=(1+\pi)^{|C|}\le\exp(2\tau L).
+\]
+By Markov's inequality the probability of $|X\cap C|\ge4\tau L$
+is at most $\exp(-(4\log 2-2)\tau L)$. The union bound over all
+possible $T$ makes the probability of any such event $o(1)$.
+As every independent set of $H[X]$ is independent in $H$, with
+probability tending to one we have
+\[
+ \alpha(H[X])\ \le\ t+4\tau L\ \le\ 5\tau L .
+\]
+Also $|X|\ge 3L/4$ with probability tending to one by
+$\operatorname{Var}|X|\le L$.
+
+Each word has at most $2^k Q^{p-1}$ other words differing in
+fewer than $p$ positions, by choosing the changed positions and
+the symbols there. The expected number of such unordered pairs
+in $X$ is at most
+\[
+ \tfrac12\pi^2 N 2^k Q^{p-1}=L/32 .
+\]
+With probability at least $7/8$ there are at most $L/4$ such
+pairs. Thus for large $n$ we may simultaneously impose all three
+conditions on $X$. Delete one endpoint for every short pair.
+The remaining $Y$ has $|Y|\ge L/2$ and $\alpha(H[Y])\le5\tau L$,
+as required.
+\end{proof}
+
+\section{From words to packings}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Represent each $y=(f_1,\ldots,f_k)\in Y$ from
+Lemma~\ref{select} by the concatenation
+\[
+ b(y)=(b_{f_1},\ldots,b_{f_k})\in\{0,1\}^{kM^2}.
+\]
+These are distinct words of weight $kM$. For distinct $y,z\in Y$
+their squared Euclidean distance, equal to their binary Hamming
+distance, satisfies
+\[
+ \|b(y)-b(z)\|^2\ \ge\ 2(M-n)\ham(y,z)\ \ge\ 2p(M-n).
+\]
+Equality throughout holds precisely when $yz$ is an edge of $H[Y]$.
+There is at least one such edge since
+$1/(10\tau)=M^p/(10\cdot 2^k)>1$ for large $n$.
+
+Divide by $\sqrt{2p(M-n)}$ for minimum distance one.
+The resulting squared norm is $R^2=(2p-1)M/(2p(M-n))<1$ since
+$M>2pn$ for large $n$. Append the common coordinate
+$\sqrt{1-R^2}$ to put the vectors on the unit sphere while
+preserving all distances. This gives a set $P$ with
+$G(P)$ isomorphic to $H[Y]$.
+
+Given $d$, take
+$n=\lfloor(\log_2 d)/2-\log_2\log_2 d\rfloor$. Then
+$M^2\le d/(\log_2 d)^2$ and $k=O(\log d)$, so the dimension
+$kM^2+1$ is at most $d$ for large $d$. Pad with zeros.
+By the prime number theorem,
+$p\sim n/\log_2 n\sim \log M/\log\log M$.
+Since $\log M\sim (\log d)/2$, we have
+\[
+ \log\frac{|P|}{\alpha(G(P))}
+ \ \ge\ p\log M-k\log 2-\log 10
+ \ =\ \left(\frac14+o(1)\right)\rate .
+\]
+This proves both assertions.
+\end{proof}
+
+\paragraph{Number of distances.}
+For words with $j$ changed positions, the binary distance has
+the form $2(jM-i)$ for an integer $0\le i\le jn$.
+Thus these examples use at most $\sum_{j=p}^{2p-1}(jn+1)$
+distinct positive distances, or $O((\log d)^3/(\log\log d)^2)$.
+
+\section*{AI assistance and verification}
+
+OpenAI Codex developed the arguments, searched for prior work,
+conducted internal proof reviews and prepared the manuscript and
+verification code in response to a research request from
+Zachary J. Lewis. Run \texttt{sh verify.sh} for finite checks
+of the line incidences, the distance calculations and the
+independent set argument in small examples. The theoretical proof
+is independent of these checks. Independent human review of
+correctness and priority is outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 15:13:31 UTC.\\
+Published 30 December 2026, 15:19:52 UTC (30 December, 07:19:52 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/chen}{Source and verification files at \texttt{problems/chen}.}
+\normalsize
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{3pt}
+\bibitem{Chaffin}
+\texttt{@cjchaffin} with OpenAI Codex,
+\href{https://lefttosolve.com/p/Erdos1066.erdos_1066.variants.higher_dim}
+{Refutation of Erd\H{o}s Problem 1066, higher-dimensional variant},
+Left to Solve, 27 November 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/3754}
+{Lean proof, pull request 3754}.
+\bibitem{ChenMO} H. Chen,
+\href{https://mathoverflow.net/q/184908}
+{What is known about the chromatic number for minimum-distance
+graphs in higher dimensions?} MathOverflow, 20 October 2014.
+\bibitem{Chen} H. Chen,
+\href{https://doi.org/10.1016/j.disc.2017.03.006}
+{Ball packings with high chromatic numbers from strongly regular graphs},
+Discrete Math. \textbf{340} (2017), 1645--1648.
+\bibitem{DL} A. Dumitrescu and Z. L\'angi,
+\href{https://arxiv.org/abs/2610.24803v2}{Avoiding distances},
+arXiv:2610.24803v2 (2026), pp.~1--2.
+\bibitem{FW} P. Frankl and R. M. Wilson,
+\href{https://doi.org/10.1007/BF02579457}
+{Intersection theorems with geometric consequences},
+Combinatorica \textbf{1} (1981), 357--368.
+\bibitem{ILL} D. Ismailescu, S. Lee and T. Lee,
+\href{https://arxiv.org/abs/2611.23767}
+{A lower bound for the chromatic number of ball-packing graphs},
+arXiv:2611.23767 (2026).
+\bibitem{Kalai} G. Kalai,
+\href{https://mathoverflow.net/a/227763}
+{Answer to H. Chen's question on minimum-distance graphs},
+MathOverflow, 6 January 2016.
+\bibitem{Pollack} R. Pollack, Increasing the minimum distance of
+a set of points, J. Combin. Theory Ser. A \textbf{40} (1985), 450.
+\bibitem{Samotij} W. Samotij,
+\href{https://arxiv.org/abs/1412.0940}
+{Counting independent sets in graphs}, arXiv:1412.0940 (2014), \S2.
+\end{thebibliography}
+\end{document}
