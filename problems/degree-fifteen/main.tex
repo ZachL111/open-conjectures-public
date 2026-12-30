@@ -1,0 +1,814 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.90in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Characteristic polynomial disagreement in degree fifteen},pdfauthor={Zachary J. Lewis (prepared with OpenAI Codex)}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\hfil\textsc{Characteristic polynomial disagreement in degree fifteen}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{H^\circ}
+\newcommand{\mt}{\delta_{\rm tr}}
+\newcommand{\ml}{\delta_{\rm loc}}
+\newcommand{\repo}[2]{\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/#1}{#2}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathrm U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\eps}{\varepsilon}
+\def\firsttime{30 December 2026, 00:04 UTC (29 December, 16:04 PST)}
+\def\pubutc{2026-12-30T00:04:42Z}
+\def\pubpst{2026-12-29T16:04:42-08:00}
+\def\draftutc{2026-12-30T00:01:25Z}
+\def\draftpst{2026-12-29T16:01:25-08:00}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Characteristic polynomial disagreement\\[3pt] in degree fifteen\par}
+\vspace{.8em}
+{\large Prepared for Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small Preprint release \firsttime\quad Unrefereed\par}
+\end{center}
+\begin{abstract}
+Two inequivalent irreducible unitary representations of dimension
+fifteen of a compact group have different characteristic polynomials
+on a set of Haar probability at least $1/225$. This improves the
+bound $1/270$ in the preceding paper. More generally, when the degree
+$n$ has two distinct odd prime divisors, every pair with disagreement
+below $1/n^2$ has joint image of order less than $8n^4$ modulo common
+scalars. We bound the lengths of projective lines in the matrix image,
+then use ranks of translates and a count of elements with prescribed
+prime parts. An integer sieve reduces degree fifteen to four cases.
+In the last case the traces on squares and cubes determine the ranks
+needed for a contradiction.
+\end{abstract}
+
+\section{The bounds}
+Let $\rho,\sigma$ be inequivalent continuous irreducible unitary
+representations of a compact group $G$, both of degree $n$. With Haar
+probability $\mu$ put
+\[
+ \D=\mu\{g:\det(1-T\rho(g))\ne\det(1-T\sigma(g))\}.
+\]
+The trace question in refined strong multiplicity one has sharp general
+bound $1/(2n^2)$ \cite{MW}. One may ask how often \emph{any} coefficient
+differs. This gives the local representation test in Ramakrishnan's
+question once a joint compact distribution is available
+\cite{Rajan,Lewis}. The previous paper \cite[Theorem 1]{Lewis} gives
+$(q-1)/(qn^2)$ for $q$ the largest prime divisor of $n$, with sharpness
+when $n$ has at most one odd prime divisor. Otherwise it gives
+$q/((q+1)n^2)$. The first remaining degree is fifteen.
+
+\begin{theorem}\label{fifteen}
+If $n=15$, then $\D\ge 1/225$.
+\end{theorem}
+
+Write $H$ for the subgroup where both representations are the
+\emph{same} scalar, and $Q=G/H$. We also obtain a finite reduction.
+\begin{theorem}\label{finite}
+Suppose $n$ has at least two distinct odd prime divisors. If
+$\D<1/n^2$, then $Q$ is finite and $|Q|<8n^4$. The pair can be
+realized with the same discrepancy on a finite group of order $<8n^5$.
+\end{theorem}
+Theorem~\ref{fifteen} gives a lower bound. Whether its endpoint occurs
+is left open. Both theorems concern compact groups and use no conjecture
+on automorphic representations.
+
+\clearpage
+\section{The support and its rank}
+Pass to the joint image, so $H$ is central. Put
+\[
+ V=\Mat_n(\C)\oplus\Mat_n(\C),\quad D=2n^2,\quad
+ v_g=(\rho(g),\sigma(g)),\quad f(g)=\tr\rho(g)-\tr\sigma(g).
+\]
+The points $[v_g]\in\mathbb P(V)$ are indexed without repetition by
+$Q$. We may choose any lifts when taking spans. Write $S\subset Q$
+for trace disagreement. It is nonempty, closed under inversion and
+invariant under conjugation.
+
+\begin{lemma}\label{count}
+If $\D<1/n^2$, then $N=|Q|$ is finite. For $s=|S|$ one has
+\[
+ \D=s/N,\qquad N=n^2s+nj,\qquad 1\le j\le n,\quad j\in\Z .
+\]
+For every positive integer $a$, $x^a\in S$ implies $x\in S$.
+\end{lemma}
+\begin{proof}
+We recall the incidence argument of \cite[Lemma 2]{Lewis}, following
+\cite{GGI}. The functions $f(h^{-1}g)$ span a space of dimension $D$
+by matrix coefficient orthogonality. Indeed the $v_h$ span $V$ and
+the pairing of $v_h,v_g$ giving this value is the nondegenerate
+Hermitian trace pairing with a minus sign in the second summand.
+
+Choose a basis of $D$ such rows. Each column of values is nonzero.
+The evaluation map is an invertible linear map on $V$, so at most
+one point of $Q$ gives a column on each coordinate axis.
+If $Q$ were infinite these exceptions would have measure zero, yielding
+$D\D\ge2$ on integrating column weights, a contradiction.
+Otherwise $Ds\ge2N-D$. If $t$ counts polynomial disagreements, then
+$s\le t<N/n^2\le s+1$. Thus $s=t$. Agreement of spectra is preserved
+by powers, which gives the last assertion.
+
+Adjoin all common unit scalars to the matrix pairs and retain those
+of first determinant one. This finite group $\Gamma$ has order $nN$,
+with kernel the common scalars $\mu_n$ over $Q$. Scalars preserve the
+invariant spaces, intertwiners and disagreement tests. The external
+tensor product of $a$ copies of the first irreducible representation
+of $\Gamma$ descends to the quotient of $\Gamma^a$ by the central
+scalar tuples of product one. Its degree $n^a$ divides the order
+$nN^a$ by the character degree theorem. Comparing valuations as
+$a$ grows gives $n\mid N$, proving the formula.
+\end{proof}
+
+From now on suppose $\D<1/n^2$ and work on $\Gamma$ with its two
+representations. For $A\subseteq Q$ put
+$V_A=\langle v_x:x\in A\rangle$. Set $W=V_S$ and $r=\dim W$.
+For a basis as above, write $w(x)$ for the number of nonzero entries
+of column $x$, and let $u_1$ count columns of weight one. Then
+\begin{equation}\label{excess}
+ E=\sum_{w(x)\ge3}(w(x)-2)=u_1-2nj\le D-2nj .
+\end{equation}
+In particular there is at least one column of weight one.
+
+\clearpage
+\section{Lines of matrix pairs}
+We count the points of $Q$ on a projective line in $\mathbb P(V)$.
+
+\begin{lemma}\label{lines}
+If $n$ has at least two distinct odd prime divisors, every line has
+at most five points.
+\end{lemma}
+\begin{proof}
+Translate a line of at least three points to contain the identity.
+View pairs as block diagonal matrices. A nonscalar unitary $U$ on
+the line has exactly two eigenvalues. Indeed a third unitary on the
+line is $aI+bU$ with $ab\ne0$, so every eigenvalue $z$ satisfies
+$|z|=|a+bz|=1$, giving at most two choices. The points on the line
+are precisely the group elements, modulo common scalars, that act
+by scalars on each of these two joint eigenspaces. They form a cyclic
+subgroup $X$, embedded in the unit circle by the ratio of the scalars.
+Write $l=|X|$ and now use a lift $U$ of a generator. Suppose $l\ge6$.
+
+\smallskip\noindent\emph{Commutation.}
+Any two conjugates of $U$ commute. To see this, take one spectral
+projection $P$ of the first and the corresponding projection $B$ of
+the other. If they do not commute, $PBP$ on $\operatorname{im}P$
+has an eigenvalue strictly between zero and one, since
+$PBP-(PBP)^2=PB(1-P)BP$. A corresponding unit eigenvector $v$
+and $Bv$ span a common invariant plane on which the projections do
+not commute. The two unitaries on this plane have projective order
+$l$ and generate a finite projective group.
+
+In a finite subgroup of $\mathrm{PU}(2)$ of order $M$, the orbits
+on the complex projective line with nontrivial stabilizer orders $b_i$
+satisfy
+\[
+ \sum_i(1-1/b_i)=2-2/M,
+\]
+by counting the two fixed points of each nonidentity element.
+If any $b_i\ge6$, there are either two orbits with
+$b_i=M$ or three with orders $2,2,M/2$. In either case only two
+points have stabilizer of order at least six. Both unitaries have
+these same eigenlines, a contradiction.
+
+\smallskip\noindent\emph{Normality.}
+Suppose a conjugate $Y$ of $X$ is different. The commuting generators
+have at least three nonempty simultaneous blocks, since two would give
+the same partition and hence the same line. Write $P_{ij}$ for the
+four block projections, with zero blocks allowed, and
+\[
+ F_{ij}(g)=\tr(P_{ij}^{(1)}\rho(g))-\tr(P_{ij}^{(2)}\sigma(g)),
+ \qquad b_{ij}=\rank P_{ij}.
+\]
+Here the superscripts refer to the two representations. Up to phases,
+translating $g$ by the two generator powers evaluates
+$\sum_{i,j=0}^1 F_{ij}(g)z^iw^j$ on two independent sets of $l$-th
+roots. If any coefficient is nonzero, at least $(l-1)^2$ values are
+nonzero, by applying the linear root bound in each variable.
+
+\clearpage
+Averaging over $g$ gives
+$\mu(F_{ij}\ne0)\le\D\,l^2/(l-1)^2$. On the other hand
+$\int|F_{ij}|^2=b_{ij}/n$ by orthogonality and $|F_{ij}|\le b_{ij}$.
+Every nonempty block has
+\[
+ b_{ij}>n(1-1/l)^2\ge25n/36 .
+\]
+Three such ranks exceed $2n$. Thus $X$ is normal.
+
+\smallskip\noindent\emph{The two eigenspaces.}
+Conjugation permutes these spaces, since every nonidentity point
+of $X$ has the same unordered pair of eigenspaces. If both are fixed,
+each of $\rho,\sigma$ lies entirely in one eigenspace by irreducibility,
+and the two lie in different ones. If the spaces are exchanged, the
+kernel $C\subset\Gamma$ of the permutation action has index two.
+In each representation the two spaces then have equal dimension
+$m=n/2$.
+
+On each coset of the inverse image of $X$, a nonzero linear expression
+in its two phases has at most one zero modulo common scalars.
+We record a consequence of the incidence argument.
+For a single irreducible character of degree $a$, support proportion
+$<4/(3a^2)$ forces support on precisely the scalar subgroup. For a
+difference of two inequivalent irreducibles of degree $a$, proportion
+$<2/(3a^2)$ forces precisely one coset of the equal-scalar subgroup.
+Indeed for translate dimension $d=a^2$ or $2a^2$, respectively, the
+same column count gives proportion at least $2b/(d(b+1))$ for $b$
+support cosets. In the difference case conjugation and inversion fix the single
+coset, so it is a central involution in the quotient.
+Its lifts commute with the image, since multiplication by a common
+scalar cannot fix a nonzero trace difference unless the scalar is one.
+The two matrices are opposite scalars by Schur's lemma. Orthogonality
+now gives support proportion $1/(2a^2)$.
+
+In the fixed case the union of the two character supports has measure
+at most $l\D/(l-1)<6/(5n^2)$. Thus both supports are scalar subgroups,
+each of measure $1/n^2$. They coincide since distinct subgroups of
+equal size intersect in at most half that size. The common subgroup is
+the inverse image of $X$, so $|Q/X|=n^2$. Choose an odd prime $q\mid n$
+with $l\nmid q$, and take $yX$ of order $q$ in $Q/X$. For every
+$x\in X$, $yx$ is outside $S$ and $(yx)^q$ belongs to $X$. Hence
+$(yx)^q=1$, as $X\setminus\{1\}\subset S$. But $X$ is central in this
+case and $x^q$ varies, a contradiction.
+
+\smallskip\noindent\emph{The exchanged case.}
+On $C$ the two first weight spaces afford inequivalent irreducible
+representations. A proper nonzero submodule together with its translate by
+an element outside $C$ would contradict irreducibility, and equivalence
+would give equivalence on induction back to $\Gamma$. The other weight
+spaces satisfy the same assertion.
+
+\clearpage
+Let $A,B$ be the two degree-$m$ character differences on corresponding
+weight spaces. Under uniform measure on $C$ their union of supports has
+proportion at most
+\[
+ 2l\D/(l-1)<3/(5m^2).
+\]
+This uses $f=A+B$ on $C$ and the two phases as before. Each support
+is therefore one coset of measure $1/(2m^2)$. The two cosets coincide
+since their intersection has more than half this measure. Their
+equal-scalar subgroups agree as well. Call that subgroup $Z$.
+The definition gives $Z$ equal to the inverse image of $X$. The
+quotient $C/Z$ has order $2m^2$ and the common support coset defines
+a central involution $a$ in it.
+
+Choose an odd prime $q\mid m$ with $l\nmid q$. Lift to $y\in C$ the
+product of $a$ with an element of order $q$ in $C/Z$. For all $z\in Z$
+we have $f(yz)=0$, hence $f((yz)^q)=0$. Now $y^q$ lies in the common
+support coset, and $z$ commutes with $y$. Both $A(y^q)$ and $B(y^q)$
+are nonzero, and the ratio of the two phases on $z^q$ varies. Their
+weighted sum cannot always vanish. This finishes the proof.
+\end{proof}
+
+\section{Ranks of unions of translates}
+\begin{lemma}\label{rank}
+In the setting of Theorem~\ref{finite}, for every $k\ge1$ and any
+$k$ left translates $W_i$ of $W$,
+\[
+ s\le4r-1,\qquad
+ \dim(W_1+\cdots+W_k)\le D-2nj+2k .
+\]
+\end{lemma}
+\begin{proof}
+In the basis of Section 2 there are $u_1$ rows with a singleton
+column. The total number of incidences with columns of weight at
+least three is at most $3E<3u_1$ by \eqref{excess}. Some singleton
+row $i$ therefore meets at most two such columns. Its remaining
+columns, apart from the singleton, have support $\{i,h\}$, with at
+most four for each $h$ by Lemma~\ref{lines}. Taking one per distinct
+$h$ together with the singleton gives independent columns. All
+columns in row $i$ with nonzero entry are indexed by a translate
+of $S$. This gives $s\le 1+4(r-1)+2$.
+
+For the second inequality, take a row basis beginning with a maximal
+independent selection from the union of the $k$ translated sets of
+row indices. Its length before completion is the indicated dimension.
+Since $S=S^{-1}$, these rows all meet the corresponding $k$ columns.
+Their total incidences there are at most $2k+E$ by \eqref{excess},
+counting distinct columns only.
+\end{proof}
+
+Since $r\le D-2nj+2$, we obtain
+$N\le n^2(s+1)\le4n^2(2n^2-2n+2)<8n^4$. The finite lift of
+Lemma~\ref{count} proves Theorem~\ref{finite}.
+
+\clearpage
+\section{Averaging the rank in degree fifteen}
+From here on suppose $n=15$ and $\D<1/225$. Write $r_i$ for the
+ranks of the two coordinate projections of $W$.
+\begin{lemma}\label{average}
+If $j\ge6$ and $r\ge58$, then $\min(r_1,r_2)\le4$.
+In particular $s<928$ for $j\ge6$.
+\end{lemma}
+\begin{proof}
+Use the Hilbert--Schmidt inner product. For a conjugation-invariant
+subspace $L$ of a single matrix summand of dimension $225$, the mean
+orthogonal projector onto a uniformly random left translate of $L$
+is $(\dim L)/225$ times the identity. Indeed it commutes with both
+left and right multiplication by the group, since right translates
+of $L$ are also left translates. The left-right action is irreducible
+by irreducibility of the external tensor product. On $V$ the same
+argument gives one scalar per summand, since the two products are
+inequivalent. Each scalar is the trace of the corresponding diagonal
+block of the original projector divided by $225$.
+
+In ambient dimension $b$, if the mean projector is at least $\alpha I$,
+the expected rank of the span of $k$ independent translates is at least
+$b(1-(1-\alpha)^k)$. Given the previous span $T$, the rank gain is
+at least $\tr(P_{T^\perp}P_{L'})$ for the next translate $L'$, since
+the squared singular values of the projection on $L'$ are at most
+one. The expected codimension contracts by a factor at most $1-\alpha$.
+
+Suppose first that $r_i\ge8$ for both $i$. Replace $W$ by
+$\operatorname{diag}(1,t)W$, scaling the second matrix summand by $t>0$.
+This commutes with translations and preserves ranks of all unions.
+The first diagonal block trace of the projector varies continuously
+from $r_1$ as $t\downarrow0$ to $r-r_2$ as $t\to\infty$.
+For the first limit take a basis of the kernel of projection to the
+first summand, extend it to a basis and rescale the kernel vectors by
+$1/t$. The second limit is symmetric. Since the two traces sum to
+$r\ge58$, we can make both at least eight, allowing a limit. Thus
+the expected rank for $k=50$ is at least
+\[
+ 450(1-(217/225)^{50})>370.
+\]
+This contradicts Lemma~\ref{rank}, whose upper bound is $450-30j+100$.
+
+If the smaller rank lies between five and seven, use its projected
+space and the kernel in the other summand. Both are conjugation
+invariant and the kernel has dimension at least $51$. The sum of the
+two resulting span dimensions is a lower bound by rank-nullity. The
+expected rank is at least $225(2-(220/225)^{50}-(175/225)^{50})>370$,
+again impossible. Finally $s\ge928$ would give $r\ge233$ and
+$r_i\ge r-225\ge8$, proving the last assertion.
+\end{proof}
+
+\clearpage
+\section{The prime parts of the support}
+For a set $P$ of primes write $x_P$ for the $P$-part of $x$ in its
+cyclic subgroup and $N_{P'}$ for the largest divisor of $N$ coprime
+to $P$. Use $\pi(x)$ for the prime divisors of the order of $x$.
+
+\begin{lemma}\label{zero}
+Put $b_0=\prod_{p\in\{3,5\},\,v_p(N)=1}p$. Every $x\in S$ has order
+prime to $b_0$, and its conjugacy class in $Q$ has size divisible by $b_0$.
+\end{lemma}
+\begin{proof}
+Here is the defect-zero argument with the central kernel retained.
+Fix $p\mid b_0$ and let $\chi$ be either character of $\Gamma$.
+Take a cyclotomic field containing all required roots of unity and
+localize its integers at a prime over $p$, obtaining a local ring $R$.
+The summand of the regular representation on which $\mu_{15}$ acts
+by the defining character has a basis indexed by $Q$, one vector
+$\sum_{z\in\mu_{15}}z^{-1}[zg]$ per coset. The span of this basis
+over $R$ is stable, since left multiplication permutes it up to roots
+of unity. The usual central projector for $\chi$ preserves this lattice.
+Indeed in the formula
+\[
+ \frac{15}{|\Gamma|}\sum_{g\in\Gamma}\chi(g^{-1})g
+\]
+the scalar multiples of each representative act with identical
+summands after the character factor. Grouping gives coefficient
+$(15/N)\chi(g^{-1})\in R$ per representative.
+
+If $x\in Q$ has order $d$ divisible by $p$, rescale the action of its
+lift by a root of unity to have $d$-th power one. The lattice then
+restricts to a free $R[C_d]$-module, since the permutation cycles
+have length $d$ and the phase product on each is one. The projector
+image is a direct summand. Split it by the characters of the
+prime-to-$p$ part of $C_d$, whose order is a unit. Each piece is
+projective over the group ring of the cyclic $p$-part. This ring is
+local, since it is finite integral over $R$ and modulo the maximal
+ideal it is a truncated polynomial ring in the generator minus one.
+Thus each piece is free. The generator has trace zero on each piece
+by the regular action of its nontrivial $p$-part. Over the field the
+image consists of fifteen copies of $\chi$, so $\chi$ vanishes at
+the lift. Both traces vanish, excluding $x$ from $S$.
+
+If a $p$-element of order $p$ centralized $x\in S$, multiplying $x$
+by it would give a root of $x$ of order divisible by $p$, impossible
+by Lemma~\ref{count}. Thus $p$ divides the class size.
+\end{proof}
+
+Choose any inclusion-minimal set $P$ among the $\pi(x)$ for $x\in S$.
+It is nonempty. Put
+\[
+ U=\{x\in Q:x_P\in S\},\qquad u=|U|,\qquad b=\prod_{p\in P}p .
+\]
+By closure under roots, $U\subseteq S$.
+
+\clearpage
+\begin{lemma}\label{section}
+Either $P=\{p\}$ or $P=\{2,p\}$ with $p$ odd in the second case.
+Taking $p=\max P$, one has
+\[
+ \lcm(p-1,N_{P'})\mid u,\qquad
+ 2N\le u\,\frac{p}{p-1}
+ \begin{cases}
+ 450 & (|P|=1),\\
+ 396 & (|P|=2).
+ \end{cases}
+\]
+If $P=\{2\}$, then $s-u$ is even and $u\ne N_{P'}$.
+\end{lemma}
+\begin{proof}
+For $x$ of order $e$ choose a lift $g$ and put
+\[
+ L(x)=\frac1{\varphi(e)}\sum_{a\in(\Z/e)^\times}|f(g^a)|^2,
+ \qquad L(1)=0 .
+\]
+Common scalars have no effect. Choose an exponent $k$ equal to one
+on the $P$-part and zero on the complementary part of the exponent
+of $\Gamma$, in the sense of congruences. Then $h(g)=f(g^k)$ is
+a virtual character by the Newton identities for exterior powers.
+It has degree zero and support above $U$, so it is nonzero and its
+squared norm is an integer at least two. Averaging over unit powers
+of $\Gamma$ permutes the elements, and units reduce uniformly to
+units modulo each order. Consequently
+\begin{equation}\label{power}
+ 2N\le N\|h\|_2^2=\sum_{x\in U} L(x_P).
+\end{equation}
+
+For $y=x_P\in S$ put $e=\ord y$. Scale the lift by a common phase
+to make both $e$-th powers the identity. Label its spectral multiplicity
+differences by $D_i$ on $\Z/e$, viewed as a product of prime-power
+coordinates. The sums along every coordinate line are zero. Indeed,
+raising to the full power of that prime in $e$ forgets one coordinate
+and permutes the others. The resulting spectra agree by minimality.
+Summing absolute values along successive coordinates thus gives
+$2^{|P|}|D_i|\le \sum|D_j|\le30$. Parseval gives
+\[
+ L(y)\le\frac e{\varphi(e)}\sum_i D_i^2
+ \le 900\prod_{a\in P}\frac{a}{2(a-1)} .
+\]
+With two odd primes the right side is at most $900(3/4)(5/8)<450$,
+contrary to \eqref{power} and $N>225s$. For one prime this gives the
+stated bound. With two primes every $|D_i|\le7$. Each sign has mass at
+most fifteen, so its sum of squares is at most $7^2+7^2+1=99$.
+
+The cardinality $u$ is divisible by $p-1$ by partition into generators
+of cyclic subgroups. Grouping instead by conjugacy classes of $y=x_P$,
+each contributes $[Q:C_Q(y)]$ times the number of $P'$-elements in
+$C_Q(y)$. Frobenius's divisibility theorem \cite{Frob} makes the latter
+a multiple of $|C_Q(y)|_{P'}$, giving the other divisibility.
+\clearpage
+For $P=\{2\}$ the complement in $S$ has no involution, hence has even
+size by inversion. If $u=N_{P'}$, just one conjugacy class of $y$'s
+contributes. As $u$ is odd, it must be a class of involutions.
+Then $225<N/u\le450$ is a power of two, hence $256$. Equation
+\eqref{power} gives a common value $L(y)=256\|h\|_2^2$.
+This would be $512$ or $768$, since $L(y)\le900$. Neither is a
+square, whereas scaling an involution gives eigenvalues $1,-1$.
+\end{proof}
+
+\section{The integer calculation}
+We give the complete sieve. Its purpose is to bound possible support
+sizes, without enumerating isomorphism classes of groups. In the
+following instructions $b_0$ is as in Lemma~\ref{zero}.
+
+\begin{enumerate}
+\item For $1\le j\le15$ take $1\le s\le4(450-30j+2)-1$ by
+Lemma~\ref{rank}, and set $N=225s+15j$. If $j\ge6$ require $s<928$.
+Require $b_0\mid s$. For odd $s$, inversion gives an involution in $S$,
+so $s$ is at least the odd part of $N$. Indeed, multiply every conjugate
+of the involution by every odd-order element of its centralizer. The
+products lie in $S$, their $2$-parts recover the conjugates, and
+Frobenius's theorem gives the bound.
+\item Enumerate each candidate $P$ among the prime divisors of $N$ as
+in Lemma~\ref{section}.
+Require $(b,b_0)=1$. Enumerate $1\le u\le s$ by the divisibility,
+inequality and parity restrictions in that lemma. For each pair
+$(s,j)$ the surviving $P$'s are totally ordered by inclusion, as
+checked in the loop. Thus there is only one actual minimal $P$,
+since every minimal set must pass the tests. Every element of $S$
+has order divisible by $b$.
+\item Write $w=s-u$. If $w>0$, every order $e$ occurring in
+$S\setminus U$ divides $N$, is coprime to $b_0$ and involves
+strictly more primes than $P$, including all of $P$. The generators
+of the conjugates of a cyclic subgroup of order $e$ in this set form
+a packet of size
+\[
+  \varphi(e)[Q:N_Q(\langle x\rangle)],\qquad \ord x=e.
+\]
+Indeed both $S$ and $U$ are invariant under conjugation and passage
+to other generators. Such a packet is also a union of conjugacy classes,
+so its size is a multiple of $a_e=\lcm(\varphi(e),b_0)$. Retain the
+orders with $a_e\le w$. Require a nonempty list and $\gcd_e a_e\mid w$.
+\item For each prime $p\mid N$ outside $P$ dividing no order on
+this list, require $p^{v_p(N)}\mid w$. Indeed a Sylow $p$-subgroup
+acts freely on $S\setminus U$ by conjugation. A nonidentity element
+centralizing a member would give, by multiplication, a root with the
+same $P$-part and order divisible by $p$ in this set.
+\end{enumerate}
+
+\clearpage
+The first box has $12{,}705$ pairs, of which $891$ pass step 1.
+There are $16$ pairs and $36$ choices including $P,u$ after step 2.
+Steps 3 and 4 leave the following table. The accompanying
+\texttt{verify.py} uses only integer arithmetic.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & $j$ & $N$ & $b$ & $u$ & $w$\\
+\midrule
+10&12&2430&3&10&0\\
+10&12&2430&6&10&0\\
+230&6&51840&6&230&0\\
+340&3&76545&3&280&60\\
+680&6&153090&3&490&190\\
+680&6&153090&3&560&120\\
+680&6&153090&6&560&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The small support and the prime seven}
+\noindent\emph{The rows with $s=10$.}
+Here $N=2\cdot3^5\cdot5$. Lemma~\ref{zero} excludes orders divisible
+by five. Every order in $S$ is divisible by three. The packets in
+step 3, now applied to all of $S$, have size divisible by both two
+and five. There is exactly one packet, of order type $e=3$ or $6$,
+since $\varphi(e)$ must divide ten. Conjugacy and inversion give
+a constant squared modulus $|f|^2=2N/s=486$ on this packet.
+After common scaling the trace difference belongs to $\Z[\zeta_6]$.
+Its norm $a^2+ab+b^2$ can be even only when both integers are even,
+so it cannot be $486$.
+
+\smallskip\noindent\emph{The rows with $s=340$ or $680$.}
+Here $N=3^7\cdot5\cdot7$ or twice that number. All orders in $S$
+are divisible by three and prime to five. Since $7\nmid w$ and
+$7\notin P$, the free-action argument of step 4 forces some $y$ of
+order $e$ divisible by seven in $S\setminus U$. Thus $\varphi(e)$ is
+a multiple of twelve and prime to five. Its packet has size at most
+$190$, so $i=[Q:N_Q(\langle y\rangle)]$ is a multiple of five with
+$i\le15$. The number of Sylow seven-subgroups divides $i$, since
+the unique subgroup of order seven in $\langle y\rangle$ is Sylow.
+It is one modulo seven, hence one or fifteen.
+
+Take a subgroup of order $3^7\cdot5\cdot7$. In the even case use
+the kernel of the sign of the regular permutation action, since an
+involution acts by an odd number of transpositions. In this odd-order
+subgroup a Sylow five-subgroup is central in its normalizer because
+$|\operatorname{Aut}(C_5)|=4$. Burnside's normal complement theorem
+gives a normal subgroup of index five there. Every Sylow seven-subgroup
+of $Q$ lies in that subgroup of order $3^7\cdot7$, so their number
+divides $3^7$. This rules out fifteen.
+
+\clearpage
+In $\Gamma$ the preimage of the normal subgroup of order seven is
+abelian, being cyclic modulo the central scalars. It has a unique
+subgroup $B$ of order seven, normal in $\Gamma$. The restrictions of
+the two representations to $B$ agree since $S$ contains no element of
+order seven. Their common weights form a single orbit whose size
+divides both $15$ and $|\operatorname{Aut}(B)|=6$. Size one would make
+$B$ common scalar. Thus there are three weights and the stabilizer
+$C$ of one has index three. Its corresponding weight spaces give
+inequivalent irreducible representations of degree five, since induction
+recovers the original pair.
+
+The difference of the two weight characters is nonzero on at least
+$1/50$ of $C$, by orthogonality and the bound ten. For each such
+$g\in C$, the function $z\mapsto f(gz)$ on $B$ has at most three
+Fourier terms and is nonzero as a function. It has at most two zeros.
+Indeed after division by one character the three-term case requires
+$|a+b\zeta_7^{it}|=|c|$ with $ab\ne0$ and $i\ne0\bmod7$. This cuts
+the circle in at most two points. With fewer terms the assertion is
+immediate. Averaging over $g$ and $z$ gives
+\[
+ \D\ge \frac13\frac1{50}\frac57=\frac1{210}>\frac1{225}.
+\]
+
+\section{The last row type}
+It remains to exclude $s=230$, $N=2^7\cdot3^4\cdot5$ and $j=6$.
+Here every order in $S$ is of the form $e=2^a3^c$ with $a,c\ge1$,
+by minimality and Lemma~\ref{zero}. In particular all the multiplicity
+arrays of Section 6 have zero row and column sums.
+
+\begin{lemma}\label{fold}
+The virtual characters $g\mapsto f(g^2)$ and $g\mapsto f(g^3)$ both vanish.
+\end{lemma}
+\begin{proof}
+For $x\in S$, split the full Fourier sum of squares of its difference
+array into frequencies whose gcd with $e$ is one, two or three,
+and discard the rest. The latter two strides have
+$\varphi(e/2)/\varphi(e)\ge1/2$ and
+$\varphi(e/3)/\varphi(e)\ge1/3$. By the bound $198$ of Section 6,
+\[
+ L(x)+\tfrac12 L(x^2)+\tfrac13 L(x^3)
+       \le \frac{e}{\varphi(e)}\sum_i D_i^2\le594.
+\]
+Outside $S$ all three terms vanish. The sums over $Q$ of the three
+terms before their scalar weights are $N$ times the respective squared
+character norms by averaging over unit powers. The first norm squared
+is two and any nonzero additional virtual character of degree zero
+would add at least $2/3$ after weighting. But
+$(8/3)N>600s>594s$.
+\end{proof}
+
+\clearpage
+\begin{proof}[Conclusion of the proof of Theorem~\ref{fifteen}]
+Take $x\in S$ with $L(x)>450$. Such an element exists by
+$\sum_{x\in S}L(x)=2N$. For a scaled lift of order $e$ all nonunit
+Fourier frequencies vanish by Lemma~\ref{fold}. Thus
+\[
+ L(x)=3\sum_i D_i^2 .
+\]
+Since the squared spectra agree and the cubed spectra agree (use all
+further power traces), the sum over each coset of the order-two
+subgroup of $\Z/e$ is zero and likewise for order three. On each
+coset of the order-six subgroup the array therefore has the form
+$(v,-v)$, with $v$ a triple of integers of sum zero. Let $a_v$ be the
+positive mass of $v$. The total positive mass is $2\sum_v a_v\le15$,
+so $\sum_v a_v\le7$. Now
+\[
+ 450<L(x)=6\sum_v\|v\|_2^2\le12\sum_v a_v^2 .
+\]
+Splitting seven into two or more positive parts gives sum of squares
+at most $37$. Hence a single block has $a_v=7$, with all others zero.
+Up to sign and permutation the possibilities for that triple are
+\[
+ (7,-7,0),\qquad(7,-6,-1),\qquad(7,-5,-2),
+\]
+since $(7,-4,-3)$ has squared norm $74$. The two spectra each have
+fourteen entries in this difference, together with one common
+residual eigenvalue $\lambda$.
+
+Write $W_i$ for the projection of $W$ to either matrix summand and
+$T$ for the scaled matrix in that summand. The identity belongs to
+$W_i$ by character orthogonality. Indeed the mean of $\overline f(g)$
+times the corresponding matrix is $\pm I/15$. Also $T,T^{-1}\in W_i$.
+Any nonzero matrix of rank at most three in $W_i$ gives $r_i\ge5$,
+since its conjugates have images spanning the full irreducible space
+and a basis of their span already suffices.
+
+The fourteen entries lie in one coset of the sixth roots. If
+$\lambda$ lies outside it, $T^7-cT$ has rank one for the common
+sixth power $c$ on the block. This matrix lies in $W_i$ since $7$
+is prime to $e$. Otherwise take the roots $\alpha,\beta$ of the two
+largest contributions from the difference block. These are distinct,
+with total multiplicity at least twelve, and their ratio has order
+six since the signs and the cube-root coordinates both differ.
+If $T$ has any third eigenvalue,
+\[
+ T-(\alpha+\beta)I+\alpha\beta T^{-1}
+\]
+is nonzero of rank at most three.
+
+\clearpage
+If only two roots occur, the first triple is forced and their
+multiplicities are seven and eight. All conjugates of $T$ commute by
+the invariant-plane argument in Lemma~\ref{lines}, applied in this
+one representation. Their joint eigenspaces are permuted transitively
+by irreducibility. Their common dimension divides both $15$ and
+seven, hence equals one. The rank-seven spectral projections of all
+these conjugates belong to $W_i$, since each is a linear combination
+of a conjugate and the identity. In their span together with $I$ take
+a basis consisting of $I$ and at most $r_i-1$ such projections.
+It must distinguish the fifteen joint eigenlines. Its binary patterns
+give $15\le2^{r_i-1}$, so $r_i\ge5$ here as well.
+
+Both projection ranks are at least five. But $s=230$ gives $r\ge58$
+by Lemma~\ref{rank}, contradicting Lemma~\ref{average} for $j=6$.
+This excludes the last case.
+\end{proof}
+
+\section{Local factors}
+For two inequivalent absolutely irreducible continuous representations
+of degree fifteen of the absolute Galois group of a number field over
+a finite extension of $\Q_\ell$, unramified outside finitely many
+places, the lower natural density of different Frobenius polynomials
+is at least $1/225$. Here is a direct justification. In the compact
+joint image the discrepancy set is open and conjugation invariant.
+Approximate it from within by conjugacy-stable sets in finite quotients
+and apply finite Chebotarev. It suffices to prove the Haar lower bound.
+
+Over $\overline{\Q}_\ell$ the two matrix projections of the joint
+image algebra are surjective by Burnside's matrix theorem. Their
+kernels are distinct maximal two-sided ideals by inequivalence, since
+the full matrix algebra has a unique simple module. The Chinese
+remainder theorem supplies the spanning assertion of Lemma~\ref{count}.
+Its incidence argument uses only integer-valued support sizes, so a
+smaller discrepancy would force a finite quotient by common scalars.
+Take the finite determinant-one lift there. The field generated over
+$\Q$ by its matrix entries embeds into $\C$. Dimensions of commutants
+and intertwiner spaces are preserved by linear algebra, hence so are
+irreducibility and inequivalence by complete reducibility. Polynomial
+equalities are preserved as well. Unitarize and apply
+Theorem~\ref{fifteen}.
+
+\smallskip\noindent\emph{Automorphic application under J.}
+For two inequivalent unitary cuspidal representations of $\GL_{15}$
+over a number field assume the following joint law J. There is a
+compact group with two inequivalent continuous irreducible unitary
+representations and elements $g_v$ giving both Satake multisets at all
+but finitely many primes. For every continuous class function $\Phi$,
+\[
+ \lim_{X\to\infty}\frac1{\log X}
+ \sum_{Nv\le X}\Phi(g_v)\frac{\log Nv}{Nv}
+ =\int\Phi\,d\mu .
+\]
+\clearpage
+Under J, the lower Dirichlet density of different Euler polynomials
+is at least $1/225$. Indeed, let $B$ be the sum of squared moduli of
+their coefficient differences on the group. Put
+$\Phi_m=\min(1,mB)$ with mean $a_m$. Write $A_m(u)$ for the sum
+in J before division at $X=e^u$. For $0<c<\log 2$, partial summation
+gives, as $\epsilon\downarrow0$,
+\[
+ \sum_v\frac{\Phi_m(g_v)}{(Nv)^{1+\epsilon}}
+ =\int_c^\infty A_m(u)e^{-\epsilon u}
+       \left(\frac{\epsilon}{u}+\frac1{u^2}\right)du
+ =a_m\log(1/\epsilon)+o_m(\log(1/\epsilon)).
+\]
+Indeed $A_m(u)=a_m u+o_m(u)$. Split the main integral at
+$1/\epsilon$ and bound the remainder by an arbitrarily small
+multiple of the same integral beyond a fixed cutoff. Each $\Phi_m$
+minorizes the indicator of disagreement. Taking the lower limit after
+division and then $m\to\infty$ gives $\lim a_m=\D$ by monotone
+convergence. Apply Theorem~\ref{fifteen}.
+
+The proposed input in \repo{Results/Main.lean\#L178-L188}{\texttt{constantterm/gln}}
+is the \repo{Challenge.lean\#L25449-L25455}{joint family clause}
+with \repo{Challenge.lean\#L25417-L25425}{logarithmic distribution}.
+Its normalization condition concerns untwistedness. The application
+assumes J for classical representations. Neither compact group theorem
+uses this assumption. The trace implication of Ramanujan is discussed
+in \cite{Rajan}.
+
+\section*{AI assistance and verification}
+OpenAI Codex and parallel research agents developed the argument,
+prepared the text, checked the case exclusions and implemented the
+integer calculation twice. The primary verifier and a separate
+enumeration by prime exponents give the same seven rows. Neither
+program verifies the representation theory or the deductions from
+the table. The preprint is unrefereed. Independent mathematical
+review and full priority checks remain open.
+
+\smallskip
+{\small\noindent
+Release \texttt{\pubutc} (\texttt{\pubpst}).\par
+\noindent Original draft \texttt{\draftutc} (\texttt{\draftpst}).\par
+\noindent \href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/degree-fifteen}{\texttt{problems/degree-fifteen}} in Open Conjectures. No Lean formalization is claimed.\par}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{Lewis} Z.~J.~Lewis.
+\href{https://github.com/ZachL111/open-conjectures-public/tree/2a954687a40f8110c10434c6c0eafecc3037f308/problems/local-factors}{Local factors and refined strong multiplicity one}.
+Open Conjectures, preprint 192, 29 December 2026.
+\bibitem{MW} K.~Martin and N.~Walji.
+\href{https://arxiv.org/abs/1607.07586}{Distinguishing finite group
+characters and refined local-global phenomena}.
+\emph{Acta Arith.} 179 (2017), 277--300.
+\bibitem{Rajan} C.~S.~Rajan.
+\href{https://arxiv.org/abs/math/0210235}{On strong multiplicity one
+for automorphic representations}. Preprint (2002), pp.~3 and 6.
+\bibitem{GGI} D.~Goldstein, R.~M.~Guralnick and I.~M.~Isaacs.
+\href{https://arxiv.org/abs/math/0310169}{Inequalities for finite group
+permutation modules}. Proof of Theorem C.
+\bibitem{Frob} E.~K.~Brusyanskaya, A.~A.~Klyachko and A.~V.~Vasil'ev.
+\href{https://arxiv.org/abs/1806.08870}{What do Frobenius's, Solomon's,
+and Iwasaki's theorems on divisibility in groups have in common?}
+\emph{Pacific J. Math.} 302 (2019). Introduction.
+\end{thebibliography}
+\end{document}
