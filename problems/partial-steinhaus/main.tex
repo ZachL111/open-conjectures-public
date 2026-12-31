@@ -1,0 +1,885 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Partial Steinhaus sets in three dimensions},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Partial Steinhaus sections}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Int}{\operatorname{int}}
+
+\newcommand{\release}{Published 31 December 2026, 00:00:01 UTC (30 December, 16:00:01 PST)}
+\newcommand{\dv}{\mathop{}\!d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\ang}{\operatorname{arg}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\wt}{\widetilde}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Rp}{\Z/p^2\Z}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Partial Steinhaus sets\\[.18em]in three dimensions\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+
+\begin{abstract}
+Goldstein and Mauldin reduced a finite necessary condition
+for a three-dimensional Steinhaus set to a family of
+permutations. They asked whether a solution exists at the
+prime five and gave a heuristic suggesting nonexistence
+from eleven onward. We give explicit solutions at five,
+seven, nine and eleven. The construction at eleven uses
+icosahedral symmetry. We prove that the number of solutions
+at any prime $p\ge7$ is divisible by $p^{14}$ and that its
+logarithm, when defined, is $O(p^2(\log p)^2)$. We also
+determine the sharp degree obstruction for the underlying
+line functions. The only odd primes admitting solutions with
+all permutations affine are three and five.
+\end{abstract}
+
+\section{The finite questions}
+
+A Steinhaus set for $\Z^3$ meets each isometric copy of
+$\Z^3$ in exactly one point. No measurability assumption
+is made. For an integer $m>1$, Goldstein and Mauldin \cite{GM}
+considered the finite problem of choosing one point in each
+of the $m^3$ cosets of $\Z^3$ in $m^{-1}\Z^3$, so that no
+two chosen points are a lattice distance apart. Such a
+choice is an $m$-partial Steinhaus set. Existence for every
+$m$ is necessary for a Steinhaus set.
+
+For prime $p$ write $N_p$ for the number of $p$-partial
+functions in their notation, counting choices modulo
+$p\Z^3$. In \cite[Section~4]{GM} the authors give an example
+at $p=3$ and explicitly leave open whether $N_5>0$.
+They model the $(p+1)p^2$ associated line functions as
+independent uniform random functions, giving the heuristic
+count
+\[
+ M_p=p^{3p^3}\left(\frac{p!}{p^p}\right)^{(p+1)p^2}.
+\]
+This falls from about $100$ at seven to about
+$1.1\cdot10^{-1438}$ at eleven.
+
+\begin{theorem}\label{finite}
+There are $m$-partial Steinhaus sets in three dimensions
+for $m=5,7,9,11$, and hence for every $m>1$ dividing
+$3465\cdot 2^r$ for some $r\ge0$.
+\end{theorem}
+
+\begin{theorem}\label{counts}
+For $p\ge7$ one has $p^{14}\mid N_p$. Also $5^{13}\mid N_5$.
+The example at eleven gives the lower bound in
+\[
+ N_{11}\ge 10\cdot11^{14},\qquad
+ \log(1+N_p)\le\left(\frac92+o(1)\right)p^2(\log p)^2
+       \quad(p\to\infty).
+\]
+\end{theorem}
+
+This disproves the suggested threshold $p\ge11$.
+Goldstein and Mauldin's Conjecture~3.5 in \cite{GM}
+concerns all sufficiently large primes. That conjecture
+and the existence of a Steinhaus set for $\Z^3$ remain
+open here.
+
+
+We also study a structural question. In the permutation
+formulation of \cite[Theorem~3.7]{GM}, each null line in
+$\F^3$ carries a permutation. Its degree is the degree of its
+unique representative polynomial of degree less than $p$.
+We define the line functions below even when they are
+not permutations.
+
+\begin{theorem}\label{degrees}
+For each prime $p\ge5$, among all sections of reduction
+modulo $p$ from $(\Rp)^3$ to $\F^3$, the least possible maximum
+degree of the line functions is $(p-3)/2$. Here the section
+maps from the field space to the ring space, and
+bijectivity of the line functions is not imposed.
+\end{theorem}
+
+\begin{corollary}\label{affine}
+A $p$-partial section with all line permutations affine
+exists for an odd prime $p$ exactly when $p=3$ or $5$.
+For $p=7$ every solution has a permutation of degree at least
+four.
+\end{corollary}
+
+For $p=3$ every permutation is affine, and the construction
+below for $p=5$ uses only affine permutations. For larger
+primes the degree bound applies. At $p=7$ degrees two and
+three are impossible for permutations. In fact if the degree
+$d>1$ divides $p-1$, taking the power $(p-1)/d$ gives a
+polynomial of degree $p-1$ with nonzero leading coefficient.
+Its sum over the field is nonzero, unlike the same power of
+a permutation.
+
+\subsection*{Split coordinates and line functions}
+
+For this formulation $p$ is an odd prime. Put $R=\Rp$ and let
+$X:\F^3\to R^3$ be a section of reduction. Lift the values
+to integer representatives and divide by $p$. The resulting
+set is $p$-partial if and only if for all distinct $x,y$ the
+sum of the three squared coordinates of $X(x)-X(y)$ is
+nonzero in $R$. The reverse implication uses only that a
+squared lattice distance is integral. For the forward
+implication, an integer which is a sum of three squares
+of rationals is also a sum of three squares of integers
+\cite[Lemmas~2.1 and~3.3]{GM}.
+
+We use the equivalent form $Q(a,b,c)=b^2-4ac$. Choose
+$u,v\in R$ with $u^2+v^2=-1$. Such a solution exists
+modulo $p$ by intersecting the squares and minus one
+minus the squares, both of size $(p+1)/2$. Adjusting a
+nonzero coordinate by a multiple of $p$ lifts it to $R$.
+The invertible map
+\[
+ (a,b,c)\longmapsto (a+c,\ u(a-c)-vb,\ v(a-c)+ub)
+\]
+takes the sum of squares back to $-Q$. Sections are
+transported by this map on the output and its reduction
+on the input.
+
+In the split coordinates all projective null directions
+$\lambda$ and corresponding normals $v$ are given by
+\[
+ \lambda(t)=(t^2,-2t,1),\qquad v(t)=(1,t,t^2),\qquad t\in\F,
+\]
+together with $\lambda(\infty)=(1,0,0)$ and
+$v(\infty)=(0,0,1)$. Use the same formulas over $R$,
+choosing any lift of $t$. On every line $x+s\lambda(t)$
+the values of $v(t)\cdot X$ have constant reduction. Write
+\begin{equation}\label{line}
+ v(t)\cdot X(x+s\lambda(t))=c_0+p\,\pi(s)\quad\text{in }R
+\end{equation}
+with any lift $c_0$ of that reduction.
+Changing $c_0$ or the lift of $t$ changes $\pi$ by a
+constant, since $v'(t)\cdot\lambda(t)=0$. Changing the origin
+or parameter on the line gives an affine change of the
+argument. We assign degree zero to constant functions.
+
+Write the difference of two lifted points as
+$(s-s')\lambda(t)+pY$ in $R^3$. Since $Q(\lambda(t))=0$
+there and its polar functional is $-4v(t)$, the value of
+$Q$ on this difference is
+\[
+ -4p(s-s')(\pi(s)-\pi(s')).
+\]
+Differences with nonzero $Q$ modulo $p$ need no check.
+Consequently the section works exactly when every $\pi$
+is a permutation.
+
+To compare with \cite[Theorem~3.7]{GM} in the original
+coordinates, use a direction $\lambda_0$ of squared length
+$pd$ in $R$, and a null lift $\lambda_*=\lambda_0+p z$
+of the same direction. Then $z\cdot\lambda_0=-d/2\bmod p$.
+Writing $X(x+s\lambda_0)=x+s\lambda_0+pY_s$, projection
+onto $\lambda_*$ gives, after subtracting a constant and
+dividing by $p$,
+$\lambda_0\cdot Y_s+sd/2$ in the field. This is precisely
+the carry and linear correction of \cite{GM}. A nonzero
+rescaling of the polar functional only rescales the line
+function, preserving its degree.
+
+\section{The case of eleven}\label{sec:eleven}
+
+Use the original sum of squares $Q_0(x)=x\cdot x$.
+The construction takes place over $\Z/121\Z$. We use
+the following $32$ seeds.
+\[
+\begin{array}{rrrr}
+ (0,0,0)&(1,0,0)&(101,0,0)&(113,0,0)\\
+ (114,0,0)&(104,0,0)&(45,0,12)&(24,0,56)\\
+ (80,0,56)&(37,0,34)&(71,0,56)&(67,0,46)\\
+ (112,0,46)&(69,0,68)&(59,0,101)&(115,0,101)\\
+ (100,0,14)&(57,0,69)&(25,0,58)&(92,0,47)\\
+ (93,0,80)&(89,0,26)&(112,0,48)&(14,0,81)\\
+ (114,0,15)&(82,0,4)&(100,0,104)&(2,0,16)\\
+ (80,0,104)&(92,0,16)&(104,0,16)&(36,12,89)
+\end{array}
+\]
+Put $v=(1,37,36)$. Take the closure of the seeds under
+\begin{equation}\label{ico}
+ (x,y,z)\mapsto(y,z,x),\qquad
+ (x,y,z)\mapsto(-x,y,z),\qquad
+ a\mapsto a-61(v\cdot a)v .
+\end{equation}
+These are orthogonal transformations. In fact $37^2-37-1$
+is zero modulo $121$, $v\cdot v=4$ in the ring, and $61$
+is the inverse of two. The last generator is a reflection
+from the icosahedral symmetry group, with a choice of
+root of the golden ratio polynomial in this ring.
+
+The resulting set contains $1331$ points, distinct modulo
+$11$. Of the $885115$ unordered pairs, $79860$ have squared
+difference divisible by $11$, and none have squared difference
+divisible by $121$. Thus division of the representatives
+by $11$ gives the asserted partial set.
+
+Here is a full finite verification algorithm. It applies
+also to the case $m=9$ below on changing the seeds and
+generators. All vector remainders are coordinatewise. The
+dictionary $X$ has field-triple keys at $m=11$.
+\begin{verbatim}
+T = set(seeds)
+pending = list(T)
+while pending:
+    a = pending.pop()
+    for g in generators:
+        b = g(a) mod (m*m)
+        if b not in T:
+            T.add(b)
+            pending.append(b)
+X = empty_dictionary()
+for a in T:
+    assert (a mod m) not in X
+    X[a mod m] = a
+assert size(X) == m**3
+pairs = hits = 0
+for each unordered pair a,b of distinct elements of T:
+    q = sum((a[i]-b[i])**2 for i in [0,1,2])
+    pairs += 1
+    if q mod m == 0:
+        hits += 1
+    assert q mod (m*m) != 0
+\end{verbatim}
+As an additional check, the seed orbit sizes at eleven,
+grouped by size, are
+\[
+ \begin{array}{c|rrrrrr}
+ \text{size}&1&12&20&30&60&120\\\hline
+ \text{number}&1&5&5&5&15&1.
+ \end{array}
+\]
+
+\paragraph{Finding the example.}
+The symmetry group in \eqref{ico} has order $120$ and acts
+transitively on the twelve null directions modulo $11$.
+Enumerating the group and its orbits reduces the search to
+choosing a lift of one representative in each of $32$
+point orbits. The lift must be fixed by the stabilizer of
+its residue. There are only $17$ orbits of null lines.
+It suffices to choose equivariant lifts so that, in the
+line function of each representative line, the eleven
+symbols occur once apiece. This gives an exact cover problem.
+Each lift option for a point orbit covers that orbit and
+the line-symbol pairs it produces. Options with repeated
+pairs are discarded. We searched by changing one orbit
+choice at a time to reduce repeated symbols, allowing moves
+that increase the number of repetitions and temporarily
+forbidding returns. Only the finite verification above is
+needed for the proof.
+
+
+\subsection{A prime power and the composite denominators}
+
+For $m=9$, use the ring $\Z/81\Z$. Take all signed
+permutations of these $35$ triples.
+\[
+\begin{array}{rrrrr}
+ (0,0,0)&(0,0,1)&(0,0,38)&(0,0,12)&(0,0,4)\\
+ (0,46,46)&(0,64,65)&(0,19,57)&(0,10,31)&(0,2,2)\\
+ (0,38,57)&(0,65,4)&(0,75,75)&(0,30,13)&(0,67,67)\\
+ (64,64,64)&(1,1,2)&(73,73,12)&(46,46,58)&(46,29,29)\\
+ (46,74,21)&(37,74,22)&(1,39,39)&(10,30,40)&(19,31,31)\\
+ (2,2,2)&(38,38,48)&(20,20,40)&(65,48,48)&(47,12,58)\\
+ (29,22,22)&(66,66,66)&(12,12,31)&(48,49,49)&(4,4,4)
+\end{array}
+\]
+The generators for the preceding verification are the first
+two in \eqref{ico} and the interchange of $x,y$. The orbit
+sizes $1,6,8,12,24,48$ occur with multiplicities
+$1,4,4,4,18,4$, respectively. The $729$ points cover all
+residues modulo nine. There are $265356$ unordered pairs,
+$35721$ hits modulo nine and zero hits modulo $81$.
+
+Two elementary observations complete the reduction of
+Theorem~\ref{finite} to the examples at five and seven
+below. First, every power of two works. If $4^r$ divides
+a sum of three integer squares, then $2^r$ divides all
+three coordinates, by induction using the square residues
+modulo four. Second, examples at coprime denominators
+$u,v$ give one at $uv$. Combine the sections coordinatewise
+by the Chinese remainder theorem modulo $u^2$ and $v^2$.
+Any two distinct residues modulo $uv$ are distinct modulo
+one of $u,v$, so the combined squared length is nonzero
+modulo $(uv)^2$. Existence passes to divisors by restricting
+the chosen representatives to the corresponding cosets.
+
+
+\section{Counting solutions}\label{sec:counts}
+
+Here we count sections with their field and ring coordinates
+fixed. We use the original sum-of-squares coordinates,
+$Q_0(x)=x\cdot x$. For every nonzero null vector $u$ in
+$\F^3$ set
+\[
+ d_X(x,u)=\frac{Q_0(X(x+u)-X(x))}{p}\pmod p.
+\]
+This quotient is well defined. A section is successful if
+and only if none of these entries is zero.
+
+\subsection{A group action}
+
+Let $\mathcal W$ be the space of functions on $\F^3$ of
+the form
+\begin{equation}\label{motion}
+ F(x)=a+Bx+\gamma x+Q_0(x)z-2(z\cdot x)x,\qquad
+ B^\top=-B .
+\end{equation}
+For $p\ge5$ the dimension is ten. Indeed these polynomials
+are determined as polynomials by their values, and the
+quadratic part determines $z$ by the coefficients of
+$x_j^2$ in component $i$ for $j\ne i$. The maps
+$H_F(y)=y+p F(\bar y)$ on $R^3$, where bars denote reduction,
+form an additive group. They preserve $d_X$. For the
+quadratic part $F_2$ of \eqref{motion},
+\[
+ (x-y)\cdot (F_2(x)-F_2(y))
+      =-z\cdot(x+y)\,Q_0(x-y),
+\]
+and the constant and linear terms have the same vanishing
+when $x-y$ is null. Consequently each successful array $d_X$
+occurs for at least $p^{10}$ different sections.
+
+The group $\{H_F\}$ is normalized by the affine isometries
+of $R^3$. Orthogonal changes of coordinates preserve the
+form of \eqref{motion}. Translation of the input in $F_2$
+by $t$ adds, up to a constant,
+\[
+ 2(z t^\top-t z^\top)x-2(z\cdot t)x .
+\]
+Also, an affine isometry equal to the identity modulo $p$
+is in this group, by expanding the orthogonality relation
+to first order.
+
+In the split coordinates of Section~1 the isometries
+\[
+ U(s)(a,b,c)=(a+s b+s^2 c,b+2sc,c)
+\]
+satisfy $U(s)U(t)=U(s+t)$. Conjugate them into the original
+coordinates by the map of Section~1, keeping the notation
+$U(s)$. Consider the group of transformations
+\[
+ g=\widetilde g\, H_F,\qquad
+ \widetilde g(y)=U(s)y+t,\qquad s\in R,\quad t\in R^3 .
+\]
+Closure follows from normalization. Reduction maps this
+group onto the group of order $p^4$ with the analogous
+affine formulas over $\F$. The kernel is exactly
+$\{H_F\}$ by the preceding paragraph, so the full group
+has order $p^{14}$. These transformations act on
+successful sections by mapping their images, since each
+reduction is bijective and nonvanishing of $d_X$ persists.
+
+\begin{proposition}\label{div}
+For $p\ge7$ the action is free, so $p^{14}\mid N_p$.
+For $p=5$ the subgroup with $s=0\bmod p$ acts freely,
+so $5^{13}\mid N_5$.
+\end{proposition}
+
+\begin{proof}
+Suppose $g$ stabilizes the image of $X$. Write
+$\overline{\widetilde g}^{\,j}(x)=U_j x+t_j$, with
+$U_j=U(j\bar s)$ and $t_j=\sum_{h=0}^{j-1}U_h\bar t$.
+These are polynomial in $j$ of degrees at most two and three.
+In particular $\overline{\widetilde g}^{\,p}$ is the identity.
+The expansion of $g^p$ gives
+\[
+ g^p=\widetilde g^{\,p} H_G,\qquad
+ G(x)=\sum_{j=0}^{p-1} U_j^{-1}F(U_jx+t_j).
+\]
+Indeed the $p$ conjugates of $H_F$ add in their additive
+group. As $g^p$ stabilizes the image and each residue occurs
+once, it fixes every lifted point.
+
+Suppose $p\ge7$. We claim $G$ is constant. The linear part
+coming from $Bx+\gamma x$ has coefficients of degree at most
+four in $j$ before summation. For the quadratic part set
+$v_j=U_j^{-1}z$ and $r_j=U_j^{-1}t_j$.
+These have degrees at most two and three, respectively, since
+$-r_j$ is the translation of the inverse iterate.
+By orthogonality the quadratic contribution before summation is
+\[
+ Q_0(x+r_j)v_j-2(v_j\cdot(x+r_j))(x+r_j).
+\]
+Every coefficient involving $x$ has degree at most five in $j$,
+less than $p-1$, so its sum is zero. Thus $g^p$ is affine
+with linear part $U(ps)$. An affine map fixing the section
+pointwise is the identity, since the differences
+$X(e_i)-X(0)$ form a basis of $R^3$. It follows that
+$s=0\bmod p$.
+
+We now have $s=0\bmod p$ also in the case $p=5$ under
+consideration. Then the entire summand in $G$ is
+$F(x+j\bar t)$, of degree at most two in $j$. Thus $G=0$.
+The translation of $\widetilde g^{\,p}$ is $pt$, since
+$\sum_{h=0}^{p-1}h$ is divisible by $p$ and $s^2=0$ in $R$.
+It follows that $t=0\bmod p$ too. Thus $g$ itself belongs
+to $\{H_F\}$, and only the identity there can preserve a section.
+\end{proof}
+
+
+\subsection{A lower bound at eleven}
+
+The example of Section~\ref{sec:eleven} gives
+\begin{equation}\label{count11}
+ N_{11}\ge 10\cdot 11^{14}.
+\end{equation}
+To verify this, take the array $d_X$ for that example.
+Affine similarities $x\mapsto t+sAx$, $s\in\mathbb F_{11}^*$,
+$A^\top A=I$, act on arrays by sending the entry at $(x,u)$
+to the entry at $(t+sAx,sAu)$ with its value multiplied by
+$s^2$. Every such array occurs. Indeed the similarity lifts
+to the ring. For the orthogonal part, if an arbitrary lift
+$A_0$ has $A_0^\top A_0=I+11C$, right multiply it by
+$I-11C/2$.
+
+Here are small finite checks bounding the stabilizer. For
+$x=0$ all 120 values of $d_X(0,u)$ equal $4$. If
+$h(x)$ counts the distinct values at $x$, its distribution is
+\[
+ \begin{array}{c|rrrrrr}
+ h&1&5&7&8&9&10\\\hline
+ \#&1&12&36&82&150&1050 .
+ \end{array}
+\]
+Thus a stabilizing similarity fixes zero and has $s^2=1$,
+so is orthogonal. Among the $2640$ orthogonal matrices only
+$120$ pass even the test at the first coordinate vector.
+These numbers can be verified by the following loops over
+the field, using the section dictionary in Section~\ref{sec:eleven}.
+\begin{verbatim}
+U = [u for u in field_triples if u != 0 and dot(u,u) == 0]
+for x in field_triples:
+    for u in U:
+        D[x,u] = (squared_length(X[x+u]-X[x]) mod 121) // 11
+    h[x] = size(set(D[x,u] for u in U))
+x = (1,0,0)
+total = passed = 0
+for i,j in ordered_pairs_of_field_triples:
+    if dot(i,i) == dot(j,j) == 1 and dot(i,j) == 0:
+        for e in [1,-1]:
+            A = matrix_with_rows(i,j,e*cross(i,j))
+            total += 1
+            if all(D[A*x,A*u] == D[x,u] for u in U):
+                passed += 1
+\end{verbatim}
+Each ordered orthonormal pair has exactly the two displayed
+completions. There are five distinct scalar factors modulo
+sign. The number of arrays is therefore at least
+$11^3\cdot5\cdot2640/120$. Multiplying by the $11^{10}$
+lifts per array proves \eqref{count11}.
+
+\subsection{An upper bound without independence assumptions}
+
+\begin{proposition}\label{entropy}
+For every odd prime,
+\[
+ N_p\le\exp\left(p^3\int_0^1
+           \log(1+(p^3-1)t^{p-1})\dv t\right).
+\]
+In particular $\log(1+N_p)\le(\tfrac92+o(1))p^2(\log p)^2$.
+\end{proposition}
+
+\begin{proof}
+If $N_p>0$, choose a successful section uniformly. Give the
+$p^3$ arguments independent uniform priorities in $[0,1]$,
+independently of the section, and reveal its values in
+decreasing priority order. For any fixed order the entropy
+chain rule bounds $\log N_p$ by the sum of the expected
+logarithms of the numbers of choices still compatible with
+all earlier values. Indeed conditional on the past the
+entropy of an entry is at most the logarithm of its remaining
+alphabet size. Use natural logarithms.
+
+Fix the entire section and the priority $t$ at $x$. Consider
+an alternative $X(x)+p z$, $z\in\F^3\setminus\{0\}$.
+For each projective null direction $u$ with $u\cdot z\ne0$
+this changes the line value at $x$, and the new value
+coincides with the value at a unique other point of this
+line, since the original line function is a permutation.
+That earlier point, if already revealed, excludes the
+alternative. The projective line $u\cdot z=0$ meets the
+nonsingular conic in at most two points, leaving at least
+$p-1$ such exclusions. They concern distinct arguments on
+distinct lines through $x$.
+The probability that all these other arguments are still
+unrevealed is at most $t^{p-1}$. Hence the expected number
+of remaining choices is at most $1+(p^3-1)t^{p-1}$.
+Jensen's inequality and integration over $t$ prove the
+first bound.
+
+Finally set $a=\log(p^3-1)$ and $t=\exp(-v/(p-1))$.
+The integral is at most
+\[
+ \frac1{p-1}\int_0^\infty\log(1+e^{a-v})\dv v
+ \le\frac{a^2/2+2}{p-1},
+\]
+using $\log(1+e^w)\le\max(w,0)+e^{-|w|}$.
+\end{proof}
+
+
+\section{Lower bound on the degrees}
+
+We first prove a spanning assertion. For a direction $u$
+write $\partial_u$ for its directional derivative.
+
+\begin{lemma}\label{span}
+Let $h\ge1$, $m=2h+1$ and $2h+2<p$. All vector forms
+of degree $m$ in three variables $z$ over $\F$ are
+spanned by
+\[
+ v(t)\big(\lambda(t)\cdot z\big)^h M(z),\qquad t\in\F,
+\]
+where $M$ ranges over monomials of degree $m-h$.
+\end{lemma}
+
+\begin{proof}
+Pair vector forms in $z$ with homogeneous vector polynomials
+$F(x)$ of the same degree by substituting partial derivatives
+for $z$ and summing over the three components. The pairing is
+nondegenerate since $m<p$. An annihilator must satisfy
+\[
+ \partial_{\lambda(t)}^h\big(v(t)\cdot F\big)=0
+\]
+for every $t\in\F$. The left side has degree at most
+$2h+2<p$ in $t$, so this is a polynomial identity. Work
+over the algebraic closure. Since $m<p$, the identity says
+that $v(t)\cdot F(x+s\lambda(t))$ has degree below $h$
+in $s$. By homogeneity,
+$v(t)\cdot F(\lambda(t)+y)$ has no terms of degree below
+$m-h+1=h+2$ in $y$. It follows on taking
+$y=\lambda(u)-\lambda(t)$ that
+\[
+ (u-t)^{h+2}\ \mid\ v(t)\cdot F(\lambda(u)).
+\]
+The right side has degree at most two in $t$, so it
+vanishes identically. Thus all components of $F$ vanish on
+the conic parametrized by $\lambda(u)$, and $F=QF_1$.
+For example, setting the last variable equal to one gives
+divisibility by $b^2-4a$, and homogenizing gives the claim.
+
+For generic $x,t$, the degree of $Q(x+s\lambda(t))$ in $s$
+is exactly one. Hence $v(t)\cdot F_1(x+s\lambda(t))$
+has degree below $h-1$, an identity holding everywhere
+by polynomiality. Repeat the argument with $(m,h)$
+replaced by $(m-2,h-1)$. At $h=0$ every projection onto
+$v(t)$ vanishes, proving the annihilator zero.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{degrees}]
+Take $h=(p-3)/2$, $m=p-2$. Suppose all line degrees are
+below $h$. For the translation by $u$ on $\F^3$ minus the
+identity write $D_u$. Equation~\eqref{line} gives the exact
+relations in $R$
+\[
+ D_{\lambda(t)}^h(v(t)\cdot X)=0.
+\]
+Let $I$ be the ideal generated by $D_i=D_{e_i}$ in the
+commutative $R$-algebra of translations. We have
+$pI^2 X=0$ since $X$ reduces to the identity map.
+
+For $j\ge0$ let $W_j$ be the $R$-span of the scalar functions
+obtained by applying $I^j$ to all coordinates of $X$.
+Lemma~\ref{span} shows $W_m=W_{m+1}$. In detail, express
+each $e_i z^\alpha$, $|\alpha|=m$, by the spanning forms
+and lift the coefficients arbitrarily to $R$. Substitute
+$D$ for $z$. The coefficient error is in $pI^m$ and kills
+the section since $m\ge 2$. Replacing $\lambda\cdot D$ by
+$D_\lambda$ changes the expression by terms in $I^{m+1}$
+because $D_\lambda=\lambda\cdot D\bmod I^2$ by expanding
+with the canonical integer representatives. Each of the
+spanning expressions after this replacement kills $X$ by
+the displayed relations. This proves the asserted equality.
+
+Since $W_{j+1}=I W_j$, the equality persists at all higher
+orders. But $I$ is nilpotent. Indeed $(1+D_i)^p=1$ gives
+$D_i^p\in pI$ and hence $D_i^{2p}=0$ for each generator.
+Consequently $W_m=0$. The binomial formula now gives
+\[
+ 0=((1+D_i)^p-1)X=pD_iX,
+\]
+contradicting $D_iX=e_i\bmod p$.
+\end{proof}
+
+\section{A section attaining the degree bound}
+
+\begin{proof}[Upper bound in Theorem~\ref{degrees}]
+Write $\ell=(p-1)/2$, $F(z)=a+bz+cz^2$, $D=b^2-4ac$.
+Consider the section $(A,B,C)$ given by
+\begin{align*}
+ A&=a^p+p\frac{b^2(D^\ell-b^{p-1})}{2c},\\
+ B&=[z^p]F(z)^p+
+     p\big(2b(D^\ell-b^{p-1})-b(a^{p-1}+c^{p-1})\big),\\
+ C&=c^p+p\frac{b^2(D^\ell-b^{p-1})}{2a}.
+\end{align*}
+The first terms are computed with arbitrary integer lifts,
+the corrections multiplied by $p$ with field polynomials.
+The divisions by $a,c$ are polynomial divisions, so the
+formulas include $a=0$ and $c=0$. The first terms are well
+defined modulo $p^2$ by the binomial theorem and reduce to
+$a,b,c$ by Frobenius.
+
+For $t=0,\infty$ the projected degree bound $\ell-1$ is
+immediate. At finite nonzero $t$ choose a lift satisfying
+$t^p=t$ in $R$, namely the $p$th power of any lift.
+Under $(a,b,c)=(t^2a',tb',c')$ the output components are
+scaled by the same factors as the corresponding inputs,
+and the line shift $s\lambda(t)$ corresponds to the shift
+$s\lambda(1)$ in the primed variables. Thus it suffices
+to examine $A+B+C$ at
+\[
+ (a_s,b_s,c_s)=(a+s,b-2s,c+s).
+\]
+Put $P=a+b+c$. We have $F_s(z)=F(z)+s(z-1)^2$ and
+$D_s=D-4Ps$.
+
+For $\ell\le k<p$ the coefficient of $s^k$ in the first
+terms of $A+B+C$, divided by $p$ and reduced modulo $p$, is
+\[
+ \frac{(-1)^{k-1}}{k}
+ \sum_{j\in\{0,p,2p\}}[z^j](z-1)^{2k}F(z)^{p-k}.
+\]
+For $k>\ell$ the factor $(z-1)^p=z^p-1$ makes the three
+terms telescope to zero. At $k=\ell$ use
+$(z-1)^{p-1}=1+z+\cdots+z^{p-1}$. Every coefficient of
+$F^{\ell+1}$ occurs exactly once, because its degree is
+at most $p+1$. The result is
+$2(-1)^\ell P^{\ell+1}$. The coefficient at degree $p$ in
+the first terms is divisible by $p$ since the three
+reductions sum to $P$ as a function and all intermediate
+degrees have coefficients divisible by $p$. Thus after
+division by $p$ it contributes at most a linear term as
+a field function.
+
+The corrections divided by $p$ sum to
+\[
+ \left(2b_s+\frac{b_s^2}{2a_s}+\frac{b_s^2}{2c_s}\right)
+  D_s^\ell-2b_s^p
+  -\frac{b_s}{2a_s}(b+2a)^p
+  -\frac{b_s}{2c_s}(b+2c)^p.
+\]
+This is a rational expression for a polynomial, obtained
+using Frobenius and the identities $b_s+2a_s=b+2a$ and
+$b_s+2c_s=b+2c$. In its Laurent expansion at infinity the
+bracket is $-2P+O(s^{-1})$, and the last two terms have no
+positive powers. Apart from the term $-2b_s^p$, linear as a
+field function, the correction has degree at most $\ell$
+and its coefficient at degree $\ell$ is
+\[
+ -2P(-4P)^\ell=-2(-1)^\ell P^{\ell+1}.
+\]
+This cancels the degree $\ell$ coefficient above, proving
+the required bound since $\ell\ge2$.
+\end{proof}
+
+\section{Two primes with permutation sections}
+
+\subsection{An affine solution at five}
+
+At $p=5$ add $5(c,0,-a)$ to the preceding section.
+The result is
+\begin{align*}
+ A&=a^5+5(c+ab^4+3a^2b^2c),\\
+ B&=b^5+5(-bc^4-ba^4+3ab^3c+3a^2bc^2),\\
+ C&=c^5+5(-a+cb^4+3ac^2b^2).
+\end{align*}
+All the line functions remain affine. For finite $t$ put
+$W=A+tB+t^2C$. The slope on $(a+t^2s,b-2ts,s)$ is
+\[
+ \frac{W(a+t^2,b-2t,1)-W(a,b,0)}5
+ \equiv 1-t^4-t^2-2a^2(b+t^3a)^2\pmod5.
+\]
+This follows by substitution with the integer representatives
+$t=0,1,2,3,4$. In detail the constant, $a^4$, $a^3 b$
+and $a^2 b^2$ coefficients after expansion are
+\[
+\begin{array}{c|rrrr}
+ t&1&a^4&a^3 b&a^2 b^2\\\hline
+ 0&1&0&0&-2\\
+ 1&-1&-2&1&-2\\
+ 2&1&2&-2&-2\\
+ 3&1&2&2&-2\\
+ 4&-1&-2&-1&-2
+\end{array}
+\]
+and all other coefficients vanish modulo five. The slope
+at $t=0$ is $1-2a^2b^2$, at $t\ne0$ it is
+$-t^2-2a^2(b+t^3a)^2$. At infinity the slope of $C$ on
+$(s,b,c)$ is $-1-2c^2b^2$. These are nonzero since
+$2$ and $-2$ are nonsquares. This proves Theorem~\ref{finite}
+at five. For a concrete example in the original coordinates,
+use $(A-C,B,7(A+C))$ modulo $25$ and divide representatives
+by five. Its squared numerator length is $Q(A,B,C)$ modulo
+$25$ because $7^2\equiv-1$.
+
+\subsection{A nonlinear solution at seven}
+
+We give nine seeds in $(\Z/49\Z)^3$,
+\[
+ \begin{array}{rrr}
+ (1,0,7)&(22,0,36)&(15,0,45)\\
+ (8,0,25)&(43,0,33)&(43,15,21)\\
+ (36,29,43)&(22,1,17)&(8,2,44).
+ \end{array}
+\]
+On a triple regarded as the coefficients of the binary
+quadratic form $a s^2+b s t+c t^2$, let $T$ be the
+substitution
+\[
+ \binom{s}{t}\longmapsto
+ \begin{pmatrix}29&4\\34&29\end{pmatrix}\binom{s}{t},
+\]
+and let $J$ negate $b$. Include zero and the images of all
+seeds under
+\[
+ k^7 J^e T^j,\qquad
+ 1\le k\le6,\quad 0\le e\le1,\quad 0\le j<8 .
+\]
+These maps preserve $Q$ up to a unit factor by the discriminant
+formula. They form a group. In fact $T^8=18I$,
+$JTJ=18T^{-1}$, $18=4^7$ in the ring, and the scalars $k^7$
+form a group.
+
+Here is a small verification of the construction. In seed
+order the orbit sizes are
+\[
+ 48,\ 48,\ 24,\ 6,\ 48,\ 48,\ 48,\ 24,\ 48.
+\]
+The reduced orbits have the same sizes and are disjoint.
+For clarity, the following pseudocode checks both assertions
+and computes the entries of the next table using only
+ordinary integer arithmetic. Dictionary keys and values are
+triples reduced coordinatewise to least nonnegative residues.
+\begin{verbatim}
+D = {(0,0,0): (0,0,0)}
+for seed in seeds:
+    before = size(D)
+    x = seed
+    for j in range(8):
+        a,b,c = x
+        for e in [1,-1]:
+            for k in range(1,7):
+                y = (k**7 * (a,e*b,c)) mod 49   # scalar multiplication
+                key = y mod 7
+                if key in D: assert D[key] == y
+                D[key] = y
+        x = T(x) mod 49
+    print(size(D)-before)
+assert size(D) == 343
+for a,b in [(0,0),(0,1),(1,0),(1,1),(1,2),(1,3)]:
+    print([(D[(a,b,c)][0]-a)//7 for c in range(7)])
+\end{verbatim}
+Thus the resulting set is a section. The powers of $T$ send
+the direction $\lambda(0)$ modulo seven to the directions
+with parameters
+$0,1,4,2,\infty,5,3,6$ in order. Consequently it suffices to
+check lines with $t=0$. Scalar multiplication and $J$ reduce
+these to the following cases. Each row lists
+$(A-a)/7$ modulo seven for the chosen lifts of
+$(a,b,c)$, with $c=0,\ldots,6$ in order.
+\[
+ \begin{array}{c|rrrrrrr}
+ (a,b)&0&1&2&3&4&5&6\\\hline
+ (0,0)&0&4&1&5&2&6&3\\
+ (0,1)&0&5&4&1&6&3&2\\
+ (1,0)&0&3&4&2&1&6&5\\
+ (1,1)&6&5&2&3&1&4&0\\
+ (1,2)&3&2&1&5&6&4&0\\
+ (1,3)&6&0&5&3&4&1&2
+ \end{array}
+\]
+Every row is a permutation. Returning to squared Euclidean
+lengths with $u=2,v=17$ in the map of Section~1 proves
+Theorem~\ref{finite} at seven.
+
+\newpage
+\paragraph{How the example was found.}
+The group above acts transitively on the projective null
+directions and has nine orbits on the projective plane.
+Choosing one lifted triple on each orbit of the plane reduces
+the search to $27$ field coordinates. The stabilizer relations
+and the vanishing sums of each line permutation are linear
+conditions on these coordinates. Adding a scalar multiple
+of seven times the input vector to the lift does not change the
+permutation property, so one can fix one more coordinate.
+The remaining ten parameters can be searched by excluding
+the affine hyperplanes on which two entries in a row coincide.
+The verification above is independent of the search.
+
+\section*{AI assistance and verification}
+
+OpenAI Codex generated the mathematical arguments, computed
+the examples, tested the formulas and assisted with the
+literature search and manuscript preparation. The accompanying
+scripts independently check the finite examples in Euclidean
+coordinates by testing every unordered pair. This is an
+unrefereed preprint. Independent human review of the arguments
+and priority remains outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 30 December 2026, 23:31:15 UTC.\\
+Published 31 December 2026, 00:00:01 UTC (30 December, 16:00:01 PST).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/partial-steinhaus}{Source and verification files at \texttt{problems/partial-steinhaus}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{GM}
+D.~Goldstein and R.~D.~Mauldin,
+\href{https://arxiv.org/abs/1304.8047}{On the Steinhaus tiling
+problem for $\Z^3$}, \href{https://doi.org/10.1093/qmath/hat025}
+{Q. J. Math. \textbf{65} (2014), 339--347}.
+We use the numbering of arXiv:1304.8047.
+\end{thebibliography}
+\end{document}

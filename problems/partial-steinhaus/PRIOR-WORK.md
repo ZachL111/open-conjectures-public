@@ -1,0 +1,9 @@
+# The finite Steinhaus questions
+
+[Goldstein and Mauldin](https://doi.org/10.1093/qmath/hat025) introduce the partial-set condition in three dimensions. Their [Section 4, page 7](https://arxiv.org/pdf/1304.8047#page=7) gives an example at three, leaves open whether $N_5>0$, and estimates $N_p$ by treating a linked family of line functions as independent random functions. The resulting estimate drops below one at eleven. The constructed example at eleven disproves the numerical threshold suggested there. Independence is a heuristic in their paper.
+
+[Conjecture 3.5](https://arxiv.org/pdf/1304.8047#page=4) concerns all sufficiently large primes. None of the finite examples decides it. The Steinhaus problem itself requires a set meeting every isometric copy of the integer lattice exactly once. The word *partial* in the title is the name of a finite object. The existence questions for the denominators in Theorem 1 are settled by explicit constructions and direct checks. We do not assert a three-dimensional Steinhaus set.
+
+The [restricted Steinhaus problem](https://www.impan.pl/shop/publication/transaction/download/product/91646#page=3) treats a planar problem with one-dimensional allowed motions. The version requiring Lebesgue measurability also has a different hypothesis. Our constructions are finite choices of representatives in three dimensions.
+
+Searches on 30 December 2026 covered preprints, GitHub and the indexed web, using the authors, the problem title, partial Steinhaus functions and sets, the values $N_5$ and $N_{11}$, the denominators 5, 7, 9 and 11, and the line-permutation conditions. We found no earlier solution to the prime-five question, no earlier example at eleven, and no matching sharp degree theorem. This search cannot guarantee priority. Independent human review remains outstanding.
