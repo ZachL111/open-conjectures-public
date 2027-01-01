@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2027-01-01T00:47:07Z` (`2026-12-31T16:47:07-08:00`)
+Last updated: `2027-01-01T00:53:00Z` (`2026-12-31T16:53:00-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 240 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 241 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -1040,6 +1040,12 @@ Run `sh verify.sh` in the [paper directory](problems/physics/qutrit-magic/) with
 
 Run `sh verify.sh` in the [paper directory](problems/physics/entropy-growth/) with Python 3, SymPy and mpmath. The script tests curvature identities in bulk dimensions four through six and samples the hyperbolic constructions. The result concerns the symmetric connected branch. See the [recorded output](problems/physics/entropy-growth/check.txt).
 
+### Preprint 241
+
+[Winding-current skewness under a Fano factor constraint](problems/physics/winding-fano/winding-fano.pdf)
+
+Run `sh verify.sh` with Python 3.9 or later and SymPy in the [paper directory](problems/physics/winding-fano/). Symbolic checks include the constrained derivative and the finite-affinity comparison. The scripts compare cumulant formulas on 260 inputs and test 91,860 rate assignments by a separate transfer calculation. The general bounds are analytic. See the [audit](problems/physics/winding-fano/audit.md) and [recorded output](problems/physics/winding-fano/check.txt).
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -1057,4 +1063,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 240 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 241 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

@@ -1,0 +1,45 @@
+# Proof audit and prior work
+
+31 December 2026, Pacific time · [Manuscript](winding-fano.pdf) · [Tests](check.txt)
+
+## Scope of the finding
+
+I found no prior derivation of the all-affinity infimum at fixed size under a binding Fano factor cap, or of the quantitative comparison with that infimum in Theorem 6. The contribution is the transfer of the one-way noise curve to positive reverse rates, the strictness and sharpness statements, and their noise-dependent state counts. This is a limited assessment of priority for an unrefereed preprint. Several closely related proofs are public.
+
+The precise range where the cap improves the known answer is
+
+$$
+1/N<v<N/[4(N-1)].
+$$
+
+At the upper endpoint the infimum coincides with the unrestricted answer. Exact equality of the noise to the cap is included up to this endpoint. The analysis makes no claim to determine the fixed-noise infimum above it.
+
+## What was challenged
+
+| Potential failure | Check and disposition |
+|---|---|
+| The normalization changes the observable | The count assigns one unit per full turn. Its sign is fixed by the positive mean. The two tilted full cycles contribute opposite exponents and no shorter permutation cycle winds. The two-channel case has its own calculation. |
+| Minimizers escape by losing degree or approaching equilibrium | Zero entries in the coefficient simplex allow degree loss. Both level conditions are closed. At finite cap the inequality $F\ge 1/x-x$ keeps $x$ away from zero. The proof starts again in the actual degree of a limiting polynomial. |
+| Infinitesimal feasibility fails at a closed gap | The critical points are simple. The local vector field keeps all untargeted critical heights exactly fixed. Closing an open gap first creates room before opening another. Paired times restore the initial variance exactly. |
+| The unconstrained stationarity condition was used at the cap | At a constrained minimum only $F\le t$ follows. The quartic weight is positive with integrable endpoint singularities. If the inner midpoint were no larger than the outer, reflection and the strict harmonic-mean inequality would force $t<M_1/4$, contradicting $F\le t$. |
+| Varying affinity spoils the cap or has zero slope | The compensating time is $(F-F_\epsilon)/2$. The correction to the derivative is $-3(F-t)F'$. In the cubic of Section 4 the uncorrected slope vanishes identically for all $c>54$. The corrected slope is strictly negative. |
+| The polynomial optimizer cannot be realized | The proof uses an outer class for the lower bound. It constructs physical approximants directly from forward rates, then perturbs all reverse rates. For exact noise, the derivative of the Fano factor in the forward parameter is one even at $p_*$. |
+| The quantitative estimate uses an unjustified sign | The midpoint reduction gives $p=rF+\delta$. The comparison function in Section 6 is nonincreasing on the active interval. Both parts of the derivative estimate, the rational drive cutoff and the endpoint test for the remaining quadratic are included. The constant in the last line of (13) need not be sharp. |
+| The nine-site threshold only excludes one-way rates | For positive two-way rates the inequality is strict. At size nine, $f_9(1/6)=0$. At size ten the rational witness has $0.1616<F<0.1617$ and $-0.0042<S<-0.0041$. |
+
+## Closest overlap
+
+1. [Ptaszyński (2022), Sec. III E](https://arxiv.org/pdf/2204.08421) proposed the size-independent interval, identified the one-slow-stage family and tested the bidirectional case numerically. [trureTuring 22468](https://www.trureturing.org/research/ptaszynski-2022-unicyclic-skewness-minimum/) addresses one-way currents. Its [related issue 29339](https://github.com/the-omega-institute/trureturing/issues/29339) concerns the family of endpoint and combination inequalities. The [PROMETHEUS record](https://github.com/ArtificialZeng/PROMETHEUS/blob/main/categories/partial-results/README.md) includes cycles with at least one irreversible bond.
+2. [Goyal (2026)](https://github.com/dvgyl/math-and-theory/blob/35f81bf23648b1b12fc9388e0b2c177c7f443298/papers/physics/unicyclic-skewness/manuscript.tex) proves the dimension-independent interval for bidirectional rings. The symmetric midpoint tilt predates this work in [Pietzonka, Barato and Seifert, Appendix C](https://arxiv.org/pdf/1512.01221). The affinity-dependent variance bound is also [established](https://arxiv.org/abs/1605.07542).
+3. [R1kieL, winding-current manuscript, Sections 4 and 5](https://github.com/R1kieL/ring-winding-cumulants/blob/f9d04a47480d0b657fb861e799915eea386d3cd9/paper/winding.tex) is the closest precursor. It already gives the finite-size minimum, the seven-state threshold, the fixed-affinity optimum, the gap variation, the reflection comparison at $F=t$, an affinity translation and the one-way optimization. The [single-ring region](https://github.com/R1kieL/ring-winding-cumulants/blob/f9d04a47480d0b657fb861e799915eea386d3cd9/boundary/paper/region.tex) concerns $(S,C_4/C_2)$. Its auxiliary fixed-variance argument maximizes $S$. The [Open Conjectures companion](../winding-currents/) overlaps these prior results. This search supersedes the earlier priority assessment for the unrestricted bound.
+4. [fancy13513 (29 December), Eqs. (4)–(12)](https://github.com/fancy13513/ring-current-bounds/blob/8cb4595057538862aa5659cbe408632876c1addc/manuscript.md) gives the midpoint spectral inequality with the cubic deficit and a conditional three-state boundary. Its [Appendix B](https://github.com/fancy13513/ring-current-bounds/blob/8cb4595057538862aa5659cbe408632876c1addc/affinity.md) optimizes at fixed affinity. In that inequality the spectral second moment is $rF+\delta$, which is larger than $F$ on the active interval. The function $f_N$ is decreasing up to $p_*$. Dropping the deficit and replacing the spectral moment by $F$ without a comparison would risk a wrong inequality. Section 6 supplies that comparison, retaining the deficit.
+5. [Sakai and Iwata, Theorem 2](https://arxiv.org/abs/1605.00019) and the [turnover-time manuscript](https://github.com/R1kieL/turnover-moment-bounds/blob/f0ca65ddf4c5bf5b305b893cdd0d68c0ceaa0b40/paper/turnover_bounds.tex) cover the relevant simplex extremum. See also the third-moment range for [acyclic phase-type laws, Theorem 3.1](https://doi.org/10.1081/STM-200056210). A net forward passage on a ring with positive backward rates allows arbitrarily many backwards turns. The finite exponential-stage calculation alone gives no reduction to a one-way law with the specified noise.
+6. [R1kieL on passage times](https://github.com/R1kieL/ring-passage-cumulants/blob/d317355bc7886299c9aabba2dbc8cced6a97c4f6/paper/ring_passage.tex), [Wang](https://github.com/iiwawii/zolotarev-fpt-bounds/blob/673a29df73b4d949443a7e7dba4db7fe86e6f175/paper/main.tex) and [Yioráen II](https://doi.org/10.5281/zenodo.25540628) give conditional spectral results at a specified drive. For a mean-one period passage $T$, the inversion is $S=3F^2-\kappa_3(T)$. The desired lower bound requires an **upper** third passage cumulant at fixed variance, then a comparison across drives. Related lower passage bounds include [Petkov](https://hexagonmath.org/pdf/2611.00566v1) and [the Yioráen supplement](https://doi.org/10.5281/zenodo.25575564). The [cycle-with-trees synthesis problem](https://github.com/R1kieL/cycle-current-synthesis/blob/45f4284a664ea18113a8f1eede6164e20a413cb6/paper/synthesis.tex) permits extra branches and has different feasible data.
+
+## Search and verification limits
+
+Searches covered arXiv titles, abstracts and indexed full text, web-indexed manuscripts including Hexagon and Zenodo, GitHub repositories, default-branch code and issue records. Terms included the two spellings of Ptaszyński, 2204.08421, unicyclic currents, winding cumulants, Markov rings, Fano factor, noise, fixed variance, skewness and kurtosis, first passage, affinity, Zolotarev, turnover times and state counts. The search followed references and related repositories and inspected the formulas of the closest matches. Dates and attributions for unofficial manuscripts follow their source records. Unindexed work, nondefault branches, unsearched languages and differently formulated results may be missed.
+
+The [recorded run](check.txt) used Python 3.12.16 and SymPy 1.14.0. The two programs exercise different ways to compute the ratios. The transfer test covers every assignment from the two rates 1 and 10 for sizes three through eight, plus 4,500 seeded cases through size 50. Of the 91,860 inputs, 17,568 are equilibrium checks and 1,042 have strictly positive mean after orientation and $F<p_*$. The 260-input script also checks exact equalities and limit families. The four bracketing tests support the exact-noise construction at one specified cap. The implicit function argument supplies the general statement.
+
+This internal audit used OpenAI Codex, including parallel reviews. The finite checks cannot establish an inequality for a continuum of rates or certify priority.
