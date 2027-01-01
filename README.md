@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2027-01-01T00:38:12Z` (`1 January 2027, 00:38:12 UTC` / `31 December 2026, 16:38:12 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 236 public preprints (2137 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2027-01-01T00:46:22Z` (`1 January 2027, 00:46:22 UTC` / `31 December 2026, 16:46:22 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 237 public preprints (2147 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -24,6 +24,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 13 papers
+- **Gravitation and Black Hole Thermodynamics:** 1 paper
 - **Extremal Graph Theory and Graph Complexity:** 27 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 15 papers
@@ -111,7 +112,7 @@ All 66 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | [`problems/interpolation/lean`](problems/interpolation/lean/) | Lean 4.33.1 (Mathlib) · Uniqueness, symmetry, all minimizing permutations, strict positivity of the critical Hessian and the exact value rule via rational equations at every order. |
 
-## Published Papers (236 Preprints)
+## Published Papers (237 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -353,6 +354,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 234 | [Partial Steinhaus sets in three dimensions](problems/partial-steinhaus/partial-steinhaus.pdf) | The answer to Goldstein and Mauldin’s finite existence question at five is yes. Explicit sections at 5, 7, 9 and 11 disprove the threshold suggested by their heuristic. The least maximum degree of the line functions over all sections for each prime p ≥ 5 is (p−3)/2. | [Code & checks](problems/partial-steinhaus/) | 12 | `2026-12-31 00:00:01Z` | `2026-12-30 23:31:15Z` |
 | 235 | [The Gauss circle second moment in short intervals of integer radii](problems/gauss-windows/gauss-windows.pdf) | The normalized disk discrepancy has a uniform limiting second moment on every interval of ⌊√T⌋ integer radii in [T, 2T], and whenever H log T / (√T (log log T)²) tends to infinity. The pointwise conjecture is outside the scope of this result. | [Code & checks](problems/gauss-windows/) | 9 | `2027-01-01 00:31:06Z` | `2027-01-01 00:30:59Z` |
 | 236 | [Nowhere-zero 5-flows on two classes of cubic graphs of oddness six](problems/five-flow-six/five-flow-six.pdf) | Cyclic connectivity six suffices if two perfect matchings share at most three edges. At oddness six, cyclic connectivity ten suffices without the matching assumption. The general oddness-six case remains open. | [Code & checks](problems/five-flow-six/) | 12 | `2027-01-01 00:38:12Z` | `2027-01-01 00:36:54Z` |
+| 237 | [Failure of fixed-charge specific heat bounds for scalarized black holes](problems/black-hole-specific-heat/black-hole-specific-heat.pdf) | In a single Einstein–Maxwell–scalar theory, the temperature slope at fixed charge is unbounded in both directions. The examples challenge both proposed bounds for general static spherical black holes. | [Code & checks](problems/black-hole-specific-heat/) | 10 | `2027-01-01 00:46:22Z` | `2027-01-01 00:38:20Z` |
 
 ## Lean Proof Status
 
@@ -596,6 +598,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 234 | [Partial Steinhaus sets in three dimensions](problems/partial-steinhaus/partial-steinhaus.pdf) | Not yet verified |  |
 | 235 | [The Gauss circle second moment in short intervals of integer radii](problems/gauss-windows/gauss-windows.pdf) | Not yet verified |  |
 | 236 | [Nowhere-zero 5-flows on two classes of cubic graphs of oddness six](problems/five-flow-six/five-flow-six.pdf) | Not yet verified |  |
+| 237 | [Failure of fixed-charge specific heat bounds for scalarized black holes](problems/black-hole-specific-heat/black-hole-specific-heat.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2027-01-01T00:38:12Z` (`2026-12-31T16:38:12-08:00`)
+Last updated: `2027-01-01T00:46:22Z` (`2026-12-31T16:46:22-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 236 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 237 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -1016,6 +1016,12 @@ Run `sh verify.sh` in [the paper directory](problems/gauss-windows/) with a C++1
 
 Run `sh verify.sh` with Python 3.9 or later in the [paper directory](problems/five-flow-six/). The script checks the cut table, terminal choices, boundary counts, walk inequalities and tree projections. It tests the flow construction on 80 graphs with specified factors. The general oddness-six case remains open. See [scope and sources](problems/five-flow-six/PRIOR-WORK.md).
 
+### Preprint 237
+
+[Failure of fixed-charge specific heat bounds for scalarized black holes](problems/black-hole-specific-heat/black-hole-specific-heat.pdf)
+
+Run `sh verify.sh` in [the paper directory](problems/black-hole-specific-heat/) with Python 3, NumPy and SciPy. Shooting and boundary-value collocation independently reproduce the two violations at a common mass and charge. These floating-point tests illustrate the analytic proof. See the [audit](problems/black-hole-specific-heat/audit.md) for the hypotheses, prior work and limits of verification.
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -1033,4 +1039,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 236 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 237 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
