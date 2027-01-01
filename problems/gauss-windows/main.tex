@@ -1,0 +1,615 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The Gauss circle second moment in short intervals of integer radii},pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Circle discrepancy at integer radii}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\av}[1]{\left\langle #1\right\rangle_J}
+\newcommand{\jn}[1]{\left\|#1\right\|_J}
+\newcommand{\release}{Published 1 January 2027, 00:31:06 UTC (31 December 2026, 16:31:06 PST)}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The Gauss circle second moment\\[.17em]in short intervals of integer radii\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\quad
+\href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+\vspace{.35em}
+{\small \release\par}
+\vspace{.2em}
+{\small Unrefereed preprint $\cdot$ AI-assisted research\par}
+\end{center}
+\begin{abstract}
+We prove that the second moment of the normalized disk discrepancy
+converges uniformly on every interval of
+$\lfloor\sqrt T\rfloor$ integer radii in $[T,2T]$. The error is
+$O(((\log\log T)^2/\log T)^{1/3})$. Convergence persists for lengths
+$H$ with $H\log T/(\sqrt T(\log\log T)^2)\to\infty$.
+The main step is cancellation in a weighted sum over squared frequencies
+near $T$. Extracting a prime divisor produces two periodic test functions.
+Translations by their respective periods remove both tests. A first
+derivative estimate then controls the resulting four square roots.
+\end{abstract}
+
+\section{The second moment}
+Write $r_2(k)=\#\{(a,b)\in\Z^2:a^2+b^2=k\}$ and
+\[
+ Y_n=\frac{1}{\sqrt n}
+ \left(\#\{(a,b)\in\Z^2:a^2+b^2\le n^2\}-\pi n^2\right).
+\]
+For an interval $J$ of $H$ consecutive integers in $[T,2T]$ put
+$\av{u}=H^{-1}\sum_{n\in J}u_n$ and $\jn{u}=\av{|u|^2}^{1/2}$.
+The limiting second moment includes the square of a nonzero mean. Set
+\begin{equation}\label{constants}
+ b=-\frac1{\pi\sqrt2}\sum_{j\ge1}\frac{r_2(j^2)}{j^{3/2}},
+ \qquad
+ \mu_2=b^2+\frac1{2\pi^2}
+ \sum_{\substack{k\ge1\\ k\ {\rm nonsquare}}}\frac{r_2(k)^2}{k^{3/2}}.
+\end{equation}
+Both series converge by $r_2(k)\ll_\eps k^\eps$.
+
+\begin{theorem}\label{main}
+Put $Q=\sqrt T$, $M=\log Q$, $U=\log M$, and
+\[
+ B=\frac{\min(H,Q)M}{Q U^2}.
+\]
+For all sufficiently large $T$ and $B\ge1$ one has
+\begin{equation}\label{answer}
+ \av{Y^2}=\mu_2+O(B^{-1/3})
+\end{equation}
+with an absolute constant, uniformly in the position of $J$.
+\end{theorem}
+
+In particular, the maximum absolute difference between a window mean
+square at $H=\lfloor\sqrt T\rfloor$ and the mean square on the full
+integer dyad tends to zero. The theorem concerns averages. It leaves the
+pointwise Gauss circle conjecture open.
+
+\paragraph{Background.}
+Bartosiak \cite[Theorem 3 and Appendix A]{B} studies prime-scaled radii
+and bounds Fourier sums on integer blocks before restricting to primes.
+Miah \cite[Theorem 1.1, Proposition 4.2 and Corollary 4.3]{M} identifies
+\eqref{constants} for integer sampling and obtains uniform convergence
+when $H/(\sqrt T(\log T)^\nu)\to\infty$ for fixed $\nu>7/2$, with
+power savings for $H\ge T^{1/2+\eta}$, $\eta>0$ fixed.
+Our estimate addresses shorter intervals. We make no improvement claim
+for the long-interval rate.
+
+\paragraph{Why the square-root length matters.}
+Write $e(t)=\exp(2\pi i t)$. In the disk expansion a block
+$R^2\le k<2R^2$ has coefficients of size $r_2(k)R^{-3/2}$
+and phase $e(n\sqrt k)$. A positive majorant for its squared norm
+costs a term $R/H$ (Lemma~\ref{positive}). Meanwhile a radial smoothing
+of width $1/S$ costs $O(Q/S)$ and retains frequencies up to $R\asymp S$.
+At $H\asymp Q$ the two errors cannot both be made small by this argument.
+
+We retain the initial phase $e(N\sqrt k)$, where $N=\min J$.
+Duality puts the other phases into a trigonometric polynomial $F(\sqrt k)$.
+We extract a prime factor of $k$ using a Ramar\'e weight, in the
+spirit of the K\'atai method as in Green \cite[\S2]{G}. Here both the
+multiplicative coefficient and the test can be large, so we prove the
+required reduction directly. For different extracted primes $p,q$,
+the variable $x=\sqrt m$ puts the two tests at periods $1/\sqrt p$
+and $1/\sqrt q$. The following estimate is the key step.
+
+\section{Two periodic tests on square roots}
+
+\begin{lemma}\label{corr}
+Let $L$ be sufficiently large, $I$ an integer interval in $[L^2,4L^2]$,
+$1\le p,q\le L^{.001}$, and $C\in\R$ with
+$L^{1.99}\le |C|\le L^{2.01}$. Let $f,g$ be trigonometric polynomials
+on $\T=\R/\Z$ of degree at most $L^{1.001}$, with $L^2(\T)$ norms at
+most one. Write $f_D,g_D$ for their projections, point by point, onto
+the closed complex disk of radius $1\le D\le L^{.001}$. Then
+\begin{equation}\label{corrbound}
+ \left|\sum_{m\in I} e(C\sqrt m) f_D(\sqrt{pm})
+                  \overline{g_D(\sqrt{qm})}\right|\ll L^{2-.003}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $w\ge0$ of class $C^1$, supported in $(-1,1)$ with integral one.
+Put $\rho=L^{-1/64}$ and
+\[
+ G(x)=\sum_{m\in I}e(C\sqrt m)\,
+ w\left(\frac L\rho(x-\sqrt m)\right).
+\]
+The supports are disjoint since the centres are separated by
+$\gg 1/L$. Thus $\|G\|_\infty\ll1$ and $\int|G|\ll L\rho$.
+The phase is held fixed at each centre even when it oscillates rapidly
+across the support.
+
+\paragraph{Removing the tests.}
+Let $V,W$ be measurable functions bounded by one with periods
+$1/\sqrt p,1/\sqrt q$ respectively. Define
+\[
+ A=L^{-1}\int_{\R}G(x)V(x)W(x)\,dx,\qquad
+ \mathcal D_r=\{j/\sqrt r:j\in\Z,\ 0\le j\le L^{1/4}\sqrt r\}.
+\]
+Take $s,s'$ independently uniform on $\mathcal D_p$ and $t,t'$ likewise
+on $\mathcal D_q$, all four independent. Write $a=s'-s$, $b'=t'-t$.
+Translation invariance gives
+$A=L^{-1}\int V(x)\E_s(GW)(x+s)\,dx$. The translated supports lie
+in a common interval of length $O(L)$. Cauchy--Schwarz and expansion give
+\[
+ |A|^2\ll \E_{s,s'}\left|L^{-1}\int
+ G(x)\overline{G(x+a)}W(x)\overline{W(x+a)}\,dx\right|.
+\]
+Square using Jensen's inequality. For each $a$, the product involving
+$W$ still has period $1/\sqrt q$, so the same calculation gives
+\begin{align}
+ |A|^4&\ll\E_{s,s',t,t'}|\mathcal B(a,b')|,\label{box}\\
+ \mathcal B(a,b')&=L^{-1}\int G(x)\overline{G(x+a)G(x+b')}
+                         G(x+a+b')\,dx.\notag
+\end{align}
+The bound $|\mathcal B|\ll\rho$ suffices if
+$\min(|a|,|b'|)<L^{1/8}$, an event of probability $O(L^{-1/8})$.
+
+\paragraph{Fixing the integer offsets.}
+For the other shifts put $V_0=\max(|a|,|b'|)\le L^{1/4}$.
+In the first factor set $x=\sqrt m+\rho u/L$, $|u|\le1$.
+For $h=a,b',a+b'$ the corresponding index $m+j_h$ must belong to $I$
+and satisfy
+\[
+ j_h=2h\sqrt m+h^2+O(\rho).
+\]
+Partition the real interval spanned by $I$ at the integer crossings
+of the three functions $2h\sqrt m+h^2$, ignoring constant functions. If $a+b'=0$ its offset is zero, and
+if $a=b'$ the two identical shifts use the same offset.
+There are $O(L V_0)$ resulting cells, with endpoints assigned to one
+side. On each, only $O(1)$ triples $(j,k,l)=(j_a,j_{b'},j_{a+b'})$
+are possible. For each such triple the three approximations hold
+throughout the cell with $O(1)$ errors. The membership conditions
+$m,m+j,m+k,m+l\in I$ restrict $m$ to another interval.
+For fixed $u$ the three weights
+\[
+ w\left(u+\frac L\rho(\sqrt m+h-\sqrt{m+j_h})\right)
+\]
+have uniformly bounded variation there, since each inner argument is
+monotone. There is no loss of $\rho^{-1}$ in partial summation.
+
+\paragraph{Cancellation on a cell.}
+With the indices fixed the phase is
+\[
+ \Phi(m)=C\big(\sqrt m-\sqrt{m+j}-\sqrt{m+k}+\sqrt{m+l}\big).
+\]
+Put $d=l-j-k$ and $v=l^2-j^2-k^2$. The offset approximations give
+$d=2ab'+O(1)$ and $v=8ab'm+O(V_0^3L)$.
+Taylor expansion of the derivatives, using $|j|+|k|+|l|\ll V_0L$,
+gives
+\begin{align*}
+ \frac{m^{3/2}}C\Phi'(m)
+   &=-d/4+3v/(16m)+O(V_0^3/L)=ab'+O(1+V_0^3/L),\\
+ \frac{m^{5/2}}C\Phi''(m)
+   &=3d/8-15v/(32m)+O(V_0^3/L)=-3ab'+O(1+V_0^3/L).
+\end{align*}
+Since $|ab'|\ge L^{1/4}$, the first derivative is monotone,
+of absolute size $\asymp |Cab'|/L^3\ll L^{-.49}$. The
+Kusmin--Landau first derivative bound gives $O(L^3/|Cab'|)$ on
+every subinterval. Indeed the successive phase differences are monotone
+with absolute values between $c|Cab'|/L^3$ and $1/2$. Telescoping
+$e(\Phi(m+1))-e(\Phi(m))$ with the reciprocal multiplier
+$(e(\Phi(m+1)-\Phi(m))-1)^{-1}$ gives this bound, since its supremum
+and total variation on either side of zero are both $O(L^3/|Cab'|)$.
+
+Partial summation, the Jacobian $\rho/L$, and the number of cells yield
+\[
+ |\mathcal B(a,b')|\ll \frac{\rho}{L^2}(L V_0)\frac{L^3}{|Cab'|}
+ \ll \rho L^{.01-1/8}.
+\]
+Together with \eqref{box} this gives $|A|\ll(\rho L^{-.115})^{1/4}$.
+
+\paragraph{Returning to the samples.}
+Take $V(x)=f_D(\sqrt p\,x)/D$ and
+$W(x)=\overline{g_D(\sqrt q\,x)}/D$. Then $D^2 A/\rho$
+is the sum in \eqref{corrbound} divided by $L^2$, with the tests
+averaged at $x=\sqrt m+\rho u/L$ against $w(u)\,du$.
+Projection onto the disk is $1$-Lipschitz. For fixed $|u|\le1$,
+the segments from $\sqrt{pm}$ to $\sqrt{pm}+\sqrt p\,\rho u/L$
+are disjoint, of total length $O(\sqrt p\,L\rho)$, inside an interval
+of length $O(\sqrt p\,L)$. Cauchy--Schwarz on their union and periodicity
+bound the sum of the changes in $f_D$ by
+\[
+ O\left((\sqrt p\,L\rho)^{1/2}(\sqrt p\,L)^{1/2}
+                    \|f'\|_{L^2(\T)}\right)
+ \ll \sqrt p\,L\sqrt\rho\,L^{1.001}.
+\]
+The same holds for $g_D$. Thus after division by $L^2$ the total bound is
+\[
+ \ll D^2\rho^{-3/4}L^{-.115/4}
+       +D(\sqrt p+\sqrt q)\sqrt\rho\,L^{.001}
+ \ll L^{-.003}.
+\]
+This proves the lemma.
+\end{proof}
+
+\section{The critical frequencies}
+
+For the rest of the proof first assume
+\begin{equation}\label{range}
+ Q U^2/M\le H\le 2Q.
+\end{equation}
+For $R\ge2$ let $\mathcal K_R=[R^2,2R^2)\cap\Z$. If $F$ has degree
+at most $H$ and $\|F\|_{L^2(\T)}\le1$, then
+\begin{equation}\label{sample}
+ \sum_{k\in\mathcal K_R}|F(\sqrt k)|^2\ll R(R+H).
+\end{equation}
+Indeed the points on the real line have spacing $\gg 1/R$.
+On each of $O(R)$ unit intervals bound the value of $|F|^2$ at each
+point by its average on a disjoint interval of length $c/R$ about
+that point plus the variation there. Periodicity and
+$\int_{\T}|(|F|^2)'|\le2\|F\|_2\|F'\|_2\ll H$ give \eqref{sample}.
+
+\begin{proposition}\label{critical}
+If $Q M^{-6}\le R\le Q M^2$, then for every subinterval
+$K\subseteq\mathcal K_R$,
+\begin{equation}\label{criticalbound}
+ \jn{R^{-3/2}\sum_{k\in K}r_2(k)e(n\sqrt k)}
+ \ll \frac U{\sqrt M}\sqrt{1+R/H}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $N=\min J$ and $f(k)=r_2(k)/4$. The two-squares formula gives
+$f(k)=\sum_{d\mid k}\chi_4(d)$, where $\chi_4$ is the nonprincipal
+character modulo four. In particular $f$ is multiplicative and
+$0\le f(k)\le\tau(k)$, the divisor function. By finite-dimensional
+duality the norm on the left is $4R^{-3/2}H^{-1/2}$ times the supremum of
+\[
+ \left|\sum_{k\in K} f(k)e(N\sqrt k)F(\sqrt k)\right|,
+ \qquad F(t)=\sum_{j=0}^{H-1}c_j e(jt),\quad \sum_j|c_j|^2=1.
+\]
+We will bound this sum by
+$O(R^2 (U/\sqrt M)\sqrt{1+H/R})$.
+
+\paragraph{The exceptional integers.}
+Let $\PP$ consist of all primes in $[M^{60},Q^{.0001}]$, and put
+$\omega(k)=\#\{p\in\PP:p\mid k\}$. For $X=2R^2$ we claim
+\begin{equation}\label{bad}
+ \sum_{\substack{k\le X\\ \omega(k)=0}}f(k)^2
+  +\sum_{\substack{k\le X\\ \exists p\in\PP,\ p^2\mid k}}f(k)^2
+ \ll X U^2/M.
+\end{equation}
+For the second sum use $\tau(p^2m)\le3\tau(m)$ and
+$\sum_{m\le x}\tau(m)^2\ll x\log^3(2x)$, which follows by comparison
+with the fourfold divisor function. This gives $O(X M^{3-60})$.
+
+For the first sum let $g(k)=f(k)^2\mathbf 1_{\omega(k)=0}$.
+By multiplicativity, $g(p^a)\le(a+1)^2$ and Chebyshev's bound,
+\[
+ \sum_{k\le X}g(k)\log k
+ \le\sum_{m\le X}g(m)\sum_{p^a\le X/m}g(p^a)a\log p
+ \ll X\sum_{m\le X}g(m)/m.
+\]
+In the inner sum the powers with $a\ge2$ contribute
+$O(\sqrt y\log^4(2y))=O(y)$ for $y=X/m$.
+The Euler product gives
+\[
+ \sum_{m\le X}g(m)/m
+ \ll\exp\left(4\sum_{\substack{p\le X,\ p\notin\PP\\p\equiv1\bmod4}}
+               1/p\right)\ll U^2.
+\]
+Here the primes above $Q^{.0001}$ contribute $O(1)$ by partial
+summation of Chebyshev's bound. For the small primes one needs only
+$\sum_{p\le z,\ p\equiv1\bmod4}1/p\le\tfrac12\log\log z+O(1)$
+at $z=M^{60}$. To see this, take $\sigma=1+1/\log z$.
+Replacing $1/p$ by $p^{-\sigma}$ up to $z$ costs $O(1)$ by Chebyshev.
+Extend the positive sum to infinity and use
+$\log(\zeta(\sigma)L(\sigma,\chi_4))=
+2\sum_{p\equiv1\bmod4}p^{-\sigma}+O(1)$, with $L(\sigma,\chi_4)$
+bounded by its alternating series. Dividing the logarithmically weighted
+estimate by $\frac12\log X$ above $\sqrt X$ and bounding the smaller
+integers by the divisor estimate proves \eqref{bad}.
+
+\paragraph{Extracting the prime.}
+Replace $f(k)$ by
+\[
+ f_*(k)=\sum_{\substack{p\in\PP\\p\mid k}}
+             f(p)\frac{f(k/p)}{1+\omega(k/p)}.
+\]
+This is exact outside the two sets in \eqref{bad}, and
+$0\le f_*(k)\le2f(k)$ everywhere. Indeed only $p\equiv1\bmod4$
+contribute for large $Q$, and for $p^v\Vert k$ of this kind
+$f(p)f(k/p)=2v f(k)/(v+1)$. Each denominator is at least $\omega(k)$.
+By Cauchy--Schwarz, \eqref{bad} and \eqref{sample}, the cost is
+$\ll R^2(U/\sqrt M)\sqrt{1+H/R}$.
+
+Project $F$ onto the disk of radius $D=Q^{.0005}$ as in
+Lemma~\ref{corr}. Since $|F-F_D|\le |F|^2/D$, the divisor bound
+and \eqref{sample} give a further error
+$\ll_\eps Q^\eps R(R+H)/D\ll R^2 M^{-10}$ for small enough $\eps$.
+
+\paragraph{Equal and unequal primes.}
+Split $\PP$ into $O(M)$ intervals $[P,2P)$ starting at $M^{60}$,
+truncating the last. Write $P'$ for the set of primes in such a block.
+Its contribution is
+\[
+ Z_P=\sum_m\frac{f(m)}{1+\omega(m)}
+      \sum_{\substack{p\in P'\\ pm\in K}}
+       f(p)e(N\sqrt{pm})F_D(\sqrt{pm}).
+\]
+Take $L=R/\sqrt{2P}$. All $m$ lie in $[L^2,4L^2]$.
+Cauchy--Schwarz bounds $|Z_P|^2$ by $O(R^2M^3/P)$ times the
+sum over $m$ of the squared modulus of the inner sum.
+The equal-prime terms in this last sum total
+$\ll M R(R+H)$, by grouping $pm=k$ before applying
+\eqref{sample}, since $k$ has $O(M)$ prime divisors.
+
+For $p\ne q$ the conditions $pm,qm\in K$ define an interval. Its phase
+has $C=N(\sqrt p-\sqrt q)$, with
+$Q^2/(2\sqrt{2P})\le |C|\le 2Q^2\sqrt{2P}$.
+Since $Q^{.9999}\le L\le Q^{1.0001}$ for sufficiently large $Q$,
+all the size conditions in Lemma~\ref{corr} hold, including
+$H\le L^{1.001}$. Its bound gives
+\[
+ |Z_P|^2\ll \frac{R^2M^3}{P}
+     \left(M R(R+H)+P^2 L^{2-.003}\right)
+ \ll R^4\left(\frac{M^{10}}P+M^3 Q^{-.0029}\right).
+\]
+Summing the square roots over $P$ contributes $\ll R^2 M^{-10}$.
+This proves \eqref{criticalbound}.
+\end{proof}
+
+\section{A positive bound below the critical range}
+
+\begin{lemma}\label{positive}
+For any $R\ge2$, $J$ of any length $H\ge1$, and coefficients
+$|a_k|\le r_2(k)$ on $\mathcal K_R$,
+\begin{equation}\label{positivebound}
+ \jn{R^{-3/2}\sum_{k\in\mathcal K_R}a_ke(n\sqrt k)}^2
+ \ll R/H+R^{-1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $H\le R^{5/4}$. Choose a nonnegative smooth function
+$w_0$ supported in $(1/2,2)$ with $w_0\ge1$ on $[1,\sqrt2]$. Put
+\[
+ S_h=\sum_{v\in\Z^2}w_0(|v|/R)e(h|v|),\qquad
+ u_h=H^{-2}(\mathbf 1_{[-H,H]}*\mathbf 1_{[-H,H]})(h)
+\]
+with convolution on $\Z$. We have $u_h\ge1/H$ for $|h|\le H$,
+$u_h\ll1/H$, and $\sum_h u_h e(h\alpha)\ge0$ for every real $\alpha$,
+since it is the square of a real sum. Translate $J$ to start at zero,
+absorbing its start into the coefficients. Majorize the average by the
+$u_h$-weighted sum. After expansion its kernel is nonnegative, so taking
+absolute values of the coefficients and enlarging them to
+$r_2(k)w_0(\sqrt k/R)$ bounds the left side of \eqref{positivebound} by
+\[
+ R^{-3}\sum_{|h|\le2H}u_h|S_h|^2 .
+\]
+The term $h=0$ costs $O(R/H)$.
+
+For $1\le h\le2R^{5/4}$ we claim
+\begin{equation}\label{sh}
+ |S_h|\ll_\eps R^{3/2} h^{-1/2+\eps}(1+h/R).
+\end{equation}
+Poisson summation on $\R^2$ gives for each dual vector of length $s$
+the integral
+\[
+ 2\pi R^2\int_0^\infty w_0(t)t e(hRt)J_0(2\pi Rst)\,dt .
+\]
+At $s=0$ this is $O_A(R^2(1+Rh)^{-A})$. For $s\ge1$ use the first
+three terms of the large argument expansion of $J_0$ in
+\cite[\S10.17(i), (10.17.3)]{D}. The total remainder is
+$\ll R^2\sum_{v\ne0}(R|v|)^{-7/2}\ll R^{-3/2}$.
+Integration by parts in the resulting phases $R(h\pm s)t$ bounds the
+terms for each vector by
+$\ll_A R^{3/2}s^{-1/2}(1+R|h-s|)^{-A}$.
+For $h/2\le s\le2h$ group by $j\le R|s-h|<j+1$.
+Each group meets $O(1+h/R)$ possible integers $s^2$, each having
+$O_\eps(h^\eps)$ representations. Outside this range $|h-s|\gg h+s$,
+so summing over unit annuli with $A=8$ suffices. This proves \eqref{sh}.
+
+Consequently the nonzero terms cost
+$\ll_\eps H^{-1+2\eps}+H^{1+2\eps}/R^2$, which is
+$O(R/H)$ for $H\le R^{5/4}$, say with $\eps=1/20$.
+If $H>R^{5/4}$, cover $J$ by intervals of length $\lfloor R^{5/4}\rfloor$
+with total length at most $2H$ and use positivity of the squared modulus.
+\end{proof}
+
+\section{From the smoothed disk to the exact count}
+
+\paragraph{A pair of bounds.}
+Take $S=Q B^{1/3}$ and $\lambda=1/S$. Let $\psi$ be a nonnegative
+smooth radial function supported in the open unit disk with integral one.
+Set $\psi_\lambda(x)=\lambda^{-2}\psi(x/\lambda)$ and let $W(|\xi|)$
+denote the radial Fourier transform $\widehat\psi(\xi)$ with the convention
+$e(-x\cdot\xi)$. For the disk $D_r$ of radius $r$,
+\[
+ \mathbf 1_{D_{n-\lambda}}*\psi_\lambda
+ \le\mathbf 1_{D_n}\le
+ \mathbf 1_{D_{n+\lambda}}*\psi_\lambda.
+\]
+This includes the boundary at radius $n$. Sum over the lattice, subtract
+$\pi n^2$, and divide by $\sqrt n$ to obtain $Y_n^-\le Y_n\le Y_n^+$.
+
+For $r=n\pm\lambda$ the disk transform at length $s>0$ is
+$rJ_1(2\pi rs)/s$, by polar integration. Poisson summation and
+\cite[(10.17.3)]{D} give
+\begin{align}
+ Y_n^\pm
+ &=\pi(r^2-n^2)/\sqrt n+\sqrt{r/n}\,P_n^\pm+O(T^{-1}),\label{smooth}\\
+ P_n^\pm
+ &=\frac1\pi\Re\left(e(-3/8)
+ \sum_{k\ge1}\frac{r_2(k)}{k^{3/4}}\,W_\pm(\sqrt k/S)e(n\sqrt k)\right),
+ \qquad W_\pm(t)=W(t)e(\pm t).\notag
+\end{align}
+The summed Bessel error uses $\sum_{v\in\Z^2\setminus\{0\}}|v|^{-5/2}<\infty$.
+The area term is $O(Q/S)$. Both multipliers are rapidly decreasing
+with all derivatives and equal one at zero.
+
+\paragraph{Discarding high frequencies.}
+Let $K_0$ be a power of two in $[Q^{1/10},2Q^{1/10})$ and set
+\[
+ P_n=\frac1\pi\sum_{1\le k<K_0}\frac{r_2(k)}{k^{3/4}}
+                 \cos(2\pi n\sqrt k-3\pi/4).
+\]
+We show
+\begin{equation}\label{approx}
+ \jn{P^\pm-P}\ll B^{-1/3}.
+\end{equation}
+Below $K_0$, replacing $W_\pm$ by one costs
+$O(K_0^{3/4}/S)$ pointwise by $\sum_{k\le x}r_2(k)\ll x$.
+Above it use $\mathcal K_R$ with $R^2=2^jK_0$, $j\ge0$.
+On each block the supremum plus total variation of
+$(R^2/k)^{3/4}W_\pm(\sqrt k/S)$ is
+$O_A((1+R/S)^{-A})$. Thus any norm bound for subintervals of the
+block with coefficients $r_2(k)R^{-3/2}$ acquires this factor by
+partial summation and the triangle inequality.
+
+For $R<QM^{-6}$, Lemma~\ref{positive} and geometric summation give
+\[
+ \ll K_0^{-1/16}+(QM^{-6}/H)^{1/2}\ll M^{-2}.
+\]
+For $R>QM^2$ the duality argument, \eqref{sample} and the mean bound
+for $\tau^2$ give a norm
+$\ll\log^{3/2}(2R)\sqrt{1+R/H}$ before the multiplier.
+Since $S\le Q M^{1/3}$ and $H\ge Q/M$, these blocks together
+contribute $\ll M^{-2}$ with $A=6$.
+
+For the remaining $O(U)$ blocks, Proposition~\ref{critical} gives in total
+\[
+ \ll\frac{U}{\sqrt M}\sum_R(1+R/S)^{-6}(1+\sqrt{R/H})
+ \ll\frac{U^2}{\sqrt M}+\frac U{\sqrt M}\sqrt{S/H}
+ \ll B^{-1/3}.
+\]
+Indeed $B\le M/U^2$ and $H\ge B Q U^2/M$. This proves \eqref{approx}.
+
+\paragraph{Evaluating the low frequencies.}
+For $1\le k,l<K_0$ a nonintegral $\sqrt k\pm\sqrt l$ has distance
+$\gg K_0^{-3/2}$ from the integers. Subtract the nearest integer
+and take the norm of the resulting nonzero algebraic integer in
+$\mathbb Q(\sqrt k,\sqrt l)$. Its degree is at most four and the other
+conjugates are $O(\sqrt{K_0})$.
+A nonzero integral sum or difference requires both roots to be integers,
+by squaring after isolating one root. A zero difference requires $k=l$.
+Thus all perfect-square indices together contribute a constant to $P_n$,
+and every nonsquare contributes half its squared amplitude to the
+constant term of $P_n^2$. The geometric sum bound for each remaining
+phase is $O(K_0^{3/2}/H)$ after averaging. Since the sum of the
+absolute amplitudes is $O(K_0^{1/4})$, this yields
+\[
+ \av{P^2}=\mu_2+O_\eps(K_0^{-1/4+\eps}+K_0^2/H).
+\]
+The first error accounts for truncating both series in \eqref{constants}.
+In particular $\jn{P}\ll1$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Under \eqref{range}, equations \eqref{smooth} and \eqref{approx} imply
+$\jn{Y^\pm-P}\ll B^{-1/3}$, since $\sqrt{r/n}=1+O(\lambda/T)$.
+The pointwise bounds give
+$|Y_n-P_n|\le |Y_n^--P_n|+|Y_n^+-P_n|$. Hence
+$\jn{Y-P}\ll B^{-1/3}$ and Cauchy--Schwarz proves \eqref{answer}.
+For $H>2Q$ split $J$ into $\lceil H/\lfloor 2Q\rfloor\rceil$ consecutive pieces
+of as nearly equal lengths as possible. Each has length between $Q/2$
+and $2Q$ for large $Q$, so its parameter $B$ is at least half the
+original one and exceeds one. Average the bounds with weights
+proportional to the lengths.
+\end{proof}
+
+\section{Finite checks and scope}
+
+The following values illustrate the slow approach to the limit.
+For each $T$ the scan takes all $T-H+2$ starts in the inclusive dyad,
+with $H=\lfloor\sqrt T\rfloor$. The last two columns give the extreme
+window means of $Y_n^2$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$T$ & $H$ & Windows & Dyadic mean & Minimum & Maximum\\
+\hline
+256 & 16 & 242 & 8.4564 & 6.0465 & 11.5354\\
+1024 & 32 & 994 & 9.9023 & 7.9271 & 11.7963\\
+2027 & 45 & 1984 & 10.4389 & 8.7870 & 12.4001\\
+4096 & 64 & 4034 & 10.8722 & 9.6068 & 12.3343\\
+16384 & 128 & 16258 & 11.4285 & 10.5359 & 12.3947\\
+\hline
+\end{tabular}
+\end{center}
+For comparison $\mu_2\approx12.15465$. To evaluate it, put
+$s=3/2$, $\beta=L(s,\chi_4)$ and $f=r_2/4$. Multiplying the local
+factors from the two-squares formula gives
+\begin{align*}
+ A_0&=\sum_j f(j^2)j^{-s}
+      =\frac{\zeta(s)^2\beta}{\zeta(2s)(1+2^{-s})},
+ &\sum_k f(k)^2 k^{-s}&=A_0\beta,\\
+ C_0&=\sum_j f(j^2)^2j^{-2s}
+ =\zeta(3)\prod_{p\equiv1\bmod4}
+ \left(1+\frac{8p^{-3}}{(1-p^{-3})^2}\right),
+ &\mu_2&=\frac8{\pi^2}(A_0^2+A_0\beta-C_0).
+\end{align*}
+Here the sums run over positive integers. For instance the local series
+for $C_0$ at a split prime is $\sum_{a\ge0}(2a+1)^2x^a$
+with $x=p^{-3}$. The numerical comparison truncates the extra product
+at $10^6$ and uses floating-point arithmetic. No part of the proof
+depends on these values.
+
+\section*{AI assistance and verification}
+OpenAI Codex developed the argument, screened prior work, prepared
+the manuscript and performed internal proof checks. The accompanying
+C++ program compares the lattice count with brute force for the first
+100 radii and checks each rolling window against direct summation.
+These tests concern the finite calculation only. This unrefereed
+preprint has no formal verification. Independent human review of the
+proof and priority remains outstanding.
+
+\par\smallskip
+\noindent\small Original manuscript completed 1 January 2027, 00:30:59 UTC.\\
+\release.\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/gauss-windows}{Source and checks at \texttt{problems/gauss-windows}.}
+\normalsize
+
+\begin{thebibliography}{9}
+\bibitem{B} M.~Bartosiak,
+\href{https://hexagonmath.org/pdf/2612.01994v1}{Predicting the Gauss
+circle error at prime-scaled radii}, Hexagon 2612.01994v1 (2026).
+\bibitem{G} B.~Green,
+\href{https://arxiv.org/abs/1604.04481}{A note on multiplicative functions
+on progressions to large moduli}, arXiv:1604.04481 (2016).
+\bibitem{M} Y.~T.~Miah,
+\href{https://hexagonmath.org/pdf/2612.08070v1}{The average positive
+error for integer dilates of the disk: a conjecture of Kalinin,
+Lupercio and Shkolnikov}, Hexagon 2612.08070v1 (2026).
+\bibitem{D} F.~W.~J.~Olver and L.~C.~Maximon, Bessel functions,
+\href{https://dlmf.nist.gov/10.17}{NIST Digital Library of Mathematical
+Functions, Chapter 10, \S10.17}.
+\end{thebibliography}
+\end{document}

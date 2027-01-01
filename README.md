@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2026-12-31T00:00:01Z` (`31 December 2026, 00:00:01 UTC` / `30 December 2026, 16:00:01 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 234 public preprints (2116 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2027-01-01T00:31:06Z` (`1 January 2027, 00:31:06 UTC` / `31 December 2026, 16:31:06 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 235 public preprints (2125 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -33,7 +33,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Elliptic Curves and Frobenius Traces:** 4 papers
 - **Arithmetic Geometry:** 1 paper
 - **Combinatorics on Words:** 3 papers
-- **Harmonic Analysis:** 3 papers
+- **Harmonic Analysis:** 4 papers
 - **Extremal Set Theory:** 2 papers
 - **Discrete Geometry:** 5 papers
 - **Approximation Theory:** 1 paper
@@ -111,7 +111,7 @@ All 66 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | [`problems/interpolation/lean`](problems/interpolation/lean/) | Lean 4.33.1 (Mathlib) · Uniqueness, symmetry, all minimizing permutations, strict positivity of the critical Hessian and the exact value rule via rational equations at every order. |
 
-## Published Papers (234 Preprints)
+## Published Papers (235 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -351,6 +351,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 232 | [The measurable Steinhaus problem for periodic configurations](problems/steinhaus-periodic/steinhaus-periodic.pdf) | For every full-rank lattice in dimension at least two and every nonempty finite union of its cosets, no measurable set meets almost every rigid copy in a fixed positive finite number of points. The proof covers irrational planar shapes, positive weights and any nonempty open set of rotations. | [Code & checks](problems/steinhaus-periodic/) | 31 | `2026-12-30 23:08:57Z` | `2026-12-30 22:35:54Z` |
 | 233 | [Two-distance and isosceles sets in fourteen dimensions](problems/two-distance-fourteen/two-distance-fourteen.pdf) | The two-distance maximum in Euclidean dimension d is d(d+1)/2 for d = 25, 26, 27, 29, 33, 34, 35, 37, 41, 42, 43. The isosceles maxima in dimensions 28, 36 and 44 are 407, 667 and 991. These are exact dimension cases of Erdős problems 502 and 503. | [Code & checks](problems/two-distance-fourteen/) | 22 | `2026-12-30 23:43:40Z` | `2026-12-30 23:38:12Z` |
 | 234 | [Partial Steinhaus sets in three dimensions](problems/partial-steinhaus/partial-steinhaus.pdf) | The answer to Goldstein and Mauldin’s finite existence question at five is yes. Explicit sections at 5, 7, 9 and 11 disprove the threshold suggested by their heuristic. The least maximum degree of the line functions over all sections for each prime p ≥ 5 is (p−3)/2. | [Code & checks](problems/partial-steinhaus/) | 12 | `2026-12-31 00:00:01Z` | `2026-12-30 23:31:15Z` |
+| 235 | [The Gauss circle second moment in short intervals of integer radii](problems/gauss-windows/gauss-windows.pdf) | The normalized disk discrepancy has a uniform limiting second moment on every interval of ⌊√T⌋ integer radii in [T, 2T], and whenever H log T / (√T (log log T)²) tends to infinity. The pointwise conjecture is outside the scope of this result. | [Code & checks](problems/gauss-windows/) | 9 | `2027-01-01 00:31:06Z` | `2027-01-01 00:30:59Z` |
 
 ## Lean Proof Status
 
@@ -592,6 +593,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 232 | [The measurable Steinhaus problem for periodic configurations](problems/steinhaus-periodic/steinhaus-periodic.pdf) | Not yet verified |  |
 | 233 | [Two-distance and isosceles sets in fourteen dimensions](problems/two-distance-fourteen/two-distance-fourteen.pdf) | Not yet verified |  |
 | 234 | [Partial Steinhaus sets in three dimensions](problems/partial-steinhaus/partial-steinhaus.pdf) | Not yet verified |  |
+| 235 | [The Gauss circle second moment in short intervals of integer radii](problems/gauss-windows/gauss-windows.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 

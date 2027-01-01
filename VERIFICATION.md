@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2026-12-31T00:00:01Z` (`2026-12-30T16:00:01-08:00`)
+Last updated: `2027-01-01T00:31:06Z` (`2026-12-31T16:31:06-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 234 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 235 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -1004,6 +1004,12 @@ The [manuscript](problems/two-distance-fourteen/main.tex) gives a proof without 
 
 Use `sh verify.sh` with standard Python 3.9 or later in [the paper directory](problems/partial-steinhaus/). The scripts test every unordered pair separately for each construction, count the symmetry candidates for eleven and check the formulas and tables. The degree theorem for all primes has a symbolic proof. These finite theorems leave Goldstein and Mauldin’s Conjecture 3.5 about sufficiently large primes open.
 
+### Preprint 235
+
+[The Gauss circle second moment in short intervals of integer radii](problems/gauss-windows/gauss-windows.pdf)
+
+Run `sh verify.sh` in [the paper directory](problems/gauss-windows/) with a C++17 compiler supporting the standard special functions. The program checks disk counts at the first 100 integer radii and compares rolling sums with direct summation on 23,512 windows. The proof of uniform convergence is analytic. See the [proof audit](problems/gauss-windows/audit.md) for the checks and their limits.
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -1021,4 +1027,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 234 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 235 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
