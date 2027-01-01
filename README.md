@@ -9,8 +9,8 @@
 ## Publication Record
 
 - **Published:** `2026-12-16T19:39:06Z` (`16 December 2026, 19:39 UTC` / `11:39 PST`)
-- **Last updated:** `2027-01-01T00:53:00Z` (`1 January 2027, 00:53:00 UTC` / `31 December 2026, 16:53:00 PST`). Each paper's own publication time is in its row below and in its PDF.
-- **Collection:** 241 public preprints (2184 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
+- **Last updated:** `2027-01-01T01:00:34Z` (`1 January 2027, 01:00:34 UTC` / `31 December 2026, 17:00:34 PST`). Each paper's own publication time is in its row below and in its PDF.
+- **Collection:** 242 public preprints (2194 pages total), 66 Lean 4.33.1 formalizations, and accompanying Python/C++/Bernstein verification suites.
 - **Integrity:** Every PDF embeds its exact publication timestamp and author metadata, and every file under `problems/` is hashed in [SHA256SUMS](SHA256SUMS) and indexed in [MANIFEST.json](MANIFEST.json) alongside its original manuscript completion timestamp.
 - **AI assistance and review status:** Zachary J. Lewis is the sole human author. AI research tools (OpenAI Codex; Anthropic Claude) assisted in developing derivations, writing verification scripts, performing internal adversarial checks, and preparing manuscripts. The closing section of each paper names the tools used for it. These are unrefereed preprints awaiting independent human peer review and full priority checks. Lean 4 and computational checks certify only the specific claims documented in each paper.
 
@@ -24,7 +24,7 @@ Version 2 of papers 122, 136 and 137 updates citations and priority notes. The t
 - **Finite-State Clocks, Word Probabilities, and Markov Chains:** 21 papers
 - **q-Series, Unimodality, and Enumerative Combinatorics:** 22 papers
 - **Probability and Statistical Physics:** 15 papers
-- **Gravitation and Black Hole Thermodynamics:** 1 paper
+- **Gravitation and Black Hole Thermodynamics:** 2 papers
 - **Extremal Graph Theory and Graph Complexity:** 27 papers
 - **Extremal Graph Theory and Topological Indices:** 11 papers
 - **Convex Geometry:** 15 papers
@@ -114,7 +114,7 @@ All 66 projects below include kernel-checked Lean 4.33.1 formalizations (zero `s
 | [The measurable Steinhaus problem for arbitrary lattices in dimension at least three](problems/steinhaus-lattices/steinhaus-lattices.pdf) | [`problems/steinhaus-lattices/lean`](problems/steinhaus-lattices/lean/) | Lean 4.33.1 (Mathlib) · Translation inequalities for finite-measure indicators and the contradiction from the sampling and pairing estimates. The two estimates are hypotheses. |
 | [Uniqueness of the optimal nodes in the interpolation problem of Erdős](problems/interpolation/interpolation.pdf) | [`problems/interpolation/lean`](problems/interpolation/lean/) | Lean 4.33.1 (Mathlib) · Uniqueness, symmetry, all minimizing permutations, strict positivity of the critical Hessian and the exact value rule via rational equations at every order. |
 
-## Published Papers (241 Preprints)
+## Published Papers (242 Preprints)
 
 Each row links directly to the public PDF, its source/verification directory, its Lean formalization (where present), and both the public release timestamp and original manuscript completion timestamp.
 
@@ -361,6 +361,7 @@ Each row links directly to the public PDF, its source/verification directory, it
 | 239 | [Schmidt attainment for the nonlocal stabilizer Rényi entropy of two qutrits](problems/physics/qutrit-magic/qutrit-magic.pdf) | For pure two-qutrit states, Schmidt alignment minimizes the second stabilizer Rényi entropy over local bases. An exact rational certificate supports the proof. | [Code & checks](problems/physics/qutrit-magic/) | 5 | `2027-01-01 00:47:07Z` | `2027-01-01 00:30:58Z` |
 | 240 | [Sharp bounds for Hartman–Maldacena growth under the null energy condition](problems/physics/entropy-growth/entropy-growth.pdf) | For the symmetric connected branch with hyperbolic horizons, null energy permits unbounded growth at fixed mass. At fixed area the supremum is the planar value. Dominant energy restores the vacuum bound. | [Code & checks](problems/physics/entropy-growth/) | 7 | `2027-01-01 00:47:07Z` | `2027-01-01 00:30:25Z` |
 | 241 | [Winding-current skewness under a Fano factor constraint](problems/physics/winding-fano/winding-fano.pdf) | Sharp lower bound for the third-to-first winding cumulant ratio under a noise cap. At Fano factor at most 1/6, a negative ratio requires at least ten states and ten suffice. | [Code & checks](problems/physics/winding-fano/) | 10 | `2027-01-01 00:53:00Z` | `2027-01-01 00:41:37Z` |
+| 242 | [Unbounded thermodynamic volume at fixed black hole mass](problems/thermodynamic-volume/thermodynamic-volume.pdf) | At fixed ADM mass, thermodynamic volume is unbounded for four-dimensional black holes with orbiting matter and for singly rotating vacuum solutions in six or more dimensions. A sharp upper bound holds with a prescribed outer cluster radius. | [Code & checks](problems/thermodynamic-volume/) | 10 | `2027-01-01 01:00:34Z` | `2027-01-01 01:00:32Z` |
 
 ## Lean Proof Status
 
@@ -609,6 +610,7 @@ The first 186 rows were generated on 20 December 2026 from the [status table](ht
 | 239 | [Schmidt attainment for the nonlocal stabilizer Rényi entropy of two qutrits](problems/physics/qutrit-magic/qutrit-magic.pdf) | Not yet verified |  |
 | 240 | [Sharp bounds for Hartman–Maldacena growth under the null energy condition](problems/physics/entropy-growth/entropy-growth.pdf) | Not yet verified |  |
 | 241 | [Winding-current skewness under a Fano factor constraint](problems/physics/winding-fano/winding-fano.pdf) | Not yet verified |  |
+| 242 | [Unbounded thermodynamic volume at fixed black hole mass](problems/thermodynamic-volume/thermodynamic-volume.pdf) | Not yet verified |  |
 
 ## Supporting Shared Verification Directories
 
