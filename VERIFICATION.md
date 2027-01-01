@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2027-01-01T00:31:06Z` (`2026-12-31T16:31:06-08:00`)
+Last updated: `2027-01-01T00:38:12Z` (`2026-12-31T16:38:12-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 235 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 236 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -1010,6 +1010,12 @@ Use `sh verify.sh` with standard Python 3.9 or later in [the paper directory](pr
 
 Run `sh verify.sh` in [the paper directory](problems/gauss-windows/) with a C++17 compiler supporting the standard special functions. The program checks disk counts at the first 100 integer radii and compares rolling sums with direct summation on 23,512 windows. The proof of uniform convergence is analytic. See the [proof audit](problems/gauss-windows/audit.md) for the checks and their limits.
 
+### Preprint 236
+
+[Nowhere-zero 5-flows on two classes of cubic graphs of oddness six](problems/five-flow-six/five-flow-six.pdf)
+
+Run `sh verify.sh` with Python 3.9 or later in the [paper directory](problems/five-flow-six/). The script checks the cut table, terminal choices, boundary counts, walk inequalities and tree projections. It tests the flow construction on 80 graphs with specified factors. The general oddness-six case remains open. See [scope and sources](problems/five-flow-six/PRIOR-WORK.md).
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -1027,4 +1033,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 235 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 236 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
