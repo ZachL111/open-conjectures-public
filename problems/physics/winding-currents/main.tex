@@ -1,0 +1,1057 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+ headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp bounds for winding currents on bidirectional Markov rings},
+ pdfauthor={Zachary J. Lewis}]{hyperref}
+\ifdefined\pdfgentounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\color{ink}\hfil\textsc{Winding currents and affinity}\hfil\llap{\thepage}}
+\def\@evenhead{\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}
+\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{draft}
+\DeclareMathOperator{\acosh}{arcosh}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Skw}{\mathcal S}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\release}{31 December 2026}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Sharp bounds for winding currents\\[.18em]on bidirectional Markov rings\par}
+\vspace{.85em}
+{\large Zachary J. Lewis\par}
+\vspace{.3em}
+{\small Independent researcher\par}
+\vspace{.35em}
+{\footnotesize Published 1 January 2027, 00:47:07 UTC (31 December 2026, 16:47:07 PST)\par}
+\vspace{.2em}
+{\small Unrefereed candidate proof $\cdot$ AI-assisted research\par}
+\end{center}
+\begin{abstract}
+For a continuous-time Markov chain on an $N$-state ring, let $\Skw$ be
+the third long-time cumulant of the net winding current divided by the
+first. We give a proof of Ptaszy\'nski's conjectured lower bound
+$-1/16$ for bidirectional rings. In fact the infimum at fixed $N\ge2$,
+over all nonzero affinities, is $-(N^2-8N+8)/(16(N-1)^2)$.
+For $N\ge3$ every sequence approaching this infimum has diverging
+absolute affinity. The key step rules out a minimum with one open
+spectral gap. A shift of the counting field changes the objective by a
+third central power sum whose sign follows from an integral across
+the gap. We also determine the minimum at fixed affinity. A negative
+ratio requires at least seven states and absolute affinity greater
+than $2\pi$. Every affinity above this threshold admits a finite
+ring with negative ratio. We prove the proposed bounds for the
+fourth cumulant divided by the second, for the sum and product of
+the ratios, and for one side of their difference.
+\end{abstract}
+
+\section{The winding current}
+
+Label the sites cyclically, with bond $i$ running from $i$ to $i+1$
+at rate $p_i$ and back at rate $q_i$. Take all rates finite and positive.
+For $N=2$ the two bonds are distinguished channels. Count forward
+crossings of the last bond with weight $+1$ and reverse crossings with
+weight $-1$. Write $W_T$ for the resulting net count up to time $T$,
+and set
+\[
+ \Lambda(z)=\lim_{T\to\infty}T^{-1}\log \E e^{zW_T},
+ \qquad C_j=\Lambda^{(j)}(0),\qquad \Skw=C_3/C_1 .
+\]
+A different marked bond changes the count by a bounded endpoint
+term and gives the same $\Lambda$. We use the current-skewness
+convention of \cite{P}, distinct from the standardized third central
+moment. The dimensionless affinity is
+$A=\log(\prod_i p_i/\prod_i q_i)$. Reversing the orientation
+preserves $\Skw$, so we take $A>0$ whenever $A\ne0$.
+
+\begin{theorem}\label{thm:main}
+For every $N\ge2$ and nonzero affinity,
+\begin{equation}\label{eq:bound}
+ -\frac1{16}<g(N):=-\frac{N^2-8N+8}{16(N-1)^2}
+ \ \le\ \Skw\ <\ 1 .
+\end{equation}
+The infimum and supremum are $g(N)$ and $1$. For $N\ge3$,
+$\Skw>g(N)$, and every sequence at fixed $N$ with $\Skw\to g(N)$
+has $|A|\to\infty$. For $N=2$ homogeneous rates attain $g(2)$.
+At zero affinity $C_1=C_3=0$, and the continuous extension of the
+ratio is at least $1/N^2$.
+\end{theorem}
+
+The bound allows backward jumps of arbitrary positive rate. For
+example, $g(6)=1/100$ and $g(7)=-1/576$. A negative value excludes
+all rings of at most six states. A value below $-1/576$ excludes
+seven states as well. These implications concern asymptotic
+cumulants in the specified counting convention. Finite observation
+times and uncertainty in estimating cumulants require separate
+analysis.
+
+Theorem~\ref{thm:fixed} gives the sharp driving threshold.
+Theorems~\ref{thm:kurtosis} and~\ref{thm:joint} treat fourth and
+joint cumulant ratios. In each case the comparison is for an entire
+ring, with no assumption that all but one of the rates agree.
+
+\paragraph{The question and the method.}
+Ptaszy\'nski \cite[Eq.~(21), Sec.~III E]{P} proposed the universal
+interval $[-1/16,1]$, obtained the candidate $g(N)$ for an extremal
+family of unidirectional rings in Eq.~(76), and tested bidirectional
+networks numerically. The unidirectional minimum has also been
+treated in \cite{TT}. We include a short proof of that boundary case.
+
+At positive finite affinity we use a real polynomial whose critical
+values can be varied independently. This method appears in the
+recent work of \cite{Y,G} on the entropy first-passage conjectures of
+Wampler and Barato \cite{WB}. In particular, the variation in
+Lemma~\ref{lem:variation} is the one in \cite[p.~7]{Y}, with half the
+speed. Both the observable and the role of the affinity matter here.
+In our normalization the current ratio takes the form $3v^2-w$.
+At fixed $v$ minimizing it amounts to maximizing $w$, which is among
+the conditional extremum problems studied in \cite{Y}. We still
+have to optimize over $v$ and the affinity. Sections~\ref{sec:gap}
+and~\ref{sec:affinity} derive the necessary conditions directly
+and exclude the surviving interior case by changing the affinity.
+We require no inverse result realizing a prescribed polynomial by
+transition rates for Theorem~\ref{thm:main}.
+
+\section{From the generator to a compact extremum problem}
+\label{sec:poly}
+
+Use the backward generator and multiply the off-diagonal terms
+for the marked jumps by $e^z$ and $e^{-z}$ respectively, leaving
+the diagonal fixed. Call the resulting matrix $L_z$. Conditioning
+on the first jump gives
+$\E_i e^{z W_T}=(e^{T L_z}\mathbf 1)_i$. For real $z$ near zero
+the dominant eigenvalue is simple by positivity of the semigroup.
+The simple eigenvalue issuing from zero is analytic, and the
+spectral gap at zero persists in a complex neighborhood.
+The initial distribution has nonzero projection onto this mode at
+zero. The spectral expansion therefore gives $\Lambda$ as this
+eigenvalue and permits differentiation of the scaled logarithm at
+zero to each fixed order.
+
+Put $U=\prod_i p_i$, $V=\prod_i q_i$, and $a=A/2$. In the
+determinant the terms with net exponent $\pm z$ come from the
+two directed circuits. Thus, for a monic real polynomial $D$,
+\begin{equation}\label{eq:det}
+ \det(sI-L_z)=D(s)-Ue^z-Ve^{-z}
+             =D(s)-2\sqrt{UV}\cosh(a+z).
+\end{equation}
+For two channels the same expansion follows by multiplying the
+two off-diagonal sums. In particular $D(0)=U+V$.
+
+\begin{lemma}\label{lem:real}
+For $-1\le y\le1$, all roots of $D(s)-2\sqrt{UV}\,y$ are real
+and nonpositive. They are strictly negative for $A\ne0$.
+\end{lemma}
+\begin{proof}
+Take $z=-a+i\theta$ with $\cos\theta=y$. Conjugate $L_z$ to
+$R^{-1}L_z R$ with $R$ positive diagonal satisfying
+$R_{i+1}/R_i=\sqrt{q_i/p_i}$ on the unmarked bonds. The factor
+$e^{-a}$ closes the product on the last bond. The negative of the
+conjugated matrix has quadratic form
+\[
+ \sum_{i=1}^N\bigl|\sqrt{p_i}\,f_i-
+        e^{i\theta_i}\sqrt{q_i}\,f_{i+1}\bigr|^2,
+ \qquad \theta_i=\theta\,\mathbf 1_{\{i=N\}} .
+\]
+Vanishing for a nonzero vector would imply $U=V$ by taking
+absolute values and multiplying round the ring. Apply
+\eqref{eq:det}.
+\end{proof}
+
+At level zero $D$ has only negative roots, so $D'(0)>0$. Set
+\[
+ c=\frac{D(0)}{D'(0)},\qquad Q(s)=\frac{D(cs)}{D(0)},\qquad
+ \gamma=\sech a,\qquad u=\tanh a=\sqrt{1-\gamma^2}.
+\]
+Then $Q(0)=Q'(0)=1$, and
+\begin{equation}\label{eq:inverse}
+ Q(\Lambda(z)/c)=\cosh z+u\sinh z.
+\end{equation}
+Writing $B=Q''(0)$, $C=Q'''(0)$, the first two derivatives
+of $\Lambda/c$ are $u$ and $1-u^2 B$. Differentiating once more
+gives the continuous objective
+\begin{equation}\label{eq:objective}
+ F(Q,\gamma)=1-3B(1-u^2B)-u^2 C .
+\end{equation}
+This equals $\Skw$ for $u>0$ and defines its extension at $u=0$.
+
+Enlarge the domain to the set $\mathcal D_N$ of pairs
+$(Q,\gamma)$ with $0\le\gamma\le1$ and
+\begin{equation}\label{eq:class}
+ Q(s)=\prod_{j=1}^N(1+x_j s),\qquad x_j\ge0,\quad
+ \sum_j x_j=1,\qquad
+ Q(s)-y\ \text{has only real roots for all } |y|\le\gamma .
+\end{equation}
+All these roots are nonpositive by the product representation.
+Lemma~\ref{lem:real} puts the physical pairs in $\mathcal D_N$.
+The simplex and the interval are compact. For a converging sequence
+of parameters test each fixed $r\in[-1,1]$ at $y=r\gamma$. A
+nonreal root of a limit polynomial would persist inside a small
+disk off the real line by Rouch\'e's theorem. The limit polynomial
+has linear coefficient one, so it cannot vanish identically.
+This proves compactness, allowing degree loss when some $x_j=0$.
+
+Since $B=1-\sum_j x_j^2\in[0,1)$ and $C\ge0$,
+\eqref{eq:objective} gives $F\le1$, strictly for degree at least
+two. It remains to minimize $F$.
+
+\section{Critical values and the one-gap condition}\label{sec:gap}
+
+Fix a degree $d\ge2$ and $\gamma>0$. The zeros of $Q$ are
+simple. Indeed, at a multiple zero at least one of the two nearby
+levels of opposite sign would have fewer real roots locally than
+the multiplicity. This follows by splitting the neighborhood into
+the two monotonicity intervals at the zero and using continuity
+of the roots with multiplicity. Rolle's theorem gives simple
+critical points $c_1>\cdots>c_{d-1}$, all negative. The level
+condition is equivalent to
+\begin{equation}\label{eq:crit}
+ (-1)^i Q(c_i)\ge\gamma\qquad(1\le i<d).
+\end{equation}
+Indeed, a horizontal line between the indicated levels meets
+every monotonicity interval, with a tangency counted twice.
+Failure of an inequality misses an interval at some such level.
+Call the $i$th gap open when its inequality is strict.
+
+\begin{lemma}\label{lem:variation}
+For $R=Q$, or a positive rescaling of its argument and value, write
+$R'(s)=R'(0)\prod_i(1+t_i s)$ with $t_1>\cdots>t_{d-1}>0$.
+Keep $R(0)$ and $R'(0)$ fixed. The tangent
+\begin{equation}\label{eq:variation}
+ \dot R(s)=-\frac{s^2 R'(s)}{2(1+t_i s)}
+\end{equation}
+increases the absolute $i$th critical value along a local curve
+that keeps all others exactly fixed. The reverse direction is
+admissible at an open gap.
+\end{lemma}
+\begin{proof}
+The derivative of a critical value in a polynomial direction is
+evaluation of that direction at the critical point. Evaluation
+at the $d-1$ distinct nonzero points is an isomorphism on
+$s^2\R[s]_{\le d-2}$ by polynomial interpolation. The inverse
+function theorem gives the claimed local coordinates. The
+polynomial in \eqref{eq:variation} vanishes at the other critical
+points and has sign $(-1)^i$ at $-1/t_i$. The simple negative
+zeros and the positive leading coefficient persist locally.
+Thus \eqref{eq:crit}, with the level rescaled accordingly,
+is the only remaining constraint.
+\end{proof}
+
+\begin{lemma}\label{lem:closed}
+When all gaps are closed, $F=1/d^2$. The same formula holds for
+$d=1$.
+\end{lemma}
+\begin{proof}
+For degree one this follows from \eqref{eq:objective}.
+Otherwise $Q^2-\gamma^2$ has double roots at all $d-1$ critical
+points and two simple outer roots $\alpha<\beta\le0$. Cancellation
+and the leading coefficients give
+\[
+ \frac{Q'(s)^2}{Q(s)^2-\gamma^2}
+ =\frac{d^2}{(s-\alpha)(s-\beta)} .
+\]
+Integrating the positive square root for $s>\beta$ yields
+\[
+ \acosh(Q(s)/\gamma)=d\,\acosh\!\left(
+ \frac{2s-\alpha-\beta}{\beta-\alpha}\right).
+\]
+For $0<\gamma<1$, take $a=\acosh(1/\gamma)$. The branch
+solving $Q(s)=\gamma\cosh(a+z)$ near $s=0$ is an affine
+function of $\cosh((a+z)/d)$. Its third derivative is $1/d^2$
+times its first. For $\gamma=1$ the same expression is even
+at zero. The fourth derivative divided by the second is $1/d^2$,
+and differentiating $Q(s(z))=\cosh z$ gives this ratio as
+$1-3B=F$.
+\end{proof}
+
+At $\gamma=1$ the variation \eqref{eq:variation} for $Q$ gives
+$\dot B=-1$. Closing any open gap therefore lowers $1-3B$.
+Compactness on this face and Lemma~\ref{lem:closed} imply
+$F\ge1/N^2$ there.
+
+Now let $0<\gamma<1$. Normalize the inverse to have derivative one.
+Write
+\begin{equation}\label{eq:h}
+ P(s)=Q(us)/\gamma,\quad h(s)=\acosh P(s)-a,\quad
+ \lambda=h^{-1},\quad v=-h''(0),\quad w=h'''(0).
+\end{equation}
+Here $a=\acosh(1/\gamma)$, $P'(0)=\sinh a$, and $h'(0)=1$.
+Thus $\lambda'(0)=1$, $v=\lambda''(0)=(1-u^2 B)/u>0$, and
+\begin{equation}\label{eq:S}
+ F=\lambda'''(0)=3v^2-w .
+\end{equation}
+Apply Lemma~\ref{lem:variation} to $P$, using $t_i$ for the
+parameters of $P'$ from now on. Differentiating at fixed $a$,
+\[
+ \dot h(s)=-\frac{s^2 h'(s)}{2(1+t_i s)},\qquad
+ \dot v=1,\qquad \dot w=3(v+t_i),\qquad \dot F=3(v-t_i).
+\]
+At a minimum $v\ge t_i$ for every $i$, with equality at every
+open gap. Hence a minimizer with any open gap has exactly one,
+the first, and $t_1=v$.
+
+\section{Changing the affinity}\label{sec:affinity}
+
+\begin{lemma}\label{lem:shift}
+For $0<\gamma<1$, a polynomial with just one open gap and
+corresponding parameter $t=v$ cannot minimize $F$ on
+$\mathcal D_N$. The derivative with respect to increasing $a$
+along the translation below is strictly negative.
+\end{lemma}
+\begin{proof}
+For small real $\epsilon$ put
+\[
+ a_\epsilon=a+\epsilon,\qquad
+ P_\epsilon(s)=P(\lambda(\epsilon)+\lambda'(\epsilon)s).
+\]
+Differentiating $P(\lambda(z))=\cosh(a+z)$ shows that the
+constant and linear coefficients of $P_\epsilon$ are
+$\cosh a_\epsilon$ and $\sinh a_\epsilon$. All levels in
+$[-1,1]$ still have real negative roots, since the rightmost
+root at level $1$ was strictly negative before the small
+translation. Thus with $u_\epsilon=\tanh a_\epsilon$ and
+$\gamma_\epsilon=\sech a_\epsilon$,
+$Q_\epsilon(s)=\gamma_\epsilon P_\epsilon(s/u_\epsilon)$ is
+admissible. The new normalized inverse is
+$(\lambda(z+\epsilon)-\lambda(\epsilon))/\lambda'(\epsilon)$.
+Writing $k=-h^{(4)}(0)$, inverse differentiation gives
+$\lambda^{(4)}(0)=15v^3-10vw+k$, so
+\begin{equation}\label{eq:deriv}
+ \left.\frac{\dd}{\dd\epsilon}
+ F(Q_\epsilon,\gamma_\epsilon)\right|_{0}
+ =\left.\frac{\dd}{\dd\epsilon}
+ \frac{\lambda'''(\epsilon)}{\lambda'(\epsilon)}\right|_{0}
+ =12v^3-9vw+k .
+\end{equation}
+
+Cancel the $d-2$ closed double roots in $P'^2/(P^2-1)$.
+The four remaining simple roots are $-1/y_j$, ordered by
+$y_1>y_2>v>y_3>y_4>0$. The open critical point lies between
+the middle two, which are at the same level $+1$ or $-1$.
+The normalization at zero gives, locally,
+\begin{equation}\label{eq:four}
+ h'(s)=\frac{1+vs}{\sqrt{\prod_{j=1}^4(1+y_j s)}} .
+\end{equation}
+The first three derivatives of $\log h'$ at zero on the left
+are $-v$, $w-v^2$, $-k+3vw-2v^3$. Comparing with the right
+yields
+\[
+ \sum_j y_j=4v,\qquad w=\tfrac12\sum_j y_j^2,\qquad
+ k=3vw-4v^3+\sum_j y_j^3 .
+\]
+Consequently \eqref{eq:deriv} is exactly $\sum_j(y_j-v)^3$.
+
+To determine its sign, integrate $P'/\sqrt{P^2-1}$ using the
+positive real square root inside the open gap. The integral is
+zero since $\operatorname{sgn}(P)\acosh |P|$ is a primitive
+there and vanishes at both endpoints. The square of the
+integrand is the square of the expression in \eqref{eq:four}.
+On this gap the product under the square root is positive,
+and the integrand agrees with that expression up to a constant
+sign, including across the common simple zero.
+Substitute $s=-1/y$ to obtain
+\begin{equation}\label{eq:integral}
+ \int_{y_3}^{y_2}
+ \frac{(y-v)\,\dd y}
+ {y\sqrt{(y_1-y)(y_2-y)(y-y_3)(y-y_4)}}=0 .
+\end{equation}
+
+Put $m=(y_2+y_3)/2$ and $M=(y_1+y_4)/2=2v-m$.
+If $m\le v$, then $M\ge m$. At equal distances $r>0$
+to either side of $m$ inside the interval, the factor
+$[(y_2-y)(y-y_3)]^{-1/2}$ is symmetric. The other factor
+\[
+ \frac{1}{y\sqrt{(y_1-y)(y-y_4)}}
+ =\frac{1}{y\sqrt{L^2-(y-M)^2}},\qquad L=(y_1-y_4)/2 ,
+\]
+is strictly larger at $m-r$ than at $m+r$. The weighted mean
+in \eqref{eq:integral} would then be strictly less than $m$,
+contradicting its value $v$. Hence $b=m-v>0$. With
+$\ell=(y_2-y_3)/2<L$, the four centered values are
+$-b\pm L$ and $b\pm\ell$. Their cubes sum to
+$6b(\ell^2-L^2)<0$. The admissible translation therefore
+strictly decreases $F$ for small positive $\epsilon$.
+\end{proof}
+
+\section{Boundary minimum and sharpness}
+
+\begin{lemma}\label{lem:simplex}
+The minimum on the face $\gamma=0$ is $g(N)$.
+The minimizing vector $x$ is, up to permutation,
+\[
+ \left(\frac12,\frac1{2(N-1)},\ldots,\frac1{2(N-1)}\right).
+\]
+\end{lemma}
+\begin{proof}
+With $p=\sum_j x_j^2$ and $q=\sum_j x_j^3$, the product in
+\eqref{eq:class} yields $B=1-p$ and $C=1-3p+2q$.
+Equation~\eqref{eq:objective} at $u=1$ reduces to $3p^2-2q$.
+Take a minimizing vector and restrict to its $d$ positive
+coordinates. On this face the first derivative condition says
+$12p x_j-6x_j^2$ is constant. The uniform vector gives $1/d^2$.
+Otherwise there are just two values $r>s>0$ with $r+s=2p$.
+If two entries equal $r$, change them to $r+\delta,r-\delta$.
+The exact change of the objective is
+$12(p-r)\delta^2+12\delta^4$, negative for small nonzero
+$\delta$. Thus $r$ occurs once.
+From $p=r^2+(1-r)s$ and $r+s=2p$ we obtain
+$(r-s)(2r-1)=0$. This gives $r=1/2$ and $s=1/(2(d-1))$,
+with value $g(d)$. For $d\ge2$,
+\[
+ g(d)=-\frac1{16}+\frac{6d-7}{16(d-1)^2},\qquad
+ \frac1{d^2}-g(d)=\frac{(d-2)^4}{16d^2(d-1)^2}.
+\]
+The first expression decreases strictly with $d$. The
+one-coordinate value is $1$. Comparison of all candidate
+values proves the assertion, including the uniform case $N=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The continuous objective attains a minimum on $\mathcal D_N$.
+At $\gamma=1$ it is at least $1/N^2$. At an interior affinity
+$0<\gamma<1$ a minimizer of degree $d$ has no open gap by
+Section~\ref{sec:gap} and Lemma~\ref{lem:shift}. Its value is
+$1/d^2\ge1/N^2$. Lemma~\ref{lem:simplex} completes the lower
+bound. The upper bound was proved in Section~\ref{sec:poly}.
+
+For $N\ge3$, $1/N^2>g(N)$, so all minimizers lie at
+$\gamma=0$. Compactness forces $\gamma\to0$ along every
+minimizing sequence, hence $|A|\to\infty$. It also forces
+the sorted $x_j$ to converge to the sorted vector of
+Lemma~\ref{lem:simplex}. For $N=2$, homogeneous forward and
+backward rates $p_i=p$, $q_i=q$ with $p\ne q$ give
+$\Lambda(z)=p(e^{z/2}-1)+q(e^{-z/2}-1)$, as is seen by
+distributing the tilt equally between the two bonds by diagonal
+similarity. This realizes $1/4$.
+
+To verify sharpness within the rate model, keep positive $p_i$
+fixed and take all $q_i$ to zero through positive values. In
+\eqref{eq:det} the polynomial $D(s)$ tends to $\prod_i(s+p_i)$.
+Consequently the $x_i$ tend, up to order, to the normalized
+reciprocals $p_i^{-1}/\sum_j p_j^{-1}$. Choosing
+$(p_1,\ldots,p_N)=(1/(N-1),1,\ldots,1)$ realizes the required
+limit. Taking instead $p_1$ to zero after the reverse rates
+have tended to zero produces the upper limiting value $1$.
+Finally $g(N)\to-1/16$ as $N\to\infty$.
+\end{proof}
+
+\section{A sharp driving threshold}\label{sec:fixed}
+
+A separate optimization answers a question suggested by the small-affinity data
+in \cite[Fig.~9]{P}. How much driving is necessary for the third
+cumulant to have sign opposite to the mean? Write $m_N(A)$ for the
+infimum of $\Skw$ at \emph{fixed} affinity $A>0$. Define, for $N\ge3$,
+\begin{equation}\label{eq:departure}
+ A_N=2N\acosh(\sec(\pi/N)).
+\end{equation}
+
+\begin{theorem}\label{thm:fixed}
+For $N\ge3$ the minimum is attained by positive rates. Its normalized
+polynomial $P$ is unique.
+\begin{enumerate}
+\item For $0<A\le A_N$ the homogeneous ring minimizes and $m_N(A)=1/N^2$.
+\item For $A>A_N$ the minimizing $P$ has precisely its first gap open
+and $t_1=v$. The minimum is strictly decreasing on this interval, with
+limit $g(N)$ at infinity.
+\item For each $N\ge7$ there is a unique affinity $Z_N>A_N$ such that
+negative ratios occur at positive affinity exactly for $A>Z_N$. The numbers $Z_N$ decrease
+strictly to $2\pi$.
+\end{enumerate}
+In particular, among all finite ring sizes a negative ratio is possible
+at a prescribed nonzero affinity if and only if $|A|>2\pi$.
+\end{theorem}
+
+Distinct rate vectors may yield the same normalized polynomial.
+We first solve the polynomial problem, then show explicitly that
+the minimizer gives positive rates.
+
+\subsection*{Full degree and the first gap}
+At fixed $a=A/2>0$ the domain is compact. A polynomial of degree
+$d<N$ cannot minimize. Indeed, in degree $d+1$ take the initial
+direction $\dot P=s^2P'/2$ and keep all old critical values fixed.
+The inverse function theorem adjusts the coefficients of degrees
+$2,\ldots,d$ at second order, by the evaluation map of
+Lemma~\ref{lem:variation}. This degree extension is the one used
+in \cite[p.~5]{Y}. More explicitly, if the initial leading coefficient
+is $l$ and the new one is $\epsilon dl/2$, the extra critical point is
+$c\sim-2/((d+1)\epsilon)$ as $\epsilon\downarrow0$, by the sum of
+the derivative roots. Its value is asymptotic to $lc^d/(d+1)$,
+so the extra extremum has the required sign and height.
+All levels are then real-rooted and negative by monotonicity and
+$P(0)>1$. This also works for $d=1$ without any adjustment.
+Differentiating $h$ gives $\dot v=-1$ and $\dot F=-3v<0$.
+In particular the polynomial minimum decreases strictly when $N$ increases.
+
+By Section~\ref{sec:gap} only a closed polynomial or a polynomial
+with the first gap alone open needs to be considered. For the former,
+Lemma~\ref{lem:closed} and normalization give
+\[
+ P_0(s)=T_N\!\left(C_*+\frac{s}{N}\sinh(a/N)\right),\quad
+ C_*=\cosh(a/N),\quad x_j=\cos(j\pi/N),
+\]
+where $T_N(\cos\theta)=\cos(N\theta)$. In this section $x_j$ denotes
+a cosine, independent of the earlier simplex variables. At this point
+\begin{equation}\label{eq:start}
+ v_0=\frac{\coth(a/N)}N,\qquad
+ t_{j,0}=\frac{\sinh(a/N)}{N(C_*-x_j)}.
+\end{equation}
+These follow by differentiating $h$ and locating the critical points.
+For homogeneous forward and reverse rates the dominant eigenvalue is
+$p_1(e^{z/N}-1)+q_1(e^{-z/N}-1)$, by a diagonal change spreading
+the counting field evenly over all bonds. It gives exactly $P_0$.
+
+Follow \eqref{eq:variation} for $i=1$ with $v$ as parameter.
+Write $t=t_1$, $r_j=t_j/(t-t_j)$ for $j>1$ and $R=\sum_{j>1}r_j$.
+The node evolution of \cite[p.~12]{Y}, with our factor of $1/2$, is
+\begin{equation}\label{eq:flow}
+ \frac{\dd t}{\dd v}=-1+\frac R2,\qquad
+ \frac{\dd t_j}{\dd v}=-\frac{r_j}{2}\ (j>1),\qquad
+ \frac{\dd r_j}{\dd v}=\frac{r_j(1+r_j)}{2t}(1-R-r_j).
+\end{equation}
+Indeed, differentiating $P'(c_j)=0$ gives the second identity.
+The first follows from $\sum_j t_j=P''(0)/P'(0)=\coth a-v$,
+and the quotient rule gives the last.
+
+Every polynomial with only the first gap open lies on this same curve
+from $P_0$. Run the flow backwards until that gap closes.
+The parameter $v$ decreases and is bounded below by zero.
+All $t_j$ for $j>1$ increase in this direction, so $t_{N-1}$
+stays bounded away from zero. Since $\sum t_j<\coth a$ the
+polynomial retains degree $N$ in every limit. A limit in the compact
+domain has distinct critical points. Thus no collision or escape
+can end the continuation. More explicitly, the closure of this part
+of the trajectory is compact in the simple-critical-point region,
+where the vector field is smooth and bounded, so the finite endpoint
+exists. Unless the first gap has closed the flow continues.
+At closure the polynomial must be $P_0$, and local uniqueness of the
+flow gives the asserted single curve.
+
+\subsection*{When the homogeneous ring ceases to minimize}
+Set $D_*=v-t$. The sign of $\dd F/\dd v=3D_*$ decides the
+minimum. By \eqref{eq:flow}, $D_*'=2-R/2$ and $R$ decreases
+strictly whenever $R\ge1$. At $v_0$,
+\[
+ D_*(v_0)=\frac{1-C_*x_1}{N\sinh(a/N)(C_*-x_1)},\qquad
+ R(v_0)=(C_*-x_1)\frac{3x_1}{2(1-x_1^2)} .
+\]
+For the second equality, the sum $\sum_{j>1}(x_1-x_j)^{-1}$
+equals $T_N'''(x_1)/(2T_N''(x_1))$ by factorization. Differentiate
+$(1-x^2)T_N''-xT_N'+N^2T_N=0$ at $x_1$ to get the displayed
+expression, as in \cite[p.~12]{Y}.
+
+If $C_*x_1\le1$, then $D_*(v_0)\ge0$ and $R(v_0)\le3/2$.
+Hence $D_*$ increases strictly throughout the curve, leaving
+only the closed polynomial as a possible minimum.
+If $C_*x_1>1$, then $D_*(v_0)<0$ and the closed polynomial
+admits a strict descent. Compactness and the exclusion of lower
+degree force a minimum on the open curve, hence a zero of $D_*$.
+As $R$ decreases strictly whenever $R\ge1$, $D_*'$ can only
+change sign from negative to positive. Thus the zero is unique
+and $D_*'>0$ there. This proves the transition at \eqref{eq:departure}.
+
+For $A>A_N$, changing $a$ by the translation in
+Lemma~\ref{lem:shift} preserves every critical value. The critical
+heights together with $a$ are smooth local coordinates by
+Lemma~\ref{lem:variation}. On the first-gap curve the minimizing
+height is locally smooth in $a$ by the strict derivative at the zero
+and the implicit function theorem. The derivative of the minimum
+with respect to $a$ therefore equals the partial derivative at fixed
+heights, since the first height is stationary for $F$ and all others
+are fixed. Lemma~\ref{lem:shift} makes that derivative strictly
+negative. At the transition itself the same implicit function
+argument applies to the smooth continuation of the gap coordinate
+through height one, since $D_*'(v_0)\ge5/4$. The zero for nearby
+larger $A$ is on the open side and tends to $v_0$. Thus the minimum
+is continuous. Its limit as $A\to\infty$ is $g(N)$ by
+Theorem~\ref{thm:main} and the sharpness sequence there.
+
+\subsection*{Realizing the polynomial}
+For clarity we give the inverse construction of \cite[p.~6]{Y}.
+This step ensures that the minimum at each finite affinity really
+occurs in the physical model. Put $B_*=(2\,\mathrm{lc}(P))^{-1}$
+and $Q_*(s)=\prod_{i=1}^{N-1}(s-c_i)$, with $c_i=-1/t_i$.
+Choose positive numbers $u_i^*,v_i^*$ with
+\[
+ u_i^*+v_i^*=-\frac{2B_*P(c_i)}{Q_*'(c_i)},\qquad
+ u_i^*v_i^*=\frac{B_*^2}{Q_*'(c_i)^2}.
+\]
+The sum is positive by alternation and the roots are real by
+$|P(c_i)|\ge1$. Let $g_*^2=\sum_i u_i^*$, $g_*>0$.
+On the $N-1$ nodes $c_i$ with weights $u_i^*/g_*^2$ represent
+multiplication by the coordinate in the orthonormal polynomial
+basis of degrees $0,\ldots,N-2$, with positive leading coefficients.
+The matrix $J$ is symmetric tridiagonal with positive off-diagonal
+entries by orthogonality and the leading terms. Write $H_*$ for
+their product, taking one copy of each. Unit eigenvectors at $c_i$
+have first and last components $\alpha_i,\beta_i$ with
+\[
+ \alpha_i^2=u_i^*/g_*^2,\qquad
+ \alpha_i\beta_i=H_*/Q_*'(c_i).
+\]
+The first follows by evaluating the constant polynomial. The
+second follows by residues of the corner entry of $(sI-J)^{-1}$,
+which equals $H_*/Q_*(s)$ by cofactors.
+
+Add one site with diagonal $b_0$, coupled in both directions to
+the first site by $g_*$ and to the last by
+$k_*e^{\pm\xi}$, where $k_*=B_*/(g_*H_*)$. Use the positive
+exponent from the last site to the added one. For the resulting
+matrix $M_\xi$, the Schur complement gives
+\[
+ \det(sI-M_\xi)=Q_*(s)
+ \left[s-b_0-\sum_i\frac{u_i^*+v_i^*}{s-c_i}\right]
+ -2 B_*\cosh \xi .
+\]
+Indeed $k_*^2\beta_i^2=v_i^*$ and the cross term uses the corner
+entry above. The polynomial before the last term agrees with
+$2B_*P$ at every $c_i$. Both are monic. Choose $b_0$ to match the
+coefficient of degree $N-1$, so their difference vanishes identically.
+At $\xi=a$ the rightmost eigenvalue in real part is zero.
+Indeed zero is a root, no positive real root exists by monotonicity
+of $P$ on $[0,\infty)$, and the spectral abscissa is real with a
+positive eigenvector by Perron--Frobenius after a diagonal shift.
+Conjugating by that eigenvector's diagonal produces a row generator
+with positive rates on every bond. Its forward and reverse products
+have ratio $e^{2a}$ by cancellation of the diagonal factors. Replacing
+$a$ by $a+z$ in $M_\xi$ gives the required counting tilt under this
+same conjugation. This proves attainment.
+
+\subsection*{The size-independent threshold}
+For $A>A_N$ write $\Delta=t_{1,0}-v_0>0$. Since $D_*'\le2$, the
+zero lies at least $\Delta/2$ to the right of $v_0$. Integrating
+$3D_*$ over just that initial segment gives the estimate
+\begin{equation}\label{eq:explicitbound}
+ m_N(A)\le \frac1{N^2}-\frac34\Delta^2.
+\end{equation}
+For $N\ge7$, $g(N)<0$. Existence and uniqueness of $Z_N$ follow
+from continuity and strict decrease after departure. The full-degree
+argument implies $Z_{N+1}<Z_N$. Now
+$\acosh(\sec x)=\int_0^x\sec t\,\dd t$ for $0<x<\pi/2$, so
+$A_N>2\pi$ and $A_N\to2\pi$. For every fixed $a>\pi$,
+\[
+ \lim_{N\to\infty}\Delta
+ =\frac{2a}{a^2+\pi^2}-\frac1a>0.
+\]
+Hence \eqref{eq:explicitbound} is negative for all sufficiently
+large $N$ at that affinity. For $0<A\le2\pi$ every finite ring
+has $\Skw\ge1/N^2$, including $N=2$ by Theorem~\ref{thm:main}.
+This completes the proof of Theorem~\ref{thm:fixed}.
+
+\paragraph{Examples.}
+The following values are numerical illustrations from
+\texttt{affinity.py}, obtained by integrating \eqref{eq:flow} up
+to $v=t_1$. The two thresholds play different roles. At $A=10$ an
+eight-state homogeneous ring has ceased to minimize the ratio, yet
+the numerical minimum for eight states remains positive.
+\begin{center}
+\begin{tabular}{r r r r}
+\hline
+$N$ & $A_N$ & $Z_N$ & $m_N(10)$\\ \hline
+7&6.50540&21.48864& $0.011781$\\
+8&6.45120&12.79323& $0.006104$\\
+10&6.38916&9.78587& $-0.000666$\\
+16&6.32395&7.85190& $-0.008124$\\
+32&6.29330&6.93405& $-0.011759$\\
+64&6.28571&6.58468& $-0.012673$\\ \hline
+\end{tabular}
+\end{center}
+For an exact check, rounding a reconstructed ten-state optimizer
+after rescaling time gives the integer bond rates
+\[
+\begin{split}
+ p&=(199,171,140,134,160,192,209,215,215,211),\\
+ q&=(66,88,106,96,72,57,52,51,51,55).
+\end{split}
+\]
+These have $A\simeq10.00586$. The script \texttt{witness.py}
+uses Newton's identities in \eqref{eq:det} to verify
+$-684<10^6\Skw<-683$ with rational arithmetic. Rounding need
+not preserve exact optimality.
+
+\section{The fourth cumulant divided by the variance}\label{sec:kurtosis}
+
+The same normalized polynomial controls the kurtosis ratio
+$\mathcal K=C_4/C_2$ of \cite[Eq.~(22)]{P}. Here the denominator
+stays positive even at equilibrium. The lower endpoint in the
+unidirectional problem was proposed in \cite[Eq.~(77)]{P}
+and has a proof recorded in \cite{TTK}. We give a short boundary
+argument and show how to control the additional terms from
+bidirectional jumps.
+
+\begin{theorem}\label{thm:kurtosis}
+For every positive-rate ring in Theorem~\ref{thm:main}, including
+zero affinity,
+\[
+ -\frac{1+\sqrt5}{10}<\mathcal K<1 .
+\]
+Both endpoints are sharp as the size and rates vary.
+\end{theorem}
+
+\subsection{A decomposition}
+
+Use the $x_j$ of \eqref{eq:class} and put
+\[
+ p=\sum_j x_j^2,\qquad q=\sum_j x_j^3,\qquad r=\sum_j x_j^4,
+ \qquad \beta=u^2,\quad \delta=1-\beta,\quad R=\delta+\beta p.
+\]
+Here $R=C_2/c>0$ by \eqref{eq:inverse}. Define $f$ near zero by
+$Q(f(z))=e^z$, $f(0)=0$. The Taylor expansion
+\[
+ \log Q(s)=s-p s^2/2+q s^3/3-rs^4/4+O(s^5)
+\]
+gives the first four derivatives of $f$ at zero as
+$1,p,S_0,pK_0$, where
+\begin{equation}\label{eq:K0}
+ S_0=3p^2-2q,\qquad K_0=15p^2-20q+6r/p .
+\end{equation}
+Now $\Lambda(z)/c=f(\log(\cosh z+u\sinh z))$.
+The first four derivatives of the inner function at zero are
+$u,\delta,-2u\delta,-2\delta(1-3\beta)$.
+Differentiation yields
+\begin{align}
+ R\mathcal K&=\beta^2p K_0+\delta(1+\beta p)H,\label{eq:Kmix}\\
+ (1+\beta p)H&=6\beta S_0+(3-11\beta)p-2+6\beta .
+ \label{eq:KH}
+\end{align}
+The two weights in \eqref{eq:Kmix} sum to $R$. For the lower
+bound we can estimate the two terms separately. For the upper
+bound $H$ may exceed one, so we will need a bound on its weight.
+
+\begin{lemma}\label{lem:Kvariance}
+For $a>0$, $R\ge u/a$. If $0\le\beta\le2/5$ then $p\ge3/5$.
+If $R<1/2$ then $\beta>3/4$ and $\delta\le p^2$.
+\end{lemma}
+\begin{proof}
+At fixed $0<\gamma<1$, maximize $B=Q''(0)$ in the compact
+class \eqref{eq:class}. Closing any open gap increases $B$
+by Lemma~\ref{lem:variation}. For the resulting closed polynomial
+of degree $d$, the inverse formula in Lemma~\ref{lem:closed}
+gives $R=1-\beta B=(u/d)\coth(a/d)$, also valid for $d=1$.
+This is at least $u/a$ since $\tanh x\le x$ for $x\ge0$.
+
+For $0<\beta\le2/5$, the power series gives
+\[
+ \frac au\le 1+\frac\beta3+\frac{\beta^2}{5(1-\beta)}
+ \le\frac{1}{1-2\beta/5}.
+\]
+The second inequality reduces to $5-10\beta-4\beta^2\ge0$.
+Substitution in $R\ge u/a$ gives $p\ge3/5$.
+At zero affinity use $1-3B\ge1/N^2$
+from Section~\ref{sec:gap}, which gives $p\ge2/3$.
+
+If $R<1/2$, the decrease of $\tanh a/a$ implies $a>3/2$
+since $\tanh(3/2)>7/8$. Hence $\beta>3/4$. In addition,
+$\sinh a/a\ge1+a^2/6>5/4$. For $t=\sech a$,
+$1+t-t^2\le5/4$, so
+\[
+ R\ge\frac{\tanh a}{a}\ge t(1+t-t^2)=\delta+\beta t .
+\]
+This yields $p\ge t=\sqrt\delta$.
+\end{proof}
+
+\subsection{Lower endpoint}
+
+Cauchy--Schwarz gives $q^2\le pr$, and $q\le p^{3/2}$ since
+$x_j\le\sqrt p$. Therefore
+\[
+ K_0\ge15p^2-20q+6q^2/p^2 .
+\]
+For $p\le9/25$ the right side is at least its unrestricted
+minimum in $q$, namely $-5p^2/3\ge-27/125$.
+For $p\ge9/25$ it decreases up to $q=p^{3/2}$ on the allowed
+interval. With $x=\sqrt p$, we obtain
+\[
+ K_0\ge15x^4-20x^3+6x^2\ge-\frac{1+\sqrt5}{10}.
+\]
+The last minimum on $[3/5,1]$ occurs at $x=(5+\sqrt5)/10$,
+as follows by differentiation.
+
+We claim $H\ge-1/5$. For fixed $p,q$ the required inequality is linear
+in $\beta$ after multiplication by $1+\beta p$. On $[0,2/5]$ the
+admissible points satisfy $p\ge3/5$ by Lemma~\ref{lem:Kvariance},
+so the endpoint $\beta=0$ gives $3p-2\ge-1/5$. At $\beta=2/5$ and
+$\beta=1$ use $S_0\ge3p^2-2p^{3/2}$ over the entire range of $p$.
+Using $2p^{3/2}\le p^2/b+bp$ with $b=16/25$ and $7/10$ respectively gives
+\begin{align*}
+ (1+2p/5)(H+1/5)&\ge \frac{69}{20}p^2-\frac{357}{125}p+\frac35>0
+ &&(\beta=2/5),\\
+ (1+p)H&\ge \frac{66}{7}p^2-\frac{61}{5}p+4>0
+ &&(\beta=1).
+\end{align*}
+Both quadratics have negative discriminant. Interpolating on
+$[0,2/5]$ and $[2/5,1]$ proves the claim. Since $\delta>0$
+at finite affinity, \eqref{eq:Kmix} gives the strict lower bound.
+
+\subsection{Upper endpoint and sharpness}
+
+We first prove $K_0<1$ when $p<1$ and $K_0<1/3$ when $p\le1/2$.
+The identity $\sum_j x_j(x_j-p)^2=q-p^2$ gives
+\[
+ r-2pq+p^3=\sum_j x_j^2(x_j-p)^2\le\sqrt p\,(q-p^2).
+\]
+Hence $K_0\le p^2+(6/\sqrt p-8)(q-p^2)$.
+For $p\ge9/16$ this is at most $p^2$.
+For $p\le9/16$ use $q\le p^{3/2}$ to obtain
+\[
+ K_0\le 9x^4-14x^3+6x^2,\qquad x=\sqrt p\le3/4 .
+\]
+The derivative is $6x(3x-2)(2x-1)$, so checking the endpoints
+and the two interior critical points gives a maximum of
+$81/256<1/3$.
+
+Since $q\ge p^2$, we have $S_0\le p^2$.
+Equation~\eqref{eq:KH} then gives
+\[
+ (1+\beta p)(H-1)\le 3(1-p)\bigl(2\beta(1-p)-1\bigr)
+                  =3(1-p)(1-2R).
+\]
+If $R\ge1/2$, then $H\le1$, with strict inequality at $\beta=0$
+because $p<1$. The mixture proves $\mathcal K<1$.
+Otherwise $p\le R<1/2$ and Lemma~\ref{lem:Kvariance} gives
+\[
+ \delta(1+\beta p)(H-1)
+ \le 3p^2(1-p)(1-2p)
+ \le \frac38 p
+ <\beta^2 p(1-K_0).
+\]
+Here $p(1-2p)\le1/8$ and $\beta^2(1-K_0)>(3/4)^2(2/3)$.
+Again \eqref{eq:Kmix} proves the strict upper bound.
+
+Finally, let the reverse rates tend to zero at each fixed size,
+as in the proof of Theorem~\ref{thm:main}. Then $\mathcal K$
+tends to $K_0$ for the chosen normalized inverse forward rates.
+Taking a single mass close to one gives the upper limit.
+For the lower limit take one mass $x=(5+\sqrt5)/10$ and
+the other $N-1$ masses equal to $(1-x)/(N-1)$. As $N\to\infty$,
+$(p,q,r)\to(x^2,x^3,x^4)$, giving the lower endpoint by
+\eqref{eq:K0}. This proves Theorem~\ref{thm:kurtosis}.
+
+\section{Joint bounds for the two ratios}\label{sec:joint}
+Set
+\[
+ L(x)=3x^4-2x^3,\quad M(x)=15x^4-20x^3+6x^2,\quad
+ P_*=\min_{2/3\le x\le1} L(x)M(x).
+\]
+In particular $P_*\le L(4/5)M(4/5)<-1/20$. The constant is
+approximately $-0.053874$. Put $x_+=(9+\sqrt{17})/16$ and
+$D_+=L(x_+)-M(x_+)\simeq0.464763$.
+
+\begin{theorem}\label{thm:joint}
+For the rings of Theorem~\ref{thm:main} at nonzero affinity,
+\[
+ -8/27<\Skw+\mathcal K<2,\qquad
+ P_*<\Skw\,\mathcal K<1,\qquad
+ \Skw-\mathcal K<D_+ .
+\]
+All five endpoints are sharp as the size and rates vary.
+\end{theorem}
+
+The separate one-way inequalities underlying these bounds have
+been studied in \cite{TTS,TTP,TTD,TTE}. We give details to expose
+how the inequalities interact with finite affinity. We use the
+sign of the difference in \cite[Eq.~(78) and Fig.~6]{P}.
+The summary Eq.~(23) of the arXiv version prints the opposite
+sign with the same interval. Taken literally, its lower endpoint
+for $\mathcal K-\Skw$ is contradicted by the limit $-D_+$ below.
+
+\subsection*{One-way estimates}
+Cauchy--Schwarz as above and substitution of $q=(3p^2-S_0)/2$ give
+\begin{equation}\label{eq:Jbase}
+ K_0\ge S_0-\tfrac32 p^2+\tfrac32 S_0^2/p^2.
+\end{equation}
+For the sum, use $S_0+K_0\ge18p^2-22q+6q^2/p^2$.
+For $p\le36/121$ the right side is at least its unrestricted
+minimum $-13p^2/6>-8/27$. Otherwise it decreases up to
+$q=p^{3/2}$ over the allowed interval. With $x=\sqrt p$ use
+\[
+ L(x)+M(x)+8/27
+ =2(3x-2)^2(27x^2+3x+1)/27.
+\]
+For the difference, if $p\le4/9$, \eqref{eq:Jbase} gives
+$S_0-K_0\le8/27$. Otherwise $S_0\ge L(\sqrt p)>0$,
+so $S_0-K_0\le L(\sqrt p)-M(\sqrt p)\le D_+$ by differentiation.
+For the product we need only $S_0\ge0$. Choose the unique
+$x\in[2/3,1]$ satisfying $L(x)=S_0$, which exists since
+$0\le S_0\le p^2\le1$. Then $p\le x^2$ by $S_0\ge L(\sqrt p)$.
+At fixed $S_0$ the right side of \eqref{eq:Jbase} decreases
+with $p$, so $K_0\ge M(x)$ and $S_0K_0\ge P_*$.
+
+\subsection*{Transferring the sum and the difference}
+Set $\alpha=\beta^2p/R$ and
+$J_0=(\beta S_0+R(3p-2))/(1+\beta p)$. Differentiating the
+composition in Section~\ref{sec:kurtosis} gives
+\begin{equation}\label{eq:Smix}
+ \Skw=\beta S_0+\delta(3p-2)=\alpha S_0+(1-\alpha)J_0,
+ \qquad \mathcal K=\alpha K_0+(1-\alpha)H .
+\end{equation}
+Here $\alpha\le\beta^2$ since $R\ge p$.
+If $\beta\le2/3$, then $a<\pi$ and
+Theorem~\ref{thm:fixed} (or Theorem~\ref{thm:main} for $N=2$)
+gives $\Skw>0$. Hence $\Skw+\mathcal K> -1/5-2\alpha/15>-8/27$
+by $K_0>-1/3$ and $H\ge-1/5$.
+For $2/3\le\beta\le1$, compute
+\[
+ (1+\beta p)(J_0+H+8/27)\ge
+ 6p-4+\beta(24p^2-14p^{3/2}-16p+8)+(1+\beta p)8/27 .
+\]
+Replace $2p^{3/2}$ by its upper bound $3p^2/2+2p/3$.
+At the two endpoints of the $\beta$ interval the resulting lower
+bounds are respectively
+\[
+ 9p^2-\frac{614}{81}p+\frac{44}{27},\qquad
+ \frac{27}2p^2-\frac{388}{27}p+\frac{116}{27}.
+\]
+Both have negative discriminant. Linearity in $\beta$ finishes the
+sum bound. For the difference,
+\[
+ (1+\beta p)(H-J_0)=\beta(5S_0-3p^2-6p+4)
+ \ge\beta\left(\frac{23}4p^2-10p+4\right)\ge-8/23.
+\]
+We used $2p^{3/2}\le5p^2/4+4p/5$. Thus $J_0-H<D_+$ and
+\eqref{eq:Smix} gives the asserted strict difference bound.
+
+\subsection*{Transferring the product}
+First suppose $\Skw\ge0$. Then $\Skw\le S_0$ because
+$S_0-(3p-2)\ge (1-\sqrt p)^2(3p+4\sqrt p+2)$.
+It follows that $\Skw K_0\ge P_*$, by the one-way product
+estimate when $K_0<0$ and by nonnegativity otherwise.
+
+We show $\Skw H>P_*$. It suffices to consider $H<0$, which forces
+$p<2/3$. Indeed, for $p\ge2/3$ the numerator in \eqref{eq:KH}
+is nonnegative at $\beta=0$. At $\beta=1$ it is bounded below by
+$18p^2-12p^{3/2}-8p+4$, positive at $2/3$ and increasing thereafter.
+Now write
+\[
+ (1+\beta p)H=6\Skw-b,\qquad b=15p-10+\beta(6-7p).
+\]
+Here $b>0$. Completing the square and then using $p<2/3$ gives
+\[
+ \Skw H\ge-\frac{b^2}{24(1+\beta p)}
+ \ge-\frac{(4\beta/3)^2}{24(1+2\beta/3)}
+ \ge-2/45>P_* .
+\]
+The middle step holds because $b/\sqrt{1+\beta p}$ increases
+in $p$ wherever $b>0$, by direct differentiation. Mixing proves
+the strict product bound in this case.
+
+Finally suppose $\Skw<0$. Then $a>\pi$ by Theorem~\ref{thm:fixed},
+so $\beta>99/100$ and
+$\delta/R\le 2a/\sinh(2a)<1/40$ by Lemma~\ref{lem:Kvariance}.
+For the last estimate use monotonicity and $\sinh(2\pi)>80\pi$.
+Since $S_0/p\ge3p-2\sqrt p\ge-1/3$, \eqref{eq:Smix} gives
+$|\Skw|/R\le1/3+2\delta/R<23/60$.
+Write $E=Q^{(4)}(0)\ge0$ and recall $B=1-p,\ C=Q'''(0)$.
+Differentiating \eqref{eq:inverse} four times and using
+$\beta C=1-3BR-\Skw$ yields
+\begin{align*}
+ \mathcal K&=1-4\beta B\Skw/R-3BR-6\beta C-\beta^2 E/R\\
+ &\le-5+15BR+4\beta B|\Skw|/R
+ \le -5+\frac{15}{4\beta}+\frac{23}{15}<\frac12 .
+\end{align*}
+Here $BR=B(1-\beta B)\le1/(4\beta)$.
+Thus $\Skw\mathcal K>-1/32>P_*$, proving the remaining lower bound.
+The upper bounds for the sum and product follow from the individual
+intervals. For sharpness take the rate limits at the end of
+Section~\ref{sec:kurtosis}, with one mass $x$ and a uniform
+remainder. The limiting pair is $(L(x),M(x))$. Set $x=2/3$,
+a minimizer defining $P_*$, or $x_+$ for the three nontrivial
+endpoints. Let $x$ tend to one for the other two.
+
+\paragraph{Scope and checks.}
+The bounds address \cite[Eqs.~(21), (22), (24), (25)]{P} and
+the upper bound for $\Skw-\mathcal K$ in Eq.~(78). The sharp
+\emph{lower} bound in that convention for bidirectional rings is
+outside our result. For a finite illustration of the sign issue in
+Eq.~(23), take $p_i=(2,10,10)_i$ and $q_i=1$ on three bonds.
+Direct differentiation gives
+$\mathcal K-\Skw=-40850490752/168351368625<-0.24$.
+
+The accompanying \texttt{verify.py} and \texttt{verify\_kurtosis.py}
+compare the characteristic-polynomial method with direct eigenvector
+differentiation on exact rational examples. They also check an
+affinity shift and the three-state example. These examples supplement
+the analytic proof.
+
+\paragraph{AI assistance and verification.}
+OpenAI Codex, including parallel agents, was used for literature
+searches, proof development, internal checks, code and drafting.
+This unrefereed candidate proof awaits independent human review.
+The literature search does not establish priority.
+
+\noindent{\footnotesize Published \texttt{2027-01-01T00:47:07Z} (\texttt{2026-12-31T16:47:07-08:00}).\\
+Original manuscript completed \texttt{2027-01-01T00:38:51Z} (\texttt{2026-12-31T16:38:51-08:00}).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/physics/winding-currents}{\texttt{open-conjectures-public/problems/physics/winding-currents}}\par}
+
+\begin{thebibliography}{99}
+\bibitem{G}
+N.~Gupta,
+\emph{Sharp lower bounds for the skewness and kurtosis of entropy
+passage times on a Markov ring},
+\href{https://www.alphaxiv.org/abs/2612.entropy-passage-skewness-kurtosis-markov-rings}{alphaXiv AI Track},
+December 2026.
+
+\bibitem{Y}
+M.~Nowicki and Artificial Hyperintelligence Eve,
+\emph{Yior\'aen II. Sharp bounds for entropy first-passage times in
+Markov rings, the Wampler--Barato skewness and kurtosis conjectures,
+and thermodynamic affinity from forward cycles},
+\href{https://doi.org/10.5281/zenodo.25540628}{Zenodo 25540628},
+December 2026, especially pp.~5--12.
+
+\bibitem{P}
+K.~Ptaszy\'nski,
+\emph{Bounds on skewness and kurtosis of steady state currents},
+Phys. Rev. E \textbf{106}, 024119 (2022),
+\href{https://doi.org/10.1103/PhysRevE.106.024119}{doi:10.1103/PhysRevE.106.024119},
+\href{https://arxiv.org/abs/2204.08421v4}{arXiv:2204.08421v4}.
+
+\bibitem{TT}
+trureturing,
+\href{https://www.trureturing.org/research/ptaszynski-2022-unicyclic-skewness-minimum/}{\emph{The minimum skewness of a unidirectional unicyclic current}},
+record for \texttt{UnicyclicSkewnessMinimum.result}, issue 22468,
+accessed 31 December 2026.
+
+\bibitem{WB}
+T.~Wampler and A.~C.~Barato,
+\emph{Skewness and kurtosis in stochastic thermodynamics},
+J. Phys. A \textbf{55}, 014002 (2022),
+\href{https://doi.org/10.1088/1751-8121/ac3b0c}{doi:10.1088/1751-8121/ac3b0c}.
+\bibitem{TTK}
+trureturing,
+\href{https://www.trureturing.org/research/ptaszynski-2022-unidirectional-kurtosis-lower-bound/}{\emph{The sharp lower bound on the kurtosis of a unidirectional unicyclic current}},
+record for \texttt{UnicyclicKurtosisLowerBound.result},
+accessed 31 December 2026.
+\bibitem{TTS} trureturing,
+\href{https://www.trureturing.org/research/ptaszynski-2022-unidirectional-skewness-plus-kurtosis-lower-bound/}{The sharp lower bound on skewness plus kurtosis of a unidirectional unicyclic current}, accessed 31 December 2026.
+\bibitem{TTP} trureturing,
+\href{https://www.trureturing.org/research/ptaszynski-2022-unidirectional-skewness-times-kurtosis-lower-bound/}{The sharp lower bound on skewness times kurtosis for unidirectional unicyclic currents}, accessed 31 December 2026.
+\bibitem{TTD} trureturing,
+\href{https://www.trureturing.org/research/ptaszynski-2022-unidirectional-skewness-minus-kurtosis-upper-bound/}{The sharp upper bound on skewness minus kurtosis of a unidirectional unicyclic current}, accessed 31 December 2026.
+\bibitem{TTE} trureturing,
+\href{https://github.com/the-omega-institute/trureturing/issues/29339}{Research writeback on the unidirectional current-cumulant envelope and dimension limits}, issue 29339, November 2026.
+\end{thebibliography}
+\end{document}

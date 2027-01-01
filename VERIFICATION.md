@@ -2,9 +2,9 @@
 
 Publication timestamp: `2026-12-16T19:39:06Z` (`2026-12-16T11:39:06-08:00`)
 
-Last updated: `2027-01-01T00:46:22Z` (`2026-12-31T16:46:22-08:00`)
+Last updated: `2027-01-01T00:47:07Z` (`2026-12-31T16:47:07-08:00`)
 
-This document explains how to check file integrity, rebuild any of the 237 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
+This document explains how to check file integrity, rebuild any of the 240 PDFs from LaTeX source, re-verify all 66 Lean 4.33.1 formalizations, and run the accompanying Python and C++ verification suites.
 
 ## 1. Cryptographic Integrity and Publication Timestamps
 
@@ -1022,6 +1022,24 @@ Run `sh verify.sh` with Python 3.9 or later in the [paper directory](problems/fi
 
 Run `sh verify.sh` in [the paper directory](problems/black-hole-specific-heat/) with Python 3, NumPy and SciPy. Shooting and boundary-value collocation independently reproduce the two violations at a common mass and charge. These floating-point tests illustrate the analytic proof. See the [audit](problems/black-hole-specific-heat/audit.md) for the hypotheses, prior work and limits of verification.
 
+### Preprint 238
+
+[Sharp bounds for winding currents on bidirectional Markov rings](problems/physics/winding-currents/winding-skewness.pdf)
+
+Run `sh verify.sh` in the [paper directory](problems/physics/winding-currents/) with Python 3.9 or later, NumPy and SciPy. The scripts check 523 exact ring cases, 512 fourth-cumulant cases and specific witnesses. Numerical affinity crossings illustrate the analytic argument. See the [recorded output](problems/physics/winding-currents/check.txt).
+
+### Preprint 239
+
+[Schmidt attainment for the nonlocal stabilizer Rényi entropy of two qutrits](problems/physics/qutrit-magic/qutrit-magic.pdf)
+
+Run `sh verify.sh` in the [paper directory](problems/physics/qutrit-magic/) with Python 3.10 or later and the included certificate.json. Integer arithmetic checks 45 polynomial identities over 9,144 monomials, 2,489 positive rational terms, the aligned formula and both endpoint remainders. See the [recorded output](problems/physics/qutrit-magic/check.txt).
+
+### Preprint 240
+
+[Sharp bounds for Hartman–Maldacena growth under the null energy condition](problems/physics/entropy-growth/entropy-growth.pdf)
+
+Run `sh verify.sh` in the [paper directory](problems/physics/entropy-growth/) with Python 3, SymPy and mpmath. The script tests curvature identities in bulk dimensions four through six and samples the hyperbolic constructions. The result concerns the symmetric connected branch. See the [recorded output](problems/physics/entropy-growth/check.txt).
+
 ## 5. Rebuilding PDFs from LaTeX Source
 
 Every manuscript compiles cleanly with either Tectonic or pdfLaTeX (all references are embedded in each `.tex` file):
@@ -1039,4 +1057,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 
 ## 6. Review Status
 
-All 237 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.
+All 240 papers are unrefereed preprints. Machine checks and Lean 4 formalizations verify only the explicitly specified theorems, recurrences, or finite certificates documented in each paper's `AI assistance and verification` section. Independent human peer review and complete literature/priority checks remain outstanding.

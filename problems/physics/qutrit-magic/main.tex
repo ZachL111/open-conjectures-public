@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\nl}{\mathcal M_2}
+\newcommand{\cp}{\mathcal P}
+\newcommand{\id}{\mathrm I}
+\title{Schmidt attainment for the nonlocal stabilizer\\ R\'enyi entropy of two qutrits}
+\author{Zachary J. Lewis\\[2pt]\small Independent researcher}
+\date{\footnotesize Published 1 January 2027, 00:47:07 UTC (31 December 2026, 16:47:07 PST)\\[4pt]\small Unrefereed preprint \(\cdot\) Candidate computer-assisted proof}
+\hypersetup{pdfauthor={Zachary J. Lewis},pdftitle={Schmidt attainment for the nonlocal stabilizer R\'enyi entropy of two qutrits}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the two-qutrit case of the Schmidt-attainment conjecture of
+Busoni, Gargalionis, Wallace and White. For every pure state, the minimum
+of the second stabilizer R\'enyi entropy over independent changes of
+the two local bases is attained by placing the nonnegative Schmidt
+amplitudes on matching computational basis vectors. The main step is
+a finite certificate for a weighted matrix inequality. A four-copy
+Weyl average acts by a reflection on ternary words. Ordering the three
+Schmidt amplitudes gives 45 coefficients, each of which admits an
+exact positivity certificate. We give the rational data and an
+integer-polynomial verifier. We also classify the minimizing states
+up to local Clifford operations. At Schmidt rank two there is a free
+relative phase, whereas at full rank the aligned state generates the
+entire minimizing orbit.
+\end{abstract}
+
+\section{The optimization problem}
+
+Let \(X\ket{t}=\ket{t+1}\), \(Z\ket{t}=\omega^t\ket{t}\), with
+\(t\in\F\) and \(\omega=\exp(2\pi i/3)\). Write \(W_{ab}=X^aZ^b\).
+For a unit vector \(\psi\in\mathbb C^3\otimes\mathbb C^3\), set
+\begin{equation}\label{eq:pur}
+ \cp(\psi)=\frac19\sum_{a,b,c,d\in\F}
+ \big|\bra{\psi}W_{ab}\otimes W_{cd}\ket{\psi}\big|^4,\qquad
+ M_2(\psi)=-\ln\cp(\psi).
+\end{equation}
+The nonlocal quantity \(\nl(\psi)\) is the minimum of \(M_2\)
+over the orbit of \(U(3)\times U(3)\). It measures how much of this
+form of nonstabilizerness persists under arbitrary local changes of basis.
+For a pure state this orbit is specified by the Schmidt amplitudes
+\(\lambda_0\ge\lambda_1\ge\lambda_2\ge0\), with
+\(\sum_i\lambda_i^2=1\). Denote the aligned state by
+\(\psi_\lambda=\sum_i\lambda_i\ket{ii}\).
+
+Busoni et al.~\cite{BGWW} proposed the following expression in their
+Eq.~(45), conditional on Schmidt attainment. They tested the hypothesis
+numerically and used the qutrit formula to study isospin correlations in
+pion scattering. Knipfer et al.~\cite{KRMM} reformulated the same lower
+boundary in terms of entanglement measures. The issue addressed here is
+global optimality on the continuous local-unitary orbit.
+
+\begin{theorem}\label{thm:main}
+For every pure state of two qutrits,
+\begin{equation}\label{eq:answer}
+ \nl(\psi)=-\ln\!\left[1-2p+2p^2+4e s^2\right],\qquad
+ p=\sum_i\lambda_i^4,\quad e=(\lambda_0\lambda_1\lambda_2)^2,\quad
+ s=\sum_i\lambda_i .
+\end{equation}
+The aligned state attains the minimum.
+\end{theorem}
+
+Thus a measurement of the three eigenvalues of either one-qutrit
+reduced density matrix suffices in the pure-state setting. The largest
+possible value is \(\ln 2\), attained precisely at the spectrum
+\((1/2,1/2,0)\) of the reduced state. Indeed, the bracket in
+\eqref{eq:answer} is \(1/2+2(p-1/2)^2+4es^2\), and equality at \(1/2\)
+forces rank two with equal nonzero probabilities. This extremum was
+identified in~\cite{BGWW}. Theorem~\ref{thm:main} supplies the missing
+optimization step. The proof concerns local dimension three and
+order two. Other primes and other R\'enyi orders remain outside its scope.
+
+\section{A reflection on four copies}
+
+Use the lexicographic order on \(\mathcal T=\F^4\), indexed from 0 to 80.
+Define \(v=(1,1,-1,-1)^{\mathsf T}\) and
+\(r(t)=t+v(v^{\mathsf T}t)\) over \(\F\). The matrix \(R\) sending
+\(\ket{t}\) to \(\ket{r(t)}\) is a real symmetric involution, since
+\(v^{\mathsf T}v=1\) in \(\F\). It has the exact expansion
+\begin{equation}\label{eq:R}
+ R=\frac13\sum_{a,b\in\F}
+ W_{ab}\otimes W_{ab}\otimes W_{ab}^{\dagger}\otimes W_{ab}^{\dagger}.
+\end{equation}
+Indeed, the summand sends \(\ket{t}\) to \(\ket{t+av}\) with phase
+\(\omega^{b(v^{\mathsf T}t+2a)}\). Summing over \(b\) leaves just
+\(a=v^{\mathsf T}t\).
+
+For \(U\in U(3)\) put \(R_U=(U^\dagger)^{\otimes4}RU^{\otimes4}\),
+\(D_i=\prod_{\ell=1}^4\lambda_{i_\ell}\) for \(i\in\mathcal T\), and
+\[
+ F_U=\sum_{i,j\in\mathcal T}D_iD_j |(R_U)_{ij}|^2,\qquad
+ \Delta_U=F_{\id}-F_U .
+\]
+Taking four copies of the state and grouping the two parties separately,
+\eqref{eq:R} gives
+\[
+ \cp((U\otimes V)\psi_\lambda)=
+ \sum_{i,j}D_iD_j (R_U)_{ij}(R_V)_{ij}.
+\]
+The sum is real, and \(F_{\id}=\cp(\psi_\lambda)\). Therefore
+\begin{equation}\label{eq:split}
+ 2\left(F_{\id}-\cp((U\otimes V)\psi_\lambda)\right)=
+ \Delta_U+\Delta_V+
+ \sum_{i,j}D_iD_j\left|(R_U)_{ij}-\overline{(R_V)_{ij}}\right|^2.
+\end{equation}
+The one-unitary reduction here parallels that of Sierant~\cite{Sierant}
+for qubits. In the present case the operator in \eqref{eq:R} is a
+permutation on ternary words.
+
+To evaluate \(F_{\id}=\sum_i D_iD_{r(i)}\), group the 81 words by the
+multiplicities of the three letters in the concatenation \(i\,r(i)\).
+The patterns \((8,0,0),(4,4,0),(4,2,2),(3,3,2)\) have respective
+counts \(1,6,12,8\) per distinct permutation. Equivalently, with
+\(h=\sum_i\lambda_i^2\), the resulting polynomial is
+\begin{equation}\label{eq:aligned}
+ F_{\id}=h^4-2h^2p+2p^2+4es^2 .
+\end{equation}
+The verifier also checks this enumeration. The remaining task is
+to prove \(\Delta_U\ge0\).
+
+\section{A certificate for the one-unitary inequality}
+
+Set \(x=\lambda_0-\lambda_1,\ y=\lambda_1-\lambda_2,\ z=\lambda_2\).
+For letters \(k=0,1,2\), denote by \(k^4\) the constant word \(kkkk\)
+in subscripts on \(R_U\), and write
+\(g_{ij}=|(R_U)_{ij}|^2\).
+\begin{lemma}\label{lem:coeff}
+The polynomial
+\begin{equation}\label{eq:gap}
+ \Delta_U-x^8(1-g_{0^4,0^4})-2y^8(1-g_{2^4,2^4})
+\end{equation}
+has nonnegative coefficients in \(x,y,z\), for every \(U\in U(3)\).
+\end{lemma}
+
+\begin{proof}[Proof by exact polynomial identities]
+For \(a,b\ge0,\ a+b\le8\), consider the coefficient of
+\(x^ay^bz^{8-a-b}\). If the word \(ij\) contains \(m\) zeros and
+\(n\) ones, its weight in \(D_iD_j\) is
+\[
+ w_{ij}=\binom{m}{a}\binom{m+n-a}{b},
+\]
+interpreted as zero if \(a>m\). This follows by expanding
+\((x+y+z)^m(y+z)^nz^{8-m-n}\).
+Set \(C=\sum_i w_{i,r(i)}\). For \((a,b)=(8,0)\) use
+\((t,k)=(1,0^4)\), and for \((a,b)=(0,8)\) use
+\((t,k)=(2,2^4)\). Otherwise use \(t=0\) and \(k=0^4\).
+
+The certificate supplies a positive integer \(d\) and a list of triples
+\((i,j,N)\) with \(N>0\) for each pair \((a,b)\). It certifies
+\begin{equation}\label{eq:target}
+ C-\sum_{i,j} w_{ij}g_{ij}-t(1-g_{kk})
+   =\frac1d\sum_{(i,j,N)\ \mathrm{in\ list}}N g_{ij}.
+\end{equation}
+All listed entries vanish at \(U=\id\), as \(i\ne r(j)\).
+For example, at \((8,0)\) the left side vanishes identically and the
+list is empty. The coefficient with \((0,8)\) uses \(C=8\), \(d=
+23272864487100\) and 71 terms. The extra term in \eqref{eq:gap}
+at this endpoint will control the null direction of a rank-two state.
+
+Here is a verification of \eqref{eq:target} using only integer polynomial
+arithmetic. Take a matrix \(A\) of nine independent indeterminates and put
+\(B=\adj(A)^{\otimes4}R A^{\otimes4}\). Write \(P_{ij}=B_{ij}B_{ji}\).
+The identity checked for each list is
+\begin{equation}\label{eq:pol}
+ d(C-t)(\det A)^8=
+ d\sum_{i,j} w_{ij}P_{ij}-dtP_{kk}+\sum_{(i,j,N)\ \mathrm{in\ list}}N P_{ij}.
+\end{equation}
+At \(A=U\), \(B=(\det U)^4 R_U\), so
+\(P_{ij}=(\det U)^8g_{ij}\) by Hermiticity. Division by
+\(d(\det U)^8\) proves \eqref{eq:target}. The product \(B_{ij}B_{ji}\)
+is important here, as no formal conjugation of indeterminates is required.
+
+For reproducibility, the finite calculation is specified below.
+\begin{enumerate}
+\item Read each key \texttt{a,b} of \texttt{certificate.json} as
+\([d,[[i,j,N],\ldots]]\). Check the signs, integrality, index ranges
+and presence of all 45 keys. Word \(i\) has the four base-three digits
+of its index, most significant digit first.
+\item For each pair of words form the polynomial
+\[
+ B_{ij}=\sum_{u\in\mathcal T}\prod_{\ell=1}^4
+   \adj(A)_{i_\ell,r(u)_\ell} A_{u_\ell,j_\ell}.
+\]
+Expand the signed two-by-two minors and collect like monomials.
+\item Multiply \(B_{ij}\) by \(B_{ji}\), form the two sides of
+\eqref{eq:pol}, and subtract coefficient by coefficient. For each row,
+every resulting integer is zero.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\(a+b\)&\(0\)--\(3\)&4&5&6&7&8&Total\\
+\midrule
+Identities&10&5&6&7&8&9&45\\
+Positive terms&0&357&440&516&590&586&2489\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{verify.py} implements these steps. It uses
+9,144 distinct monomials across the products and determinant power.
+The exponent of \(A_{ij}\) occupies position \(i+3j\) in a base-nine
+integer. There are no carries. Column \(q\) has degree
+\(4-\#_q(i)+\#_q(j)\) in \(B_{ij}\), where \(\#_q(i)\) counts the
+occurrences of \(q\) in word \(i\). This degree is at most eight,
+and every column has degree eight in both \(P_{ij}\) and \((\det A)^8\).
+The verifier shares exactly equal polynomials up to sign and retains
+their signs in all sums. All arithmetic after decoding uses arbitrary
+precision integers. Since each \(g_{ij}\) is nonnegative,
+\eqref{eq:target} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The ordering makes \(x,y,z\) nonnegative. The two subtracted terms in
+\eqref{eq:gap} are nonnegative by unitarity of \(R_U\). Hence
+\(\Delta_U\ge0\), and similarly \(\Delta_V\ge0\). Equations
+\eqref{eq:split} and \eqref{eq:aligned} now give \eqref{eq:answer}.
+\end{proof}
+
+\paragraph{How the certificate was found.}
+For each pair of powers, the right side of \eqref{eq:target} was
+sought in the cone generated by the entries that vanish at the identity.
+Clearing the determinant turns these generators into integer coefficient
+vectors. Numerical linear programming was used to select supports,
+followed by solving rational linear systems on those supports.
+The check of \eqref{eq:pol} uses neither the support search nor any
+numerical tolerance.
+
+\section{Rigidity and the full set of minimizers}
+
+A single-qutrit stabilizer state is an eigenvector of a nonidentity Weyl
+operator. A Clifford unitary conjugates the Weyl operators to Weyl operators
+up to phases. Such operations on either party preserve \eqref{eq:pur}.
+For a single unit vector \(u\), set
+\(q(u)=\frac13\sum_{a,b}|\bra u W_{ab}\ket u|^4\).
+Weyl orthogonality gives \(\sum_{a,b}|\bra u W_{ab}\ket u|^2=3\) by
+expanding \(\ket u\bra u\) in that basis. Each modulus is at most one.
+Thus \(0\le q(u)\le1\), with equality at one exactly for a stabilizer
+state. In fact, equality requires some nonidentity Weyl expectation to
+have modulus one, and an eigenvector already accounts for the whole
+squared sum through the identity and two nontrivial powers.
+
+For \(u_i=U\ket i\) and \(v_i=V\ket i\), \eqref{eq:R} gives
+\((R_U)_{i^4,i^4}=q(u_i)\). Lemma~\ref{lem:coeff} and
+\eqref{eq:split} imply the quantitative bound
+\begin{align}
+ 2(F_{\id}-\cp((U\otimes V)\psi_\lambda))
+ &\ge x^8\big(2-q(u_0)^2-q(v_0)^2\big)\notag\\
+ &\quad+2y^8\big(2-q(u_2)^2-q(v_2)^2\big).
+ \label{eq:rigidity}
+\end{align}
+Consequently, at an optimum both leading Schmidt vectors are stabilizer
+states whenever \(\lambda_0>\lambda_1\). Both trailing vectors are
+stabilizer states whenever \(\lambda_1>\lambda_2\), including the null
+vectors when the rank is two.
+
+\begin{lemma}\label{lem:cliff}
+Orthogonal single-qutrit stabilizer states belong to a common Weyl
+eigenbasis. Any unitary \(L\) mapping all single-qutrit stabilizer states
+to stabilizer states is Clifford.
+\end{lemma}
+\begin{proof}
+The four bases are the computational basis and the eigenbases of
+\(XZ^b\), \(b\in\F\). Every nonidentity Weyl operator is a nontrivial
+power of one of these generators up to phase. A vector in the latter
+three bases has amplitudes proportional to
+\(\omega^{b j(j-1)/2+cj}\), \(j\in\F\), for some \(c\in\F\). This
+follows by solving the eigenvector recurrence. These bases are obtained
+from the computational basis by the discrete Fourier transform followed
+by a quadratic diagonal phase, both Clifford by direct conjugation.
+Different bases are mutually unbiased. Indeed their rank-one projectors
+expand as the identity divided by three plus terms on disjoint sets of
+nonidentity Weyl operators, giving trace overlap \(1/3\).
+Every permutation of the three labels is affine and hence Clifford.
+It follows that after multiplication by a Clifford, \(L\) is diagonal.
+It must carry the uniform superposition to a uniform-modulus stabilizer
+state. The displayed amplitude formula then makes its diagonal a
+quadratic phase up to an overall scalar.
+\end{proof}
+
+\begin{theorem}\label{thm:equality}
+Up to global phase and independent local Clifford unitaries, the states
+minimizing \(M_2\) at fixed Schmidt amplitudes are as follows.
+\begin{itemize}
+\item At ranks one and three the aligned state \(\psi_\lambda\) suffices.
+\item At rank two the full list is
+\(\lambda_0\ket{00}+e^{i\theta}\lambda_1\ket{11}\) with
+\(\theta\in\mathbb R\).
+\end{itemize}
+The list may contain equivalent representatives.
+\end{theorem}
+
+\begin{proof}
+At rank one, \eqref{eq:rigidity} and Lemma~\ref{lem:cliff} suffice.
+Suppose the rank is three. Every \(D_i\) is then positive. Equality
+in \eqref{eq:split} gives \(R_V=\overline{R_U}=R_{\overline U}\).
+Hence \(L=VU^{\mathsf T}\) satisfies
+\((L^\dagger)^{\otimes4}R L^{\otimes4}=R\). Applying this to
+four copies of any unit vector shows that \(q(Lu)=q(u)\). By
+Lemma~\ref{lem:cliff}, \(L\) is Clifford. Removing \(L\) on the
+second side gives \((U\otimes\overline U)\psi_\lambda\), whose
+coefficient matrix is \(U\operatorname{diag}(\lambda)U^\dagger\).
+With three distinct amplitudes both \(u_0,u_2\) are stabilizer states
+by \eqref{eq:rigidity}, and so form part of one Clifford basis. With
+exactly two distinct amplitudes the simple eigenspace is spanned by
+a stabilizer state and can likewise be extended to a Clifford basis.
+For three equal amplitudes the matrix is scalar. Thus in all cases
+the coefficient matrix equals \(C\operatorname{diag}(\lambda)C^\dagger\)
+for some Clifford \(C\). The conjugate \(\overline C\) is also Clifford,
+since conjugation preserves the Weyl set.
+
+At rank two, map the two null vectors to \(\ket 2\) up to phase
+using local Cliffords. The remaining Schmidt bases are given by
+two-by-two unitaries \(A,B\) on
+\(E=\operatorname{span}\{\ket0,\ket1\}\). If the amplitudes are unequal,
+\eqref{eq:rigidity} makes the leading vectors stabilizer states in \(E\).
+These can only be computational basis vectors up to phase by the
+amplitude formula in Lemma~\ref{lem:cliff}. The required form follows.
+
+For equal nonzero amplitudes let \(S\) be the compression of \(R\) to
+\(E^{\otimes4}\). Equality in \eqref{eq:split} on the positive-weight
+indices gives
+\[
+ (B^\dagger)^{\otimes4}S B^{\otimes4}
+ = (A^{\mathsf T})^{\otimes4}S\overline A^{\otimes4}.
+\]
+Thus \(K=BA^{\mathsf T}\) has \(K^{\otimes4}\) commuting with \(S\).
+On binary words, \(r\) fixes the two constant words and the four words
+with one 1 in each pair of positions. It interchanges \(1100\) and
+\(0011\). Every odd-weight word acquires a 2. Consequently \(S^2\)
+is the even-weight projector. Since \((K\ket0)^{\otimes4}\) lies
+in its range, at least one of the two amplitudes of \(K\ket0\) is
+zero. Unitarity makes \(K\) monomial. In this equal-amplitude case
+\((A\otimes B)\psi_\lambda=(\id\otimes K)\psi_\lambda\), proving
+necessity.
+
+Conversely each surviving binary transition of \(S\) preserves Hamming
+weight. In the four-copy expansion the phase on a binary word is
+\(e^{i\theta}\) raised to that weight, so every surviving phase cancels.
+The proposed rank-two family therefore has purity \(F_{\id}\).
+\end{proof}
+
+\paragraph{AI assistance and verification.}
+The finite certificate and the accompanying Python verifier are part
+of this proof. Run \texttt{python3 verify.py} in their directory.
+OpenAI Codex, including parallel agents, assisted with literature searches,
+proof development, the certificate, software, checks and drafting.
+This is an unrefereed candidate proof. The computations use a
+standalone integer verifier and have not been formalized in a proof
+assistant.
+
+\noindent{\footnotesize Published \texttt{2027-01-01T00:47:07Z} (\texttt{2026-12-31T16:47:07-08:00}).\\
+Original manuscript completed \texttt{2027-01-01T00:30:58Z} (\texttt{2026-12-31T16:30:58-08:00}).\\
+\href{https://github.com/ZachL111/open-conjectures-public/tree/main/problems/physics/qutrit-magic}{\texttt{open-conjectures-public/problems/physics/qutrit-magic}}\par}
+
+\begin{thebibliography}{9}
+\bibitem{BGWW} G. Busoni, J. Gargalionis, E. N. V. Wallace and M. J. White,
+Analytic formulas for nonlocal nonstabilizerness in bipartite systems of
+qutrits and ququints, \emph{Phys. Rev. A} \textbf{114}, 042414 (2026).
+\href{https://doi.org/10.1103/jh55-rmc6}{doi:10.1103/jh55-rmc6}.
+\href{https://arxiv.org/abs/2603.09155v2}{arXiv:2603.09155v2}.
+\bibitem{KRMM} M. Knipfer, A. Roman, K. Matcheva and K. T. Matchev,
+Analytical landscape of maximal magic for two-qutrit states and beyond,
+\href{https://arxiv.org/abs/2607.07197}{arXiv:2607.07197} (2026),
+Sec.~III.1.
+\bibitem{Sierant} P. Sierant, Spectral geometry of nonlocal stabilizer
+entropy, \href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106}
+(2026), Sec.~III.
+\end{thebibliography}
+\end{document}
